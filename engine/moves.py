@@ -674,11 +674,15 @@ class Stage:
 
 
     # ---------------------------------------------------------------- lumière : contour lumineux, noyau, yeux
-    def rim(self, a, color='#cfe6ff', amt=0.75, light=(-1.0, 0.6), width=1, halo=0.35, halo_px=0.9, halo_color=None):
+    def rim(self, a, color='#cfe6ff', amt=0.75, light=(-1.0, 0.6), width=1, halo=0.35, halo_px=0.9, halo_color=None,
+            keep_outline=False):
         """CONTOUR LUMINEUX (rim light) : les pixels du bord côté lumière s'éclaircissent vers `color` (net, en pixels de
         planche) + halo doux autour. light = direction D'OÙ vient la lumière (monde : x droite, y haut ; None = tout autour).
-        Metallix au crépuscule : bleu-blanc '#cfe6ff', lumière du ciel derrière lui. S.rim(a, None) l'enlève."""
-        a.rim = None if color is None else dict(color=color, amt=amt, light=light, width=int(width), halo=halo, halo_px=halo_px, halo_color=halo_color)
+        Metallix au crépuscule : bleu-blanc '#cfe6ff', lumière du ciel derrière lui. S.rim(a, None) l'enlève.
+        keep_outline=True : le trait de contour sombre n'est jamais éclairci (la lumière tombe sur le premier pixel coloré
+        derrière lui) : à utiliser pour les persos « contour noir » (en gros plan, le trait resterait sinon gris mauve)."""
+        a.rim = None if color is None else dict(color=color, amt=amt, light=light, width=int(width), halo=halo, halo_px=halo_px,
+                                                halo_color=halo_color, keep_outline=bool(keep_outline))
 
     def _light_task(self, a, attr, values, keep=None):
         """anime a.<attr>['amt'] sur une liste de valeurs (une par image) ; tâche 'fx' (continue pendant l'arrêt sur image)"""
@@ -731,13 +735,22 @@ class Stage:
         if snd: self.snd(snd, 0.8, at=target, delay=3)
         return e
 
-    def spear(self, a, dur=60, palm='lead', up=9.0, ang=0.0, ang_to=None, turn=None, length=46.0, w=4.2, form=14, scheme='chaos', snd=None):
+    def spear(self, a, dur=60, palm='lead', up=9.0, ang=0.0, ang_to=None, turn=None, length=46.0, w=4.2, form=14, scheme='chaos', snd=None,
+              style='vector', px=None):
         """LANCE D'ÉNERGIE rouge et noire qui se forme au-dessus de la paume de `a` (copie de la lance du chaos).
         palm = (x, y) monde, ou 'lead' (point le plus en avant de l'image affichée = la main tendue) ; le talon de la lance flotte
-        `up` unités au-dessus de la paume ; ang/ang_to (deg monde) : elle pivote autour du talon pour viser entre turn=(t0, t1)."""
+        `up` unités au-dessus de la paume ; ang/ang_to (deg monde) : elle pivote autour du talon pour viser entre turn=(t0, t1).
+        style='pixel' : version PIXEL ART (effet `spear_px` : gros pixels de la taille de ceux de `a`, contour, scintillement ;
+        `w` = demi-largeur max, conseillé 1.5-2 ; `up` conseillé 0 : elle sort de la main) ; 'vector' : l'ancienne lance lisse."""
         if palm == 'lead':
             lr, lh = a.sh.lead_point(a.gk, a.faces, a.air)
             palm = (a.x + a.face * lr, a.y + lh)
+        if style == 'pixel':
+            p = dict(x=palm[0], y=palm[1] + up, ang=ang, len=length, w=w, form=form, palm=palm, scheme=scheme, fadeout=4,
+                     px=px if px is not None else a.sh.scale * 1.0)
+            if ang_to is not None: p['ang_to'] = ang_to; p['turn'] = turn or (form, form + 10)
+            if snd: self.snd(snd, 0.9, at=a)
+            return self.D.fx('spear_px', dur, 'over', **p)
         p = dict(x=palm[0], y=palm[1] + up, anchor='back', ang=ang, len=length, w=w, form=form, palm=palm, scheme=scheme, fadeout=4)
         if ang_to is not None: p['ang_to'] = ang_to; p['turn'] = turn or (form, form + 10)
         if snd: self.snd(snd, 0.9, at=a)
@@ -770,7 +783,7 @@ class Stage:
     # ---------------------------------------------------------------- vue scanner v2
     def scan(self, n, target=None, who=None, label=None, lock_at=10, reticle=True, start=(-330.0, 170.0), card=None,
              msg=None, copy=None, roles=None, roles_label=None, tint=1.0, contrast=1.0, glitch_at=(), max_s=2.0,
-             visor=True, wave=True, gauge=True, radar=True):
+             visor=True, wave=True, gauge=True, radar=True, roles_size=None):
         """VUE SCANNER de Metallix pendant n images (tâche 'fx', écrit D.post['hud'] avec v=2).
         target : acteur visé (le réticule part de `start` (px écran par rapport à la cible), dérive, file vers elle avec un
         petit dépassement et se cale ; à lock_at commence le verrouillage : petit cadre qui clignote, puis grand cadre qui
@@ -779,6 +792,8 @@ class Stage:
         msg  = dict(text='ANALYSE', mode='analyse'|'plain'|'type'|'glitch', then='AUCUNE DONNÉE', t_switch=, t0=0).
         copy = dict(label='VITESSE DU PROPRIÉTAIRE', who='evan', t0=0, fill=16) -> « DONNÉE COPIÉE ».
         roles = [(clé, 'copie'|'cible'|'')] + roles_label ; glitch_at = images (relatives) où l'image saute ;
+        roles / roles_label peuvent être des fonctions de i (image relative) : compteur qui bascule (« COPIES 2/8 » ->
+        « 3/8 » au moment de la copie) ; roles_size = taille de police de la légende (défaut 74, réduite pour tenir) ;
         tint 0 = image en couleurs + interface rouge seulement. Garde-fou : plus de max_s secondes -> avertissement."""
         D = self.D
         if n > max_s * FPS:
@@ -826,7 +841,10 @@ class Stage:
                 if copy is not None:
                     c = dict(copy); c['t'] = i - c.pop('t0', 0)
                     if c['t'] >= 0: hd['copy'] = c
-                if roles: hd['roles'] = roles; hd['roles_label'] = roles_label
+                if roles:
+                    hd['roles'] = roles(i) if callable(roles) else roles
+                    hd['roles_label'] = roles_label(i) if callable(roles_label) else roles_label
+                    if roles_size: hd['roles_size'] = roles_size
                 if i in glitch_at: D.glitch(2, 0.9)
                 D.post['hud'] = hd; mine[0] = hd
 

@@ -24,7 +24,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2903",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.109,
+    "harm": 0.214,
+    "plat": 0.16753,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -52,7 +58,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2907",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.103,
+    "harm": 0.16,
+    "plat": 0.16255,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -80,7 +92,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2909",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.082,
+    "harm": 0.173,
+    "plat": 0.17684,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -108,7 +126,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2910",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.124,
+    "harm": 0.154,
+    "plat": 0.11865,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -136,7 +160,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2911",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.081,
+    "harm": 0.174,
+    "plat": 0.1653,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -164,7 +194,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2913",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.122,
+    "harm": 0.126,
+    "plat": 0.1719,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -192,7 +228,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2917",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.107,
+    "harm": 0.154,
+    "plat": 0.18432,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -220,7 +262,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2919",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.111,
+    "harm": 0.146,
+    "plat": 0.18248,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -248,7 +296,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2921",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.125,
+    "harm": 0.149,
+    "plat": 0.18545,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -276,7 +330,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2922",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.101,
+    "harm": 0.176,
+    "plat": 0.18515,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -304,7 +364,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2923",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.073,
+    "harm": 0.186,
+    "plat": 0.27395,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -332,7 +398,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2927",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.088,
+    "harm": 0.195,
+    "plat": 0.24644,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -360,7 +432,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2929",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.103,
+    "harm": 0.247,
+    "plat": 0.23252,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -388,7 +466,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2931",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.084,
+    "harm": 0.227,
+    "plat": 0.24716,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -416,7 +500,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2932",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.086,
+    "harm": 0.199,
+    "plat": 0.22133,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -444,7 +534,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2933",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.069,
+    "harm": 0.176,
+    "plat": 0.16887,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -472,7 +568,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2937",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.104,
+    "harm": 0.171,
+    "plat": 0.13086,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -500,7 +602,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2939",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.121,
+    "harm": 0.178,
+    "plat": 0.12635,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -528,7 +636,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2941",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.118,
+    "harm": 0.187,
+    "plat": 0.14013,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -556,7 +670,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2942",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.067,
+    "harm": 0.18,
+    "plat": 0.18025,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -584,7 +704,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:stepper-motor-pack-1",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.291,
+    "harm": 0.552,
+    "plat": 0.00472,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -612,7 +738,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:stepper-motor-pack-1",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.519,
+    "harm": 0.718,
+    "plat": 0.00697,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -640,7 +772,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:stepper-motor-pack-1",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.437,
+    "harm": 0.625,
+    "plat": 0.01808,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -668,7 +806,13 @@
    "paliers_ecretage_source": 8,
    "cle_source": "bsb:1491",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.579,
+    "harm": 0.707,
+    "plat": 0.01132,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -696,7 +840,13 @@
    "paliers_ecretage_source": 5,
    "cle_source": "bsb:1492",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.55,
+    "harm": 0.678,
+    "plat": 0.03088,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -724,7 +874,13 @@
    "paliers_ecretage_source": 3,
    "cle_source": "bsb:1493",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.555,
+    "harm": 0.693,
+    "plat": 0.01518,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -752,7 +908,13 @@
    "paliers_ecretage_source": 5,
    "cle_source": "bsb:1502",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.516,
+    "harm": 0.706,
+    "plat": 0.00166,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -780,7 +942,13 @@
    "paliers_ecretage_source": 2,
    "cle_source": "bsb:1503",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.554,
+    "harm": 0.7,
+    "plat": 0.00095,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -808,7 +976,13 @@
    "paliers_ecretage_source": 5,
    "cle_source": "bsb:1504",
    "morceau": null,
-   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.303,
+    "harm": 0.574,
+    "plat": 0.00303,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -836,7 +1010,13 @@
    "paliers_ecretage_source": 2,
    "cle_source": "bsb:1505",
    "morceau": null,
-   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.667,
+    "harm": 0.798,
+    "plat": 0.00059,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -864,7 +1044,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1125",
    "morceau": null,
-   "conditions": "Outdoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Outdoor, Realistic, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.215,
+    "harm": 0.493,
+    "plat": 0.00543,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -892,7 +1078,13 @@
    "paliers_ecretage_source": 5,
    "cle_source": "bsb:1126",
    "morceau": null,
-   "conditions": "Outdoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Outdoor, Realistic, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.231,
+    "harm": 0.475,
+    "plat": 0.00072,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -920,7 +1112,13 @@
    "paliers_ecretage_source": 1,
    "cle_source": "bsb:1572",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.09,
+    "harm": 0.27,
+    "plat": 0.156,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -948,7 +1146,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1574",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.119,
+    "harm": 0.286,
+    "plat": 0.10924,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -976,7 +1180,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1576",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.068,
+    "harm": 0.265,
+    "plat": 0.14545,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1004,7 +1214,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1578",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.097,
+    "harm": 0.295,
+    "plat": 0.13343,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1034,7 +1250,13 @@
     0.4,
     5.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.135,
+    "harm": 0.207,
+    "plat": 0.10581,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1062,7 +1284,13 @@
     5.4,
     7.7
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.184,
+    "harm": 0.253,
+    "plat": 0.09121,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1090,7 +1318,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0964",
    "morceau": null,
-   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.087,
+    "harm": 0.374,
+    "plat": 0.04591,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1118,7 +1352,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0964",
    "morceau": null,
-   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.087,
+    "harm": 0.407,
+    "plat": 0.04706,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1146,7 +1386,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0964",
    "morceau": null,
-   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.092,
+    "harm": 0.392,
+    "plat": 0.03943,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1173,7 +1419,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:robotic-mechanic-step-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.259,
+    "harm": 0.494,
+    "plat": 0.01147,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1200,7 +1452,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:robotic-mechanic-step-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.147,
+    "harm": 0.594,
+    "plat": 0.00204,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1227,7 +1485,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:robotic-mechanic-step-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.228,
+    "harm": 0.363,
+    "plat": 0.02018,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1254,7 +1518,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:robotic-mechanic-step-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.281,
+    "harm": 0.518,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1281,7 +1551,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:robotic-mechanic-step-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.278,
+    "harm": 0.547,
+    "plat": 0.00099,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1311,7 +1587,13 @@
     2.0,
     12.0
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.142,
+    "harm": 0.51,
+    "plat": 0.00332,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1339,7 +1621,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:metal-footsteps-on-concrete",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.129,
+    "harm": 0.209,
+    "plat": 0.00208,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1367,7 +1655,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:metal-footsteps-on-concrete",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.087,
+    "harm": 0.172,
+    "plat": 0.00069,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1395,7 +1689,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:metal-footsteps-on-concrete",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.105,
+    "harm": 0.384,
+    "plat": 0.00055,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1423,7 +1723,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:metal-footsteps-on-concrete",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.141,
+    "harm": 0.19,
+    "plat": 0.00059,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1451,7 +1757,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:metal-footsteps-on-concrete",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.068,
+    "harm": 0.472,
+    "plat": 0.00161,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1479,7 +1791,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:metal-footsteps-on-concrete",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.124,
+    "harm": 0.182,
+    "plat": 0.00175,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1507,7 +1825,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:metal-footsteps-on-concrete",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.117,
+    "harm": 0.285,
+    "plat": 0.00055,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1535,7 +1859,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:metal-footsteps-on-concrete",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.114,
+    "harm": 0.355,
+    "plat": 0.00072,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1563,7 +1893,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:metal-footsteps-on-concrete",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.155,
+    "harm": 0.231,
+    "plat": 0.00232,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1591,7 +1927,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:metal-footsteps-on-concrete",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.125,
+    "harm": 0.303,
+    "plat": 0.00125,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1619,7 +1961,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:robotic-mechanic-step-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.527,
+    "harm": 0.679,
+    "plat": 0.00122,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1647,7 +1995,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:robotic-mechanic-step-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.561,
+    "harm": 0.716,
+    "plat": 0.00279,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1675,7 +2029,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:robotic-mechanic-step-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.293,
+    "harm": 0.494,
+    "plat": 0.00474,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1703,7 +2063,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:robotic-mechanic-step-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.223,
+    "harm": 0.533,
+    "plat": 0.00889,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1731,7 +2097,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:robotic-mechanic-step-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.18,
+    "harm": 0.445,
+    "plat": 0.00398,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1763,7 +2135,13 @@
     2.0,
     7.0
    ],
-   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.149,
+    "harm": 0.468,
+    "plat": 0.00217,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1795,7 +2173,13 @@
     12.0,
     22.0
    ],
-   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.198,
+    "harm": 0.536,
+    "plat": 0.00217,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1826,7 +2210,13 @@
     32.5,
     37.28
    ],
-   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.198,
+    "harm": 0.532,
+    "plat": 0.00222,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1858,7 +2248,13 @@
     6.0,
     16.0
    ],
-   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.171,
+    "harm": 0.532,
+    "plat": 0.00204,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1890,7 +2286,13 @@
     1.3,
     6.0
    ],
-   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.123,
+    "harm": 0.438,
+    "plat": 0.02552,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1921,7 +2323,13 @@
     8.0,
     18.0
    ],
-   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.115,
+    "harm": 0.154,
+    "plat": 0.13525,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1951,7 +2359,13 @@
     36.0,
     41.25
    ],
-   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.108,
+    "harm": 0.16,
+    "plat": 0.11867,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -1982,7 +2396,13 @@
     0.0,
     9.0
    ],
-   "conditions": "Studio (1 Rode NT5)"
+   "conditions": "Studio (1 Rode NT5)",
+   "tonalite": {
+    "sin": 0.521,
+    "harm": 0.65,
+    "plat": 0.00193,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2012,7 +2432,13 @@
     12.0,
     22.0
    ],
-   "conditions": "Studio (1 Rode NT5)"
+   "conditions": "Studio (1 Rode NT5)",
+   "tonalite": {
+    "sin": 0.655,
+    "harm": 0.776,
+    "plat": 0.00081,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2043,7 +2469,13 @@
     1.8,
     6.5
    ],
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.145,
+    "harm": 0.258,
+    "plat": 0.00201,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2071,7 +2503,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0747",
    "morceau": null,
-   "conditions": "Indoor"
+   "conditions": "Indoor",
+   "tonalite": {
+    "sin": 0.064,
+    "harm": 0.143,
+    "plat": 0.18209,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2099,7 +2537,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0747",
    "morceau": null,
-   "conditions": "Indoor"
+   "conditions": "Indoor",
+   "tonalite": {
+    "sin": 0.054,
+    "harm": 0.186,
+    "plat": 0.13447,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2127,7 +2571,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0747",
    "morceau": null,
-   "conditions": "Indoor"
+   "conditions": "Indoor",
+   "tonalite": {
+    "sin": 0.069,
+    "harm": 0.16,
+    "plat": 0.15666,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2155,7 +2605,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0747",
    "morceau": null,
-   "conditions": "Indoor"
+   "conditions": "Indoor",
+   "tonalite": {
+    "sin": 0.056,
+    "harm": 0.22,
+    "plat": 0.13392,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2183,7 +2639,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0747",
    "morceau": null,
-   "conditions": "Indoor"
+   "conditions": "Indoor",
+   "tonalite": {
+    "sin": 0.089,
+    "harm": 0.238,
+    "plat": 0.10961,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2211,7 +2673,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0747",
    "morceau": null,
-   "conditions": "Indoor"
+   "conditions": "Indoor",
+   "tonalite": {
+    "sin": 0.083,
+    "harm": 0.142,
+    "plat": 0.12183,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2238,7 +2706,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0748",
    "morceau": null,
-   "conditions": "Indoor"
+   "conditions": "Indoor",
+   "tonalite": {
+    "sin": 0.114,
+    "harm": 0.196,
+    "plat": 0.08283,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2265,7 +2739,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0748",
    "morceau": null,
-   "conditions": "Indoor"
+   "conditions": "Indoor",
+   "tonalite": {
+    "sin": 0.121,
+    "harm": 0.177,
+    "plat": 0.07001,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2292,7 +2772,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0748",
    "morceau": null,
-   "conditions": "Indoor"
+   "conditions": "Indoor",
+   "tonalite": {
+    "sin": 0.13,
+    "harm": 0.165,
+    "plat": 0.10065,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2323,7 +2809,13 @@
     2.0,
     10.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.109,
+    "harm": 0.228,
+    "plat": 0.25803,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2350,7 +2842,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0227",
    "morceau": null,
-   "conditions": "Outdoor"
+   "conditions": "Outdoor",
+   "tonalite": {
+    "sin": 0.519,
+    "harm": 0.702,
+    "plat": 0.0002,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2377,7 +2875,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0228",
    "morceau": null,
-   "conditions": "Outdoor, Realistic"
+   "conditions": "Outdoor, Realistic",
+   "tonalite": {
+    "sin": 0.473,
+    "harm": 0.755,
+    "plat": 0.00029,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2407,7 +2911,13 @@
     0.0,
     7.0
    ],
-   "conditions": "Indoor, Realistic"
+   "conditions": "Indoor, Realistic",
+   "tonalite": {
+    "sin": 0.275,
+    "harm": 0.476,
+    "plat": 0.00043,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2437,7 +2947,13 @@
     20.5,
     28.0
    ],
-   "conditions": "Indoor, Realistic"
+   "conditions": "Indoor, Realistic",
+   "tonalite": {
+    "sin": 0.199,
+    "harm": 0.439,
+    "plat": 0.00049,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2468,7 +2984,13 @@
     5.0,
     15.0
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.109,
+    "harm": 0.355,
+    "plat": 0.0049,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2498,7 +3020,13 @@
     1.6,
     10.4
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.039,
+    "harm": 0.164,
+    "plat": 0.46309,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2529,7 +3057,13 @@
     5.0,
     15.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.03,
+    "harm": 0.304,
+    "plat": 0.24032,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2560,7 +3094,13 @@
     5.0,
     15.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.209,
+    "harm": 0.482,
+    "plat": 0.00488,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2588,7 +3128,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1758",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.182,
+    "harm": 0.309,
+    "plat": 0.01381,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2616,7 +3162,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1759",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.203,
+    "harm": 0.321,
+    "plat": 0.00474,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2644,7 +3196,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1760",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.243,
+    "harm": 0.318,
+    "plat": 0.00907,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2672,7 +3230,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1761",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.187,
+    "harm": 0.293,
+    "plat": 0.02182,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2700,7 +3264,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0614",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.196,
+    "harm": 0.333,
+    "plat": 0.01095,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2728,7 +3298,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0614",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.203,
+    "harm": 0.307,
+    "plat": 0.0092,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2756,7 +3332,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0614",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.248,
+    "harm": 0.34,
+    "plat": 0.01157,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2784,7 +3366,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0614",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.166,
+    "harm": 0.276,
+    "plat": 0.01239,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2812,7 +3400,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0614",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.17,
+    "harm": 0.296,
+    "plat": 0.01729,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2840,7 +3434,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0614",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.163,
+    "harm": 0.283,
+    "plat": 0.01088,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2868,7 +3468,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0614",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.215,
+    "harm": 0.32,
+    "plat": 0.01235,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2896,7 +3502,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0614",
    "morceau": null,
-   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.236,
+    "harm": 0.332,
+    "plat": 0.01717,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2927,7 +3539,13 @@
     0.1,
     6.8
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.366,
+    "harm": 0.389,
+    "plat": 0.1601,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2957,7 +3575,13 @@
     6.9,
     11.34
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.323,
+    "harm": 0.354,
+    "plat": 0.15014,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -2985,7 +3609,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0206",
    "morceau": null,
-   "conditions": "Studio (1 Rode NT5)"
+   "conditions": "Studio (1 Rode NT5)",
+   "tonalite": {
+    "sin": 0.401,
+    "harm": 0.619,
+    "plat": 7e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3013,7 +3643,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0206",
    "morceau": null,
-   "conditions": "Studio (1 Rode NT5)"
+   "conditions": "Studio (1 Rode NT5)",
+   "tonalite": {
+    "sin": 0.456,
+    "harm": 0.66,
+    "plat": 0.00013,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3041,7 +3677,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0206",
    "morceau": null,
-   "conditions": "Studio (1 Rode NT5)"
+   "conditions": "Studio (1 Rode NT5)",
+   "tonalite": {
+    "sin": 0.467,
+    "harm": 0.67,
+    "plat": 0.00029,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3069,7 +3711,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0206",
    "morceau": null,
-   "conditions": "Studio (1 Rode NT5)"
+   "conditions": "Studio (1 Rode NT5)",
+   "tonalite": {
+    "sin": 0.489,
+    "harm": 0.672,
+    "plat": 0.00012,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3097,7 +3745,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0134",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.148,
+    "harm": 0.238,
+    "plat": 0.04643,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3125,7 +3779,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0134",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.185,
+    "harm": 0.375,
+    "plat": 0.03878,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3153,7 +3813,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0134",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.024,
+    "harm": 0.234,
+    "plat": 0.06619,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3181,7 +3847,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0952",
    "morceau": null,
-   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.07,
+    "harm": 0.231,
+    "plat": 0.03712,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3209,7 +3881,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0952",
    "morceau": null,
-   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.063,
+    "harm": 0.258,
+    "plat": 0.10136,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3237,7 +3915,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0952",
    "morceau": null,
-   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.051,
+    "harm": 0.236,
+    "plat": 0.17164,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3265,7 +3949,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0952",
    "morceau": null,
-   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.05,
+    "harm": 0.22,
+    "plat": 0.07855,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3297,7 +3987,13 @@
     2.0,
     12.0
    ],
-   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.064,
+    "harm": 0.152,
+    "plat": 0.15517,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3329,7 +4025,13 @@
     1.0,
     9.0
    ],
-   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.375,
+    "harm": 0.823,
+    "plat": 7e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3356,7 +4058,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0086",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.135,
+    "harm": 0.422,
+    "plat": 0.00685,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3383,7 +4091,13 @@
    "paliers_ecretage_source": 12,
    "cle_source": "bsb:1414",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.639,
+    "harm": 0.787,
+    "plat": 0.00139,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3411,7 +4125,13 @@
    "paliers_ecretage_source": 4,
    "cle_source": "bsb:1415",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.707,
+    "harm": 0.837,
+    "plat": 0.00219,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3441,7 +4161,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2617",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.404,
+    "harm": 0.642,
+    "plat": 0.00994,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3471,7 +4197,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2618",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.509,
+    "harm": 0.698,
+    "plat": 0.00225,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3501,7 +4233,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2619",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.458,
+    "harm": 0.653,
+    "plat": 0.00224,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3531,7 +4269,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2620",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.408,
+    "harm": 0.641,
+    "plat": 0.00244,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3561,7 +4305,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2621",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.225,
+    "harm": 0.554,
+    "plat": 0.00128,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3591,7 +4341,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2622",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.189,
+    "harm": 0.53,
+    "plat": 0.00271,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3621,7 +4377,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2623",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.209,
+    "harm": 0.545,
+    "plat": 0.00094,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3651,7 +4413,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2624",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.395,
+    "harm": 0.817,
+    "plat": 0.00081,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3681,7 +4449,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2625",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.232,
+    "harm": 0.54,
+    "plat": 0.00039,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3711,7 +4485,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2626",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.397,
+    "harm": 0.689,
+    "plat": 0.00086,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3742,7 +4522,13 @@
     2.0,
     12.0
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.195,
+    "harm": 0.448,
+    "plat": 0.02127,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3774,8 +4560,15 @@
     0.0,
     7.0
    ],
-   "conditions": "Studio"
-  }
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.279,
+    "harm": 0.934,
+    "plat": 0.00035,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/glitch/interference_gsm_02.wav",
@@ -3806,8 +4599,15 @@
     7.0,
     14.0
    ],
-   "conditions": "Studio"
-  }
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.285,
+    "harm": 0.954,
+    "plat": 0.00021,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/glitch/interference_gsm_03.wav",
@@ -3838,7 +4638,13 @@
     0.0,
     8.0
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.281,
+    "harm": 0.897,
+    "plat": 0.00627,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3870,7 +4676,13 @@
     8.0,
     16.0
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.28,
+    "harm": 0.858,
+    "plat": 0.01382,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3899,7 +4711,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2510",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.149,
+    "harm": 0.516,
+    "plat": 0.00694,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3928,7 +4746,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2511",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.115,
+    "harm": 0.415,
+    "plat": 0.01083,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3957,7 +4781,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2512",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.133,
+    "harm": 0.45,
+    "plat": 0.00821,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -3986,7 +4816,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2513",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.131,
+    "harm": 0.451,
+    "plat": 0.00709,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4015,7 +4851,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2514",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.092,
+    "harm": 0.343,
+    "plat": 0.00799,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4044,7 +4886,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2515",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.156,
+    "harm": 0.516,
+    "plat": 0.00686,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4076,7 +4924,13 @@
     0.0,
     12.0
    ],
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.5,
+    "harm": 0.722,
+    "plat": 3e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4108,7 +4962,13 @@
     0.0,
     12.0
    ],
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.564,
+    "harm": 0.761,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4140,8 +5000,15 @@
     0.0,
     12.0
    ],
-   "conditions": null
-  }
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.737,
+    "harm": 0.958,
+    "plat": 0.00062,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/glitch/champ_electromagnetique_04.wav",
@@ -4172,7 +5039,13 @@
     0.0,
     12.0
    ],
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.436,
+    "harm": 0.848,
+    "plat": 0.00166,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4204,7 +5077,13 @@
     1.0,
     12.0
    ],
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.059,
+    "harm": 0.268,
+    "plat": 0.00733,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4236,7 +5115,13 @@
     0.0,
     12.0
    ],
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.052,
+    "harm": 0.203,
+    "plat": 0.00951,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4268,7 +5153,13 @@
     3.0,
     15.0
    ],
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.232,
+    "harm": 0.715,
+    "plat": 0.01181,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4296,7 +5187,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2143",
    "morceau": null,
-   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.561,
+    "harm": 0.582,
+    "plat": 0.00149,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4324,7 +5221,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2144",
    "morceau": null,
-   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.606,
+    "harm": 0.613,
+    "plat": 0.00114,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4352,7 +5255,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2145",
    "morceau": null,
-   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.596,
+    "harm": 0.609,
+    "plat": 0.0011,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4380,7 +5289,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2146",
    "morceau": null,
-   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.547,
+    "harm": 0.568,
+    "plat": 0.00134,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4409,7 +5324,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0158",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.295,
+    "harm": 0.433,
+    "plat": 3e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4441,7 +5362,13 @@
     0.0,
     16.0
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.63,
+    "harm": 0.706,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4469,8 +5396,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3139",
    "morceau": null,
-   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
-  }
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.977,
+    "harm": 0.979,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/glitch/larsen_megaphone_02.wav",
@@ -4497,8 +5431,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3140",
    "morceau": null,
-   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
-  }
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.995,
+    "harm": 0.998,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/glitch/larsen_aigu_01.wav",
@@ -4524,8 +5465,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3579",
    "morceau": null,
-   "conditions": "Studio, Realistic, Zoom H4e"
-  }
+   "conditions": "Studio, Realistic, Zoom H4e",
+   "tonalite": {
+    "sin": 0.972,
+    "harm": 0.977,
+    "plat": 4e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/glitch/larsen_aigu_02.wav",
@@ -4551,8 +5499,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3586",
    "morceau": null,
-   "conditions": "Studio, Realistic, Zoom H4e"
-  }
+   "conditions": "Studio, Realistic, Zoom H4e",
+   "tonalite": {
+    "sin": 0.952,
+    "harm": 0.983,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/radio/parasites_radio_01.wav",
@@ -4579,7 +5534,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0310",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.181,
+    "harm": 0.504,
+    "plat": 0.00055,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4607,7 +5568,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0311",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.264,
+    "harm": 0.489,
+    "plat": 0.00059,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4635,7 +5602,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0312",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.177,
+    "harm": 0.342,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4663,7 +5636,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0313",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.18,
+    "harm": 0.496,
+    "plat": 0.00588,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4694,7 +5673,13 @@
     0.0,
     20.0
    ],
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.091,
+    "harm": 0.175,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4721,8 +5706,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0589",
    "morceau": null,
-   "conditions": "Studio"
-  }
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.687,
+    "harm": 0.874,
+    "plat": 0.00011,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/radio/talkie_allumage_02.wav",
@@ -4748,8 +5740,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0589",
    "morceau": null,
-   "conditions": "Studio"
-  }
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.688,
+    "harm": 0.875,
+    "plat": 0.00012,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/radio/talkie_allumage_03.wav",
@@ -4775,8 +5774,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0589",
    "morceau": null,
-   "conditions": "Studio"
-  }
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.707,
+    "harm": 0.863,
+    "plat": 0.00011,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/radio/talkie_conversation_fond_01.wav",
@@ -4805,7 +5811,13 @@
     0.0,
     10.0
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.147,
+    "harm": 0.344,
+    "plat": 0.00156,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4836,7 +5848,13 @@
     2.0,
     10.0
    ],
-   "conditions": "Studio (1 Rode NT5), Realistic, Tascam DR-40 + Rode NT5"
+   "conditions": "Studio (1 Rode NT5), Realistic, Tascam DR-40 + Rode NT5",
+   "tonalite": {
+    "sin": 0.184,
+    "harm": 0.307,
+    "plat": 0.01959,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4867,7 +5885,13 @@
     15.0,
     23.0
    ],
-   "conditions": "Studio (1 Rode NT5), Realistic, Tascam DR-40 + Rode NT5"
+   "conditions": "Studio (1 Rode NT5), Realistic, Tascam DR-40 + Rode NT5",
+   "tonalite": {
+    "sin": 0.212,
+    "harm": 0.322,
+    "plat": 0.01558,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4898,7 +5922,13 @@
     2.0,
     8.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.083,
+    "harm": 0.285,
+    "plat": 0.1438,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4929,7 +5959,13 @@
     5.0,
     11.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.167,
+    "harm": 0.21,
+    "plat": 0.28738,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4960,7 +5996,13 @@
     10.0,
     16.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.105,
+    "harm": 0.274,
+    "plat": 0.10602,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -4991,7 +6033,13 @@
     30.0,
     36.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.112,
+    "harm": 0.265,
+    "plat": 0.09511,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5022,7 +6070,13 @@
     2.0,
     9.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.092,
+    "harm": 0.326,
+    "plat": 0.21304,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5053,7 +6107,13 @@
     3.0,
     10.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.105,
+    "harm": 0.275,
+    "plat": 0.16668,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5084,7 +6144,13 @@
     5.0,
     12.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.114,
+    "harm": 0.306,
+    "plat": 0.07679,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5111,7 +6177,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:typing-soundeffect",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.099,
+    "harm": 0.201,
+    "plat": 0.04358,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5138,7 +6210,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:mechanical-keyboard-sound",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.168,
+    "harm": 0.239,
+    "plat": 0.00523,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5165,7 +6243,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:mechanical-keyboard-sound",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.108,
+    "harm": 0.267,
+    "plat": 0.00447,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5192,7 +6276,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0029",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.314,
+    "harm": 0.3,
+    "plat": 0.04926,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5219,7 +6309,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0029",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.287,
+    "harm": 0.277,
+    "plat": 0.0455,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5246,7 +6342,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1735",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.051,
+    "harm": 0.25,
+    "plat": 0.31862,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5273,7 +6375,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1736",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.134,
+    "harm": 0.253,
+    "plat": 0.2515,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5300,7 +6408,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1737",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.168,
+    "harm": 0.261,
+    "plat": 0.22919,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5327,7 +6441,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1742",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.077,
+    "harm": 0.238,
+    "plat": 0.30813,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5354,7 +6474,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1743",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.284,
+    "harm": 0.28,
+    "plat": 0.2743,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5381,7 +6507,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1738",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.221,
+    "harm": 0.295,
+    "plat": 0.03265,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5408,7 +6540,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1740",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.127,
+    "harm": 0.246,
+    "plat": 0.03211,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5435,7 +6573,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1739",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.219,
+    "harm": 0.346,
+    "plat": 0.05679,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5462,7 +6606,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:middle-mouse-click",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.264,
+    "harm": 0.406,
+    "plat": 0.00104,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5489,7 +6639,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:middle-mouse-click",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.225,
+    "harm": 0.323,
+    "plat": 0.00013,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5515,7 +6671,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:click",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.099,
+    "harm": 0.361,
+    "plat": 0.00959,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5543,7 +6705,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.109,
+    "harm": 0.172,
+    "plat": 0.02032,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5571,7 +6739,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.073,
+    "harm": 0.178,
+    "plat": 0.02591,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5599,7 +6773,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.208,
+    "harm": 0.277,
+    "plat": 0.01165,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5627,7 +6807,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.421,
+    "harm": 0.484,
+    "plat": 0.00858,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5655,7 +6841,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.176,
+    "harm": 0.37,
+    "plat": 0.00706,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5683,7 +6875,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.155,
+    "harm": 0.294,
+    "plat": 0.01112,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5711,7 +6909,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.167,
+    "harm": 0.281,
+    "plat": 0.01348,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5739,7 +6943,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.087,
+    "harm": 0.425,
+    "plat": 0.02286,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5767,7 +6977,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.169,
+    "harm": 0.442,
+    "plat": 0.00906,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5795,7 +7011,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.097,
+    "harm": 0.269,
+    "plat": 0.0027,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5823,7 +7045,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.101,
+    "harm": 0.43,
+    "plat": 0.00466,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5851,7 +7079,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.751,
+    "harm": 0.817,
+    "plat": 4e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5877,7 +7111,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0026",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.144,
+    "harm": 0.224,
+    "plat": 0.01743,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5903,7 +7143,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0026",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.083,
+    "harm": 0.34,
+    "plat": 0.00987,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5929,7 +7175,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0036",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.193,
+    "harm": 0.346,
+    "plat": 0.03903,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5955,7 +7207,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0027",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.09,
+    "harm": 0.279,
+    "plat": 0.02562,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -5981,7 +7239,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2026",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.415,
+    "harm": 0.525,
+    "plat": 7e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6007,7 +7271,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2027",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.23,
+    "harm": 0.425,
+    "plat": 0.00065,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6033,7 +7303,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2028",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.17,
+    "harm": 0.443,
+    "plat": 0.00027,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6059,7 +7335,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0613",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.086,
+    "harm": 0.227,
+    "plat": 0.07946,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6085,7 +7367,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0613",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.079,
+    "harm": 0.176,
+    "plat": 0.06131,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6111,7 +7399,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "si:household",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.204,
+    "harm": 0.309,
+    "plat": 0.00887,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6137,7 +7431,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "si:household",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.295,
+    "harm": 0.358,
+    "plat": 0.00694,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6164,8 +7464,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2254",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
-  }
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.302,
+    "harm": 0.874,
+    "plat": 0.00468,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/bips/bip_montre_02.wav",
@@ -6191,8 +7498,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2255",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
-  }
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.401,
+    "harm": 0.959,
+    "plat": 0.00364,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/bips/bip_appareil_01.wav",
@@ -6218,8 +7532,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0760",
    "morceau": null,
-   "conditions": "Studio"
-  }
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.606,
+    "harm": 0.859,
+    "plat": 0.00014,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/bips/bip_appareil_02.wav",
@@ -6245,8 +7566,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0760",
    "morceau": null,
-   "conditions": "Studio"
-  }
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.585,
+    "harm": 0.884,
+    "plat": 8e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/bips/bip_appareil_03.wav",
@@ -6272,8 +7600,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0760",
    "morceau": null,
-   "conditions": "Studio"
-  }
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.602,
+    "harm": 0.887,
+    "plat": 0.0001,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/bips/bip_onduleur_01.wav",
@@ -6300,8 +7635,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1030",
    "morceau": null,
-   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
-  }
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.979,
+    "harm": 0.981,
+    "plat": 0.0001,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/bips/bip_onduleur_02.wav",
@@ -6328,8 +7670,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1030",
    "morceau": null,
-   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
-  }
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.98,
+    "harm": 0.982,
+    "plat": 0.0001,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/bips/bip_onduleur_03.wav",
@@ -6356,8 +7705,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1030",
    "morceau": null,
-   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
-  }
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.984,
+    "harm": 0.985,
+    "plat": 9e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/bips/bip_detecteur_co_01.wav",
@@ -6383,8 +7739,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0925",
    "morceau": null,
-   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
-  }
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.925,
+    "harm": 0.982,
+    "plat": 1e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/bips/bip_avertisseur_voiture_01.wav",
@@ -6413,8 +7776,15 @@
     0.2,
     2.3
    ],
-   "conditions": "Indoor"
-  }
+   "conditions": "Indoor",
+   "tonalite": {
+    "sin": 0.911,
+    "harm": 0.951,
+    "plat": 1e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/bips/bip_touche_talkie_01.wav",
@@ -6441,7 +7811,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0590",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.369,
+    "harm": 0.72,
+    "plat": 0.00171,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6469,7 +7845,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0590",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.376,
+    "harm": 0.726,
+    "plat": 0.002,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6497,7 +7879,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0590",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.397,
+    "harm": 0.732,
+    "plat": 0.00166,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6525,7 +7913,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0590",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.394,
+    "harm": 0.735,
+    "plat": 0.00149,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6553,7 +7947,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1583",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.437,
+    "harm": 0.498,
+    "plat": 0.02598,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6581,7 +7981,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1584",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.513,
+    "harm": 0.579,
+    "plat": 0.01567,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6609,7 +8015,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1585",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.506,
+    "harm": 0.611,
+    "plat": 0.0002,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6637,7 +8049,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1586",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.522,
+    "harm": 0.626,
+    "plat": 8e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6665,7 +8083,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1587",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.488,
+    "harm": 0.603,
+    "plat": 0.00011,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6693,7 +8117,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1682",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.169,
+    "harm": 0.181,
+    "plat": 0.00015,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6721,7 +8151,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1683",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.172,
+    "harm": 0.18,
+    "plat": 0.0002,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6749,7 +8185,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1686",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.17,
+    "harm": 0.176,
+    "plat": 0.00012,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6777,7 +8219,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3442",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.095,
+    "harm": 0.363,
+    "plat": 0.10584,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6805,7 +8253,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3443",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.097,
+    "harm": 0.367,
+    "plat": 0.09367,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6833,7 +8287,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3444",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.101,
+    "harm": 0.369,
+    "plat": 0.09448,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6860,7 +8320,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2373",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.644,
+    "harm": 0.725,
+    "plat": 3e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6887,7 +8353,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2374",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.654,
+    "harm": 0.754,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6914,7 +8386,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2375",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.638,
+    "harm": 0.764,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -6941,8 +8419,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0593",
    "morceau": null,
-   "conditions": "Studio"
-  }
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.951,
+    "harm": 0.96,
+    "plat": 0.00081,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/bips/buzzer_continu_aigu_01.wav",
@@ -6968,8 +8453,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0594",
    "morceau": null,
-   "conditions": "Studio"
-  }
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.988,
+    "harm": 0.995,
+    "plat": 0.00013,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/bips/erreur_instrument_01.wav",
@@ -6995,7 +8487,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.378,
+    "harm": 0.562,
+    "plat": 9e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7022,7 +8520,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.547,
+    "harm": 0.695,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7050,8 +8554,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0268",
    "morceau": null,
-   "conditions": "Studio, Realistic"
-  }
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.595,
+    "harm": 0.955,
+    "plat": 1e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/alarmes/alarme_incendie_02.wav",
@@ -7078,7 +8589,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0269",
    "morceau": null,
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.548,
+    "harm": 0.794,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7109,8 +8626,15 @@
     0.0,
     8.0
    ],
-   "conditions": "Indoor, Realistic"
-  }
+   "conditions": "Indoor, Realistic",
+   "tonalite": {
+    "sin": 0.317,
+    "harm": 0.946,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/alarmes/alarme_incendie_04.wav",
@@ -7137,8 +8661,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2250",
    "morceau": null,
-   "conditions": "Indoor, Realistic"
-  }
+   "conditions": "Indoor, Realistic",
+   "tonalite": {
+    "sin": 0.32,
+    "harm": 0.953,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/alarmes/alarme_evacuation_01.wav",
@@ -7164,8 +8695,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3411",
    "morceau": null,
-   "conditions": "Indoor, Realistic"
-  }
+   "conditions": "Indoor, Realistic",
+   "tonalite": {
+    "sin": 0.82,
+    "harm": 0.935,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/alarmes/alarme_evacuation_02.wav",
@@ -7191,8 +8729,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3412",
    "morceau": null,
-   "conditions": "Indoor, Realistic"
-  }
+   "conditions": "Indoor, Realistic",
+   "tonalite": {
+    "sin": 0.875,
+    "harm": 0.953,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/alarmes/alarme_evacuation_03.wav",
@@ -7221,8 +8766,15 @@
     0.0,
     10.0
    ],
-   "conditions": "Indoor, Realistic"
-  }
+   "conditions": "Indoor, Realistic",
+   "tonalite": {
+    "sin": 0.866,
+    "harm": 0.949,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/alarmes/alarme_piezo_01.wav",
@@ -7249,7 +8801,13 @@
    "paliers_ecretage_source": 6,
    "cle_source": "bsb:1592",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.374,
+    "harm": 0.341,
+    "plat": 0.00135,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7277,7 +8835,13 @@
    "paliers_ecretage_source": 6,
    "cle_source": "bsb:1593",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.44,
+    "harm": 0.403,
+    "plat": 0.00049,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7308,7 +8872,13 @@
     0.0,
     7.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.323,
+    "harm": 0.307,
+    "plat": 0.00013,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7338,8 +8908,15 @@
     0.0,
     3.3
    ],
-   "conditions": "Studio"
-  }
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.998,
+    "harm": 0.998,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/alarmes/alarme_montre_01.wav",
@@ -7368,8 +8945,15 @@
     0.0,
     3.6
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
-  }
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.484,
+    "harm": 0.991,
+    "plat": 0.0012,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/alarmes/sirene_alerte_nationale_01.wav",
@@ -7399,8 +8983,15 @@
     0.0,
     30.0
    ],
-   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
-  }
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.677,
+    "harm": 0.986,
+    "plat": 6e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/alarmes/sirene_alerte_test_01.wav",
@@ -7429,8 +9020,15 @@
     0.0,
     25.0
    ],
-   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
-  }
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.665,
+    "harm": 0.987,
+    "plat": 6e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/alarmes/sirene_fin_alerte_01.wav",
@@ -7458,8 +9056,15 @@
     0.0,
     20.0
    ],
-   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
-  }
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.687,
+    "harm": 0.985,
+    "plat": 8e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/alarmes/sirene_gendarmerie_01.wav",
@@ -7485,8 +9090,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0886",
    "morceau": null,
-   "conditions": "Studio, Realistic"
-  }
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.428,
+    "harm": 0.982,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/alarmes/sirene_pompiers_01.wav",
@@ -7514,8 +9126,15 @@
     40.0,
     60.0
    ],
-   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
-  }
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.752,
+    "harm": 0.951,
+    "plat": 0.00029,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/alarmes/sonnerie_passage_a_niveau_01.wav",
@@ -7541,7 +9160,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0899",
    "morceau": null,
-   "conditions": "Realism : Realistic, Realistic, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Realism : Realistic, Realistic, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.46,
+    "harm": 0.716,
+    "plat": 0.00441,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7568,7 +9193,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1064",
    "morceau": null,
-   "conditions": "Outdoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Outdoor, Realistic, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.352,
+    "harm": 0.502,
+    "plat": 0.00083,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7596,8 +9227,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1399",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
-  }
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.966,
+    "harm": 0.972,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/notifications/jingle_metallophone_01.wav",
@@ -7624,8 +9262,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3067",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
-  }
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.851,
+    "harm": 0.944,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/notifications/clochette_comptoir_01.wav",
@@ -7652,7 +9297,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:0479",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.419,
+    "harm": 0.54,
+    "plat": 1e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7680,7 +9331,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2530",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.7,
+    "harm": 0.708,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7708,7 +9365,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2533",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.483,
+    "harm": 0.54,
+    "plat": 1e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7736,7 +9399,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2844",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.544,
+    "harm": 0.658,
+    "plat": 1e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7764,7 +9433,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2845",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.523,
+    "harm": 0.579,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7792,7 +9467,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2703",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.599,
+    "harm": 0.601,
+    "plat": 1e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7820,7 +9501,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2705",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.444,
+    "harm": 0.507,
+    "plat": 1e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7848,7 +9535,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2707",
    "morceau": null,
-   "conditions": "Studio, Realistic"
+   "conditions": "Studio, Realistic",
+   "tonalite": {
+    "sin": 0.538,
+    "harm": 0.55,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7876,7 +9569,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1631",
    "morceau": null,
-   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.287,
+    "harm": 0.44,
+    "plat": 3e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7904,7 +9603,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1323",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.247,
+    "harm": 0.37,
+    "plat": 0.017,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7932,7 +9637,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1325",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.724,
+    "harm": 0.741,
+    "plat": 0.00577,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7960,7 +9671,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1328",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.423,
+    "harm": 0.468,
+    "plat": 0.00476,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -7988,7 +9705,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1335",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.442,
+    "harm": 0.401,
+    "plat": 0.00051,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8016,7 +9739,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2887",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.418,
+    "harm": 0.576,
+    "plat": 0.00011,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8044,7 +9773,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2888",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.308,
+    "harm": 0.49,
+    "plat": 0.00011,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8072,7 +9807,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.532,
+    "harm": 0.576,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8100,8 +9841,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
    "morceau": null,
-   "conditions": null
-  }
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.962,
+    "harm": 0.982,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/notifications/carillon_instrument_01.wav",
@@ -8128,7 +9876,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.213,
+    "harm": 0.367,
+    "plat": 0.00018,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8156,7 +9910,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.546,
+    "harm": 0.612,
+    "plat": 6e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8184,7 +9944,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.563,
+    "harm": 0.597,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8212,8 +9978,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
    "morceau": null,
-   "conditions": null
-  }
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.701,
+    "harm": 0.919,
+    "plat": 1e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/notifications/kalimba_deux_notes_01.wav",
@@ -8240,8 +10013,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:kalimba-two-notes",
    "morceau": null,
-   "conditions": null
-  }
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.748,
+    "harm": 0.854,
+    "plat": 1e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/notifications/tambour_langue_acier_01.wav",
@@ -8268,8 +10048,15 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:mystery-sting",
    "morceau": null,
-   "conditions": null
-  }
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.752,
+    "harm": 0.865,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur (ton électronique : une note et ses harmoniques, sans bruit)"
  },
  {
   "fichier": "tech/notifications/cloche_verre_01.wav",
@@ -8296,7 +10083,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:glass-bell-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.47,
+    "harm": 0.785,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8324,7 +10117,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:glass-bell-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.543,
+    "harm": 0.81,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8352,7 +10151,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:glass-bell-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.656,
+    "harm": 0.838,
+    "plat": 2e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8380,7 +10185,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:glass-bell-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.294,
+    "harm": 0.666,
+    "plat": 3e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8408,7 +10219,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:modern-ringtone-chirptone",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.416,
+    "harm": 0.647,
+    "plat": 0.00189,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8439,7 +10256,13 @@
     0.0,
     25.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.267,
+    "harm": 0.587,
+    "plat": 0.01456,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8470,7 +10293,13 @@
     60.0,
     80.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.199,
+    "harm": 0.571,
+    "plat": 0.01848,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8500,7 +10329,13 @@
     0.7,
     8.5
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.208,
+    "harm": 0.317,
+    "plat": 0.06802,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8530,7 +10365,13 @@
     1.0,
     9.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.193,
+    "harm": 0.288,
+    "plat": 0.08385,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8556,7 +10397,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:2654",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184",
+   "tonalite": {
+    "sin": 0.167,
+    "harm": 0.321,
+    "plat": 0.04068,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8583,7 +10430,13 @@
    "paliers_ecretage_source": 3,
    "cle_source": "bsb:1395",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.123,
+    "harm": 0.374,
+    "plat": 0.15286,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8614,7 +10467,13 @@
     0.0,
     12.0
    ],
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.376,
+    "harm": 0.64,
+    "plat": 0.00157,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8640,7 +10499,13 @@
    "paliers_ecretage_source": 5,
    "cle_source": "bsb:1397",
    "morceau": null,
-   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5",
+   "tonalite": {
+    "sin": 0.087,
+    "harm": 0.322,
+    "plat": 0.11709,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8671,7 +10536,13 @@
     0.0,
     10.0
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.272,
+    "harm": 0.566,
+    "plat": 0.00186,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8701,7 +10572,13 @@
     0.0,
     12.0
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.193,
+    "harm": 0.534,
+    "plat": 0.00894,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8730,7 +10607,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:machine-shutting-down",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.251,
+    "harm": 0.478,
+    "plat": 0.00128,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8761,7 +10644,13 @@
     9.0,
     16.23
    ],
-   "conditions": "Studio"
+   "conditions": "Studio",
+   "tonalite": {
+    "sin": 0.307,
+    "harm": 0.627,
+    "plat": 0.00011,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8788,7 +10677,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1092",
    "morceau": null,
-   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.111,
+    "harm": 0.231,
+    "plat": 0.04391,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8815,7 +10710,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1092",
    "morceau": null,
-   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.176,
+    "harm": 0.296,
+    "plat": 0.0228,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8842,7 +10743,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1092",
    "morceau": null,
-   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.172,
+    "harm": 0.255,
+    "plat": 0.0282,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8869,7 +10776,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:1092",
    "morceau": null,
-   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66",
+   "tonalite": {
+    "sin": 0.12,
+    "harm": 0.327,
+    "plat": 0.02113,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8898,7 +10811,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3061",
    "morceau": null,
-   "conditions": "Computer, Sound design"
+   "conditions": "Computer, Sound design",
+   "tonalite": {
+    "sin": 0.137,
+    "harm": 0.54,
+    "plat": 0.00012,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8927,7 +10846,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3062",
    "morceau": null,
-   "conditions": "Computer, Sound design"
+   "conditions": "Computer, Sound design",
+   "tonalite": {
+    "sin": 0.164,
+    "harm": 0.518,
+    "plat": 5e-05,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8956,7 +10881,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "bsb:3063",
    "morceau": null,
-   "conditions": "Computer, Sound design"
+   "conditions": "Computer, Sound design",
+   "tonalite": {
+    "sin": 0.097,
+    "harm": 0.325,
+    "plat": 0.00054,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -8983,7 +10914,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:toy-car-motor-loop",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.176,
+    "harm": 0.513,
+    "plat": 0.0031,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -9012,7 +10949,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:jet-engine-takeoff",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.097,
+    "harm": 0.481,
+    "plat": 0.00503,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -9041,7 +10984,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:space-ship-engine-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.449,
+    "harm": 0.629,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -9070,7 +11019,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:space-ship-engine-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.363,
+    "harm": 0.591,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -9099,7 +11054,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:space-ship-engine-sounds",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.336,
+    "harm": 0.587,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -9131,7 +11092,13 @@
     10.0,
     30.0
    ],
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.595,
+    "harm": 0.678,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -9162,8 +11129,15 @@
     30.0,
     50.0
    ],
-   "conditions": null
-  }
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.901,
+    "harm": 0.981,
+    "plat": 0.0,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
+  },
+  "a_eviter": "sonne comme un sinus pur"
  },
  {
   "fichier": "tech/machines/debranchement_prise_01.wav",
@@ -9190,7 +11164,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:sound-effects-pack",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.338,
+    "harm": 0.402,
+    "plat": 0.00743,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -9217,7 +11197,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:sound-effects-pack",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.474,
+    "harm": 0.53,
+    "plat": 0.00111,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -9244,7 +11230,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:sound-effects-pack",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.239,
+    "harm": 0.449,
+    "plat": 0.00165,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -9271,7 +11263,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:sound-effects-pack",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.713,
+    "harm": 0.798,
+    "plat": 0.00151,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  },
  {
@@ -9299,7 +11297,13 @@
    "paliers_ecretage_source": 0,
    "cle_source": "oga:sound-effects-pack",
    "morceau": null,
-   "conditions": null
+   "conditions": null,
+   "tonalite": {
+    "sin": 0.141,
+    "harm": 0.293,
+    "plat": 0.03208,
+    "methode": "tools/tonalite_sons.py (trame par trame, passe-haut 100 Hz)"
+   }
   }
  }
 ]

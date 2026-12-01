@@ -196,7 +196,14 @@ def _light_points(dst, cam, sh, fr, Mx, gk, faces, air, a):
         R = co.get('r', 4.0) * zk
         c = _col(co.get('color'), hexc('#ff2a1a'))
         hot = _col(co.get('hot'), hexc('#ffe0d0'))
-        if co.get('spill', 0.35) > 0:   # la lumière déborde un peu sur les plaques du torse (masquée par le sprite)
+        dk = co.get('dark', 0.0)
+        if dk > 0.01:                   # noyau ÉTEINT : l'emblème du torse s'assombrit (gris froid, sans lueur)
+            m, x0, y0 = sprite_mask(fr.rgba, Mx)
+            if m is not None:
+                yy, xx = np.ogrid[y0:y0 + m.shape[0], x0:x0 + m.shape[1]]
+                fall = np.clip(1.25 - np.hypot(xx - x, yy - y) / (R * 1.9), 0, 1) ** 1.5
+                gfx.blend_mask(dst, (m * np.clip(fall, 0, 1)).astype(np.uint8), (38, 30, 30), x0, y0, min(1.0, dk))
+        if co.get('spill', 0.35) > 0 and amt > 0.004:   # la lumière déborde un peu sur les plaques du torse (masquée par le sprite)
             m, x0, y0 = sprite_mask(fr.rgba, Mx)
             if m is not None:
                 yy, xx = np.ogrid[y0:y0 + m.shape[0], x0:x0 + m.shape[1]]
@@ -218,7 +225,31 @@ def _light_points(dst, cam, sh, fr, Mx, gk, faces, air, a):
                 glow(dst, x, y, R * 14 * ey['streak'], R * 0.5, color=c, gain=0.8 * amt, p=1.5)
 
 
-def draw_actor(dst, cam, a, force_sil=None):
+def depth_cam(cam, d, bg=None):
+    """PROFONDEUR d'un perso (ou d'un effet) : caméra équivalente pour un objet posé à la profondeur d (unités monde,
+    + = plus loin, - = plus près de la caméra), même projection que le décor peint (distance qui dépend du zoom des décors
+    « école » : decor_ecole.distance ; 300 sinon). Sa ligne de sol monte vers l'horizon et il rapetisse avec la distance.
+    -> (Cam, sigma du flou de profondeur en px écran)"""
+    if not d: return cam, 0.0
+    bg = bg or {}
+    var = str(bg.get('variant', ''))
+    vue = var.split('.')[1] if (bg.get('kind', 'world') == 'world' and var.startswith('ecole.') and len(var.split('.')) > 1) else None
+    if vue:
+        from . import decor_ecole
+        Dd = decor_ecole.distance(vue, cam.z)
+    else:
+        Dd = 300.0
+    d = max(float(d), -0.85 * Dd)
+    s = cam.z * Dd / (Dd + d)
+    if vue:
+        sig = decor_ecole.coc(vue, cam.z, d, bg.get('dof'))
+    else:
+        sig = min(22.0, (0.85 * cam.z + 2.2) * abs(d) / max(1.0, Dd + d))
+    cy2 = cam.hc + (cam.cy - cam.hc) * cam.z / s
+    return Cam(cam.cx, cy2, s, cam.roll, cam.hc, cam.shx, cam.shy), sig
+
+
+def draw_actor(dst, cam, a, force_sil=None, soft=0.0):
     sh = sheet(a['sheet'])
     skin = a.get('skin')
     rim = a.get('rim') if force_sil is None else None
@@ -228,7 +259,8 @@ def draw_actor(dst, cam, a, force_sil=None):
         lt = rim.get('light')
         li = None if lt is None else (round(lt[0] * face, 2), round(-lt[1], 2))     # lumière dans le repère de l'image
         col = _col(rim.get('color'), (255, 230, 205))
-        fr = sh.frame_rim(a['gk'], a.get('faces'), a.get('air', False), skin, ((col[2], col[1], col[0]), rim.get('amt', 0.85), int(rim.get('width', 1)), li))
+        fr = sh.frame_rim(a['gk'], a.get('faces'), a.get('air', False), skin, ((col[2], col[1], col[0]), rim.get('amt', 0.85), int(rim.get('width', 1)), li,
+                                                                              bool(rim.get('keep_outline', False))))
     if sh.scale != 1.0:
         a = dict(a); a['sx'] = a.get('sx', 1.0) * sh.scale; a['sy'] = a.get('sy', 1.0) * sh.scale
     sil = force_sil if force_sil is not None else a.get('sil')
@@ -246,18 +278,22 @@ def draw_actor(dst, cam, a, force_sil=None):
         ol = gfx.tint_sprite(fr.rgba, alpha=a.get('alpha', 1.0) * a['outline'], sil=(14, 8, 18))
         for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
             gfx.warp_pm(dst, ol, Mx @ np.array([[1, 0, ox], [0, 1, oy], [0, 0, 1.0]]))
-    gfx.warp_pm(dst, pm, Mx, blur=b)
+    gfx.warp_pm(dst, pm, Mx, blur=b, soft=soft if soft > 0.6 else 0.0)
     if force_sil is None and (a.get('core') or a.get('eyes')):
         _light_points(dst, cam, sh, fr, Mx, a['gk'], a.get('faces'), a.get('air', False), a)
 
 
 def draw_shadow(dst, cam, a, floor_y=0.0):
-    if not a.get('shadow', True) or a.get('alpha', 1.0) < 0.3: return
+    """ombre ovale au sol sous le perso (plus petite et plus pâle quand il est en l'air). a['shadow'] : True (défaut),
+    False, ou dict(flat=0.2 (hauteur/largeur de l'ellipse : 0,5-0,7 en plongée, vue d'en haut), amt=1.0 (opacité x))"""
+    sho = a.get('shadow', True)
+    if not sho or a.get('alpha', 1.0) < 0.3: return
+    sho = sho if isinstance(sho, dict) else {}
     alt = max(0.0, a['y'] - floor_y)
     k = 1.0 / (1.0 + alt / 60.0)
     rx = a.get('shw', 11.0) * (0.55 + 0.45 * k) * cam.z
     if rx < 2: return
-    ry = max(1.5, rx * 0.2)
+    ry = max(1.5, rx * sho.get('flat', 0.2))
     x, y = cam.w2s(a['x'], floor_y)
     pad = int(rx) + 6
     x0, y0 = int(x) - pad, int(y) - int(ry) - 6
@@ -266,7 +302,7 @@ def draw_shadow(dst, cam, a, floor_y=0.0):
     m = np.zeros((h, w), np.uint8)
     cv2.ellipse(m, (int((x - x0) * 16), int((y - y0) * 16)), (int(rx * 16), int(ry * 16)), -cam.roll, 0, 360, 255, -1, cv2.LINE_AA, 4)
     m = cv2.GaussianBlur(m, (0, 0), max(1.0, cam.z * 0.25))
-    gfx.blend_mask(dst, m, (20, 30, 12), x0, y0, 0.42 * (0.35 + 0.65 * k) * a.get('alpha', 1.0))
+    gfx.blend_mask(dst, m, (20, 30, 12), x0, y0, min(1.0, 0.42 * (0.35 + 0.65 * k) * a.get('alpha', 1.0) * sho.get('amt', 1.0)))
 
 
 # ------------------------------------------------------------------ post
@@ -309,10 +345,44 @@ def chroma(dst, px=4):
     dst[:] = cv2.merge([b, g, r])
 
 
+_CURVES = {}
+
+
+def _curve_lut(k, pivot=0.5):
+    """courbe en S (contraste doux sans écraser les extrêmes) : k 0..1, pivot = gris moyen conservé"""
+    key = (round(k, 3), round(pivot, 3))
+    lut = _CURVES.get(key)
+    if lut is None:
+        t = np.arange(256, dtype=np.float32) / 255.0
+        lo = np.clip(t / max(1e-3, pivot), 0, 1); hi = np.clip((t - pivot) / max(1e-3, 1 - pivot), 0, 1)
+        s_lo = pivot * (lo * lo * (3 - 2 * lo)); s_hi = pivot + (1 - pivot) * (hi * hi * (3 - 2 * hi))
+        sm = np.where(t < pivot, s_lo, s_hi)
+        lut = np.clip((t + k * (sm - t)) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+        _CURVES[key] = lut
+    return lut
+
+
 def grade(dst, g):
-    """g: dict(mul=(b,g,r), sat=float, con=float, lift=(b,g,r))"""
+    """g: dict(mul=(b,g,r), sat=float, con=float, lift=(b,g,r),
+               curve=0..1 (courbe en S), pivot=0.5, shadows=(b,g,r) (teinte ajoutée aux ombres, ex. violet),
+               highlights=(b,g,r) (teinte ajoutée aux hautes lumières, ex. or), floor=(y0, amt, (b,g,r)) (dégradé sombre du bas
+               de l'image : y0 fraction de H où il commence, amt opacité au bas))"""
     if not g: return
     f = dst
+    fl = g.get('floor')
+    if fl:
+        y0 = int(H * fl[0]); amt = fl[1]; col = fl[2] if len(fl) > 2 else (40, 12, 26)
+        if y0 < H and amt > 0.003:
+            ramp = (np.linspace(0, 1, H - y0, dtype=np.float32) ** 1.4 * amt)[:, None, None]
+            seg = f[y0:].astype(np.float32)
+            f[y0:] = (seg * (1 - ramp) + np.asarray(col, np.float32) * ramp + 0.5).astype(np.uint8)
+    sh_, hl_ = g.get('shadows'), g.get('highlights')
+    if sh_ is not None or hl_ is not None:
+        lum = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0
+        acc = f.astype(np.float32)
+        if sh_ is not None: acc += ((1 - lum) ** 2)[..., None] * np.asarray(sh_, np.float32)
+        if hl_ is not None: acc += (lum ** 2)[..., None] * np.asarray(hl_, np.float32)
+        f[:] = np.clip(acc + 0.5, 0, 255).astype(np.uint8)
     sat = g.get('sat', 1.0)
     if abs(sat - 1.0) > 0.01:
         gray = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
@@ -324,6 +394,8 @@ def grade(dst, g):
         chans = cv2.split(f)
         out = [cv2.convertScaleAbs(chans[c], alpha=mul[c] * con, beta=lift[c] - (con - 1) * 110 * mul[c]) for c in range(3)]
         f = cv2.merge(out)
+    if g.get('curve', 0.0) > 0.003:
+        f = cv2.LUT(f, _curve_lut(g['curve'], g.get('pivot', 0.5)))
     dst[:] = f
 
 
@@ -360,28 +432,34 @@ def render_view(dl, view=None):
     if dim > 0.004 and not imp:
         tint = bg.get('dim_color', (0, 0, 0))
         cv2.addWeighted(frame, 1 - dim, np.full_like(frame, tint), dim, 0, dst=frame)
+    if bg.get('grade') and not imp:          # étalonnage du DÉCOR seul (les persos, dessinés après, n'y passent pas)
+        grade(frame, bg['grade'])
     fxs = dl.get('fx', ())
     acts = dl.get('actors', ())
     only = view.get('only') if view else None
     if only is not None:          # case d'écran partagé : seulement ses persos et les effets qui leur sont attachés
         acts = [a for a in acts if a.get('name') in only]
         fxs = [e for e in fxs if len(e) < 7 or e[6] is None or e[6] in only]
+    dcams = [depth_cam(cam, a.get('d', 0.0), bg) for a in acts]          # profondeur propre à chaque perso
+
+    def fcam(p):
+        return depth_cam(cam, p['d'], bg)[0] if p.get('d') else cam
     if kind == 'world' and not imp:
-        for a in acts: draw_shadow(frame, cam, a)
+        for a, (ca, _) in zip(acts, dcams): draw_shadow(frame, ca, a)
     if not imp:
         for e in fxs:
-            if e[5] == 'under': FX[e[0]](frame, cam, e[1], e[2], e[3], e[4])
+            if e[5] == 'under': FX[e[0]](frame, fcam(e[4]), e[1], e[2], e[3], e[4])
     else:
         for e in imp.get('under', ()):
-            FX[e[0]](frame, cam, e[1], e[2], e[3], e[4])
-    for a in acts:
-        draw_actor(frame, cam, a, force_sil=(hexc(imp['fg']) if imp and imp.get('fg') else None))
+            FX[e[0]](frame, fcam(e[4]), e[1], e[2], e[3], e[4])
+    for a, (ca, sg) in zip(acts, dcams):
+        draw_actor(frame, ca, a, force_sil=(hexc(imp['fg']) if imp and imp.get('fg') else None), soft=0.0 if imp else sg)
     if imp:
         for e in imp.get('over', ()):
-            FX[e[0]](frame, cam, e[1], e[2], e[3], e[4])
+            FX[e[0]](frame, fcam(e[4]), e[1], e[2], e[3], e[4])
     else:
         for e in fxs:
-            if e[5] == 'over': FX[e[0]](frame, cam, e[1], e[2], e[3], e[4])
+            if e[5] == 'over': FX[e[0]](frame, fcam(e[4]), e[1], e[2], e[3], e[4])
     return frame, cam
 
 

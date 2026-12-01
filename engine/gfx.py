@@ -145,9 +145,10 @@ def affine(sx=1.0, sy=1.0, rot=0.0, tx=0.0, ty=0.0):
     return np.array([[c * sx, s * sy, tx], [-s * sx, c * sy, ty], [0, 0, 1]], np.float64)
 
 
-def warp_pm(dst, pm, M, blur=None, opacity=1.0, k=None):
+def warp_pm(dst, pm, M, blur=None, opacity=1.0, k=None, soft=0.0):
     """draw premultiplied uint8 BGRA 'pm' with 3x3 matrix M mapping sprite EDGE coords (pixel i spans [i,i+1]) to screen EDGE coords.
-    blur=(bx,by) screen px motion blur. Integer pre-upscale keeps pixels crisp."""
+    blur=(bx,by) screen px motion blur. Integer pre-upscale keeps pixels crisp.
+    soft = flou gaussien (sigma, px écran) appliqué après la transformation : flou de profondeur d'un perso loin/près."""
     h, w = pm.shape[:2]
     if h == 0 or w == 0: return
     sc = math.sqrt(abs(M[0, 0] * M[1, 1] - M[0, 1] * M[1, 0]))
@@ -163,13 +164,15 @@ def warp_pm(dst, pm, M, blur=None, opacity=1.0, k=None):
         L = math.hypot(blur[0], blur[1])
     if L < 2.5:
         p = Mi @ cor
-        x0 = int(math.floor(p[0].min())) - 1; y0 = int(math.floor(p[1].min())) - 1
-        x1 = int(math.ceil(p[0].max())) + 2; y1 = int(math.ceil(p[1].max())) + 2
+        sp = int(soft * 3) + 1 if soft > 0.4 else 0
+        x0 = int(math.floor(p[0].min())) - 1 - sp; y0 = int(math.floor(p[1].min())) - 1 - sp
+        x1 = int(math.ceil(p[0].max())) + 2 + sp; y1 = int(math.ceil(p[1].max())) + 2 + sp
         c = clip_roi(x0, y0, x1 - x0, y1 - y0, dst.shape[1], dst.shape[0])
         if c is None: return
         cx0, cy0, cx1, cy1 = c
         Mr = np.array([[1, 0, -cx0], [0, 1, -cy0], [0, 0, 1.0]]) @ Mi
         out = cv2.warpAffine(src, Mr[:2], (cx1 - cx0, cy1 - cy0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        if sp: out = cv2.GaussianBlur(out, (0, 0), soft)
         over_pm(dst, out, cx0, cy0, opacity)
         return
     # motion blur: rotate so that motion is horizontal, box blur, rotate back

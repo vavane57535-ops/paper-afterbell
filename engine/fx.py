@@ -411,7 +411,8 @@ def flash(dst, cam, age, dur, seed, p):
 def shade(dst, cam, age, dur, seed, p):
     """dégradé sombre plein écran (sans bord : ce n'est pas une boîte) qui assombrit une bande de l'image, pour qu'un texte clair
     reste lisible sur un fond clair. p: y0, y1 (fractions de H : de transparent à y0 jusqu'à amt à y1), amt (0..1),
-    color (BGR, défaut violet très sombre), fadein, fadeout (images)"""
+    color (BGR, défaut violet très sombre), fadein, fadeout (images) ; x0, x1, soft (fractions de W) : limite l'effet à une
+    fenêtre horizontale à bords doux. Dans la couche 'under', il ne touche QUE le décor (les persos sont dessinés après)."""
     amt = p.get('amt', 0.45)
     if 'fadein' in p: amt *= min(1.0, (age + 1) / max(1, p['fadein']))
     if 'fadeout' in p and age >= dur - p['fadeout']: amt *= max(0.0, (dur - age) / max(1, p['fadeout']))
@@ -423,6 +424,17 @@ def shade(dst, cam, age, dur, seed, p):
     if y1 < y0: u = u[::-1]
     w = (u * u * (3 - 2 * u)) * amt                                   # smoothstep : aucun bord visible
     col = np.array(p.get('color', (16, 4, 10)), np.float32)
+    if 'x0' in p or 'x1' in p:          # fenêtre horizontale à bords doux (lueur limitée au bloc d'un sous-titre)
+        xs = np.arange(W, dtype=np.float32) / W
+        sf = max(1e-3, p.get('soft', 0.06))
+        hx = np.clip((xs - (p.get('x0', 0.0) - sf)) / sf, 0, 1) * np.clip(((p.get('x1', 1.0) + sf) - xs) / sf, 0, 1)
+        hx = hx * hx * (3 - 2 * hx)
+        bot = b if (b >= H or y1 <= y0) else H
+        wy = np.concatenate([w, np.full(bot - b, amt, np.float32)]) if bot > b else w
+        ww = (wy[:, None] * hx[None, :])[..., None]
+        band = dst[a:bot].astype(np.float32)
+        dst[a:bot] = np.clip(band * (1 - ww) + col[None, None, :] * ww, 0, 255).astype(np.uint8)
+        return
     band = dst[a:b].astype(np.float32)
     band = band * (1 - w[:, None, None]) + col[None, None, :] * w[:, None, None]
     if b < H and y1 > y0:                                             # sous la bande : assombri au maximum
@@ -677,3 +689,131 @@ def thruster(dst, cam, age, dur, seed, p):
         g = p.get('glow', 1.0) * min(1.0, pw)
         glow(dst, sx_, sy_, size_px * 1.3, color=hexc('#ff9a28'), gain=0.55 * g)
         glow(dst, sx_, sy_, size_px * 0.45, color=hexc('#fff2c0'), gain=0.8 * g)
+
+
+# ------------------------------------------------------------------ lance d'énergie en PIXEL ART
+SPEAR_PX = {   # RGB : contour, bord vif, bord sombre, cœur, veine, éclat chaud, crépitement, halo (BGR pour la lueur)
+    'chaos': ((30, 0, 8), (255, 40, 26), (176, 0, 18), (12, 0, 14), (122, 0, 22), (255, 228, 216), (255, 150, 120), hexc('#c00818')),
+    'blue': ((0, 10, 40), (80, 170, 255), (20, 70, 190), (0, 8, 30), (20, 60, 140), (230, 246, 255), (160, 210, 255), hexc('#1048d0')),
+}
+
+
+def _spear_profile(u):
+    """demi-largeur relative (0..1) le long de la lance : u = 0 talon -> 1 pointe (hampe fine, fer en losange, pointe nette)"""
+    if u < 0.10: return 0.42
+    if u < 0.58: return 0.30 + 0.12 * (u - 0.10) / 0.48
+    if u < 0.74: return 0.42 + 0.58 * (u - 0.58) / 0.16
+    return max(0.0, 1.0 - (u - 0.74) / 0.26) ** 0.85
+
+
+@fx('spear_px')
+def spear_px(dst, cam, age, dur, seed, p):
+    """LANCE D'ÉNERGIE en PIXEL ART (copie de la lance du chaos d'Ashura) : dessinée à la résolution d'une planche
+    (`px` = taille d'un pixel en unités monde, 2/3 = pixel de Metallix) puis agrandie au plus proche voisin comme les
+    sprites : contour sombre, bord rouge vif, cœur noir parcouru d'une veine qui ondule, éclats blancs qui scintillent,
+    étincelles en pixels qui tombent. Elle SORT de la paume : le talon est en (x, y) et elle s'allonge vers la pointe.
+    p: x, y (talon, monde), ang (deg, y vers le haut ; 90 = vers le haut), ang_to + turn=(t0, t1) (elle pivote pour viser),
+       len (unités monde, défaut 28), w (demi-largeur max, défaut 1.7), px (défaut 2/3), form (images de formation, 16),
+       palm=(x, y) (lueur dans la main), scheme 'chaos' | 'blue', fadeout (images), dissolve=(t0, n) (elle se défait en
+       pixels à partir de l'âge t0 en n images), glow (0..1, lueur autour, défaut 0.5)"""
+    out_c, edge_c, edge2_c, core_c, vein_c, hot_c, fl_c, halo = SPEAR_PX.get(p.get('scheme', 'chaos'), SPEAR_PX['chaos'])
+    form = p.get('form', 16)
+    L0, w0, px = p.get('len', 28.0), p.get('w', 1.7), p.get('px', 2.0 / 3.0)
+    ang = p.get('ang', 90.0)
+    if 'ang_to' in p:
+        t0, t1 = p.get('turn', (form, form + 8))
+        if age > t0: ang = ang + (p['ang_to'] - ang) * ease(min(1.0, (age - t0) / max(1, t1 - t0)), 'io')
+    fade = 1.0
+    if 'fadeout' in p and age >= dur - p['fadeout']: fade = max(0.0, (dur - age) / max(1, p['fadeout']))
+    keep = 1.0
+    if 'dissolve' in p:
+        dt0, dn = p['dissolve']
+        if age >= dt0: keep = max(0.0, 1.0 - (age - dt0 + 1) / max(1, dn))
+    if fade * keep <= 0.01: return
+    r = rng(seed * 13 + age * 7)
+    grow = ease(min(1.0, max(0.0, (age - form * 0.25) / max(1.0, form * 0.75))), 'out')
+    a = math.radians(ang)
+    dx, dy = math.cos(a), math.sin(a); nx, ny = -dy, dx
+    hx, hy = p['x'], p['y']
+    zpx = px * cam.z                                     # taille d'un pixel de la lance à l'écran
+    # lueur de la paume (lumière, pas de dessin)
+    if 'palm' in p:
+        sx_, sy_ = cam.w2s(*p['palm'])
+        g = (0.45 + 0.55 * min(1.0, age / max(1, form * 0.5))) * fade * keep
+        glow(dst, sx_, sy_, zpx * 9, color=halo, gain=0.55 * g)
+        glow(dst, sx_, sy_, zpx * 3, color=(hot_c[2], hot_c[1], hot_c[0]), gain=0.45 * g)
+    # formation : des pixels d'énergie convergent vers la main (carrés nets, pas de traits lisses)
+    if age < form:
+        u = min(1.0, age / max(1, form * 0.85))
+        rr = rng(seed + 5)
+        for i in range(16):
+            aa = rr.random() * 2 * math.pi; R0 = L0 * (0.25 + 0.5 * rr.random())
+            dd = R0 * (1 - u) ** 1.4 + 1.0
+            wx, wy = hx + dx * L0 * 0.3 * grow + math.cos(aa) * dd, hy + dy * L0 * 0.3 * grow + math.sin(aa) * dd
+            sx_, sy_ = cam.w2s(wx, wy)
+            s2 = max(1, int(zpx * (0.6 + 0.6 * rr.random())))
+            col = edge_c if i % 3 else hot_c
+            cv2.rectangle(dst, (int(sx_ - s2 / 2), int(sy_ - s2 / 2)), (int(sx_ + s2 / 2), int(sy_ + s2 / 2)), (col[2], col[1], col[0]), -1)
+    if grow <= 0.02: return
+    N = max(4, int(round(L0 / px)))
+    Hh = max(2, int(math.ceil(w0 / px)) + 1)
+    G = 2 * Hh + 1
+    n_on = max(2, int(round(N * grow)))                  # elle s'allonge depuis le talon
+    img = np.zeros((G, N, 4), np.uint8)
+    hw = np.array([_spear_profile(i / max(1, N - 1)) * w0 / px for i in range(N)], np.float32)
+    ph = age * 0.7 + seed * 0.3
+    for i in range(n_on):
+        h = hw[i] * (0.85 + 0.15 * grow)
+        hp = int(round(h))
+        if hp <= 0 and i < N - 1: hp = 1
+        vein = int(round(math.sin(i * 0.55 - ph) * max(0.0, hp - 1.5) * 0.6))
+        for j in range(-hp - 1, hp + 2):
+            rrow = Hh - j
+            if rrow < 0 or rrow >= G: continue
+            aj = abs(j)
+            if aj == hp + 1 or (i == n_on - 1 and aj <= hp + 1) or i == 0:
+                c = out_c                                           # contour sombre (comme les sprites)
+            elif aj == hp:
+                c = edge_c if (i + age // 2) % 5 else edge2_c       # bord rouge vif
+                if r.random() < 0.18: c = fl_c                      # crépitement du bord
+            elif aj == hp - 1 and hp >= 3:
+                c = edge2_c
+            else:
+                c = vein_c if j == vein else core_c                 # cœur noir + veine qui ondule
+                if i > N * 0.8 and aj == 0: c = hot_c               # la pointe brûle blanc
+            img[rrow, i, :3] = c; img[rrow, i, 3] = 255
+    # éclats blancs qui scintillent sur le fer
+    for _ in range(3):
+        i = int(r.integers(int(N * 0.45), max(int(N * 0.45) + 1, n_on)))
+        hp = int(round(hw[min(i, N - 1)]))
+        if hp >= 2:
+            j = int(r.integers(-hp + 1, hp))
+            img[Hh - j, i, :3] = hot_c; img[Hh - j, i, 3] = 255
+    if keep < 1.0:                                                  # elle se défait pixel par pixel
+        m = rng(seed + 77).random((G, N)) > keep
+        img[m] = 0
+    A = np.array([[px * dx, -px * nx, hx + (Hh + 0.5) * px * nx], [px * dy, -px * ny, hy + (Hh + 0.5) * px * ny], [0, 0, 1.0]])
+    M = cam.M @ A
+    # halo rouge doux le long de la lance (lumière), sous les pixels
+    gl = p.get('glow', 0.5) * fade * keep
+    if gl > 0.01:
+        for k in range(6):
+            uu = (k + 0.5) / 6 * grow
+            sx_, sy_ = cam.w2s(hx + dx * L0 * uu, hy + dy * L0 * uu)
+            glow(dst, sx_, sy_, zpx * (5.5 + 3 * math.sin(age * 0.9 + k)), color=halo, gain=0.32 * gl)
+    warp_pm(dst, tint_sprite(img, alpha=fade), M)
+    # étincelles en pixels qui tombent du fer
+    rs = rng(seed + 3)
+    for i in range(10):
+        born = int(rs.integers(0, 12)); life = 7 + int(rs.integers(0, 6))
+        t = (age + born) % (life + 6)
+        if t >= life or age < form * 0.6: continue
+        uu = 0.35 + 0.6 * rs.random()
+        side = 1 if rs.random() < 0.5 else -1
+        bx_ = hx + dx * L0 * uu * grow + nx * w0 * side; by_ = hy + dy * L0 * uu * grow + ny * w0 * side
+        vx_, vy_ = nx * side * 0.35 + (rs.random() - 0.5) * 0.3, ny * side * 0.35 + 0.25
+        wx_, wy_ = bx_ + vx_ * t, by_ + vy_ * t - 0.06 * t * t
+        sx_, sy_ = cam.w2s(wx_, wy_)
+        s2 = max(1, int(zpx))
+        col = hot_c if t < 3 else (edge_c if t < life - 2 else edge2_c)
+        cv2.rectangle(dst, (int(sx_), int(sy_)), (int(sx_) + s2, int(sy_) + s2), (col[2], col[1], col[0]), -1)

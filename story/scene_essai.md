@@ -19,6 +19,30 @@ La scène est en fabrication : numérotation et durées des plans inchangées, s
    pousse, c'est `recule_en_fente` en image fixe que le moteur fait glisser (jamais une autre pose « tombée »).
 7. **En-tête** : l'extrait est bien la fin de la scène 6, donc ≈ 8:05 → 9:00 dans le film (et non 7:35 → 8:31).
 
+### Corrections du tour 2b (image)
+
+Numérotation, durées des plans, impacts et répliques inchangés (calage musical identique) ; ce qui change à l'image :
+
+1. **Géographie** : Erzo est DEVANT et à DROITE d'Evan dès le plan 1 (Erzo x -72, d 0 ; Evan x -125, d 80) : sa course
+   (plan 5) ne croise plus personne. Luna est plus au fond (x -15, d 160), entre Erzo et Metallix, jamais cachée.
+2. **Plan 9** : 9a est filmé **en plongée depuis la tour** (le décor du plan 21) : la trajectoire d'Erzo passe loin devant
+   Evan, qui se baisse quand il passe puis se tourne vers lui ; Erzo retombe assis 5 images avant le pilier, les étoiles
+   n'arrivent qu'au choc ; 9b est un PM de la cour (autre axe) : le pilier plie, Evan au fond le désigne (`choque` en miroir).
+3. **Plan 13** : le tacle part de 22 unités (Metallix repoussé par le 1er coup, Evan retombe un peu en arrière) et touche le
+   tibia pour la première fois à l'image d'impact ; le nuage s'éteint ; 3e coup = `r13_22` (le pied monte jusqu'au visage)
+   sur un Metallix **redressé bras le long du corps** (en garde `r4_6`, ses poings levés devant le visage prendraient le coup) ;
+   TGP cadré sur le point de contact, image blanche APRÈS l'image de contact.
+4. **Plan 14** : Metallix ne patine plus (changement de pose `garde`, 2 unités, poussière) ; respiration vivante.
+5. **Plan 20** : toute la bande reste dans la cour ; Evan est repoussé à chaque coup ; après le dernier direct, Metallix
+   **s'élève en vol stationnaire** (pas de garde au sol ni de décollage) et le plan 21 reprend de la même hauteur.
+6. **Plan 23** : 12 images sur la fenêtre et « #général », puis **GP d'Ink** au départ de la réplique.
+7. **Plans 24-25** : Evan reste sur SA planche (`evan` `accroupi` r0_21, « tête vers le sol ») au lieu de evan_alt
+   `un_genou_a_terre` (autre dessin, et r51_12 regarde à GAUCHE : il tournait le dos à Metallix ; catalogue corrigé) ;
+   25b = vrai GP de la main ; 25b2 = PM à deux, il pointe la lance sur Evan ; 25c-25d = un seul plan par-dessus l'épaule
+   d'Evan : la lance reste **dans sa main** pendant la ruée et grandit avec lui (plus de lance qui se dissout).
+8. **Image** : plus aucun voile clair par-dessus les persos (lueurs limitées au décor, sous le texte) ; contour noir gardé
+   en gros plan ; étalonnage plus sombre et plus saturé ; tremblements qui alternent vraiment.
+
 À noter (pas une correction) : le catalogue de Darky existe maintenant ; pour le plan 16, `crie_poings_leves` ou
 `secoue_le_poing` (joué une seule fois) conviennent.
 

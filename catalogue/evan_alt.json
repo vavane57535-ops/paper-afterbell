@@ -497,7 +497,7 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 8,
-   "description": "Un genou à terre tête basse (r51_12), se redresse en se tenant le bras (r51_13) puis debout (r51_14).",
+   "description": "Un genou à terre tête basse (r51_12), se redresse en se tenant le bras (r51_13) puis debout (r51_14). ATTENTION : r51_12 regarde à GAUCHE alors que r51_13 et r51_14 regardent à DROITE (l'animation change de sens en cours de route) : ne pas l'enchaîner telle quelle ; utiliser r51_13-r51_14 seules, ou r51_12 en miroir.",
    "usage": "se relever après être tombé / après un coup.",
    "interdit": "pas pour s'accroupir volontairement."
   }
@@ -650,9 +650,9 @@
   {
    "nom": "un_genou_a_terre",
    "image": "r51_12",
-   "regarde": "D",
+   "regarde": "G",
    "ancre": "pieds",
-   "description": "Un genou à terre, tête basse.",
+   "description": "Un genou à terre, tête basse. ATTENTION : regarde à GAUCHE sur la planche (museau et œil à gauche, piquants vers la droite ; vérifié au pixel), contrairement à r51_13 et r51_14.",
    "usage": "état : à bout de forces, va se relever."
   },
   {

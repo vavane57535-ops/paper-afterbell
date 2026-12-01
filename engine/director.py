@@ -52,6 +52,8 @@ class Actor:
         self.rot = 0.0; self.sx = 1.0; self.sy = 1.0; self.alpha = 1.0; self.white = 0.0
         self.mul = None; self.sil = None; self.add = None; self.skin = None; self.outline = 0.0
         self.visible = True; self.z = 0; self.shadow = True; self.mid = mid
+        self.d = 0.0                 # PROFONDEUR (unités monde, + = plus loin de la caméra, - = plus près) : ligne de sol,
+                                     # échelle, flou et ordre d'affichage propres au perso (render.depth_cam)
         self.frames = None; self.t = 0.0; self.fps = 10.0; self.loop = 'loop'; self.rate = 1.0
         self.air = False; self.faces = None; self.anim = None
         self.gk = None
@@ -163,6 +165,9 @@ class Actor:
         if self.skin: e['skin'] = self.skin
         if self.outline: e['outline'] = self.outline
         if not self.shadow: e['shadow'] = False
+        elif isinstance(self.shadow, dict): e['shadow'] = dict(self.shadow)     # ombre réglée : dict(flat=, amt=)
+        if self.d: e['d'] = float(self.d)
+        if getattr(self, 'persp', False): e['persp'] = True                # grandit en fonçant vers la caméra : hors garde-fou d'échelle
         e['shw'] = self.sh.stand_w * 0.48
         if self.rim: e['rim'] = dict(self.rim)
         if self.core and self.core.get('amt', 0) > 0.004: e['core'] = dict(self.core)
@@ -186,6 +191,7 @@ class Actor:
                 gs.append(g)
             if gs: e['ghosts'] = gs
         st = dict(gk=self.gk, faces=self.faces, air=self.air, x=self.x, y=self.y, face=self.face)
+        if self.d: st['d'] = float(self.d)
         if self.rot: st['rot'] = self.rot; st['pivot'] = e['pivot']
         if self.sx != 1.0: st['sx'] = self.sx
         if self.sy != 1.0: st['sy'] = self.sy
@@ -208,6 +214,8 @@ class CamCtl:
         self.cut_now = True
         self.pcx, self.pcy = self.cx, self.cy
         self.zeff = self.z; self.shx = self.shy = 0.0; self.roll_eff = 0.0
+        self.jx = self.jy = 0.0      # caméra « à l'épaule » : décalage écran (px) ajouté à chaque image (cx/cy/follow intacts)
+        self.alt = True              # tremblement ALTERNÉ : le signe horizontal change à chaque image (recette MunkyBoi)
 
     def cyg(self, z):
         return 0.19 * H / z
@@ -297,10 +305,23 @@ class CamCtl:
         for s in self.shakes:
             a = s[0] * (1 - s[2] / s[1]) ** 1.3
             ang = rs.random() * 2 * math.pi
-            sx += math.cos(ang) * a; sy += math.sin(ang) * a * 0.8
+            if self.alt:             # gauche / droite une image sur deux (le tremblement « claque », il ne dérive pas)
+                # signe de l'image n du tremblement (n = s[2]) : (-1)^n. (Avant : (D.f + n) % 2, dont la parité ne change
+                # jamais puisque D.f et n avancent ensemble -> le signe restait figé et l'image glissait d'un seul côté.)
+                n = s[2]
+                sg = 1.0 if n % 2 == 0 else -1.0
+                k = 0.8 + 0.2 * abs(math.cos(ang))
+                if self.D.freeze > 0:    # arrêt sur image : tremblement en DIAGONALE, vertical ≈ 2 x horizontal, signes opposés (ref §5)
+                    sx += sg * k * a * 0.55
+                    sy -= sg * k * a * 0.9
+                else:                    # sinon : horizontal alterné, vertical qui change toutes les 2 images (carré en 4 images)
+                    sx += sg * k * a
+                    sy += (1.0 if (n // 2) % 2 == 0 else -1.0) * k * a * 0.6
+            else:
+                sx += math.cos(ang) * a; sy += math.sin(ang) * a * 0.8
             s[2] += 1
         self.shakes = [s for s in self.shakes if s[2] < s[1]]
-        self.shx, self.shy = sx, sy
+        self.shx, self.shy = sx + self.jx, sy + self.jy
 
     def tup(self):
         return (self.cx, self.cy, self.zeff, self.roll_eff, self.hc, self.shx, self.shy)
@@ -566,7 +587,8 @@ class Director:
             if not cam.cut_now:
                 bl = abs(cam.cx - cam.pcx) * cam.zeff * 0.6
                 if bl > 14: bg['blur_x'] = min(140.0, bl)
-        acts = [a.snap(self) for a in sorted([a for a in self.actors if a.visible], key=lambda a: a.z)]
+        # ordre d'affichage : du plus loin au plus près (profondeur d), puis a.z à profondeur égale
+        acts = [a.snap(self) for a in sorted([a for a in self.actors if a.visible], key=lambda a: (-a.d, a.z))]
         for a in self.actors:
             if not a.visible: a.px, a.py = a.x, a.y
         fxl = []
@@ -607,6 +629,7 @@ class Director:
                 else:
                     p['x'] = at.x + e['off'][0] * at.face; p['y'] = at.y + e['off'][1]
                     if 'face' in e['p'] and e['p']['face'] == 'auto': p['face'] = at.face
+                if at.d and 'd' not in e['p']: p['d'] = float(at.d)          # l'effet suit la profondeur du perso
             fxl.append((e['kind'], age, e['dur'], e['seed'], p, e['layer'], at.name if at is not None else None))
         self.fxs = keep
         uil = []
@@ -700,7 +723,7 @@ class Director:
         from .sprites import sheet as _sheet
         fam = {}
         for a in acts:
-            if a.get('alpha', 1.0) < 0.2: continue
+            if a.get('alpha', 1.0) < 0.2 or a.get('persp'): continue      # perso qui fonce vers la caméra (sx/sy voulus)
             sh = _sheet(a['sheet'])
             k = sh.scale * math.sqrt(abs(a.get('sx', 1.0) * a.get('sy', 1.0)))
             fam.setdefault(sh.family, []).append((a['sheet'], k))

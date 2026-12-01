@@ -193,7 +193,12 @@ Règles d'écriture :
 - `a.look(autre)`, `a.warp(x, y)` (téléportation sans flou), `a.flash(n, amt)` (blanc n images), `a.done()`.
 - Attributs : `x, y, face, rot, sx, sy, alpha, white, mul (BGR), sil (silhouette BGR), add, skin, outline (contour sombre),
   visible, z (ordre d'affichage), shadow, jit (tremblement du perso), trail_n / trail_alpha / trail_sil / trail_step
-  (images fantômes), noblur` (le flou de mouvement est automatique au-delà de 16 px/image à l'écran).
+  (images fantômes), noblur` (le flou de mouvement est automatique au-delà de 16 px/image à l'écran), **`d` (profondeur,
+  §4 bis)**.
+- `a.shadow` : `True` (défaut), `False`, ou **`dict(flat=0.2, amt=1.0)`** : ellipse plus ronde (0,5-0,7 en plongée, vue d'en
+  haut) et plus opaque ; elle rapetisse et pâlit avec la hauteur (un perso qui descend voit son ombre grandir).
+- `a.persp = True` : le perso grandit (`sx`/`sy`) parce qu'il **fonce vers la caméra** ; il sort du garde-fou d'échelle
+  (sinon : `[garde-fou échelle]` dès qu'un autre perso de sa famille est dans le plan).
 - Lumière (dict ou None, réglés par les aides `S.rim / S.core… / S.eyes`) : `rim` = contour lumineux
   `dict(color, amt, width (px de planche), light=(lx, ly) d'où vient la lumière, halo, halo_px, halo_color)` ;
   `core` = lueur du noyau `dict(amt 0..1, color, r, spill, hot)` ; `eyes` = lueur des yeux `dict(amt, color, r, streak)`.
@@ -215,16 +220,44 @@ Règles d'écriture :
 | `S.sub(qui, texte, dur=None, pos='bas')` · `S.say(qui, texte, hold=None, box=False)` | sous-titre (+ petite voix) ; bloquant pour `say` |
 | `S.aura(a, scheme, dur, bolts=False)` · `S.stop(effets)` | aura (et éclairs) attachée au perso |
 | `S.snd(groupe)` · `S.blip(qui, pick=None)` | bruitage / petite voix (silence de tête sauté : la voix part à l'image même) |
-| `S.rim(a, color='#cfe6ff', amt=0.75, light=(-1, 0.6), width=1, halo=0.35)` · `S.rim(a, None)` | **contour lumineux** (bord net côté lumière, en pixels de planche, + halo doux) |
-| `S.core(a, amt=1, dur=6)` · `S.core_pulse(a, n=1, period=24, peak=1, base=0.12)` · `S.core_blip(a, dur=5)` | **lueur du noyau**, ancrée au torse image par image (s'allume / pulse / flash à chaque coup reçu) ; tâches `'fx'` (continuent pendant l'arrêt sur image) |
+| `S.rim(a, color='#cfe6ff', amt=0.75, light=(-1, 0.6), width=1, halo=0.35, keep_outline=False)` · `S.rim(a, None)` | **contour lumineux** (bord net côté lumière, en pixels de planche, + halo doux) ; `keep_outline=True` : le trait de contour sombre (luminance < 70) n'est **jamais** éclairci, la lumière tombe sur le premier pixel coloré derrière lui (en gros plan le contour reste noir au lieu de virer au gris mauve : à utiliser pour tous les persos « contour noir » ; le contour bleu-blanc de Metallix, lui, éclaire volontairement son trait) |
+| `S.core(a, amt=1, dur=6)` · `S.core_pulse(a, n=1, period=24, peak=1, base=0.12)` · `S.core_blip(a, dur=5)` | **lueur du noyau**, ancrée au torse image par image (s'allume / pulse / flash à chaque coup reçu) ; tâches `'fx'` (continuent pendant l'arrêt sur image). `a.core['dark'] = 0..1` (après un `S.core`) : noyau **éteint**, l'emblème du torse s'assombrit (gris froid, sans lueur ; remis à 0 ou effacé au prochain `S.core`) |
 | `S.eyes(a, amt=1, dur=8, streak=0)` | lueur des yeux rouges (`streak` > 0 : traînée horizontale) |
 | `S.homing_lock(cible, dur=18, r=None)` | **viseur bleu** de la homing attack (Evan seulement) qui claque sur la cible |
-| `S.spear(a, dur=60, palm='lead', up=9, ang=90, ang_to=None, turn=None, length=46, form=14)` | **lance d'énergie** rouge et noire qui se forme au-dessus de la paume puis pivote pour viser |
+| `S.spear(a, dur=60, palm='lead', up=9, ang=90, ang_to=None, turn=None, length=46, form=14, style='vector', px=None)` | **lance d'énergie** rouge et noire qui se forme au-dessus de la paume puis pivote pour viser ; `style='pixel'` = effet `spear_px` (pixel art, conseillé : `up=0, length=28, w=1.8`) |
 | `S.thrusters(a, dur, power=1, ang=None, size=0.42)` | **flammes des propulseurs** (images de la planche) sur les semelles, opposées au mouvement |
 | `e = S.members(9)` · `S.members_set(e, 8)` | **compteur « MEMBRES : 9 »** en haut à droite (le chiffre défile et clignote en rouge quand il change) |
 | `S.notify(qui, texte, dur=90, role=None, title=None, slot=0)` | **notification** en haut à droite (avatar rond, nom couleur du rôle, pastille de rôle) |
-| `S.scan(n, target=, who=, label=, lock_at=10, card=, msg=, copy=, roles=, roles_label=, tint=1, glitch_at=(), max_s=2)` | **vue scanner v2** de Metallix (§8) |
+| `S.scan(n, target=, who=, label=, lock_at=10, card=, msg=, copy=, roles=, roles_label=, tint=1, glitch_at=(), max_s=2, roles_size=None)` | **vue scanner v2** de Metallix (§8) ; `roles` / `roles_label` peuvent être des **fonctions de i** (image relative) : compteur qui bascule (« COPIES 2/8 » -> « 3/8 ») ; `roles_size` = taille de la légende (défaut 74) |
 | `smoke_to(S, dens, dur)` · `mix_to(S, variante, amt, dur)` · `hud_track(S, n, cibles, msg, prog)` | fumée plein écran, fondu de décor, ancienne vue scanner (v1) |
+
+---
+
+## 4 bis. Profondeur par perso (`a.d`) — persos étagés dans le décor
+
+Chaque acteur a une **profondeur** `a.d` (unités monde, défaut 0 = le plan du jeu ; **+ = plus loin** vers le fond, **- = plus
+près** de la caméra). Le rendu le place exactement comme le décor peint place un objet à cette profondeur :
+- **ligne de sol propre** : ses pieds se posent sur le sol à la profondeur d (plus haut à l'écran quand il est loin, plus bas
+  quand il est près ; en plongée l'écart vertical est grand) ;
+- **échelle** : il rapetisse avec la distance (`s = z · D / (D + d)`, D = distance de la caméra, la même que le décor :
+  `decor_ecole.distance(vue, z)` pour les décors « école », 300 sinon) ; le garde-fou d'échelle n'est pas concerné ;
+- **flou de profondeur** : même formule que le décor (`decor_ecole.coc`), net au plan d = 0 (`gfx.warp_pm(..., soft=σ)`) ;
+- **ordre d'affichage** : du plus loin au plus près, puis `a.z` à profondeur égale (un perso au fond n'est jamais dessiné
+  devant un perso du premier plan) ;
+- **ombre** au sol à sa profondeur ; **effets attachés** (`D.fx(..., attach=a)`) : ils prennent sa profondeur ; un effet non
+  attaché peut recevoir `d=` dans ses paramètres (`D.fx('puff', 30, 'under', x=…, y=…, d=60, …)`).
+
+```python
+L.d = 100; A.d = 40; DK.d = 70          # Luna et Ashura à terre au second plan, Darky sous le préau
+E.d = -44                               # amorce : Evan au premier plan, flou, d'un contrechamp par-dessus l'épaule
+```
+Fonction : `render.depth_cam(cam, d, bg)` → (caméra équivalente, sigma du flou). Le contact au pixel (`S.strike`,
+`S.contact_px`) ignore `d` : deux persos qui se battent restent à la même profondeur. Pour un gros plan, on remet le
+perso à d = 0 (les aides de cadrage raisonnent au plan 0). Démonstration : la scène d'essai (`scenes/essai.py`, plan-masque en
+tête de `build()`) : plans 1, 9a (plongée : Evan 80 unités au fond, la trajectoire d'Erzo passe loin devant lui), 9b, 12, 21
+(plongée), 25a, 25c. Attention : en vue de profil (`hc` 20-40), 16 à 60 unités de profondeur ne font que quelques dizaines
+de pixels d'écart vertical (`hc · z · d / (D + d)`) : deux persos qui se croisent à des profondeurs voisines se
+**traversent** à l'écran. Pour une vraie séparation, une caméra haute (plongée, `hc` ≈ 560) ou un grand écart de profondeur.
 
 ---
 
@@ -238,7 +271,8 @@ Règles d'écriture :
 | `cam.free()` | arrête de suivre |
 | `cam.punch(amt=0.1, decay=0.72)` | à-coup de zoom (impact) |
 | `cam.kick(deg=3, decay=0.7)` | à-coup de roulis amorti |
-| `cam.shake(amp_px=14, dur=10)` | tremblement qui décroît |
+| `cam.shake(amp_px=14, dur=10)` | tremblement qui décroît ; **alterné** : le signe horizontal change à chaque image n du tremblement ((-1)^n), le vertical toutes les 2 images ; pendant un **arrêt sur image** il passe en **diagonale** (vertical ≈ 2 × horizontal, de signe opposé) — recette MunkyBoi §5 ; `cam.alt = False` pour l'ancien tremblement aléatoire |
+| `cam.jx`, `cam.jy` | caméra **à l'épaule** : décalage écran (px) ajouté à chaque image, sans toucher au cadrage ni au suivi (une tâche le fait dériver de ±4-6 px à 2-3 Hz ; voir `handheld` dans `scenes/essai.py`) |
 | `cam.cyg(z)` | le `cy` qui pose le sol à 19 % sous le centre de l'image pour ce zoom (cadrage « pieds en bas ») |
 
 Courbes (`ease`) : `lin, in, out, in3, out3, out5, io, io3, back, elastic`. `hc` = hauteur de l'horizon au-dessus des
@@ -270,7 +304,7 @@ défaut), `'screen'` (plein écran, avant étalonnage), `'top'` (tout devant, av
 | `lines_r` | lignes de vitesse radiales | `x, y` ou `sx, sy`, `n, inner, alpha, color, thick, hold, add, fadein, fadeout` |
 | `lines_d` | lignes de vitesse directionnelles | `ang, n, speed, len, thick, alpha, color, add, fadein, fadeout` |
 | `flash` | flash plein écran | `color, alpha, curve` (`out`/`in`/`hold`), `pow, add` |
-| `shade` | dégradé plein écran SANS bord (pas une boîte) qui assombrit ou éclaircit une bande de l'image (sous un sous-titre peu lisible sur son fond) | `y0, y1` (fractions de H : transparent à y0 -> `amt` à y1), `amt, color` (BGR), `fadein, fadeout` |
+| `shade` | dégradé plein écran SANS bord (pas une boîte) qui assombrit ou éclaircit une bande de l'image (sous un sous-titre peu lisible sur son fond). **Dans la couche `'under'`, il ne touche que le décor** (les persos sont dessinés après) : c'est la couche à utiliser sous un sous-titre, jamais `'top'` (le bas des sprites deviendrait laiteux) | `y0, y1` (fractions de H : transparent à y0 -> `amt` à y1), `amt, color` (BGR), `fadein, fadeout`, `x0, x1, soft` (fenêtre horizontale à bords doux, fractions de W : lueur limitée au bloc du texte) |
 | `jag` | éclat plat dentelé (images d'impact) | `x, y` ou `sx, sy`, `r, n, rin, color, alpha, ax, ay, rot` |
 | `rays` | rayons divins | `x, y` ou `sx, sy`, `n, len, color, alpha, spin, fadein, fadeout` |
 | `streak` | trait de vitesse entre deux points (dash, téléportation) | `x, y, x2, y2, w, scheme, alpha` |
@@ -278,7 +312,8 @@ défaut), `'screen'` (plein écran, avant étalonnage), `'top'` (tout devant, av
 | `puff` | nuage pixel art | `x, y, kind` (`dust_s/m/l/xl, skid, fire_s/m/l/xl, smoke_m/l/xl, dark_l, white_m, blue_m, ember_m`), `scale, flip, vx, vy, alpha, mul, rot` |
 | `debris` | débris pixel art | `x, y, n, speed, ang, spread, g, pal` (`rock/grass/metal/dark`), `size, ground` |
 | `homing_lock` | viseur BLEU de la homing attack (Evan) : arrive ×2,3 tourné de 45°, se resserre en 3 images (rebond 0,88), « clac » (anneau qui s'ouvre), clignote à la fin ; traits opaques (reste bleu sur tout décor) | `x, y` (ou `attach=cible, off=(0, mid)`), `r` (monde), `color`, `blink` |
-| `spear` | LANCE D'ÉNERGIE rouge et noire (cœur noir, bords rouges, halo, crépitement) : filaments qui convergent, la lance s'allonge, pivote pour viser | `x, y` (centre, ou talon si `anchor='back'`), `ang`, `ang_to`, `turn=(t0, t1)`, `len, w, form, palm, scheme ('chaos'/'blue'), fadeout` |
+| `spear` | LANCE D'ÉNERGIE rouge et noire, dessin lisse (ancienne version) : filaments qui convergent, la lance s'allonge, pivote pour viser | `x, y` (centre, ou talon si `anchor='back'`), `ang`, `ang_to`, `turn=(t0, t1)`, `len, w, form, palm, scheme ('chaos'/'blue'), fadeout` |
+| `spear_px` | **LANCE D'ÉNERGIE en PIXEL ART** (à utiliser) : dessinée à la résolution d'une planche (`px` = taille d'un pixel en unités monde, 2/3 = pixel de Metallix) puis agrandie au plus proche voisin comme les sprites ; contour sombre, bord rouge vif qui crépite, cœur noir parcouru d'une veine qui ondule, éclats blancs qui scintillent, étincelles en pixels qui tombent, pixels d'énergie qui convergent pendant la formation ; elle SORT de la paume (talon en `x, y`) et s'allonge vers la pointe | `x, y` (talon), `ang` (90 = vers le haut), `ang_to`, `turn=(t0, t1)`, `len` (28), `w` (demi-largeur, 1,7-2), `px`, `form` (16), `palm`, `scheme`, `fadeout`, `dissolve=(âge, n)` (se défait pixel par pixel), `glow` |
 | `thruster` | flammes de propulseurs : images `flammes_propulseur` de la planche de Metallix (catalogue, effets) sur les bouts des semelles mesurés image par image, orientées à l'opposé du mouvement (angle lissé), + lueur ; repli HD sobre si la planche n'a pas d'effet | `attach=acteur` (remplit `pts, ang, k`) ou `pts=[(x, y)], ang` ; `power, size, fps, glow, fadein, fadeout, vmin, turn` |
 
 Effets composés (`Stage`) : `S.impact` (4 puissances : éclat, étincelles, anneau, flash, zoom, tremblement, roulis, flou
@@ -287,7 +322,9 @@ radial, aberration), `S.kw_frames` (2 images d'impact noir/blanc), `S.impact_cu`
 (poussière sous les pieds), `S.tele` (dash instantané).
 
 Post-traitements (`D.post[…]`) : `smoke` (`dens, pal, seed, speed` ; fondu avec `smoke_to(S, dens, dur)`), `grade`
-(`mul` BGR, `sat, con, lift`), `bloom` (défaut activé) / `bloom_gain`, `vignette` (0.3), `letterbox` (`S.bars(True)`),
+(`mul` BGR, `sat, con, lift`, **`curve`** (courbe en S 0..1, `pivot`), **`shadows` / `highlights`** (teintes BGR ajoutées aux
+ombres / hautes lumières : ombres violettes, or du couchant), **`floor=(y0, amt, couleur)`** (dégradé sombre du bas de l'image)),
+`bloom` (défaut activé) / `bloom_gain`, `vignette` (0.3), `letterbox` (`S.bars(True)`),
 `hud` (vue scanner : `v=2` -> `ui.scanner` via `S.scan`, sinon l'ancienne `ui.hud` via `hud_track`), `glitch` (`D.glitch`),
 `fade` (`(couleur, 0..1)`).
 
@@ -318,6 +355,7 @@ L'ancienne API `D.split = [(tuple_caméra, polygone écran), …]` marche toujou
 | `variant='dawn'` | matin bleu clair (fin, apaisement) |
 | `…, mix=('storm', 0.6)` | mélange de deux variantes (fondu avec `mix_to(S, 'storm', 0.88, 70)`) |
 | `…, dim=0.4, dim_color=(0,0,0)` | assombrir le décor (charge, tension) sans toucher aux persos |
+| `…, grade=dict(…)` | **étalonnage du décor seul** (mêmes clés que `D.post['grade']`), appliqué avant que les persos soient dessinés : le décor devient plus sombre, plus contrasté, plus saturé, et les persos « claquent » dessus. Réglage « crépuscule » de la scène d'essai : `GRADE_BG` / `GRADE_POST` dans `scenes/essai.py` (mesures avant/après dans le rapport du tour) |
 | `…, dof=…, blur_x=…` | flou de profondeur imposé / flou horizontal (sinon automatiques) |
 | `dict(kind='streak', pal='orange', ang=0, speed=90)` | fond abstrait de vitesse (piqué, dash) ; `pal` : `blue, sky, orange, red, purple, green, gold, dark, white` |
 | `dict(kind='radial', pal='green', sx, sy, speed)` | fond de zoom radial |
@@ -354,6 +392,7 @@ S.sub('darky', 'BORDEL SASAKI !!!', pos='cri')           # 1 ligne très grosse
 S.sub('hanane', 'Tout ça pour ça.', pos='haut', x=700)   # plan de groupe : en haut, décalé vers la zone vide
 S.sub('evan', '…Hein ?', delay=4, voice=1)               # sous-titre ET voix 4 images plus tard ; 2e fichier de voix
 S.sub('evan', 'Ok. À moi.', x=1420, maxw=900)            # bloc plus étroit posé à droite : le perso (même couleur) est au tiers gauche
+S.sub('metallix', 'Merci.', yc=940)                      # centre vertical du bloc imposé (px) ; jamais rogné quand même
 ```
 
 | Perso | Remplissage | Contour |
@@ -407,7 +446,8 @@ S.scan(36, msg=dict(text='ANALYSE', mode='analyse', then='AUCUNE DONNÉE', t_swi
        glitch_at=(15, 23, 30))                                                           # plan 7 : texte qui glitche, image qui saute 3 fois
 S.scan(60, tint=0.0, copy=dict(label='VITESSE DU PROPRIÉTAIRE', who='evan', t0=6))       # plan 17 : interface rouge sur l'image en couleurs
 ```
-`msg` : `mode='plain'|'type'|'analyse'|'glitch'`, `plate=True` (plaque sombre derrière). `copy` : cadre de la donnée copiée
+`msg` : `mode='plain'|'type'|'analyse'|'glitch'`, `plate=True` (plaque sombre derrière), `size`, `y` (fraction de H), `stable_at`
+(image à partir de laquelle le texte « then » ne glitche plus : il reste net et lisible). `copy` : cadre de la donnée copiée
 (avatar + pastille de rôle, seule couleur), barre de copie blanche qui se remplit (`fill` images), flash, texte tapé.
 `ui.glitch_text(...)` : texte qui glitche par salves de 4-6 images (caractères remplacés, tranches décalées, double rouge).
 Garde-fou : plus de `max_s` (2 s) → `[garde-fou rouge]`. L'image 0 de la vue est posée tout de suite (pas de retard d'une
@@ -477,7 +517,10 @@ relancer reprend où on en était (`--force` pour tout refaire).
 - **Contact** : `S.strike` mesure le point le plus en avant de l'image d'impact de l'attaquant (`lead_point`) et le bord du
   corps de la cible à cette hauteur (`extent_toward`), puis place l'attaquant pour que les deux se recouvrent de 2 px
   (`overlap`). Au moment de l'impact, le recouvrement réel des masques est recompté (`contact_px`) : 0 px → avertissement
-  `[garde-fou contact]`. L'image d'impact est forcée à l'écran pendant l'arrêt sur image.
+  `[garde-fou contact]`. L'image d'impact est forcée à l'écran pendant l'arrêt sur image. La scène d'essai ajoute :
+  recouvrement > 15 px → `[garde-fou contact]` (les corps se rentrent dedans), placement par recherche sur les images
+  réellement affichées (`place_contact`), et `[garde-fou corps]` : hors contact et arrêt sur image, deux combattants à la
+  même profondeur ne se recouvrent jamais de plus de 12 px.
 - **Sens** : l'attaquant se tourne vers sa cible (`look`) ; éclats, étincelles et arcs partent dans le sens du coup.
 - **Boucles** : une animation du catalogue jouée en boucle alors que `boucle` ≠ `propre`, ou une attaque/dégât/KO/mort en
   boucle → avertissement `[garde-fou boucle]`. `S.idle` pose une **image fixe** (pas d'effet GIF).
@@ -492,6 +535,11 @@ relancer reprend où on en était (`--force` pour tout refaire).
   `[garde-fou échelle]` (§2). Le contact au pixel (`contact_px`) et toutes les mesures tiennent compte de l'échelle.
 - **Rouge** : une vue scanner plus longue que `max_s` (2 s par défaut, la référence ne dépasse jamais 4,5 s) →
   `[garde-fou rouge]`.
+- La scène d'essai ajoute (fin de `build()`, sur les listes d'affichage) : **`[garde-fou premier contact]`** (sur les 3 images
+  qui précèdent chaque impact, l'attaquant ne touche pas encore sa cible : le coup touche pour la première fois À l'image
+  d'impact ; l'aide `keep_clear(mover, other, n)` recule le perso tant que les images affichées se recouvrent) et
+  **`[garde-fou géographie]`** (dans un plan large ou moyen de la cour, tout perso du plan-masque dont la place tombe dans le
+  cadre doit être dessiné : personne ne « disparaît » d'un plan à l'autre).
 
 ---
 
@@ -695,9 +743,10 @@ Chaque couple (vue, lumière) est peint au premier usage (~7-11 s) puis lu dans 
 
 ### Limites
 
-- Les persos sont tous au plan d = 0 (limite du moteur) : en plongée ils sont alignés sur une ligne de la cour ; on ne peut
-  pas en mettre un « au fond ». Les verticales restent droites (projection décentrée) : la plongée est une vue stylisée
-  façon livre animé (bâtiments et arbres = découpes debout), pas une vue de dessus vraie.
+- Les persos ont maintenant une profondeur (`a.d`, §4 bis) : on peut les étager dans la cour (au fond, au premier plan) ;
+  le décor reste dessiné derrière tous les persos (un perso sous le toit du préau en plongée est dessiné par-dessus le
+  bord du toit : le placer sur la dalle visible). Les verticales restent droites (projection décentrée) : la plongée est une
+  vue stylisée façon livre animé (bâtiments et arbres = découpes debout), pas une vue de dessus vraie.
 - `miroir` retourne tout le décor (le texte « #général » de la vue `facade` serait à l'envers : ne pas l'utiliser avec `facade`).
 - `pilier_plie` ne plie que les piliers du préau ; le toit ne s'affaisse pas. Le préau n'a pas encore de « débris » 3D
   (utiliser `feuilles`, `dirt`, les nuages de poussière du moteur).

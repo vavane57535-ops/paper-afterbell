@@ -309,12 +309,15 @@ class Sheet:
         rim = (couleur RGB, force 0..1, largeur en px de planche (1-2), lumière (lx, ly) dans le repère de l'image
         (regarde à droite, y vers le bas) ou None = tout autour). Reste net (pixel art) à tous les zooms."""
         base = self.frame_skin(gk, faces, air, skin)
-        col, amt, width, light = rim
-        key = ('rim', gk, faces, air, skin, col, round(amt, 2), width, light)
+        col, amt, width, light = rim[:4]
+        keep = bool(rim[4]) if len(rim) > 4 else False      # keep_outline : le contour sombre n'est jamais éclairci
+        key = ('rim', gk, faces, air, skin, col, round(amt, 2), width, light, keep)
         f = self.frames.get(key)
         if f is not None: return f
         rgba = base.rgba
         al = (rgba[..., 3] > 0).astype(np.uint8)
+        if keep:
+            return self._rim_keep(base, rgba, al, col, amt, width, light, key)
         pad = np.pad(al, width + 1)
         edge = np.zeros_like(al, bool)
         if light is None:
@@ -338,6 +341,46 @@ class Sheet:
         out = rgba.copy()
         s3 = (strength * amt)[..., None]
         out[..., :3] = np.clip(rgba[..., :3].astype(np.float32) * (1 - s3) + np.array(col, np.float32) * s3, 0, 255).astype(np.uint8)
+        f = Frame(out, base.ax, base.ay, base.cx, base.cy, base.key, base.tx, base.ty, base.bw, base.flip)
+        self.frames[key] = f
+        return f
+
+    def _rim_keep(self, base, rgba, al, col, amt, width, light, key):
+        """contour lumineux qui GARDE le contour noir du sprite : les pixels sombres (luminance < 70, le trait de contour)
+        ne sont jamais éclaircis ; la lumière tombe sur le premier pixel COLORÉ côté lumière (juste derrière le trait).
+        En gros plan, le contour reste noir et net (style « contour noir ») au lieu de virer au gris mauve."""
+        rgb = rgba[..., :3].astype(np.float32)
+        lum = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
+        dark = (al > 0) & (lum < 70)
+        o = width + 2
+        pa = np.pad(al, o); pdk = np.pad(dark.astype(np.uint8), o)
+        if light is None:
+            dirs = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)]
+            wts = [1.0] * 8
+        else:
+            lx, ly = light
+            L = math.hypot(lx, ly) + 1e-9; lx, ly = lx / L, ly / L
+            dirs, wts = [], []
+            for (dx, dy) in [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)]:
+                w = (dx * lx + dy * ly) / math.hypot(dx, dy)
+                if w > 0.25: dirs.append((dx, dy)); wts.append(w)
+        H_, W_ = al.shape
+        lit = (al > 0) & ~dark
+        strength = np.zeros(al.shape, np.float32)
+
+        def nb(arr, dx, dy, k):
+            return arr[o + dy * k:o + dy * k + H_, o + dx * k:o + dx * k + W_]
+        for (dx, dy), w in zip(dirs, wts):
+            for k in range(1, width + 1):
+                # bord coloré sans trait, ou pixel coloré juste derrière un trait sombre d'1-2 px qui touche le vide
+                h1 = lit & (nb(pa, dx, dy, k) == 0)
+                h2 = lit & (nb(pdk, dx, dy, k) > 0) & (nb(pa, dx, dy, k + 1) == 0)
+                h3 = lit & (nb(pdk, dx, dy, k) > 0) & (nb(pdk, dx, dy, k + 1) > 0) & (nb(pa, dx, dy, k + 2) == 0)
+                strength = np.maximum(strength, (h1 | h2 | h3) * (w * (1.0 if k == 1 else 0.55)))
+        strength[dark] = 0.0
+        out = rgba.copy()
+        s3 = (strength * amt)[..., None]
+        out[..., :3] = np.clip(rgb * (1 - s3) + np.array(col, np.float32) * s3, 0, 255).astype(np.uint8)
         f = Frame(out, base.ax, base.ay, base.cx, base.cy, base.key, base.tx, base.ty, base.bw, base.flip)
         self.frames[key] = f
         return f

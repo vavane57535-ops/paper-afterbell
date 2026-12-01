@@ -186,6 +186,7 @@ def subtitle(dst, f, p):
     au-dessus des bandes noires). Apparition sèche à t=0 (la petite voix part à cette image), disparition sèche.
     p: who, text, t, dur, pos, size (taille de police imposée), cap (hauteur des majuscules, fraction de H), x (centre),
        maxw (largeur maximale du bloc, px : bloc plus étroit posé d'un côté, à l'écart du perso qui parle),
+       yc (centre vertical du bloc imposé, px ; défaut celui du préréglage ; le garde-fou « jamais rogné » s'applique toujours),
        name (remplace le nom ; '' = pas de nom), fill, stroke_fill, shadow, fade_out"""
     who = p['who']
     name, fill, stroke_col = SUB.get(who, (who.capitalize(), '#ffffff', '#000000'))
@@ -200,6 +201,7 @@ def subtitle(dst, f, p):
     fname = p.get('font', SUB_STYLE['font'])
     pos = p.get('pos', 'bas')
     lines, size, stroke, pitch, yc = subtitle_layout(txt, pos, p.get('size'), p.get('cap'), fname, p.get('maxw'))
+    if p.get('yc') is not None: yc = float(p['yc'])                 # centre du bloc imposé (px) : monter un peu un sous-titre
     capp = size * cap_ratio(fname)
     n = len(lines)
     base0 = yc - (capp + (n - 1) * pitch) / 2 + capp              # ancrage par le CENTRE du bloc, comme lui
@@ -877,7 +879,8 @@ def _card(dst, f, c, a, near=None):
 
 def _msg(dst, f, m, a):
     """zone de texte du bas : barre blanche + message en police pixel. m: text, t, mode ('plain'|'type'|'analyse'|'glitch'),
-    then (texte après l'analyse), t_switch, glitch (0..1), size, y (fraction de H, haut du texte), bar (True)"""
+    then (texte après l'analyse), t_switch, glitch (0..1), size, y (fraction de H, haut du texte), bar (True),
+    stable_at (image à partir de laquelle le texte « then » ne glitche plus : il reste net et lisible)"""
     t = m['t']
     if t < 0: return
     size = int(m.get('size', 86))
@@ -892,6 +895,7 @@ def _msg(dst, f, m, a):
             mode = 'plain'; prog = t / float(ts)
         else:
             text = m.get('then', 'AUCUNE DONNÉE'); mode = 'glitch'; prog = None
+            if m.get('stable_at') is not None and t >= m['stable_at']: mode = 'plain'   # le texte se fige, lisible
     else:
         prog = m.get('prog')
     if mode == 'type': text = text[:max(0, int(t * m.get('cps', 2.0)))]
@@ -958,7 +962,7 @@ def _pill_centered(dst, cx, y, role, size, a):
     role_pill(dst, cx - w / 2, y, role, size, a, fill='#1a0000', text_col='#ffffff')
 
 
-def _roles(dst, f, roles, label, a):
+def _roles(dst, f, roles, label, a, size=None):
     """grappe de losanges rayés en haut à droite (à la place des émeraudes) : un par rôle/membre ; 'copie' = vif,
     'cible' = clignote, '' = sombre. Légende dessous (>= 4 % de la hauteur)."""
     n = len(roles)
@@ -983,7 +987,7 @@ def _roles(dst, f, roles, label, a):
             i += 1
     if label:
         y = cy0 + len(rows) * gy + 2 * d + 8
-        sz = fit_size(label, 'vt', 74, W * 0.2, 0, 44)            # >= 4 % de la hauteur (téléphone)
+        sz = fit_size(label, 'vt', size or 74, W * (0.2 if not size else 0.34), 0, 44)   # >= 4 % de la hauteur (téléphone)
         put_text(dst, label, W * 0.95, y, 'vt', sz, SC['text'], anchor='r', alpha=a, spacing=3)
 
 
@@ -1033,7 +1037,7 @@ def scanner(dst, f, p, cam):
         cv2_circle(dst, W * 0.075, H * 0.84, H * 0.055, wh, 2, 0.28 * a)
         line_mask_draw(dst, [np.array([(W * 0.075 - H * 0.055, H * 0.84), (W * 0.075 + H * 0.055, H * 0.84)], np.float32),
                              np.array([(W * 0.075, H * 0.84 - H * 0.055), (W * 0.075, H * 0.84 + H * 0.055)], np.float32)], wh, width=1.5, alpha=0.25 * a)
-    if p.get('roles'): _roles(dst, f, p['roles'], p.get('roles_label'), a)
+    if p.get('roles'): _roles(dst, f, p['roles'], p.get('roles_label'), a, p.get('roles_size'))
     boxes = []; tboxes = []
     for L in p.get('locks', ()):
         boxes.append(_lock(dst, f, L, cam, a))
