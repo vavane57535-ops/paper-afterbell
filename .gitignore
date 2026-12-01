@@ -5,3 +5,5 @@ work/
 __pycache__/
 *.pyc
 assets/sfx/_raw/
+assets/music/*.wav
+assets/music/**/*.wav
