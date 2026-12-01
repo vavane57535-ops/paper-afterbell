@@ -1,0 +1,1719 @@
+[
+ {
+  "fichier": "voix/combat_hommes/effort_homme_01.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "cri",
+   "homme",
+   "frappe"
+  ],
+  "description": "Cri d’effort / de frappe d’homme (enregistré au micro Neumann) : grognement ou cri bref.",
+  "duree_s": 0.717,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/male-gruntyelling-sounds",
+  "pack": "OpenGameArt : « Male grunt/yelling sounds »",
+  "auteur": "HaelDB",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.6,
+   "niveau95_db": -12.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:male-gruntyelling-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_homme_02.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "cri",
+   "homme",
+   "frappe"
+  ],
+  "description": "Cri d’effort / de frappe d’homme (enregistré au micro Neumann) : grognement ou cri bref.",
+  "duree_s": 0.97,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/male-gruntyelling-sounds",
+  "pack": "OpenGameArt : « Male grunt/yelling sounds »",
+  "auteur": "HaelDB",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.0,
+   "niveau95_db": -9.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:male-gruntyelling-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_homme_03.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "cri",
+   "homme",
+   "frappe"
+  ],
+  "description": "Cri d’effort / de frappe d’homme (enregistré au micro Neumann) : grognement ou cri bref.",
+  "duree_s": 0.77,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/male-gruntyelling-sounds",
+  "pack": "OpenGameArt : « Male grunt/yelling sounds »",
+  "auteur": "HaelDB",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.6,
+   "niveau95_db": -8.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:male-gruntyelling-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_homme_04.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "cri",
+   "homme",
+   "frappe"
+  ],
+  "description": "Cri d’effort / de frappe d’homme (enregistré au micro Neumann) : grognement ou cri bref.",
+  "duree_s": 1.6,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/male-gruntyelling-sounds",
+  "pack": "OpenGameArt : « Male grunt/yelling sounds »",
+  "auteur": "HaelDB",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.4,
+   "niveau95_db": -10.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:male-gruntyelling-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_homme_05.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "cri",
+   "homme",
+   "frappe"
+  ],
+  "description": "Cri d’effort / de frappe d’homme (enregistré au micro Neumann) : grognement ou cri bref.",
+  "duree_s": 1.251,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/male-gruntyelling-sounds",
+  "pack": "OpenGameArt : « Male grunt/yelling sounds »",
+  "auteur": "HaelDB",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -10.5,
+   "niveau95_db": -9.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:male-gruntyelling-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_homme_06.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "cri",
+   "homme",
+   "frappe"
+  ],
+  "description": "Cri d’effort / de frappe d’homme (enregistré au micro Neumann) : grognement ou cri bref.",
+  "duree_s": 0.88,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/male-gruntyelling-sounds",
+  "pack": "OpenGameArt : « Male grunt/yelling sounds »",
+  "auteur": "HaelDB",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.5,
+   "niveau95_db": -12.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:male-gruntyelling-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_homme_07.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "cri",
+   "homme",
+   "frappe"
+  ],
+  "description": "Cri d’effort / de frappe d’homme (enregistré au micro Neumann) : grognement ou cri bref.",
+  "duree_s": 1.024,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/male-gruntyelling-sounds",
+  "pack": "OpenGameArt : « Male grunt/yelling sounds »",
+  "auteur": "HaelDB",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.1,
+   "niveau95_db": -9.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:male-gruntyelling-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_homme_08.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "cri",
+   "homme",
+   "frappe"
+  ],
+  "description": "Cri d’effort / de frappe d’homme (enregistré au micro Neumann) : grognement ou cri bref.",
+  "duree_s": 1.561,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/male-gruntyelling-sounds",
+  "pack": "OpenGameArt : « Male grunt/yelling sounds »",
+  "auteur": "HaelDB",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.4,
+   "niveau95_db": -8.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:male-gruntyelling-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_homme_09.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "cri",
+   "homme",
+   "frappe"
+  ],
+  "description": "Cri d’effort / de frappe d’homme (enregistré au micro Neumann) : grognement ou cri bref.",
+  "duree_s": 0.985,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/male-gruntyelling-sounds",
+  "pack": "OpenGameArt : « Male grunt/yelling sounds »",
+  "auteur": "HaelDB",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.8,
+   "niveau95_db": -12.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:male-gruntyelling-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_homme_10.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "cri",
+   "homme",
+   "frappe"
+  ],
+  "description": "Cri d’effort / de frappe d’homme (enregistré au micro Neumann) : grognement ou cri bref.",
+  "duree_s": 0.852,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/male-gruntyelling-sounds",
+  "pack": "OpenGameArt : « Male grunt/yelling sounds »",
+  "auteur": "HaelDB",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.7,
+   "niveau95_db": -8.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:male-gruntyelling-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/cri_attaque_homme_01.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "attaque",
+   "cri",
+   "homme"
+  ],
+  "description": "Cri d’attaque d’homme (comédien) : « ha ! », « hya ! » bref.",
+  "duree_s": 0.414,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.8,
+   "niveau95_db": -10.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/cri_attaque_homme_02.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "attaque",
+   "cri",
+   "homme"
+  ],
+  "description": "Cri d’attaque d’homme (comédien) : « ha ! », « hya ! » bref.",
+  "duree_s": 0.488,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.9,
+   "niveau95_db": -11.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/cri_attaque_homme_03.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "attaque",
+   "cri",
+   "homme"
+  ],
+  "description": "Cri d’attaque d’homme (comédien) : « ha ! », « hya ! » bref.",
+  "duree_s": 0.525,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.7,
+   "niveau95_db": -12.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/cri_attaque_homme_04.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "attaque",
+   "cri",
+   "homme"
+  ],
+  "description": "Cri d’attaque d’homme (comédien) : « ha ! », « hya ! » bref.",
+  "duree_s": 0.681,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.9,
+   "niveau95_db": -10.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/cri_attaque_homme_05.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "attaque",
+   "cri",
+   "homme"
+  ],
+  "description": "Cri d’attaque d’homme (comédien) : « ha ! », « hya ! » bref.",
+  "duree_s": 0.535,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.7,
+   "niveau95_db": -8.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/cri_attaque_homme_06.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "attaque",
+   "cri",
+   "homme"
+  ],
+  "description": "Cri d’attaque d’homme (comédien) : « ha ! », « hya ! » bref.",
+  "duree_s": 0.51,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.2,
+   "niveau95_db": -12.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/coup_recu_homme_01.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Homme qui prend un coup : « ugh ! », « argh » bref.",
+  "duree_s": 0.563,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.1,
+   "niveau95_db": -7.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/coup_recu_homme_02.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Homme qui prend un coup : « ugh ! », « argh » bref.",
+  "duree_s": 0.638,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.4,
+   "niveau95_db": -7.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/coup_recu_homme_03.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Homme qui prend un coup : « ugh ! », « argh » bref.",
+  "duree_s": 0.55,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.6,
+   "niveau95_db": -9.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/coup_recu_homme_04.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Homme qui prend un coup : « ugh ! », « argh » bref.",
+  "duree_s": 0.501,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.2,
+   "niveau95_db": -11.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/coup_recu_homme_05.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Homme qui prend un coup : « ugh ! », « argh » bref.",
+  "duree_s": 0.695,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.0,
+   "niveau95_db": -10.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/coup_recu_homme_06.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Homme qui prend un coup : « ugh ! », « argh » bref.",
+  "duree_s": 0.88,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.3,
+   "niveau95_db": -10.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/grognement_homme_01.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "grognement",
+   "homme"
+  ],
+  "description": "Grognement d’effort d’homme, court.",
+  "duree_s": 0.366,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.9,
+   "niveau95_db": -9.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/grognement_homme_02.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "grognement",
+   "homme"
+  ],
+  "description": "Grognement d’effort d’homme, court.",
+  "duree_s": 0.584,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.9,
+   "niveau95_db": -8.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/grognement_homme_03.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "grognement",
+   "homme"
+  ],
+  "description": "Grognement d’effort d’homme, court.",
+  "duree_s": 0.709,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.6,
+   "niveau95_db": -7.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_01.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Cri de douleur d’homme (Michel Baradari) : homme touché.",
+  "duree_s": 0.546,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/11-male-human-paindeath-sounds",
+  "pack": "OpenGameArt : « 11 male human pain/death sounds »",
+  "auteur": "Michel Baradari (publié par qubodup)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.9,
+   "niveau95_db": -11.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:11-male-human-paindeath-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_02.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Cri de douleur d’homme (Michel Baradari) : homme touché.",
+  "duree_s": 0.609,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/11-male-human-paindeath-sounds",
+  "pack": "OpenGameArt : « 11 male human pain/death sounds »",
+  "auteur": "Michel Baradari (publié par qubodup)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.3,
+   "niveau95_db": -11.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:11-male-human-paindeath-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_03.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Cri de douleur d’homme (Michel Baradari) : homme touché.",
+  "duree_s": 0.535,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/11-male-human-paindeath-sounds",
+  "pack": "OpenGameArt : « 11 male human pain/death sounds »",
+  "auteur": "Michel Baradari (publié par qubodup)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.6,
+   "niveau95_db": -11.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:11-male-human-paindeath-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_04.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Cri de douleur d’homme (Michel Baradari) : homme touché.",
+  "duree_s": 0.684,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/11-male-human-paindeath-sounds",
+  "pack": "OpenGameArt : « 11 male human pain/death sounds »",
+  "auteur": "Michel Baradari (publié par qubodup)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.6,
+   "niveau95_db": -10.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:11-male-human-paindeath-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_05.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Cri de douleur d’homme (Michel Baradari) : homme touché.",
+  "duree_s": 0.615,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/11-male-human-paindeath-sounds",
+  "pack": "OpenGameArt : « 11 male human pain/death sounds »",
+  "auteur": "Michel Baradari (publié par qubodup)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.9,
+   "niveau95_db": -13.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:11-male-human-paindeath-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_06.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Cri de douleur d’homme (Michel Baradari) : homme touché.",
+  "duree_s": 0.522,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/11-male-human-paindeath-sounds",
+  "pack": "OpenGameArt : « 11 male human pain/death sounds »",
+  "auteur": "Michel Baradari (publié par qubodup)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.2,
+   "niveau95_db": -12.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:11-male-human-paindeath-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_07.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Cri de douleur d’homme (Michel Baradari) : homme touché.",
+  "duree_s": 0.463,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/11-male-human-paindeath-sounds",
+  "pack": "OpenGameArt : « 11 male human pain/death sounds »",
+  "auteur": "Michel Baradari (publié par qubodup)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.1,
+   "niveau95_db": -11.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:11-male-human-paindeath-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_08.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Cri de douleur d’homme (Michel Baradari) : homme touché.",
+  "duree_s": 0.479,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/11-male-human-paindeath-sounds",
+  "pack": "OpenGameArt : « 11 male human pain/death sounds »",
+  "auteur": "Michel Baradari (publié par qubodup)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.7,
+   "niveau95_db": -10.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:11-male-human-paindeath-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/ko_homme_01.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "ko",
+   "chute",
+   "homme"
+  ],
+  "description": "Râle / cri d’homme mis K.-O. (Michel Baradari).",
+  "duree_s": 0.938,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/11-male-human-paindeath-sounds",
+  "pack": "OpenGameArt : « 11 male human pain/death sounds »",
+  "auteur": "Michel Baradari (publié par qubodup)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.3,
+   "niveau95_db": -12.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:11-male-human-paindeath-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/ko_homme_02.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "ko",
+   "chute",
+   "homme"
+  ],
+  "description": "Râle / cri d’homme mis K.-O. (Michel Baradari).",
+  "duree_s": 1.09,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/11-male-human-paindeath-sounds",
+  "pack": "OpenGameArt : « 11 male human pain/death sounds »",
+  "auteur": "Michel Baradari (publié par qubodup)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.5,
+   "niveau95_db": -11.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:11-male-human-paindeath-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/ko_homme_03.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "ko",
+   "chute",
+   "homme"
+  ],
+  "description": "Râle / cri d’homme mis K.-O. (Michel Baradari).",
+  "duree_s": 0.647,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/11-male-human-paindeath-sounds",
+  "pack": "OpenGameArt : « 11 male human pain/death sounds »",
+  "auteur": "Michel Baradari (publié par qubodup)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.0,
+   "niveau95_db": -11.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:11-male-human-paindeath-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_09.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Grognement de douleur d’homme (EmoPreben).",
+  "duree_s": 0.435,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/pain-sounds-by-emopreben",
+  "pack": "OpenGameArt : « Pain sounds »",
+  "auteur": "EmoPreben",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.2,
+   "niveau95_db": -14.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:pain-sounds-by-emopreben",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_10.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Grognement de douleur d’homme (EmoPreben).",
+  "duree_s": 0.534,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/pain-sounds-by-emopreben",
+  "pack": "OpenGameArt : « Pain sounds »",
+  "auteur": "EmoPreben",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.6,
+   "niveau95_db": -6.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:pain-sounds-by-emopreben",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_11.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Grognement de douleur d’homme (EmoPreben).",
+  "duree_s": 0.651,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/pain-sounds-by-emopreben",
+  "pack": "OpenGameArt : « Pain sounds »",
+  "auteur": "EmoPreben",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.0,
+   "niveau95_db": -8.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:pain-sounds-by-emopreben",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_12.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Grognement de douleur d’homme (EmoPreben).",
+  "duree_s": 0.56,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/pain-sounds-by-emopreben",
+  "pack": "OpenGameArt : « Pain sounds »",
+  "auteur": "EmoPreben",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.0,
+   "niveau95_db": -7.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:pain-sounds-by-emopreben",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_13.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Grognement de douleur d’homme (EmoPreben).",
+  "duree_s": 0.522,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/pain-sounds-by-emopreben",
+  "pack": "OpenGameArt : « Pain sounds »",
+  "auteur": "EmoPreben",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.7,
+   "niveau95_db": -13.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:pain-sounds-by-emopreben",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_14.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Grognement de douleur d’homme (EmoPreben).",
+  "duree_s": 0.688,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/pain-sounds-by-emopreben",
+  "pack": "OpenGameArt : « Pain sounds »",
+  "auteur": "EmoPreben",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.9,
+   "niveau95_db": -7.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:pain-sounds-by-emopreben",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_15.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Homme qui se fait mal : grognement bref (EmoPreben).",
+  "duree_s": 0.548,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/playersounds-1-by-emopreben",
+  "pack": "OpenGameArt : « Playersounds 1 »",
+  "auteur": "EmoPreben",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.8,
+   "niveau95_db": -6.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:playersounds-1-by-emopreben",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_16.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Homme qui se fait mal : grognement bref (EmoPreben).",
+  "duree_s": 0.802,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/playersounds-1-by-emopreben",
+  "pack": "OpenGameArt : « Playersounds 1 »",
+  "auteur": "EmoPreben",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.6,
+   "niveau95_db": -9.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:playersounds-1-by-emopreben",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_17.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Homme qui se fait mal : grognement bref (EmoPreben).",
+  "duree_s": 1.057,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/playersounds-1-by-emopreben",
+  "pack": "OpenGameArt : « Playersounds 1 »",
+  "auteur": "EmoPreben",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.9,
+   "niveau95_db": -14.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:playersounds-1-by-emopreben",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_18.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "homme"
+  ],
+  "description": "Homme qui se fait mal : grognement bref (EmoPreben).",
+  "duree_s": 0.825,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/playersounds-1-by-emopreben",
+  "pack": "OpenGameArt : « Playersounds 1 »",
+  "auteur": "EmoPreben",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.8,
+   "niveau95_db": -11.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:playersounds-1-by-emopreben",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_tension_homme_01.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "douleur",
+   "homme"
+  ],
+  "description": "Homme qui force / se fait mal (cri étouffé, tension).",
+  "duree_s": 0.289,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds",
+  "pack": "OpenGameArt : « 15 vocal male strain/hurt/pain/jump sounds »",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.5,
+   "niveau95_db": -10.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:15-vocal-male-strainhurtpainjump-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_tension_homme_02.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "douleur",
+   "homme"
+  ],
+  "description": "Homme qui force / se fait mal (cri étouffé, tension).",
+  "duree_s": 0.548,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds",
+  "pack": "OpenGameArt : « 15 vocal male strain/hurt/pain/jump sounds »",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.8,
+   "niveau95_db": -10.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:15-vocal-male-strainhurtpainjump-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_tension_homme_03.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "douleur",
+   "homme"
+  ],
+  "description": "Homme qui force / se fait mal (cri étouffé, tension).",
+  "duree_s": 0.452,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds",
+  "pack": "OpenGameArt : « 15 vocal male strain/hurt/pain/jump sounds »",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.3,
+   "niveau95_db": -8.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:15-vocal-male-strainhurtpainjump-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_tension_homme_04.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "douleur",
+   "homme"
+  ],
+  "description": "Homme qui force / se fait mal (cri étouffé, tension).",
+  "duree_s": 0.514,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds",
+  "pack": "OpenGameArt : « 15 vocal male strain/hurt/pain/jump sounds »",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.9,
+   "niveau95_db": -11.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:15-vocal-male-strainhurtpainjump-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_tension_homme_05.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "douleur",
+   "homme"
+  ],
+  "description": "Homme qui force / se fait mal (cri étouffé, tension).",
+  "duree_s": 0.322,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds",
+  "pack": "OpenGameArt : « 15 vocal male strain/hurt/pain/jump sounds »",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.8,
+   "niveau95_db": -9.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:15-vocal-male-strainhurtpainjump-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_tension_homme_06.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "douleur",
+   "homme"
+  ],
+  "description": "Homme qui force / se fait mal (cri étouffé, tension).",
+  "duree_s": 0.545,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds",
+  "pack": "OpenGameArt : « 15 vocal male strain/hurt/pain/jump sounds »",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.7,
+   "niveau95_db": -6.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:15-vocal-male-strainhurtpainjump-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_19.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "homme"
+  ],
+  "description": "Grognement de douleur d’homme (thebardofblasphemy).",
+  "duree_s": 0.479,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/grunts-male-death-and-pain",
+  "pack": "OpenGameArt : « Grunts — male death and pain »",
+  "auteur": "thebardofblasphemy",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.0,
+   "niveau95_db": -7.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:grunts-male-death-and-pain",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_20.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "homme"
+  ],
+  "description": "Grognement de douleur d’homme (thebardofblasphemy).",
+  "duree_s": 0.837,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/grunts-male-death-and-pain",
+  "pack": "OpenGameArt : « Grunts — male death and pain »",
+  "auteur": "thebardofblasphemy",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.0,
+   "niveau95_db": -7.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:grunts-male-death-and-pain",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_21.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "homme"
+  ],
+  "description": "Grognement de douleur d’homme (thebardofblasphemy).",
+  "duree_s": 0.505,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/grunts-male-death-and-pain",
+  "pack": "OpenGameArt : « Grunts — male death and pain »",
+  "auteur": "thebardofblasphemy",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.3,
+   "niveau95_db": -9.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:grunts-male-death-and-pain",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_heros_01.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "attaque",
+   "homme"
+  ],
+  "description": "Cri d’effort de héros (« hah ! », « hyah ! »).",
+  "duree_s": 0.334,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/generic-hero-effort-noises",
+  "pack": "OpenGameArt : « Generic hero effort noises (Valiant Genericus) »",
+  "auteur": "tinsin",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.6,
+   "niveau95_db": -9.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:generic-hero-effort-noises",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_heros_02.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "attaque",
+   "homme"
+  ],
+  "description": "Cri d’effort de héros (« hah ! », « hyah ! »).",
+  "duree_s": 0.37,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/generic-hero-effort-noises",
+  "pack": "OpenGameArt : « Generic hero effort noises (Valiant Genericus) »",
+  "auteur": "tinsin",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.4,
+   "niveau95_db": -10.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:generic-hero-effort-noises",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/effort_heros_03.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "effort",
+   "attaque",
+   "homme"
+  ],
+  "description": "Cri d’effort de héros (« hah ! », « hyah ! »).",
+  "duree_s": 0.23,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/generic-hero-effort-noises",
+  "pack": "OpenGameArt : « Generic hero effort noises (Valiant Genericus) »",
+  "auteur": "tinsin",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.0,
+   "niveau95_db": -9.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:generic-hero-effort-noises",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_hommes/douleur_homme_22.wav",
+  "categorie": "voix/combat_hommes",
+  "tags": [
+   "combat",
+   "douleur",
+   "homme"
+  ],
+  "description": "Cri de douleur d’homme : « argh ! » (BigSoundBank).",
+  "duree_s": 0.515,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://bigsoundbank.com/cry-of-pain-s2361.html",
+  "pack": "BigSoundBank : « Cry of Pain » (#2361)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.1,
+   "niveau95_db": -9.0,
+   "paliers_ecretage_source": 6,
+   "cle_source": "bsb:2361",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ }
+]

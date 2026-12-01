@@ -1,0 +1,540 @@
+[
+ {
+  "fichier": "voix/generique/surprise_homme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : homme surpris : « oh ! ».",
+  "duree_s": 0.521,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -10.1,
+   "niveau95_db": -6.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/surprise_homme_02.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : homme surpris.",
+  "duree_s": 0.395,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.8,
+   "niveau95_db": -8.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/surprise_homme_03.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : homme surpris.",
+  "duree_s": 0.596,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.0,
+   "niveau95_db": -5.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/halete_homme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : homme qui retient son souffle (hoquet de surprise).",
+  "duree_s": 0.384,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.3,
+   "niveau95_db": -9.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/hmm_homme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : « hmm… » qui réfléchit.",
+  "duree_s": 0.463,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.4,
+   "niveau95_db": -8.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/hein_homme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : « hein ? ».",
+  "duree_s": 0.549,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.5,
+   "niveau95_db": -10.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/woah_homme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : « woah ! ».",
+  "duree_s": 0.618,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.6,
+   "niveau95_db": -9.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/ouf_homme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : « pfiou » soulagé.",
+  "duree_s": 0.848,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.7,
+   "niveau95_db": -7.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/rire_homme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : petit rire d’homme.",
+  "duree_s": 0.564,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.9,
+   "niveau95_db": -9.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-pack-universal-spurts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/ooooh_femme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : long « ooooh » de femme (étonnement, moquerie).",
+  "duree_s": 1.838,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/oooooooooooooo",
+  "pack": "OpenGameArt : « Oooooooooooooo »",
+  "auteur": "AuraVoice (Nocturnal_Vanguard)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.7,
+   "niveau95_db": -10.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:oooooooooooooo",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/soupir_femme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : soupir de femme.",
+  "duree_s": 0.851,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.7,
+   "niveau95_db": -7.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/grognement_agace_femme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : grognement agacé de femme (« mmh ! »).",
+  "duree_s": 1.013,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.7,
+   "niveau95_db": -7.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/petit_rire_femme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : petit rire bref de femme.",
+  "duree_s": 0.439,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.4,
+   "niveau95_db": -5.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/rire_femme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : rire de femme.",
+  "duree_s": 1.046,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.0,
+   "niveau95_db": -10.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/generique/essoufflement_homme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : homme essoufflé après un effort (10 s).",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://bigsoundbank.com/breathless-man-s1103.html",
+  "pack": "BigSoundBank : « Breathless Man » (#1103)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.0,
+   "niveau95_db": -14.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1103",
+   "morceau": [
+    0.0,
+    10.0
+   ],
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "voix/generique/essoufflement_femme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : femme essoufflée (10 s).",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://bigsoundbank.com/breathless-woman-s1345.html",
+  "pack": "BigSoundBank : « Breathless Woman » (#1345)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.2,
+   "niveau95_db": -12.2,
+   "paliers_ecretage_source": 3,
+   "cle_source": "bsb:1345",
+   "morceau": [
+    5.0,
+    15.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "voix/generique/soupir_homme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : homme qui soupire par le nez.",
+  "duree_s": 5.87,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://bigsoundbank.com/sigh-by-the-nose-s1404.html",
+  "pack": "BigSoundBank : « Sigh by the nose » (#1404)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.0,
+   "niveau95_db": -12.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1404",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "voix/generique/soupir_homme_02.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : homme qui soupire par la bouche.",
+  "duree_s": 4.494,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://bigsoundbank.com/sigh-by-the-mouth-s1405.html",
+  "pack": "BigSoundBank : « Sigh by the Mouth » (#1405)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -23.8,
+   "niveau95_db": -15.1,
+   "paliers_ecretage_source": 1,
+   "cle_source": "bsb:1405",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "voix/generique/baillement_homme_01.wav",
+  "categorie": "voix/generique",
+  "tags": [
+   "voix",
+   "reaction",
+   "generique"
+  ],
+  "description": "Réaction vocale : homme qui bâille.",
+  "duree_s": 4.783,
+  "intensite": "faible",
+  "perso": "generique",
+  "source": "https://bigsoundbank.com/yawn-1-s1406.html",
+  "pack": "BigSoundBank : « Yawn #1 » (#1406)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.6,
+   "niveau95_db": -13.1,
+   "paliers_ecretage_source": 12,
+   "cle_source": "bsb:1406",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ }
+]

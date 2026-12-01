@@ -1,0 +1,165 @@
+CRÉDITS DES BRUITAGES — assets/sfx/voix/
+========================================================================
+Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
+Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
+129 fichiers, 24 sources.
+
+À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
+  - « 24 cute fighting game voice recordings » par bart (Bart Kelsey) — voix : sa femme, à l’hélium ; lien opengameart.org demandé — CC-BY 3.0 — https://opengameart.org/content/24-cute-fighting-game-voice-recordings
+  - « Monster Battle Sounds (vocoder) » par PrettyLobster — CC-BY 3.0 — https://opengameart.org/content/monster-battle-sounds
+  - « Cyborg hurt » par Vinrax — CC-BY 3.0 — https://opengameart.org/content/cyborg-hurt
+  - « Voice Pack │ Universal Spurts » par Alba MacKenna (Alba_Mac) — CC-BY 4.0 — https://opengameart.org/content/voice-pack%E2%94%82universal-spurts
+  - « 11 male human pain/death sounds » par Michel Baradari (publié par qubodup) — CC-BY 3.0 — https://opengameart.org/content/11-male-human-paindeath-sounds
+  - « Generic hero effort noises (Valiant Genericus) » par tinsin — CC-BY 3.0 — https://opengameart.org/content/generic-hero-effort-noises
+  - « Female warrior grunts » par SkyRae — CC-BY 3.0 — https://opengameart.org/content/female-warrior-grunts
+  Les sources CC0 (BigSoundBank / Joseph Sardin, etc.) ne demandent rien, mais on les remercie aussi.
+
+DÉTAIL PAR SOURCE
+------------------------------------------------------------------------
+Pack    : BigSoundBank : « Breathless Man » (#1103)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/breathless-man-s1103.html
+Fichiers (1) : essoufflement_homme_01.wav
+
+Pack    : BigSoundBank : « Breathless Woman » (#1345)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/breathless-woman-s1345.html
+Fichiers (1) : essoufflement_femme_01.wav
+
+Pack    : BigSoundBank : « Cry of Pain » (#2361)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/cry-of-pain-s2361.html
+Fichiers (1) : douleur_homme_22.wav
+
+Pack    : BigSoundBank : « Sigh by the Mouth » (#1405)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/sigh-by-the-mouth-s1405.html
+Fichiers (1) : soupir_homme_02.wav
+
+Pack    : BigSoundBank : « Sigh by the nose » (#1404)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/sigh-by-the-nose-s1404.html
+Fichiers (1) : soupir_homme_01.wav
+
+Pack    : BigSoundBank : « Yawn #1 » (#1406)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/yawn-1-s1406.html
+Fichiers (1) : baillement_homme_01.wav
+
+Pack    : OpenGameArt : « 11 male human pain/death sounds »
+Auteur  : Michel Baradari (publié par qubodup)
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/11-male-human-paindeath-sounds
+Fichiers (11) : douleur_homme_01.wav, douleur_homme_02.wav, douleur_homme_03.wav, douleur_homme_04.wav, douleur_homme_05.wav, douleur_homme_06.wav, douleur_homme_07.wav, douleur_homme_08.wav, ko_homme_01.wav, ko_homme_02.wav, ko_homme_03.wav
+
+Pack    : OpenGameArt : « 15 vocal male strain/hurt/pain/jump sounds »
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds
+Fichiers (6) : effort_tension_homme_01.wav, effort_tension_homme_02.wav, effort_tension_homme_03.wav, effort_tension_homme_04.wav, effort_tension_homme_05.wav, effort_tension_homme_06.wav
+
+Pack    : OpenGameArt : « 24 cute fighting game voice recordings »
+Auteur  : bart (Bart Kelsey) — voix : sa femme, à l’hélium ; lien opengameart.org demandé
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/24-cute-fighting-game-voice-recordings
+Fichiers (4) : sasaki_cartoon_aie_01.wav, sasaki_cartoon_ouf_01.wav, sasaki_cartoon_hiya_01.wav, sasaki_cartoon_aie_02.wav
+
+Pack    : OpenGameArt : « Cyborg hurt »
+Auteur  : Vinrax
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/cyborg-hurt
+Fichiers (4) : metallix_douleur_01.wav, metallix_douleur_02.wav, metallix_douleur_03.wav, metallix_douleur_04.wav
+
+Pack    : OpenGameArt : « Evil cyber laugh »
+Auteur  : AppPro
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/evil-cyber-laugh
+Fichiers (1) : metallix_rire_01.wav
+
+Pack    : OpenGameArt : « Female and Male Alien/Robot Vocal SFX »
+Auteur  : RUOK
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx
+Fichiers (12) : metallix_voix_01.wav, metallix_voix_02.wav, metallix_voix_03.wav, metallix_voix_04.wav, metallix_voix_05.wav, metallix_voix_06.wav, metallix_voix_07.wav, metallix_voix_08.wav, metallix_voix_09.wav, metallix_voix_10.wav, metallix_voix_11.wav, metallix_voix_12.wav
+
+Pack    : OpenGameArt : « Female hurt grunts / groans »
+Auteur  : AuraVoice (Nocturnal_Vanguard)
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/female-hurt-grunts-groans
+Fichiers (6) : douleur_femme_01.wav, douleur_femme_02.wav, douleur_femme_03.wav, douleur_femme_04.wav, douleur_femme_05.wav, douleur_femme_06.wav
+
+Pack    : OpenGameArt : « Female warrior cheer »
+Auteur  : SkyRae
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/female-warrior-cheer
+Fichiers (3) : cri_guerriere_01.wav, cri_guerriere_02.wav, cri_guerriere_03.wav
+
+Pack    : OpenGameArt : « Female warrior grunts »
+Auteur  : SkyRae
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/female-warrior-grunts
+Fichiers (5) : effort_femme_01.wav, effort_femme_02.wav, effort_femme_03.wav, effort_femme_04.wav, effort_femme_05.wav
+
+Pack    : OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »
+Auteur  : cicifyre
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs
+Fichiers (16) : sasaki_he_01.wav, sasaki_he_02.wav, sasaki_he_03.wav, sasaki_oh_01.wav, sasaki_oh_02.wav, sasaki_oh_03.wav, sasaki_rire_01.wav, sasaki_rire_02.wav, sasaki_hein_01.wav, sasaki_wah_01.wav, sasaki_ah_01.wav, sasaki_euh_01.wav, soupir_femme_01.wav, grognement_agace_femme_01.wav, petit_rire_femme_01.wav, rire_femme_01.wav
+
+Pack    : OpenGameArt : « Generic hero effort noises (Valiant Genericus) »
+Auteur  : tinsin
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/generic-hero-effort-noises
+Fichiers (3) : effort_heros_01.wav, effort_heros_02.wav, effort_heros_03.wav
+
+Pack    : OpenGameArt : « Grunts — male death and pain »
+Auteur  : thebardofblasphemy
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/grunts-male-death-and-pain
+Fichiers (3) : douleur_homme_19.wav, douleur_homme_20.wav, douleur_homme_21.wav
+
+Pack    : OpenGameArt : « Male grunt/yelling sounds »
+Auteur  : HaelDB
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/male-gruntyelling-sounds
+Fichiers (10) : effort_homme_01.wav, effort_homme_02.wav, effort_homme_03.wav, effort_homme_04.wav, effort_homme_05.wav, effort_homme_06.wav, effort_homme_07.wav, effort_homme_08.wav, effort_homme_09.wav, effort_homme_10.wav
+
+Pack    : OpenGameArt : « Monster Battle Sounds (vocoder) »
+Auteur  : PrettyLobster
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/monster-battle-sounds
+Fichiers (4) : metallix_grave_01.wav, metallix_grave_02.wav, metallix_grave_03.wav, metallix_grave_04.wav
+
+Pack    : OpenGameArt : « Oooooooooooooo »
+Auteur  : AuraVoice (Nocturnal_Vanguard)
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/oooooooooooooo
+Fichiers (1) : ooooh_femme_01.wav
+
+Pack    : OpenGameArt : « Pain sounds »
+Auteur  : EmoPreben
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/pain-sounds-by-emopreben
+Fichiers (6) : douleur_homme_09.wav, douleur_homme_10.wav, douleur_homme_11.wav, douleur_homme_12.wav, douleur_homme_13.wav, douleur_homme_14.wav
+
+Pack    : OpenGameArt : « Playersounds 1 »
+Auteur  : EmoPreben
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/playersounds-1-by-emopreben
+Fichiers (4) : douleur_homme_15.wav, douleur_homme_16.wav, douleur_homme_17.wav, douleur_homme_18.wav
+
+Pack    : OpenGameArt : « Voice Pack │ Universal Spurts »
+Auteur  : Alba MacKenna (Alba_Mac)
+Licence : CC-BY 4.0
+URL     : https://opengameart.org/content/voice-pack%E2%94%82universal-spurts
+Fichiers (24) : cri_attaque_homme_01.wav, cri_attaque_homme_02.wav, cri_attaque_homme_03.wav, cri_attaque_homme_04.wav, cri_attaque_homme_05.wav, cri_attaque_homme_06.wav, coup_recu_homme_01.wav, coup_recu_homme_02.wav, coup_recu_homme_03.wav, coup_recu_homme_04.wav, coup_recu_homme_05.wav, coup_recu_homme_06.wav, grognement_homme_01.wav, grognement_homme_02.wav, grognement_homme_03.wav, surprise_homme_01.wav, surprise_homme_02.wav, surprise_homme_03.wav, halete_homme_01.wav, hmm_homme_01.wav, hein_homme_01.wav, woah_homme_01.wav, ouf_homme_01.wav, rire_homme_01.wav
+
+Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/
+           CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/
+           Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)

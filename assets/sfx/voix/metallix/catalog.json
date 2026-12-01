@@ -1,0 +1,627 @@
+[
+ {
+  "fichier": "voix/metallix/metallix_voix_01.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 0.98,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.7,
+   "niveau95_db": -9.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_02.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 1.167,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.2,
+   "niveau95_db": -11.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_03.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 1.038,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.3,
+   "niveau95_db": -10.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_04.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 1.158,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.8,
+   "niveau95_db": -13.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_05.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 1.171,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.3,
+   "niveau95_db": -12.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_06.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 1.2,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.9,
+   "niveau95_db": -10.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_07.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 1.195,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.4,
+   "niveau95_db": -13.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_08.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 1.07,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.5,
+   "niveau95_db": -9.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_09.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 0.816,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.6,
+   "niveau95_db": -12.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_10.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 1.2,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.5,
+   "niveau95_db": -12.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_11.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 1.145,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.5,
+   "niveau95_db": -10.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_12.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 0.793,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.1,
+   "niveau95_db": -11.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_grave_01.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "grave",
+   "colere"
+  ],
+  "description": "Petite voix de Metallix, variante très grave : grognement vocal passé au vocoder « robot ». Colère, menace.",
+  "duree_s": 0.894,
+  "intensite": "forte",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/monster-battle-sounds",
+  "pack": "OpenGameArt : « Monster Battle Sounds (vocoder) »",
+  "auteur": "PrettyLobster",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.2,
+   "niveau95_db": -10.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:monster-battle-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_grave_02.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "grave",
+   "colere"
+  ],
+  "description": "Petite voix de Metallix, variante très grave : grognement vocal passé au vocoder « robot ». Colère, menace.",
+  "duree_s": 0.901,
+  "intensite": "forte",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/monster-battle-sounds",
+  "pack": "OpenGameArt : « Monster Battle Sounds (vocoder) »",
+  "auteur": "PrettyLobster",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -10.8,
+   "niveau95_db": -9.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:monster-battle-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_grave_03.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "grave",
+   "colere"
+  ],
+  "description": "Petite voix de Metallix, variante très grave : grognement vocal passé au vocoder « robot ». Colère, menace.",
+  "duree_s": 0.712,
+  "intensite": "forte",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/monster-battle-sounds",
+  "pack": "OpenGameArt : « Monster Battle Sounds (vocoder) »",
+  "auteur": "PrettyLobster",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -10.7,
+   "niveau95_db": -8.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:monster-battle-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_grave_04.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "grave",
+   "colere"
+  ],
+  "description": "Petite voix de Metallix, variante très grave : grognement vocal passé au vocoder « robot ». Colère, menace.",
+  "duree_s": 0.826,
+  "intensite": "forte",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/monster-battle-sounds",
+  "pack": "OpenGameArt : « Monster Battle Sounds (vocoder) »",
+  "auteur": "PrettyLobster",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.1,
+   "niveau95_db": -8.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:monster-battle-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_douleur_01.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "metallix",
+   "robot",
+   "douleur",
+   "touche",
+   "cyborg"
+  ],
+  "description": "Metallix touché : cri de douleur de cyborg (voix bruitée et métallique, brève).",
+  "duree_s": 0.585,
+  "intensite": "forte",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/cyborg-hurt",
+  "pack": "OpenGameArt : « Cyborg hurt »",
+  "auteur": "Vinrax",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.1,
+   "niveau95_db": -11.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:cyborg-hurt",
+   "morceau": [
+    0.1,
+    0.8
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_douleur_02.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "metallix",
+   "robot",
+   "douleur",
+   "touche",
+   "cyborg"
+  ],
+  "description": "Metallix touché : cri de douleur de cyborg (voix bruitée et métallique, brève).",
+  "duree_s": 0.547,
+  "intensite": "forte",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/cyborg-hurt",
+  "pack": "OpenGameArt : « Cyborg hurt »",
+  "auteur": "Vinrax",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.7,
+   "niveau95_db": -9.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:cyborg-hurt",
+   "morceau": [
+    0.8,
+    1.4
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_douleur_03.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "metallix",
+   "robot",
+   "douleur",
+   "touche",
+   "cyborg"
+  ],
+  "description": "Metallix touché : cri de douleur de cyborg (voix bruitée et métallique, brève).",
+  "duree_s": 0.516,
+  "intensite": "forte",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/cyborg-hurt",
+  "pack": "OpenGameArt : « Cyborg hurt »",
+  "auteur": "Vinrax",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.5,
+   "niveau95_db": -9.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:cyborg-hurt",
+   "morceau": [
+    1.4,
+    2.06
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_douleur_04.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "metallix",
+   "robot",
+   "douleur",
+   "touche",
+   "cyborg"
+  ],
+  "description": "Metallix touché : cri de douleur de cyborg (voix bruitée et métallique, brève).",
+  "duree_s": 0.677,
+  "intensite": "forte",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/cyborg-hurt",
+  "pack": "OpenGameArt : « Cyborg hurt »",
+  "auteur": "Vinrax",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.0,
+   "niveau95_db": -11.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:cyborg-hurt",
+   "morceau": [
+    2.06,
+    2.8
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_rire_01.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "metallix",
+   "rire",
+   "mechant",
+   "hacker",
+   "robot"
+  ],
+  "description": "Rire de hacker maléfique passé dans un effet « cyber » (voix d’homme grave, distordue, ≈2,3 s). Metallix qui jubile.",
+  "duree_s": 2.666,
+  "intensite": "forte",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/evil-cyber-laugh",
+  "pack": "OpenGameArt : « Evil cyber laugh »",
+  "auteur": "AppPro",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.8,
+   "niveau95_db": -8.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:evil-cyber-laugh",
+   "morceau": null,
+   "conditions": null
+  }
+ }
+]

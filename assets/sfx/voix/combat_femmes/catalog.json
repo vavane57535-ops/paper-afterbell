@@ -1,0 +1,408 @@
+[
+ {
+  "fichier": "voix/combat_femmes/douleur_femme_01.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "femme"
+  ],
+  "description": "Femme touchée : grognement / gémissement de douleur (comédienne de doublage).",
+  "duree_s": 0.845,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-hurt-grunts-groans",
+  "pack": "OpenGameArt : « Female hurt grunts / groans »",
+  "auteur": "AuraVoice (Nocturnal_Vanguard)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.1,
+   "niveau95_db": -11.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-hurt-grunts-groans",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/douleur_femme_02.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "femme"
+  ],
+  "description": "Femme touchée : grognement / gémissement de douleur (comédienne de doublage).",
+  "duree_s": 0.645,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-hurt-grunts-groans",
+  "pack": "OpenGameArt : « Female hurt grunts / groans »",
+  "auteur": "AuraVoice (Nocturnal_Vanguard)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.8,
+   "niveau95_db": -12.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-hurt-grunts-groans",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/douleur_femme_03.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "femme"
+  ],
+  "description": "Femme touchée : grognement / gémissement de douleur (comédienne de doublage).",
+  "duree_s": 1.225,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-hurt-grunts-groans",
+  "pack": "OpenGameArt : « Female hurt grunts / groans »",
+  "auteur": "AuraVoice (Nocturnal_Vanguard)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.3,
+   "niveau95_db": -10.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-hurt-grunts-groans",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/douleur_femme_04.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "femme"
+  ],
+  "description": "Femme touchée : grognement / gémissement de douleur (comédienne de doublage).",
+  "duree_s": 0.795,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-hurt-grunts-groans",
+  "pack": "OpenGameArt : « Female hurt grunts / groans »",
+  "auteur": "AuraVoice (Nocturnal_Vanguard)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.0,
+   "niveau95_db": -8.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-hurt-grunts-groans",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/douleur_femme_05.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "femme"
+  ],
+  "description": "Femme touchée : grognement / gémissement de douleur (comédienne de doublage).",
+  "duree_s": 1.011,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-hurt-grunts-groans",
+  "pack": "OpenGameArt : « Female hurt grunts / groans »",
+  "auteur": "AuraVoice (Nocturnal_Vanguard)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.9,
+   "niveau95_db": -13.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-hurt-grunts-groans",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/douleur_femme_06.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "douleur",
+   "touche",
+   "femme"
+  ],
+  "description": "Femme touchée : grognement / gémissement de douleur (comédienne de doublage).",
+  "duree_s": 0.89,
+  "intensite": "moyenne",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-hurt-grunts-groans",
+  "pack": "OpenGameArt : « Female hurt grunts / groans »",
+  "auteur": "AuraVoice (Nocturnal_Vanguard)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.9,
+   "niveau95_db": -8.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-hurt-grunts-groans",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/effort_femme_01.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "effort",
+   "frappe",
+   "femme"
+  ],
+  "description": "Cri d’effort de guerrière (grognement de frappe).",
+  "duree_s": 0.387,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-warrior-grunts",
+  "pack": "OpenGameArt : « Female warrior grunts »",
+  "auteur": "SkyRae",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.1,
+   "niveau95_db": -9.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-warrior-grunts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/effort_femme_02.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "effort",
+   "frappe",
+   "femme"
+  ],
+  "description": "Cri d’effort de guerrière (grognement de frappe).",
+  "duree_s": 0.291,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-warrior-grunts",
+  "pack": "OpenGameArt : « Female warrior grunts »",
+  "auteur": "SkyRae",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.7,
+   "niveau95_db": -12.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-warrior-grunts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/effort_femme_03.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "effort",
+   "frappe",
+   "femme"
+  ],
+  "description": "Cri d’effort de guerrière (grognement de frappe).",
+  "duree_s": 0.344,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-warrior-grunts",
+  "pack": "OpenGameArt : « Female warrior grunts »",
+  "auteur": "SkyRae",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.2,
+   "niveau95_db": -10.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-warrior-grunts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/effort_femme_04.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "effort",
+   "frappe",
+   "femme"
+  ],
+  "description": "Cri d’effort de guerrière (grognement de frappe).",
+  "duree_s": 0.254,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-warrior-grunts",
+  "pack": "OpenGameArt : « Female warrior grunts »",
+  "auteur": "SkyRae",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.4,
+   "niveau95_db": -9.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-warrior-grunts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/effort_femme_05.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "effort",
+   "frappe",
+   "femme"
+  ],
+  "description": "Cri d’effort de guerrière (grognement de frappe).",
+  "duree_s": 1.415,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-warrior-grunts",
+  "pack": "OpenGameArt : « Female warrior grunts »",
+  "auteur": "SkyRae",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.7,
+   "niveau95_db": -10.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-warrior-grunts",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/cri_guerriere_01.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "cri",
+   "victoire",
+   "femme"
+  ],
+  "description": "Cri de guerre / de victoire de femme.",
+  "duree_s": 1.038,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-warrior-cheer",
+  "pack": "OpenGameArt : « Female warrior cheer »",
+  "auteur": "SkyRae",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.0,
+   "niveau95_db": -6.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-warrior-cheer",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/cri_guerriere_02.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "cri",
+   "victoire",
+   "femme"
+  ],
+  "description": "Cri de guerre / de victoire de femme.",
+  "duree_s": 1.057,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-warrior-cheer",
+  "pack": "OpenGameArt : « Female warrior cheer »",
+  "auteur": "SkyRae",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.5,
+   "niveau95_db": -8.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-warrior-cheer",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/combat_femmes/cri_guerriere_03.wav",
+  "categorie": "voix/combat_femmes",
+  "tags": [
+   "combat",
+   "cri",
+   "victoire",
+   "femme"
+  ],
+  "description": "Cri de guerre / de victoire de femme.",
+  "duree_s": 0.799,
+  "intensite": "forte",
+  "perso": "generique",
+  "source": "https://opengameart.org/content/female-warrior-cheer",
+  "pack": "OpenGameArt : « Female warrior cheer »",
+  "auteur": "SkyRae",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "optionnel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.5,
+   "niveau95_db": -6.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-warrior-cheer",
+   "morceau": null,
+   "conditions": null
+  }
+ }
+]

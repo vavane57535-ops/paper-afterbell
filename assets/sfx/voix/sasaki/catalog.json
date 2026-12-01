@@ -1,0 +1,450 @@
+[
+ {
+  "fichier": "voix/sasaki/sasaki_he_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hé ! » clair et enjoué. À jouer au début d’une réplique.",
+  "duree_s": 0.602,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.4,
+   "niveau95_db": -10.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_he_02.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hé ! » appel. À jouer au début d’une réplique.",
+  "duree_s": 0.691,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.4,
+   "niveau95_db": -9.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_he_03.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hé… » plus posé. À jouer au début d’une réplique.",
+  "duree_s": 0.482,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.4,
+   "niveau95_db": -10.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_oh_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « oh ! » / souffle de surprise façon anime. À jouer au début d’une réplique.",
+  "duree_s": 0.694,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.0,
+   "niveau95_db": -10.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_oh_02.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : souffle de surprise façon anime. À jouer au début d’une réplique.",
+  "duree_s": 0.667,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.3,
+   "niveau95_db": -13.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_oh_03.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : souffle de surprise façon anime. À jouer au début d’une réplique.",
+  "duree_s": 0.835,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.9,
+   "niveau95_db": -13.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_rire_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : petit rire « hihi ». À jouer au début d’une réplique.",
+  "duree_s": 0.742,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.2,
+   "niveau95_db": -9.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_rire_02.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : petit rire. À jouer au début d’une réplique.",
+  "duree_s": 1.132,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.9,
+   "niveau95_db": -15.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_hein_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hein ? » interrogatif façon anime. À jouer au début d’une réplique.",
+  "duree_s": 0.484,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.6,
+   "niveau95_db": -6.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_wah_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « wah ! » étonné. À jouer au début d’une réplique.",
+  "duree_s": 0.649,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.5,
+   "niveau95_db": -9.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_ah_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « ah ! ». À jouer au début d’une réplique.",
+  "duree_s": 0.492,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.6,
+   "niveau95_db": -8.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_euh_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « euh… » hésitant. À jouer au début d’une réplique.",
+  "duree_s": 0.598,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.4,
+   "niveau95_db": -8.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_cartoon_aie_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « aïe ! » (voix aiguë à l’hélium, très dessin animé). À jouer au début d’une réplique.",
+  "duree_s": 0.802,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/24-cute-fighting-game-voice-recordings",
+  "pack": "OpenGameArt : « 24 cute fighting game voice recordings »",
+  "auteur": "bart (Bart Kelsey) — voix : sa femme, à l’hélium ; lien opengameart.org demandé",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.0,
+   "niveau95_db": -7.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:24-cute-fighting-game-voice-recordings",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_cartoon_ouf_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « ouf ! » bref (voix à l’hélium). À jouer au début d’une réplique.",
+  "duree_s": 0.222,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/24-cute-fighting-game-voice-recordings",
+  "pack": "OpenGameArt : « 24 cute fighting game voice recordings »",
+  "auteur": "bart (Bart Kelsey) — voix : sa femme, à l’hélium ; lien opengameart.org demandé",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.7,
+   "niveau95_db": -7.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:24-cute-fighting-game-voice-recordings",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_cartoon_hiya_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hiya ! » cri d’action (voix à l’hélium). À jouer au début d’une réplique.",
+  "duree_s": 1.181,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/24-cute-fighting-game-voice-recordings",
+  "pack": "OpenGameArt : « 24 cute fighting game voice recordings »",
+  "auteur": "bart (Bart Kelsey) — voix : sa femme, à l’hélium ; lien opengameart.org demandé",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.0,
+   "niveau95_db": -10.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:24-cute-fighting-game-voice-recordings",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_cartoon_aie_02.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « aouch ! » (voix à l’hélium). À jouer au début d’une réplique.",
+  "duree_s": 0.561,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/24-cute-fighting-game-voice-recordings",
+  "pack": "OpenGameArt : « 24 cute fighting game voice recordings »",
+  "auteur": "bart (Bart Kelsey) — voix : sa femme, à l’hélium ; lien opengameart.org demandé",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.1,
+   "niveau95_db": -11.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:24-cute-fighting-game-voice-recordings",
+   "morceau": null,
+   "conditions": null
+  }
+ }
+]
