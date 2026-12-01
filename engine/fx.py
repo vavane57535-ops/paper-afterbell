@@ -482,3 +482,175 @@ def motes(dst, cam, age, dur, seed, p):
             hx, hy = math.cos(a) * sz, math.sin(a) * sz * 0.6
             pts = np.array([(x - hx, y - hy), (x + hy * 0.5, y - hx * 0.5), (x + hx, y + hy), (x - hy * 0.5, y + hx * 0.5)], np.float32)
             fill_poly(dst, pts, c, 0.9 * al)
+
+
+# ------------------------------------------------------------------ viseurs, lances, propulseurs (scène d'essai)
+def _circle_pts(x, y, r, a0=0.0, a1=360.0, n=48, ry=None):
+    ry = r if ry is None else ry
+    return np.array([(x + math.cos(math.radians(a0 + (a1 - a0) * i / n)) * r, y - math.sin(math.radians(a0 + (a1 - a0) * i / n)) * ry) for i in range(n + 1)], np.float32)
+
+
+@fx('homing_lock')
+def homing_lock(dst, cam, age, dur, seed, p):
+    """viseur BLEU de la homing attack (Evan seulement) qui CLAQUE sur la cible : arrive grand et tourné de 45°, se resserre
+    en 3 images avec un léger rebond, flash au verrouillage, puis tient (clignote sur les 6 dernières images).
+    Traits OPAQUES (pas additifs) : il reste bleu sur n'importe quel décor.
+    p: x, y (monde ; attach=cible, off=(0, mid)), r (rayon, unités monde, défaut 13), color (défaut bleu d'Evan), blink"""
+    x, y = cam.w2s(p['x'], p['y'])
+    blue = hexc(p.get('color', '#2f7bff')); light = hexc('#bfe0ff'); white = (255, 255, 255)
+    prof = [2.3, 1.55, 1.08, 0.88, 0.95, 1.0]
+    k = prof[age] if age < len(prof) else 1.0
+    rot = 45.0 * max(0.0, 1 - age / 3.0) + 6.0 * math.sin(age * 0.25)
+    al = [0.5, 0.8, 1.0][age] if age < 3 else 1.0
+    if p.get('blink', True) and age >= dur - 6 and (age // 2) % 2 == 1: al *= 0.25
+    R = p.get('r', 13.0) * cam.z * k
+    w = max(3.0, R * 0.075)
+    ring = _circle_pts(x, y, R, 0, 360, 64)
+    line_mask_draw(dst, [ring], blue, width=w * 3.0, alpha=0.35 * al, blur=w)                 # halo bleu doux
+    line_mask_draw(dst, [ring], (40, 16, 6), width=w * 1.9, alpha=0.8 * al, additive=False)   # liseré sombre (lisible partout)
+    line_mask_draw(dst, [ring], blue, width=w, alpha=al, additive=False)
+    line_mask_draw(dst, [ring], light, width=max(1.5, w * 0.35), alpha=al, additive=False)
+    inner = [_circle_pts(x, y, R * 0.62, a + rot, a + rot + 50, 12) for a in (20, 140, 260)]
+    line_mask_draw(dst, inner, (40, 16, 6), width=max(3.0, w * 1.3), alpha=0.7 * al, additive=False)
+    line_mask_draw(dst, inner, light, width=max(2.0, w * 0.6), alpha=al, additive=False)
+    for a in (45, 135, 225, 315):           # 4 pointes vers l'intérieur
+        aa = math.radians(a + rot)
+        ca, sa = math.cos(aa), -math.sin(aa)
+        tip = (x + ca * R * 0.80, y + sa * R * 0.80)
+        b1 = (x + ca * R * 1.2 - sa * R * 0.14, y + sa * R * 1.2 + ca * R * 0.14)
+        b2 = (x + ca * R * 1.2 + sa * R * 0.14, y + sa * R * 1.2 - ca * R * 0.14)
+        t = np.array([tip, b1, b2], np.float32)
+        line_mask_draw(dst, [np.vstack([t, t[:1]])], (40, 16, 6), width=w * 1.2, alpha=0.8 * al, additive=False)
+        fill_poly(dst, t, blue, al)
+    d = R * 0.11
+    fill_poly(dst, np.array([(x, y - d), (x + d, y), (x, y + d), (x - d, y)], np.float32), white, al)
+    if 3 <= age <= 6:                        # le « clac » : anneau qui s'ouvre + petit éclat
+        u = (age - 3) / 3.0
+        line_mask_draw(dst, [_circle_pts(x, y, R * (1.0 + 0.8 * u), 0, 360, 64)], light, width=w * (1.5 - u), alpha=(1 - u) * 0.9, additive=False)
+        glow(dst, x, y, R * 1.1, color=blue, gain=0.35 * (1 - u))
+
+
+SPEAR = {   # BGR : (halo, bord, cœur, éclat)
+    'chaos': (hexc('#b00010'), hexc('#ff2418'), (6, 0, 8), hexc('#ffd8cc')),
+    'blue': (hexc('#1040c0'), hexc('#4aa8ff'), (40, 10, 0), hexc('#e8f6ff')),
+}
+
+
+@fx('spear')
+def spear(dst, cam, age, dur, seed, p):
+    """LANCE D'ÉNERGIE rouge et noire (copie de la lance du chaos) qui se forme au-dessus d'une paume.
+    Formation : des filaments convergent (form/2 images), puis la lance s'allonge (form/2), crépite, et pointe.
+    p: x, y (centre de la lance, ou son talon si anchor='back' ; monde) ; ang (deg, sens de la pointe, y vers le haut) ; len, w ;
+       form (images de formation, défaut 14) ; palm=(x, y) (monde : lueur dans la paume) ; ang_to + turn=(t0, t1) (elle pivote
+       pour viser) ; scheme 'chaos' (défaut) | 'blue' ; fadeout (images)"""
+    halo, edge, core, hot = SPEAR.get(p.get('scheme', 'chaos'), SPEAR['chaos'])
+    form = p.get('form', 14)
+    L0, w0 = p.get('len', 46.0), p.get('w', 4.2)
+    ang = p.get('ang', 0.0)
+    if 'ang_to' in p:
+        t0, t1 = p.get('turn', (form, form + 8))
+        ang = ang + (p['ang_to'] - ang) * ease((age - t0) / max(1, t1 - t0), 'io') if age > t0 else ang
+    fade = 1.0
+    if 'fadeout' in p and age >= dur - p['fadeout']: fade = max(0.0, (dur - age) / p['fadeout'])
+    half = form * 0.5
+    grow = ease((age - half) / max(1, form - half), 'out3') if age >= half else 0.0
+    a = math.radians(ang)
+    dx, dy = math.cos(a), math.sin(a); nx, ny = -dy, dx
+    cx, cy = p['x'], p['y']
+    if p.get('anchor') == 'back':            # (x, y) = talon de la lance : elle part de là dans la direction visée
+        cx, cy = cx + dx * L0 * 0.5 * max(grow, 0.15), cy + dy * L0 * 0.5 * max(grow, 0.15)
+    r = rng(seed + age * 7)
+    if 'palm' in p:
+        px_, py_ = cam.w2s(*p['palm'])
+        g = 0.5 + 0.5 * min(1.0, age / max(1, half))
+        glow(dst, px_, py_, w0 * cam.z * 4.5, color=halo, gain=0.8 * g * fade)
+        glow(dst, px_, py_, w0 * cam.z * 1.4, color=hot, gain=0.7 * g * fade)
+    if age < form:                           # filaments qui convergent vers la lance
+        u = min(1.0, age / max(1, form * 0.8))
+        segs = []
+        rr = rng(seed + 3)
+        for i in range(12):
+            aa = rr.random() * 2 * math.pi; R0 = L0 * (0.35 + 0.45 * rr.random())
+            d0 = R0 * (1 - u) + 2; d1 = d0 + R0 * 0.25 * (1 - u) + 3
+            segs.append([cam.w2s(cx + math.cos(aa) * d0, cy + math.sin(aa) * d0), cam.w2s(cx + math.cos(aa) * d1, cy + math.sin(aa) * d1)])
+        line_mask_draw(dst, segs, edge, width=max(2.0, cam.z * 0.5), alpha=0.9 * fade, blur=1.0)
+        glow(dst, *cam.w2s(cx, cy), w0 * cam.z * (1.5 + 3 * u), color=halo, gain=0.7 * fade)
+    if grow <= 0.01: return
+    L = L0 * grow; w = w0 * (0.6 + 0.4 * grow)
+
+    def shape(k, jit):
+        prof = [(-0.5, 0.0), (-0.38, 0.55), (-0.26, 0.9), (-0.05, 1.0), (0.12, 0.85), (0.3, 0.5), (0.5, 0.0)]
+        up, dn = [], []
+        for (u, hw) in prof:
+            j = 1 + jit * (r.random() - 0.5)
+            ux = cx + dx * L * u * (1 + 0.05 * (k - 1)); uy = cy + dy * L * u * (1 + 0.05 * (k - 1))
+            up.append(cam.w2s(ux + nx * w * hw * k * j, uy + ny * w * hw * k * j))
+            dn.append(cam.w2s(ux - nx * w * hw * k * j, uy - ny * w * hw * k * j))
+        return np.array(up + dn[::-1], np.float32)
+    al = fade
+    fill_poly(dst, shape(2.4, 0.5), halo, 0.55 * al, blur=cam.z * 1.6, additive=True)
+    fill_poly(dst, shape(1.35, 0.35), edge, 0.95 * al, blur=1.2)
+    fill_poly(dst, shape(0.85, 0.2), core, 0.92 * al)                    # cœur NOIR
+    tip = cam.w2s(cx + dx * L * 0.5, cy + dy * L * 0.5)
+    back = cam.w2s(cx - dx * L * 0.4, cy - dy * L * 0.4)
+    line_mask_draw(dst, [np.array([back, tip], np.float32)], edge, width=max(1.5, cam.z * 0.35), alpha=0.8 * al)
+    glow(dst, tip[0], tip[1], w * cam.z * 1.6, color=hot, gain=0.8 * al)
+    if age % 2 == 0:                          # crépitement
+        bolt(dst, cam, age, dur, seed + age, dict(x=cx + dx * L * (r.random() - 0.5) * 0.8, y=cy + dy * L * (r.random() - 0.5) * 0.8, r=w * 3.2, n=2,
+                                                  scheme=(hot, edge, halo), alpha=0.85 * al))
+
+
+_FLAME_IDS = {}
+
+
+def _flame_frames(sheet_name):
+    from .sprites import sheet
+    sh = sheet(sheet_name)
+    ids = _FLAME_IDS.get(sheet_name)
+    if ids is None:
+        ids = _FLAME_IDS[sheet_name] = list(sh.cat.effects.get('flammes_propulseur') or [])
+    return sh, ids
+
+
+@fx('thruster')
+def thruster(dst, cam, age, dur, seed, p):
+    """flammes des semelles-propulseurs : les 4 images « flammes_propulseur » de la planche de Metallix (catalogue,
+    effets), posées sur les bouts des semelles mesurés sur l'image affichée, orientées à l'opposé du mouvement.
+    p: pts [(x, y)] et ang (deg) remplis par le Director (attach=acteur) ou donnés ; k (échelle de la planche) ;
+       size (0.42 = largeur de la flamme / planche), power (longueur, 0..1.6), sheet ('metallix'), fps (15), glow (1.0)"""
+    pts = p.get('pts') or []
+    if not pts: return
+    pw = p.get('power', 1.0)
+    if 'fadein' in p: pw *= min(1.0, (age + 1) / p['fadein'])
+    if 'fadeout' in p and age >= dur - p['fadeout']: pw *= max(0.0, (dur - age) / p['fadeout'])
+    if pw <= 0.02: return
+    sh, ids = _flame_frames(p.get('sheet', 'metallix'))
+    ang = math.radians(p.get('ang', -90.0))
+    d = (math.cos(ang), math.sin(ang))
+    ux, uy = -d[0], -d[1]
+    nx_, ny_ = d[1], d[0]
+    k = p.get('k', sh.scale) * p.get('size', 0.42)
+    fps = p.get('fps', 15.0)
+    for i, (px_, py_) in enumerate(pts):
+        fl = 1 + 0.16 * math.sin(age * 2.3 + i * 1.7) + 0.08 * math.sin(age * 5.1 + i)
+        Lk, Wk = k * pw * fl, k * (0.75 + 0.25 * min(1.0, pw)) * (1 + 0.05 * math.sin(age * 3.7 + i))
+        if ids:
+            gk = ids[(int(age * fps / 30.0) + i) % len(ids)]
+            fr = sh.frame(gk, 'R', False)
+            w_, h_ = fr.w, fr.h
+            A = np.array([[ux * Lk, nx_ * Wk, 0], [uy * Lk, ny_ * Wk, 0], [0, 0, 1.0]])
+            A[0, 2] = px_ - (ux * Lk * w_ + nx_ * Wk * h_ / 2)
+            A[1, 2] = py_ - (uy * Lk * w_ + ny_ * Wk * h_ / 2)
+            M = cam.M @ A
+            pm = tint_sprite(fr.rgba, alpha=min(1.0, pw * 1.2))
+            warp_pm(dst, pm, M)
+            size_px = h_ * Wk * cam.z
+        else:                                 # repli HD sobre : cône additif
+            size_px = 18 * k * cam.z
+            tip = cam.w2s(px_ + d[0] * 30 * Lk, py_ + d[1] * 30 * Lk)
+            sx_, sy_ = cam.w2s(px_, py_)
+            line_mask_draw(dst, [np.array([(sx_, sy_), tip], np.float32)], hexc('#ff8a1c'), width=size_px * 0.6, alpha=0.8 * pw, blur=size_px * 0.2)
+        sx_, sy_ = cam.w2s(px_, py_)
+        g = p.get('glow', 1.0) * min(1.0, pw)
+        glow(dst, sx_, sy_, size_px * 1.3, color=hexc('#ff9a28'), gain=0.55 * g)
+        glow(dst, sx_, sy_, size_px * 0.45, color=hexc('#fff2c0'), gain=0.8 * g)

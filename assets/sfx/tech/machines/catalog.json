@@ -1,0 +1,686 @@
+[
+ {
+  "fichier": "tech/machines/demarrage_serveur_nas_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "demarrage",
+   "serveur",
+   "disque_dur",
+   "ventilateur",
+   "machine"
+  ],
+  "description": "Démarrage d’un vrai serveur NAS (4 disques) : ventilateurs qui se lancent, disques qui démarrent un par un (25 s). Serveur Discord qui démarre / salle des serveurs.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/nas-starting-s1622.html",
+  "pack": "BigSoundBank : « NAS, starting » (#1622)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.8,
+   "niveau95_db": -13.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1622",
+   "morceau": [
+    0.0,
+    25.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/machines/serveur_nas_en_marche_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "serveur",
+   "disque_dur",
+   "ventilateur",
+   "machine",
+   "boucle"
+  ],
+  "description": "Serveur NAS en marche : disques qui grattent et ventilation (20 s). Salle des serveurs, ordinateur qui travaille.",
+  "duree_s": 20.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/nas-starting-s1622.html",
+  "pack": "BigSoundBank : « NAS, starting » (#1622)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -23.8,
+   "niveau95_db": -22.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1622",
+   "morceau": [
+    60.0,
+    80.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/machines/lecteur_cd_demarrage_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "demarrage",
+   "lecteur",
+   "mecanisme",
+   "machine"
+  ],
+  "description": "Lecteur CD qui démarre : mécanisme, moteur qui accélère, tête qui cherche (≈8 s).",
+  "duree_s": 7.753,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cd-drive-boot-1-s2651.html",
+  "pack": "BigSoundBank : « CD drive boot #1 » (#2651)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.8,
+   "niveau95_db": -21.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2651",
+   "morceau": [
+    0.7,
+    8.5
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/machines/lecteur_cd_demarrage_02.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "demarrage",
+   "lecteur",
+   "mecanisme",
+   "machine"
+  ],
+  "description": "Lecteur CD qui démarre, autre prise (≈8 s).",
+  "duree_s": 8.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cd-drive-boot-2-s2652.html",
+  "pack": "BigSoundBank : « CD drive boot #2 » (#2652)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -28.9,
+   "niveau95_db": -24.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2652",
+   "morceau": [
+    1.0,
+    9.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/machines/lecteur_cd_court_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "demarrage",
+   "lecteur",
+   "clic"
+  ],
+  "description": "Lecteur CD : petit démarrage bref (clac + moteur).",
+  "duree_s": 1.165,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cd-drive-boot-4-s2654.html",
+  "pack": "BigSoundBank : « CD drive boot #4 » (#2654)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -26.7,
+   "niveau95_db": -21.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2654",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/machines/disquette_insertion_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "disquette",
+   "insertion",
+   "retro",
+   "ordinateur"
+  ],
+  "description": "Disquette 3,5\" qu’on insère dans un lecteur : clac mécanique.",
+  "duree_s": 1.321,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/floppy-disk-3-5-input-s1395.html",
+  "pack": "BigSoundBank : « Floppy disk (3.5\"), input » (#1395)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.7,
+   "niveau95_db": -18.4,
+   "paliers_ecretage_source": 3,
+   "cle_source": "bsb:1395",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/machines/disquette_lecture_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "disquette",
+   "lecture",
+   "donnees",
+   "chargement",
+   "ordinateur"
+  ],
+  "description": "Lecteur de disquette qui lit : grattements et cliquetis de tête (12 s). Chargement de données / virus.",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/floppy-disk-3-5-reading-s1396.html",
+  "pack": "BigSoundBank : « Floppy disk (3.5\"), reading » (#1396)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.5,
+   "niveau95_db": -22.5,
+   "paliers_ecretage_source": 3,
+   "cle_source": "bsb:1396",
+   "morceau": [
+    0.0,
+    12.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/machines/disquette_ejection_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "disquette",
+   "ejection",
+   "ordinateur"
+  ],
+  "description": "Disquette éjectée : clac mécanique.",
+  "duree_s": 0.969,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/floppy-disk-3-5-output-s1397.html",
+  "pack": "BigSoundBank : « Floppy disk (3.5\"), output » (#1397)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.7,
+   "niveau95_db": -12.1,
+   "paliers_ecretage_source": 5,
+   "cle_source": "bsb:1397",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/machines/ventilateur_ordinateur_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "ventilateur",
+   "ordinateur",
+   "continu",
+   "boucle",
+   "room_tone"
+  ],
+  "description": "Ventilation d’un ordinateur Power Mac G5 : souffle continu (10 s, à boucler). PC allumé dans la pièce.",
+  "duree_s": 9.913,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/computer-1-ventilation-s0125.html",
+  "pack": "BigSoundBank : « Computer 1 (Ventilation) » (#0125)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.2,
+   "niveau95_db": -11.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0125",
+   "morceau": [
+    0.0,
+    10.0
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/machines/imprimante_laser_demarrage_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "demarrage",
+   "imprimante",
+   "machine",
+   "moteur"
+  ],
+  "description": "Imprimante laser qui démarre : moteurs, ventilation, mécanisme bruyant (12 s).",
+  "duree_s": 12.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/laser-printer-start-s0394.html",
+  "pack": "BigSoundBank : « Laser printer start » (#0394)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.1,
+   "niveau95_db": -17.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0394",
+   "morceau": [
+    0.0,
+    12.0
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/machines/extinction_machine_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "extinction",
+   "arret",
+   "machine",
+   "ordinateur",
+   "robot",
+   "power_down"
+  ],
+  "description": "Machine qui s’éteint : moteur qui ralentit et descend dans le grave (enregistrement d’aspirateur retravaillé). Ordinateur / robot qui s’éteint.",
+  "duree_s": 2.041,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/machine-shutting-down",
+  "pack": "OpenGameArt : « Machine shutting down »",
+  "auteur": "Cough-E",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.1,
+   "niveau95_db": -20.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:machine-shutting-down",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/machines/extinction_ventilation_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "extinction",
+   "arret",
+   "ventilation",
+   "machine",
+   "power_down"
+  ],
+  "description": "Hotte aspirante à fond puis coupée : le souffle s’arrête et le moteur ralentit. Ordinateur / serveur qui s’éteint.",
+  "duree_s": 6.856,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electric-hood-2-s0062.html",
+  "pack": "BigSoundBank : « Electric hood #2 » (#0062)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.2,
+   "niveau95_db": -19.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0062",
+   "morceau": [
+    9.0,
+    16.23
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/machines/disjoncteur_coupure_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "disjoncteur",
+   "coupure_courant",
+   "clac",
+   "electricite"
+  ],
+  "description": "Disjoncteur électrique qui saute : « clac » sec. Coupure de courant.",
+  "duree_s": 0.119,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
+  "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -23.3,
+   "niveau95_db": -19.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1092",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/machines/disjoncteur_coupure_02.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "disjoncteur",
+   "coupure_courant",
+   "clac",
+   "electricite"
+  ],
+  "description": "Disjoncteur électrique qui saute : « clac » sec. Coupure de courant.",
+  "duree_s": 0.12,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
+  "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.0,
+   "niveau95_db": -18.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1092",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/machines/disjoncteur_rearmement_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "disjoncteur",
+   "retour_courant",
+   "clac",
+   "electricite"
+  ],
+  "description": "Disjoncteur qu’on réarme : « clac » mécanique. Courant rétabli.",
+  "duree_s": 0.284,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
+  "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -26.3,
+   "niveau95_db": -18.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1092",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/machines/disjoncteur_rearmement_02.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "disjoncteur",
+   "retour_courant",
+   "clac",
+   "electricite"
+  ],
+  "description": "Disjoncteur qu’on réarme : « clac » mécanique. Courant rétabli.",
+  "duree_s": 0.195,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
+  "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.7,
+   "niveau95_db": -18.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1092",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/machines/gros_interrupteur_industriel_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "interrupteur",
+   "industriel",
+   "coupure_courant",
+   "remise_sous_tension",
+   "cinema"
+  ],
+  "description": "Énorme interrupteur industriel « de film » qui claque avec résonance de grand hangar. Coupure générale / remise sous tension.",
+  "duree_s": 1.972,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/industrial-switch-1-s3061.html",
+  "pack": "BigSoundBank : « Industrial switch #1 » (#3061)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": false,
+  "remarque": "Montage par BigSoundBank à partir d’enregistrements (bruit d’interrupteur + barre de fer + réverbération).",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.9,
+   "niveau95_db": -16.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3061",
+   "morceau": null,
+   "conditions": "Computer, Sound design"
+  }
+ },
+ {
+  "fichier": "tech/machines/gros_interrupteur_industriel_02.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "interrupteur",
+   "industriel",
+   "coupure_courant",
+   "remise_sous_tension",
+   "cinema"
+  ],
+  "description": "Énorme interrupteur industriel « de film » qui claque avec résonance de grand hangar. Coupure générale / remise sous tension.",
+  "duree_s": 2.005,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/industrial-switch-2-s3062.html",
+  "pack": "BigSoundBank : « Industrial switch #2 » (#3062)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": false,
+  "remarque": "Montage par BigSoundBank à partir d’enregistrements (bruit d’interrupteur + barre de fer + réverbération).",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.6,
+   "niveau95_db": -20.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3062",
+   "morceau": null,
+   "conditions": "Computer, Sound design"
+  }
+ },
+ {
+  "fichier": "tech/machines/gros_interrupteur_industriel_03.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "interrupteur",
+   "industriel",
+   "coupure_courant",
+   "remise_sous_tension",
+   "cinema"
+  ],
+  "description": "Énorme interrupteur industriel « de film » qui claque avec résonance de grand hangar. Coupure générale / remise sous tension.",
+  "duree_s": 1.724,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/industrial-switch-3-s3063.html",
+  "pack": "BigSoundBank : « Industrial Switch #3 » (#3063)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": false,
+  "remarque": "Montage par BigSoundBank à partir d’enregistrements (bruit d’interrupteur + barre de fer + réverbération).",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -26.0,
+   "niveau95_db": -19.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3063",
+   "morceau": null,
+   "conditions": "Computer, Sound design"
+  }
+ },
+ {
+  "fichier": "tech/machines/moteur_carte_graphique_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "machine",
+   "ventilateur",
+   "ordinateur",
+   "boucle"
+  ],
+  "description": "Ventilateur de carte graphique et disque dur enregistrés et mis en boucle : ronflement électrique serré (1,7 s). PC qui force, machine qui tourne.",
+  "duree_s": 1.735,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/toy-car-motor-loop",
+  "pack": "OpenGameArt : « Toy car motor loop (carte graphique + disque dur) »",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -11.7,
+   "niveau95_db": -10.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:toy-car-motor-loop",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/machines/debranchement_prise_01.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "prise",
+   "debranchement",
+   "coupure_courant",
+   "clic",
+   "ordinateur"
+  ],
+  "description": "Prise électrique qu’on arrache du mur : petit « clac » plastique. Ordinateur / robot débranché.",
+  "duree_s": 0.369,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.9,
+   "niveau95_db": -17.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/machines/debranchement_prise_02.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "prise",
+   "debranchement",
+   "branchement",
+   "clic"
+  ],
+  "description": "Prise qu’on débranche / rebranche : « clac » plastique sec.",
+  "duree_s": 0.747,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.2,
+   "niveau95_db": -15.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/machines/debranchement_prise_03.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "prise",
+   "debranchement",
+   "branchement",
+   "clic"
+  ],
+  "description": "Prise qu’on débranche / rebranche : « clac » plastique sec.",
+  "duree_s": 0.288,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.7,
+   "niveau95_db": -14.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/machines/debranchement_prise_04.wav",
+  "categorie": "tech/machines",
+  "tags": [
+   "prise",
+   "debranchement",
+   "branchement",
+   "clic"
+  ],
+  "description": "Prise qu’on débranche / rebranche : « clac » plastique sec.",
+  "duree_s": 0.235,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -14.8,
+   "niveau95_db": -9.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ }
+]

@@ -1,101 +1,6 @@
 [
  {
-  "fichier": "puissance/explosions/petard_01.wav",
-  "categorie": "puissance/explosions",
-  "tags": [
-   "explosion",
-   "petard",
-   "detonation",
-   "petite",
-   "claquement"
-  ],
-  "description": "Pétard à mèche qui explose en plein air : détonation sèche et claquante, petit écho.",
-  "duree_s": 0.658,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/firecracker-with-wick-1-s1137.html",
-  "pack": "BigSoundBank : « Firecracker with wick #1 » (#1137)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/explosions/petard_02.wav",
-  "categorie": "puissance/explosions",
-  "tags": [
-   "explosion",
-   "petard",
-   "detonation",
-   "petite",
-   "claquement"
-  ],
-  "description": "Pétard à mèche qui explose en plein air : détonation sèche et claquante, petit écho.",
-  "duree_s": 0.533,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/firecracker-with-wick-2-s1138.html",
-  "pack": "BigSoundBank : « Firecracker with wick #2 » (#1138)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/explosions/petard_03.wav",
-  "categorie": "puissance/explosions",
-  "tags": [
-   "explosion",
-   "petard",
-   "detonation",
-   "petite",
-   "claquement"
-  ],
-  "description": "Pétard à mèche qui explose en plein air : détonation sèche et claquante, petit écho.",
-  "duree_s": 0.652,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/firecracker-with-wick-3-s1139.html",
-  "pack": "BigSoundBank : « Firecracker with wick #3 » (#1139)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/explosions/petard_04.wav",
-  "categorie": "puissance/explosions",
-  "tags": [
-   "explosion",
-   "petard",
-   "detonation",
-   "petite",
-   "claquement"
-  ],
-  "description": "Pétard à mèche qui explose en plein air : détonation sèche et claquante, petit écho.",
-  "duree_s": 0.699,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/firecracker-with-wick-4-s1140.html",
-  "pack": "BigSoundBank : « Firecracker with wick #4 » (#1140)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
   "fichier": "puissance/explosions/petard_leger_01.wav",
-  "categorie": "puissance/explosions",
-  "tags": [
-   "explosion",
-   "petard",
-   "petite",
-   "pop",
-   "comique"
-  ],
-  "description": "Petit pétard de Noël (à tirer à la main) : « pan » léger et sec.",
-  "duree_s": 0.242,
-  "intensite": "faible",
-  "source": "https://bigsoundbank.com/firecrackers-s0919.html",
-  "pack": "BigSoundBank : « Firecrackers » (#0919)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/explosions/petard_leger_02.wav",
   "categorie": "puissance/explosions",
   "tags": [
    "explosion",
@@ -114,6 +19,25 @@
   "enregistrement_reel": true
  },
  {
+  "fichier": "puissance/explosions/petard_leger_02.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petard",
+   "petite",
+   "pop",
+   "comique"
+  ],
+  "description": "Petit pétard de Noël (à tirer à la main) : « pan » léger et sec.",
+  "duree_s": 0.24,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/firecrackers-s0919.html",
+  "pack": "BigSoundBank : « Firecrackers » (#0919)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
   "fichier": "puissance/explosions/petard_leger_03.wav",
   "categorie": "puissance/explosions",
   "tags": [
@@ -124,7 +48,7 @@
    "comique"
   ],
   "description": "Petit pétard de Noël (à tirer à la main) : « pan » léger et sec.",
-  "duree_s": 0.238,
+  "duree_s": 0.237,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/firecrackers-s0919.html",
   "pack": "BigSoundBank : « Firecrackers » (#0919)",
@@ -143,7 +67,7 @@
    "etincelle"
   ],
   "description": "Pétard claque-doigts jeté au sol : minuscule détonation qui claque.",
-  "duree_s": 0.164,
+  "duree_s": 0.163,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/bang-snaps-s0550.html",
   "pack": "BigSoundBank : « Exploding bang-snaps » (#0550)",
@@ -162,7 +86,7 @@
    "etincelle"
   ],
   "description": "Pétard claque-doigts jeté au sol : minuscule détonation qui claque.",
-  "duree_s": 0.15,
+  "duree_s": 0.149,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/bang-snaps-s0550.html",
   "pack": "BigSoundBank : « Exploding bang-snaps » (#0550)",
@@ -181,7 +105,7 @@
    "echo"
   ],
   "description": "Détonation de pétard / feu d’artifice enregistrée en extérieur : petite explosion franche avec écho.",
-  "duree_s": 0.776,
+  "duree_s": 0.772,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -200,7 +124,7 @@
    "echo"
   ],
   "description": "Détonation de pétard / feu d’artifice enregistrée en extérieur : petite explosion franche avec écho.",
-  "duree_s": 0.979,
+  "duree_s": 0.92,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -219,7 +143,7 @@
    "echo"
   ],
   "description": "Détonation de pétard / feu d’artifice enregistrée en extérieur : petite explosion franche avec écho.",
-  "duree_s": 0.913,
+  "duree_s": 0.911,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -238,7 +162,7 @@
    "echo"
   ],
   "description": "Détonation de pétard / feu d’artifice enregistrée en extérieur : petite explosion franche avec écho.",
-  "duree_s": 0.817,
+  "duree_s": 0.798,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -266,24 +190,6 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/explosions/explosion_petite_06.wav",
-  "categorie": "puissance/explosions",
-  "tags": [
-   "explosion",
-   "petite",
-   "courte",
-   "craquement"
-  ],
-  "description": "Explosion courte mixée à partir de vrais pétards du Nouvel An : boum bref avec craquement.",
-  "duree_s": 1.052,
-  "intensite": "moyenne",
-  "source": "https://opengameart.org/content/3-background-crash-explosion-bang-sounds",
-  "pack": "3 Background Crash Explosion Bang Sounds",
-  "auteur": "qubodup (Iwan Gabovitch)",
-  "licence": "CC-BY 3.0 (page multi-licence CC-BY 3.0 / GPL : on utilise CC-BY 3.0)",
-  "enregistrement_reel": true
- },
- {
   "fichier": "puissance/explosions/explosion_moyenne_01.wav",
   "categorie": "puissance/explosions",
   "tags": [
@@ -294,7 +200,7 @@
    "boum"
   ],
   "description": "Gros pétard « canon » enregistré en extérieur : explosion grave et ronde, avec réverbération naturelle.",
-  "duree_s": 0.974,
+  "duree_s": 0.941,
   "intensite": "forte",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -332,7 +238,7 @@
    "boum"
   ],
   "description": "Gros pétard « canon » enregistré en extérieur : explosion grave et ronde, avec réverbération naturelle.",
-  "duree_s": 0.709,
+  "duree_s": 0.707,
   "intensite": "forte",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -351,7 +257,7 @@
    "boum"
   ],
   "description": "Gros pétard « canon » enregistré en extérieur : explosion grave et ronde, avec réverbération naturelle.",
-  "duree_s": 0.785,
+  "duree_s": 0.775,
   "intensite": "forte",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -370,7 +276,7 @@
    "boum"
   ],
   "description": "Gros pétard « canon » enregistré en extérieur : explosion grave et ronde, avec réverbération naturelle.",
-  "duree_s": 0.747,
+  "duree_s": 0.742,
   "intensite": "forte",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -389,7 +295,7 @@
    "eclat"
   ],
   "description": "Bombe de feu d’artifice qui éclate : détonation puissante suivie de crépitements d’étincelles.",
-  "duree_s": 1.033,
+  "duree_s": 1.019,
   "intensite": "forte",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -408,7 +314,7 @@
    "eclat"
   ],
   "description": "Bombe de feu d’artifice qui éclate : détonation puissante suivie de crépitements d’étincelles.",
-  "duree_s": 1.031,
+  "duree_s": 1.03,
   "intensite": "forte",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -427,7 +333,7 @@
    "eclat"
   ],
   "description": "Bombe de feu d’artifice qui éclate : détonation puissante suivie de crépitements d’étincelles.",
-  "duree_s": 0.96,
+  "duree_s": 0.938,
   "intensite": "forte",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -446,29 +352,12 @@
    "eclat"
   ],
   "description": "Bombe de feu d’artifice qui éclate : détonation puissante suivie de crépitements d’étincelles.",
-  "duree_s": 1.154,
+  "duree_s": 1.152,
   "intensite": "forte",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/explosions/explosion_moyenne_10.wav",
-  "categorie": "puissance/explosions",
-  "tags": [
-   "explosion",
-   "moyenne",
-   "fracas"
-  ],
-  "description": "Explosion moyenne mixée à partir de vrais pétards du Nouvel An : boum et fracas.",
-  "duree_s": 1.421,
-  "intensite": "forte",
-  "source": "https://opengameart.org/content/3-background-crash-explosion-bang-sounds",
-  "pack": "3 Background Crash Explosion Bang Sounds",
-  "auteur": "qubodup (Iwan Gabovitch)",
-  "licence": "CC-BY 3.0 (page multi-licence CC-BY 3.0 / GPL : on utilise CC-BY 3.0)",
   "enregistrement_reel": true
  },
  {
@@ -491,6 +380,25 @@
   "enregistrement_reel": true
  },
  {
+  "fichier": "puissance/explosions/explosion_moyenne_10.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "puissante",
+   "echo",
+   "ville"
+  ],
+  "description": "Mascletà de Valence (pyrotechnie de jour, extrêmement puissante) : une détonation isolée qui résonne entre les immeubles.",
+  "duree_s": 1.161,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
   "fichier": "puissance/explosions/explosion_moyenne_11.wav",
   "categorie": "puissance/explosions",
   "tags": [
@@ -501,7 +409,7 @@
    "ville"
   ],
   "description": "Mascletà de Valence (pyrotechnie de jour, extrêmement puissante) : une détonation isolée qui résonne entre les immeubles.",
-  "duree_s": 1.2,
+  "duree_s": 1.152,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
   "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
@@ -520,7 +428,7 @@
    "ville"
   ],
   "description": "Mascletà de Valence (pyrotechnie de jour, extrêmement puissante) : une détonation isolée qui résonne entre les immeubles.",
-  "duree_s": 1.2,
+  "duree_s": 1.193,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
   "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
@@ -539,26 +447,7 @@
    "ville"
   ],
   "description": "Mascletà de Valence (pyrotechnie de jour, extrêmement puissante) : une détonation isolée qui résonne entre les immeubles.",
-  "duree_s": 1.2,
-  "intensite": "forte",
-  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
-  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/explosions/explosion_moyenne_14.wav",
-  "categorie": "puissance/explosions",
-  "tags": [
-   "explosion",
-   "moyenne",
-   "puissante",
-   "echo",
-   "ville"
-  ],
-  "description": "Mascletà de Valence (pyrotechnie de jour, extrêmement puissante) : une détonation isolée qui résonne entre les immeubles.",
-  "duree_s": 1.2,
+  "duree_s": 1.186,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
   "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
@@ -572,17 +461,17 @@
   "tags": [
    "explosion",
    "enorme",
-   "fracas",
-   "grave",
-   "longue"
+   "onde_de_choc",
+   "resonance",
+   "final"
   ],
-  "description": "Grosse explosion mixée à partir de vrais pétards du Nouvel An : fracas long, boum grave et débris.",
-  "duree_s": 1.983,
+  "description": "Mascletà de Valence, salve finale : énorme détonation qui fait trembler l’air, longue résonance.",
+  "duree_s": 3.002,
   "intensite": "forte",
-  "source": "https://opengameart.org/content/3-background-crash-explosion-bang-sounds",
-  "pack": "3 Background Crash Explosion Bang Sounds",
-  "auteur": "qubodup (Iwan Gabovitch)",
-  "licence": "CC-BY 3.0 (page multi-licence CC-BY 3.0 / GPL : on utilise CC-BY 3.0)",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
  {
@@ -591,12 +480,11 @@
   "tags": [
    "explosion",
    "enorme",
-   "onde_de_choc",
-   "resonance",
-   "final"
+   "grave",
+   "resonance"
   ],
-  "description": "Mascletà de Valence, salve finale : énorme détonation qui fait trembler l’air, longue résonance.",
-  "duree_s": 3.05,
+  "description": "Mascletà de Valence, avant-dernier coup : explosion massive et grave avec queue qui roule.",
+  "duree_s": 1.886,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
   "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
@@ -610,11 +498,12 @@
   "tags": [
    "explosion",
    "enorme",
-   "grave",
-   "resonance"
+   "onde_de_choc",
+   "echo",
+   "final"
   ],
-  "description": "Mascletà de Valence, avant-dernier coup : explosion massive et grave avec queue qui roule.",
-  "duree_s": 1.93,
+  "description": "Mascletà de Valence, dernier coup (le plus fort) : détonation énorme puis l’écho qui roule sur la ville.",
+  "duree_s": 3.601,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
   "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
@@ -628,15 +517,14 @@
   "tags": [
    "explosion",
    "enorme",
-   "onde_de_choc",
-   "echo",
-   "final"
+   "feu_artifice",
+   "resonance"
   ],
-  "description": "Mascletà de Valence, dernier coup (le plus fort) : détonation énorme puis l’écho qui roule sur la ville.",
-  "duree_s": 3.64,
+  "description": "Feu d’artifice en ville (Espagne) : la plus grosse bombe du bouquet, explosion énorme et longue résonance.",
+  "duree_s": 4.426,
   "intensite": "forte",
-  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
-  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "source": "https://bigsoundbank.com/fireworks-s0831.html",
+  "pack": "BigSoundBank : « Fireworks #1 » (#0831)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -648,10 +536,10 @@
    "explosion",
    "enorme",
    "feu_artifice",
-   "resonance"
+   "echo"
   ],
-  "description": "Feu d’artifice en ville (Espagne) : la plus grosse bombe du bouquet, explosion énorme et longue résonance.",
-  "duree_s": 4.5,
+  "description": "Feu d’artifice en ville : grosse bombe qui éclate, détonation profonde et écho.",
+  "duree_s": 2.854,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/fireworks-s0831.html",
   "pack": "BigSoundBank : « Fireworks #1 » (#0831)",
@@ -665,28 +553,10 @@
   "tags": [
    "explosion",
    "enorme",
-   "feu_artifice",
-   "echo"
-  ],
-  "description": "Feu d’artifice en ville : grosse bombe qui éclate, détonation profonde et écho.",
-  "duree_s": 2.95,
-  "intensite": "forte",
-  "source": "https://bigsoundbank.com/fireworks-s0831.html",
-  "pack": "BigSoundBank : « Fireworks #1 » (#0831)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/explosions/explosion_enorme_07.wav",
-  "categorie": "puissance/explosions",
-  "tags": [
-   "explosion",
-   "enorme",
    "crepitement"
   ],
   "description": "Grosse bombe de feu d’artifice : détonation lourde puis pluie de crépitements.",
-  "duree_s": 2.08,
+  "duree_s": 2.079,
   "intensite": "forte",
   "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
   "pack": "25 CC0 bang / firework SFX",
@@ -747,7 +617,7 @@
   "intensite": "forte",
   "source": "https://bigsoundbank.com/fireworks-2-s2672.html",
   "pack": "BigSoundBank : « Fireworks #2 » (#2672)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Pierre Sibanarco",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -781,7 +651,7 @@
    "distance"
   ],
   "description": "Canon effaroucheur entendu de loin : boum sourd qui roule dans la campagne (écho de plusieurs secondes).",
-  "duree_s": 2.146,
+  "duree_s": 2.126,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/explosion-far-away-s1023.html",
   "pack": "BigSoundBank : « Explosion far Away #1 » (#1023)",
@@ -799,7 +669,7 @@
    "distance"
   ],
   "description": "Canon effaroucheur à 250 m : détonation lointaine, sèche et brève.",
-  "duree_s": 0.438,
+  "duree_s": 0.436,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/explosion-far-away-2-s1806.html",
   "pack": "BigSoundBank : « Explosion far away #2 » (#1806)",
@@ -840,7 +710,7 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/fireworks-2-s2672.html",
   "pack": "BigSoundBank : « Fireworks #2 » (#2672)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Pierre Sibanarco",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -872,7 +742,7 @@
    "chute"
   ],
   "description": "Morceaux de pierre qui retombent et rebondissent au sol (retombées après une explosion).",
-  "duree_s": 0.202,
+  "duree_s": 0.199,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -890,7 +760,7 @@
    "chute"
   ],
   "description": "Morceaux de pierre qui retombent et rebondissent au sol (retombées après une explosion).",
-  "duree_s": 0.195,
+  "duree_s": 0.193,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -944,7 +814,7 @@
    "divers"
   ],
   "description": "Objets durs qui tombent et s’éparpillent : débris divers qui retombent.",
-  "duree_s": 0.77,
+  "duree_s": 0.769,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -1032,7 +902,7 @@
    "debris"
   ],
   "description": "Objet dur qui se brise net : craquement de cassure.",
-  "duree_s": 0.408,
+  "duree_s": 0.401,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -1049,7 +919,7 @@
    "debris"
   ],
   "description": "Objet dur qui se brise net : craquement de cassure.",
-  "duree_s": 0.347,
+  "duree_s": 0.346,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -1068,7 +938,7 @@
    "pierre"
   ],
   "description": "Brouette de gravier calcaire renversée : gravats qui se déversent d’un coup et roulent (effondrement de béton, éboulis).",
-  "duree_s": 3.23,
+  "duree_s": 3.112,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/wheelbarrow-of-limestone-reversed-s1634.html",
   "pack": "BigSoundBank : « Wheelbarrow of limestone, reversed » (#1634)",
@@ -1104,7 +974,7 @@
    "debris"
   ],
   "description": "Assiette qui tombe sur du béton et éclate en morceaux : éclats durs et cliquetants.",
-  "duree_s": 1.228,
+  "duree_s": 1.227,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/broken-plate-1-s1643.html",
   "pack": "BigSoundBank : « Broken Plate #1 » (#1643)",
@@ -1122,7 +992,7 @@
    "debris"
   ],
   "description": "Assiette qui tombe sur du béton et éclate en morceaux : éclats durs et cliquetants.",
-  "duree_s": 0.98,
+  "duree_s": 0.979,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/broken-plate-2-s1644.html",
   "pack": "BigSoundBank : « Broken plate #2 » (#1644)",
@@ -1140,7 +1010,7 @@
    "debris"
   ],
   "description": "Assiette qui tombe sur du béton et éclate en morceaux : éclats durs et cliquetants.",
-  "duree_s": 1.246,
+  "duree_s": 1.245,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/broken-plate-3-s1645.html",
   "pack": "BigSoundBank : « Broken plate #3 » (#1645)",
@@ -1158,7 +1028,7 @@
    "remue"
   ],
   "description": "Débris de bois remués et déplacés : planches et morceaux qui s’entrechoquent (décombres).",
-  "duree_s": 2.88,
+  "duree_s": 2.434,
   "intensite": "faible",
   "source": "https://opengameart.org/content/wooden-debris",
   "pack": "Wooden Debris",
@@ -1168,25 +1038,6 @@
  },
  {
   "fichier": "puissance/debris/effondrement_01.wav",
-  "categorie": "puissance/debris",
-  "tags": [
-   "effondrement",
-   "fracas",
-   "enorme",
-   "bois",
-   "ecroulement"
-  ],
-  "description": "Camion qui déverse 10 stères de bûches : énorme fracas de bois qui s’écroule et roule (effondrement massif).",
-  "duree_s": 8.6,
-  "intensite": "forte",
-  "source": "https://bigsoundbank.com/unloading-logs-s1441.html",
-  "pack": "BigSoundBank : « Unloading logs » (#1441)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/debris/effondrement_02.wav",
   "categorie": "puissance/debris",
   "tags": [
    "effondrement",
@@ -1336,24 +1187,6 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/grondements/passage_puissant_03.wav",
-  "categorie": "puissance/grondements",
-  "tags": [
-   "passage",
-   "grondement",
-   "rafale",
-   "souffle"
-  ],
-  "description": "Poids lourd à 90 km/h qui passe tout près : grondement et rafale de vent (souffle de passage).",
-  "duree_s": 21.248,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/truck-passage-2-s1256.html",
-  "pack": "BigSoundBank : « Truck, passage 90km/h #2 » (#1256)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
   "fichier": "puissance/grondements/passage_rapide_01.wav",
   "categorie": "puissance/grondements",
   "tags": [
@@ -1363,29 +1196,10 @@
    "vrombissement"
   ],
   "description": "Scooter qui passe à toute vitesse : vrombissement bref avec effet Doppler.",
-  "duree_s": 4.7,
+  "duree_s": 4.584,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/scooter-passage-s0533.html",
   "pack": "BigSoundBank : « Scooter Passage » (#0533)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/grondements/tremblement_01.wav",
-  "categorie": "puissance/grondements",
-  "tags": [
-   "tremblement",
-   "seisme",
-   "grondement",
-   "chaos",
-   "continu"
-  ],
-  "description": "Fin du « terremoto » de la Mascletà : le grondement continu des détonations fait trembler le sol (séisme, cataclysme).",
-  "duree_s": 10.0,
-  "intensite": "forte",
-  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
-  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -1695,7 +1509,7 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/masts-whistling-1-s2443.html",
   "pack": "BigSoundBank : « Masts whistling #1 » (#2443)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Dorian Clair",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -1726,7 +1540,7 @@
    "jet"
   ],
   "description": "Jet d’air comprimé bref : « pfff » puissant et court (souffle, dash d’énergie).",
-  "duree_s": 0.524,
+  "duree_s": 0.522,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/air-s0138.html",
   "pack": "BigSoundBank : « Air » (#0138)",
@@ -1744,7 +1558,7 @@
    "jet"
   ],
   "description": "Jet d’air comprimé bref : « pfff » puissant et court (souffle, dash d’énergie).",
-  "duree_s": 0.519,
+  "duree_s": 0.518,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/air-s0138.html",
   "pack": "BigSoundBank : « Air » (#0138)",
@@ -1762,7 +1576,7 @@
    "jet"
   ],
   "description": "Jet d’air comprimé bref : « pfff » puissant et court (souffle, dash d’énergie).",
-  "duree_s": 0.64,
+  "duree_s": 0.638,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/air-s0138.html",
   "pack": "BigSoundBank : « Air » (#0138)",
@@ -1780,7 +1594,7 @@
    "jet"
   ],
   "description": "Jet d’air comprimé prolongé : souffle puissant d’une seconde.",
-  "duree_s": 1.075,
+  "duree_s": 1.072,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/air-s0138.html",
   "pack": "BigSoundBank : « Air » (#0138)",
@@ -1798,7 +1612,7 @@
    "jet"
   ],
   "description": "Jet d’air comprimé prolongé : souffle puissant d’une seconde.",
-  "duree_s": 1.022,
+  "duree_s": 1.009,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/air-s0138.html",
   "pack": "BigSoundBank : « Air » (#0138)",
@@ -1816,7 +1630,7 @@
    "sifflant"
   ],
   "description": "Soufflette d’air comprimé : souffle violent et sifflant.",
-  "duree_s": 0.946,
+  "duree_s": 0.944,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
   "pack": "BigSoundBank : « Blow on hand » (#0747)",
@@ -1834,7 +1648,7 @@
    "sifflant"
   ],
   "description": "Soufflette d’air comprimé : souffle violent et sifflant.",
-  "duree_s": 1.174,
+  "duree_s": 1.171,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
   "pack": "BigSoundBank : « Blow on hand » (#0747)",
@@ -1852,7 +1666,7 @@
    "metallique"
   ],
   "description": "Air comprimé soufflé sur une pièce d’aluminium : souffle dur et métallique.",
-  "duree_s": 1.893,
+  "duree_s": 1.888,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/blow-on-piece-s0748.html",
   "pack": "BigSoundBank : « Blow on piece » (#0748)",
@@ -1870,7 +1684,7 @@
    "metallique"
   ],
   "description": "Air comprimé soufflé sur une pièce d’aluminium : souffle dur et métallique.",
-  "duree_s": 1.522,
+  "duree_s": 1.519,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/blow-on-piece-s0748.html",
   "pack": "BigSoundBank : « Blow on piece » (#0748)",
@@ -1893,7 +1707,7 @@
   "intensite": "forte",
   "source": "https://bigsoundbank.com/hiss-of-steam-train-1-s0227.html",
   "pack": "BigSoundBank : « Hiss of steam train #1 » (#0227)",
-  "auteur": "Joseph Sardin",
+  "auteur": "GlaneurDeSons",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -1911,7 +1725,7 @@
   "intensite": "forte",
   "source": "https://bigsoundbank.com/hiss-of-steam-train-2-s0228.html",
   "pack": "BigSoundBank : « Hiss of Steam Train #2 » (#0228)",
-  "auteur": "Joseph Sardin",
+  "auteur": "GlaneurDeSons",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -1979,7 +1793,7 @@
    "vide"
   ],
   "description": "Ouverture d’un joint sous vide : appel d’air brutal, « pop » puis sifflement d’air aspiré.",
-  "duree_s": 1.446,
+  "duree_s": 0.632,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/vacuumpressure-seal-opening",
   "pack": "Vacuum/Pressure Seal Opening",
@@ -2015,7 +1829,7 @@
    "petit"
   ],
   "description": "Allumette qu’on gratte : frottement, « fffshh » de l’embrasement.",
-  "duree_s": 1.439,
+  "duree_s": 1.406,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/match-s0004.html",
   "pack": "BigSoundBank : « Match #1 » (#0004)",
@@ -2050,7 +1864,7 @@
    "allumette"
   ],
   "description": "Allumette craquée qui s’enflamme : grattement puis flamme qui prend.",
-  "duree_s": 3.2,
+  "duree_s": 2.999,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/match-2-s1271.html",
   "pack": "BigSoundBank : « Match #2 » (#1271)",
@@ -2068,7 +1882,7 @@
    "petit"
   ],
   "description": "Briquet : molette qui frotte et petite flamme.",
-  "duree_s": 0.552,
+  "duree_s": 0.516,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/lighter-s0049.html",
   "pack": "BigSoundBank : « Lighter » (#0049)",
@@ -2086,7 +1900,7 @@
    "petit"
   ],
   "description": "Briquet : molette qui frotte et petite flamme.",
-  "duree_s": 0.336,
+  "duree_s": 0.253,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/lighter-s0049.html",
   "pack": "BigSoundBank : « Lighter » (#0049)",
@@ -2104,7 +1918,7 @@
    "rugissement"
   ],
   "description": "Chalumeau : clic du piézo puis flamme qui s’allume et se met à rugir.",
-  "duree_s": 3.4,
+  "duree_s": 3.139,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/blowtorch-s0930.html",
   "pack": "BigSoundBank : « Blowtorch » (#0930)",
@@ -2122,7 +1936,7 @@
    "pop"
   ],
   "description": "Chalumeau oxyacétylénique : « pop » d’allumage puis souffle de flamme.",
-  "duree_s": 3.2,
+  "duree_s": 3.001,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/welding-oxyacetylene-s0932.html",
   "pack": "BigSoundBank : « Welding oxyacetylene » (#0932)",
@@ -2157,7 +1971,7 @@
    "briquet"
   ],
   "description": "Cigarette allumée au briquet : molette, flamme, petite aspiration.",
-  "duree_s": 2.544,
+  "duree_s": 2.473,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/cigarette-ignition-s2131.html",
   "pack": "BigSoundBank : « Cigarette, Ignition » (#2131)",
@@ -2176,7 +1990,7 @@
    "torche"
   ],
   "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
-  "duree_s": 0.55,
+  "duree_s": 0.535,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/torch-fire-spell",
   "pack": "Torch Fire Spell",
@@ -2195,7 +2009,7 @@
    "torche"
   ],
   "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
-  "duree_s": 0.65,
+  "duree_s": 0.603,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/torch-fire-spell",
   "pack": "Torch Fire Spell",
@@ -2214,7 +2028,7 @@
    "torche"
   ],
   "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
-  "duree_s": 0.8,
+  "duree_s": 0.632,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/torch-fire-spell",
   "pack": "Torch Fire Spell",
@@ -2252,7 +2066,7 @@
    "torche"
   ],
   "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
-  "duree_s": 0.896,
+  "duree_s": 0.804,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/torch-fire-spell",
   "pack": "Torch Fire Spell",
@@ -2308,7 +2122,7 @@
    "essence"
   ],
   "description": "350 ml d’essence qui s’embrasent : « WOUMF » de boule de feu puis flammes.",
-  "duree_s": 3.0,
+  "duree_s": 2.965,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/gasoline-fire-1-s1340.html",
   "pack": "BigSoundBank : « Gasoline fire #1 » (#1340)",
@@ -2326,7 +2140,7 @@
    "essence"
   ],
   "description": "700 ml d’essence qui s’embrasent : grosse boule de feu soudaine et souffle.",
-  "duree_s": 3.5,
+  "duree_s": 3.471,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/gasoline-fire-2-s1341.html",
   "pack": "BigSoundBank : « Gasoline Fire #2 » (#1341)",
@@ -2345,7 +2159,7 @@
    "essence"
   ],
   "description": "1 litre d’essence qui s’embrase : énorme « WOUMF » et rugissement des flammes.",
-  "duree_s": 4.0,
+  "duree_s": 3.971,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/gasoline-fire-3-s1342.html",
   "pack": "BigSoundBank : « Gasoline fire #3 » (#1342)",
@@ -2363,7 +2177,7 @@
    "design"
   ],
   "description": "Impact de feu : explosion de flammes lourde et grondante.",
-  "duree_s": 2.757,
+  "duree_s": 2.755,
   "intensite": "forte",
   "source": "https://opengameart.org/content/free-cinematic-sound-effects",
   "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
@@ -2383,7 +2197,7 @@
    "design"
   ],
   "description": "Jet de flamme qui part en souffle puis grésille : boule de feu lancée.",
-  "duree_s": 2.031,
+  "duree_s": 1.934,
   "intensite": "forte",
   "source": "https://opengameart.org/content/free-cinematic-sound-effects",
   "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
@@ -2398,12 +2212,12 @@
   "tags": [
    "feu",
    "tornade",
+   "vent",
    "souffle",
-   "tourbillon",
    "design"
   ],
-  "description": "Souffle de feu qui gonfle et évolue : tourbillon de flammes.",
-  "duree_s": 5.559,
+  "description": "Vent de feu : grand souffle de flammes qui tourne et s’éteint.",
+  "duree_s": 9.284,
   "intensite": "forte",
   "source": "https://opengameart.org/content/free-cinematic-sound-effects",
   "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
@@ -2414,26 +2228,6 @@
  },
  {
   "fichier": "puissance/feu/tornade_feu_02.wav",
-  "categorie": "puissance/feu",
-  "tags": [
-   "feu",
-   "tornade",
-   "vent",
-   "souffle",
-   "design"
-  ],
-  "description": "Vent de feu : grand souffle de flammes qui tourne et s’éteint.",
-  "duree_s": 10.412,
-  "intensite": "forte",
-  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
-  "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
-  "auteur": "Gregor Quendel",
-  "licence": "CC-BY 4.0",
-  "enregistrement_reel": true,
-  "note": "design sonore de Gregor Quendel (série « Designed Fire », textures de feu retravaillées) ; spectrogramme vérifié : texture de bruit organique, sans raie tonale ni balayage d’oscillateur"
- },
- {
-  "fichier": "puissance/feu/tornade_feu_03.wav",
   "categorie": "puissance/feu",
   "tags": [
    "feu",
@@ -2452,7 +2246,7 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/feu/tornade_feu_04.wav",
+  "fichier": "puissance/feu/tornade_feu_03.wav",
   "categorie": "puissance/feu",
   "tags": [
    "feu",
@@ -2465,7 +2259,7 @@
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/wood-stove-devil-s0217.html",
   "pack": "BigSoundBank : « Wood stove \"devil\" » (#0217)",
-  "auteur": "Joseph Sardin",
+  "auteur": "gamin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -2607,7 +2401,7 @@
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/fire-foley-s3322.html",
   "pack": "BigSoundBank : « Fire, Foley » (#3322)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -2656,7 +2450,7 @@
    "tsss"
   ],
   "description": "Métal brûlant plongé dans l’eau : « tsssh » de vapeur qui grésille (extinction).",
-  "duree_s": 1.056,
+  "duree_s": 1.054,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/quenching-cooling-1-s1694.html",
   "pack": "BigSoundBank : « Quenching, cooling #1 » (#1694)",
@@ -2712,7 +2506,7 @@
    "chaud"
   ],
   "description": "Gouttes d’eau sur une plaque brûlante : grésillements et vaporisation.",
-  "duree_s": 5.9,
+  "duree_s": 5.813,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/water-that-burns-s0202.html",
   "pack": "BigSoundBank : « Water that burns » (#0202)",
@@ -2730,7 +2524,7 @@
    "court"
   ],
   "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
-  "duree_s": 0.749,
+  "duree_s": 0.748,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/short-welds-s0952.html",
   "pack": "BigSoundBank : « Short welds » (#0952)",
@@ -2748,7 +2542,7 @@
    "court"
   ],
   "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
-  "duree_s": 0.992,
+  "duree_s": 0.99,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/short-welds-s0952.html",
   "pack": "BigSoundBank : « Short welds » (#0952)",
@@ -2766,7 +2560,7 @@
    "court"
   ],
   "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
-  "duree_s": 0.686,
+  "duree_s": 0.673,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/short-welds-s0952.html",
   "pack": "BigSoundBank : « Short welds » (#0952)",
@@ -2784,7 +2578,7 @@
    "court"
   ],
   "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
-  "duree_s": 1.042,
+  "duree_s": 0.921,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/short-welds-s0952.html",
   "pack": "BigSoundBank : « Short welds » (#0952)",
@@ -2838,7 +2632,7 @@
    "etincelle"
   ],
   "description": "Étincelle d’un petit générateur Tesla : décharge électrique sèche.",
-  "duree_s": 0.301,
+  "duree_s": 0.168,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/electricity-sound-effects-0",
   "pack": "Electricity Sound Effects",
@@ -2874,7 +2668,7 @@
    "repete"
   ],
   "description": "Clôture électrique : décharges sèches régulières (tic… tic…).",
-  "duree_s": 7.0,
+  "duree_s": 6.709,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/electrical-fence-s1252.html",
   "pack": "BigSoundBank : « Electrical fence » (#1252)",
@@ -2892,7 +2686,7 @@
    "court_circuit"
   ],
   "description": "Choc électrique dans une enceinte : crépitements et claquements électriques irréguliers.",
-  "duree_s": 3.8,
+  "duree_s": 3.654,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/electric-shock-s0134.html",
   "pack": "BigSoundBank : « Electric shock » (#0134)",
@@ -2909,7 +2703,7 @@
    "claquements"
   ],
   "description": "Choc électrique dans une enceinte : série de claquements électriques rapprochés.",
-  "duree_s": 5.6,
+  "duree_s": 5.413,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/electric-shock-s0134.html",
   "pack": "BigSoundBank : « Electric shock » (#0134)",
@@ -2928,7 +2722,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 2.317,
+  "duree_s": 2.309,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-4-s2011.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #4 » (#2011)",
@@ -2947,7 +2741,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 1.656,
+  "duree_s": 1.654,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-7-s2014.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #7 » (#2014)",
@@ -2966,7 +2760,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 2.168,
+  "duree_s": 2.165,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-8-s2015.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #8 » (#2015)",
@@ -2985,7 +2779,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 2.205,
+  "duree_s": 2.202,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-9-s2020.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #9 » (#2020)",
@@ -3004,7 +2798,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 1.352,
+  "duree_s": 1.337,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-3-s2010.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #3 » (#2010)",
@@ -3023,7 +2817,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 1.921,
+  "duree_s": 1.905,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-1-s2008.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #1 » (#2008)",
@@ -3041,7 +2835,7 @@
    "ronflement"
   ],
   "description": "Ampli qui crache : grosse décharge de craquements et ronflement électrique.",
-  "duree_s": 0.858,
+  "duree_s": 0.831,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-2-s2009.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #2 » (#2009)",
@@ -3059,7 +2853,7 @@
    "ronflement"
   ],
   "description": "Ampli qui crache : grosse décharge de craquements et ronflement électrique.",
-  "duree_s": 2.838,
+  "duree_s": 2.837,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-5-s2012.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #5 » (#2012)",
@@ -3077,7 +2871,7 @@
    "coupure"
   ],
   "description": "Disjoncteur qui saute / se réarme : claquement électromécanique sec.",
-  "duree_s": 0.213,
+  "duree_s": 0.21,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
   "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
@@ -3095,7 +2889,7 @@
    "coupure"
   ],
   "description": "Disjoncteur qui saute / se réarme : claquement électromécanique sec.",
-  "duree_s": 0.222,
+  "duree_s": 0.218,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
   "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
@@ -3113,7 +2907,7 @@
    "coupure"
   ],
   "description": "Disjoncteur qui saute / se réarme : claquement électromécanique sec.",
-  "duree_s": 0.308,
+  "duree_s": 0.304,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
   "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
@@ -3132,7 +2926,7 @@
    "petit"
   ],
   "description": "Ampoule défectueuse qui clignote : petits « tsit » électriques aigus.",
-  "duree_s": 0.508,
+  "duree_s": 0.507,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/flashing-light-bulb-2-s2144.html",
   "pack": "BigSoundBank : « Flashing light bulb #2 » (#2144)",
@@ -3151,7 +2945,7 @@
    "petit"
   ],
   "description": "Ampoule défectueuse qui clignote : petits « tsit » électriques aigus.",
-  "duree_s": 1.142,
+  "duree_s": 1.141,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/flashing-light-bulb-4-s2146.html",
   "pack": "BigSoundBank : « Flashing Light Bulb #4 » (#2146)",
@@ -3198,44 +2992,6 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/electricite/bourdonnement_neon_01.wav",
-  "categorie": "puissance/electricite",
-  "tags": [
-   "electricite",
-   "bourdonnement",
-   "neon",
-   "gresillement",
-   "continu"
-  ],
-  "description": "Néon / transformateur : bourdonnement électrique qui grésille.",
-  "duree_s": 9.6,
-  "intensite": "faible",
-  "source": "https://bigsoundbank.com/neon-or-transformer-1-s2118.html",
-  "pack": "BigSoundBank : « Neon or transformer #1 » (#2118)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/electricite/bourdonnement_neon_02.wav",
-  "categorie": "puissance/electricite",
-  "tags": [
-   "electricite",
-   "bourdonnement",
-   "neon",
-   "gresillement",
-   "continu"
-  ],
-  "description": "Néon / transformateur : bourdonnement électrique qui grésille.",
-  "duree_s": 9.6,
-  "intensite": "faible",
-  "source": "https://bigsoundbank.com/neon-or-transformer-2-s2119.html",
-  "pack": "BigSoundBank : « Neon or transformer #2 » (#2119)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
   "fichier": "puissance/electricite/bourdonnement_ht_03.wav",
   "categorie": "puissance/electricite",
   "tags": [
@@ -3263,7 +3019,7 @@
    "grondement"
   ],
   "description": "Coup de tonnerre isolé (sans pluie) : claquement puis long roulement qui s’éloigne.",
-  "duree_s": 17.455,
+  "duree_s": 17.451,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-s2718.html",
   "pack": "BigSoundBank : « Thunder #1 » (#2718)",
@@ -3281,11 +3037,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre court et sec (sans pluie) : claquement de foudre et bref roulement.",
-  "duree_s": 4.393,
+  "duree_s": 3.941,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-2-s3113.html",
   "pack": "BigSoundBank : « Thunder #2 » (#3113)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3303,7 +3059,7 @@
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-3-s3114.html",
   "pack": "BigSoundBank : « Thunder #3 » (#3114)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3317,11 +3073,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre puissant (sans pluie) : déchirure de la foudre puis roulement.",
-  "duree_s": 14.212,
+  "duree_s": 14.182,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-4-s3115.html",
   "pack": "BigSoundBank : « Thunder #4 » (#3115)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3335,11 +3091,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : grondement qui roule longtemps.",
-  "duree_s": 15.012,
+  "duree_s": 14.809,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/thunder-5-s3116.html",
   "pack": "BigSoundBank : « Thunder #5 » (#3116)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3353,11 +3109,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : impact de foudre et roulement.",
-  "duree_s": 9.727,
+  "duree_s": 9.475,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-6-s3179.html",
   "pack": "BigSoundBank : « Thunder #6 » (#3179)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3371,11 +3127,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : claquement immédiat puis grondement.",
-  "duree_s": 10.094,
+  "duree_s": 10.084,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-7-s3180.html",
   "pack": "BigSoundBank : « Thunder #7 » (#3180)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3389,11 +3145,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : très long roulement, plusieurs vagues.",
-  "duree_s": 15.237,
+  "duree_s": 15.189,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-8-s3181.html",
   "pack": "BigSoundBank : « Thunder #8 » (#3181)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3407,11 +3163,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : grondement puissant et long.",
-  "duree_s": 17.826,
+  "duree_s": 17.78,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-9-s3182.html",
   "pack": "BigSoundBank : « Thunder #9 » (#3182)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3425,11 +3181,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : roulement grave qui s’étire.",
-  "duree_s": 17.222,
+  "duree_s": 17.219,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/thunder-10-s3183.html",
   "pack": "BigSoundBank : « Thunder #10 » (#3183)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3443,31 +3199,12 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : grondement profond et long.",
-  "duree_s": 17.998,
+  "duree_s": 17.63,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-11-s3184.html",
   "pack": "BigSoundBank : « Thunder #11 » (#3184)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/foudre/tonnerre_proche_01.wav",
-  "categorie": "puissance/foudre",
-  "tags": [
-   "foudre",
-   "tonnerre",
-   "proche",
-   "claquement",
-   "pluie"
-  ],
-  "description": "Foudre qui tombe tout près (pluie en fond) : claquement violent et immédiat puis grondement.",
-  "duree_s": 11.891,
-  "intensite": "forte",
-  "source": "https://opengameart.org/content/thunder-very-close-rain-01",
-  "pack": "Thunder, Very Close, Rain, 01",
-  "auteur": "InspectorJ",
-  "licence": "CC-BY 3.0",
   "enregistrement_reel": true
  },
  {
@@ -3481,7 +3218,7 @@
    "long"
   ],
   "description": "Pluie forte puis gros coup de tonnerre long.",
-  "duree_s": 17.642,
+  "duree_s": 17.567,
   "intensite": "forte",
   "source": "https://opengameart.org/content/rain-long-thunder",
   "pack": "Rain + Long Thunder",
@@ -3632,7 +3369,7 @@
    "agressif"
   ],
   "description": "Disqueuse de 230 mm qui démarre : montée en régime aiguë et agressive.",
-  "duree_s": 2.6,
+  "duree_s": 2.468,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
   "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
@@ -3651,7 +3388,7 @@
    "agressif"
   ],
   "description": "Disqueuse de 230 mm qui démarre : montée en régime aiguë et agressive.",
-  "duree_s": 2.6,
+  "duree_s": 2.459,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
   "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
@@ -3670,7 +3407,7 @@
    "agressif"
   ],
   "description": "Disqueuse de 230 mm qui démarre : montée en régime aiguë et agressive.",
-  "duree_s": 2.6,
+  "duree_s": 2.485,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
   "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
@@ -3742,7 +3479,7 @@
    "vrombissement"
   ],
   "description": "Perceuse électrique qui monte en régime : vrombissement qui grimpe.",
-  "duree_s": 3.74,
+  "duree_s": 3.732,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/68-workshop-sounds",
   "pack": "68 Workshop Sounds",
@@ -3778,7 +3515,7 @@
    "vrombissement"
   ],
   "description": "Perceuse électrique qui monte en régime : vrombissement qui grimpe.",
-  "duree_s": 4.951,
+  "duree_s": 4.949,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/68-workshop-sounds",
   "pack": "68 Workshop Sounds",
@@ -3818,30 +3555,12 @@
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/hair-dryer-s2680.html",
   "pack": "BigSoundBank : « Hair-dryer » (#2680)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Pierre Sibanarco",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
  {
   "fichier": "puissance/charge/charge_longue_01.wav",
-  "categorie": "puissance/charge",
-  "tags": [
-   "charge",
-   "continu",
-   "moteur",
-   "accumulation"
-  ],
-  "description": "Compresseur électrique qui se charge : moteur qui force, régime qui évolue (accumulation).",
-  "duree_s": 10.0,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/air-compressor-s1487.html",
-  "pack": "BigSoundBank : « Air compressor » (#1487)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/charge/charge_longue_02.wav",
   "categorie": "puissance/charge",
   "tags": [
    "charge",
@@ -3892,7 +3611,7 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/wind-turbine-5-s3226.html",
   "pack": "BigSoundBank : « Wind turbine #5 » (#3226)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3911,7 +3630,7 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/wind-turbine-contact-1-s3224.html",
   "pack": "BigSoundBank : « Wind turbine, contact #1 » (#3224)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3948,7 +3667,7 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/ventilation-5-s3598.html",
   "pack": "BigSoundBank : «  » (#3598)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -3979,11 +3698,11 @@
    "eclats",
    "cassure"
   ],
-  "description": "Verre qui explose au sol : éclatement brillant et violent.",
-  "duree_s": 1.249,
+  "description": "Miroir épais (1 cm) brisé par un objet lourd : grosse vitre qui éclate et s’effondre.",
+  "duree_s": 1.219,
   "intensite": "forte",
-  "source": "https://bigsoundbank.com/glass-burst-s0148.html",
-  "pack": "BigSoundBank : « Glass Burst » (#0148)",
+  "source": "https://bigsoundbank.com/mirror-explodes-s0387.html",
+  "pack": "BigSoundBank : « A Mirror Explodes » (#0387)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -3997,11 +3716,11 @@
    "eclats",
    "cassure"
   ],
-  "description": "Miroir épais (1 cm) brisé par un objet lourd : grosse vitre qui éclate et s’effondre.",
-  "duree_s": 1.22,
-  "intensite": "forte",
-  "source": "https://bigsoundbank.com/mirror-explodes-s0387.html",
-  "pack": "BigSoundBank : « A Mirror Explodes » (#0387)",
+  "description": "Coupe de champagne qui éclate sur un sol dur.",
+  "duree_s": 0.764,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/broken-glass-of-champagne-s1591.html",
+  "pack": "BigSoundBank : « Broken Glass of Champagne » (#1591)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -4015,11 +3734,11 @@
    "eclats",
    "cassure"
   ],
-  "description": "Coupe de champagne qui éclate sur un sol dur.",
-  "duree_s": 0.765,
+  "description": "Boule de Noël en verre qui tombe et se brise.",
+  "duree_s": 0.781,
   "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-glass-of-champagne-s1591.html",
-  "pack": "BigSoundBank : « Broken Glass of Champagne » (#1591)",
+  "source": "https://bigsoundbank.com/broken-christmas-ball-1-s1121.html",
+  "pack": "BigSoundBank : « Broken Christmas Ball #1 » (#1121)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -4030,14 +3749,14 @@
   "tags": [
    "verre",
    "brise",
-   "eclats",
-   "cassure"
+   "vitre",
+   "eclats"
   ],
-  "description": "Boule de Noël en verre qui tombe et se brise.",
-  "duree_s": 0.87,
+  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
+  "duree_s": 0.51,
   "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-christmas-ball-1-s1121.html",
-  "pack": "BigSoundBank : « Broken Christmas Ball #1 » (#1121)",
+  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
+  "pack": "BigSoundBank : « Broken glass » (#0771)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -4048,14 +3767,14 @@
   "tags": [
    "verre",
    "brise",
-   "eclats",
-   "cassure"
+   "vitre",
+   "eclats"
   ],
-  "description": "Boule de Noël en verre qui se brise en éclats fins.",
-  "duree_s": 1.017,
+  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
+  "duree_s": 0.582,
   "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-christmas-ball-2-s1122.html",
-  "pack": "BigSoundBank : « Broken christmas ball #2 » (#1122)",
+  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
+  "pack": "BigSoundBank : « Broken glass » (#0771)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -4066,14 +3785,14 @@
   "tags": [
    "verre",
    "brise",
-   "eclats",
-   "cassure"
+   "vitre",
+   "eclats"
   ],
-  "description": "Boule de Noël en verre qui se brise : éclats fins et aigus.",
-  "duree_s": 0.66,
+  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
+  "duree_s": 0.491,
   "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-christmas-ball-3-s1123.html",
-  "pack": "BigSoundBank : « Broken christmas ball #3 » (#1123)",
+  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
+  "pack": "BigSoundBank : « Broken glass » (#0771)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -4088,7 +3807,7 @@
    "eclats"
   ],
   "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
-  "duree_s": 0.511,
+  "duree_s": 0.4,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/broken-glass-s0771.html",
   "pack": "BigSoundBank : « Broken glass » (#0771)",
@@ -4102,64 +3821,10 @@
   "tags": [
    "verre",
    "brise",
-   "vitre",
-   "eclats"
-  ],
-  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
-  "duree_s": 0.616,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
-  "pack": "BigSoundBank : « Broken glass » (#0771)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/verre/verre_brise_09.wav",
-  "categorie": "puissance/verre",
-  "tags": [
-   "verre",
-   "brise",
-   "vitre",
-   "eclats"
-  ],
-  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
-  "duree_s": 0.492,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
-  "pack": "BigSoundBank : « Broken glass » (#0771)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/verre/verre_brise_10.wav",
-  "categorie": "puissance/verre",
-  "tags": [
-   "verre",
-   "brise",
-   "vitre",
-   "eclats"
-  ],
-  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
-  "duree_s": 0.401,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
-  "pack": "BigSoundBank : « Broken glass » (#0771)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/verre/verre_brise_11.wav",
-  "categorie": "puissance/verre",
-  "tags": [
-   "verre",
-   "brise",
    "eclats"
   ],
   "description": "Objet en verre qui se brise : éclatement net.",
-  "duree_s": 0.505,
+  "duree_s": 0.504,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -4168,7 +3833,7 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/verre/verre_brise_12.wav",
+  "fichier": "puissance/verre/verre_brise_09.wav",
   "categorie": "puissance/verre",
   "tags": [
    "verre",
@@ -4185,7 +3850,7 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/verre/verre_brise_13.wav",
+  "fichier": "puissance/verre/verre_brise_10.wav",
   "categorie": "puissance/verre",
   "tags": [
    "verre",
@@ -4193,7 +3858,7 @@
    "eclats"
   ],
   "description": "Objet en verre qui se brise : éclatement net.",
-  "duree_s": 0.602,
+  "duree_s": 0.601,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -4202,7 +3867,7 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/verre/verre_brise_14.wav",
+  "fichier": "puissance/verre/verre_brise_11.wav",
   "categorie": "puissance/verre",
   "tags": [
    "verre",
@@ -4219,24 +3884,6 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/verre/verre_brise_15.wav",
-  "categorie": "puissance/verre",
-  "tags": [
-   "verre",
-   "bouteille",
-   "brise",
-   "fracas"
-  ],
-  "description": "Bouteille en verre fracassée.",
-  "duree_s": 1.063,
-  "intensite": "moyenne",
-  "source": "https://opengameart.org/content/breaking-bottle",
-  "pack": "Breaking Bottle",
-  "auteur": "spookymodem",
-  "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
- },
- {
   "fichier": "puissance/verre/ampoule_eclate_01.wav",
   "categorie": "puissance/verre",
   "tags": [
@@ -4247,7 +3894,7 @@
    "surcharge"
   ],
   "description": "Ampoule en verre qui éclate : « pop » de verre fin (court-circuit, surcharge).",
-  "duree_s": 0.509,
+  "duree_s": 0.508,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/bulb-bursting-2-s2040.html",
   "pack": "BigSoundBank : « Bulb bursting #2 » (#2040)",
@@ -4266,7 +3913,7 @@
    "surcharge"
   ],
   "description": "Ampoule en verre qui éclate : « pop » de verre fin (court-circuit, surcharge).",
-  "duree_s": 0.414,
+  "duree_s": 0.413,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/bulb-bursting-4-s2042.html",
   "pack": "BigSoundBank : « Bulb bursting #4 » (#2042)",
@@ -4285,7 +3932,7 @@
    "surcharge"
   ],
   "description": "Ampoule en verre qui éclate : « pop » de verre fin (court-circuit, surcharge).",
-  "duree_s": 0.523,
+  "duree_s": 0.522,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/bulb-bursting-5-s2043.html",
   "pack": "BigSoundBank : « Bulb bursting #5 » (#2043)",
@@ -4304,7 +3951,7 @@
    "surcharge"
   ],
   "description": "Ampoule en verre qui éclate : « pop » de verre fin (court-circuit, surcharge).",
-  "duree_s": 0.453,
+  "duree_s": 0.452,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/bulb-bursting-6-s2044.html",
   "pack": "BigSoundBank : « Bulb bursting #6 » (#2044)",
@@ -4322,7 +3969,7 @@
    "tintement"
   ],
   "description": "Morceaux de verre qui tombent et tintent au sol.",
-  "duree_s": 0.3,
+  "duree_s": 0.298,
   "intensite": "faible",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -4358,7 +4005,7 @@
    "tintement"
   ],
   "description": "Morceaux de verre qui tombent et tintent au sol.",
-  "duree_s": 0.457,
+  "duree_s": 0.456,
   "intensite": "faible",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -4376,7 +4023,7 @@
    "tintement"
   ],
   "description": "Morceaux de verre qui tombent et tintent au sol.",
-  "duree_s": 0.527,
+  "duree_s": 0.526,
   "intensite": "faible",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -4394,7 +4041,7 @@
    "brise"
   ],
   "description": "Bouteilles jetées dans un conteneur à verre : fracas de verre qui se brise en tas.",
-  "duree_s": 1.926,
+  "duree_s": 1.924,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/recycling-bin-glass-s0649.html",
   "pack": "BigSoundBank : « Recycling bin glass #1 » (#0649)",
@@ -4412,7 +4059,7 @@
    "brise"
   ],
   "description": "Bouteilles jetées dans un conteneur à verre : fracas de verre qui se brise en tas.",
-  "duree_s": 1.543,
+  "duree_s": 1.542,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/recycling-bin-glass-s0649.html",
   "pack": "BigSoundBank : « Recycling bin glass #1 » (#0649)",
@@ -4430,7 +4077,7 @@
    "brise"
   ],
   "description": "Bouteilles jetées dans un conteneur à verre : fracas de verre qui se brise en tas.",
-  "duree_s": 1.894,
+  "duree_s": 1.892,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/recycling-bin-glass-s0649.html",
   "pack": "BigSoundBank : « Recycling bin glass #1 » (#0649)",
@@ -4448,7 +4095,7 @@
    "resonance"
   ],
   "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
-  "duree_s": 0.617,
+  "duree_s": 0.615,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html",
   "pack": "BigSoundBank : « Falling sheet steel bar #1 » (#1771)",
@@ -4466,7 +4113,7 @@
    "resonance"
   ],
   "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
-  "duree_s": 0.764,
+  "duree_s": 0.763,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/falling-sheet-steel-bar-3-s1773.html",
   "pack": "BigSoundBank : « Falling sheet steel bar #3 » (#1773)",
@@ -4484,7 +4131,7 @@
    "resonance"
   ],
   "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
-  "duree_s": 1.532,
+  "duree_s": 1.531,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/falling-sheet-steel-bar-5-s1775.html",
   "pack": "BigSoundBank : « Falling sheet steel bar #5 » (#1775)",
@@ -4502,7 +4149,7 @@
    "resonance"
   ],
   "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
-  "duree_s": 0.797,
+  "duree_s": 0.796,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/fall-2-sheet-steel-bars-2-s1777.html",
   "pack": "BigSoundBank : « Fall 2 sheet steel bars #2 » (#1777)",
@@ -4519,7 +4166,7 @@
    "chute"
   ],
   "description": "Objet métallique qui tombe et rebondit : fracas de métal.",
-  "duree_s": 0.793,
+  "duree_s": 0.785,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -4536,7 +4183,7 @@
    "chute"
   ],
   "description": "Objet métallique qui tombe et rebondit : fracas de métal.",
-  "duree_s": 0.612,
+  "duree_s": 0.611,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -4570,7 +4217,7 @@
    "chute"
   ],
   "description": "Objet métallique qui tombe et rebondit : fracas de métal.",
-  "duree_s": 0.26,
+  "duree_s": 0.259,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -4605,7 +4252,7 @@
    "grondement"
   ],
   "description": "Tôle de métal secouée / frappée : grondement métallique qui ondule.",
-  "duree_s": 0.358,
+  "duree_s": 0.354,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
   "pack": "100 CC0 metal and wood SFX",
@@ -4623,7 +4270,7 @@
    "grondement"
   ],
   "description": "Tôle de métal secouée / frappée : grondement métallique qui ondule.",
-  "duree_s": 0.511,
+  "duree_s": 0.508,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
   "pack": "100 CC0 metal and wood SFX",
@@ -4659,7 +4306,7 @@
    "plie"
   ],
   "description": "Canette écrasée sous le pied : métal qui se froisse et se plie.",
-  "duree_s": 1.137,
+  "duree_s": 0.605,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/can-that-are-crushed-s0118.html",
   "pack": "BigSoundBank : « Can that are crushed » (#0118)",
@@ -4677,7 +4324,7 @@
    "plie"
   ],
   "description": "Canette écrasée sous le pied : métal qui se froisse et se plie.",
-  "duree_s": 0.952,
+  "duree_s": 0.904,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/can-that-are-crushed-s0118.html",
   "pack": "BigSoundBank : « Can that are crushed » (#0118)",
@@ -4695,7 +4342,7 @@
    "tension"
   ],
   "description": "Porte métallique qui grince fort : métal qui se tord et gémit sous l’effort.",
-  "duree_s": 2.3,
+  "duree_s": 2.253,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/creaking-metallic-door-s0616.html",
   "pack": "BigSoundBank : « Creaking metallic door » (#0616)",
@@ -4713,7 +4360,7 @@
    "tension"
   ],
   "description": "Porte métallique qui grince fort : métal qui se tord et gémit sous l’effort.",
-  "duree_s": 2.4,
+  "duree_s": 2.333,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/creaking-metallic-door-s0616.html",
   "pack": "BigSoundBank : « Creaking metallic door » (#0616)",
@@ -4731,7 +4378,7 @@
    "tension"
   ],
   "description": "Porte métallique qui grince fort : métal qui se tord et gémit sous l’effort.",
-  "duree_s": 3.3,
+  "duree_s": 3.211,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/creaking-metallic-door-s0616.html",
   "pack": "BigSoundBank : « Creaking metallic door » (#0616)",
@@ -4752,7 +4399,7 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/grinding-metal-gate-1-s0303.html",
   "pack": "BigSoundBank : « Grinding Metal Gate #1 » (#0303)",
-  "auteur": "Joseph Sardin",
+  "auteur": "DenisChardonnet",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -4766,7 +4413,7 @@
    "crissement"
   ],
   "description": "Pièce de métal traînée sur le sol : raclement qui crisse (métal qui se déchire).",
-  "duree_s": 2.3,
+  "duree_s": 2.171,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/68-workshop-sounds",
   "pack": "68 Workshop Sounds",
@@ -4784,7 +4431,7 @@
    "crissement"
   ],
   "description": "Pièce de métal traînée sur le sol : raclement qui crisse (métal qui se déchire).",
-  "duree_s": 5.8,
+  "duree_s": 5.698,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/68-workshop-sounds",
   "pack": "68 Workshop Sounds",
@@ -4859,7 +4506,7 @@
    "rapide"
   ],
   "description": "Fouet complet : whoosh rapide terminé par un claquement sec (apparition éclair).",
-  "duree_s": 0.971,
+  "duree_s": 0.896,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/complete-whip-1-s2961.html",
   "pack": "BigSoundBank : « Complete whip #1 » (#2961)",
@@ -4878,7 +4525,7 @@
    "rapide"
   ],
   "description": "Fouet complet : whoosh rapide terminé par un claquement sec (apparition éclair).",
-  "duree_s": 0.801,
+  "duree_s": 0.725,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/complete-whip-2-s2962.html",
   "pack": "BigSoundBank : « Complete whip #2 » (#2962)",
@@ -4897,10 +4544,10 @@
    "whoosh"
   ],
   "description": "Envol d’oiseau bruité (battements d’ailes) : froissement d’air rapide qui s’éloigne (disparition, départ éclair).",
-  "duree_s": 1.916,
+  "duree_s": 1.205,
   "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/flight-bird-1-s2891.html",
-  "pack": "BigSoundBank : « Flight Bird #1 » (#2891)",
+  "source": "https://bigsoundbank.com/flight-bird-3-s2893.html",
+  "pack": "BigSoundBank : « Flight bird #3 » (#2893)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -4912,67 +4559,10 @@
    "teleportation",
    "disparition",
    "envol",
-   "froissement",
-   "whoosh"
-  ],
-  "description": "Envol d’oiseau bruité (battements d’ailes) : froissement d’air rapide qui s’éloigne (disparition, départ éclair).",
-  "duree_s": 1.306,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/flight-bird-2-s2892.html",
-  "pack": "BigSoundBank : « Flight bird #2 » (#2892)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/teleportation/teleport_envol_03.wav",
-  "categorie": "puissance/teleportation",
-  "tags": [
-   "teleportation",
-   "disparition",
-   "envol",
-   "froissement",
-   "whoosh"
-  ],
-  "description": "Envol d’oiseau bruité (battements d’ailes) : froissement d’air rapide qui s’éloigne (disparition, départ éclair).",
-  "duree_s": 1.206,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/flight-bird-3-s2893.html",
-  "pack": "BigSoundBank : « Flight bird #3 » (#2893)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/teleportation/teleport_envol_04.wav",
-  "categorie": "puissance/teleportation",
-  "tags": [
-   "teleportation",
-   "disparition",
-   "envol",
-   "froissement",
-   "whoosh"
-  ],
-  "description": "Envol d’oiseau bruité (battements d’ailes) : froissement d’air rapide qui s’éloigne (disparition, départ éclair).",
-  "duree_s": 1.422,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/flight-bird-4-s2894.html",
-  "pack": "BigSoundBank : « Flight bird #4 » (#2894)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/teleportation/teleport_envol_05.wav",
-  "categorie": "puissance/teleportation",
-  "tags": [
-   "teleportation",
-   "disparition",
-   "envol",
    "ailes"
   ],
   "description": "Pigeon qui s’envole d’une branche : battements d’ailes rapides (départ soudain).",
-  "duree_s": 1.769,
+  "duree_s": 1.72,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/flight-of-a-pigeon-s0840.html",
   "pack": "BigSoundBank : « Flight of a Pigeon » (#0840)",
@@ -4990,7 +4580,7 @@
    "sec"
   ],
   "description": "Claquement de fouet : « clac » sec et supersonique (apparition instantanée).",
-  "duree_s": 0.576,
+  "duree_s": 0.486,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/whip-crack-1-s2949.html",
   "pack": "BigSoundBank : « Whip crack #1 » (#2949)",
@@ -5008,7 +4598,7 @@
    "sec"
   ],
   "description": "Claquement de fouet : « clac » sec et supersonique (apparition instantanée).",
-  "duree_s": 0.543,
+  "duree_s": 0.501,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/whip-crack-2-s2950.html",
   "pack": "BigSoundBank : « Whip crack #2 » (#2950)",
@@ -5026,7 +4616,7 @@
    "comique"
   ],
   "description": "Ballon qui éclate : « pop » sec (disparition comique).",
-  "duree_s": 0.179,
+  "duree_s": 0.177,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/balloon-burst-s0551.html",
   "pack": "BigSoundBank : « Balloon: burst » (#0551)",
@@ -5041,13 +4631,13 @@
    "teleportation",
    "disparition",
    "pop",
-   "comique"
+   "souffle"
   ],
-  "description": "Ballon qui éclate : « pop » sec (disparition comique).",
-  "duree_s": 0.263,
+  "description": "Bouchon de champagne qui saute : « pop » et petit souffle de gaz.",
+  "duree_s": 0.281,
   "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/balloon-burst-s0551.html",
-  "pack": "BigSoundBank : « Balloon: burst » (#0551)",
+  "source": "https://bigsoundbank.com/champagne-cork-2-s0648.html",
+  "pack": "BigSoundBank : « Champagne cork #2 » (#0648)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -5059,13 +4649,13 @@
    "teleportation",
    "disparition",
    "pop",
-   "souffle"
+   "plop"
   ],
-  "description": "Bouchon de champagne qui saute : « pop » et petit souffle de gaz.",
-  "duree_s": 0.283,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/champagne-cork-2-s0648.html",
-  "pack": "BigSoundBank : « Champagne cork #2 » (#0648)",
+  "description": "Ventouse qu’on décolle d’une vitre : « plop » d’air.",
+  "duree_s": 0.276,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/suction-cup-on-window-s1262.html",
+  "pack": "BigSoundBank : « Suction cup on window » (#1262)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -5080,25 +4670,7 @@
    "plop"
   ],
   "description": "Ventouse qu’on décolle d’une vitre : « plop » d’air.",
-  "duree_s": 0.302,
-  "intensite": "faible",
-  "source": "https://bigsoundbank.com/suction-cup-on-window-s1262.html",
-  "pack": "BigSoundBank : « Suction cup on window » (#1262)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/teleportation/disparition_pop_05.wav",
-  "categorie": "puissance/teleportation",
-  "tags": [
-   "teleportation",
-   "disparition",
-   "pop",
-   "plop"
-  ],
-  "description": "Ventouse qu’on décolle d’une vitre : « plop » d’air.",
-  "duree_s": 0.278,
+  "duree_s": 0.275,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/suction-cup-on-window-s1262.html",
   "pack": "BigSoundBank : « Suction cup on window » (#1262)",
@@ -5117,7 +4689,7 @@
    "apparition"
   ],
   "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
-  "duree_s": 2.059,
+  "duree_s": 2.054,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/chimes-dream-1-s2079.html",
   "pack": "BigSoundBank : « Chimes \"Dream\" #1 » (#2079)",
@@ -5136,7 +4708,7 @@
    "apparition"
   ],
   "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
-  "duree_s": 1.267,
+  "duree_s": 1.261,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/chimes-dream-2-s2080.html",
   "pack": "BigSoundBank : « Chimes \"dream\" #2 » (#2080)",
@@ -5155,7 +4727,7 @@
    "apparition"
   ],
   "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
-  "duree_s": 1.007,
+  "duree_s": 1.006,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/chimes-dream-3-s2081.html",
   "pack": "BigSoundBank : « Chimes \"dream\" #3 » (#2081)",
@@ -5174,7 +4746,7 @@
    "apparition"
   ],
   "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
-  "duree_s": 1.923,
+  "duree_s": 1.921,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/chimes-butterfly-1-s2087.html",
   "pack": "BigSoundBank : « Chimes \"butterfly\" #1 » (#2087)",
@@ -5193,7 +4765,7 @@
    "apparition"
   ],
   "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
-  "duree_s": 1.957,
+  "duree_s": 1.956,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/chimes-butterfly-2-s2088.html",
   "pack": "BigSoundBank : « Chimes \"butterfly\" #2 » (#2088)",
@@ -5212,7 +4784,7 @@
    "apparition"
   ],
   "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
-  "duree_s": 1.967,
+  "duree_s": 1.965,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/chimes-butterfly-3-s2089.html",
   "pack": "BigSoundBank : « Chimes \"butterfly\" #3 » (#2089)",
@@ -5230,7 +4802,7 @@
    "cascade"
   ],
   "description": "Carillon d’attrape-rêves : cascade de tintements (sort magique).",
-  "duree_s": 6.373,
+  "duree_s": 6.372,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/dreamcatcher-s0040.html",
   "pack": "BigSoundBank : « Dreamcatcher » (#0040)",
@@ -5248,7 +4820,7 @@
    "doux"
   ],
   "description": "Sculpture de petits coquillages qui s’entrechoquent : cliquetis doux et étrange.",
-  "duree_s": 4.765,
+  "duree_s": 4.722,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/shells-sculpture-s0038.html",
   "pack": "BigSoundBank : « Shells sculpture » (#0038)",
@@ -5303,7 +4875,7 @@
    "aura"
   ],
   "description": "Bol tibétain frappé : tintement grave qui résonne longtemps (sceau magique, énergie mystique).",
-  "duree_s": 12.0,
+  "duree_s": 11.908,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/tibetan-bowl-struck-s1110.html",
   "pack": "BigSoundBank : « Tibetan Bowl Struck #1 » (#1110)",
@@ -5328,6 +4900,1254 @@
   "pack": "BigSoundBank : « Tibetan bowl struck #2 » (#2553)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/salve_detonations_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "salve",
+   "rafale",
+   "detonation",
+   "ville",
+   "echo"
+  ],
+  "description": "Mascletà de Valence : salve de détonations très puissantes et rapprochées (rafale de pétards), écho entre les immeubles.",
+  "duree_s": 1.35,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/salve_detonations_02.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "salve",
+   "rafale",
+   "detonation",
+   "ville",
+   "echo"
+  ],
+  "description": "Mascletà de Valence : salve de détonations très puissantes et rapprochées (rafale de pétards), écho entre les immeubles.",
+  "duree_s": 1.35,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/salve_detonations_03.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "salve",
+   "rafale",
+   "detonation",
+   "ville",
+   "echo"
+  ],
+  "description": "Mascletà de Valence : salve de détonations très puissantes et rapprochées (rafale de pétards), écho entre les immeubles.",
+  "duree_s": 1.299,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/salve_detonations_04.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "salve",
+   "rafale",
+   "feu_artifice",
+   "echo"
+  ],
+  "description": "Feu d’artifice en ville : salve de bombes qui éclatent coup sur coup, crépitements et écho.",
+  "duree_s": 1.644,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fireworks-s0831.html",
+  "pack": "BigSoundBank : « Fireworks #1 » (#0831)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/salve_detonations_05.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "salve",
+   "rafale",
+   "feu_artifice",
+   "echo"
+  ],
+  "description": "Feu d’artifice en ville : salve de bombes qui éclatent coup sur coup, crépitements et écho.",
+  "duree_s": 1.605,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fireworks-s0831.html",
+  "pack": "BigSoundBank : « Fireworks #1 » (#0831)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/salve_detonations_06.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "salve",
+   "rafale",
+   "feu_artifice",
+   "echo"
+  ],
+  "description": "Feu d’artifice en ville : salve de bombes qui éclatent coup sur coup, crépitements et écho.",
+  "duree_s": 1.621,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fireworks-s0831.html",
+  "pack": "BigSoundBank : « Fireworks #1 » (#0831)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/salve_lointaine_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "lointaine",
+   "salve",
+   "echo",
+   "vallee",
+   "distance"
+  ],
+  "description": "Feu d’artifice tiré dans une vallée de montagne, entendu de loin : quelques détonations qui se suivent et leur écho.",
+  "duree_s": 1.784,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fireworks-2-s2672.html",
+  "pack": "BigSoundBank : « Fireworks #2 » (#2672)",
+  "auteur": "Pierre Sibanarco",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/salve_lointaine_02.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "lointaine",
+   "salve",
+   "echo",
+   "vallee",
+   "distance"
+  ],
+  "description": "Feu d’artifice tiré dans une vallée de montagne, entendu de loin : quelques détonations qui se suivent et leur écho.",
+  "duree_s": 1.85,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fireworks-2-s2672.html",
+  "pack": "BigSoundBank : « Fireworks #2 » (#2672)",
+  "auteur": "Pierre Sibanarco",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/salve_lointaine_03.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "lointaine",
+   "salve",
+   "echo",
+   "vallee",
+   "distance"
+  ],
+  "description": "Feu d’artifice tiré dans une vallée de montagne, entendu de loin : quelques détonations qui se suivent et leur écho.",
+  "duree_s": 1.795,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fireworks-2-s2672.html",
+  "pack": "BigSoundBank : « Fireworks #2 » (#2672)",
+  "auteur": "Pierre Sibanarco",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_petite_06.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petite",
+   "courte",
+   "boum"
+  ],
+  "description": "Petite explosion enregistrée (téléphone) : « boum » bref et sale, avec le bruit de fond du lieu.",
+  "duree_s": 0.424,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "pack": "100 CC0 SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_debris_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "debris",
+   "bois",
+   "eclats",
+   "impact"
+  ],
+  "description": "Boulet qui frappe un navire et fait éclater le pont : explosion, bois qui vole en éclats, débris qui retombent.",
+  "duree_s": 4.32,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/battle-at-sea",
+  "pack": "Battle at sea",
+  "auteur": "Thimras",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "montage sonore de Thimras (OpenGameArt Winter Jam) ; spectrogramme vérifié : débris, craquements et explosions aux textures naturelles, ni raie tonale ni balayage"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "gravats"
+  ],
+  "description": "Blocs de pierre / béton qui s’effondrent, s’entrechoquent et roulent (pan de mur qui tombe, éboulement).",
+  "duree_s": 4.75,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_02.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "gravats"
+  ],
+  "description": "Blocs de pierre / béton qui s’effondrent, s’entrechoquent et roulent (pan de mur qui tombe, éboulement).",
+  "duree_s": 3.3,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_03.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "gravats"
+  ],
+  "description": "Blocs de pierre / béton qui s’effondrent, s’entrechoquent et roulent (pan de mur qui tombe, éboulement).",
+  "duree_s": 5.4,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_04.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "gravats"
+  ],
+  "description": "Blocs de pierre / béton qui s’effondrent, s’entrechoquent et roulent (pan de mur qui tombe, éboulement).",
+  "duree_s": 7.5,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_05.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "lourd"
+  ],
+  "description": "Grosses pierres qui cèdent et dégringolent : effondrement lourd, gravats qui roulent.",
+  "duree_s": 4.6,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_06.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "lourd"
+  ],
+  "description": "Grosses pierres qui cèdent et dégringolent : effondrement lourd, gravats qui roulent.",
+  "duree_s": 4.1,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_07.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "lourd"
+  ],
+  "description": "Grosses pierres qui cèdent et dégringolent : effondrement lourd, gravats qui roulent.",
+  "duree_s": 4.75,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/impact_mur_pierre_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "impact",
+   "mur",
+   "pierre",
+   "effrite",
+   "beton",
+   "debris"
+  ],
+  "description": "Boulet qui s’écrase dans un mur de pierre : impact sourd, maçonnerie qui éclate et s’effrite.",
+  "duree_s": 1.331,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/battle-at-sea",
+  "pack": "Battle at sea",
+  "auteur": "Thimras",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "montage sonore de Thimras (OpenGameArt Winter Jam) ; spectrogramme vérifié : débris, craquements et explosions aux textures naturelles, ni raie tonale ni balayage"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_02.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "fracas",
+   "bois",
+   "ecroulement"
+  ],
+  "description": "Benne qui déverse des rondins : écroulement massif, bois qui roule et s’entasse (effondrement de structure).",
+  "duree_s": 8.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/truck-maneuvering-and-unloading-s1449.html",
+  "pack": "BigSoundBank : « Truck, maneuvering and unloading » (#1449)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/grondements/tremblement_01.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "tremblement",
+   "seisme",
+   "grondement",
+   "vibration",
+   "onde_de_choc"
+  ],
+  "description": "Micro de contact (Geofón) sur un lampadaire au passage d’un camion : le grondement enfle, culmine et fait tout vibrer (tremblement de terre, onde de choc qui traverse le sol).",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/trafic-at-the-geofon-2-s2753.html",
+  "pack": "BigSoundBank : « Trafic at the Geofón #2 » (#2753)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/grondements/grondement_sol_04.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "grondement",
+   "seisme",
+   "vibration",
+   "grave",
+   "enfle"
+  ],
+  "description": "Micro de contact (Geofón) : grondement sourd transmis par le sol qui monte jusqu’à une vibration forte.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/trafic-at-the-geofon-s2752.html",
+  "pack": "BigSoundBank : « Trafic at the Geofón » (#2752)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/grondements/grondement_sol_05.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "grondement",
+   "seisme",
+   "vibration",
+   "grave",
+   "enfle"
+  ],
+  "description": "Micro de contact (Geofón) : grondement sourd transmis par le sol qui monte jusqu’à une vibration forte.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/trafic-at-the-geofon-s2752.html",
+  "pack": "BigSoundBank : « Trafic at the Geofón » (#2752)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_propulseur_01.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "propulseur",
+   "air",
+   "continu",
+   "puissant"
+  ],
+  "description": "Flux d’air puissant et continu enregistré : souffle de propulseur / réacteur dorsal allumé.",
+  "duree_s": 2.638,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "pack": "100 CC0 SFX #2",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_propulseur_02.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "propulseur",
+   "air",
+   "jet",
+   "bref"
+  ],
+  "description": "Jet d’air d’une seconde : poussée brève de propulseur (décollage, correction de trajectoire).",
+  "duree_s": 0.895,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "pack": "100 CC0 SFX #2",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_bref_04.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "air",
+   "bref",
+   "propulseur",
+   "dash"
+  ],
+  "description": "Bouffée d’air très courte : « pfft » de propulseur ou de dash.",
+  "duree_s": 0.255,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "pack": "100 CC0 SFX #2",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/boule_de_feu_06.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "boule_de_feu",
+   "embrasement",
+   "souffle"
+  ],
+  "description": "Flamme qui s’embrase d’un coup : « vwoumf » puis souffle qui s’éteint (boule de feu lancée).",
+  "duree_s": 1.1,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/boule_de_feu_07.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "boule_de_feu",
+   "embrasement",
+   "souffle"
+  ],
+  "description": "Flamme qui s’embrase d’un coup : « vwoumf » puis souffle qui s’éteint (boule de feu lancée).",
+  "duree_s": 1.683,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/jet_de_flammes_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "jet",
+   "flamme",
+   "bref",
+   "attaque"
+  ],
+  "description": "Jet de flammes bref et violent qui part puis retombe.",
+  "duree_s": 0.866,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/jet_de_flammes_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "jet",
+   "flamme",
+   "bref",
+   "attaque"
+  ],
+  "description": "Jet de flammes bref et violent qui part puis retombe.",
+  "duree_s": 0.702,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/jet_de_flammes_03.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "jet",
+   "flamme",
+   "bref",
+   "attaque"
+  ],
+  "description": "Jet de flammes bref et violent qui part puis retombe.",
+  "duree_s": 0.966,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/moulinet_flammes_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "tourbillon",
+   "whoosh",
+   "tornade"
+  ],
+  "description": "Bâton enflammé qu’on fait tournoyer : deux ou trois « vwoosh » de flammes qui passent (tourbillon de feu).",
+  "duree_s": 1.694,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/moulinet_flammes_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "tourbillon",
+   "whoosh",
+   "tornade"
+  ],
+  "description": "Bâton enflammé qu’on fait tournoyer : deux ou trois « vwoosh » de flammes qui passent (tourbillon de feu).",
+  "duree_s": 1.528,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_08.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "flamme",
+   "whoosh"
+  ],
+  "description": "Souffle de flamme nourri d’une à deux secondes.",
+  "duree_s": 1.422,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_09.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "flamme",
+   "whoosh"
+  ],
+  "description": "Souffle de flamme nourri d’une à deux secondes.",
+  "duree_s": 1.336,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_10.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "flamme",
+   "whoosh"
+  ],
+  "description": "Souffle de flamme nourri d’une à deux secondes.",
+  "duree_s": 1.258,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/jet_de_flammes_continu_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "jet",
+   "flamme",
+   "continu",
+   "lance_flammes"
+  ],
+  "description": "Flamme puissante entretenue pendant quatre secondes (lance-flammes).",
+  "duree_s": 8.5,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/brasier_04.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "brasier",
+   "crepitement",
+   "continu"
+  ],
+  "description": "Grand feu qui ronfle avec des crépitements (se boucle).",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/crepitement_06.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "crepitement",
+   "braises",
+   "continu"
+  ],
+  "description": "Braises qui crépitent et claquent par moments (fond calme).",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_proche_01.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement",
+   "proche"
+  ],
+  "description": "Coup de foudre proche : craquement puissant puis long roulement et réplique. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 14.253,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_long_07.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Coup de tonnerre puis long roulement qui s’éloigne. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 11.982,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_05.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Tonnerre en deux temps : premier coup puis second craquement. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 8.237,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_06.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Coup de tonnerre sec et grondement court. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 9.724,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_07.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Craquement de tonnerre et grondement. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 5.999,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_court_02.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Coup de tonnerre bref. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 5.203,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_08.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Grondement de tonnerre en deux vagues. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 6.205,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_lointain_01.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement",
+   "lointain"
+  ],
+  "description": "Tonnerre lointain : grondement sourd qui monte et roule. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 5.759,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_lointain_02.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement",
+   "lointain"
+  ],
+  "description": "Roulement de tonnerre lointain, sourd. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 3.396,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_lointain_03.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement",
+   "lointain"
+  ],
+  "description": "Grondement lointain d’orage. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 4.189,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/bourdonnement_ht_04.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "bourdonnement",
+   "transformateur",
+   "continu",
+   "aura"
+  ],
+  "description": "Petit transformateur électrique : bourdonnement grave et régulier.",
+  "duree_s": 4.144,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/tansfo-electrique-s0467.html",
+  "pack": "BigSoundBank : « Electric transformer #3 » (#0467)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/vitre_brisee_01.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "verre",
+   "vitre",
+   "brise",
+   "eclats",
+   "fracas"
+  ],
+  "description": "Vitre qui vole en éclats : fracas de verre dense puis éclats qui tintent.",
+  "duree_s": 1.139,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/glass-break",
+  "pack": "Glass Break",
+  "auteur": "Till Behrend",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/eclats_retombent_05.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "verre",
+   "eclats",
+   "retombee",
+   "tintement"
+  ],
+  "description": "Éclats de verre qui s’entrechoquent et retombent.",
+  "duree_s": 0.387,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "pack": "100 CC0 SFX #2",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/eclats_retombent_06.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "verre",
+   "eclats",
+   "retombee",
+   "tintement"
+  ],
+  "description": "Éclats de verre qui s’entrechoquent et retombent.",
+  "duree_s": 0.428,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "pack": "100 CC0 SFX #2",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/glace_craque_01.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "glace",
+   "craque",
+   "fissure",
+   "cristal"
+  ],
+  "description": "Bloc de glace écrasé : série de craquements secs (glace qui se fissure).",
+  "duree_s": 1.632,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cracking-ice-1-s2205.html",
+  "pack": "BigSoundBank : « Cracking ice #1 » (#2205)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/glace_craque_02.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "glace",
+   "craque",
+   "fissure",
+   "cristal"
+  ],
+  "description": "Bloc de glace écrasé : série de craquements secs (glace qui se fissure).",
+  "duree_s": 0.731,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cracking-ice-3-s2207.html",
+  "pack": "BigSoundBank : « Cracking ice #3 » (#2207)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/ampoule_eclate_05.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "verre",
+   "ampoule",
+   "eclate",
+   "pop",
+   "surcharge"
+  ],
+  "description": "Ampoule en verre qui éclate : « pop » de verre fin (court-circuit, surcharge).",
+  "duree_s": 0.383,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/bulb-bursting-1-s2039.html",
+  "pack": "BigSoundBank : « Bulb bursting #1 » (#2039)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_crissement_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "crissement",
+   "grincement",
+   "tension",
+   "strident"
+  ],
+  "description": "Métal frotté contre du métal : crissement aigu et strident (métal qui cède, qui se tord).",
+  "duree_s": 0.435,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/petit-grincement-metal-1-s0322.html",
+  "pack": "BigSoundBank : « Small metal grinding #1 » (#0322)",
+  "auteur": "DavidGreck",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_crissement_02.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "crissement",
+   "grincement",
+   "tension",
+   "strident"
+  ],
+  "description": "Métal frotté contre du métal : crissement aigu et strident (métal qui cède, qui se tord).",
+  "duree_s": 0.763,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/petit-grincement-metal-1-s0322.html",
+  "pack": "BigSoundBank : « Small metal grinding #1 » (#0322)",
+  "auteur": "DavidGreck",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_crissement_03.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "crissement",
+   "grincement",
+   "tension",
+   "strident"
+  ],
+  "description": "Métal frotté contre du métal : crissement aigu et strident (métal qui cède, qui se tord).",
+  "duree_s": 0.656,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/petit-grincement-metal-2-s0323.html",
+  "pack": "BigSoundBank : « Small metal grinding #2 » (#0323)",
+  "auteur": "DavidGreck",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_crissement_04.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "crissement",
+   "grincement",
+   "tension",
+   "strident"
+  ],
+  "description": "Métal frotté contre du métal : crissement aigu et strident (métal qui cède, qui se tord).",
+  "duree_s": 0.384,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/petit-grincement-metal-2-s0323.html",
+  "pack": "BigSoundBank : « Small metal grinding #2 » (#0323)",
+  "auteur": "DavidGreck",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_impact_lourd_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "impact",
+   "lourd",
+   "carcasse",
+   "robot"
+  ],
+  "description": "Impact métallique lourd : carcasse qui s’écrase, cliquetis et vibrations de tôle.",
+  "duree_s": 1.935,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Mecha »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Mecha ») ; spectrogramme vérifié : chocs métalliques et texture bruitée"
+ },
+ {
+  "fichier": "puissance/metal/dechirure_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "dechirure",
+   "arrache",
+   "craquement",
+   "metal",
+   "tole"
+  ],
+  "description": "Matière rigide qui se déchire en craquant (plastique dur) : utilisable pour une tôle / carcasse qui se déchire.",
+  "duree_s": 2.621,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Plastic »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Plastic ») : déchirure de plastique, pas de métal"
+ },
+ {
+  "fichier": "puissance/metal/metal_impact_resonant_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "impact",
+   "resonance",
+   "fonte",
+   "clang"
+  ],
+  "description": "Boulet qui frappe un canon en fonte : choc métallique énorme qui résonne et vibre.",
+  "duree_s": 2.501,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/battle-at-sea",
+  "pack": "Battle at sea",
+  "auteur": "Thimras",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "montage sonore de Thimras (OpenGameArt Winter Jam) ; spectrogramme vérifié : débris, craquements et explosions aux textures naturelles, ni raie tonale ni balayage"
+ },
+ {
+  "fichier": "puissance/teleportation/disparition_pop_05.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "pop",
+   "plop",
+   "comique"
+  ],
+  "description": "Petit « plop » d’air enregistré (disparition comique, apparition).",
+  "duree_s": 0.159,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "pack": "100 CC0 SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/disparition_pop_06.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "pop",
+   "sourd",
+   "comique"
+  ],
+  "description": "Boîte de pâte à pain qu’on ouvre : « pouf » sourd (disparition dans un nuage, mini-explosion comique).",
+  "duree_s": 0.134,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/dull-explosion",
+  "pack": "Dull explosion",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0",
   "enregistrement_reel": true
  }
 ]

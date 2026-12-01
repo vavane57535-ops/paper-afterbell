@@ -9,7 +9,7 @@
    "petit"
   ],
   "description": "Allumette qu’on gratte : frottement, « fffshh » de l’embrasement.",
-  "duree_s": 1.439,
+  "duree_s": 1.406,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/match-s0004.html",
   "pack": "BigSoundBank : « Match #1 » (#0004)",
@@ -44,7 +44,7 @@
    "allumette"
   ],
   "description": "Allumette craquée qui s’enflamme : grattement puis flamme qui prend.",
-  "duree_s": 3.2,
+  "duree_s": 2.999,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/match-2-s1271.html",
   "pack": "BigSoundBank : « Match #2 » (#1271)",
@@ -62,7 +62,7 @@
    "petit"
   ],
   "description": "Briquet : molette qui frotte et petite flamme.",
-  "duree_s": 0.552,
+  "duree_s": 0.516,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/lighter-s0049.html",
   "pack": "BigSoundBank : « Lighter » (#0049)",
@@ -80,7 +80,7 @@
    "petit"
   ],
   "description": "Briquet : molette qui frotte et petite flamme.",
-  "duree_s": 0.336,
+  "duree_s": 0.253,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/lighter-s0049.html",
   "pack": "BigSoundBank : « Lighter » (#0049)",
@@ -98,7 +98,7 @@
    "rugissement"
   ],
   "description": "Chalumeau : clic du piézo puis flamme qui s’allume et se met à rugir.",
-  "duree_s": 3.4,
+  "duree_s": 3.139,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/blowtorch-s0930.html",
   "pack": "BigSoundBank : « Blowtorch » (#0930)",
@@ -116,7 +116,7 @@
    "pop"
   ],
   "description": "Chalumeau oxyacétylénique : « pop » d’allumage puis souffle de flamme.",
-  "duree_s": 3.2,
+  "duree_s": 3.001,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/welding-oxyacetylene-s0932.html",
   "pack": "BigSoundBank : « Welding oxyacetylene » (#0932)",
@@ -151,7 +151,7 @@
    "briquet"
   ],
   "description": "Cigarette allumée au briquet : molette, flamme, petite aspiration.",
-  "duree_s": 2.544,
+  "duree_s": 2.473,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/cigarette-ignition-s2131.html",
   "pack": "BigSoundBank : « Cigarette, Ignition » (#2131)",
@@ -170,7 +170,7 @@
    "torche"
   ],
   "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
-  "duree_s": 0.55,
+  "duree_s": 0.535,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/torch-fire-spell",
   "pack": "Torch Fire Spell",
@@ -189,7 +189,7 @@
    "torche"
   ],
   "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
-  "duree_s": 0.65,
+  "duree_s": 0.603,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/torch-fire-spell",
   "pack": "Torch Fire Spell",
@@ -208,7 +208,7 @@
    "torche"
   ],
   "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
-  "duree_s": 0.8,
+  "duree_s": 0.632,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/torch-fire-spell",
   "pack": "Torch Fire Spell",
@@ -246,7 +246,7 @@
    "torche"
   ],
   "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
-  "duree_s": 0.896,
+  "duree_s": 0.804,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/torch-fire-spell",
   "pack": "Torch Fire Spell",
@@ -302,7 +302,7 @@
    "essence"
   ],
   "description": "350 ml d’essence qui s’embrasent : « WOUMF » de boule de feu puis flammes.",
-  "duree_s": 3.0,
+  "duree_s": 2.965,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/gasoline-fire-1-s1340.html",
   "pack": "BigSoundBank : « Gasoline fire #1 » (#1340)",
@@ -320,7 +320,7 @@
    "essence"
   ],
   "description": "700 ml d’essence qui s’embrasent : grosse boule de feu soudaine et souffle.",
-  "duree_s": 3.5,
+  "duree_s": 3.471,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/gasoline-fire-2-s1341.html",
   "pack": "BigSoundBank : « Gasoline Fire #2 » (#1341)",
@@ -339,7 +339,7 @@
    "essence"
   ],
   "description": "1 litre d’essence qui s’embrase : énorme « WOUMF » et rugissement des flammes.",
-  "duree_s": 4.0,
+  "duree_s": 3.971,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/gasoline-fire-3-s1342.html",
   "pack": "BigSoundBank : « Gasoline fire #3 » (#1342)",
@@ -357,7 +357,7 @@
    "design"
   ],
   "description": "Impact de feu : explosion de flammes lourde et grondante.",
-  "duree_s": 2.757,
+  "duree_s": 2.755,
   "intensite": "forte",
   "source": "https://opengameart.org/content/free-cinematic-sound-effects",
   "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
@@ -377,7 +377,7 @@
    "design"
   ],
   "description": "Jet de flamme qui part en souffle puis grésille : boule de feu lancée.",
-  "duree_s": 2.031,
+  "duree_s": 1.934,
   "intensite": "forte",
   "source": "https://opengameart.org/content/free-cinematic-sound-effects",
   "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
@@ -392,12 +392,12 @@
   "tags": [
    "feu",
    "tornade",
+   "vent",
    "souffle",
-   "tourbillon",
    "design"
   ],
-  "description": "Souffle de feu qui gonfle et évolue : tourbillon de flammes.",
-  "duree_s": 5.559,
+  "description": "Vent de feu : grand souffle de flammes qui tourne et s’éteint.",
+  "duree_s": 9.284,
   "intensite": "forte",
   "source": "https://opengameart.org/content/free-cinematic-sound-effects",
   "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
@@ -408,26 +408,6 @@
  },
  {
   "fichier": "puissance/feu/tornade_feu_02.wav",
-  "categorie": "puissance/feu",
-  "tags": [
-   "feu",
-   "tornade",
-   "vent",
-   "souffle",
-   "design"
-  ],
-  "description": "Vent de feu : grand souffle de flammes qui tourne et s’éteint.",
-  "duree_s": 10.412,
-  "intensite": "forte",
-  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
-  "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
-  "auteur": "Gregor Quendel",
-  "licence": "CC-BY 4.0",
-  "enregistrement_reel": true,
-  "note": "design sonore de Gregor Quendel (série « Designed Fire », textures de feu retravaillées) ; spectrogramme vérifié : texture de bruit organique, sans raie tonale ni balayage d’oscillateur"
- },
- {
-  "fichier": "puissance/feu/tornade_feu_03.wav",
   "categorie": "puissance/feu",
   "tags": [
    "feu",
@@ -446,7 +426,7 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/feu/tornade_feu_04.wav",
+  "fichier": "puissance/feu/tornade_feu_03.wav",
   "categorie": "puissance/feu",
   "tags": [
    "feu",
@@ -459,7 +439,7 @@
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/wood-stove-devil-s0217.html",
   "pack": "BigSoundBank : « Wood stove \"devil\" » (#0217)",
-  "auteur": "Joseph Sardin",
+  "auteur": "gamin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -601,7 +581,7 @@
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/fire-foley-s3322.html",
   "pack": "BigSoundBank : « Fire, Foley » (#3322)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -650,7 +630,7 @@
    "tsss"
   ],
   "description": "Métal brûlant plongé dans l’eau : « tsssh » de vapeur qui grésille (extinction).",
-  "duree_s": 1.056,
+  "duree_s": 1.054,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/quenching-cooling-1-s1694.html",
   "pack": "BigSoundBank : « Quenching, cooling #1 » (#1694)",
@@ -706,12 +686,265 @@
    "chaud"
   ],
   "description": "Gouttes d’eau sur une plaque brûlante : grésillements et vaporisation.",
-  "duree_s": 5.9,
+  "duree_s": 5.813,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/water-that-burns-s0202.html",
   "pack": "BigSoundBank : « Water that burns » (#0202)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/boule_de_feu_06.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "boule_de_feu",
+   "embrasement",
+   "souffle"
+  ],
+  "description": "Flamme qui s’embrase d’un coup : « vwoumf » puis souffle qui s’éteint (boule de feu lancée).",
+  "duree_s": 1.1,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/boule_de_feu_07.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "boule_de_feu",
+   "embrasement",
+   "souffle"
+  ],
+  "description": "Flamme qui s’embrase d’un coup : « vwoumf » puis souffle qui s’éteint (boule de feu lancée).",
+  "duree_s": 1.683,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/jet_de_flammes_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "jet",
+   "flamme",
+   "bref",
+   "attaque"
+  ],
+  "description": "Jet de flammes bref et violent qui part puis retombe.",
+  "duree_s": 0.866,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/jet_de_flammes_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "jet",
+   "flamme",
+   "bref",
+   "attaque"
+  ],
+  "description": "Jet de flammes bref et violent qui part puis retombe.",
+  "duree_s": 0.702,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/jet_de_flammes_03.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "jet",
+   "flamme",
+   "bref",
+   "attaque"
+  ],
+  "description": "Jet de flammes bref et violent qui part puis retombe.",
+  "duree_s": 0.966,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/moulinet_flammes_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "tourbillon",
+   "whoosh",
+   "tornade"
+  ],
+  "description": "Bâton enflammé qu’on fait tournoyer : deux ou trois « vwoosh » de flammes qui passent (tourbillon de feu).",
+  "duree_s": 1.694,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/moulinet_flammes_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "tourbillon",
+   "whoosh",
+   "tornade"
+  ],
+  "description": "Bâton enflammé qu’on fait tournoyer : deux ou trois « vwoosh » de flammes qui passent (tourbillon de feu).",
+  "duree_s": 1.528,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_08.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "flamme",
+   "whoosh"
+  ],
+  "description": "Souffle de flamme nourri d’une à deux secondes.",
+  "duree_s": 1.422,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_09.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "flamme",
+   "whoosh"
+  ],
+  "description": "Souffle de flamme nourri d’une à deux secondes.",
+  "duree_s": 1.336,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_10.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "flamme",
+   "whoosh"
+  ],
+  "description": "Souffle de flamme nourri d’une à deux secondes.",
+  "duree_s": 1.258,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/jet_de_flammes_continu_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "jet",
+   "flamme",
+   "continu",
+   "lance_flammes"
+  ],
+  "description": "Flamme puissante entretenue pendant quatre secondes (lance-flammes).",
+  "duree_s": 8.5,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/brasier_04.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "brasier",
+   "crepitement",
+   "continu"
+  ],
+  "description": "Grand feu qui ronfle avec des crépitements (se boucle).",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/crepitement_06.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "crepitement",
+   "braises",
+   "continu"
+  ],
+  "description": "Braises qui crépitent et claquent par moments (fond calme).",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/fire-staff-sound-effects",
+  "pack": "Fire Staff Sound Effects",
+  "auteur": "LEGIT Audio",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements organiques, ni raie tonale ni oscillateur"
  }
 ]

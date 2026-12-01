@@ -1,48 +1,41 @@
 CRÉDITS — bruitages puissance/verre
 
-Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
-téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
-Aucun son n’a été synthétisé.
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements, voir « note »
+dans catalog.json), téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) /
+fondus 5-10 ms. Aucun son n’a été synthétisé. Licences : CC0, CC-BY 3.0/4.0, Soundimage (attribution).
 
-Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
-InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
-BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+Mention à afficher au générique :
+« Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; rubberduck, Till Behrend (OpenGameArt.org, CC0) »
 
 - BigSoundBank : « A Mirror Explodes » (#0387)
   auteur : Joseph Sardin
   licence : CC0 1.0 (domaine public)
   source : https://bigsoundbank.com/mirror-explodes-s0387.html
-  fichiers : verre_brise_02.wav
+  fichiers : verre_brise_01.wav
 
 - BigSoundBank : « Broken Christmas Ball #1 » (#1121)
   auteur : Joseph Sardin
   licence : CC0 1.0 (domaine public)
   source : https://bigsoundbank.com/broken-christmas-ball-1-s1121.html
-  fichiers : verre_brise_04.wav
+  fichiers : verre_brise_03.wav
 
 - BigSoundBank : « Broken Glass of Champagne » (#1591)
   auteur : Joseph Sardin
   licence : CC0 1.0 (domaine public)
   source : https://bigsoundbank.com/broken-glass-of-champagne-s1591.html
-  fichiers : verre_brise_03.wav
-
-- BigSoundBank : « Broken christmas ball #2 » (#1122)
-  auteur : Joseph Sardin
-  licence : CC0 1.0 (domaine public)
-  source : https://bigsoundbank.com/broken-christmas-ball-2-s1122.html
-  fichiers : verre_brise_05.wav
-
-- BigSoundBank : « Broken christmas ball #3 » (#1123)
-  auteur : Joseph Sardin
-  licence : CC0 1.0 (domaine public)
-  source : https://bigsoundbank.com/broken-christmas-ball-3-s1123.html
-  fichiers : verre_brise_06.wav
+  fichiers : verre_brise_02.wav
 
 - BigSoundBank : « Broken glass » (#0771)
   auteur : Joseph Sardin
   licence : CC0 1.0 (domaine public)
   source : https://bigsoundbank.com/broken-glass-s0771.html
-  fichiers : verre_brise_07.wav, verre_brise_08.wav, verre_brise_09.wav, verre_brise_10.wav
+  fichiers : verre_brise_04.wav, verre_brise_05.wav, verre_brise_06.wav, verre_brise_07.wav
+
+- BigSoundBank : « Bulb bursting #1 » (#2039)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/bulb-bursting-1-s2039.html
+  fichiers : ampoule_eclate_05.wav
 
 - BigSoundBank : « Bulb bursting #2 » (#2040)
   auteur : Joseph Sardin
@@ -68,11 +61,17 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   source : https://bigsoundbank.com/bulb-bursting-6-s2044.html
   fichiers : ampoule_eclate_04.wav
 
-- BigSoundBank : « Glass Burst » (#0148)
+- BigSoundBank : « Cracking ice #1 » (#2205)
   auteur : Joseph Sardin
   licence : CC0 1.0 (domaine public)
-  source : https://bigsoundbank.com/glass-burst-s0148.html
-  fichiers : verre_brise_01.wav
+  source : https://bigsoundbank.com/cracking-ice-1-s2205.html
+  fichiers : glace_craque_01.wav
+
+- BigSoundBank : « Cracking ice #3 » (#2207)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/cracking-ice-3-s2207.html
+  fichiers : glace_craque_02.wav
 
 - BigSoundBank : « Recycling bin glass #1 » (#0649)
   auteur : Joseph Sardin
@@ -80,14 +79,20 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   source : https://bigsoundbank.com/recycling-bin-glass-s0649.html
   fichiers : verre_fracas_01.wav, verre_fracas_02.wav, verre_fracas_03.wav
 
+- Glass Break
+  auteur : Till Behrend
+  licence : CC0
+  source : https://opengameart.org/content/glass-break
+  fichiers : vitre_brisee_01.wav
+
+- 100 CC0 SFX #2
+  auteur : rubberduck
+  licence : CC0
+  source : https://opengameart.org/content/100-cc0-sfx-2
+  fichiers : eclats_retombent_05.wav, eclats_retombent_06.wav
+
 - 75 CC0 breaking / falling / hit sfx
   auteur : rubberduck
   licence : CC0
   source : https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
-  fichiers : eclats_retombent_01.wav, eclats_retombent_02.wav, eclats_retombent_03.wav, eclats_retombent_04.wav, verre_brise_11.wav, verre_brise_12.wav, verre_brise_13.wav, verre_brise_14.wav
-
-- Breaking Bottle
-  auteur : spookymodem
-  licence : CC-BY 3.0
-  source : https://opengameart.org/content/breaking-bottle
-  fichiers : verre_brise_15.wav
+  fichiers : eclats_retombent_01.wav, eclats_retombent_02.wav, eclats_retombent_03.wav, eclats_retombent_04.wav, verre_brise_08.wav, verre_brise_09.wav, verre_brise_10.wav, verre_brise_11.wav

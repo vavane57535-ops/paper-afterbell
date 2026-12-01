@@ -1,0 +1,1362 @@
+[
+ {
+  "fichier": "tech/clavier/clavier_bureau_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "frappe",
+   "ordinateur",
+   "hacker",
+   "typing"
+  ],
+  "description": "Vrai clavier d’ordinateur : clavier de bureau, frappe normale.",
+  "duree_s": 8.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/computer-keyboard-s0229.html",
+  "pack": "BigSoundBank : « Computer Keyboard » (#0229)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.6,
+   "niveau95_db": -24.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0229",
+   "morceau": [
+    2.0,
+    10.0
+   ],
+   "conditions": "Studio (1 Rode NT5), Realistic, Tascam DR-40 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/clavier_bureau_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "frappe",
+   "ordinateur",
+   "hacker",
+   "typing"
+  ],
+  "description": "Vrai clavier d’ordinateur : clavier de bureau, frappe normale.",
+  "duree_s": 8.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/computer-keyboard-s0229.html",
+  "pack": "BigSoundBank : « Computer Keyboard » (#0229)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -34.0,
+   "niveau95_db": -26.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0229",
+   "morceau": [
+    15.0,
+    23.0
+   ],
+   "conditions": "Studio (1 Rode NT5), Realistic, Tascam DR-40 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/clavier_rapide_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "frappe",
+   "ordinateur",
+   "hacker",
+   "typing"
+  ],
+  "description": "Vrai clavier d’ordinateur : frappe rapide (clavier Raspberry Pi).",
+  "duree_s": 6.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/quick-raspberry-keyboard-1-s1724.html",
+  "pack": "BigSoundBank : « Quick Raspberry keyboard #1 » (#1724)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -32.3,
+   "niveau95_db": -26.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1724",
+   "morceau": [
+    2.0,
+    8.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/clavier_rapide_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "frappe",
+   "ordinateur",
+   "hacker",
+   "typing"
+  ],
+  "description": "Vrai clavier d’ordinateur : frappe rapide (clavier iMac).",
+  "duree_s": 6.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/quick-imac-keyboard-s1731.html",
+  "pack": "BigSoundBank : « Quick iMac Keyboard » (#1731)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -36.4,
+   "niveau95_db": -28.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1731",
+   "morceau": [
+    5.0,
+    11.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/clavier_rapide_03.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "frappe",
+   "ordinateur",
+   "hacker",
+   "typing"
+  ],
+  "description": "Vrai clavier d’ordinateur : frappe très rapide de hacker.",
+  "duree_s": 6.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/quick-keyboard-s1734.html",
+  "pack": "BigSoundBank : « Quick Keyboard » (#1734)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -33.1,
+   "niveau95_db": -28.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1734",
+   "morceau": [
+    10.0,
+    16.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/clavier_rapide_04.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "frappe",
+   "ordinateur",
+   "hacker",
+   "typing"
+  ],
+  "description": "Vrai clavier d’ordinateur : frappe très rapide de hacker.",
+  "duree_s": 6.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/quick-keyboard-s1734.html",
+  "pack": "BigSoundBank : « Quick Keyboard » (#1734)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.2,
+   "niveau95_db": -24.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1734",
+   "morceau": [
+    30.0,
+    36.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/clavier_lent_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "frappe",
+   "ordinateur",
+   "hacker",
+   "typing"
+  ],
+  "description": "Vrai clavier d’ordinateur : frappe lente (MacBook).",
+  "duree_s": 7.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/slow-macbook-keyboard-1-s1726.html",
+  "pack": "BigSoundBank : « Slow MacBook keyboard #1 » (#1726)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -34.8,
+   "niveau95_db": -27.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1726",
+   "morceau": [
+    2.0,
+    9.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/clavier_lent_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "frappe",
+   "ordinateur",
+   "hacker",
+   "typing"
+  ],
+  "description": "Vrai clavier d’ordinateur : frappe lente (MacBook Pro).",
+  "duree_s": 7.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/slow-macbook-pro-keyboard-1-s1728.html",
+  "pack": "BigSoundBank : « Slow MacBook Pro keyboard #1 » (#1728)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -36.1,
+   "niveau95_db": -28.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1728",
+   "morceau": [
+    3.0,
+    10.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/clavier_lent_03.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "frappe",
+   "ordinateur",
+   "hacker",
+   "typing"
+  ],
+  "description": "Vrai clavier d’ordinateur : frappe lente, touches espacées.",
+  "duree_s": 7.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/slow-keyboard-s1733.html",
+  "pack": "BigSoundBank : « Slow Keyboard » (#1733)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -35.4,
+   "niveau95_db": -28.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1733",
+   "morceau": [
+    5.0,
+    12.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/clavier_portable_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "frappe",
+   "portable",
+   "typing"
+  ],
+  "description": "Quelqu’un tape sur un ordinateur portable (5 s), clavier plat et doux.",
+  "duree_s": 4.991,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/typing-soundeffect",
+  "pack": "OpenGameArt : « Typing sound effect »",
+  "auteur": "johndekale",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -35.2,
+   "niveau95_db": -30.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:typing-soundeffect",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/clavier_mecanique_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "mecanique",
+   "frappe",
+   "typing"
+  ],
+  "description": "Clavier mécanique : quelques frappes claquantes.",
+  "duree_s": 0.77,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/mechanical-keyboard-sound",
+  "pack": "OpenGameArt : « Mechanical keyboard sound »",
+  "auteur": "bluszcz",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.0,
+   "niveau95_db": -16.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:mechanical-keyboard-sound",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/clavier_mecanique_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clavier",
+   "mecanique",
+   "frappe",
+   "typing"
+  ],
+  "description": "Clavier mécanique : quelques frappes claquantes.",
+  "duree_s": 1.251,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/mechanical-keyboard-sound",
+  "pack": "OpenGameArt : « Mechanical keyboard sound »",
+  "auteur": "bluszcz",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.9,
+   "niveau95_db": -19.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:mechanical-keyboard-sound",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/souris_double_clic_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : double-clic de souris.",
+  "duree_s": 0.366,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/computer-mouse-s0029.html",
+  "pack": "BigSoundBank : « Computer mouse » (#0029)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -28.6,
+   "niveau95_db": -23.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0029",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/clavier/souris_clic_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : clic de souris.",
+  "duree_s": 0.168,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/computer-mouse-s0029.html",
+  "pack": "BigSoundBank : « Computer mouse » (#0029)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.0,
+   "niveau95_db": -23.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0029",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/clavier/souris_clic_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : clic simple (souris Raspberry Pi).",
+  "duree_s": 0.236,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/raspberry-mouse-single-click-s1735.html",
+  "pack": "BigSoundBank : « Raspberry Mouse, Single Click » (#1735)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -28.1,
+   "niveau95_db": -23.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1735",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/souris_double_clic_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : double-clic (souris Raspberry Pi).",
+  "duree_s": 0.439,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/raspberry-mouse-double-click-1-s1736.html",
+  "pack": "BigSoundBank : « Raspberry mouse, double click #1 » (#1736)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -26.8,
+   "niveau95_db": -21.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1736",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/souris_double_clic_03.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : double-clic (souris Raspberry Pi).",
+  "duree_s": 0.492,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/raspberry-mouse-double-click-2-s1737.html",
+  "pack": "BigSoundBank : « Raspberry mouse, double click #2 » (#1737)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -29.0,
+   "niveau95_db": -22.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1737",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/souris_clic_03.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : clic sur une Magic Mouse.",
+  "duree_s": 0.26,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apple-magic-mouse-single-click-s1742.html",
+  "pack": "BigSoundBank : « Apple Magic Mouse, Single Click » (#1742)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.5,
+   "niveau95_db": -24.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1742",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/souris_double_clic_04.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : double-clic sur une Magic Mouse.",
+  "duree_s": 0.371,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apple-magic-mouse-double-click-s1743.html",
+  "pack": "BigSoundBank : « Apple Magic Mouse, double click » (#1743)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -28.3,
+   "niveau95_db": -22.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1743",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/pave_tactile_clic_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : clic de pavé tactile (MacBook Pro).",
+  "duree_s": 0.243,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/macbook-pro-trackpad-single-click-s1738.html",
+  "pack": "BigSoundBank : « MacBook Pro trackpad, single click » (#1738)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.4,
+   "niveau95_db": -19.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1738",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/pave_tactile_clic_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : clic de pavé tactile (MacBook).",
+  "duree_s": 0.247,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/macbook-trackpad-simple-click-s1740.html",
+  "pack": "BigSoundBank : « MacBook trackpad, simple click » (#1740)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.6,
+   "niveau95_db": -24.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1740",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/pave_tactile_double_clic_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : double-clic de pavé tactile.",
+  "duree_s": 0.465,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/macbook-pro-trackpad-double-click-s1739.html",
+  "pack": "BigSoundBank : « MacBook Pro trackpad, double click » (#1739)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -26.6,
+   "niveau95_db": -20.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1739",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/clavier/souris_molette_clic_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : clic de molette, appui.",
+  "duree_s": 0.075,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/middle-mouse-click",
+  "pack": "OpenGameArt : « Middle mouse click »",
+  "auteur": "1j01 (Isaiah Odhner)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.7,
+   "niveau95_db": -21.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:middle-mouse-click",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/souris_molette_clic_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "ordinateur",
+   "interface"
+  ],
+  "description": "Vraie souris / pavé tactile : clic de molette, relâchement.",
+  "duree_s": 0.072,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/middle-mouse-click",
+  "pack": "OpenGameArt : « Middle mouse click »",
+  "auteur": "1j01 (Isaiah Odhner)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.3,
+   "niveau95_db": -18.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:middle-mouse-click",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/clic_bouton_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "clic",
+   "bouton",
+   "interface"
+  ],
+  "description": "Petit clic sec de bouton (enregistrement pdsounds).",
+  "duree_s": 0.038,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/click",
+  "pack": "OpenGameArt : « Click »",
+  "auteur": "qubodup (Iwan Gabovitch), d’après pdsounds.org",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.7,
+   "niveau95_db": -18.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:click",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.208,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.5,
+   "niveau95_db": -18.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.213,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -31.1,
+   "niveau95_db": -24.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_03.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.182,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -26.1,
+   "niveau95_db": -20.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_04.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.054,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.8,
+   "niveau95_db": -22.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_05.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.236,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -25.7,
+   "niveau95_db": -19.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_06.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.294,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.4,
+   "niveau95_db": -16.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_07.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.207,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.0,
+   "niveau95_db": -17.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_08.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.505,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -30.4,
+   "niveau95_db": -22.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_09.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.094,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.5,
+   "niveau95_db": -21.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_10.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.036,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.5,
+   "niveau95_db": -21.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_11.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.042,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -23.2,
+   "niveau95_db": -23.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/bouton_interface_12.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "bouton",
+   "interrupteur",
+   "clic",
+   "interface",
+   "ui"
+  ],
+  "description": "Vrai petit interrupteur / bouton enregistré (pack « organique » de Kenney) : clic court. Bouton d’interface, validation.",
+  "duree_s": 0.167,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "pack": "OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -23.9,
+   "niveau95_db": -19.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:51-ui-sound-effects-buttons-switches-and-clicks",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/interrupteur_maison_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "interrupteur",
+   "clic",
+   "bouton"
+  ],
+  "description": "Vrai interrupteur mural : clic net.",
+  "duree_s": 0.079,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electric-switch-s0026.html",
+  "pack": "BigSoundBank : « Electric switch » (#0026)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -23.1,
+   "niveau95_db": -21.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0026",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/clavier/interrupteur_maison_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "interrupteur",
+   "clic",
+   "bouton"
+  ],
+  "description": "Vrai interrupteur mural : clic net.",
+  "duree_s": 0.077,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electric-switch-s0026.html",
+  "pack": "BigSoundBank : « Electric switch » (#0026)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.1,
+   "niveau95_db": -22.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0026",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/clavier/interrupteur_lampe_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "interrupteur",
+   "clic",
+   "bouton"
+  ],
+  "description": "Vrai interrupteur de lampe de bureau : clic net.",
+  "duree_s": 0.397,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/switch-desk-lamp-s0036.html",
+  "pack": "BigSoundBank : « Switch desk lamp » (#0036)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -28.4,
+   "niveau95_db": -21.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0036",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/clavier/interrupteur_multiprise_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "interrupteur",
+   "clic",
+   "bouton"
+  ],
+  "description": "Vrai interrupteur de multiprise : clic net.",
+  "duree_s": 0.115,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/switch-on-a-power-strip-s0027.html",
+  "pack": "BigSoundBank : « Switch on a power strip » (#0027)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.4,
+   "niveau95_db": -21.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0027",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/clavier/interrupteur_micro_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "interrupteur",
+   "clic",
+   "bouton"
+  ],
+  "description": "Vrai micro qu’on allume : clic net.",
+  "duree_s": 0.381,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/microphone-switch-1-s2026.html",
+  "pack": "BigSoundBank : « Microphone, switch #1 » (#2026)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.8,
+   "niveau95_db": -14.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2026",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/clavier/interrupteur_micro_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "interrupteur",
+   "clic",
+   "bouton"
+  ],
+  "description": "Vrai micro qu’on allume : clic net.",
+  "duree_s": 0.353,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/microphone-switch-2-s2027.html",
+  "pack": "BigSoundBank : « Microphone, switch #2 » (#2027)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.0,
+   "niveau95_db": -16.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2027",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/clavier/interrupteur_micro_03.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "interrupteur",
+   "clic",
+   "bouton"
+  ],
+  "description": "Vrai micro qu’on allume : clic net.",
+  "duree_s": 0.327,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/microphone-switch-3-s2028.html",
+  "pack": "BigSoundBank : « Microphone, switch #3 » (#2028)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -26.4,
+   "niveau95_db": -18.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2028",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/clavier/stylo_clic_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "interrupteur",
+   "clic",
+   "bouton"
+  ],
+  "description": "Vrai stylo à bille qu’on clique : clic net.",
+  "duree_s": 0.324,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/pen-click-s0613.html",
+  "pack": "BigSoundBank : « Pen click » (#0613)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.7,
+   "niveau95_db": -23.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0613",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/clavier/stylo_clic_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "interrupteur",
+   "clic",
+   "bouton"
+  ],
+  "description": "Vrai stylo à bille qu’on clique : clic net.",
+  "duree_s": 0.364,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/pen-click-s0613.html",
+  "pack": "BigSoundBank : « Pen click » (#0613)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -33.8,
+   "niveau95_db": -26.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0613",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/clavier/interrupteur_lampe_02.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "interrupteur",
+   "clic",
+   "lampe"
+  ],
+  "description": "Interrupteur de lampe (bruitage réel Soundimage) : petit clic.",
+  "duree_s": 0.45,
+  "intensite": "faible",
+  "source": "https://soundimage.org/sfx-household/",
+  "pack": "Soundimage.org — SFX Household",
+  "auteur": "Eric Matyas (www.soundimage.org)",
+  "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.7,
+   "niveau95_db": -18.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "si:household",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/interrupteur_lampe_03.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "interrupteur",
+   "clic",
+   "lampe"
+  ],
+  "description": "Interrupteur de lampe (bruitage réel Soundimage) : petit clic.",
+  "duree_s": 0.293,
+  "intensite": "faible",
+  "source": "https://soundimage.org/sfx-household/",
+  "pack": "Soundimage.org — SFX Household",
+  "auteur": "Eric Matyas (www.soundimage.org)",
+  "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.1,
+   "niveau95_db": -17.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "si:household",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/clavier/souris_clics_molette_01.wav",
+  "categorie": "tech/clavier",
+  "tags": [
+   "souris",
+   "clic",
+   "molette",
+   "ordinateur",
+   "navigation"
+  ],
+  "description": "Vraie souris : clics et molette qui défile (≈16 s). Quelqu’un navigue sur l’ordinateur / sur Discord.",
+  "duree_s": 16.495,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -36.8,
+   "niveau95_db": -29.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ }
+]

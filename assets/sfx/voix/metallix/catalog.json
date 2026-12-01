@@ -7,7 +7,8 @@
    "metallix",
    "robot",
    "vocoder",
-   "menacant"
+   "menacant",
+   "selection_conseillee"
   ],
   "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
   "duree_s": 0.98,
@@ -155,35 +156,6 @@
    "menacant"
   ],
   "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
-  "duree_s": 1.2,
-  "intensite": "moyenne",
-  "perso": "metallix",
-  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
-  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
-  "auteur": "RUOK",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true,
-  "canaux": 1,
-  "_controle": {
-   "rms_db": -16.9,
-   "niveau95_db": -10.6,
-   "paliers_ecretage_source": 0,
-   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
-   "morceau": null,
-   "conditions": null
-  }
- },
- {
-  "fichier": "voix/metallix/metallix_voix_07.wav",
-  "categorie": "voix/metallix",
-  "tags": [
-   "petite_voix",
-   "metallix",
-   "robot",
-   "vocoder",
-   "menacant"
-  ],
-  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
   "duree_s": 1.195,
   "intensite": "moyenne",
   "perso": "metallix",
@@ -203,7 +175,7 @@
   }
  },
  {
-  "fichier": "voix/metallix/metallix_voix_08.wav",
+  "fichier": "voix/metallix/metallix_voix_07.wav",
   "categorie": "voix/metallix",
   "tags": [
    "petite_voix",
@@ -232,14 +204,15 @@
   }
  },
  {
-  "fichier": "voix/metallix/metallix_voix_09.wav",
+  "fichier": "voix/metallix/metallix_voix_08.wav",
   "categorie": "voix/metallix",
   "tags": [
    "petite_voix",
    "metallix",
    "robot",
    "vocoder",
-   "menacant"
+   "menacant",
+   "selection_conseillee"
   ],
   "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
   "duree_s": 0.816,
@@ -261,7 +234,7 @@
   }
  },
  {
-  "fichier": "voix/metallix/metallix_voix_10.wav",
+  "fichier": "voix/metallix/metallix_voix_09.wav",
   "categorie": "voix/metallix",
   "tags": [
    "petite_voix",
@@ -271,7 +244,7 @@
    "menacant"
   ],
   "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
-  "duree_s": 1.2,
+  "duree_s": 1.001,
   "intensite": "moyenne",
   "perso": "metallix",
   "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
@@ -281,8 +254,8 @@
   "enregistrement_reel": true,
   "canaux": 1,
   "_controle": {
-   "rms_db": -17.5,
-   "niveau95_db": -12.1,
+   "rms_db": -18.7,
+   "niveau95_db": -11.0,
    "paliers_ecretage_source": 0,
    "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
    "morceau": null,
@@ -290,7 +263,7 @@
   }
  },
  {
-  "fichier": "voix/metallix/metallix_voix_11.wav",
+  "fichier": "voix/metallix/metallix_voix_10.wav",
   "categorie": "voix/metallix",
   "tags": [
    "petite_voix",
@@ -319,17 +292,18 @@
   }
  },
  {
-  "fichier": "voix/metallix/metallix_voix_12.wav",
+  "fichier": "voix/metallix/metallix_voix_11.wav",
   "categorie": "voix/metallix",
   "tags": [
    "petite_voix",
    "metallix",
    "robot",
    "vocoder",
-   "menacant"
+   "menacant",
+   "selection_conseillee"
   ],
   "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
-  "duree_s": 0.793,
+  "duree_s": 0.906,
   "intensite": "moyenne",
   "perso": "metallix",
   "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
@@ -339,8 +313,38 @@
   "enregistrement_reel": true,
   "canaux": 1,
   "_controle": {
-   "rms_db": -16.1,
-   "niveau95_db": -11.4,
+   "rms_db": -15.9,
+   "niveau95_db": -10.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/metallix/metallix_voix_12.wav",
+  "categorie": "voix/metallix",
+  "tags": [
+   "petite_voix",
+   "metallix",
+   "robot",
+   "vocoder",
+   "menacant",
+   "selection_conseillee"
+  ],
+  "description": "Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.",
+  "duree_s": 0.965,
+  "intensite": "moyenne",
+  "perso": "metallix",
+  "source": "https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Female and Male Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.8,
+   "niveau95_db": -12.2,
    "paliers_ecretage_source": 0,
    "cle_source": "oga:female-and-male-alienrobot-vocal-sfx",
    "morceau": null,
@@ -356,7 +360,8 @@
    "robot",
    "vocoder",
    "grave",
-   "colere"
+   "colere",
+   "selection_conseillee"
   ],
   "description": "Petite voix de Metallix, variante très grave : grognement vocal passé au vocoder « robot ». Colère, menace.",
   "duree_s": 0.894,
@@ -386,7 +391,8 @@
    "robot",
    "vocoder",
    "grave",
-   "colere"
+   "colere",
+   "selection_conseillee"
   ],
   "description": "Petite voix de Metallix, variante très grave : grognement vocal passé au vocoder « robot ». Colère, menace.",
   "duree_s": 0.901,
@@ -416,7 +422,8 @@
    "robot",
    "vocoder",
    "grave",
-   "colere"
+   "colere",
+   "selection_conseillee"
   ],
   "description": "Petite voix de Metallix, variante très grave : grognement vocal passé au vocoder « robot ». Colère, menace.",
   "duree_s": 0.712,
@@ -446,7 +453,8 @@
    "robot",
    "vocoder",
    "grave",
-   "colere"
+   "colere",
+   "selection_conseillee"
   ],
   "description": "Petite voix de Metallix, variante très grave : grognement vocal passé au vocoder « robot ». Colère, menace.",
   "duree_s": 0.826,

@@ -1,12 +1,17 @@
 CRÉDITS — bruitages puissance/debris
 
-Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
-téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
-Aucun son n’a été synthétisé.
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements, voir « note »
+dans catalog.json), téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) /
+fondus 5-10 ms. Aucun son n’a été synthétisé. Licences : CC0, CC-BY 3.0/4.0, Soundimage (attribution).
 
-Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
-InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
-BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+Mention à afficher au générique :
+« Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Gregor Quendel, spookymodem (OpenGameArt.org, CC-BY) ; rubberduck, Thimras (OpenGameArt.org, CC0) »
+
+- Free Cinematic Sound Effects (série « Designed Rocks »)
+  auteur : Gregor Quendel
+  licence : CC-BY 4.0
+  source : https://opengameart.org/content/free-cinematic-sound-effects
+  fichiers : effondrement_beton_01.wav, effondrement_beton_02.wav, effondrement_beton_03.wav, effondrement_beton_04.wav, effondrement_beton_05.wav, effondrement_beton_06.wav, effondrement_beton_07.wav
 
 - BigSoundBank : « Broken Plate #1 » (#1643)
   auteur : Joseph Sardin
@@ -32,17 +37,29 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   source : https://bigsoundbank.com/chainsaw-and-falling-tree-s2750.html
   fichiers : chute_arbre_01.wav
 
+- BigSoundBank : « Truck, maneuvering and unloading » (#1449)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/truck-maneuvering-and-unloading-s1449.html
+  fichiers : effondrement_02.wav
+
 - BigSoundBank : « Unloading logs » (#1441)
   auteur : Joseph Sardin
   licence : CC0 1.0 (domaine public)
   source : https://bigsoundbank.com/unloading-logs-s1441.html
-  fichiers : effondrement_01.wav, effondrement_02.wav
+  fichiers : effondrement_01.wav
 
 - BigSoundBank : « Wheelbarrow of limestone, reversed » (#1634)
   auteur : Joseph Sardin
   licence : CC0 1.0 (domaine public)
   source : https://bigsoundbank.com/wheelbarrow-of-limestone-reversed-s1634.html
   fichiers : eboulis_gravats_01.wav, eboulis_gravats_02.wav
+
+- Battle at sea
+  auteur : Thimras
+  licence : CC0
+  source : https://opengameart.org/content/battle-at-sea
+  fichiers : impact_mur_pierre_01.wav
 
 - 75 CC0 breaking / falling / hit sfx
   auteur : rubberduck

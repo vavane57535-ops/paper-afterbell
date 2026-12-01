@@ -1,0 +1,208 @@
+[
+ {
+  "fichier": "ambiance/vent/vent_fort_arbres_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : vent fort dans un pin, aiguilles qui sifflent.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/strong-wind-1-s0146.html",
+  "pack": "BigSoundBank : « Strong Wind #1 » (#0146)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -26.4,
+   "niveau95_db": -20.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0146",
+   "morceau": [
+    5.0,
+    30.0
+   ],
+   "conditions": "Outdoor, + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/vent/vent_fort_village_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : vent fort dans un village, rafales.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/strong-wind-in-a-village-s0625.html",
+  "pack": "BigSoundBank : « Strong Wind in a Village » (#0625)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.8,
+   "niveau95_db": -16.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0625",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "Outdoor"
+  }
+ },
+ {
+  "fichier": "ambiance/vent/vent_sifflement_interieur_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : léger sifflement du vent entendu de l’intérieur par une fenêtre mal fermée.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/whistling-of-the-wind-1-s0147.html",
+  "pack": "BigSoundBank : « Whistling of the Wind #1 » (#0147)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -23.3,
+   "niveau95_db": -16.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0147",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "ambiance/vent/tempete_depuis_interieur_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : tempête (Ciara) entendue de l’intérieur d’une maison.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/wind-from-inside-1-s1714.html",
+  "pack": "BigSoundBank : « Wind from inside #1 » (#1714)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -17.0,
+   "niveau95_db": -14.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1714",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "ambiance/vent/vent_foret_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : vent dans les arbres d’une forêt.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/forest-wind-in-the-trees-s0904.html",
+  "pack": "BigSoundBank : « Wind in the Trees » (#0904)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.5,
+   "niveau95_db": -19.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0904",
+   "morceau": [
+    30.0,
+    55.0
+   ],
+   "conditions": "Outdoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/vent/vent_parc_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : vent dans un parc.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/park-ambiences",
+  "pack": "OpenGameArt : « Park ambiences »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.7,
+   "niveau95_db": -15.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:park-ambiences",
+   "morceau": [
+    0.0,
+    25.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/vent/tempete_sirene_lointaine_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "tempete",
+   "sirene",
+   "alerte",
+   "pluie",
+   "vent",
+   "exterieur"
+  ],
+  "description": "Vrai enregistrement de tempête (inondations, Allemagne 2013) : pluie, vent et sirène d’alerte au loin (30 s). Ambiance d’alerte, ville menacée.",
+  "duree_s": 30.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/storm-siren",
+  "pack": "OpenGameArt : « Storm & Siren (enregistrement de terrain, inondations de juin 2013) »",
+  "auteur": "TinyWorlds",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.3,
+   "niveau95_db": -17.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:storm-siren",
+   "morceau": [
+    0.0,
+    30.0
+   ],
+   "conditions": null
+  }
+ }
+]

@@ -26,8 +26,8 @@ expulsions, coupée ensuite par l'arrivée de Metallix) ; plus longue scène de 
 
 | # | Règle | Montrée | Payée |
 |---|---|---|---|
-| R1 | **Rôle = force** (proprio > fondateur > staff > membre). **La force du proprio vient de ses membres** (son aura grandit ou faiblit avec le compteur). | sc. 2 (aura d'Evan), 4 (Evan faiblit quand les membres partent), 5 (« FORCE : 9 MEMBRES »), 9 (l'aura grandit à chaque arrivée, dorée au millième membre) | sc. 11 (rôles retirés = pouvoirs éteints), 19 (rôles rendus ; 1 024 membres = Evan doré) |
-| R2 | **Metallix copie le pouvoir de rôle qui le touche** (son noyau s'allume), **une seule cible à la fois**. Copier ne retire rien : ce sont ses commandes d'admin qui retirent (rôle, ban). | sc. 6 (« Il copie ce qui le touche. Un par un. »), 10 (la vidéo au ralenti : le noyau, un seul viseur) | sc. 11 (séparés, ils frappent chacun leur tour : tout est copié), 20 (huit en même temps : « TROP DE CIBLES ») |
+| R1 | **Rôle = force** (proprio > fondateur > staff > membre). **La force du proprio vient de ses membres** (son aura grandit ou faiblit avec le compteur ; **chaque arrivée lui donne un éclat**). | sc. 2 (aura d'Evan), 4 (Evan faiblit quand les membres partent), 5 (« FORCE : 8 MEMBRES »), 9 (l'aura grandit à chaque arrivée ; l'éclat du millième arrivé est doré, une seconde) | sc. 11 (rôles retirés = pouvoirs éteints), 19 (rôles rendus ; plus de mille membres qui arrivent **en quelques secondes**, tous ensemble : cette fois l'or reste = Evan doré) |
+| R2 | **Metallix copie le pouvoir de rôle qui le touche** (son noyau s'allume), **une seule cible à la fois**. Copier ne retire rien : ce sont ses commandes d'admin qui retirent (rôle, ban). Copier prend un instant et chauffe le noyau. | sc. 6 (« Il copie ce qui le touche. Un par un. »), 10 (la vidéo au ralenti : le noyau, un seul viseur), 13 (la copie a toujours un coup de retard sur la rage d'Evan ; le noyau grésille à force de recopier) | sc. 11 (séparés, ils frappent chacun leur tour : tout est copié), 20 (Evan doré : « COPIE IMPOSSIBLE — 1 024 SOURCES » ; puis huit en même temps : « TROP DE CIBLES ») |
 | R3 | **Ce qui ne vient pas d'un rôle, il ne le lit pas** : la force cachée des anciens (Erzo, Hanane), qui revient quand ils se concentrent. | sc. 2 (le coup d'Erzo), 3 (l'étincelle d'Hanane), 5 (« DONNÉES INCOMPLÈTES — IGNORÉ »), 6 (« AUCUNE DONNÉE »), 13 (les cages glitchent sur eux : « CIBLE INTROUVABLE ») | sc. 16-17 (réveil, « DONNÉES INTROUVABLES », [Refuser]), 19 (ils refusent leurs rôles), 20 |
 | R4 | **Metallix n'est pas un membre** : c'est une appli branchée sur l'autorisation de Sasaki (/ban ne le trouve pas). **Seul Sasaki peut retirer l'autorisation**, à la main, dans les paramètres en haut de la tour. | sc. 1 (/ban → introuvable), 4 (Ink l'explique, les autres réflexes échouent), 10 (le plan), 14 (« à l'application Metallix (autorisée par Sasaki) ») | sc. 18 (Sasaki appuie), 19 (transfert annulé, permissions perdues) |
 | R5 | **Un banni attend dans la corbeille tant qu'il reste un serveur.** | sc. 7 (le nom d'Ink grisé), 8 (Hanane le dit), 14 (« CORBEILLE INCLUSE ») | sc. 18 (la corbeille s'effrite), 19 (/unban) |
@@ -37,12 +37,31 @@ Deux faits vrais sur Discord, que l'utilisateur connaît, servent aussi : **seul
 **le compte à rebours est dans le noyau de Metallix** (sc. 14) : même redevenu proprio, Evan ne peut pas l'annuler, il
 faut casser le noyau (sc. 19-20). Une fois le noyau détruit, Metallix n'est plus qu'un membre sans rôle : le /ban passe.
 
+Trois précisions pour qu'il ne reste aucun « pourquoi » :
+- **L'or ne vient pas du chiffre, il vient des arrivées.** Au début du film, le serveur a 1 024 membres et Evan est bleu.
+  Le jour du millième arrivé, l'éclat a été doré une seconde (sc. 9). Au final, plus de mille reviennent en quelques
+  secondes, tous ensemble : l'or reste (sc. 19).
+- **La suppression avance salon par salon** (un serveur de cette taille ne s'efface pas d'un coup) : les salons
+  disparaissent un à un sous nos yeux (sc. 14, 18), la corbeille part en dernier, à zéro. Ce qui est effacé avant le
+  dernier coup reste effacé (sc. 21-22).
+- **Sans l'autorisation (sc. 19), Metallix perd tous ses droits d'admin** (plus de ban, de cages, de rôles retirés),
+  mais le compte à rebours qui tourne dans son noyau le garde accroché au serveur. Le bannir à ce moment ne servirait à
+  rien : il partirait dans la corbeille avec le compte à rebours, et la corbeille part avec le serveur. D'où « Faut le
+  péter » (Ink, sc. 19).
+
 ### Ce qui est planté → ce qui le paie
 
 | Planté | Sc. | Payé | Sc. |
 |---|---|---|---|
 | /ban → « UTILISATEUR INTROUVABLE » | 1, 4 | /ban qui marche | 21 |
 | « Sasaki, règle ce problème » (Darky) | 3 | le message de Darky depuis la corbeille | 18 |
+| « C'est toi qui t'occupes des bots » (pourquoi Sasaki peut autoriser une appli) | 3 | « Le serveur est à l'appli. Et l'appli tient par moi. » | 15 |
+| SASAKI — « MENACE : AUCUNE » (compte déconnecté) | 5 | « MENACE : CRITIQUE » quand il touche la porte de la tour | 11 |
+| Sasaki filme le combat (« REC ») | 6 | le noyau entouré en rouge sur sa vidéo au ralenti | 10 |
+| Ashura arrête le temps une seconde (« C'est tout ce que j'ai. ») | 11 | il sauve Evan et Sasaki du dernier tir | 20 |
+| Le noyau qui grésille à force de recopier Evan | 13 | « COPIE IMPOSSIBLE — 1 024 SOURCES », puis « TROP DE CIBLES » | 20 |
+| Les expulsés qui essaient de revenir (« invitations désactivées ») | 15 | « Invitations : réactivées » : la cour se remplit ; « Pas ceux-là. » | 19, 21 |
+| La pince de la machine de Darky | 18 | elle ancre Metallix au toit ; « LANCE-ERZO !!! » | 20 |
 | Le bouton « APPUYER ICI » et le clic sur « Autoriser » | 3 | « …Y a marqué appuyer ici. » sur « Retirer l'autorisation » | 18 |
 | « Et moi j'suis proprio, je peux te retirer ton staff » | 3 | les rôles retirés, « …Je rigolais, Ashura. » ; les rôles rendus | 11, 19 |
 | « MENACE : NÉGLIGEABLE » | 5 | « NÉGLIGEABLE, hein ? » ; le scan bleu sur Metallix | 17, 21 |
@@ -190,7 +209,8 @@ marqué « à confirmer ».
     monté. » / **Evan** : « Et comment ? Monsieur je sais tout faire. » **Luna** : « Moi je trouve que la vidéo était
     très bien. » **Hanane** : « Tout ça pour ça. »
   - **Evan**, debout sur une table : « [X] ans, bande de bâtards. Ce serveur, c'est vous. »
-  - Le bot de musique plante. **Darky** : « Sasaki, règle ce problème. » Sasaki sort son téléphone : « Nitro gratuit
+  - Le bot de musique plante. **Darky** : « Sasaki, règle ce problème. C'est toi qui t'occupes des bots. » (c'est
+    pour ça qu'il a le droit d'ajouter une appli au serveur). Sasaki sort son téléphone : « Nitro gratuit
     pour l'anniversaire de ton serveur ! Offert à tous les membres ». **Ink**, de dos, sans se retourner : « Sasaki. Tu
     cliques sur rien sans me demander. » / « Oui oui. » Fenêtre : « Metallix souhaite : Administrateur — [Annuler]
     [Autoriser] ». Le doigt. Clic. Hors champ, tout le monde rit devant la télé.
@@ -210,21 +230,22 @@ marqué « à confirmer ».
 - **Persos** : les huit ; les PNJ.
 - **Résumé** : **Ink** : « Evan. Y a des gens qui partent. Beaucoup. » Notifications en haut à droite : « Kévin a été
   expulsé », « Inès a été expulsée »… Au fond, les PNJ partent en pixels (l'un d'eux est éjecté par la fenêtre dans un
-  glitch) pendant que la bande regarde la télé. Le compteur : 1 024 → 612 → 87 → 9. Evan vacille, son aura bleue
+  glitch) pendant que la bande regarde la télé. Le compteur : 1 024 → 612 → 87 → 8 (il ne reste qu'eux huit ;
+  Metallix, une appli, n'est pas compté). Evan vacille, son aura bleue
   clignote : « Wesh… j'me sens lourd. » **Luna**, dans les logs d'audit : « Metallix… ajouté par… Sasaki.
   Administrateur. » Tout le monde se tourne vers Sasaki. **Darky**, très bas : « …Sasaki. » Les réflexes, une ligne
   chacun, tous bloqués à l'écran :
   - Evan : « /ban Metallix » → « ERREUR : UTILISATEUR INTROUVABLE ». « C'EST MON SERVEUR ! » / **Hanane** :
     « Techniquement, il était à moi avant. » / « PAS MAINTENANT HANANE ! »
-  - Luna retire l'admin de Sasaki → « PARAMÈTRES : VERROUILLÉS PAR METALLIX ».
+  - Luna retire ses droits à Sasaki → « PARAMÈTRES : VERROUILLÉS PAR METALLIX ».
   - Ink lance l'anti-raid → dans le salon : « Metallix : non. » ; « Invitations : désactivées ».
   - **Ink**, qui se retourne à moitié : « C'est pas un membre. C'est une appli. Elle tient par l'autorisation de
     Sasaki. » **Sasaki** : « Je la retire ! … Je peux pas ! Il m'a déconnecté de mon compte ! » **Ink** : « Alors y a
     qu'un endroit. Les paramètres, en haut de la tour. Celui qui a autorisé peut toujours retirer. À la main. » Puis :
     « Il peut tout faire. Sauf supprimer le serveur. Ça, c'est que le proprio. »
 
-  La télé devient rouge. **Darky** : « ON PEUT PAS REGARDER UN BEST OF TRANQUILLE !!! » Dans la liste des membres,
-  tout en haut, en rouge : « Metallix est en train d'écrire… » → « Bienvenue. » Les lumières s'éteignent.
+  La télé devient rouge. **Darky** : « ON PEUT PAS REGARDER UN BEST OF TRANQUILLE !!! » En bas du salon, là où
+  Discord l'affiche, en rouge : « Metallix est en train d'écrire… » → « Bienvenue. » Les lumières s'éteignent.
 - **Tonalité** : tension qui monte, rires nerveux.
 - **Moment fort visuel** : la salle qui se vide derrière eux au rythme du compteur ; « Metallix est en train
   d'écrire… ».
@@ -241,19 +262,23 @@ marqué « à confirmer ».
 - **Résumé** : l'arrivée façon MunkyBoi. L'écran de la télé se bombe, un rayon glitché frappe le sol, fumée. Une
   silhouette de robot dans la fumée. **Erzo** : « …Ink ? C'est toi ? » / **Ink**, juste à côté de lui : « Je suis à
   côté de toi, abruti. » Les deux yeux rouges s'allument : le rire meurt. Les propulseurs soufflent la fumée et toutes
-  les feuilles de la classe : Metallix en entier. Vue rouge du scanner, en inserts courts (12 s au total) :
-  - EVAN — PROPRIÉTAIRE — MENACE : ÉLEVÉE — FORCE : 9 MEMBRES
+  les feuilles de la classe : Metallix en entier. Vue rouge du scanner, en inserts courts (12 s au total) ; chaque
+  fiche claque aussi, en rouge, sur le visage de celui qu'il scanne (tout le monde la lit) :
+  - EVAN — PROPRIÉTAIRE — MENACE : ÉLEVÉE — FORCE : 8 MEMBRES
   - INK — FONDATEUR — MENACE : ÉLEVÉE ; ASHURA, LUNA — STAFF — MENACE : MOYENNE
   - ERZO — MEMBRE — MENACE : NÉGLIGEABLE (**Erzo** : « NÉGLIGEABLE ?? ») ; HANANE — MEMBRE — NÉGLIGEABLE (elle le
     fixe, ne dit rien) ; sur ces deux fiches, une ligne clignote une seconde : « DONNÉES INCOMPLÈTES — IGNORÉ »
   - DARKY — MEMBRE — MENACE : AUCUNE — POIDS : EXCESSIF (**Darky** : « POIDS EXCESSIF ?? JE VAIS TE DÉMONTER,
     GRILLE-PAIN DE WISH ! »)
-  - SASAKI — « ACCÈS FOURNI PAR CE MEMBRE. MERCI. » (Sasaki baisse la tête ; personne ne rit)
+  - SASAKI — MEMBRE — COMPTE DÉCONNECTÉ — MENACE : AUCUNE — « ACCÈS FOURNI PAR CE MEMBRE. MERCI. » (Sasaki baisse
+    la tête ; personne ne rit). Metallix traite ses cibles par ordre de menace : Sasaki est le dernier de sa liste.
 
   **Metallix** : « J'ai lu tous vos messages. Même ceux que vous avez supprimés. » **Erzo** : « …Même ceux de 2 h du
   mat ? » / « Surtout ceux-là. » **Metallix** : « Joyeux anniversaire. C'est le dernier. » **Ashura** : « Tant que le
   staff est là, tu touches à rien. »
-- **Tonalité** : peur ; deux vannes nerveuses qui ne cassent pas la peur.
+- **Tonalité** : peur ; quatre vannes nerveuses (« Ink ? C'est toi ? », « NÉGLIGEABLE ?? », « POIDS EXCESSIF »,
+  « 2 h du mat »), chacune refroidie aussitôt par Metallix (les yeux rouges, la fiche de Sasaki, « Surtout ceux-là »,
+  « C'est le dernier ») : la scène finit dans la peur, pas dans le rire.
 - **Moment fort visuel** : silhouette → yeux rouges → tempête de feuilles de papier ; les fiches qui claquent sur les
   visages.
 - **Musique conseillée** : silence, un coup grave sur les yeux, puis « They're Here » (Eric Matyas).
@@ -267,7 +292,8 @@ marqué « à confirmer ».
 #### 6. Frappez-moi — 140 s (6:40 → 9:00)
 - **Lieu / décor** : #général vole en éclats, puis la cour (D2) au crépuscule (ciel violet, une dernière bande d'or
   derrière la tour).
-- **Persos** : Metallix contre Ashura, Luna, Erzo, Evan ; Darky, Ink, Hanane, Sasaki en réaction.
+- **Persos** : Metallix contre Ashura, Luna, Erzo, Evan ; Darky, Ink, Hanane, Sasaki en réaction (Sasaki, derrière un
+  pilier, filme tout avec son téléphone : insert « REC » dès le début de la scène, c'est la vidéo de la sc. 10).
 - **Résumé** : Metallix ouvre les bras : « Frappez-moi. » L'escalade :
   1. Ashura apparaît au-dessus de lui et lance une lance du chaos : elle entre dans son torse, un noyau rouge
      s'allume, « DONNÉE COPIÉE : LANCE DU CHAOS » ; il en renvoie cinq ; Ashura traverse la fenêtre et retombe dans la cour.
@@ -298,14 +324,17 @@ marqué « à confirmer ».
 - **Lieu / décor** : le couloir de l'école (D4) : casiers, fenêtres sur la lune, pulsation douce de l'alarme, porte
   vitrée au bout.
 - **Persos** : Ink, Metallix, Evan, Hanane ; les autres qui fuient.
-- **Résumé** : la bande fuit vers l'aile archivée, Metallix la suit. Ink s'arrête et se retourne… pour se mettre dos à
+- **Résumé** : Ink dévie d'un geste la lance copiée qui fonçait sur eux (fin de la sc. 6) : elle explose dans le mur,
+  la poussière les cache (dévier un tir ne touche pas Metallix : rien n'est copié). La bande fuit vers l'aile archivée,
+  Metallix la suit. Ink s'arrête et se retourne… pour se mettre dos à
   ses amis, face à Metallix. Ses mains s'allument en cyan : il le fige en plein vol ; casiers, tables, feuilles se
   soulèvent autour. **Ink** : « Hanane. Emmène-les au premier salon. » **Evan** : « J'te laisse pas ! » **Ink** :
   « Si je lâche, il vous rattrape. J'ai besoin de mes deux mains. » **Evan** : « Ink… » **Ink**, sans se retourner :
   « T'es pas tout seul, Evan. Arrête de faire comme si. » Hanane tire Evan, la porte vitrée se ferme. À travers la vitre :
   bras de fer cyan contre rouge ; « DONNÉE COPIÉE : PSYCHOKINÉSIE » ; Metallix soulève Ink avec son propre pouvoir ;
-  « RÔLE FONDATEUR : RETIRÉ » ; la lueur d'Ink s'éteint, tout ce qui flottait s'écrase au sol d'un coup ; « Ink a été
-  banni du serveur. » Il part en pixels gris ; dans la liste des membres, son nom devient gris puis disparaît. Le poing
+  « RÔLE FONDATEUR : RETIRÉ » ; la lueur d'Ink s'éteint, tout ce qui flottait s'écrase au sol d'un coup ; un rayon de
+  bannissement rouge, à bout portant ; « Ink a été banni du serveur. » Il part en pixels gris ; dans la liste des
+  membres, son nom devient gris puis disparaît. Le poing
   d'Evan contre la vitre. Pas un mot de plus.
 - **Tonalité** : héroïsme, tristesse, rage. Aucune vanne.
 - **Moment fort visuel** : Ink de dos (son gag de toujours devient l'image du sacrifice), vu à travers la vitre ; tout
@@ -341,6 +370,8 @@ marqué « à confirmer ».
   « Evan a rejoint le serveur. » Il entre en trombe : « C'est toi la proprio ? Il est vide, ton serveur. » / « T'es le
   premier. » / « Alors j'suis le meilleur. » « Ink a rejoint le serveur. » Ink s'assoit de dos et écrit au tableau
   « RÈGLE N° 1 ». **Evan** : « Il dit jamais bonjour, lui ? » / **Hanane** : « Il écrit les règles. Laisse-le. »
+  Notifications : « Evan a reçu le rôle Fondateur », « Ink a reçu le rôle Fondateur » (les deux fondateurs, avec
+  elle : c'est son lore).
   « Erzo a rejoint le serveur. » **Erzo** : « C'est qui le plus fort ici ? » / **Evan** : « Moi. » Six secondes de
   bagarre dans la salle neuve ; **Hanane** : « Tout ça pour ça. » Montage : « … a rejoint le serveur » en cascade (Ashura
   qui apparaît, Luna, Darky et sa machine, Sasaki qui appuie déjà sur un bouton) ; le compteur monte 4 → 37 → 300 →
@@ -362,11 +393,12 @@ marqué « à confirmer ».
 - **Persos** : les sept.
 - **Résumé** : **Evan** : « Personne y touchera… Tu parles. » Il va vers Sasaki : « Pardon. C'est pas toi le
   méchant. » **Sasaki** : « J'voulais juste vous offrir du nitro… » **Erzo** : « On sait, gros. » Darky passe au
-  ralenti la vidéo du combat filmée par Sasaki : « Là. À chaque copie, ça s'allume. Son noyau. Et regardez le viseur :
-  une cible à la fois. » **Ashura** : « La tour est de l'autre côté de la cour. » **Luna** : « On emmène Sasaki en
-  haut, il débranche l'appli. » **Darky** : « Et j'ai ce qu'il faut au garage. » La Darkymobile. **Evan** : « Pourquoi
-  t'as un garage ? » / **Darky** : « POUR LES BEST-OF. » **Sasaki** : « Et moi j'ai bricolé des trucs ! » **Evan** :
-  « On reste ensemble. Personne joue perso. » Notification : « Metallix a désarchivé #bienvenue. » Sur le mur :
+  ralenti la vidéo du combat contre Metallix, filmée par Sasaki (sc. 6) : « Là. À chaque copie, ça s'allume. Son noyau.
+  Et regardez le viseur : une cible à la fois. » **Ashura** : « La tour est de l'autre côté de la cour. » **Luna** :
+  « On emmène Sasaki en haut, il débranche l'appli. » **Darky** : « Et j'ai ce qu'il faut au garage. » La
+  Darkymobile. **Evan** : « Pourquoi t'as un garage ? » / **Darky** : « POUR LES BEST-OF. » **Sasaki** : « Et moi j'ai
+  bricolé des trucs ! » **Evan** : « On reste collés. Une cible à la fois, il a dit ? Alors personne joue perso. »
+  Notification : « Metallix a désarchivé #bienvenue. » Sur le mur :
   « Metallix est en train d'écrire… » → « J'ai lu le plan. Il est mignon. » La salle se plie comme une feuille de
   papier ; ils sautent par la fenêtre vers la cour.
 - **Tonalité** : espoir, humour léger, puis menace.
@@ -382,12 +414,16 @@ marqué « à confirmer ».
 - **Lieu / décor** : la cour (D2), nuit claire : lune bleue et projecteurs du terrain allumés comme un stade ; la tour
   de l'horloge de l'autre côté.
 - **Persos** : les sept contre Metallix et ses sentinelles.
-- **Résumé** : objectif : traverser la cour et faire entrer Sasaki dans la tour. « SENTINELLE_001 a rejoint le
-  serveur »… la cascade remplit le coin de l'écran, le ciel se couvre de boules à pointes aux yeux rouges. **Darky** :
+- **Résumé** : objectif : traverser la cour et faire entrer Sasaki dans la tour. Metallix a lu le plan « rester
+  collés » : il lâche de quoi les séparer. « Metallix a ajouté l'appli SENTINELLE_001 »… (des applis, comme lui : le
+  compteur de membres ne bouge pas) la cascade remplit le coin de l'écran, le ciel se couvre de boules à pointes aux
+  yeux rouges. **Darky** :
   « On touche PAS Metallix ! Les boules ! On passe ! » Chacun son moment :
   - Luna avale une vague entière dans sa tornade de feu (le plus gros plan du film jusque-là) ;
   - Ashura apparaît de sentinelle en sentinelle et les pique de lances du chaos, puis réapparaît sur le capot de la
-    Darkymobile. **Darky** : « DESCENDS DE MA CAISSE ! » ;
+    Darkymobile. **Darky** : « DESCENDS DE MA CAISSE ! » Un tir file sur Luna : Ashura arrête le temps une seconde
+    (image figée, désaturée) et la tire hors de la trajectoire. **Ashura** : « Une seconde. C'est tout ce que j'ai. »
+    (la règle de son arrêt du temps, posée ici pour le final) ;
   - Erzo frappe le sol et fait tomber une rangée comme des quilles. **Erzo** : « ÇA, C'ÉTAIT PLUS QUE QUATRE SECONDES ! » ;
   - Hanane foudroie trois sentinelles du bout du doigt (petites étincelles : sa force dort encore) ;
   - Sasaki largue ses gadgets en vol ; Darky fauche tout à la boule de démolition ;
@@ -398,8 +434,10 @@ marqué « à confirmer ».
   une seule boule de feu rouge et noire… copiée d'un bloc (« DONNÉE COPIÉE : CHAOS + FEU ») et renvoyée sur toute la
   bande. Puis : « RÔLE STAFF : RETIRÉ (Ashura) », « RÔLE STAFF : RETIRÉ (Luna) » : leurs auras s'éteignent en plein
   saut, ils retombent ; très gros plan sur la flamme de Luna qui meurt dans sa main ; Ashura tente un chaos control :
-  rien. **Evan**, qui se souvient de sa blague : « …Je rigolais, Ashura. » Metallix se tourne vers Sasaki, au pied de
-  la porte de la tour : « Toi, tu montes pas. » Il charge son laser de bannissement.
+  rien. **Evan**, à voix basse, sans rire, qui se souvient de sa blague : « …Je rigolais, Ashura. » (ce n'est pas une
+  vanne : c'est sa blague qui lui revient en pleine figure). Sasaki touche la porte de la tour : sa fiche passe de
+  « MENACE : AUCUNE » à « MENACE : CRITIQUE ». Metallix se tourne vers lui : « Toi, tu montes pas. » Il charge son
+  laser de bannissement.
 - **Tonalité** : action épique, presque triomphe… puis effroi.
 - **Moment fort visuel** : la tornade de feu qui avale un ciel de sentinelles ; la chaîne de homing attacks qui monte
   jusqu'au ciel ; la flamme qui meurt.
@@ -418,8 +456,8 @@ marqué « à confirmer ».
 - **Résumé** : le laser part vers Sasaki. La Darkymobile, cabossée, se jette devant. **Darky** : « PAS LE GAMIN !!! »
   Le rayon la traverse au ralenti ; explosion. Darky est éjecté, au sol, et commence à se pixeliser. Sasaki rampe
   jusqu'à lui : « Darky… pardon… pardon… » **Darky** : « C'est pas ta faute, gamin. » Un temps. « …Bordel, Sasaki. »
-  (tout doucement). Dans la liste des membres : « Darky est en train d'écrire… » … qui s'arrête. « Darky a été banni du
-  serveur. » **Sasaki** : « …Darky ? » Puis il hurle.
+  (tout doucement). En bas de l'écran : « Darky est en train d'écrire… » (à Sasaki) … qui s'arrête. « Darky a été banni
+  du serveur. » **Sasaki** : « …Darky ? » Puis il hurle.
 - **Tonalité** : tristesse. Aucune vanne (le « bordel, Sasaki » est un adieu).
 - **Moment fort visuel** : la Darkymobile traversée par le rayon au ralenti, Sasaki en reflet dans la vitre ; le « en
   train d'écrire… » qui s'arrête.
@@ -432,10 +470,13 @@ marqué « à confirmer ».
 - **Lieu / décor** : la cour, puis les toits de l'école (Evan saute de toit en toit, il ne vole jamais), sous la lune
   et la lumière des projecteurs.
 - **Persos** : Evan, Metallix ; les autres.
-- **Résumé** : Evan se relève, son aura bleue explose. « Restez derrière. Il est à moi. » **Luna** : « Evan, il te
-  copie ! » **Metallix** : « Ta vitesse m'appartient. » / **Evan** : « Alors rattrape-moi, fdp. » Le combat le plus
-  violent du film : la rage le rend plus rapide que la copie ; poursuite sur les toits ; il brise la lame violette,
-  l'armure se cabosse, le noyau grésille. Il va gagner. Metallix lève la main : des cages rouges claquent sur Ashura,
+- **Résumé** : Evan se relève, son aura bleue, presque éteinte (six membres), se rallume de rage. « Restez derrière.
+  Il est à moi. » **Luna** : « Evan, il te copie ! » **Metallix** : « Ta vitesse m'appartient. » / **Evan** : « Alors
+  rattrape-moi, fdp. » Le combat le plus violent du film : chaque coup d'Evan est copié, mais la rage le fait aller
+  plus vite à chaque fois, et la copie a toujours un coup de retard (le noyau s'allume, recopie, et pendant cet instant
+  Metallix encaisse) ; poursuite sur les toits ; il brise la lame violette, l'armure se cabosse, le noyau grésille à
+  force de recopier (« NOYAU : SURCHAUFFE » : le premier signe qu'on peut le saturer). Il va gagner. Metallix lève la
+  main : des cages rouges claquent sur Ashura,
   Luna et Sasaki, avec au-dessus de chacun « BANNISSEMENT DANS 10 ». Deux autres cages essaient de se fermer sur Erzo et
   Hanane… et glitchent : « CIBLE INTROUVABLE ». **Metallix** : « Négligeables. » Puis, à Evan : « Un proprio, ça se
   bannit pas. Ça se convainc. Tu peux me frapper. Ou les garder. Pas les deux. » Evan s'arrête net.
@@ -459,9 +500,10 @@ marqué « à confirmer ».
   désature, le ciel se fend (violet, fissures rouges). Metallix tient parole. Il parle de lui pour la première et
   dernière fois : « Mon serveur à moi est mort tout seul. Un par un, ils sont partis. Personne n'est resté. » Puis :
   « Un serveur, c'est des données. Et les données, ça se supprime. » Il s'envole au sommet de la tour, là où sont les
-  paramètres : « SUPPRESSION DU SERVEUR : 09:00 — CORBEILLE INCLUSE ». Il pose la main sur son torse : les chiffres
-  s'allument dans son noyau. « Et pour que personne l'annule… elle reste là. » Le cadran de l'horloge devient le
-  compte à rebours.
+  paramètres (il les garde) : « SUPPRESSION DU SERVEUR EN COURS : 09:00 — CORBEILLE INCLUSE ». Un premier salon
+  s'efface aussitôt (« #règles supprimé ») : la suppression avance salon par salon, la corbeille en dernier. Il pose la
+  main sur son torse : les chiffres s'allument dans son noyau. « Et pour que personne l'annule… elle reste là. » Le
+  cadran de l'horloge devient le compte à rebours.
 - **Tonalité** : désespoir. Aucune vanne.
 - **Moment fort visuel** : le curseur qui tremble au-dessus de « Confirmer » ; le monde qui perd ses couleurs d'un
   coup ; le compte à rebours qui s'allume dans le torse de Metallix et sur l'horloge.
@@ -478,12 +520,15 @@ marqué « à confirmer ».
 - **Persos** : Evan, Hanane, Ashura, Luna, Erzo, Sasaki.
 - **Résumé** : **Evan**, assis dans les débris : « J'avais promis que personne y toucherait. Je l'ai donné en trente
   secondes. » **Luna**, en larmes : « Pour une fois… je trouve pas que c'est très bien. » **Ashura** : « Je sens plus
-  rien. Plus de chaos. » Erzo s'assoit à côté d'eux : « Bienvenue chez les membres. C'est nul, hein ? » / **Ashura** :
-  « …Ta gueule. » (un demi-sourire). **Sasaki** : « C'est de ma faute. » Hanane se lève. À Evan : « Tu l'as pas donné.
-  Tu l'as échangé contre eux. » (contrechamp sur Sasaki, Ashura, Luna). « Le jour où j'ai créé ce serveur, j'étais toute
-  seule dedans. Un serveur sans eux, c'est une salle vide. » Puis : « Et si t'avais pas cliqué, Sasaki serait dans la
-  corbeille. Y aurait plus personne pour monter là-haut. » Tout le monde regarde la tour.
-- **Tonalité** : tristesse, puis espoir (le seul sourire vient après les larmes, il ne les coupe pas).
+  rien. Plus de chaos. » **Sasaki** : « C'est de ma faute. » Hanane se lève. À Evan : « Tu l'as pas donné. Tu l'as
+  échangé contre eux. » (contrechamp sur Sasaki, Ashura, Luna). « Le jour où j'ai créé ce serveur, j'étais toute seule
+  dedans. Un serveur sans eux, c'est une salle vide. » Puis : « Et si t'avais pas confirmé, Sasaki serait dans la
+  corbeille. » **Sasaki**, qui comprend : « …Le serveur, il est à l'appli. Et l'appli tient par moi. » Dans un coin de
+  l'écran, des notifications grises s'empilent depuis le début du raid : « Kévin a essayé de rejoindre le serveur —
+  invitations désactivées », « Inès a essayé… » : les expulsés n'ont jamais arrêté de frapper à la porte. Tout le monde
+  regarde la tour. Alors seulement, Erzo s'assoit à côté d'Ashura : « Bienvenue chez les membres. C'est nul, hein ? » /
+  **Ashura** : « …Ta gueule. » (un demi-sourire).
+- **Tonalité** : tristesse, puis espoir (le seul sourire vient après les larmes et après l'espoir, il ne les coupe pas).
 - **Moment fort visuel** : lente avancée de caméra sur Hanane, montée en champ-contrechamp avec ceux qui écoutent
   (jamais plus de deux répliques d'affilée sur elle).
 - **Musique conseillée** : « Sad orchestral theme » qui laisse place à « Heroic Minority » (Alexandr Zhelanov, CC-BY 3.0).
@@ -498,8 +543,8 @@ marqué « à confirmer ».
 - **Résumé** : **Sasaki** : « Attendez… Quand Erzo l'a frappé, son scanner a dit "aucune donnée". Et les cages ont pas
   marché sur vous deux ! » **Luna** : « "Négligeable"… il vous a même pas regardés. » Le plan, en trois phrases : Erzo et
   Hanane montent sur le toit l'occuper ; Ashura et Luna emmènent Sasaki dans la tour. **Evan** : « Et moi ? »
-  **Hanane** : « Toi, il te lit. Tu frappes pas. Tu cours, et tu nous couvres. » **Evan** : « …Ok. Cette fois, je
-  suis. » Erzo et Hanane se concentrent. **Erzo** : « Ça fait longtemps que t'as pas fait ça ? » / **Hanane** : « Ça
+  **Hanane** : « Toi, il te lit. Tu frappes pas. Tu cours, et tu l'empêches de regarder le puits. » **Evan** : « …Ok.
+  Cette fois, je suis. » Erzo et Hanane se concentrent. **Erzo** : « Ça fait longtemps que t'as pas fait ça ? » / **Hanane** : « Ça
   fait longtemps que j'ai pas eu de raison. » Le sol tremble, les cailloux montent, une aura orange enveloppe Erzo ;
   Hanane disparaît dans un flash blanc et réapparaît crépitante d'éclairs verts. **Evan** : « …Vous êtes des
   monstres. »
@@ -518,15 +563,17 @@ marqué « à confirmer ».
 - **Résumé** : Erzo escalade la tour à mains nues et se hisse sur le toit ; Hanane surgit de la trappe. Scan : « ERZO —
   ERREUR : DONNÉES INTROUVABLES » ; « HANANE — ERREUR : DONNÉES INTROUVABLES ». **Metallix** : « …Vous n'existez pas. »
   **Erzo** : « On existe assez pour te péter la gueule. » Le combat : les poings d'Erzo cratèrent le toit, les décharges
-  d'Hanane abîment le scanner (« SCANNER : 61 %… 38 % »), Evan, sans aura, court en cercles pour attirer les tirs et
-  prend les coups à leur place. Metallix ne peut ni copier, ni prévoir, ni viser (« CIBLE INTROUVABLE »). Alors il
+  d'Hanane abîment le scanner (« SCANNER : 61 %… 38 % »), Evan, sans aura, court en cercles autour de Metallix pour
+  attirer son regard et ses tirs loin du puits où monte Sasaki, et encaisse. Metallix ne peut ni copier, ni prévoir, ni
+  viser Erzo et Hanane (« CIBLE INTROUVABLE »). Alors il
   essaie autre chose : devant Erzo s'ouvre « Metallix veut vous attribuer le rôle Staff. [Accepter] [Refuser] ».
   **Metallix** : « Prends-le. Tu redeviens quelqu'un. » Le curseur hésite… très gros plan d'Evan qui retient son
   souffle. [Refuser]. **Erzo** : « J'ai jamais eu besoin d'un badge pour te défoncer. » Rafale de douze coups, un par
   temps de la musique : « ARMURE : FISSURÉE ». **Erzo** : « NÉGLIGEABLE, hein ? Là, j'suis assez dans la vidéo ?! »
-  Metallix lâche alors tout ce qu'il a copié (lances du chaos, feu, vitesse), les soulève tous les trois par
-  psychokinésie, à distance, et les écrase contre le toit : « Illisibles. Pas incassables. » Puis il regarde dans le
-  puits de la tour : une petite silhouette qui monte. « …Il en manque un. »
+  Metallix arrose alors tout le toit de ce qu'il a copié (lances du chaos, feu, vitesse : pas besoin de viser), puis
+  arrache par psychokinésie, à distance, toute la dalle du toit sous leurs pieds (une zone, pas une cible : il n'a pas
+  besoin de les lire) et les écrase dessous : « Illisibles. Pas incassables. » Evan, à terre, ne court plus : Metallix
+  tourne enfin la tête vers le puits de la tour, une petite silhouette qui monte. « …Il en manque un. »
 - **Tonalité** : action, triomphe, puis danger.
 - **Moment fort visuel** : le pop-up [Accepter] / [Refuser] avec le curseur qui hésite ; la rafale de douze coups ; les
   « ERREUR » rouges en rafale.
@@ -553,13 +600,17 @@ marqué « à confirmer ».
     CORBEILLE INCLUSE » ; le bord du vide part en pixels. **Ink** : « Quand ça arrive à zéro, la corbeille part avec. Et
     nous avec. » **Darky** : « Sasaki va s'en vouloir à mort. C'est moi qui lui ai appris à cliquer partout. » **Ink** :
     « Le dernier truc que j'ai dit à Evan, c'est qu'il était pas tout seul. Et je l'ai laissé tout seul. » Darky se lève
-    et assemble une machine avec ce qui traîne (vieux bots, pièces, un panneau « #memes ») : « Si on sort d'ici, je sors
-    avec style. »
+    et assemble une machine avec ce qui traîne (vieux bots, pièces, une pince, un panneau « #memes ») : « Si on sort
+    d'ici, je sors avec style. » Dans un vieux bot, une diode s'allume. **Darky** : « Une connexion. Un message. Un
+    seul. » (un banni ne peut plus écrire au serveur : c'est sa machine qui le permet, une fois).
   - Le puits. Sasaki atteint « Intégrations — Nitro gratuit (Metallix) — Autorisé par : Sasaki — [Retirer
-    l'autorisation] ». Du toit, Metallix tire dans le puits : Sasaki est touché, tombe, se rattrape d'une main au bord
-    du panneau, le doigt au-dessus du bouton, et il tremble : toute sa vie, il a appuyé sur les mauvais boutons. Un
-    message s'affiche : « Darky est en train d'écrire… » (cette fois, ça ne s'arrête pas) → « Darky : sasaki. règle ce
-    problème. » **Sasaki**, dans un souffle : « …Y a marqué appuyer ici. » Il appuie. Silence total.
+    l'autorisation] ». Du toit, Metallix tire dans le puits. **Metallix** : « J'ai dit qu'ils restaient. Pas qu'il
+    montait. » (il tient parole : il ne le bannit pas, il le fait tomber). Sasaki est touché, tombe, se rattrape d'une
+    main au bord du panneau, le doigt au-dessus du bouton, et il tremble : toute sa vie, il a appuyé sur les mauvais
+    boutons. Dans la corbeille, Ink lit les logs qui flottent : « Sasaki est aux intégrations. Il bouge plus. » Darky
+    tape. Dans le puits, un message s'affiche : « Darky est en train d'écrire… » (cette fois, ça ne s'arrête pas) →
+    « Darky : sasaki. règle ce problème. » **Sasaki**, dans un souffle : « …Y a marqué appuyer ici. » Il appuie. Silence
+    total.
 - **Tonalité** : action, tension, tendresse (un rire : Luna).
 - **Moment fort visuel** : le puits vertical des paramètres qui s'efface derrière Sasaki ; le doigt au-dessus du bouton
   (le miroir du clic « Autoriser » de la scène 3) ; le « en train d'écrire… » de Darky qui, cette fois, va au bout.
@@ -577,17 +628,21 @@ marqué « à confirmer ».
 - **Lieu / décor** : le toit, la cour en contrebas ; inserts de la liste des membres.
 - **Persos** : tous ; Metallix ; les membres PNJ.
 - **Résumé** : sur le premier coup de la musique : « AUTORISATION RETIRÉE ». Metallix se brouille : « PERMISSIONS :
-  RETIRÉES — TRANSFERT DE PROPRIÉTÉ : ANNULÉ (application supprimée) ». La couronne revient à côté du nom d'Evan. Mais
-  le noyau décompte toujours ; Metallix se tape le torse : « Garde ton serveur. Il lui reste trois minutes. » Première
+  RETIRÉES — TRANSFERT DE PROPRIÉTÉ : ANNULÉ (application supprimée) ». La couronne revient à côté du nom d'Evan.
+  Metallix ne peut plus bannir, ni enfermer, ni retirer un rôle. Mais le noyau décompte toujours (c'est lui qui le
+  garde accroché au serveur) ; Metallix se tape le torse : « Garde ton serveur. Il lui reste trois minutes. » Première
   commande d'Evan, sur l'entrée de la basse : « /unban Ink ». Une colonne de pixels : Ink atterrit sur le toit, face à
-  Metallix. « Le compte à rebours est dans son noyau. Faut le péter. » « /unban Darky » : sa machine de débris s'écrase
+  Metallix. **Ink** : « Le bannis pas : le compte à rebours partirait avec lui dans la corbeille. Il est dans son
+  noyau. Faut le péter. » « /unban Darky » : sa machine de débris s'écrase
   sur le toit. **Darky** : « C'EST QUI QUI M'A BANNI ?! …Ah. Lui. » Les rôles reviennent sur les temps : « Ashura a reçu
   le rôle Staff » (son aura se rallume), « Luna a reçu le rôle Staff » (la flamme se rallume dans sa main), « Ink a reçu
   le rôle Fondateur ». **Evan** : « Erzo, Hanane… vos rôles ? » **Erzo** : « Après. Là, j'ai besoin qu'il me lise pas. »
   Un temps. « Mais tu me le redonnes après, hein ? » **Hanane** : « Garde-le. J'en ai jamais eu besoin. » « Invitations :
   réactivées. » Sur les douze temps de la section B, une notification par temps : « Kévin a rejoint le serveur »,
-  « Inès a rejoint le serveur »… le compteur remonte 9 → 48 → 112 → 260 → 512 → 800 → 1 024 ; la cour se remplit de
-  membres : le vrai grand raid. Leur lumière monte vers Evan. Sur l'entrée de la partie pleine : Evan devient doré.
+  « Inès a rejoint le serveur »… (les mêmes qui essayaient de revenir depuis la sc. 4) le compteur remonte 8 → 48 →
+  112 → 260 → 512 → 800 → 1 024 ; la cour se remplit de membres : le vrai grand raid. Leur lumière monte vers Evan :
+  plus de mille arrivées en quelques secondes. Sur l'entrée de la partie pleine : Evan devient doré, et cette fois
+  l'or reste (R1).
 - **Tonalité** : triomphe, émotion, deux rires de victoire.
 - **Moment fort visuel** : la colonne de pixels d'Ink ; la flamme de Luna qui se rallume ; la cour qui se remplit sur
   les temps ; Evan doré.
@@ -605,10 +660,12 @@ marqué « à confirmer ».
   prend Metallix de face (rebonds, spin dash, homing attacks), les autres l'aident sur le côté, chacun avec un geste qui
   n'appartient qu'à lui (détail seconde par seconde en section 5) :
   - Ink gagne le bras de fer contre sa propre psychokinésie copiée : « C'est MA psychokinésie. Je sais où elle lâche. »
+  - Au premier contact, le noyau essaie de copier Evan doré et grille d'un coup : « COPIE IMPOSSIBLE — 1 024
+    SOURCES » (il ne peut pas copier mille personnes). Metallix recule et se rabat sur les autres.
   - Luna brûle ses propulseurs : il ne peut plus s'envoler.
   - La pince de la machine de Darky l'ancre au toit : « TU BOUGES PLUS, GRILLE-PAIN ! »
-  - Metallix reprend ses copies une par une. Evan comprend : « Il nous prend un par un… TOUS EN MÊME TEMPS ! À MON
-    SIGNAL ! »
+  - Metallix reprend ses copies une par une sur les autres. Evan se souvient du plan de #bienvenue : « Il nous prend un
+    par un… TOUS EN MÊME TEMPS ! À MON SIGNAL ! »
   - Sur le DROP, les huit frappent à la même seconde : « ERREUR : TROP DE CIBLES ». Hanane plonge dans son champ de
     vision et le surcharge : « SCANNER : DÉTRUIT — COPIES PERDUES » ; tous les pouvoirs volés s'échappent de lui en
     traînées de couleur.
@@ -641,8 +698,10 @@ marqué « à confirmer ».
 - **Résumé** : silence, le vent. Metallix à genoux, noyau éteint, des étincelles. Le scan du serveur (bleu : l'interface
   des héros) s'affiche sur lui : « METALLIX — MEMBRE — AUCUN RÔLE — MENACE : NÉGLIGEABLE ». **Erzo** : « Négligeable. »
   **Metallix** : « Ils… finissent toujours… par partir. » Evan regarde la cour pleine : « Pas ceux-là. » « /ban
-  Metallix » → « Metallix a été banni du serveur. » Il part en pixels. Le ciel se répare. Dans la liste des salons, un
-  seul trou : #bienvenue, le premier salon, plié tout à l'heure. Hanane le regarde, puis fait un petit signe de tête à Evan.
+  Metallix » → « Metallix a été banni du serveur. » Il part en pixels. Le ciel se répare. Dans la liste des salons,
+  des trous : ce que la suppression a eu le temps d'effacer (#règles, #memes, #annonces, #best-of…) ne revient pas.
+  Et #bienvenue, le premier salon, plié tout à l'heure. Hanane regarde ce trou-là, puis fait un petit signe de tête à
+  Evan.
 - **Tonalité** : triomphe calme, émotion.
 - **Moment fort visuel** : le scan bleu qui lui renvoie « NÉGLIGEABLE » ; la notification de ban.
 - **Musique conseillée** : silence, le vent, puis « Leap Into Eternity » en douceur.
@@ -698,11 +757,11 @@ moins le temps de la musique.
 | 4,0-9,1 riff calme | 24:32 | 03:28 | Metallix se brouille : « PERMISSIONS RETIRÉES », « TRANSFERT ANNULÉ » ; la couronne revient près du nom d'Evan |
 | 9,1-13 regard (sans basse) | 24:37 | 03:23 | Metallix se tape le torse : « Garde ton serveur. Il lui reste trois minutes. » |
 | 13,0 la basse entre | 24:41 | 03:19 | « /unban Ink » |
-| 14,1-28 groove | 24:42 | 03:18 | Ink atterrit : « Le compte à rebours est dans son noyau. Faut le péter. » ; « /unban Darky » : « C'EST QUI QUI M'A BANNI ?! …Ah. Lui. » |
+| 14,1-28 groove | 24:42 | 03:18 | Ink atterrit : « Le bannis pas : le compte à rebours partirait avec lui dans la corbeille. Il est dans son noyau. Faut le péter. » ; « /unban Darky » : « C'EST QUI QUI M'A BANNI ?! …Ah. Lui. » |
 | 28-42,6 groove | 24:56 | 03:04 | Rôles rendus sur les temps (Ashura, Luna, Ink) ; « Vos rôles ? » / « Après… Mais tu me le redonnes après, hein ? » / « Garde-le. » |
-| 42,6-51,1 section B (12 temps) | 25:11 | 02:49 | « Invitations : réactivées » ; une notification par temps, le compteur 9 → 1 024, la cour se remplit |
+| 42,6-51,1 section B (12 temps) | 25:11 | 02:49 | « Invitations : réactivées » ; une notification par temps, le compteur 8 → 1 024, la cour se remplit |
 | 51,1 partie pleine | 25:19 | 02:41 | **Evan devient doré** |
-| 51,1-88,3 plein | 25:19 | 02:41 | Metallix lâche toutes ses copies ; Evan doré le prend de face. ≈ 1:00 Ink gagne le bras de fer ; ≈ 1:10 Luna brûle les propulseurs ; ≈ 1:20 la pince de Darky l'ancre au toit |
+| 51,1-88,3 plein | 25:19 | 02:41 | Metallix lâche toutes ses copies ; Evan doré le prend de face ; au premier contact : « COPIE IMPOSSIBLE — 1 024 SOURCES ». ≈ 1:00 Ink gagne le bras de fer ; ≈ 1:10 Luna brûle les propulseurs ; ≈ 1:20 la pince de Darky l'ancre au toit |
 | 88,3-102,2 plus léger | 25:56 | 02:04 | Metallix copie à nouveau, un par un ; Evan : « TOUS EN MÊME TEMPS ! À MON SIGNAL ! » |
 | 102,2-115 plein | 26:10 | 01:50 | Chacun se place, une coupe par temps (écran partagé de 3 cases au maximum) |
 | 115-118,5 trou de basse + roulement | 26:23 | 01:37 | Evan : « MAINTENANT ! » |
@@ -725,18 +784,19 @@ moins le temps de la musique.
 
 | Perso (rôle) | Son arc | Son moment à lui | Son action décisive dans le final | Ses gags |
 |---|---|---|---|---|
-| **Evan** (propriétaire ; vitesse, spin dash, homing attack, forme dorée) | Le chef qui veut tout porter seul (« Restez derrière. Il est à moi. ») perd Ink (« T'es pas tout seul »), s'en prend à Sasaki puis s'excuse, se bat seul et tombe dans le piège ; il choisit ses potes plutôt que la couronne (« Confirmer »), se croit le proprio qui a abandonné ; Hanane lui montre qu'il les a échangés contre le serveur ; sur le toit, sans aura, il protège au lieu de frapper (« Cette fois, je suis ») ; redevenu proprio, ses premières commandes sont pour les autres, et il gagne en donnant le signal pour frapper ensemble. | sc. 13 (la rage) et sc. 14 (le clic sur « Confirmer ») | Doré pendant 2:38 grâce aux 1 024 membres revenus : il donne le signal (« À mon signal ! »), enchaîne les homing attacks de débris en débris, traverse le noyau, tape le /ban. Il ne vole jamais (rebonds, porté par Sasaki). | « Et comment ? Monsieur je sais tout faire. » ; « T'aimes pas les kiki brésiliens ? » ; « je peux te retirer ton staff » ; « C'EST MON SERVEUR ! » / « PAS MAINTENANT HANANE ! » ; « Pourquoi t'as un garage ? » ; « bande de bâtards » |
+| **Evan** (propriétaire ; vitesse, spin dash, homing attack, forme dorée) | Le chef qui veut tout porter seul (« Restez derrière. Il est à moi. ») perd Ink (« T'es pas tout seul »), s'en prend à Sasaki puis s'excuse, se bat seul et tombe dans le piège ; il choisit ses potes plutôt que la couronne (« Confirmer »), se croit le proprio qui a abandonné ; Hanane lui montre qu'il a échangé le serveur contre eux ; sur le toit, sans aura, il protège au lieu de frapper (« Cette fois, je suis ») ; redevenu proprio, ses premières commandes sont pour les autres, et il gagne en donnant le signal pour frapper ensemble. | sc. 13 (la rage) et sc. 14 (le clic sur « Confirmer ») | Doré pendant 2:38 grâce aux 1 024 membres revenus : il donne le signal (« À mon signal ! »), enchaîne les homing attacks de débris en débris, traverse le noyau, tape le /ban. Il ne vole jamais (rebonds, porté par Sasaki). | « Et comment ? Monsieur je sais tout faire. » ; « T'aimes pas les kiki brésiliens ? » ; « je peux te retirer ton staff » ; « C'EST MON SERVEUR ! » / « PAS MAINTENANT HANANE ! » ; « Pourquoi t'as un garage ? » ; « bande de bâtards » |
 | **Ink** (fondateur ; psychokinésie) | Le cofondateur discret, toujours de dos devant ses logs : il voit le raid en premier et trouve la seule sortie (la tour) ; il se met dos à ses amis, face à Metallix, et se sacrifie ; dans la corbeille, il regrette d'avoir laissé Evan seul ; il revient et finit de face devant la télé, avec les autres. | sc. 7 (De dos) | Il gagne le bras de fer contre sa propre psychokinésie copiée et fige Metallix ; il fait flotter l'escalier de débris pour Evan. | « Je suis à côté de toi, abruti. » ; toujours de dos ; « J'avais fait une sauvegarde. » / « Me touche pas. » ; « Les logs sont calmes. » |
 | **Ashura** (staff ; chaos spear, chaos control) | Le staff fier (« Je suis staff, je peux te mute ») humilié par sa propre lance, puis privé de rôle en plein saut (la blague d'Evan devient vraie) ; sans pouvoir, il se bat à mains nues dans l'escalier pour Sasaki et découvre que sa valeur ne venait pas du badge ; Evan lui rend son rôle. | sc. 18 (l'escalier, avec Luna) | Il arrête le temps une seconde et sauve Evan et Sasaki du dernier tir ; « Chaos… » avec Luna ; ses lances clouent les bras de Metallix. | Il ne marche jamais (« Je marche pas. Je me téléporte. ») ; les latinos / kiki brésiliens ; « DESCENDS DE MA CAISSE ! » (Darky) ; « …Ta gueule. » à Erzo |
 | **Luna** (staff ; feu) | L'optimiste qui trouve tout « très bien » : brûlée par son propre feu, elle a son plus beau moment (la tornade qui avale le ciel), puis sa flamme meurt dans sa main ; pour une fois, elle ne trouve pas ça très bien ; elle se bat quand même, et sa flamme se rallume quand Evan lui rend son rôle. | sc. 11 (la tornade, puis la flamme qui meurt) | Elle brûle les propulseurs (il ne peut plus fuir), l'enferme dans un anneau de feu, et lance « …et feu ! » avec Ashura (« C'est NOTRE attaque »). | « Moi je trouve que la vidéo était très bien » ; « Arrête d'apparaître comme ça ! » ; « Moi je trouve que ça se passe très bien ! » (débordée) |
 | **Erzo** (membre, ancien staff ; la force) | Le rival d'Evan « pas assez dans la vidéo », humilié par « NÉGLIGEABLE » ; sa force cachée affleure dès le match ; il se concentre avec Hanane, refuse le rôle staff que Metallix lui tend pour le rendre lisible (« J'ai jamais eu besoin d'un badge »), le refuse encore à Evan pendant le final… et le reçoit le lendemain. | sc. 17 ([Refuser] puis la rafale de douze coups) | Lancé par la pince de Darky, il fait éclater l'armure du torse sur le gros coup de la musique : le noyau apparaît. Que de la force : pas de vol, pas de rayon (il grimpe, il est lancé). | Les 4 secondes ; « J'suis même pas assez dans le combat » ; « NÉGLIGEABLE ?? » → « NÉGLIGEABLE, hein ? » ; « même ceux de 2 h du mat ? » ; « ÇA, C'ÉTAIT PLUS QUE QUATRE SECONDES ! » ; « POURQUOI Y A MON NOM DESSUS ?! » ; « Mais tu me le redonnes après, hein ? » ; « C'est pour combien de secondes ? » |
 | **Hanane** (membre, ancienne fondatrice, créatrice du serveur ; électricité) | Celle qui a créé le serveur puis l'a confié, détachée (« Ancienne. », « Tout ça pour ça. ») ; ses étincelles lui échappent encore ; elle voit la force d'Erzo, cache la bande dans le premier salon, raconte la création, voit Evan cliquer sur le bouton qu'elle a cliqué un jour, le relève (« Tu l'as échangé contre eux »), puis mène le plan du toit. | sc. 9 (le flash-back) et sc. 15 (elle relève Evan) | Après la saturation, elle plonge dans le champ de vision de Metallix et grille son scanner : plus aucune copie. Elle refuse son rôle (« Garde-le. J'en ai jamais eu besoin. »). Jamais de boule ni de spin dash : seulement des éclairs. | « Ancienne. » ; « Tout ça pour ça. » ; « Techniquement, il était à moi avant. » ; « Pardon. Ça m'arrive encore. » ; « T'as jamais eu 10 balles. » |
-| **Sasaki** (membre ; vole, bricole) | Le petit bricoleur qui appuie sur tous les boutons : il clique pour offrir du nitro à tout le monde, se fait démasquer par le scan, se fait crier dessus par Evan (qui s'excuse), voit Darky se faire bannir pour lui ; c'est lui la seule clé : il monte la tour, touché, accroché au vide, et appuie enfin sur le bon bouton. | sc. 18 (« …Y a marqué appuyer ici. ») | Il retire l'autorisation (la couronne revient, Metallix perd ses permissions), puis emporte Evan dans le ciel pour le dernier coup. | « Y avait marqué appuyer ici… » ; « MERCI » du scan ; « Et moi j'ai bricolé des trucs ! » ; « …Je l'ai signalé. » |
+| **Sasaki** (membre ; vole, bricole) | Le petit bricoleur qui s'occupe des bots du serveur et appuie sur tous les boutons : il clique pour offrir du nitro à tout le monde, se fait démasquer par le scan, se fait crier dessus par Evan (qui s'excuse), voit Darky se faire bannir pour lui ; c'est lui la seule clé : il monte la tour, touché, accroché au vide, et appuie enfin sur le bon bouton. | sc. 18 (« …Y a marqué appuyer ici. ») | Il retire l'autorisation (la couronne revient, Metallix perd ses permissions), puis emporte Evan dans le ciel pour le dernier coup. | « Y avait marqué appuyer ici… » ; « MERCI » du scan ; « Et moi j'ai bricolé des trucs ! » ; « …Je l'ai signalé. » |
 | **Darky** (membre ; machines, génie, râleur) | Le râleur qui veut son best-of tranquille et engueule Sasaki, mais qui est son grand frère : il le défend contre Evan, décode le noyau sur la vidéo, se jette devant le tir pour lui ; banni, il bricole une machine avec les débris de la corbeille et envoie à Sasaki le message qui le fait appuyer. | sc. 12 (« C'est pas ta faute, gamin… Bordel, Sasaki. ») | Sa machine de débris ancre Metallix au toit ; « LANCE-ERZO !!! » | « ON PEUT PAS REGARDER UN BEST OF TRANQUILLE !!! » ; « BORDEL SASAKI !!! » ; « Sasaki, règle ce problème » ; « POIDS EXCESSIF ?? … GRILLE-PAIN DE WISH ! » ; « POUR LES BEST-OF. » ; « DESCENDS DE MA CAISSE ! » ; « Ink, je t'aime. » ; « Bien joué, gamin. » |
 
-Tout le monde se connaît depuis le début du serveur (le flash-back le montre) : Evan et Ink l'ont fondé ensemble,
-Evan et Erzo sont rivaux et meilleurs potes, Ashura et Luna forment le duo du staff, Darky crie sur Sasaki mais le
-protège, Hanane a tout créé et a confié le serveur à Evan.
+Tout le monde se connaît depuis le début du serveur (le flash-back le montre) : Hanane l'a créé, Evan et Ink sont ses
+deux premiers arrivés et les deux fondateurs (le rôle leur est donné à l'écran, sc. 9), Evan et Erzo sont rivaux et
+meilleurs potes, Ashura et Luna forment le duo du staff, Darky crie sur Sasaki mais le protège, Hanane a confié le
+serveur à Evan.
 
 ### Metallix
 - **Qui il est** : un hacker sans visage (on ne voit que son avatar, un robot), 3 412 serveurs supprimés. Il parle peu,
@@ -747,16 +807,26 @@ protège, Hanane a tout créé et a confié le serveur à Evan.
   messages supprimés) ; il te bat avec ta propre attaque, dans ta propre couleur ; il bannit pour de vrai (Ink, Darky) ;
   il tient parole, et c'est pire ; il garde la suppression dans son propre corps.
 - **Ses capacités** : scan (vue rouge, fiches) ; copie au contact des pouvoirs de rôle (le noyau s'allume) ; droits
-  d'admin volés (expulser, retirer un rôle, bannir au laser, cages, désarchiver, supprimer des salons, verrouiller) ;
-  sentinelles (les boules à pointes de sa planche) ; à lui : propulseurs (lui vole), lasers, lame violette. Il copie la
-  vitesse d'Evan, **jamais la homing attack**.
+  d'admin volés (expulser en masse, retirer un rôle, bannir, cages, désarchiver, supprimer des salons, verrouiller) ;
+  **bannir = un rayon rouge qui doit verrouiller sa cible** (à bout portant pour Ink, au laser pour Darky, en cages à
+  retardement) : d'où « CIBLE INTROUVABLE » sur les anciens, qu'il ne peut pas bannir ; sentinelles (les boules à
+  pointes de sa planche, ajoutées comme des applis : elles ne comptent pas comme membres) ; à lui : propulseurs (lui
+  vole), lasers, lame violette. Il copie la vitesse d'Evan, **jamais la homing attack**. Il ne peut pas copier Evan doré
+  (« COPIE IMPOSSIBLE — 1 024 SOURCES »).
+- **Pourquoi il ne gagne pas tout de suite** : il ne peut pas supprimer le serveur sans la couronne (seul le proprio
+  peut), et un proprio ne se bannit pas : il lui faut des otages, donc d'abord affaiblir, copier et isoler. Il traite
+  ses cibles **par ordre de menace** (sa logique de machine) : Evan et Ink (élevée), puis le staff ; Sasaki, compte
+  déconnecté, est classé « MENACE : AUCUNE » jusqu'à ce qu'il touche la porte de la tour (sc. 11) ; Erzo et Hanane,
+  illisibles, sont « ignorés ». Et il méprise leur plan (« Il est mignon ») : il croit que ses sentinelles suffiront.
+  Après le transfert, il tient parole (« ils restent ») : il ne bannit pas Sasaki, il essaie de le faire tomber (sc. 18).
 - **Son plan** : entrer par une faille humaine (le faux nitro) → vider le serveur pour affaiblir le proprio → copier les
   plus forts et retirer leurs rôles → bannir ceux qui le gênent (Ink qui le retient et connaît les logs, Sasaki la clé) →
   prendre des otages pour obtenir la couronne (seul le proprio peut supprimer un serveur) → supprimer, en gardant la
   suppression dans son noyau pour que personne ne l'annule.
 - **Comment il est battu** : la force des anciens le touche sans le nourrir (R3) → Sasaki retire l'autorisation (R4) :
-  il perd ses permissions, le transfert est annulé → Evan débannit Ink et Darky (R5), rend les rôles, rouvre les
-  invitations : 1 024 membres = Evan doré (R1) → huit cibles en même temps : le scanner sature, Hanane le grille (R2) →
+  il perd ses permissions, le transfert est annulé ; seul son noyau (le compte à rebours) le garde accroché au serveur
+  → Evan débannit Ink et Darky (R5), rend les rôles, rouvre les invitations : plus de mille retours d'un coup = Evan
+  doré, impossible à copier (R1, R2) → huit cibles en même temps : le scanner sature, Hanane le grille (R2) →
   Erzo ouvre l'armure, Evan détruit le noyau : la suppression s'arrête, et Metallix n'est plus qu'un membre sans rôle →
   /ban.
 
@@ -813,7 +883,8 @@ de sécurité, au-dessus des glitchs (jamais mangés), notifications **en haut �
 | « Hanane est en ligne » | 3 | L'entrée de la créatrice |
 | Fenêtre d'autorisation « Metallix souhaite : Administrateur [Annuler] [Autoriser] » | 3 | La faille, en un clic, reflétée dans les yeux de Sasaki |
 | Notifications « … a été expulsé / banni / a rejoint le serveur » | 1, 4, 7, 12, 19 | La perte, puis le retour (une par temps de musique) |
-| **Compteur de membres** en haut à droite | 4, 5, 9, 19 | La force du proprio : 1 024 → 9 → 1 024 |
+| Notifications grises « … a essayé de rejoindre le serveur — invitations désactivées » | 15 | Les expulsés n'ont jamais abandonné : le contraire du « personne n'est resté » de Metallix |
+| **Compteur de membres** en haut à droite | 4, 5, 9, 19 | La force du proprio : 1 024 → 8 (eux huit) → 6 → 8 → 1 024 |
 | Logs d'audit « Metallix — ajouté par Sasaki — Administrateur » | 4 | Le coupable, suivi d'un silence |
 | `/ban Metallix` → « ERREUR : UTILISATEUR INTROUVABLE » | 1, 4 | L'impuissance ; payé par le /ban final |
 | « PARAMÈTRES : VERROUILLÉS PAR METALLIX », « Invitations : désactivées », « Metallix : non. » | 4 | Les réflexes de proprio tentés et bloqués |
@@ -911,7 +982,48 @@ DÉTRUIT — COPIES PERDUES ». **Le scan du serveur** (bleu, l'interface des h�
 2. Le **nom du serveur** à afficher, le **nombre de membres** (1 024 par défaut) et **l'âge du serveur**
    (anniversaire, « [X] ans » à la sc. 3).
 3. Ce qu'on fait faire à ses vrais potes : Evan qui crie sur Sasaki puis s'excuse et qui donne la couronne pour sauver
-   les autres ; Sasaki qui clique ; Hanane « toute seule dedans » le jour de la création ; Erzo « quand j'étais staff ».
+   les autres ; Sasaki qui clique (et qui « s'occupe des bots » du serveur, ce qui explique qu'il puisse autoriser
+   une appli) ; Hanane « toute seule dedans » le jour de la création ; Erzo « quand j'étais staff ».
 4. Ses deux **musiques de jeu** pour les sc. 11 et 13.
 5. Les **PNJ en silhouettes de papier** et les couleurs de sous-titres proposées pour Sasaki et Metallix.
-6. La seule perte définitive : #bienvenue (le premier salon) est plié pendant le film, puis recréé par Hanane le lendemain.
+6. Les pertes définitives : les salons que la suppression a eu le temps d'effacer (#règles, #memes, #annonces,
+   #best-of…) ne reviennent pas ; Ink avait sauvegardé le best-of, et #bienvenue (le premier salon, plié par Metallix)
+   est recréé par Hanane le lendemain. Les membres, eux, sont tous revenus.
+
+---
+
+## 12. Corrections de la relecture finale
+
+Relecture « il remarque tout de suite ce qui est illogique ». Durées et compte à rebours inchangés (30:38 ; 09:00 →
+03:32 → 00:03) : les ajouts sont des inserts d'interface ou des répliques de 2-3 s dans des scènes qui avaient la place.
+
+| Ce qui clochait | Correction | Sc. |
+|---|---|---|
+| Compteur « 9 membres » alors qu'ils sont 8 (et Metallix n'est pas un membre) | 8 partout (eux huit), puis 6, puis 8 → 1 024 | 4, 5, 19, §5, §8 |
+| Evan est bleu à 1 024 membres au début, mais « 1 024 membres = doré » à la fin | L'or vient des arrivées, pas du chiffre : un éclat doré d'une seconde au millième arrivé, l'or qui reste quand plus de mille reviennent en quelques secondes | §1, 19 |
+| Sasaki, simple membre, donne l'admin à une appli | Il « s'occupe des bots » (Darky le dit en sc. 3) ; Luna lui retire « ses droits » | 3, 4 |
+| Pourquoi Metallix ne bannit pas Sasaki, « la seule clé », dès la sc. 5 | Sa fiche : « COMPTE DÉCONNECTÉ — MENACE : AUCUNE » ; il traite par ordre de menace ; « MENACE : CRITIQUE » quand Sasaki touche la porte | 5, 11, Metallix |
+| Après le transfert, pourquoi il ne bannit pas Sasaki | Il tient parole (« ils restent ») : « J'ai dit qu'ils restaient. Pas qu'il montait. » Il tire pour le faire tomber | 18 |
+| Evan doré frappe Metallix pendant 2 min : pourquoi il ne copie pas l'or ? | « COPIE IMPOSSIBLE — 1 024 SOURCES » au premier contact ; il se rabat sur les autres | 20, §5 |
+| La rage d'Evan bat une copie de sa propre vitesse sans explication | La copie a toujours un coup de retard ; le noyau grésille (« SURCHAUFFE ») : premier signe qu'on peut le saturer | 13, §1 |
+| Le plan de #bienvenue connaît « une cible à la fois » mais ne s'en sert pas | « On reste collés. Une cible à la fois, il a dit ? » ; Metallix, qui a lu le plan, lâche les sentinelles pour les séparer ; au final Evan s'en souvient | 10, 11, 20 |
+| L'arrêt du temps d'Ashura sort de nulle part au final | Montré en sc. 11 (« Une seconde. C'est tout ce que j'ai. ») ; perdu avec son rôle (il ne peut pas sauver Darky) ; rendu au final | 11, 20 |
+| Ink seul à remarquer le coup d'Erzo, sans suite (synopsis) | C'est la vidéo de Sasaki qui garde la trace ; Sasaki fait le lien en sc. 16 ; il filme dès la sc. 6 (« REC ») | 6, 10, synopsis |
+| Fin de la sc. 6 : Metallix fonce sur eux avec la lance, et sc. 7 ils fuient | Ink dévie la lance (dévier un tir ne le touche pas : rien n'est copié) | 7 |
+| Bans : tantôt une notification, tantôt un laser, et cages qui ratent sur les anciens | Bannir = un rayon rouge qui doit verrouiller sa cible ; d'où « CIBLE INTROUVABLE » sur Erzo et Hanane | 7, Metallix |
+| Les sentinelles « rejoignent le serveur » : elles devraient rendre Evan plus fort | Ce sont des applis, comme Metallix : le compteur ne bouge pas | 11 |
+| Sur le toit, Metallix « ne peut pas viser » Erzo et Hanane mais les soulève par psychokinésie | Il arrose le toit et arrache toute la dalle (une zone, pas une cible) | 17 |
+| Evan « prend les coups à leur place » alors qu'il ne peut pas les viser | Evan court pour que Metallix ne regarde jamais le puits ; d'où « …Il en manque un. » quand Evan tombe | 16, 17 |
+| Darky, banni, écrit au serveur | Sa machine de débris a une connexion, un seul message ; Ink, qui lit les logs, voit que Sasaki ne bouge plus | 18 |
+| Pourquoi ne pas bannir Metallix dès qu'il perd l'autorisation | Ink : « Le bannis pas : le compte à rebours partirait avec lui dans la corbeille. » ; son noyau le garde accroché | §1, 19 |
+| Pourquoi 9 minutes au lieu d'une suppression immédiate | La suppression avance salon par salon, la corbeille en dernier (« #règles supprimé » tout de suite) | §1, 14 |
+| « Un seul trou : #bienvenue » alors que des salons (#best-of…) ont été effacés | Ce qui a été effacé ne revient pas ; Ink avait sauvegardé le best-of ; Hanane recrée #bienvenue | 21, §11 |
+| La vague de membres du final arrive de nulle part | Plantée en sc. 15 : « … a essayé de rejoindre — invitations désactivées » (et payée par « Pas ceux-là. ») | 15, 19, 21 |
+| La vanne d'Erzo au milieu du deuil de la sc. 15 | Déplacée après le discours d'Hanane et l'espoir : elle ne coupe plus les larmes | 15 |
+| « Si t'avais pas cliqué » (ambigu : c'est Sasaki qui a cliqué) ; le but de la tour après le transfert pas redit | « Si t'avais pas confirmé » ; Sasaki : « Le serveur, il est à l'appli. Et l'appli tient par moi. » | 15 |
+| « Evan et Ink l'ont fondé ensemble » contre « Hanane l'a créé seule » | Hanane crée ; Evan et Ink, ses deux premiers, reçoivent le rôle Fondateur à l'écran | 9, §6 |
+| « Il les a échangés contre le serveur » (le sens inverse de la réplique d'Hanane) | « Il a échangé le serveur contre eux » | §6 |
+| « … est en train d'écrire » affiché dans la liste des membres | En bas du salon, là où Discord l'affiche | 4, 12 |
+| « Deux vannes nerveuses » à la sc. 5 (il y en a quatre) | Décompte juste, chacune refroidie par Metallix ; les fiches du scan s'affichent sur les visages (tout le monde les lit) | 5 |
+| « …Je rigolais, Ashura. » juste après une perte | Jouée à voix basse, sans rire : un remords, pas une vanne | 11 |
+

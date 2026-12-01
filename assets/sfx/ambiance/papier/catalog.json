@@ -1,0 +1,314 @@
+[
+ {
+  "fichier": "ambiance/papier/papier_froisse_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : feuille de papier qu’on froisse en boule (≈1,8 s).",
+  "duree_s": 1.713,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.3,
+   "niveau95_db": -20.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/papier_froisse_02.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : papier froissé, plus doux et plus long (≈2,2 s).",
+  "duree_s": 1.981,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -29.0,
+   "niveau95_db": -25.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/page_tournee_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : page qu’on tourne vite : « frrt ».",
+  "duree_s": 0.551,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.1,
+   "niveau95_db": -14.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/page_tournee_02.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : page de livre qu’on tourne, avec froissement.",
+  "duree_s": 1.571,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.7,
+   "niveau95_db": -14.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/page_tournee_03.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : page qu’on tourne (claquement de papier).",
+  "duree_s": 0.689,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -31.0,
+   "niveau95_db": -20.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/page_tournee_04.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : page qu’on tourne.",
+  "duree_s": 0.429,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -30.1,
+   "niveau95_db": -25.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/page_tournee_05.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : page qu’on tourne.",
+  "duree_s": 0.208,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -28.3,
+   "niveau95_db": -23.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/livre_ouvert_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : livre qu’on ouvre.",
+  "duree_s": 0.151,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -23.7,
+   "niveau95_db": -19.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/livre_ferme_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : livre qu’on referme d’un coup : « clap ».",
+  "duree_s": 0.189,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.4,
+   "niveau95_db": -14.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/livre_pose_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : livre / liasse de papiers posé sur une table.",
+  "duree_s": 0.267,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.1,
+   "niveau95_db": -12.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/feuilles_qui_volent_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : pages de carnet qu’on fait défiler vite : feuilles qui claquent et volent (≈9 s).",
+  "duree_s": 9.023,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -35.1,
+   "niveau95_db": -28.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/feuilles_qui_volent_02.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : pages de carnet qui défilent et claquent (≈8 s).",
+  "duree_s": 8.108,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -44.2,
+   "niveau95_db": -39.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ }
+]

@@ -1,12 +1,29 @@
 CRÉDITS — bruitages puissance/vent
 
-Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
-téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
-Aucun son n’a été synthétisé.
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements, voir « note »
+dans catalog.json), téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) /
+fondus 5-10 ms. Aucun son n’a été synthétisé. Licences : CC0, CC-BY 3.0/4.0, Soundimage (attribution).
 
-Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
-InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
-BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+Mention à afficher au générique :
+« Bruitages : Dorian Clair, GlaneurDeSons, Joseph Sardin (BigSoundBank.com, CC0) ; dklon, InspectorJ (OpenGameArt.org, CC-BY) ; rubberduck, Tsorthan Grove (OpenGameArt.org, CC0) »
+
+- BigSoundBank : « Masts whistling #1 » (#2443)
+  auteur : Dorian Clair
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/masts-whistling-1-s2443.html
+  fichiers : sifflement_vent_02.wav
+
+- BigSoundBank : « Hiss of Steam Train #2 » (#0228)
+  auteur : GlaneurDeSons
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/hiss-of-steam-train-2-s0228.html
+  fichiers : jet_vapeur_02.wav
+
+- BigSoundBank : « Hiss of steam train #1 » (#0227)
+  auteur : GlaneurDeSons
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/hiss-of-steam-train-1-s0227.html
+  fichiers : jet_vapeur_01.wav
 
 - Wind Loop
   auteur : InspectorJ (enregistrement), mis en boucle par AntumDeluge (Jordan Irwin)
@@ -43,24 +60,6 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   licence : CC0 1.0 (domaine public)
   source : https://bigsoundbank.com/hair-dryer-maximum-speed-s0662.html
   fichiers : souffle_continu_01.wav
-
-- BigSoundBank : « Hiss of Steam Train #2 » (#0228)
-  auteur : Joseph Sardin
-  licence : CC0 1.0 (domaine public)
-  source : https://bigsoundbank.com/hiss-of-steam-train-2-s0228.html
-  fichiers : jet_vapeur_02.wav
-
-- BigSoundBank : « Hiss of steam train #1 » (#0227)
-  auteur : Joseph Sardin
-  licence : CC0 1.0 (domaine public)
-  source : https://bigsoundbank.com/hiss-of-steam-train-1-s0227.html
-  fichiers : jet_vapeur_01.wav
-
-- BigSoundBank : « Masts whistling #1 » (#2443)
-  auteur : Joseph Sardin
-  licence : CC0 1.0 (domaine public)
-  source : https://bigsoundbank.com/masts-whistling-1-s2443.html
-  fichiers : sifflement_vent_02.wav
 
 - BigSoundBank : « Pressure cooker » (#0805)
   auteur : Joseph Sardin
@@ -157,3 +156,9 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   licence : CC-BY 3.0
   source : https://opengameart.org/content/vacuumpressure-seal-opening
   fichiers : aspiration_02.wav
+
+- 100 CC0 SFX #2
+  auteur : rubberduck
+  licence : CC0
+  source : https://opengameart.org/content/100-cc0-sfx-2
+  fichiers : souffle_bref_04.wav, souffle_propulseur_01.wav, souffle_propulseur_02.wav

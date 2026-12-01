@@ -104,7 +104,7 @@
   "licences": [
    "CC0"
   ],
-  "description": "Sounds of naval battle between sailing ships. Cannons firing, misses splashing into the sea, hits bursting decks and exploding powder reserves. Attacking a fortified structure has hits crumbling stone/mortar and possibly drop into the sea. A collision between the ships with flapping sails has wood creaking and breaking, with one version having sailors cry out in anticipation. The destruction of ships comes in versions of two different lengths, both with several explosions and the sea claiming the burning remains of the vessel. This sound set was created as part of the OpenGameArt Winter Jam 20",
+  "description": "Sounds of naval battle between sailing ships. Cannons firing, misses splashing into the sea, hits bursting decks and exploding powder reserves. Attacking a fortified structure has hits crumbling stone/mortar and possibly drop into the sea. A collision between the ships with flapping sails has wood creaking and breaking, with one version having sailors cry out in anticipation. The destruction of ships comes in versions of two different lengths, both with several explosions and the sea claiming the burning remains of the vessel. This sound set was created as part of the OpenGameArt Winter Jam 2022 for the amazing game \"War Ships\" by Raghunandan M. A. - check it out here: https://raghunandan.it",
   "fichiers": [
    "cannon_fire_1.ogg",
    "cannon_hit_1.ogg",
@@ -117,7 +117,8 @@
    "ship_destroyed_short.ogg",
    "ship_ram_ship_1.ogg",
    "ship_ram_ship_shortened.ogg"
-  ]
+  ],
+  "licence_verifiee_le": "2026-12-01"
  },
  "cannon-hit-wall": {
   "url": "https://opengameart.org/content/cannon-hit-wall",
@@ -153,7 +154,8 @@
   "description": "A spring thunder / lightning ambience recording.",
   "fichiers": [
    "gregor_quendel_-_free_thunder_ambience_-_mp3_0.mp3"
-  ]
+  ],
+  "licence_verifiee_le": "2026-12-01"
  },
  "rain-long-thunder": {
   "url": "https://opengameart.org/content/rain-long-thunder",
@@ -365,7 +367,8 @@
   "description": "A collection of 40+ free cinematic sound effects, featuring Sci-Fi, Fire, Ice, Mecha, Rocks, and Plastic sound effects, including ambiences, drones, textures, swooshes / wooshes, impacts, glitches, sequences, and more. Royalty-free. For more informations visit: www.gregorquendel.com",
   "fichiers": [
    "gregor_quendel_-_free_cinematic_sound_effects_-_mp3.zip"
-  ]
+  ],
+  "licence_verifiee_le": "2026-12-01"
  },
  "background-rumble-noise": {
   "url": "https://opengameart.org/content/background-rumble-noise",
@@ -440,7 +443,8 @@
   "description": "--- Brightening the video games industry. 🙏☀️ www.crystalgames.space",
   "fichiers": [
    "IceShatters_0.zip"
-  ]
+  ],
+  "licence_verifiee_le": "2026-12-01"
  },
  "glass-break": {
   "url": "https://opengameart.org/content/glass-break",
@@ -452,7 +456,8 @@
   "description": "Glass Break Sound created for Duckstruction Includes the game ready sound file. You are a cute duckling destroying the city, because a rolling hamster killed your family. This art was uploaded with permission by the author Till Behrend .",
   "fichiers": [
    "glass_breaking.wav"
-  ]
+  ],
+  "licence_verifiee_le": "2026-12-01"
  },
  "wooden-debris": {
   "url": "https://opengameart.org/content/wooden-debris",
@@ -501,5 +506,74 @@
   "fichiers": [
    "qubodup-crash.ogg"
   ]
+ },
+ "100-cc0-sfx": {
+  "url": "https://opengameart.org/content/100-cc0-sfx",
+  "title": "100 CC0 SFX",
+  "author": "rubberduck",
+  "licences": [
+   "CC0"
+  ],
+  "description": "my first sound effect pack ever including 100 effects, recorded with an android device... Note: the preview does not contain all sounds includes: 3x bell 4x dishes 2x door squeak 4x door close 1x door open 1x explosion 5x glass 2x \"gong\" sound 4x hit sound 2x key open 3x machine loop 12x metal 2x microwave door close / open 2x noise 7x other 4x paper 2x \"plop\" sound 2x pot 2x shot 7x slam 2x splash 9x spring 2x switch 2x toilet flushing 5x tools 5x weird 1x wooden door open 3x wooden effect",
+  "fichiers": [
+   "100-CC0-SFX_0.zip"
+  ],
+  "licence_verifiee_le": "2026-12-01"
+ },
+ "100-cc0-sfx-2": {
+  "url": "https://opengameart.org/content/100-cc0-sfx-2",
+  "title": "100 CC0 SFX #2",
+  "author": "rubberduck",
+  "licences": [
+   "CC0"
+  ],
+  "description": "another pack with 100 CC0 sfx Note: the preview does not contain all sounds, it also contains loopable sfx which are shorter in the preview. Included are: air flowing, door, various footstep, glass, hit, item, loops (ambient, machine, construction site, highway / street, flowing water), metal / metal hit, misc, stones, switch, thunder and wood / wood hit - sounds",
+  "fichiers": [
+   "sfx_100_v2.zip"
+  ],
+  "licence_verifiee_le": "2026-12-01"
+ },
+ "fire-staff-sound-effects": {
+  "url": "https://opengameart.org/content/fire-staff-sound-effects",
+  "title": "Fire Staff Sound Effects",
+  "author": "LEGIT Audio",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Fire Staff Collection is a free sfx pack containing 25 different fire staff sounds. All these sounds were created by LEGIT Audio and are ready to use in your projects, CC0.* https://legitaudio.gumroad.com/l/fire-sound-effects *If you found any of our sound effects useful, give us a comment! We love feedback and want to know what you would like to hear from us. We want to help creators wherever we can so give the free stuff a share :)",
+  "fichiers": [
+   "00_-_legit_audio_-_legit_fir_fire_staff_20-audio_0.mp3",
+   "legit_audio_fire_staff_-_free_0.zip"
+  ],
+  "licence_verifiee_le": "2026-12-01"
+ },
+ "dull-explosion": {
+  "url": "https://opengameart.org/content/dull-explosion",
+  "title": "Dull explosion",
+  "author": "qubodup",
+  "licences": [
+   "CC0"
+  ],
+  "description": "I recorded opening a package of instant-small-breads-dough. Not bad, eh? :D",
+  "fichiers": [
+   "explosion_dull.flac"
+  ],
+  "licence_verifiee_le": "2026-12-01"
+ },
+ "_refusees": {
+  "sledgehammer-using-to-break-a-block-of-concrete": "GPL 3.0 (Soundsnap) : licence refusée",
+  "jet-airplane-take-off-with-strong-ground-whoosh": "GPL 3.0 (Soundsnap) : licence refusée",
+  "thunder-rain-and-wind": "GPL : licence refusée",
+  "9-explosion-sounds": "CC-BY-SA : licence refusée",
+  "long-deep-impact": "CC-BY-SA : licence refusée",
+  "metal-thing-falling": "CC-BY-SA : licence refusée",
+  "thunder": "tonnerre synthétisé (instrument Csound) : refusé",
+  "boom-pack-1 / boom-pack-2 / big-explosion-0 / shbooms / rocket-launch-pack": "spectrogrammes en peigne / flanger réguliers : sons fabriqués, refusés",
+  "2-high-quality-explosions / rumbleexplosion / big-explosion (Yo Frankie)": "bruit filtré lisse, origine non vérifiable : écartés",
+  "soundimage Explosion1-8": "bruit filtré lisse, origine non vérifiable : écartés",
+  "electricity-sound-effects (digitl) / steampunk-electric-effects": "peignes harmoniques réguliers (circuits électroniques) : écartés",
+  "steam-release-sounds": "bruit blanc uniforme, origine non vérifiable : écarté",
+  "BigSoundBank 0337 / 0338 (Futuristic vehicle crossing)": "fiche « Conditions : Sound design » (RodolpheKay) : écartés",
+  "BigSoundBank 2118 / 2119 / 2120 (Neon or transformer)": "fiche « Conditions : Computer » : fabriqués par ordinateur, refusés"
  }
 }

@@ -1,0 +1,1331 @@
+CRÉDITS DES BRUITAGES — assets/sfx/tech/
+========================================================================
+Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
+Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
+327 fichiers, 218 sources.
+
+À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
+  - « Stepper motor pack 1 (NEMA 17) » par dklon — CC-BY 3.0 — https://opengameart.org/content/stepper-motor-pack-1
+  - « Robotic/mechanic step sounds » par Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup — CC-BY 3.0 — https://opengameart.org/content/robotic-mechanic-step-sounds
+  - « EM fields pack 1 » par dklon — CC-BY 3.0 — https://opengameart.org/content/em-fields-pack-1
+  - « Mechanical keyboard sound » par bluszcz — CC-BY 3.0 — https://opengameart.org/content/mechanical-keyboard-sound
+  - Soundimage.org — SFX Household par Eric Matyas (www.soundimage.org) — Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org ») — https://soundimage.org/sfx-household/
+  - « Glass bell sounds » par Varkalandar (hjm) — CC-BY 3.0 — https://opengameart.org/content/glass-bell-sounds
+  - « Toy car motor loop (carte graphique + disque dur) » par qubodup (Iwan Gabovitch) — CC-BY 3.0 — https://opengameart.org/content/toy-car-motor-loop
+  - « Jet Engine Takeoff » par dklon — CC-BY 3.0 — https://opengameart.org/content/jet-engine-takeoff
+  - « Space Ship engine sounds (bourdonnement de micro-ondes enregistré, ralenti) » par Reemax — CC-BY 4.0 — https://opengameart.org/content/space-ship-engine-sounds
+  Les sources CC0 (BigSoundBank / Joseph Sardin, etc.) ne demandent rien, mais on les remercie aussi.
+
+DÉTAIL PAR SOURCE
+------------------------------------------------------------------------
+Pack    : BigSoundBank : « 2.6 kHz feedback » (#3579)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/2-6-khz-feedback-s3579.html
+Fichiers (1) : larsen_aigu_01.wav
+
+Pack    : BigSoundBank : « 3 feedback peaks between 2.3 and 7 kHz » (#3586)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/3-feedback-peaks-between-2-3-and-7-khz-s3586.html
+Fichiers (1) : larsen_aigu_02.wav
+
+Pack    : BigSoundBank : « Air compressor » (#1487)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/air-compressor-s1487.html
+Fichiers (1) : compresseur_continu_01.wav
+
+Pack    : BigSoundBank : « Air leak » (#1486)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/air-leak-s1486.html
+Fichiers (1) : fuite_air_continu_01.wav
+
+Pack    : BigSoundBank : « Apple Magic Mouse, Single Click » (#1742)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/apple-magic-mouse-single-click-s1742.html
+Fichiers (1) : souris_clic_03.wav
+
+Pack    : BigSoundBank : « Apple Magic Mouse, double click » (#1743)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/apple-magic-mouse-double-click-s1743.html
+Fichiers (1) : souris_double_clic_04.wav
+
+Pack    : BigSoundBank : « Automatic gate, closing » (#1126)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/automatic-gate-closing-s1126.html
+Fichiers (1) : moteur_portail_fermeture_01.wav
+
+Pack    : BigSoundBank : « Automatic gate, opening » (#1125)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/automatic-gate-opening-s1125.html
+Fichiers (1) : moteur_portail_ouverture_01.wav
+
+Pack    : BigSoundBank : « Bell of a level crossing » (#0899)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/bell-of-a-level-crossing-s0899.html
+Fichiers (1) : sonnerie_passage_a_niveau_01.wav
+
+Pack    : BigSoundBank : « Blow on hand » (#0747)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/blow-on-hand-s0747.html
+Fichiers (6) : jet_air_comprime_01.wav, jet_air_comprime_02.wav, jet_air_comprime_03.wav, jet_air_comprime_04.wav, jet_air_comprime_05.wav, jet_air_comprime_06.wav
+
+Pack    : BigSoundBank : « Blow on piece » (#0748)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/blow-on-piece-s0748.html
+Fichiers (3) : jet_air_comprime_07.wav, jet_air_comprime_08.wav, jet_air_comprime_09.wav
+
+Pack    : BigSoundBank : « Blowtorch and heating » (#0931)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/blowtorch-and-heating-s0931.html
+Fichiers (1) : chalumeau_continu_02.wav
+
+Pack    : BigSoundBank : « Blowtorch » (#0930)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/blowtorch-s0930.html
+Fichiers (3) : chalumeau_allumage_01.wav, chalumeau_continu_01.wav, chalumeau_arret_01.wav
+
+Pack    : BigSoundBank : « Bronze bell #1 » (#2703)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/bronze-bell-1-s2703.html
+Fichiers (1) : cloche_bronze_01.wav
+
+Pack    : BigSoundBank : « Bronze bell #3 » (#2705)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/bronze-bell-3-s2705.html
+Fichiers (1) : cloche_bronze_02.wav
+
+Pack    : BigSoundBank : « Bronze bell #5 » (#2707)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/bronze-bell-5-s2707.html
+Fichiers (1) : cloche_bronze_03.wav
+
+Pack    : BigSoundBank : « Buzzer #1 » (#1583)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/buzzer-1-s1583.html
+Fichiers (1) : acces_refuse_buzzer_01.wav
+
+Pack    : BigSoundBank : « Buzzer #2 » (#1584)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/buzzer-2-s1584.html
+Fichiers (1) : acces_refuse_buzzer_02.wav
+
+Pack    : BigSoundBank : « Buzzer #3 » (#1585)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/buzzer-3-s1585.html
+Fichiers (1) : acces_refuse_buzzer_03.wav
+
+Pack    : BigSoundBank : « Buzzer #4 » (#1586)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/buzzer-4-s1586.html
+Fichiers (1) : acces_refuse_buzzer_04.wav
+
+Pack    : BigSoundBank : « Buzzer #5 » (#1587)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/buzzer-5-s1587.html
+Fichiers (1) : acces_refuse_buzzer_05.wav
+
+Pack    : BigSoundBank : « CD drive boot #1 » (#2651)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/cd-drive-boot-1-s2651.html
+Fichiers (1) : lecteur_cd_demarrage_01.wav
+
+Pack    : BigSoundBank : « CD drive boot #2 » (#2652)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/cd-drive-boot-2-s2652.html
+Fichiers (1) : lecteur_cd_demarrage_02.wav
+
+Pack    : BigSoundBank : « CD drive boot #4 » (#2654)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/cd-drive-boot-4-s2654.html
+Fichiers (1) : lecteur_cd_court_01.wav
+
+Pack    : BigSoundBank : « Carbon monoxide detector » (#0925)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/carbon-monoxide-detector-s0925.html
+Fichiers (1) : bip_detecteur_co_01.wav
+
+Pack    : BigSoundBank : « Cheers, Champagne Flute #1 » (#1335)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/cheers-champagne-flute-1-s1335.html
+Fichiers (1) : tintement_verres_04.wav
+
+Pack    : BigSoundBank : « Cheers, red wine glass #1 » (#1328)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/cheers-red-wine-glass-1-s1328.html
+Fichiers (1) : tintement_verres_03.wav
+
+Pack    : BigSoundBank : « Cheers, small wineglass #1 » (#1325)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/cheers-small-wineglass-1-s1325.html
+Fichiers (1) : tintement_verres_02.wav
+
+Pack    : BigSoundBank : « Cheers, table glass #1 » (#1323)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/cheers-table-glass-1-s1323.html
+Fichiers (1) : tintement_verres_01.wav
+
+Pack    : BigSoundBank : « Clink of glass, Toast #2 » (#2887)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/clink-of-glass-toast-2-s2887.html
+Fichiers (1) : verre_toast_01.wav
+
+Pack    : BigSoundBank : « Clink of glass, Toast #3 » (#2888)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/clink-of-glass-toast-3-s2888.html
+Fichiers (1) : verre_toast_02.wav
+
+Pack    : BigSoundBank : « Computer 1 (Ventilation) » (#0125)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/computer-1-ventilation-s0125.html
+Fichiers (1) : ventilateur_ordinateur_01.wav
+
+Pack    : BigSoundBank : « Computer Keyboard » (#0229)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/computer-keyboard-s0229.html
+Fichiers (2) : clavier_bureau_01.wav, clavier_bureau_02.wav
+
+Pack    : BigSoundBank : « Computer mouse » (#0029)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/computer-mouse-s0029.html
+Fichiers (2) : souris_double_clic_01.wav, souris_clic_01.wav
+
+Pack    : BigSoundBank : « Counter Bell #5 » (#2533)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/counter-bell-5-s2533.html
+Fichiers (1) : clochette_comptoir_double_01.wav
+
+Pack    : BigSoundBank : « Counter bell #1 » (#0479)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/counter-bell-s0479.html
+Fichiers (1) : clochette_comptoir_01.wav
+
+Pack    : BigSoundBank : « Counter bell #2 » (#2530)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/counter-bell-2-s2530.html
+Fichiers (1) : clochette_comptoir_02.wav
+
+Pack    : BigSoundBank : « Crackling Radio #1 » (#0312)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/crackling-radio-1-s0312.html
+Fichiers (1) : parasites_radio_03.wav
+
+Pack    : BigSoundBank : « Crackling Radio #2 » (#0313)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/crackling-radio-2-s0313.html
+Fichiers (1) : parasites_radio_04.wav
+
+Pack    : BigSoundBank : « Digital watch, alarm » (#2256)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/digital-watch-alarm-s2256.html
+Fichiers (1) : alarme_montre_01.wav
+
+Pack    : BigSoundBank : « Digital watch, beep #1 » (#2254)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/digital-watch-beep-1-s2254.html
+Fichiers (1) : bip_montre_01.wav
+
+Pack    : BigSoundBank : « Digital watch, beep #2 » (#2255)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/digital-watch-beep-2-s2255.html
+Fichiers (1) : bip_montre_02.wav
+
+Pack    : BigSoundBank : « Electric Transformer #2 » (#0086)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-transformer-2-s0086.html
+Fichiers (1) : bourdonnement_transfo_02.wav
+
+Pack    : BigSoundBank : « Electric car window, closing #1 » (#1503)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-car-window-closing-1-s1503.html
+Fichiers (1) : moteur_electrique_bras_02.wav
+
+Pack    : BigSoundBank : « Electric car window, closing #2 » (#1505)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-car-window-closing-2-s1505.html
+Fichiers (1) : moteur_electrique_bras_04.wav
+
+Pack    : BigSoundBank : « Electric car window, opening #1 » (#1502)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-car-window-opening-1-s1502.html
+Fichiers (1) : moteur_electrique_bras_01.wav
+
+Pack    : BigSoundBank : « Electric car window, opening #2 » (#1504)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-car-window-opening-2-s1504.html
+Fichiers (1) : moteur_electrique_bras_03.wav
+
+Pack    : BigSoundBank : « Electric circuit breaker » (#1092)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-circuit-breaker-s1092.html
+Fichiers (4) : disjoncteur_coupure_01.wav, disjoncteur_coupure_02.wav, disjoncteur_rearmement_01.wav, disjoncteur_rearmement_02.wav
+
+Pack    : BigSoundBank : « Electric hood #2 » (#0062)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-hood-2-s0062.html
+Fichiers (1) : extinction_ventilation_01.wav
+
+Pack    : BigSoundBank : « Electric screwdriver #1 » (#1572)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-screwdriver-1-s1572.html
+Fichiers (1) : visseuse_01.wav
+
+Pack    : BigSoundBank : « Electric screwdriver #3 » (#1574)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-screwdriver-3-s1574.html
+Fichiers (1) : visseuse_02.wav
+
+Pack    : BigSoundBank : « Electric shock » (#0134)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-shock-s0134.html
+Fichiers (3) : decharge_electrique_hp_01.wav, decharge_electrique_hp_02.wav, decharge_electrique_hp_03.wav
+
+Pack    : BigSoundBank : « Electric strike #1 » (#3442)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-strike-1-s3442.html
+Fichiers (1) : gache_electrique_01.wav
+
+Pack    : BigSoundBank : « Electric strike #2 » (#3443)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-strike-2-s3443.html
+Fichiers (1) : gache_electrique_02.wav
+
+Pack    : BigSoundBank : « Electric strike #3 » (#3444)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-strike-3-s3444.html
+Fichiers (1) : gache_electrique_03.wav
+
+Pack    : BigSoundBank : « Electric switch » (#0026)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-switch-s0026.html
+Fichiers (2) : interrupteur_maison_01.wav, interrupteur_maison_02.wav
+
+Pack    : BigSoundBank : « Electric transformer #4 » (#2437)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electric-transformer-4-s2437.html
+Fichiers (1) : bourdonnement_transfo_ht_01.wav
+
+Pack    : BigSoundBank : « Electronic device beeps » (#0760)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/electronic-device-beeps-s0760.html
+Fichiers (3) : bip_appareil_01.wav, bip_appareil_02.wav, bip_appareil_03.wav
+
+Pack    : BigSoundBank : « Evacuation Alarm #1 » (#3411)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/evacuation-alarm-1-s3411.html
+Fichiers (1) : alarme_evacuation_01.wav
+
+Pack    : BigSoundBank : « Evacuation Alarm #3 » (#3413)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/evacuation-alarm-3-s3413.html
+Fichiers (1) : alarme_evacuation_03.wav
+
+Pack    : BigSoundBank : « Evacuation alarm #2 » (#3412)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/evacuation-alarm-2-s3412.html
+Fichiers (1) : alarme_evacuation_02.wav
+
+Pack    : BigSoundBank : « Fire Alarm: Communities #3 » (#2249)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fire-alarm-communities-3-s2249.html
+Fichiers (1) : alarme_incendie_03.wav
+
+Pack    : BigSoundBank : « Fire alarm: communities #1 » (#0268)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fire-alarm-communities-1-s0268.html
+Fichiers (1) : alarme_incendie_01.wav
+
+Pack    : BigSoundBank : « Fire alarm: communities #2 » (#0269)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fire-alarm-communities-2-s0269.html
+Fichiers (1) : alarme_incendie_02.wav
+
+Pack    : BigSoundBank : « Fire alarm: communities #4 » (#2250)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fire-alarm-communities-4-s2250.html
+Fichiers (1) : alarme_incendie_04.wav
+
+Pack    : BigSoundBank : « Flashing Light Bulb #4 » (#2146)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/flashing-light-bulb-4-s2146.html
+Fichiers (1) : ampoule_clignote_04.wav
+
+Pack    : BigSoundBank : « Flashing light bulb #1 » (#2143)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/flashing-light-bulb-1-s2143.html
+Fichiers (1) : ampoule_clignote_01.wav
+
+Pack    : BigSoundBank : « Flashing light bulb #2 » (#2144)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/flashing-light-bulb-2-s2144.html
+Fichiers (1) : ampoule_clignote_02.wav
+
+Pack    : BigSoundBank : « Flashing light bulb #3 » (#2145)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/flashing-light-bulb-3-s2145.html
+Fichiers (1) : ampoule_clignote_03.wav
+
+Pack    : BigSoundBank : « Floppy disk (3.5"), input » (#1395)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/floppy-disk-3-5-input-s1395.html
+Fichiers (1) : disquette_insertion_01.wav
+
+Pack    : BigSoundBank : « Floppy disk (3.5"), output » (#1397)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/floppy-disk-3-5-output-s1397.html
+Fichiers (1) : disquette_ejection_01.wav
+
+Pack    : BigSoundBank : « Floppy disk (3.5"), reading » (#1396)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/floppy-disk-3-5-reading-s1396.html
+Fichiers (1) : disquette_lecture_01.wav
+
+Pack    : BigSoundBank : « Gas stove #1 » (#0057)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/gas-stove-1-s0057.html
+Fichiers (1) : gaz_allumage_01.wav
+
+Pack    : BigSoundBank : « Gas water heater » (#0203)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/gas-water-heater-s0203.html
+Fichiers (2) : bruleur_gaz_demarrage_01.wav, bruleur_gaz_continu_01.wav
+
+Pack    : BigSoundBank : « Gendarmerie, Outdoor Siren » (#0886)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/siren-french-gendarmerie-s0886.html
+Fichiers (1) : sirene_gendarmerie_01.wav
+
+Pack    : BigSoundBank : « Hair dryer - maximum speed » (#0662)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/hair-dryer-maximum-speed-s0662.html
+Fichiers (1) : turbine_continu_01.wav
+
+Pack    : BigSoundBank : « Hair-dryer » (#2680)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/hair-dryer-s2680.html
+Fichiers (2) : turbine_demarrage_01.wav, turbine_arret_01.wav
+
+Pack    : BigSoundBank : « High frequency continuous buzzer » (#0594)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/high-frequency-continuous-buzzer-s0594.html
+Fichiers (1) : buzzer_continu_aigu_01.wav
+
+Pack    : BigSoundBank : « Hiss of Steam Train #2 » (#0228)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/hiss-of-steam-train-2-s0228.html
+Fichiers (1) : vapeur_sifflement_02.wav
+
+Pack    : BigSoundBank : « Hiss of steam train #1 » (#0227)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/hiss-of-steam-train-1-s0227.html
+Fichiers (1) : vapeur_sifflement_01.wav
+
+Pack    : BigSoundBank : « Idea #2 » (#1399)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/idea-2-s1399.html
+Fichiers (1) : ding_metallophone_01.wav
+
+Pack    : BigSoundBank : « Impact wrench #1 » (#0964)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/impact-wrench-1-s0964.html
+Fichiers (3) : cle_a_choc_01.wav, cle_a_choc_02.wav, cle_a_choc_03.wav
+
+Pack    : BigSoundBank : « Industrial Switch #3 » (#3063)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/industrial-switch-3-s3063.html
+Fichiers (1) : gros_interrupteur_industriel_03.wav
+
+Pack    : BigSoundBank : « Industrial switch #1 » (#3061)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/industrial-switch-1-s3061.html
+Fichiers (1) : gros_interrupteur_industriel_01.wav
+
+Pack    : BigSoundBank : « Industrial switch #2 » (#3062)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/industrial-switch-2-s3062.html
+Fichiers (1) : gros_interrupteur_industriel_02.wav
+
+Pack    : BigSoundBank : « Inkjet printer » (#0169)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/inkjet-printer-s0169.html
+Fichiers (1) : imprimante_jet_encre_01.wav
+
+Pack    : BigSoundBank : « Intercom, ringtone #1 » (#2373)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/intercom-ringtone-1-s2373.html
+Fichiers (1) : sonnerie_interphone_01.wav
+
+Pack    : BigSoundBank : « Intercom, ringtone #2 » (#2374)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/intercom-ringtone-2-s2374.html
+Fichiers (1) : sonnerie_interphone_02.wav
+
+Pack    : BigSoundBank : « Intercom, ringtone #3 » (#2375)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/intercom-ringtone-3-s2375.html
+Fichiers (1) : sonnerie_interphone_03.wav
+
+Pack    : BigSoundBank : « Interference with a mobile phone » (#0484)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/interference-with-a-mobile-phone-s0484.html
+Fichiers (2) : interference_gsm_03.wav, interference_gsm_04.wav
+
+Pack    : BigSoundBank : « Interference with a mobile phone #2 » (#0774)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/interference-with-a-mobile-phone-2-s0774.html
+Fichiers (2) : interference_gsm_01.wav, interference_gsm_02.wav
+
+Pack    : BigSoundBank : « Internet Connection #2 » (#0158)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/internet-connection-2-s0158.html
+Fichiers (1) : modem_connexion_01.wav
+
+Pack    : BigSoundBank : « Internet connection #1 » (#0156)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/internet-connection-1-s0156.html
+Fichiers (1) : modem_connexion_02.wav
+
+Pack    : BigSoundBank : « Inverter beeps » (#1030)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/inverter-beeps-s1030.html
+Fichiers (3) : bip_onduleur_01.wav, bip_onduleur_02.wav, bip_onduleur_03.wav
+
+Pack    : BigSoundBank : « Large spring » (#0206)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/large-spring-s0206.html
+Fichiers (4) : grand_ressort_tension_01.wav, grand_ressort_tension_02.wav, grand_ressort_tension_03.wav, grand_ressort_tension_04.wav
+
+Pack    : BigSoundBank : « Laser printer start » (#0394)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/laser-printer-start-s0394.html
+Fichiers (1) : imprimante_laser_demarrage_01.wav
+
+Pack    : BigSoundBank : « Level Crossing Warning » (#1064)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/level-crossing-warning-s1064.html
+Fichiers (1) : sonnerie_passage_a_niveau_02.wav
+
+Pack    : BigSoundBank : « Little electric winch » (#0708)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/little-electric-winch-s0708.html
+Fichiers (1) : treuil_electrique_01.wav
+
+Pack    : BigSoundBank : « Long Welding #1 » (#0950)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/long-welding-1-s0950.html
+Fichiers (1) : soudure_arc_continu_01.wav
+
+Pack    : BigSoundBank : « Low frequency continuous buzzer » (#0593)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/low-frequency-continuous-buzzer-s0593.html
+Fichiers (1) : buzzer_continu_grave_01.wav
+
+Pack    : BigSoundBank : « MacBook Pro trackpad, double click » (#1739)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/macbook-pro-trackpad-double-click-s1739.html
+Fichiers (1) : pave_tactile_double_clic_01.wav
+
+Pack    : BigSoundBank : « MacBook Pro trackpad, single click » (#1738)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/macbook-pro-trackpad-single-click-s1738.html
+Fichiers (1) : pave_tactile_clic_01.wav
+
+Pack    : BigSoundBank : « MacBook trackpad, simple click » (#1740)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/macbook-trackpad-simple-click-s1740.html
+Fichiers (1) : pave_tactile_clic_02.wav
+
+Pack    : BigSoundBank : « Megaphone, larsen #1 » (#3139)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/megaphone-larsen-1-s3139.html
+Fichiers (1) : larsen_megaphone_01.wav
+
+Pack    : BigSoundBank : « Megaphone, larsen #2 » (#3140)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/megaphone-larsen-2-s3140.html
+Fichiers (1) : larsen_megaphone_02.wav
+
+Pack    : BigSoundBank : « Metal Slinky » (#0633)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/metal-slinky-s0633.html
+Fichiers (2) : ressort_slinky_01.wav, ressort_slinky_02.wav
+
+Pack    : BigSoundBank : « Metallophone, "jeu des milles euros" #1 » (#3067)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/metallophone-jeu-des-milles-euros-1-s3067.html
+Fichiers (1) : jingle_metallophone_01.wav
+
+Pack    : BigSoundBank : « Microphone, switch #1 » (#2026)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/microphone-switch-1-s2026.html
+Fichiers (1) : interrupteur_micro_01.wav
+
+Pack    : BigSoundBank : « Microphone, switch #2 » (#2027)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/microphone-switch-2-s2027.html
+Fichiers (1) : interrupteur_micro_02.wav
+
+Pack    : BigSoundBank : « Microphone, switch #3 » (#2028)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/microphone-switch-3-s2028.html
+Fichiers (1) : interrupteur_micro_03.wav
+
+Pack    : BigSoundBank : « Microwave Bell » (#1631)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/microwave-bell-s1631.html
+Fichiers (1) : ding_micro_ondes_01.wav
+
+Pack    : BigSoundBank : « NAS, starting » (#1622)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/nas-starting-s1622.html
+Fichiers (2) : demarrage_serveur_nas_01.wav, serveur_nas_en_marche_01.wav
+
+Pack    : BigSoundBank : « National Alert Signal, Rémalard (61) » (#3257)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/national-alert-signal-remalard-61-s3257.html
+Fichiers (1) : sirene_alerte_nationale_01.wav
+
+Pack    : BigSoundBank : « National alert signal, end » (#3260)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/national-alert-signal-end-s3260.html
+Fichiers (1) : sirene_fin_alerte_01.wav
+
+Pack    : BigSoundBank : « National alert signal, test » (#3258)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/national-alert-signal-test-s3258.html
+Fichiers (1) : sirene_alerte_test_01.wav
+
+Pack    : BigSoundBank : « Operation (game) #1 » (#1682)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/operation-game-1-s1682.html
+Fichiers (1) : erreur_buzz_jeu_01.wav
+
+Pack    : BigSoundBank : « Operation (game) #2 » (#1683)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/operation-game-2-s1683.html
+Fichiers (1) : erreur_buzz_jeu_02.wav
+
+Pack    : BigSoundBank : « Operation (game) #5 » (#1686)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/operation-game-5-s1686.html
+Fichiers (1) : erreur_buzz_jeu_03.wav
+
+Pack    : BigSoundBank : « Pen click » (#0613)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/pen-click-s0613.html
+Fichiers (2) : stylo_clic_01.wav, stylo_clic_02.wav
+
+Pack    : BigSoundBank : « Piezo Alarm #1 » (#1592)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/piezo-alarm-1-s1592.html
+Fichiers (1) : alarme_piezo_01.wav
+
+Pack    : BigSoundBank : « Piezo alarm #2 » (#1593)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/piezo-alarm-2-s1593.html
+Fichiers (1) : alarme_piezo_02.wav
+
+Pack    : BigSoundBank : « Piezo alarm #3 » (#1996)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/piezo-alarm-3-s1996.html
+Fichiers (1) : alarme_piezo_03.wav
+
+Pack    : BigSoundBank : « Pneumatic cylinder, small #1 » (#1491)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/pneumatic-cylinder-small-1-s1491.html
+Fichiers (1) : verin_pneumatique_01.wav
+
+Pack    : BigSoundBank : « Pneumatic cylinder, small #2 » (#1492)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/pneumatic-cylinder-small-2-s1492.html
+Fichiers (1) : verin_pneumatique_02.wav
+
+Pack    : BigSoundBank : « Pneumatic cylinder, small #3 » (#1493)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/pneumatic-cylinder-small-3-s1493.html
+Fichiers (1) : verin_pneumatique_03.wav
+
+Pack    : BigSoundBank : « Quick Keyboard » (#1734)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/quick-keyboard-s1734.html
+Fichiers (2) : clavier_rapide_03.wav, clavier_rapide_04.wav
+
+Pack    : BigSoundBank : « Quick Raspberry keyboard #1 » (#1724)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/quick-raspberry-keyboard-1-s1724.html
+Fichiers (1) : clavier_rapide_01.wav
+
+Pack    : BigSoundBank : « Quick iMac Keyboard » (#1731)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/quick-imac-keyboard-s1731.html
+Fichiers (1) : clavier_rapide_02.wav
+
+Pack    : BigSoundBank : « Radio Interference #1 » (#0310)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-interference-1-s0310.html
+Fichiers (1) : parasites_radio_01.wav
+
+Pack    : BigSoundBank : « Radio interference #1 » (#2510)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-interference-1-s2510.html
+Fichiers (1) : interference_hf_01.wav
+
+Pack    : BigSoundBank : « Radio interference #2 » (#0311)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-interference-2-s0311.html
+Fichiers (1) : parasites_radio_02.wav
+
+Pack    : BigSoundBank : « Radio interference #2 » (#2511)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-interference-2-s2511.html
+Fichiers (1) : interference_hf_02.wav
+
+Pack    : BigSoundBank : « Radio interference #3 » (#2512)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-interference-3-s2512.html
+Fichiers (1) : interference_hf_03.wav
+
+Pack    : BigSoundBank : « Radio interference #4 » (#2513)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-interference-4-s2513.html
+Fichiers (1) : interference_hf_04.wav
+
+Pack    : BigSoundBank : « Radio interference #5 » (#2514)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-interference-5-s2514.html
+Fichiers (1) : interference_hf_05.wav
+
+Pack    : BigSoundBank : « Radio interference #6 » (#2515)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-interference-6-s2515.html
+Fichiers (1) : interference_hf_06.wav
+
+Pack    : BigSoundBank : « Radio, Frequency Sweep #2 » (#2618)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-frequency-sweep-2-s2618.html
+Fichiers (1) : balayage_radio_02.wav
+
+Pack    : BigSoundBank : « Radio, frequency sweep #1 » (#2617)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-frequency-sweep-1-s2617.html
+Fichiers (1) : balayage_radio_01.wav
+
+Pack    : BigSoundBank : « Radio, frequency sweep #10 » (#2626)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-frequency-sweep-10-s2626.html
+Fichiers (1) : balayage_radio_10.wav
+
+Pack    : BigSoundBank : « Radio, frequency sweep #3 » (#2619)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-frequency-sweep-3-s2619.html
+Fichiers (1) : balayage_radio_03.wav
+
+Pack    : BigSoundBank : « Radio, frequency sweep #4 » (#2620)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-frequency-sweep-4-s2620.html
+Fichiers (1) : balayage_radio_04.wav
+
+Pack    : BigSoundBank : « Radio, frequency sweep #5 » (#2621)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-frequency-sweep-5-s2621.html
+Fichiers (1) : balayage_radio_05.wav
+
+Pack    : BigSoundBank : « Radio, frequency sweep #6 » (#2622)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-frequency-sweep-6-s2622.html
+Fichiers (1) : balayage_radio_06.wav
+
+Pack    : BigSoundBank : « Radio, frequency sweep #7 » (#2623)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-frequency-sweep-7-s2623.html
+Fichiers (1) : balayage_radio_07.wav
+
+Pack    : BigSoundBank : « Radio, frequency sweep #8 » (#2624)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-frequency-sweep-8-s2624.html
+Fichiers (1) : balayage_radio_08.wav
+
+Pack    : BigSoundBank : « Radio, frequency sweep #9 » (#2625)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/radio-frequency-sweep-9-s2625.html
+Fichiers (1) : balayage_radio_09.wav
+
+Pack    : BigSoundBank : « Raspberry Mouse, Single Click » (#1735)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/raspberry-mouse-single-click-s1735.html
+Fichiers (1) : souris_clic_02.wav
+
+Pack    : BigSoundBank : « Raspberry mouse, double click #1 » (#1736)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/raspberry-mouse-double-click-1-s1736.html
+Fichiers (1) : souris_double_clic_02.wav
+
+Pack    : BigSoundBank : « Raspberry mouse, double click #2 » (#1737)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/raspberry-mouse-double-click-2-s1737.html
+Fichiers (1) : souris_double_clic_03.wav
+
+Pack    : BigSoundBank : « Ratchet tensioner » (#1824)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/ratchet-tensioner-s1824.html
+Fichiers (2) : cliquet_01.wav, cliquet_02.wav
+
+Pack    : BigSoundBank : « Scanner, fast » (#1414)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/scanner-fast-s1414.html
+Fichiers (1) : scanner_rapide_01.wav
+
+Pack    : BigSoundBank : « Scanner, slow » (#1415)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/scanner-slow-s1415.html
+Fichiers (1) : scanner_lent_01.wav
+
+Pack    : BigSoundBank : « Servomotor 1, 180° #1 » (#2911)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-1-180-1-s2911.html
+Fichiers (1) : servo_gros_180deg_a.wav
+
+Pack    : BigSoundBank : « Servomotor 1, 20° #1 » (#2903)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-1-20-1-s2903.html
+Fichiers (1) : servo_gros_20deg_a.wav
+
+Pack    : BigSoundBank : « Servomotor 1, 45° #1 » (#2907)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-1-45-1-s2907.html
+Fichiers (1) : servo_gros_45deg_a.wav
+
+Pack    : BigSoundBank : « Servomotor 1, 90° #1 » (#2909)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-1-90-1-s2909.html
+Fichiers (1) : servo_gros_90deg_a.wav
+
+Pack    : BigSoundBank : « Servomotor 1, 90° #2 » (#2910)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-1-90-2-s2910.html
+Fichiers (1) : servo_gros_90deg_b.wav
+
+Pack    : BigSoundBank : « Servomotor 2, 180° #1 » (#2921)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-2-180-1-s2921.html
+Fichiers (1) : servo_gros2_180deg_a.wav
+
+Pack    : BigSoundBank : « Servomotor 2, 180° #2 » (#2922)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-2-180-2-s2922.html
+Fichiers (1) : servo_gros2_180deg_b.wav
+
+Pack    : BigSoundBank : « Servomotor 2, 20° #1 » (#2913)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-2-20-1-s2913.html
+Fichiers (1) : servo_gros2_20deg.wav
+
+Pack    : BigSoundBank : « Servomotor 2, 45° #1 » (#2917)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-2-45-1-s2917.html
+Fichiers (1) : servo_gros2_45deg.wav
+
+Pack    : BigSoundBank : « Servomotor 2, 90° #1 » (#2919)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-2-90-1-s2919.html
+Fichiers (1) : servo_gros2_90deg.wav
+
+Pack    : BigSoundBank : « Servomotor 3, 180° #1 » (#2931)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-3-180-1-s2931.html
+Fichiers (1) : servo_moyen_180deg_a.wav
+
+Pack    : BigSoundBank : « Servomotor 3, 180° #2 » (#2932)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-3-180-2-s2932.html
+Fichiers (1) : servo_moyen_180deg_b.wav
+
+Pack    : BigSoundBank : « Servomotor 3, 20° #1 » (#2923)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-3-20-1-s2923.html
+Fichiers (1) : servo_moyen_20deg.wav
+
+Pack    : BigSoundBank : « Servomotor 3, 45° #1 » (#2927)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-3-45-1-s2927.html
+Fichiers (1) : servo_moyen_45deg.wav
+
+Pack    : BigSoundBank : « Servomotor 3, 90° #1 » (#2929)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-3-90-1-s2929.html
+Fichiers (1) : servo_moyen_90deg.wav
+
+Pack    : BigSoundBank : « Servomotor 4, 180° #1 » (#2941)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-4-180-1-s2941.html
+Fichiers (1) : servo_petit_180deg_a.wav
+
+Pack    : BigSoundBank : « Servomotor 4, 180° #2 » (#2942)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-4-180-2-s2942.html
+Fichiers (1) : servo_petit_180deg_b.wav
+
+Pack    : BigSoundBank : « Servomotor 4, 20° #1 » (#2933)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-4-20-1-s2933.html
+Fichiers (1) : servo_petit_20deg.wav
+
+Pack    : BigSoundBank : « Servomotor 4, 45° #1 » (#2937)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-4-45-1-s2937.html
+Fichiers (1) : servo_petit_45deg.wav
+
+Pack    : BigSoundBank : « Servomotor 4, 90° #1 » (#2939)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/servomotor-4-90-1-s2939.html
+Fichiers (1) : servo_petit_90deg.wav
+
+Pack    : BigSoundBank : « Short welds » (#0952)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/short-welds-s0952.html
+Fichiers (4) : soudure_arc_01.wav, soudure_arc_02.wav, soudure_arc_03.wav, soudure_arc_04.wav
+
+Pack    : BigSoundBank : « Slow Keyboard » (#1733)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/slow-keyboard-s1733.html
+Fichiers (1) : clavier_lent_03.wav
+
+Pack    : BigSoundBank : « Slow MacBook Pro keyboard #1 » (#1728)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/slow-macbook-pro-keyboard-1-s1728.html
+Fichiers (1) : clavier_lent_02.wav
+
+Pack    : BigSoundBank : « Slow MacBook keyboard #1 » (#1726)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/slow-macbook-keyboard-1-s1726.html
+Fichiers (1) : clavier_lent_01.wav
+
+Pack    : BigSoundBank : « Slow wick 1 » (#1306)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/slow-wick-1--s1306.html
+Fichiers (1) : meche_qui_crepite_01.wav
+
+Pack    : BigSoundBank : « Smoke detector alarm #1 » (#0800)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/smoke-detector-alarm-s0800.html
+Fichiers (1) : detecteur_fumee_01.wav
+
+Pack    : BigSoundBank : « Sonor signal: headlights » (#0096)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/sonor-signal-headlights-s0096.html
+Fichiers (1) : bip_avertisseur_voiture_01.wav
+
+Pack    : BigSoundBank : « Sparkling Candle #1 » (#1278)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/sparkling-candle-1-s1278.html
+Fichiers (1) : cierge_magique_continu_01.wav
+
+Pack    : BigSoundBank : « Star Wars Blaster #1 » (#0614)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/star-wars-blaster-s0614.html
+Fichiers (8) : blaster_ressort_05.wav, blaster_ressort_06.wav, blaster_ressort_07.wav, blaster_ressort_08.wav, blaster_ressort_09.wav, blaster_ressort_10.wav, blaster_ressort_11.wav, blaster_ressort_12.wav
+
+Pack    : BigSoundBank : « Star Wars Blaster #2 » (#1758)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/star-wars-blaster-2-s1758.html
+Fichiers (1) : blaster_ressort_01.wav
+
+Pack    : BigSoundBank : « Star Wars Blaster #3 » (#1759)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/star-wars-blaster-3-s1759.html
+Fichiers (1) : blaster_ressort_02.wav
+
+Pack    : BigSoundBank : « Star Wars Blaster #4 » (#1760)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/star-wars-blaster-4-s1760.html
+Fichiers (1) : blaster_ressort_03.wav
+
+Pack    : BigSoundBank : « Star Wars Blaster #5 » (#1761)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/star-wars-blaster-5-s1761.html
+Fichiers (1) : blaster_ressort_04.wav
+
+Pack    : BigSoundBank : « Switch desk lamp » (#0036)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/switch-desk-lamp-s0036.html
+Fichiers (1) : interrupteur_lampe_01.wav
+
+Pack    : BigSoundBank : « Switch on a power strip » (#0027)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/switch-on-a-power-strip-s0027.html
+Fichiers (1) : interrupteur_multiprise_01.wav
+
+Pack    : BigSoundBank : « Typewriter, Bell #1 » (#2844)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/typewriter-bell-s2844.html
+Fichiers (1) : ding_machine_a_ecrire_01.wav
+
+Pack    : BigSoundBank : « Typewriter, bell #2 » (#2845)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/typewriter-bell-s2845.html
+Fichiers (1) : ding_machine_a_ecrire_02.wav
+
+Pack    : BigSoundBank : « Unscrewer #1 » (#1576)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/unscrewer-1-s1576.html
+Fichiers (1) : visseuse_03.wav
+
+Pack    : BigSoundBank : « Unscrewer #3 » (#1578)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/unscrewer-3-s1578.html
+Fichiers (1) : visseuse_04.wav
+
+Pack    : BigSoundBank : « Vehicle Siren » (#2731)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/vehicle-siren-s2731.html
+Fichiers (1) : sirene_pompiers_01.wav
+
+Pack    : BigSoundBank : « Walkie talkie: Conversation » (#0591)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/walkie-talkie-conversation-s0591.html
+Fichiers (1) : talkie_conversation_fond_01.wav
+
+Pack    : BigSoundBank : « Walkie talkie: Keypad tones » (#0590)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/walkie-talkie-keypad-tones-s0590.html
+Fichiers (4) : bip_touche_talkie_01.wav, bip_touche_talkie_02.wav, bip_touche_talkie_03.wav, bip_touche_talkie_04.wav
+
+Pack    : BigSoundBank : « Walkie talkie: Start » (#0589)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/walkie-talkie-start-s0589.html
+Fichiers (3) : talkie_allumage_01.wav, talkie_allumage_02.wav, talkie_allumage_03.wav
+
+Pack    : BigSoundBank : « Welding oxyacetylene » (#0932)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/welding-oxyacetylene-s0932.html
+Fichiers (3) : chalumeau_oxy_allumage_01.wav, chalumeau_oxy_continu_01.wav, chalumeau_oxy_arret_01.wav
+
+Pack    : OpenGameArt : « 51 UI sound effects (buttons, switches and clicks) »
+Auteur  : Kenney (www.kenney.nl)
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks
+Fichiers (12) : bouton_interface_01.wav, bouton_interface_02.wav, bouton_interface_03.wav, bouton_interface_04.wav, bouton_interface_05.wav, bouton_interface_06.wav, bouton_interface_07.wav, bouton_interface_08.wav, bouton_interface_09.wav, bouton_interface_10.wav, bouton_interface_11.wav, bouton_interface_12.wav
+
+Pack    : OpenGameArt : « Click »
+Auteur  : qubodup (Iwan Gabovitch), d’après pdsounds.org
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/click
+Fichiers (1) : clic_bouton_01.wav
+
+Pack    : OpenGameArt : « EM fields pack 1 »
+Auteur  : dklon
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/em-fields-pack-1
+Fichiers (7) : champ_electromagnetique_01.wav, champ_electromagnetique_02.wav, champ_electromagnetique_03.wav, champ_electromagnetique_04.wav, champ_electromagnetique_05.wav, champ_electromagnetique_06.wav, champ_electromagnetique_07.wav
+
+Pack    : OpenGameArt : « Glass bell sounds »
+Auteur  : Varkalandar (hjm)
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/glass-bell-sounds
+Fichiers (4) : cloche_verre_01.wav, cloche_verre_02.wav, cloche_verre_03.wav, cloche_verre_04.wav
+
+Pack    : OpenGameArt : « Jet Engine Takeoff »
+Auteur  : dklon
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/jet-engine-takeoff
+Fichiers (1) : reacteur_decollage_01.wav
+
+Pack    : OpenGameArt : « Kalimba two notes »
+Auteur  : railkill
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/kalimba-two-notes
+Fichiers (1) : kalimba_deux_notes_01.wav
+
+Pack    : OpenGameArt : « Machine shutting down »
+Auteur  : Cough-E
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/machine-shutting-down
+Fichiers (1) : extinction_machine_01.wav
+
+Pack    : OpenGameArt : « Mechanical keyboard sound »
+Auteur  : bluszcz
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/mechanical-keyboard-sound
+Fichiers (2) : clavier_mecanique_01.wav, clavier_mecanique_02.wav
+
+Pack    : OpenGameArt : « Metal footsteps on concrete »
+Auteur  : Thimras
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/metal-footsteps-on-concrete
+Fichiers (10) : pas_metal_beton_01.wav, pas_metal_beton_02.wav, pas_metal_beton_03.wav, pas_metal_beton_04.wav, pas_metal_beton_05.wav, pas_metal_beton_06.wav, pas_metal_beton_07.wav, pas_metal_beton_08.wav, pas_metal_beton_09.wav, pas_metal_beton_10.wav
+
+Pack    : OpenGameArt : « Middle mouse click »
+Auteur  : 1j01 (Isaiah Odhner)
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/middle-mouse-click
+Fichiers (2) : souris_molette_clic_01.wav, souris_molette_clic_02.wav
+
+Pack    : OpenGameArt : « Modern ringtone (chirptone) »
+Auteur  : Zane Little Music
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/modern-ringtone-chirptone
+Fichiers (1) : notif_gazouillis_01.wav
+
+Pack    : OpenGameArt : « Mystery sting (steel tongue drum) »
+Auteur  : railkill
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/mystery-sting
+Fichiers (1) : tambour_langue_acier_01.wav
+
+Pack    : OpenGameArt : « Radio noise 1 (Uniden SDS100) »
+Auteur  : Kresiek The Furry
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/radio-noise-1
+Fichiers (1) : bruit_radio_scanner_01.wav
+
+Pack    : OpenGameArt : « Robotic/mechanic step sounds »
+Auteur  : Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/robotic-mechanic-step-sounds
+Fichiers (10) : mecanisme_robot_01.wav, mecanisme_robot_02.wav, mecanisme_robot_03.wav, mecanisme_robot_04.wav, mecanisme_robot_05.wav, pas_robot_lourd_01.wav, pas_robot_lourd_02.wav, pas_robot_lourd_03.wav, pas_robot_lourd_04.wav, robot_ecrase_sol_01.wav
+
+Pack    : OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »
+Auteur  : OwlishMedia
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/sound-effects-pack
+Fichiers (5) : debranchement_prise_01.wav, debranchement_prise_02.wav, debranchement_prise_03.wav, debranchement_prise_04.wav, souris_clics_molette_01.wav
+
+Pack    : OpenGameArt : « Space Ship engine sounds (bourdonnement de micro-ondes enregistré, ralenti) »
+Auteur  : Reemax
+Licence : CC-BY 4.0
+URL     : https://opengameart.org/content/space-ship-engine-sounds
+Fichiers (3) : reacteur_vaisseau_grave_01.wav, reacteur_vaisseau_grave_02.wav, reacteur_vaisseau_grave_03.wav
+
+Pack    : OpenGameArt : « Stepper motor pack 1 (NEMA 17) »
+Auteur  : dklon
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/stepper-motor-pack-1
+Fichiers (3) : moteur_pas_a_pas_01.wav, moteur_pas_a_pas_02.wav, moteur_pas_a_pas_03.wav
+
+Pack    : OpenGameArt : « Toy car motor loop (carte graphique + disque dur) »
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/toy-car-motor-loop
+Fichiers (1) : moteur_carte_graphique_01.wav
+
+Pack    : OpenGameArt : « Typing sound effect »
+Auteur  : johndekale
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/typing-soundeffect
+Fichiers (1) : clavier_portable_01.wav
+
+Pack    : OpenGameArt : « UI sound effects (VCSL / VSCO 2 CE) »
+Auteur  : Robin Lamb (échantillons d’instruments réels VCSL et VSCO 2 CE)
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications
+Fichiers (8) : erreur_instrument_01.wav, erreur_instrument_02.wav, ding_instrument_01.wav, ding_instrument_grave_01.wav, carillon_instrument_01.wav, clic_instrument_01.wav, clic_instrument_02.wav, pop_instrument_01.wav
+
+Pack    : OpenGameArt : « underwater or space engine rumble (enregistrement de mer filtré) »
+Auteur  : gmason
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/underwater-or-space-engine-rumble
+Fichiers (2) : grondement_grave_continu_01.wav, grondement_grave_continu_02.wav
+
+Pack    : Soundimage.org — SFX Household
+Auteur  : Eric Matyas (www.soundimage.org)
+Licence : Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)
+URL     : https://soundimage.org/sfx-household/
+Fichiers (2) : interrupteur_lampe_02.wav, interrupteur_lampe_03.wav
+
+Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/
+           CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/
+           Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)

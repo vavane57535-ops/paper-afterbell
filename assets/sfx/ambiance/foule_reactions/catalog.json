@@ -1,0 +1,536 @@
+[
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_150_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : 150 personnes qui applaudissent (sans cris).",
+  "duree_s": 24.878,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/applause-150-people-s0019.html",
+  "pack": "BigSoundBank : « Applause: 150 People » (#0019)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -18.4,
+   "niveau95_db": -15.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0019",
+   "morceau": null,
+   "conditions": "Studio, Idealized"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_600_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : 600 personnes qui applaudissent (sans cris).",
+  "duree_s": 27.945,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/applause-600-people-s0021.html",
+  "pack": "BigSoundBank : « Applause: 600 People » (#0021)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -13.6,
+   "niveau95_db": -11.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0021",
+   "morceau": null,
+   "conditions": "Studio, Idealized"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_petit_groupe_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : 25-50 personnes qui applaudissent dehors.",
+  "duree_s": 8.998,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-about-25-50-people-1-s0812.html",
+  "pack": "BigSoundBank : « Applause about 25-50 people #1 » (#0812)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -31.4,
+   "niveau95_db": -26.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0812",
+   "morceau": null,
+   "conditions": "Outdoor, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_petit_groupe_02.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : 25-50 personnes qui applaudissent dehors.",
+  "duree_s": 9.813,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-about-25-50-people-3-s0814.html",
+  "pack": "BigSoundBank : « Applause Bbout 25-50 People #3 » (#0814)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -32.9,
+   "niveau95_db": -27.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0814",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_40_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : une quarantaine de personnes qui applaudissent.",
+  "duree_s": 20.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-from-40-people-1-s3517.html",
+  "pack": "BigSoundBank : « Applause from 40 People #1 » (#3517)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -35.4,
+   "niveau95_db": -28.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3517",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": "Indoor, Realistic, Zoom H4e"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_40_02.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : une quarantaine de personnes qui applaudissent.",
+  "duree_s": 21.76,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-from-40-people-4-s3520.html",
+  "pack": "BigSoundBank : « Applause from 40 People #4 » (#3520)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -39.6,
+   "niveau95_db": -31.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3520",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Zoom H4e"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_interieur_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : quelques personnes qui applaudissent dans une pièce.",
+  "duree_s": 19.115,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/applause-1-s1765.html",
+  "pack": "BigSoundBank : « Applause #1 » (#1765)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -29.0,
+   "niveau95_db": -19.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1765",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_bar_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : public de bar qui applaudit et crie après un morceau.",
+  "duree_s": 6.485,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-concert-bar-1-s2479.html",
+  "pack": "BigSoundBank : « Applause Concert Bar #1 » (#2479)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -17.3,
+   "niveau95_db": -12.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2479",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_bar_02.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : public de bar qui applaudit et siffle.",
+  "duree_s": 8.021,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-concert-bar-6-s2484.html",
+  "pack": "BigSoundBank : « Applause concert bar #6 » (#2484)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -21.2,
+   "niveau95_db": -15.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2484",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_ados_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : ados qui crient « ouais ! » et applaudissent.",
+  "duree_s": 4.183,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/shouts-and-applauses-of-teens-1-s0236.html",
+  "pack": "BigSoundBank : « Shouts and Applauses of Teens #1 » (#0236)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -19.3,
+   "niveau95_db": -13.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0236",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_ados_02.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : ados qui crient « ouais ! » et applaudissent.",
+  "duree_s": 5.48,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/shouts-and-applauses-of-teens-2-s0237.html",
+  "pack": "BigSoundBank : « Shouts and Applauses of Teens #2 » (#0237)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.0,
+   "niveau95_db": -15.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0237",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_foule_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : grosse foule qui acclame fort.",
+  "duree_s": 20.0,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-crowd-cheering-sounds",
+  "pack": "OpenGameArt : « Free Crowd Cheering Sounds »",
+  "auteur": "Gregor Quendel (www.gregorquendel.com)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -14.7,
+   "niveau95_db": -8.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:free-crowd-cheering-sounds",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_foule_02.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : foule qui acclame doucement.",
+  "duree_s": 20.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/free-crowd-cheering-sounds",
+  "pack": "OpenGameArt : « Free Crowd Cheering Sounds »",
+  "auteur": "Gregor Quendel (www.gregorquendel.com)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -18.3,
+   "niveau95_db": -12.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:free-crowd-cheering-sounds",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_foule_rythmees_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : foule qui scande en rythme.",
+  "duree_s": 18.0,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-crowd-cheering-sounds",
+  "pack": "OpenGameArt : « Free Crowd Cheering Sounds »",
+  "auteur": "Gregor Quendel (www.gregorquendel.com)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -17.5,
+   "niveau95_db": -11.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:free-crowd-cheering-sounds",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_foule_03.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : foule qui acclame puis bavarde.",
+  "duree_s": 20.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/free-crowd-cheering-sounds",
+  "pack": "OpenGameArt : « Free Crowd Cheering Sounds »",
+  "auteur": "Gregor Quendel (www.gregorquendel.com)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -16.7,
+   "niveau95_db": -11.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:free-crowd-cheering-sounds",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_grande_salle_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : applaudissements d’une foule dans une grande église (on est au milieu).",
+  "duree_s": 20.0,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/applause-in-a-large-hall-or-church",
+  "pack": "OpenGameArt : « Applause in a large hall or church »",
+  "auteur": "eXpl0it3r",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -26.2,
+   "niveau95_db": -23.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:applause-in-a-large-hall-or-church",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_hackathon_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : gens qui applaudissent à un hackathon : « bravo ! ».",
+  "duree_s": 4.009,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/well-done",
+  "pack": "OpenGameArt : « Well Done (applaudissements) »",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.7,
+   "niveau95_db": -25.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:well-done",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/foule_cris_manifestation_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : manifestants qui crient des slogans en français (inintelligibles).",
+  "duree_s": 17.82,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/manifestation-s0108.html",
+  "pack": "BigSoundBank : « Manifestation #1 » (#0108)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -17.0,
+   "niveau95_db": -13.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0108",
+   "morceau": null,
+   "conditions": "Outdoor"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/foule_cris_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : voix mélangées qui crient comme une foule en colère / une armée.",
+  "duree_s": 15.0,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/crowd-shoutingspeaking-ambience",
+  "pack": "OpenGameArt : « Crowd shouting/speaking ambience »",
+  "auteur": "StarNinjas",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -11.5,
+   "niveau95_db": -9.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:crowd-shoutingspeaking-ambience",
+   "morceau": [
+    0.0,
+    15.0
+   ],
+   "conditions": null
+  }
+ }
+]

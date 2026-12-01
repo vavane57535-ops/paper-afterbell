@@ -3,7 +3,7 @@ import math
 import numpy as np
 import cv2
 from . import gfx, fx, pixfx, backdrop, ui
-from .gfx import W, H, hexc
+from .gfx import W, H, hexc, glow
 from .camera import Cam
 from .sprites import sheet
 from .fx import FX
@@ -146,25 +146,109 @@ def actor_matrix(cam, fr, a):
     return cam.M @ np.array([[1, 0, a['x']], [0, -1, a['y']], [0, 0, 1.0]]) @ L
 
 
+def _col(c, default=(255, 255, 255)):
+    """'#rrggbb' ou (b, g, r) -> (b, g, r)"""
+    if c is None: return default
+    return hexc(c) if isinstance(c, str) else tuple(c)
+
+
+def sprite_mask(rgba, Mx, pad=0):
+    """masque alpha (uint8) du sprite à l'écran (matrice Mx : coordonnées de bord du sprite -> écran) -> (masque, x0, y0)"""
+    h, w = rgba.shape[:2]
+    cor = np.array([[0, 0, 1], [w, 0, 1], [w, h, 1], [0, h, 1]], np.float64).T
+    q = Mx @ cor
+    x0 = int(math.floor(q[0].min())) - pad - 2; y0 = int(math.floor(q[1].min())) - pad - 2
+    x1 = int(math.ceil(q[0].max())) + pad + 2; y1 = int(math.ceil(q[1].max())) + pad + 2
+    X0, Y0, X1, Y1 = max(x0, -pad - 2), max(y0, -pad - 2), min(x1, W + pad + 2), min(y1, H + pad + 2)
+    if X1 <= X0 or Y1 <= Y0 or (X1 - X0) * (Y1 - Y0) > 9e6: return None, 0, 0
+    Mi = np.array([[1, 0, -X0 - 0.5], [0, 1, -Y0 - 0.5], [0, 0, 1.0]]) @ Mx @ np.array([[1, 0, 0.5], [0, 1, 0.5], [0, 0, 1.0]])
+    m = cv2.warpAffine(np.ascontiguousarray(rgba[..., 3]), Mi[:2], (X1 - X0, Y1 - Y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    return m, X0, Y0
+
+
+def _halo(dst, fr, Mx, cam, rim):
+    """lueur douce AUTOUR du sprite (contour lumineux, partie floue), additive, côté lumière si rim['light']"""
+    amt = rim.get('halo', 0.35) * rim.get('amt', 1.0)
+    if amt <= 0.01: return
+    px = min(16.0, max(2.0, rim.get('halo_px', 0.9) * cam.z))
+    m, x0, y0 = sprite_mask(fr.rgba, Mx, pad=int(px * 3))
+    if m is None: return
+    lt = rim.get('light')
+    if lt is not None:            # décaler le halo vers la lumière : il dépasse surtout de ce côté
+        L = math.hypot(lt[0], lt[1]) + 1e-9
+        ox, oy = lt[0] / L * px * 0.8, -lt[1] / L * px * 0.8
+        m = cv2.warpAffine(m, np.array([[1, 0, ox], [0, 1, oy]], np.float64), (m.shape[1], m.shape[0]))
+    m = cv2.GaussianBlur(m, (0, 0), px)
+    gfx.add_mask(dst, m, _col(rim.get('halo_color') or rim.get('color'), (255, 230, 205)), x0, y0, amt)
+
+
+def _light_points(dst, cam, sh, fr, Mx, gk, faces, air, a):
+    """lueur du NOYAU (ancrée au torse, image par image) et des YEUX"""
+    def scr(dx, dy):     # (unités monde relatives à l'ancre, repère de l'image) -> écran
+        px = fr.ax + dx / sh.scale; py = fr.ay - dy / sh.scale
+        return Mx[0, 0] * px + Mx[0, 1] * py + Mx[0, 2], Mx[1, 0] * px + Mx[1, 1] * py + Mx[1, 2]
+    zk = math.sqrt(abs(Mx[0, 0] * Mx[1, 1] - Mx[0, 1] * Mx[1, 0]))          # px écran par px de planche
+    co = a.get('core')
+    if co:
+        amt = co.get('amt', 1.0)
+        dx, dy = sh.core_point(gk, faces, air)
+        x, y = scr(dx, dy)
+        R = co.get('r', 4.0) * zk
+        c = _col(co.get('color'), hexc('#ff2a1a'))
+        hot = _col(co.get('hot'), hexc('#ffe0d0'))
+        if co.get('spill', 0.35) > 0:   # la lumière déborde un peu sur les plaques du torse (masquée par le sprite)
+            m, x0, y0 = sprite_mask(fr.rgba, Mx)
+            if m is not None:
+                yy, xx = np.ogrid[y0:y0 + m.shape[0], x0:x0 + m.shape[1]]
+                fall = np.clip(1 - np.hypot(xx - x, yy - y) / (R * 2.6), 0, 1) ** 2.2
+                gfx.add_mask(dst, (m * fall).astype(np.uint8), c, x0, y0, co.get('spill', 0.35) * amt)
+        glow(dst, x, y, R * 3.6, color=c, gain=0.5 * amt)
+        glow(dst, x, y, R * 1.6, color=c, gain=0.9 * amt, p=1.5)
+        glow(dst, x, y, R * 0.7, color=hot, gain=1.0 * amt, p=1.2)
+    ey = a.get('eyes')
+    if ey:
+        amt = ey.get('amt', 1.0)
+        c = _col(ey.get('color'), hexc('#ff2a1a'))
+        R = ey.get('r', 1.6) * zk
+        for (dx, dy) in sh.eye_points(gk, faces, air):
+            x, y = scr(dx, dy)
+            glow(dst, x, y, R * 4.0, color=c, gain=0.6 * amt)
+            glow(dst, x, y, R * 1.3, color=(200, 220, 255), gain=0.9 * amt, p=1.3)
+            if ey.get('streak', 0) > 0:
+                glow(dst, x, y, R * 14 * ey['streak'], R * 0.5, color=c, gain=0.8 * amt, p=1.5)
+
+
 def draw_actor(dst, cam, a, force_sil=None):
     sh = sheet(a['sheet'])
     skin = a.get('skin')
+    rim = a.get('rim') if force_sil is None else None
     fr = sh.frame_skin(a['gk'], a.get('faces'), a.get('air', False), skin)
+    face = a.get('face', 1)
+    if rim and rim.get('amt', 1.0) > 0.01:
+        lt = rim.get('light')
+        li = None if lt is None else (round(lt[0] * face, 2), round(-lt[1], 2))     # lumière dans le repère de l'image
+        col = _col(rim.get('color'), (255, 230, 205))
+        fr = sh.frame_rim(a['gk'], a.get('faces'), a.get('air', False), skin, ((col[2], col[1], col[0]), rim.get('amt', 0.85), int(rim.get('width', 1)), li))
     if sh.scale != 1.0:
         a = dict(a); a['sx'] = a.get('sx', 1.0) * sh.scale; a['sy'] = a.get('sy', 1.0) * sh.scale
     sil = force_sil if force_sil is not None else a.get('sil')
     for g in a.get('ghosts', ()):
         gfr = sh.frame_skin(g['gk'], g.get('faces'), g.get('air', False), skin)
+        if sh.scale != 1.0:
+            g = dict(g); g['sx'] = g.get('sx', 1.0) * sh.scale; g['sy'] = g.get('sy', 1.0) * sh.scale
         pm = gfx.tint_sprite(gfr.rgba, alpha=g['alpha'], sil=sil if force_sil is not None else g.get('sil'), white=g.get('white', 0.0), mul=g.get('mul'))
         gfx.warp_pm(dst, pm, actor_matrix(cam, gfr, g))
     pm = gfx.tint_sprite(fr.rgba, alpha=a.get('alpha', 1.0), white=a.get('white', 0.0), mul=a.get('mul'), sil=sil, add=a.get('add'))
     b = a.get('blur')
     Mx = actor_matrix(cam, fr, a)
+    if rim and rim.get('amt', 1.0) > 0.01: _halo(dst, fr, Mx, cam, rim)
     if a.get('outline') and force_sil is None and (b is None or math.hypot(*b) < 2.5):
         ol = gfx.tint_sprite(fr.rgba, alpha=a.get('alpha', 1.0) * a['outline'], sil=(14, 8, 18))
         for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
             gfx.warp_pm(dst, ol, Mx @ np.array([[1, 0, ox], [0, 1, oy], [0, 0, 1.0]]))
     gfx.warp_pm(dst, pm, Mx, blur=b)
+    if force_sil is None and (a.get('core') or a.get('eyes')):
+        _light_points(dst, cam, sh, fr, Mx, a['gk'], a.get('faces'), a.get('air', False), a)
 
 
 def draw_shadow(dst, cam, a, floor_y=0.0):
@@ -278,6 +362,10 @@ def render_view(dl, view=None):
         cv2.addWeighted(frame, 1 - dim, np.full_like(frame, tint), dim, 0, dst=frame)
     fxs = dl.get('fx', ())
     acts = dl.get('actors', ())
+    only = view.get('only') if view else None
+    if only is not None:          # case d'écran partagé : seulement ses persos et les effets qui leur sont attachés
+        acts = [a for a in acts if a.get('name') in only]
+        fxs = [e for e in fxs if len(e) < 7 or e[6] is None or e[6] in only]
     if kind == 'world' and not imp:
         for a in acts: draw_shadow(frame, cam, a)
     if not imp:
@@ -297,21 +385,174 @@ def render_view(dl, view=None):
     return frame, cam
 
 
-def render_frame(dl):
+_FROZEN = {}
+
+
+def _compose_split(dl):
+    """écran partagé : chaque case rendue avec sa propre caméra (déjà recentrée sur la case), puis le trait noir"""
+    frame = np.zeros((H, W, 3), np.uint8)
+    cam = None
+    whites = dl.get('split_white', ())
+    for k, sp_ in enumerate(dl['split']):
+        ct, poly = sp_[0], sp_[1]
+        only = sp_[2] if len(sp_) > 2 else None
+        if k in whites:
+            img = np.full((H, W, 3), 255, np.uint8); c = Cam(*ct)
+        else:
+            img, c = render_view(dl, view={'cam': ct, 'only': only})
+        if cam is None: cam = c
+        m, x0, y0 = gfx.poly_mask(np.array(poly, np.float32), pad=1)
+        if m is None: continue
+        x1, y1 = max(0, x0), max(0, y0); x2, y2 = min(W, x0 + m.shape[1]), min(H, y0 + m.shape[0])
+        mm = m[y1 - y0:y2 - y0, x1 - x0:x2 - x0].astype(np.float32)[..., None] / 255.0
+        frame[y1:y2, x1:x2] = (img[y1:y2, x1:x2] * mm + frame[y1:y2, x1:x2] * (1 - mm)).astype(np.uint8)
+    sl = dl.get('split_line')
+    if sl:       # v2 : seulement le trait entre les deux cases (rien sur les bords de l'écran)
+        xt, xb, wd = sl
+        gfx.line_mask_draw(frame, [np.array([(xt, -20), (xb, H + 20)], np.float32)], (0, 0, 0), width=wd, alpha=1.0, additive=False)
+    else:        # ancienne API (D.split = [(caméra, polygone)]) : bords des polygones, sauf ceux qui longent l'écran
+        segs = []
+        for sp_ in dl['split']:
+            poly = sp_[1]
+            for i in range(len(poly)):
+                (ax, ay), (bx, by) = poly[i], poly[(i + 1) % len(poly)]
+                on_border = (ax == bx and ax in (0, W)) or (ay == by and ay in (0, H))
+                if not on_border: segs.append(np.array([(ax, ay), (bx, by)], np.float32))
+        if segs: gfx.line_mask_draw(frame, segs, (0, 0, 0), width=14, alpha=1.0, additive=False)
+    return frame, cam
+
+
+def glitch(dst, f, g):
+    """image qui saute : bandes horizontales décalées, couches RVB séparées, saut vertical. g: amt, jump, rgb, seed"""
+    amt = g.get('amt', 1.0)
+    r = gfx.rng(g.get('seed', f))
+    src = dst.copy()
+    if g.get('jump', True):
+        dy = int((r.random() - 0.5) * 2 * H * 0.045 * amt)
+        if dy: src = np.roll(src, dy, axis=0)
+    out = src.copy()
+    y = 0
+    while y < H:
+        hgt = int(8 + r.random() * 90)
+        if r.random() < 0.55 * amt:
+            dx = int((r.random() - 0.5) * 2 * W * 0.06 * amt)
+            out[y:y + hgt] = np.roll(src[y:y + hgt], dx, axis=1)
+        y += hgt
+    if g.get('rgb', True):
+        px = int(6 + 14 * amt * r.random())
+        b, gg, rr = cv2.split(out)
+        rr = np.roll(rr, px, axis=1); b = np.roll(b, -px, axis=1)
+        out = cv2.merge([b, gg, rr])
+    dst[:] = out
+
+
+def _crack(dst, c):
+    """fissures blanches sur le trait de l'écran partagé (juste avant qu'il se brise)"""
+    xt, xb, wd = c['line']
+    ax, ay = c['at']
+    u = (c['age'] + 1) / max(1, c['n'])
+    r = gfx.rng(c['seed'])
+    dxl, dyl = (xb - xt) / H, 1.0
+    L = math.hypot(dxl, dyl); dxl, dyl = dxl / L, dyl / L
+    polys = []
+    for sgn_ in (-1, 1):                    # le long du trait, vers le haut et vers le bas
+        pts = [(ax, ay)]; x, y = ax, ay
+        n = int(6 + 14 * u)
+        for i in range(n):
+            st = 40 + 30 * r.random()
+            x += sgn_ * dxl * st + (r.random() - 0.5) * 26; y += sgn_ * dyl * st
+            pts.append((x, y))
+        polys.append(np.array(pts, np.float32))
+    for i in range(7):                       # branches de part et d'autre
+        a = r.random() * 2 * math.pi
+        pts = [(ax, ay)]; x, y = ax, ay
+        for k in range(int(2 + 5 * u)):
+            a += (r.random() - 0.5) * 0.8
+            st = 22 + 26 * r.random()
+            x += math.cos(a) * st; y += math.sin(a) * st
+            pts.append((x, y))
+        polys.append(np.array(pts, np.float32))
+    gfx.line_mask_draw(dst, polys, (255, 240, 225), width=7, alpha=0.5, blur=3.0)
+    gfx.line_mask_draw(dst, polys, (255, 255, 255), width=2.5, alpha=1.0)
+    glow(dst, ax, ay, 90 + 80 * u, color=(255, 240, 230), gain=0.7)
+
+
+def _shards(c):
+    """triangles (éclats) dans une bande autour du trait, plus serrés près du point d'impact (graine fixe)"""
+    xt, xb, wd = c['line']
+    ax, ay = c['at']
+    r = gfx.rng(c['seed'] + 7)
+    band = c['band']
+    def line_x(y): return xt + (xb - xt) * y / H
+    pts = []
+    for i in range(c['n']):
+        y = ay + (r.random() - 0.5) * 2 * H * (0.25 + 0.75 * r.random()) if i % 3 else ay + (r.random() - 0.5) * H * 0.35
+        y = min(H + 40, max(-40, y))
+        x = line_x(y) + (r.random() - 0.5) * band
+        pts.append((x, y))
+    for y in np.linspace(-60, H + 60, 9):          # bords de la bande
+        for sg in (-1, 1): pts.append((line_x(y) + sg * band * 0.5, y))
+    sub = cv2.Subdiv2D((-400, -400, W + 800, H + 800))
+    for q in pts: sub.insert((float(q[0]), float(q[1])))
+    tris = []
+    for t in sub.getTriangleList():
+        tri = np.array(t, np.float32).reshape(3, 2)
+        cx, cy = tri.mean(0)
+        if abs(cx - line_x(cy)) > band * 0.5 or cy < -80 or cy > H + 80: continue
+        if np.abs(tri[:, 0] - line_x(cy)).max() > band * 0.9: continue
+        tris.append(tri)
+    return tris
+
+
+def _shatter(dst, c):
+    """éclats de la vitre (image figée de l'écran partagé) qui volent au-dessus du plan qui suit"""
+    fz = _FROZEN.get(c['fkey'])
+    if fz is None:
+        if len(_FROZEN) > 4: _FROZEN.clear()
+        fz = _FROZEN[c['fkey']] = render_frame(c['frozen'], with_ui=False)
+    age, dur = c['age'], c['dur']
+    ax, ay = c['at']
+    r = gfx.rng(c['seed'] + 11)
+    pw = c['power']
+    t = age + 1
+    for tri in _shards(c):
+        cx, cy = tri.mean(0)
+        dx, dy = cx - ax, cy - ay
+        d = math.hypot(dx, dy) + 1e-6
+        side = 1 if cx > (c['line'][0] + c['line'][1]) / 2 + (c['line'][1] - c['line'][0]) * (cy / H - 0.5) else -1
+        sp = pw * (9 + 16 * r.random()) * (1.6 - min(1.0, d / 500))
+        vx = dx / d * sp * 0.6 + side * pw * (6 + 10 * r.random())
+        vy = dy / d * sp * 0.6 - pw * (4 + 8 * r.random())
+        om = (r.random() - 0.5) * 0.22
+        ds = (r.random() - 0.35) * 0.05                       # certains éclats viennent vers la caméra (grossissent)
+        g = 1.3
+        ox, oy = vx * t, vy * t + 0.5 * g * t * t
+        th = om * t; s = max(0.2, 1 + ds * t)
+        cs, sn = math.cos(th) * s, math.sin(th) * s
+        A = np.array([[cs, -sn, cx + ox - (cs * cx - sn * cy)], [sn, cs, cy + oy - (sn * cx + cs * cy)]], np.float64)
+        q = (A[:, :2] @ tri.T).T + A[:, 2]
+        x0, y0 = int(math.floor(q[:, 0].min())) - 2, int(math.floor(q[:, 1].min())) - 2
+        x1, y1 = int(math.ceil(q[:, 0].max())) + 3, int(math.ceil(q[:, 1].max())) + 3
+        cl = gfx.clip_roi(x0, y0, x1 - x0, y1 - y0)
+        if cl is None: continue
+        X0, Y0, X1, Y1 = cl
+        A2 = A.copy(); A2[0, 2] -= X0; A2[1, 2] -= Y0
+        piece = cv2.warpAffine(fz, A2, (X1 - X0, Y1 - Y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        piece = cv2.convertScaleAbs(piece, alpha=1.08, beta=10)          # le verre accroche la lumière
+        m = np.zeros((Y1 - Y0, X1 - X0), np.uint8)
+        cv2.fillPoly(m, [np.round((q - [X0, Y0]) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+        fade = 1.0 if age < dur * 0.6 else max(0.0, (dur - age) / (dur * 0.4))
+        a = (m.astype(np.float32) / 255.0 * fade)[..., None]
+        roi = dst[Y0:Y1, X0:X1]
+        roi[:] = (piece * a + roi * (1 - a)).astype(np.uint8)
+        gfx.line_mask_draw(dst, [np.vstack([q, q[:1]])], (255, 255, 255), width=1.6, alpha=0.5 * fade, additive=True)
+    if age < 4:
+        glow(dst, ax, ay, 260 * (1 + age * 0.4), color=(255, 245, 235), gain=0.9 * (1 - age / 4))
+
+
+def render_frame(dl, with_ui=True):
     if dl.get('split'):
-        frame = np.zeros((H, W, 3), np.uint8)
-        cam = None
-        for (ct, poly) in dl['split']:
-            img, c = render_view(dl, view={'cam': ct})
-            if cam is None: cam = c
-            m, x0, y0 = gfx.poly_mask(np.array(poly, np.float32), pad=1)
-            if m is None: continue
-            x1, y1 = max(0, x0), max(0, y0); x2, y2 = min(W, x0 + m.shape[1]), min(H, y0 + m.shape[0])
-            mm = m[y1 - y0:y2 - y0, x1 - x0:x2 - x0].astype(np.float32)[..., None] / 255.0
-            frame[y1:y2, x1:x2] = (img[y1:y2, x1:x2] * mm + frame[y1:y2, x1:x2] * (1 - mm)).astype(np.uint8)
-        for (ct, poly) in dl['split']:
-            p = np.array(poly + [poly[0]], np.float32)
-            gfx.line_mask_draw(frame, [p], (0, 0, 0), width=14, alpha=1.0, additive=False)
+        frame, cam = _compose_split(dl)
     else:
         frame, cam = render_view(dl)
     post = dl.get('post', {})
@@ -326,15 +567,23 @@ def render_frame(dl):
         zb = post.get('zoomblur')
         if zb: zoom_blur(frame, zb[0], zb[1], zb[2])
         if post.get('chroma'): chroma(frame, int(post['chroma']))
-        if post.get('hud'): ui.hud(frame, dl['f'], post['hud'], cam)
+        hd = post.get('hud')
+        if hd:
+            if hd.get('v', 1) >= 2: ui.scanner(frame, dl['f'], hd, cam)
+            else: ui.hud(frame, dl['f'], hd, cam)
         vg = post.get('vignette', 0.3)
-        if vg: vignette(frame, vg)
+        if vg and not (hd and hd.get('v', 1) >= 2 and hd.get('tint', 1.0) > 0.5): vignette(frame, vg)
         for e in dl.get('fx', ()):
             if e[5] == 'top': FX[e[0]](frame, cam, e[1], e[2], e[3], e[4])
+    if dl.get('crack'): _crack(frame, dl['crack'])
+    if dl.get('shatter'): _shatter(frame, dl['shatter'])
+    if post.get('glitch'): glitch(frame, dl['f'], post['glitch'])
     letterbox(frame, post.get('letterbox', 0.0))
-    ui.CTX['letterbox'] = post.get('letterbox', 0.0)
-    for u in dl.get('ui', ()):
-        ui.draw(frame, dl['f'], u)
+    if with_ui:
+        ui.CTX['letterbox'] = post.get('letterbox', 0.0)
+        ui.CTX['members'] = any(u[0] == 'members' for u in dl.get('ui', ()))      # le compteur réserve le haut droit
+        for u in dl.get('ui', ()):
+            ui.draw(frame, dl['f'], u)
     fade = post.get('fade')
     if fade and fade[1] > 0.003:
         cv2.addWeighted(frame, 1 - fade[1], np.full_like(frame, hexc(fade[0])), fade[1], 0, dst=frame)

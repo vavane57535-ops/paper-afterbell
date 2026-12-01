@@ -1,0 +1,256 @@
+[
+ {
+  "fichier": "tech/radio/parasites_radio_01.wav",
+  "categorie": "tech/radio",
+  "tags": [
+   "radio",
+   "parasites",
+   "craquement",
+   "souffle",
+   "transmission"
+  ],
+  "description": "Parasites de radio (passage d’un canal à l’autre) : craquements et souffle. Transmission brouillée.",
+  "duree_s": 7.996,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/radio-interference-1-s0310.html",
+  "pack": "BigSoundBank : « Radio Interference #1 » (#0310)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.0,
+   "niveau95_db": -13.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0310",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/radio/parasites_radio_02.wav",
+  "categorie": "tech/radio",
+  "tags": [
+   "radio",
+   "parasites",
+   "craquement",
+   "souffle",
+   "transmission"
+  ],
+  "description": "Parasites de radio (passage d’un canal à l’autre) : craquements et souffle. Transmission brouillée.",
+  "duree_s": 5.806,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/radio-interference-2-s0311.html",
+  "pack": "BigSoundBank : « Radio interference #2 » (#0311)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.0,
+   "niveau95_db": -13.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0311",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/radio/parasites_radio_03.wav",
+  "categorie": "tech/radio",
+  "tags": [
+   "radio",
+   "parasites",
+   "craquement",
+   "souffle",
+   "transmission"
+  ],
+  "description": "Parasites de radio (passage d’un canal à l’autre) : craquements et souffle. Transmission brouillée.",
+  "duree_s": 4.37,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/crackling-radio-1-s0312.html",
+  "pack": "BigSoundBank : « Crackling Radio #1 » (#0312)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.4,
+   "niveau95_db": -14.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0312",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/radio/parasites_radio_04.wav",
+  "categorie": "tech/radio",
+  "tags": [
+   "radio",
+   "parasites",
+   "craquement",
+   "souffle",
+   "transmission"
+  ],
+  "description": "Parasites de radio (passage d’un canal à l’autre) : craquements et souffle. Transmission brouillée.",
+  "duree_s": 3.798,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/crackling-radio-2-s0313.html",
+  "pack": "BigSoundBank : « Crackling Radio #2 » (#0313)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.1,
+   "niveau95_db": -13.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0313",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/radio/bruit_radio_scanner_01.wav",
+  "categorie": "tech/radio",
+  "tags": [
+   "radio",
+   "parasites",
+   "souffle",
+   "neige_tele_substitut",
+   "boucle"
+  ],
+  "description": "Vrai bruit de radio capté sur un scanner Uniden SDS100 : souffle grésillant avec craquements (son étroit, « téléphone »). Peut remplacer une neige de télé lointaine.",
+  "duree_s": 20.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/radio-noise-1",
+  "pack": "OpenGameArt : « Radio noise 1 (Uniden SDS100) »",
+  "auteur": "Kresiek The Furry",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.3,
+   "niveau95_db": -21.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:radio-noise-1",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/radio/talkie_allumage_01.wav",
+  "categorie": "tech/radio",
+  "tags": [
+   "radio",
+   "talkie",
+   "allumage",
+   "bip"
+  ],
+  "description": "Talkie-walkie Midland qu’on allume : petit bip + souffle bref.",
+  "duree_s": 0.561,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/walkie-talkie-start-s0589.html",
+  "pack": "BigSoundBank : « Walkie talkie: Start » (#0589)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -23.1,
+   "niveau95_db": -20.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0589",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/radio/talkie_allumage_02.wav",
+  "categorie": "tech/radio",
+  "tags": [
+   "radio",
+   "talkie",
+   "allumage",
+   "bip"
+  ],
+  "description": "Talkie-walkie Midland qu’on allume : petit bip + souffle bref.",
+  "duree_s": 0.495,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/walkie-talkie-start-s0589.html",
+  "pack": "BigSoundBank : « Walkie talkie: Start » (#0589)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.4,
+   "niveau95_db": -19.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0589",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/radio/talkie_allumage_03.wav",
+  "categorie": "tech/radio",
+  "tags": [
+   "radio",
+   "talkie",
+   "allumage",
+   "bip"
+  ],
+  "description": "Talkie-walkie Midland qu’on allume : petit bip + souffle bref.",
+  "duree_s": 0.49,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/walkie-talkie-start-s0589.html",
+  "pack": "BigSoundBank : « Walkie talkie: Start » (#0589)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.2,
+   "niveau95_db": -19.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0589",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/radio/talkie_conversation_fond_01.wav",
+  "categorie": "tech/radio",
+  "tags": [
+   "radio",
+   "talkie",
+   "transmission",
+   "voix_lointaine"
+  ],
+  "description": "Fond de conversation sur talkie-walkie : souffle, déclics et voix lointaines inintelligibles (10 s).",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/walkie-talkie-conversation-s0591.html",
+  "pack": "BigSoundBank : « Walkie talkie: Conversation » (#0591)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -36.4,
+   "niveau95_db": -38.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0591",
+   "morceau": [
+    0.0,
+    10.0
+   ],
+   "conditions": "Studio"
+  }
+ }
+]

@@ -1,0 +1,574 @@
+[
+ {
+  "fichier": "ambiance/portes/porte_ouverture_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement parisien qui s’ouvre (grincement).",
+  "duree_s": 4.47,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apartment-door-opening-1-s1702.html",
+  "pack": "BigSoundBank : « Apartment Door, Opening #1 » (#1702)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.4,
+   "niveau95_db": -24.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1702",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_ouverture_02.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui s’ouvre.",
+  "duree_s": 3.855,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apartment-door-opening-2-s1703.html",
+  "pack": "BigSoundBank : « Apartment Door, Opening #2 » (#1703)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -34.2,
+   "niveau95_db": -29.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1703",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_ouverture_03.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui s’ouvre.",
+  "duree_s": 1.76,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apartment-door-opening-3-s2418.html",
+  "pack": "BigSoundBank : « Apartment door, opening #3 » (#2418)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -36.4,
+   "niveau95_db": -27.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2418",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_ouverture_04.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui s’ouvre.",
+  "duree_s": 2.084,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apartment-door-opening-4-s2419.html",
+  "pack": "BigSoundBank : « Apartment door, opening #4 » (#2419)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -35.5,
+   "niveau95_db": -29.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2419",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_fermeture_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui se ferme.",
+  "duree_s": 2.897,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/apartment-door-closing-1-s1704.html",
+  "pack": "BigSoundBank : « Apartment Door, Closing #1 » (#1704)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -29.4,
+   "niveau95_db": -22.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1704",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_fermeture_02.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui se ferme.",
+  "duree_s": 3.779,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/apartment-door-closing-2-s1705.html",
+  "pack": "BigSoundBank : « Apartment door, closing #2 » (#1705)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -33.4,
+   "niveau95_db": -32.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1705",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_fermeture_03.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui se ferme.",
+  "duree_s": 2.813,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/apartment-door-closing-1-s2421.html",
+  "pack": "BigSoundBank : « Apartment door, closing #1 » (#2421)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.8,
+   "niveau95_db": -20.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2421",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_fermeture_04.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui se ferme.",
+  "duree_s": 1.913,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/apartment-door-closing-2-s2422.html",
+  "pack": "BigSoundBank : « Apartment door, closing #2 » (#2422)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.5,
+   "niveau95_db": -24.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2422",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_claquement_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui claque.",
+  "duree_s": 4.28,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/door-slamming-s0103.html",
+  "pack": "BigSoundBank : « Door Slamming #1 » (#0103)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -26.5,
+   "niveau95_db": -21.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0103",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_claquement_02.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui claque.",
+  "duree_s": 3.436,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/door-slamming-2-s0223.html",
+  "pack": "BigSoundBank : « Door Slamming #2 » (#0223)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.5,
+   "niveau95_db": -10.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0223",
+   "morceau": null,
+   "conditions": "Studio (1 Rode NT5)"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_claquement_03.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte intérieure qui claque avec un courant d’air.",
+  "duree_s": 0.453,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/door-slamming-3-s1339.html",
+  "pack": "BigSoundBank : « Door Slamming #3 » (#1339)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.8,
+   "niveau95_db": -12.8,
+   "paliers_ecretage_source": 2,
+   "cle_source": "bsb:1339",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_claquement_04.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte intérieure qui claque avec un courant d’air.",
+  "duree_s": 0.488,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/door-slamming-4-s1501.html",
+  "pack": "BigSoundBank : « Door Slamming #4 » (#1501)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.0,
+   "niveau95_db": -9.3,
+   "paliers_ecretage_source": 3,
+   "cle_source": "bsb:1501",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_grincement_ouverture_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui grince en s’ouvrant.",
+  "duree_s": 2.904,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/creaking-door-2-s3205.html",
+  "pack": "BigSoundBank : « Creaking Door #2 » (#3205)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.0,
+   "niveau95_db": -17.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3205",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_grincement_fermeture_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui grince en se fermant.",
+  "duree_s": 4.604,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/creaking-door-3-s3206.html",
+  "pack": "BigSoundBank : « Creaking door #3 » (#3206)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.4,
+   "niveau95_db": -17.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3206",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_grincement_fermeture_02.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui grince en se fermant.",
+  "duree_s": 5.958,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/creaking-door-4-s3207.html",
+  "pack": "BigSoundBank : « Creaking Door #4 » (#3207)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.7,
+   "niveau95_db": -17.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3207",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_grincement_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui grince.",
+  "duree_s": 1.209,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/creaking-door-s0302.html",
+  "pack": "BigSoundBank : « Creaking Door #1 » (#0302)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.9,
+   "niveau95_db": -21.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0302",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_frapper_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : on frappe à une porte légère : toc (x5) puis toc-toc-toc.",
+  "duree_s": 3.908,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/door-s0015.html",
+  "pack": "BigSoundBank : « Door » (#0015)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.7,
+   "niveau95_db": -23.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0015",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_verrou_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : verrou de salle de bain : on ferme, on ouvre, on ferme.",
+  "duree_s": 3.6,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/locking-s0047.html",
+  "pack": "BigSoundBank : « Locking » (#0047)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.4,
+   "niveau95_db": -24.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0047",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_serrure_cle_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : clé qui ferme une porte intérieure légère.",
+  "duree_s": 2.354,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/interior-door-lock-s0037.html",
+  "pack": "BigSoundBank : « Interior door lock » (#0037)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.1,
+   "niveau95_db": -18.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0037",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_interieure_fermeture_si_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte intérieure qui se ferme (Soundimage).",
+  "duree_s": 0.465,
+  "intensite": "moyenne",
+  "source": "https://soundimage.org/sfx-household/",
+  "pack": "Soundimage.org — SFX Household",
+  "auteur": "Eric Matyas (www.soundimage.org)",
+  "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.2,
+   "niveau95_db": -7.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "si:household",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_verrou_si_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte intérieure qu’on verrouille (Soundimage).",
+  "duree_s": 1.877,
+  "intensite": "faible",
+  "source": "https://soundimage.org/sfx-household/",
+  "pack": "Soundimage.org — SFX Household",
+  "auteur": "Eric Matyas (www.soundimage.org)",
+  "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.7,
+   "niveau95_db": -15.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "si:household",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_deverrouillage_si_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte intérieure qu’on déverrouille (Soundimage).",
+  "duree_s": 0.847,
+  "intensite": "faible",
+  "source": "https://soundimage.org/sfx-household/",
+  "pack": "Soundimage.org — SFX Household",
+  "auteur": "Eric Matyas (www.soundimage.org)",
+  "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -23.0,
+   "niveau95_db": -16.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "si:household",
+   "morceau": null,
+   "conditions": null
+  }
+ }
+]

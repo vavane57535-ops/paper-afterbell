@@ -18,9 +18,75 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 1,
-   "description": "Debout de profil vers la droite, jambes légèrement écartées, bras le long du corps, poings serrés, tête droite, bouche fermée. Image fixe.",
+   "description": "Debout de trois quarts profil vers la droite, jambes légèrement écartées, bras le long du corps, poings serrés, tête droite, bouche fermée. Image fixe. Noyau (centre de l'emblème rouge de la poitrine) : (18, 23) dans la boîte 29x54 (x vers la droite, y vers le bas ; emblème de x 15 à 22, y 21 à 25). En miroir : (10, 23).",
    "usage": "Metallix immobile au sol, plan large ou moyen ; pose de base des dialogues.",
    "interdit": "Ne pas l'animer en boucle avec r2_9 / r2_11 : ce sont la même pose avec la tête levée / baissée, pas une respiration (effet GIF)."
+  },
+  {
+   "nom": "tourne_la_tete",
+   "categorie": "emotion",
+   "images": [
+    "r2_12",
+    "r2_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout bras le long du corps : tête face caméra (r2_12) puis tête de profil vers la DROITE (r2_10). Seules les 22 premières lignes (la tête) changent : corps, bras et jambes identiques au pixel près.",
+   "usage": "Il tourne la tête vers quelqu'un placé à sa droite (miroir pour la gauche) ; à l'envers (r2_10 -> r2_12) il se tourne vers la caméra. Une image chacune, puis image fixe.",
+   "interdit": "Ne pas faire d'aller-retour en boucle (effet GIF)."
+  },
+  {
+   "nom": "leve_la_main",
+   "categorie": "emotion",
+   "images": [
+    "r2_10",
+    "r2_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout bras le long du corps (r2_10) puis main avant levée devant lui à hauteur d'épaule, paume ouverte, doigts vers le haut (r2_7). Seul le bras change : tête et jambes identiques au pixel près.",
+   "usage": "Il lève la main / présente sa paume (ordre, « Stop », ou pour faire apparaître une énergie au-dessus de la paume, juste au-dessus du bout des doigts, vers (33, 18) dans r2_7 (doigts : x 29-38, y 20-21)). Tête basse vers une cible au sol : r2_8 (même main).",
+   "interdit": "Ne pas revenir à r2_10 et recommencer (effet GIF)."
+  },
+  {
+   "nom": "regarde_par_dessus_l_epaule",
+   "categorie": "emotion",
+   "images": [
+    "r9_6",
+    "r9_7",
+    "r9_8"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Vu de DOS, debout : tête droite (r9_6), qui commence à tourner (r9_7, aucun œil visible), puis œil rouge visible par-dessus l'épaule GAUCHE de l'écran (r9_8). Seule la tête change.",
+   "usage": "Il tourne le dos et jette un regard en arrière (« Vous êtes encore là ? »).",
+   "interdit": "Ne pas boucler."
+  },
+  {
+   "nom": "regarde_par_dessus_l_epaule_en_vol",
+   "categorie": "emotion",
+   "images": [
+    "r9_10",
+    "r9_11",
+    "r9_12"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "Vu de DOS, en l'air (semelles-propulseurs visibles) : tête droite (r9_10), qui tourne (r9_11), œil rouge par-dessus l'épaule gauche de l'écran (r9_12).",
+   "usage": "Dernier regard avant de s'envoler / en s'éloignant.",
+   "interdit": "Pas au sol. Ne pas boucler."
   },
   {
    "nom": "marche",
@@ -149,9 +215,41 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 10,
-   "description": "Se penche puis s'allonge à l'horizontale vers la droite, jambes tendues derrière, tête en avant (départ d'un vol propulsé). La 2e image se tient pendant le trajet.",
+   "description": "Se penche puis s'allonge à l'horizontale vers la droite, jambes tendues derrière, TÊTE LA PREMIÈRE (on voit le haut du crâne, le visage tourné vers l'avant-bas). La 2e image se tient pendant le trajet.",
    "usage": "Propulsion / dash aérien vers une cible (avec traînée et flammes r56_* derrière les pieds).",
    "interdit": "Pas pour une chute ni pour un coup reçu (c'est un élan vers l'avant, tête la première)."
+  },
+  {
+   "nom": "se_pose",
+   "categorie": "transition",
+   "images": [
+    "r2_1",
+    "r2_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Atterrissage doux : en l'air, pointes des pieds vers le bas (r2_1), puis pieds à plat (r2_10). Les 32 premières lignes (tête, torse, bras) sont identiques : seules les jambes changent ; posé par les pieds, le corps se tasse de 8 px au contact.",
+   "usage": "Il descend lentement avec r2_1 (image fixe, propulseurs sous les pieds) et passe à r2_10 quand les pointes touchent le sol.",
+   "interdit": "Pas pour une chute ni un atterrissage brutal (pour ça : atterrit_accroupi r5_17 ou accroupi_de_face r4_0)."
+  },
+  {
+   "nom": "se_pose_de_face",
+   "categorie": "transition",
+   "images": [
+    "r8_12",
+    "r8_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Même chose vu de face : en l'air bras le long du corps (r8_12), puis debout (r8_0). Les 35 premières lignes sont identiques, seules les jambes changent.",
+   "usage": "Atterrissage doux face caméra.",
+   "interdit": "Pas pour une chute."
   },
   {
    "nom": "glissade_propulsee",
@@ -310,9 +408,40 @@
    "impact": 2,
    "ancre": "pieds",
    "fps_conseille": 12,
-   "description": "Fente basse vers la droite (jambe arrière tendue) : poing armé (r2_16), le poing part (r2_17), bras complètement tendu (r5_0 = contact). r5_1 = même coup, autre bras dans l'ombre.",
+   "description": "Fente basse vers la droite (jambe arrière tendue) : poing avant armé devant le menton (r2_16), le poing arrière passe devant la poitrine (r2_17), bras avant complètement tendu (r5_0 = contact, poing vers (56, 19)). Le 2e coup (autre bras) est l'animation second_direct (r5_0 -> r5_1).",
    "usage": "Coup de poing direct en se jetant en avant.",
    "interdit": "Pas pour courir (les pieds restent en fente)."
+  },
+  {
+   "nom": "second_direct",
+   "categorie": "attaque",
+   "images": [
+    "r5_0",
+    "r5_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Même fente basse : bras avant tendu (r5_0) puis l'AUTRE bras part à son tour, bras avant ramené dans l'ombre (r5_1 = contact, poing vers (55, 21)). Jambes identiques (r5_1 a la tête 4 px plus haut).",
+   "usage": "Enchaîner juste après direct_en_fente : direct, direct (un-deux).",
+   "interdit": "Ne pas boucler r5_0 / r5_1 (effet GIF)."
+  },
+  {
+   "nom": "coup_de_genou",
+   "categorie": "attaque",
+   "images": [
+    "r5_16"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "En l'air (pointe du pied d'appui vers le bas) : genou relevé à l'horizontale devant lui, avant-bras posé sur la cuisse, l'autre poing replié. Image unique = image de contact : la pointe du genou est vers (34, 25) dans la boîte (36x57).",
+   "usage": "Coup de genou sauté / en fonçant (le moteur fait avancer le perso, tenir 3-4 images). Variantes : r4_10 (genou levé, bras arrière armé : genou puis direct), r5_2 (genou levé, griffe levée).",
+   "interdit": "Pas pour un saut ordinaire au ralenti (c'est un coup). Ne pas l'enchaîner avec lui-même."
   },
   {
    "nom": "coup_de_pied_saute",
@@ -347,36 +476,69 @@
    "interdit": "Pas au sol."
   },
   {
-   "nom": "crochet_vers_camera",
+   "nom": "revers_de_main_de_face",
    "categorie": "attaque",
    "images": [
-    "r32_9",
-    "r32_8"
+    "r32_8",
+    "r32_9"
    ],
-   "regarde": "D",
+   "regarde": "G",
    "boucle": "non",
    "impact": 1,
    "ancre": "pieds",
    "fps_conseille": 10,
-   "description": "Vu de FACE, debout : bras droit armé, levé sur le côté gauche de l'écran, poing à hauteur de tête (r32_9), puis le poing revient au centre, devant la poitrine (r32_8 = contact : crochet vers la caméra). Ordre inversé par rapport à la planche (r32_8 puis r32_9). Lu dans l'ordre de la planche, c'est un revers vers le côté gauche de l'écran.",
-   "usage": "Plan de face / POV de la victime : Metallix frappe le spectateur (crochet). Impact sur r32_8.",
-   "interdit": "Pas pour un plan de profil. Ne pas mettre l'impact sur r32_9 : à cette image le poing est sur le côté, pas vers la caméra."
+   "description": "Vu de FACE, debout jambes écartées : le bras (à gauche de l'écran) est replié EN TRAVERS de la poitrine, poing devant le torse (r32_8 = armé), puis il se déplie d'un coup vers l'extérieur, poing à hauteur de tête à GAUCHE de l'écran (r32_9 = contact : revers du poing). Ordre de la planche. Seul le bras change entre les deux images (tête, corps et jambes identiques au pixel près si on aligne les boîtes sur leur bord DROIT ; r32_9 est 6 px plus large que r32_8 à cause du bras). regarde='G' = sens du coup (la tête est de face).",
+   "usage": "Revers de main qui balaie un adversaire placé à côté de lui (plan à deux, ou sa victime hors champ) : sans miroir le coup part vers la GAUCHE de l'écran, en miroir vers la droite. Impact sur r32_9 (le dos du poing).",
+   "interdit": "Pas un crochet vers la caméra (à r32_8 le poing est replié contre la poitrine : ce n'est pas un contact). Pas de profil. Le jouer une seule fois."
   },
   {
-   "nom": "crochet_vers_camera_en_vol",
+   "nom": "revers_tournoyant",
    "categorie": "attaque",
    "images": [
-    "r32_11",
-    "r32_10"
+    "r32_7",
+    "r32_8",
+    "r32_9"
    ],
-   "regarde": "D",
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Revers en pivotant (ordre de la planche) : vu de DOS, bras armé levé (r32_7), il se retourne face caméra le bras replié en travers de la poitrine (r32_8), puis le bras se déplie vers la GAUCHE de l'écran (r32_9 = contact).",
+   "usage": "Revers « retourné » : il tournait le dos à l'adversaire et le frappe en pivotant (très dédaigneux).",
+   "interdit": "r32_7 est une vue de DOS : ne pas l'utiliser seule pour un coup. Coup vers la gauche de l'écran sans miroir."
+  },
+  {
+   "nom": "revers_main_ouverte_trois_quarts",
+   "categorie": "attaque",
+   "images": [
+    "r1_15",
+    "r1_11"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Corps de trois quarts (celui des poses crie_*) : poings bas (r1_15) puis le bras balaie vers la GAUCHE de l'écran, main ouverte, bras tendu (r1_11 = contact). La tête regarde à DROITE pendant tout le geste (il frappe sans même regarder) ; bouche ouverte. Seul le bras change (boîtes alignées sur leur bord DROIT).",
+   "usage": "Revers / gifle donnée derrière lui sans tourner la tête, dédaigneux. Variante qui regarde sa victime : r1_14 -> r1_10 (même geste, tête tournée vers la gauche, du côté du bras).",
+   "interdit": "Coup vers la gauche de l'écran sans miroir (regarde='G' = sens du coup, la tête regarde de l'autre côté). Bouche ouverte : pas pour un Metallix silencieux en gros plan."
+  },
+  {
+   "nom": "revers_de_main_de_face_en_vol",
+   "categorie": "attaque",
+   "images": [
+    "r32_10",
+    "r32_11"
+   ],
+   "regarde": "G",
    "boucle": "non",
    "impact": 1,
    "ancre": "centre",
    "fps_conseille": 10,
-   "description": "En vol (pieds pointés vers le bas), vu de face : bras armé levé sur le côté (r32_11), puis poing ramené au centre devant la poitrine (r32_10 = contact, crochet vers la caméra). Ordre inversé par rapport à la planche.",
-   "usage": "POV de la victime, Metallix en vol.",
-   "interdit": "Pas au sol. Impact sur r32_10, pas sur r32_11."
+   "description": "Même revers vu de face mais EN L'AIR (pointes des pieds vers le bas) : bras replié en travers de la poitrine (r32_10), puis déplié vers la GAUCHE de l'écran, poing à hauteur de tête (r32_11 = contact). Ordre de la planche ; seul le bras change.",
+   "usage": "Revers en vol (il balaie un adversaire qui arrive sur le côté).",
+   "interdit": "Pas au sol. Pas un crochet vers la caméra (à r32_10 le poing est replié contre la poitrine)."
   },
   {
    "nom": "lame_tourbillon",
@@ -467,8 +629,8 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 10,
-   "description": "Se ramasse vers l'avant, piquants hérissés (r15_9), puis s'enroule à moitié, piquants sortis de partout (r15_10).",
-   "usage": "Transition avant boule_a_pointes.",
+   "description": "r15_9 = la pose du coup de poing aérien (r0_9, poing en avant, en l'air) avec les piquants qui se hérissent ; r15_10 = enroulé à moitié, piquants sortis de partout.",
+   "usage": "Transition coup_de_poing_aerien -> boule_a_pointes (enchaîner r0_9 -> r15_9 -> r15_10 -> r15_0…).",
    "interdit": "Pas pour un coup reçu."
   },
   {
@@ -567,7 +729,7 @@
    "image": "r2_10",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Debout de profil, bras le long du corps, tête droite, bouche fermée.",
+   "description": "Debout de trois quarts profil, bras le long du corps, tête droite, bouche fermée. Noyau (centre de l'emblème) : (18, 23) dans la boîte.",
    "usage": "Dialogue neutre, froid, calculateur ; écoute."
   },
   {
@@ -903,8 +1065,8 @@
    "image": "r5_16",
    "regarde": "D",
    "ancre": "centre",
-   "description": "En l'air, un genou relevé, buste droit.",
-   "usage": "Montée d'un saut, esquive vers le haut."
+   "description": "En l'air (pied d'appui pointe en bas), genou relevé à l'horizontale devant lui, avant-bras sur la cuisse, buste droit.",
+   "usage": "Montée d'un saut, esquive vers le haut ; c'est aussi l'image du coup_de_genou (voir l'animation)."
   },
   {
    "nom": "descend_bras_ecartes",
@@ -1265,6 +1427,62 @@
    "ancre": "centre",
    "description": "Portrait en buste (74x70), haute définition, tête de trois quarts tournée vers la GAUCHE (yeux rouge-orange à gauche, piquants vers la droite), emblème rouge.",
    "usage": "Portrait de boîte de dialogue / très gros plan du visage (yeux qui s'allument, scan)."
+  },
+  {
+   "nom": "genou_leve_griffe",
+   "image": "r5_2",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air (pointe du pied d'appui vers le bas), genou relevé devant lui, main en griffe levée à hauteur de tête (côté droit), l'autre bras replié.",
+   "usage": "Coup de genou sauté menaçant / bond sur une proie, griffe prête."
+  },
+  {
+   "nom": "genou_leve_bras_arme",
+   "image": "r4_10",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, genou relevé, bras arrière tendu loin derrière lui (poing), poing avant devant le visage.",
+   "usage": "Genou qui enchaîne sur un direct (le bras arrière est armé)."
+  },
+  {
+   "nom": "face_vol_tete_basse",
+   "image": "r8_14",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de face, en l'air, bras le long du corps, tête baissée : yeux rouges par en dessous de la crête. Mêmes lignes de corps que face_vol r8_12.",
+   "usage": "Fonce vers la caméra (le moteur l'agrandit vite, flammes r56 tournées vers le bas sous les semelles), menace froide en vol."
+  },
+  {
+   "nom": "face_vol_tete_haute",
+   "image": "r8_16",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de face, en l'air, bras le long du corps, menton levé (visage gris et emblème bien visibles).",
+   "usage": "Arrogance en vol, face caméra."
+  },
+  {
+   "nom": "face_bras_croises_tete_basse",
+   "image": "r8_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, debout, bras croisés, tête baissée (yeux rouges par en dessous).",
+   "usage": "Regard noir face caméra, attend, « Suivant. »"
+  },
+  {
+   "nom": "face_vol_bras_ecartes_tete_basse",
+   "image": "r33_1",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de face, en l'air, bras écartés vers le bas, tête baissée (même corps que r33_0).",
+   "usage": "Descend du ciel en regardant les héros à terre."
+  },
+  {
+   "nom": "face_vol_genou_leve",
+   "image": "r33_2",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de face, en l'air, bras écartés vers le bas, un genou relevé vers la caméra.",
+   "usage": "Coup de genou vers la caméra (POV de la victime) ou montée rapide."
   }
  ],
  "effets": [
@@ -1945,10 +2163,6 @@
    "raison": "Ramassé en boule au sol, piquants et bras-canon mêlés : illisible."
   },
   {
-   "image": "r5_2",
-   "raison": "Saut groupé compact, illisible en plan large."
-  },
-  {
    "image": "r5_18",
    "raison": "Saut groupé compact (genoux sous le menton) : ressemble à une boule."
   },
@@ -1990,8 +2204,9 @@
   "chope / projection",
   "émotions faibles : peur, tristesse, surprise, épuisement (à part endommage_etincelles), facepalm",
   "atterrissage animé (seulement des poses fixes accroupies)",
-  "demi-tour (se retourner) propre"
+  "demi-tour (se retourner) de profil : seulement le revers_tournoyant (dos -> face) et regarde_par_dessus_l_epaule",
+  "fonce vers la caméra : pas d'image dédiée (utiliser face_vol_tete_basse r8_14 agrandie par le moteur)"
  ],
  "meilleure_pose_dialogue": "r2_10",
- "notes": "Échelle native : 1 pixel du sprite = 1 pixel de la planche (vérifié : aucune répétition de pixels par blocs 2x2). Hauteur debout 54 px (r2_10). Regarde vers la DROITE presque partout ; EXCEPTIONS : court (r3_0..9) et sprint (r3_11..13) regardent vers la GAUCHE, et les vues de face / de dos (lignes 7 à 9, r10_8..16, r32_7..11, r33_*) ont regarde='D' par convention (le miroir n'y change presque rien), SAUF quand la tête se tourne : r9_8, r9_12, r9_20 (dos, œil rouge à gauche) = 'G'. Poses « crie_* » (r1_8..r1_15, corps de trois quarts) : les têtes paires r1_8, r1_10, r1_12, r1_14 (et r1_9) regardent à GAUCHE, les impaires r1_11, r1_13, r1_15 à droite. Le portrait r35_1 regarde à GAUCHE. La planche est organisée en poses déclinées avec 3 orientations de tête (haute / droite / basse) : r2_0-2, r2_3-5, r2_6-8, r2_9-11, r1_2-4, r1_5-7, r1_17-19, r5_3-8, r5_9-14 ; ces triplets ne sont PAS des animations (ne pas les boucler). Les lignes 18 à 27 et 36 à 55 sont des pièces détachées (corps sans tête, têtes, bras, mains, jambes) : seulement dans 'effets'. Grand sprite isolé r14_0 = Metallix en pied haute définition (~3x), illustration de présentation ; r35_1 = portrait en buste. Découpe : work/metallix/postfix.py (boîtes de 3 images collées séparées, mains et sabres flottants des corps sans tête rattachés, r4_17 déplacée dans sheet_rgba.png). Les séquences coup_de_sabres et coup_de_pied_propulse_montant sont dans un ordre choisi par nous (dit dans leur description). Variantes « tête haute » (r2_9, r2_0, r2_3, r2_6, r1_2, r1_5, r1_17) : quelques pixels de différence avec la tête droite, peu lisibles ; seule la tête basse se voit nettement. Vue de face : r7_17 = yeux éteints, r7_18 = yeux allumés (seule différence). Les lignes 32-34 contiennent aussi des corps sans tête (r32_0..3, r34_0..4) ; r34_4 et r35_0 = bustes sans jambes (pièces)."
+ "notes": "Échelle native : 1 pixel du sprite = 1 pixel de la planche (vérifié : aucune répétition de pixels par blocs 2x2). Hauteur debout 54 px (r2_10). Regarde vers la DROITE presque partout ; EXCEPTIONS : court (r3_0..9) et sprint (r3_11..13) regardent vers la GAUCHE, et les vues de face / de dos (lignes 7 à 9, r10_8..16, r32_7..11, r33_*) ont regarde='D' par convention (le miroir n'y change presque rien), SAUF quand la tête se tourne : r9_8, r9_12, r9_20 (dos, œil rouge à gauche) = 'G'. Poses « crie_* » (r1_8..r1_15, corps de trois quarts) : les têtes paires r1_8, r1_10, r1_12, r1_14 (et r1_9) regardent à GAUCHE, les impaires r1_11, r1_13, r1_15 à droite. Le portrait r35_1 regarde à GAUCHE. La planche est organisée en poses déclinées avec 3 orientations de tête (haute / droite / basse) : r2_0-2, r2_3-5, r2_6-8, r2_9-11, r1_2-4, r1_5-7, r1_17-19, r5_3-8, r5_9-14 ; ces triplets ne sont PAS des animations (ne pas les boucler). Les lignes 18 à 27 et 36 à 55 sont des pièces détachées (corps sans tête, têtes, bras, mains, jambes) : seulement dans 'effets'. Grand sprite isolé r14_0 = Metallix en pied haute définition (~3x), illustration de présentation ; r35_1 = portrait en buste. Découpe : work/metallix/postfix.py (boîtes de 3 images collées séparées, mains et sabres flottants des corps sans tête rattachés, r4_17 déplacée dans sheet_rgba.png). Les séquences coup_de_sabres et coup_de_pied_propulse_montant sont dans un ordre choisi par nous (dit dans leur description). Variantes « tête haute » (r2_9, r2_0, r2_3, r2_6, r1_2, r1_5, r1_17) : quelques pixels de différence avec la tête droite, peu lisibles ; seule la tête basse se voit nettement. Vue de face : r7_17 = yeux éteints, r7_18 = yeux allumés (seule différence). Les lignes 32-34 contiennent aussi des corps sans tête (r32_0..3, r34_0..4) ; r34_4 et r35_0 = bustes sans jambes (pièces). | RELECTURE ADVERSE (2026-12-01) : crochet_vers_camera et crochet_vers_camera_en_vol SUPPRIMÉS (lecture à l'envers : dans l'ordre de la planche r32_7 -> r32_8 -> r32_9 et r32_10 -> r32_11 sont des REVERS, le poing finit sur le côté ; à r32_8 / r32_10 le poing est replié contre la poitrine, ce n'est pas un contact) ; r5_2 retiré de a_eviter (genou levé lisible). Les coups dont le bras s'allonge (revers, directs, leve_la_main) gardent le corps immobile seulement si les boîtes sont alignées sur le corps (bord droit / pieds), pas sur le bord gauche de la boîte. | SCÈNE D'ESSAI (story/scene_essai.md) — entrées à utiliser : (1) debout bras le long du corps, image fixe : pose « neutre » / animation idle = r2_10 (plans 1, 22 ; de face : pose « face » r8_0). NOYAU / TORSE : centre de l'emblème rouge = pixel (18, 23) dans r2_10 (centre exact de la tache : 18,7 ; 23,0 en indices de pixel, soit (19,2 ; 23,5) en coordonnées continues comme sprites.CORE — la détection automatique du moteur trouve exactement ce point) (boîte 29x54, x vers la droite, y vers le bas depuis le coin haut-gauche ; emblème x 15-22, y 21-25 ; en miroir (10, 23)) ; même point (18, 23) dans r2_12, r2_1 (vol), r8_0 et r8_12 (de face). (2) tête qui tourne : animation tourne_la_tete (r2_12 face caméra -> r2_10 profil, seule la tête change) ; de dos : regarde_par_dessus_l_epaule (r9_6 -> r9_7 -> r9_8). (3) revers de main : revers_de_main_de_face (r32_8 -> r32_9, contact r32_9, coup vers la GAUCHE de l'écran sans miroir) ; en plan de profil / trois quarts : revers_main_ouverte_trois_quarts (r1_15 -> r1_11, bouche ouverte). Il n'existe PAS de revers vu strictement de profil. (4) genou : coup_de_genou (r5_16, en l'air, pointe du genou vers (34, 25)) ; variantes r4_10, r5_2. (5) directs : direct_en_fente (r2_16 -> r2_17 -> r5_0, contact r5_0) puis second_direct (r5_0 -> r5_1, contact r5_1) ; dernier coup plus lourd : direct_allonge r34_5 (au ras du sol) ou coup_de_poing_aerien (contact r0_9). (6) vol / pose avec propulseurs : vol_stationnaire r2_1 (face : r8_12) + flammes_propulseur r56_0..3 tournées vers le bas sous les semelles ; trajet rapide : fonce_en_vol (r0_10 -> r0_11) ou vol_horizontal r3_21 (flammes derrière les pieds, côté gauche). (7) main levée (lance d'énergie) : leve_la_main (r2_10 -> r2_7, paume ouverte, énergie au-dessus des doigts vers (33, 18), seul le bras change) ; pour pointer la lance vers la bande à terre : main_tendue_tete_basse r2_8 (même main, tête baissée). Bras levé au-dessus de la tête : index_leve r1_3 (mais les jambes changent : à couper). (8) se poser : se_pose (r2_1 -> r2_10) ; de face : se_pose_de_face (r8_12 -> r8_0) ; atterrissage lourd : atterrit_accroupi r5_17. (9) foncer vers la caméra : AUCUNE image dédiée ; utiliser face_vol_tete_basse r8_14 (yeux rouges sous la crête) agrandie très vite par le moteur, flammes sous les semelles ; dash latéral : fonce_en_vol / glissade_propulsee (r3_17..19) / sprint (miroir)."
 }

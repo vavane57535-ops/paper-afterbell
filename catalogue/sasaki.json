@@ -183,11 +183,11 @@
    "ancre": "pieds",
    "fps_conseille": 8,
    "description": "Main tendue, il plie les genoux et descend accroupi (r2_11-r2_12 déjà accroupi).",
-   "usage": "avant 'accroupi_main_au_sol'.",
+   "usage": "avant 'accroupi_main_levee'.",
    "interdit": "pas une chute."
   },
   {
-   "nom": "accroupi_main_au_sol",
+   "nom": "accroupi_main_levee",
    "categorie": "idle",
    "images": [
     "r2_13",
@@ -204,9 +204,9 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 8,
-   "description": "Accroupi, une main tendue vers le sol devant lui (comme pour toucher / ramasser / examiner quelque chose), yeux ouverts ; queues qui battent (r3_1 ≈ r2_16 : retour propre sur r2_13).",
-   "usage": "examine un objet par terre, une trace, un appareil posé au sol ; bricole au ras du sol (faute de mieux).",
-   "interdit": "pas un coup au sol, pas une chute."
+   "description": "Accroupi, une main levée devant lui à hauteur du menton, paume vers l'avant (et NON tendue vers le sol), yeux ouverts ; queues qui battent (r3_1 ≈ r2_16 : retour propre sur r2_13). L'autre main est posée au sol.",
+   "usage": "accroupi : « attends… », « chut », observe de près quelque chose devant lui, réfléchit à voix basse, caché derrière un obstacle.",
+   "interdit": "pas un coup ; pas une chute ; ce n'est pas « toucher / ramasser au sol »."
   },
   {
    "nom": "accroupi_ferme_les_yeux",
@@ -221,8 +221,8 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Même pose accroupie main tendue (r3_2 ≈ r2_18, r3_3 ≈ r3_0, r3_4 ≈ r3_1) mais tête baissée et yeux fermés.",
-   "usage": "clignement lent, fatigue, il s'assoupit en examinant quelque chose.",
+   "description": "Même pose accroupie main levée (r3_2 ≈ r2_18, r3_3 ≈ r3_0, r3_4 ≈ r3_1) mais tête baissée et yeux fermés.",
+   "usage": "clignement lent, fatigue, il s'assoupit accroupi.",
    "interdit": "pas un KO."
   },
   {
@@ -685,12 +685,12 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 12,
-   "description": "Départ arrêté vers la course : se met en mouvement, bras qui commencent à balancer.",
-   "usage": "avant 'court'.",
+   "description": "Départ arrêté, la tête tournée de 3/4 vers la caméra (r49_0 debout, r49_1 premier pas), puis petites foulées qui accélèrent (r49_2-r49_6).",
+   "usage": "avant 'court_tete_vers_la_camera' (même tête tournée) ou, en coupant, avant 'court'.",
    "interdit": "ne pas boucler."
   },
   {
-   "nom": "court_queues_en_helice",
+   "nom": "court_tete_vers_la_camera",
    "categorie": "deplacement",
    "images": [
     "r49_18",
@@ -708,9 +708,9 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 16,
-   "description": "Court, la tête tournée de 3/4 vers la caméra, un bras devant, l'autre derrière ; les deux queues tournent en hélice derrière lui (traînées blanches) ; boucle propre.",
-   "usage": "course 'turbo' propre à Sasaki, élan avant de décoller.",
-   "interdit": "pas un vol (pieds au sol)."
+   "description": "Court vers la gauche, la tête tournée de 3/4 vers la caméra (les deux yeux visibles), un bras devant, l'autre qui remonte derrière la tête ; les queues s'agitent derrière lui (ce ne sont PAS des queues en hélice) ; boucle propre de 9 images.",
+   "usage": "court en regardant vers la caméra / vers quelqu'un qui le suit ; enchaîne naturellement après 'demarre_course'.",
+   "interdit": "pas un vol (pieds au sol) ; ne pas mélanger avec 'court' (profil pur)."
   },
   {
    "nom": "boule_roule",
@@ -827,18 +827,32 @@
     "r24_8",
     "r24_9",
     "r24_10",
-    "r24_11",
-    "r24_12",
-    "r24_13"
+    "r24_11"
    ],
    "regarde": "G",
    "boucle": "propre",
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 16,
-   "description": "Boule orange entourée d'un tourbillon d'air blanc et bleu-gris qui tourne autour d'elle.",
+   "description": "Boule orange entourée d'un tourbillon d'air blanc et bleu-gris épais qui tourne autour d'elle (boucle propre r24_6 -> r24_11). r24_12-r24_13 (tourbillon qui s'amincit, queues orange qui réapparaissent) = 'boule_tourbillon_ralentit'.",
    "usage": "charge en boule sur place / attaque spéciale en boule (tornade compacte).",
    "interdit": "pas une explosion, pas un bouclier d'eau."
+  },
+  {
+   "nom": "boule_tourbillon_ralentit",
+   "categorie": "transition",
+   "images": [
+    "r24_12",
+    "r24_13"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 14,
+   "description": "Le tourbillon blanc s'amincit autour de la boule (r24_12) et ses queues orange réapparaissent en arc (r24_13).",
+   "usage": "fin de 'boule_tourbillon', avant de se dérouler / retomber.",
+   "interdit": "ne pas boucler ; pas une explosion."
   },
   {
    "nom": "boule_de_dos_flammes",
@@ -851,7 +865,7 @@
     "r43_20",
     "r43_21"
    ],
-   "regarde": "dos",
+   "regarde": "G",
    "boucle": "non",
    "impact": null,
    "ancre": "centre",
@@ -894,13 +908,9 @@
    "interdit": "pas une garde."
   },
   {
-   "nom": "pivote_vues_diverses",
+   "nom": "demi_tour_au_sol",
    "categorie": "transition",
    "images": [
-    "r14_1",
-    "r14_2",
-    "r14_3",
-    "r14_4",
     "r14_5",
     "r14_6",
     "r14_7",
@@ -910,10 +920,10 @@
    "boucle": "non",
    "impact": null,
    "ancre": "pieds",
-   "fps_conseille": 10,
-   "description": "Suite de vues tournantes : r14_1 3/4 droite, r14_2 3/4 dos (miroir de r14_4), r14_3 de dos, r14_4 3/4 dos droite, r14_5 profil gauche bras tendu, r14_6 dos, r14_7 dos 3/4 droite, r14_8 profil droite. L'ordre de la planche n'est PAS une rotation régulière.",
-   "usage": "piocher une vue isolée (r14_3 = de dos debout).",
-   "interdit": "ne pas jouer d'affilée comme une animation (il sauterait d'un côté à l'autre)."
+   "fps_conseille": 12,
+   "description": "Demi-tour rapide en passant par le dos : profil gauche bras tendu (r14_5), de dos (r14_6), 3/4 vers la droite (r14_7), finit de profil tourné à DROITE (r14_8).",
+   "usage": "faire demi-tour sur place (changer de sens au sol) ; jouer une fois puis continuer avec le sens 'D'.",
+   "interdit": "jouer une seule fois et vite ; les vues r14_1-r14_4 (qui ne s'enchaînent pas) sont devenues des poses fixes."
   },
   {
    "nom": "se_met_en_garde_queues_en_helice",
@@ -950,8 +960,8 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 12,
-   "description": "Penché en arrière, pieds décollés du sol (semelles visibles), poings serrés, queues en hélice floue derrière/au-dessus.",
-   "usage": "résiste à un souffle ou à une force qui le repousse ; freine en vol rasant.",
+   "description": "Penché en arrière, pieds en avant (semelles noires visibles devant lui), poings serrés, queues en hélice floue derrière/au-dessus ; r14_13 queues qui retombent.",
+   "usage": "dérape / freine des deux pieds, résiste à un souffle ou à une force qui le repousse.",
    "interdit": "pas une chute en arrière après un coup."
   },
   {
@@ -1085,6 +1095,22 @@
    "categorie": "transition",
    "images": [
     "r16_1",
+    "r16_2"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Touche le sol et reste accroupi, queues dressées derrière (r16_1-r16_2).",
+   "usage": "réception de saut ; tenir r16_2 puis enchaîner sur une pose debout (ou 'reception_bras_en_avant').",
+   "interdit": "pas un KO."
+  },
+  {
+   "nom": "accroupi_puis_rebondit",
+   "categorie": "saut",
+   "images": [
+    "r16_1",
     "r16_2",
     "r16_3",
     "r16_4"
@@ -1094,9 +1120,9 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 12,
-   "description": "Touche le sol accroupi (r16_1-r16_2) et se redresse (r16_3-r16_4).",
-   "usage": "réception de saut.",
-   "interdit": "pas un KO."
+   "description": "Accroupi (r16_1-r16_2), il se détend vers l'avant (r16_3) et repart en l'air genoux repliés (r16_4) : c'est un rebond, PAS un retour debout.",
+   "usage": "rebondir après une réception, enchaîner deux sauts.",
+   "interdit": "ne pas finir un atterrissage sur r16_4 (il est en l'air) ; pas un KO."
   },
   {
    "nom": "tombe_bras_en_croix",
@@ -1245,7 +1271,7 @@
    "interdit": "pas une attaque."
   },
   {
-   "nom": "glissade_penche_en_arriere",
+   "nom": "tire_vers_l_avant",
    "categorie": "deplacement",
    "images": [
     "r28_13",
@@ -1259,12 +1285,12 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 12,
-   "description": "Debout (r28_13), puis penché en arrière à ~30°, jambes en avant, bras repliés, queues qui traînent derrière en bas (r28_14-r28_17).",
-   "usage": "glisse sur une pente / est tiré vers l'avant.",
-   "interdit": "pas une chute après un coup."
+   "description": "Debout bras en avant (r28_13), puis corps penché en AVANT à ~40° (tête devant, pieds qui traînent derrière à droite), bras repliés devant la poitrine comme accroché à une poignée, queues qui traînent derrière en bas (r28_14-r28_17). Ce n'est PAS une glissade penchée en arrière.",
+   "usage": "tiré / aspiré vers l'avant (câble, poignée, courant d'air), lutte pour avancer contre une force.",
+   "interdit": "pas une glissade en arrière, pas une chute après un coup."
   },
   {
-   "nom": "reception_apres_glissade",
+   "nom": "reception_apres_tire",
    "categorie": "transition",
    "images": [
     "r28_18",
@@ -1278,8 +1304,8 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 12,
-   "description": "Se redresse (r28_18-r28_19), pose les pieds (r28_20) et se tient debout (r28_21-r28_22).",
-   "usage": "fin de glissade ou de saut.",
+   "description": "Encore penché en avant (r28_18-r28_19), se ramasse (r28_20) et se tient debout, queues qui battent (r28_21-r28_22).",
+   "usage": "fin de 'tire_vers_l_avant' (il lâche prise et se pose).",
    "interdit": "ne pas boucler."
   },
   {
@@ -1313,7 +1339,7 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 12,
-   "description": "Penché en avant sur une jambe, bras tendu (r29_3-r29_4), puis corps à l'horizontale comme un plongeon, queues tendues derrière, petite ombre noire sous lui (r29_5-r29_6 : tenir r29_6 pendant le vol plané).",
+   "description": "Penché en avant sur une jambe, bras tendu (r29_3-r29_4), puis corps à l'horizontale comme un plongeon, queues tendues derrière, jambes cachées derrière les queues (r29_5-r29_6 : tenir r29_6 pendant le vol plané). Le petit trait noir détaché qui flottait sous r29_5/r29_6 a été retiré de la découpe.",
    "usage": "lancé en avant par un coéquipier, plongeon pour attraper quelque chose.",
    "interdit": "pas un vol stationnaire, pas une chute après un coup."
   },
@@ -1338,8 +1364,8 @@
    "interdit": "pas un coup reçu, pas un KO."
   },
   {
-   "nom": "tombe_mains_contre_soi",
-   "categorie": "saut",
+   "nom": "crie_en_l_air_et_se_ramasse",
+   "categorie": "emotion",
    "images": [
     "r33_17",
     "r33_18",
@@ -1351,15 +1377,14 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 10,
-   "description": "Saute/retombe mains serrées contre la poitrine (r33_17-r33_18), se redresse (r33_19-r33_20 ≈ r35_5).",
-   "usage": "petit saut inquiet.",
-   "interdit": "pas une attaque."
+   "description": "En l'air : bras levés de chaque côté de la tête, yeux ronds, bouche grande ouverte — il crie (r33_17) ; se ramasse genoux pliés (r33_18), puis s'étire, une main près du visage (r33_19-r33_20 ≈ r35_5). Les mains ne sont PAS serrées contre la poitrine.",
+   "usage": "sursaut de frayeur en l'air, « AAAH ! » en tombant ou en sautant de surprise.",
+   "interdit": "pas une attaque ; pas un saut joyeux."
   },
   {
    "nom": "recroqueville_en_l_air",
    "categorie": "saut",
    "images": [
-    "r34_2",
     "r34_3",
     "r34_4",
     "r34_5",
@@ -1374,7 +1399,7 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 10,
-   "description": "En l'air, assis replié, genoux contre la poitrine, mains sur les genoux, queues enroulées dessous.",
+   "description": "En l'air, assis replié, genoux contre la poitrine, mains sur les genoux, queues enroulées dessous (boucle propre de 8 images r34_3 -> r34_10). r34_2 (encore déplié, queues qui retombent) est l'entrée : 'se_groupe_en_l_air'.",
    "usage": "boulet de canon / saut groupé, se faire porter.",
    "interdit": "pas un dégât."
   },
@@ -1587,7 +1612,7 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 14,
-   "description": "Vol sur place : jambes pendantes, mains le long du corps, les deux queues tournent en hélice au-dessus de la tête (r16_16-r16_18 ≈ r16_12-r16_14).",
+   "description": "Vol sur place : jambes pendantes, mains le long du corps, les deux queues tournent en hélice au-dessus de la tête (cycle de queues de 4 images joué deux fois) ; clignement des yeux en r16_13-r16_14 (yeux fermés : ce n'est pas un hochement de tête) ; r16_16-r16_18 ≈ r16_12-r16_14.",
    "usage": "LE vol de Sasaki : rester en l'air, parler en volant, survoler la scène.",
    "interdit": "pas une chute (les queues tournent) ; Sasaki seul vole ainsi."
   },
@@ -1604,7 +1629,7 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 14,
-   "description": "Doublons quasi exacts de r16_12..r16_14 (r16_16 ≈ r16_12).",
+   "description": "Doublons quasi exacts de r16_12..r16_14 avec les yeux OUVERTS (r16_17 ≈ r16_13 sans le clignement).",
    "usage": "rallonger 'vol_stationnaire'.",
    "interdit": "rien de spécial."
   },
@@ -1672,14 +1697,15 @@
    "categorie": "deplacement",
    "images": [
     "r17_13",
-    "r17_14"
+    "r17_14",
+    "r17_15"
    ],
    "regarde": "G",
    "boucle": "non",
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 12,
-   "description": "S'accroupit (r17_13) et quitte le sol, queues qui se lèvent (r17_14).",
+   "description": "S'accroupit (r17_13), quitte le sol queues qui se lèvent (r17_14), queues en hélice au-dessus, bras encore le long du corps (r17_15).",
    "usage": "avant 'plane_bas'.",
    "interdit": "pas une chute."
   },
@@ -1687,7 +1713,6 @@
    "nom": "plane_bas",
    "categorie": "deplacement",
    "images": [
-    "r17_15",
     "r17_16",
     "r17_17",
     "r17_18",
@@ -1699,7 +1724,7 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 12,
-   "description": "Vole à faible hauteur, pieds presque au sol, bras tendu devant, queues en hélice au-dessus.",
+   "description": "Vole à faible hauteur, pieds presque au sol, un bras tendu devant, queues en hélice au-dessus (boucle propre r17_16 -> r17_20 ; r17_15, bras le long du corps, est la fin de 'decolle').",
    "usage": "vol rasant, survol d'obstacle, s'approcher en volant.",
    "interdit": "pas un idle au sol."
   },
@@ -1858,10 +1883,24 @@
    "interdit": "pas une chute."
   },
   {
+   "nom": "se_groupe_en_l_air",
+   "categorie": "transition",
+   "images": [
+    "r34_2"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 1,
+   "description": "Image unique : en l'air, les queues retombent derrière lui et il commence à replier les jambes.",
+   "usage": "entre un vol/saut et 'recroqueville_en_l_air'.",
+   "interdit": "ne pas tenir ; ne pas mettre dans la boucle 'recroqueville_en_l_air'."
+  },
+  {
    "nom": "vol_de_dos_s_eloigne",
    "categorie": "deplacement",
    "images": [
-    "r50_16",
     "r50_17",
     "r50_18",
     "r50_19",
@@ -1871,13 +1910,13 @@
     "r51_1",
     "r51_2"
    ],
-   "regarde": "dos",
+   "regarde": "G",
    "boucle": "propre",
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 12,
-   "description": "Vu de dos/3/4 dos : s'envole vers le fond, queues en hélice au-dessus, semelles noires vers nous.",
-   "usage": "s'envoler vers le fond du décor / partir en volant.",
+   "description": "Vu de dos : s'envole vers le fond, queues en hélice au-dessus de la tête, semelles noires vers nous (boucle propre de 8 images r50_17 -> r51_2). r50_16 (encore en course, jambe tendue) n'en fait plus partie : c'est 'decolle_de_dos'.",
+   "usage": "s'envoler vers le fond du décor / partir en volant (après 'court_puis_s_eloigne_de_dos' puis 'decolle_de_dos').",
    "interdit": "pas un vol vers la caméra."
   },
   {
@@ -1900,9 +1939,24 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 10,
-   "description": "Court encore de profil, queues qui tournent (r50_6-r50_11), puis se tourne de 3/4 dos et s'éloigne en courant vers le fond (r50_12-r50_15, nuque visible).",
-   "usage": "partir vers le fond du décor.",
+   "description": "Court encore, tête de 3/4 vers la caméra et bras levé (r50_6), puis se détourne : 3/4 dos en regardant par-dessus l'épaule (r50_7-r50_8), profil gauche en course (r50_9-r50_10), 3/4 dos puis de dos en s'éloignant vers le fond (r50_11-r50_15, nuque visible).",
+   "usage": "partir vers le fond du décor en courant ; enchaîner 'decolle_de_dos' pour s'envoler.",
    "interdit": "pas pour parler (on ne voit pas son visage)."
+  },
+  {
+   "nom": "decolle_de_dos",
+   "categorie": "transition",
+   "images": [
+    "r50_16"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 1,
+   "description": "Image unique : de dos, il bondit du sol (une jambe tendue vers nous, queues qui se lèvent) — le passage entre la course de dos et le vol de dos.",
+   "usage": "entre 'court_puis_s_eloigne_de_dos' et 'vol_de_dos_s_eloigne' (une seule image, ~0,1 s).",
+   "interdit": "ne pas tenir ; pas dans la boucle de vol."
   },
   {
    "nom": "coup_de_queue_tournoyant",
@@ -2123,9 +2177,9 @@
    "impact": 4,
    "ancre": "centre",
    "fps_conseille": 12,
-   "description": "En vol, enfile deux gants de boxe bleus à étoile (r18_2-r18_3), arme (r18_4-r18_5) et fonce gants en avant avec une traînée bleue devant les gants (r18_6 = contact).",
+   "description": "En vol, gants de boxe bleus à étoile DÉJÀ aux mains : il tourne sur lui-même, vu de 3/4 dos (r18_2-r18_3, semelle visible), revient face à la gauche gants armés (r18_4-r18_5) et fonce gants en avant avec une traînée bleue devant les gants (r18_6 = contact). Il n'« enfile » pas les gants.",
    "usage": "coup de poing volant (objet emprunté : gants de boxe) ; l'ennemi doit être à GAUCHE.",
-   "interdit": "une seule fois ; ne pas donner ces gants sans raison (ce sont des gants de boxe, pas ses gants normaux)."
+   "interdit": "une seule fois ; les gants doivent déjà avoir été donnés avant (ils ne se mettent pas pendant l'animation) ; ne pas donner ces gants sans raison (gants de boxe, pas ses gants normaux)."
   },
   {
    "nom": "vol_gants_en_avant",
@@ -2266,10 +2320,10 @@
    "fps_conseille": 14,
    "description": "Touché : bouche ouverte, jambe arrière levée (r35_22), part en arrière (r35_23), se retourne la tête en bas (r35_24-r35_25, r36_0-r36_2) et culbute (r36_3-r36_4).",
    "usage": "projeté en l'air par un coup puissant (image 0 = choc).",
-   "interdit": "ne jamais figer une image tête en bas ; pas une figure volontaire."
+   "interdit": "ne jamais figer une image tête en bas ; pas une figure volontaire ; r36_4 est encore en l'air à l'horizontale : enchaîner 'reception_debout' (r36_5…)."
   },
   {
-   "nom": "vrilles_acrobatiques",
+   "nom": "vrille_sur_place",
    "categorie": "saut",
    "images": [
     "r36_10",
@@ -2279,7 +2333,21 @@
     "r36_14",
     "r36_15",
     "r36_16",
-    "r36_17",
+    "r36_17"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Tourne sur lui-même autour de l'axe vertical, à l'endroit, queues dressées : 3/4 (r36_10-r36_11), de face (r36_12), 3/4 de l'autre côté (r36_13-r36_14 = miroirs de r36_11/r36_10), de dos semelles visibles (r36_15-r36_17) ; r36_17 -> r36_10 ferme le tour (boucle propre).",
+   "usage": "vrille / pirouette en l'air (saut sur un ressort, figure de joie, esquive en tournant).",
+   "interdit": "pas un dégât ; ne pas figer r36_15-r36_17 (dos, semelles) en dialogue."
+  },
+  {
+   "nom": "saltos_en_chaine",
+   "categorie": "saut",
+   "images": [
     "r36_18",
     "r36_19",
     "r36_20",
@@ -2309,9 +2377,9 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 16,
-   "description": "Longue suite de vrilles et saltos dans tous les sens (tête en bas, de face, de dos, étiré) ; contient des paires miroir (r36_10/r36_14, r36_11/r36_13, r36_15/r36_17).",
-   "usage": "figure acrobatique très rapide OU tourbillon après une explosion (jouer vite, en entier).",
-   "interdit": "ne JAMAIS figer une de ces images (presque toutes tête en bas / désarticulées)."
+   "description": "Debout main à la tête (r36_18), puis enchaîne des saltos avant/arrière très rapides, corps désarticulé, souvent la tête en bas (r36_19-r37_18).",
+   "usage": "figure acrobatique très rapide ; à la rigueur tourbillon après une explosion (précédé d'une image de choc). Enchaîner 'vrille_puis_se_redresse'.",
+   "interdit": "ne JAMAIS figer une image (presque toutes tête en bas)."
   },
   {
    "nom": "vrille_puis_se_redresse",
@@ -2327,9 +2395,9 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 12,
-   "description": "Sortie de vrille : corps vertical, se redresse tête en haut (r37_21-r37_22, main sur la tête).",
-   "usage": "fin de 'vrilles_acrobatiques'.",
-   "interdit": "ne pas boucler."
+   "description": "Sortie des saltos : encore tête en bas (r37_19), puis corps vertical à l'endroit, un bras levé tout droit au-dessus de la tête, poing fermé (r37_20-r37_22), comme s'il attrapait une poignée.",
+   "usage": "fin de 'saltos_en_chaine' ; se rattraper à une barre / une poignée après une figure.",
+   "interdit": "ne pas boucler ; ne pas figer r37_19 (tête en bas)."
   },
   {
    "nom": "s_ecrase_et_roule",
@@ -2377,7 +2445,7 @@
   },
   {
    "nom": "s_etale_a_plat_ventre",
-   "categorie": "ko",
+   "categorie": "degat",
    "images": [
     "r39_19",
     "r39_20",
@@ -2389,13 +2457,13 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 10,
-   "description": "Plonge en avant et s'étale à plat ventre (r39_19 visage encore relevé, r40_0-r40_1 allongé face au sol, queues étalées).",
-   "usage": "trébuche et s'étale, ou mis au tapis (tenir r40_1 = au sol).",
-   "interdit": "pas un plongeon d'attaque."
+   "description": "Plonge en avant et s'étale à plat ventre, queues étalées derrière (r39_19-r40_1). Le visage reste de profil, ŒIL OUVERT et bouche ouverte (il crie) : il n'a pas la face contre le sol et n'est pas assommé.",
+   "usage": "trébuche et s'étale de tout son long (gag), chute en courant ; tenir r40_1 brièvement avant de se relever.",
+   "interdit": "PAS un KO ni une mort (yeux ouverts) ; pas un plongeon d'attaque."
   },
   {
-   "nom": "culbutes_projete",
-   "categorie": "degat",
+   "nom": "elan_puis_culbutes",
+   "categorie": "saut",
    "images": [
     "r40_14",
     "r40_15",
@@ -2405,21 +2473,34 @@
     "r40_19",
     "r40_20",
     "r40_21",
-    "r40_22",
-    "r41_0",
-    "r41_1",
-    "r41_2",
-    "r41_3",
-    "r41_4"
+    "r40_22"
    ],
    "regarde": "G",
    "boucle": "non",
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 14,
-   "description": "Court (r40_14) puis enchaîne des culbutes dans les airs, souvent la tête en bas (r40_19-r41_4).",
-   "usage": "projeté en tous sens par une explosion.",
-   "interdit": "ne jamais figer une image tête en bas."
+   "description": "Court calmement (r40_14), s'accroupit queues dressées (r40_15-r40_17), se redresse en regardant devant (r40_18), enchaîne des culbutes en l'air (r40_19-r40_21) et se rétablit droit, queues dessous (r40_22).",
+   "usage": "figure acrobatique volontaire (élan puis saltos).",
+   "interdit": "PAS un dégât : les 5 premières images sont calmes ; ne jamais figer r40_19-r40_21 (tête en bas / de travers)."
+  },
+  {
+   "nom": "culbutes_projete",
+   "categorie": "degat",
+   "images": [
+    "r40_19",
+    "r40_20",
+    "r40_21",
+    "r40_22"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 14,
+   "description": "Culbutes en l'air (r40_19 à l'horizontale, r40_20 tête en bas, r40_21 de travers) puis se rétablit droit (r40_22). Les anciennes images d'élan calme (r40_14-r40_18) et la fin tête en bas (r41_0-r41_4) ont été retirées.",
+   "usage": "projeté par une explosion : jouer APRÈS une image de choc ('touche_renverse_crie' image 0 ou 'projete_et_culbute' image 0), puis 'tombe_bras_ecartes' ou une réception.",
+   "interdit": "ne jamais figer r40_20-r40_21 ; ne pas commencer par cette animation sans image de choc."
   },
   {
    "nom": "roule_en_boule_de_fourrure",
@@ -2520,7 +2601,7 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 10,
-   "description": "De face, penché en arrière, bras écartés, bouche ouverte, gouttes de sueur.",
+   "description": "De profil gauche / 3/4, penché en arrière, bras qui moulinent, bouche ouverte, gouttes de sueur.",
    "usage": "perd l'équilibre en arrière.",
    "interdit": "pas un dégât."
   },
@@ -2625,7 +2706,7 @@
    "interdit": "pas un coup, pas un 'stop'."
   },
   {
-   "nom": "appelle_main_en_porte_voix",
+   "nom": "appelle_en_agitant_la_main",
    "categorie": "parole",
    "images": [
     "r29_16",
@@ -2638,7 +2719,7 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 8,
-   "description": "Bouche grande ouverte, main près de la bouche pour crier (r29_16-r29_17), puis salue encore bouche ouverte (r29_18-r29_19).",
+   "description": "Bouche grande ouverte (il crie), la main levée et agitée au-dessus de l'épaule, penché en avant (r29_16-r29_17), puis toujours la main levée, bouche ouverte (r29_18-r29_19). La main n'est PAS près de la bouche (pas de porte-voix).",
    "usage": "appeler quelqu'un de loin (« HÉ ! PAR ICI ! »).",
    "interdit": "pas de la douleur."
   },
@@ -3224,23 +3305,23 @@
    "images": [
     "r51_3",
     "r51_4",
-    "r51_5"
+    "r51_5",
+    "r51_6",
+    "r51_7"
    ],
    "regarde": "G",
    "boucle": "non",
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Debout (r51_3), yeux fermés, bouche ouverte (bâillement, r51_4), se frotte les yeux (r51_5).",
-   "usage": "fatigue, ennui, réveil.",
+   "description": "Debout, yeux fermés : bâille bouche grande ouverte (r51_3-r51_4), se frotte les yeux avec de petites larmes bleues de bâillement (r51_5-r51_6), laisse retomber les bras (r51_7).",
+   "usage": "fatigue, ennui, réveil ; enchaîner 'dort_debout' pour le gag du sommeil.",
    "interdit": "pas un cri."
   },
   {
    "nom": "dort_debout",
    "categorie": "emotion",
    "images": [
-    "r51_6",
-    "r51_7",
     "r51_8",
     "r51_9",
     "r51_10",
@@ -3252,11 +3333,11 @@
     "r51_16"
    ],
    "regarde": "G",
-   "boucle": "cassee",
+   "boucle": "propre",
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Debout, tête basse, yeux fermés, il somnole ; seules les queues bougent (r51_16 se rapproche de r51_9 : petit saut au bouclage).",
+   "description": "Debout, tête basse, yeux fermés, il somnole ; seules les queues bougent. Boucle propre r51_8 -> r51_16 (r51_6-r51_7, main qui frotte l'œil + larmes, sont passées dans 'baille').",
    "usage": "s'endort debout pendant une explication interminable (gag).",
    "interdit": "pas un KO."
   },
@@ -3390,7 +3471,7 @@
    "interdit": "ne pas tenir longtemps."
   },
   {
-   "nom": "etire_main_sur_la_tete",
+   "nom": "suspendu_d_une_main",
    "categorie": "saut",
    "images": [
     "r41_5",
@@ -3402,9 +3483,9 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 10,
-   "description": "Corps tout étiré à la verticale, une main sur la tête, queues dessous.",
-   "usage": "aspiré vers le haut / tiré par le haut.",
-   "interdit": "pas un idle."
+   "description": "Corps étiré à la verticale, un bras levé tout droit au-dessus de la tête, poing fermé (comme accroché à une poignée), jambes et queues pendantes (r41_5-r41_7).",
+   "usage": "suspendu d'une main (poignée, câble, rebord), tiré / soulevé par le haut.",
+   "interdit": "pas un idle au sol ; ce n'est pas « main sur la tête »."
   },
   {
    "nom": "vue_de_dos_bras_ecartes",
@@ -3419,7 +3500,7 @@
     "r39_9",
     "r39_10"
    ],
-   "regarde": "dos",
+   "regarde": "G",
    "boucle": "non",
    "impact": null,
    "ancre": "centre",
@@ -3429,15 +3510,43 @@
    "interdit": "pas pour parler."
   },
   {
-   "nom": "de_dos_course_et_saut",
-   "categorie": "special",
+   "nom": "de_dos_debout",
+   "categorie": "idle",
    "images": [
     "r42_22",
     "r42_23",
-    "r42_24",
+    "r42_24"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout vu de dos, bras un peu écartés, queues qui bougent légèrement.",
+   "usage": "plan subjectif derrière Sasaki qui regarde le décor / attend.",
+   "interdit": "jamais pour un dialogue ; ne pas mélanger avec les profils."
+  },
+  {
+   "nom": "de_dos_secoue_etoiles",
+   "categorie": "degat",
+   "images": [
     "r42_25",
     "r42_26",
-    "r42_27",
+    "r42_27"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Vu de dos : se tasse queues en éventail (r42_25), bascule sur le côté, queues par-dessus la tête, petits points blancs d'étourdissement au-dessus (r42_26), se rattrape une jambe levée (r42_27).",
+   "usage": "pris un choc / une secousse, vu de derrière.",
+   "interdit": "PAS dans une course normale (ces images étaient mélangées à la course de dos) ; pas pour parler."
+  },
+  {
+   "nom": "de_dos_court_et_saute",
+   "categorie": "deplacement",
+   "images": [
     "r42_28",
     "r42_29",
     "r43_0",
@@ -3445,15 +3554,57 @@
     "r43_2",
     "r43_3",
     "r43_4",
-    "r43_5",
+    "r43_5"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Vu de dos : court vers le fond (r42_28-r43_0, semelles noires), queues qui se déploient en ailes (r43_1-r43_3), retombe (r43_4) et se tient debout (r43_5).",
+   "usage": "plan de dos : il court puis saute vers le fond du décor.",
+   "interdit": "jamais pour un dialogue ; ne pas mélanger avec les profils."
+  },
+  {
+   "nom": "de_dos_saut_vertical",
+   "categorie": "saut",
+   "images": [
     "r43_6",
     "r43_7",
     "r43_8",
-    "r43_9",
+    "r43_9"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Vu de dos : saute droit, bras le long du corps, queues pendantes (r43_6-r43_7), retombe (r43_8-r43_9).",
+   "usage": "petit saut sur place vu de derrière.",
+   "interdit": "jamais pour un dialogue."
+  },
+  {
+   "nom": "de_dos_sonne_etoiles",
+   "categorie": "degat",
+   "images": [
     "r43_22",
     "r43_23",
     "r43_24",
-    "r43_25",
+    "r43_25"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Vu de dos : se tasse (r43_22, r43_24) et chancelle avec de petits points blancs d'étourdissement au-dessus de la tête (r43_23, r43_25).",
+   "usage": "sonné / secoué, vu de derrière.",
+   "interdit": "PAS dans une course ; pas pour parler."
+  },
+  {
+   "nom": "de_dos_bras_ecartes_regarde_derriere",
+   "categorie": "transition",
+   "images": [
     "r43_26",
     "r44_0",
     "r44_1",
@@ -3462,14 +3613,14 @@
     "r44_4",
     "r44_5"
    ],
-   "regarde": "dos",
+   "regarde": "G",
    "boucle": "non",
    "impact": null,
-   "ancre": "centre",
-   "fps_conseille": 12,
-   "description": "Tout un jeu de vues de DOS (stage spécial) : de dos bras écartés, jambes qui courent, sauts, queues relevées ; r44_3-r44_4 = 3/4 dos ; aucune image de profil pur.",
-   "usage": "plan subjectif derrière Sasaki qui court / saute vers le fond.",
-   "interdit": "jamais pour un dialogue ; ne pas les mélanger avec les profils."
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Vu de dos : lève un bras (r43_26), ouvre les bras (r44_0), se tient debout (r44_1-r44_2), tourne la tête vers la gauche par-dessus l'épaule (r44_3-r44_4), rouvre les bras (r44_5).",
+   "usage": "plan de dos : il découvre un lieu puis jette un œil derrière lui ; enchaîne bien sur 'se_tourne_de_face_et_parle'.",
+   "interdit": "jamais pour un long dialogue (visage à peine visible)."
   },
   {
    "nom": "de_dos_3_4_marche",
@@ -3482,7 +3633,7 @@
     "r43_14",
     "r43_15"
    ],
-   "regarde": "dos",
+   "regarde": "G",
    "boucle": "non",
    "impact": null,
    "ancre": "pieds",
@@ -3588,12 +3739,12 @@
    "usage": "gag : s'endort, ennui."
   },
   {
-   "nom": "examine_le_sol",
+   "nom": "accroupi_main_levee",
    "image": "r2_14",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "Accroupi, main tendue vers le sol.",
-   "usage": "dialogue : examine un indice / un appareil au sol, « intéressant… »."
+   "description": "Accroupi, une main levée devant lui à hauteur du menton, paume vers l'avant.",
+   "usage": "dialogue accroupi : « attends… », « chut », observe de près, réfléchit à voix basse."
   },
   {
    "nom": "assis_detendu",
@@ -3614,7 +3765,7 @@
   {
    "nom": "de_dos_regarde_le_fond",
    "image": "r5_4",
-   "regarde": "dos",
+   "regarde": "G",
    "ancre": "pieds",
    "description": "De dos, regarde vers le fond du décor.",
    "usage": "plan où il découvre un lieu (on voit le décor par-dessus son épaule)."
@@ -3696,8 +3847,8 @@
    "image": "r29_16",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "Bouche grande ouverte, main près de la bouche.",
-   "usage": "dialogue : crie pour appeler, alerte."
+   "description": "Bouche grande ouverte, main levée et agitée au-dessus de l'épaule.",
+   "usage": "dialogue : crie pour appeler quelqu'un de loin, alerte."
   },
   {
    "nom": "se_protege_peur",
@@ -3764,12 +3915,12 @@
    "usage": "peur, recul devant une menace."
   },
   {
-   "nom": "a_terre_face_contre_sol",
+   "nom": "etale_a_plat_ventre",
    "image": "r40_1",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "Allongé à plat ventre, face contre le sol.",
-   "usage": "au tapis / KO (immobile)."
+   "description": "Étalé à plat ventre, queues étalées ; visage de profil, œil ouvert, bouche ouverte.",
+   "usage": "s'est étalé (gag, trébuche) — PAS un KO ni une mort (il a les yeux ouverts)."
   },
   {
    "nom": "de_face_neutre",
@@ -3978,6 +4129,46 @@
    "ancre": "centre",
    "description": "En vol, queues au-dessus, jambes pendantes.",
    "usage": "dialogue en vol (préférer l'animation 'vol_stationnaire' : les queues doivent tourner)."
+  },
+  {
+   "nom": "de_dos_debout",
+   "image": "r14_3",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De dos, debout, bras le long du corps, queues pendantes.",
+   "usage": "plan par-dessus son épaule : il fait face à quelqu'un / à un lieu au fond du décor."
+  },
+  {
+   "nom": "trois_quarts_droite",
+   "image": "r14_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De 3/4 tourné vers la droite, debout, queues à gauche.",
+   "usage": "dialogue : écoute ou répond à quelqu'un placé à droite (variante du profil)."
+  },
+  {
+   "nom": "trois_quarts_bras_tendu",
+   "image": "r14_2",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De 3/4 face tourné vers la gauche, un bras tendu sur le côté, paume ouverte.",
+   "usage": "dialogue : montre quelque chose de la main, « par là »."
+  },
+  {
+   "nom": "trois_quarts_bras_tendu_droite",
+   "image": "r14_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Miroir exact de r14_2 : 3/4 face vers la droite, bras tendu sur le côté.",
+   "usage": "même usage que 'trois_quarts_bras_tendu' quand il regarde à droite."
+  },
+  {
+   "nom": "motive_poing_leve",
+   "image": "r47_0",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De 3/4, poing serré levé à hauteur d'épaule, bouche ouverte, sourire décidé.",
+   "usage": "dialogue : motivé, « allez, on y va ! », « je m'en occupe ! »."
   }
  ],
  "effets": [
@@ -4235,23 +4426,23 @@
   },
   {
    "image": "r41_0",
-   "raison": "la tête en bas (fin de culbute) : ne jamais figer"
+   "raison": "chute la tête la première (pieds en haut) : retirée de 'culbutes_projete' (qui finissait dessus) ; ne jamais figer ni finir une animation sur ces images"
   },
   {
    "image": "r41_1",
-   "raison": "la tête en bas (fin de culbute) : ne jamais figer"
+   "raison": "chute la tête la première (pieds en haut) : retirée de 'culbutes_projete' (qui finissait dessus) ; ne jamais figer ni finir une animation sur ces images"
   },
   {
    "image": "r41_2",
-   "raison": "la tête en bas (fin de culbute) : ne jamais figer"
+   "raison": "chute la tête la première (pieds en haut) : retirée de 'culbutes_projete' (qui finissait dessus) ; ne jamais figer ni finir une animation sur ces images"
   },
   {
    "image": "r41_3",
-   "raison": "la tête en bas (fin de culbute) : ne jamais figer"
+   "raison": "chute la tête la première (pieds en haut) : retirée de 'culbutes_projete' (qui finissait dessus) ; ne jamais figer ni finir une animation sur ces images"
   },
   {
    "image": "r41_4",
-   "raison": "la tête en bas (fin de culbute) : ne jamais figer"
+   "raison": "chute la tête la première (pieds en haut) : retirée de 'culbutes_projete' (qui finissait dessus) ; ne jamais figer ni finir une animation sur ces images"
   },
   {
    "image": "r35_24",
@@ -4428,10 +4619,42 @@
   {
    "image": "r42_21",
    "raison": "tête coupée net en bas : seulement derrière un cache du décor"
+  },
+  {
+   "image": "r36_20",
+   "raison": "de travers / pied en haut (salto) : ne jamais figer"
+  },
+  {
+   "image": "r36_21",
+   "raison": "la tête en bas (salto) : ne jamais figer"
+  },
+  {
+   "image": "r37_19",
+   "raison": "la tête en bas (sortie de salto) : ne jamais figer"
+  },
+  {
+   "image": "r38_4",
+   "raison": "roule sur le dos, visage à l'envers : ne jamais figer"
+  },
+  {
+   "image": "r38_5",
+   "raison": "roule sur le dos, visage à l'envers : ne jamais figer"
+  },
+  {
+   "image": "r38_6",
+   "raison": "roule sur le dos, visage à l'envers : ne jamais figer"
+  },
+  {
+   "image": "r40_20",
+   "raison": "la tête en bas (culbute) : ne jamais figer"
+  },
+  {
+   "image": "r40_21",
+   "raison": "de travers, tête en bas (culbute) : ne jamais figer"
   }
  ],
  "manque": [
-  "taper sur un clavier / bricoler avec des outils (aucune image : seulement 'accroupi_main_au_sol' r2_12 qui touche le sol)",
+  "taper sur un clavier / bricoler avec des outils (aucune image ; à défaut 'accroupi_main_levee', main levée devant lui)",
   "parler de profil (bouche qui s'ouvre/se ferme sans geste) : seulement des images bouche ouverte isolées (r1_1, r7_5-r7_10 en pointant, r29_14, r30_11)",
   "bras croisés",
   "colère franche (sourcils froncés, dents serrées)",
@@ -4439,11 +4662,11 @@
   "rire de profil (seulement 'de_face_cri_yeux_fermes' r44_13 et 'oups' r46_23)",
   "coup de poing / coup de pied à mains nues (ses attaques sont le coup de queue, la tornade, et deux objets empruntés : marteau, gants de boxe)",
   "touché simple debout (petit recul sans tomber) : seulement des chutes ('touche_renverse_crie', 'projete_et_culbute')",
-  "KO allongé sur le dos / mort (seulement 'a_terre_face_contre_sol' r40_1 à plat ventre)",
+  "KO / évanoui / mort : AUCUNE image allongée les yeux fermés ('etale_a_plat_ventre' r40_1 a l'œil ouvert, 'assis_sonne' r33_0 est assis) — pour un KO, garder 'assis_sonne' ou couper le plan",
   "se relever lentement du sol après un KO",
   "porter quelqu'un en vol (bras tendus 'vol_mains_vers_le_bas' sans le passager)",
   "tenir / utiliser un gadget électronique (seulement les jumelles et l'émeraude)"
  ],
  "meilleure_pose_dialogue": "r0_0",
- "notes": "ÉCHELLE NATIVE x1 : la planche n'est pas pré-agrandie (longueurs de plages de couleur 1,2,3… sans multiples de 2/3 ; 1 pixel planche = 1 pixel sprite). Sasaki debout = 31 px de haut (r0_0, oreilles -> semelles), ~41 px de large avec les queues. STYLE : sprites GBA Sonic Advance 3 (Tails), contour noir (16,16,16), orange (248,184,32)/(232,136,32)/(184,80,16), blanc fourrure/gants (248,248,248) et gris-bleu (168,200,216). SENS : regarde à GAUCHE par défaut ; exceptions : 'celebre_poing_leve_vers_la_droite' (r47_12-r47_20, D), fins de 'demi_tour_en_vol' (r27_13), 'a_plat_ventre_pivote' (r29_10), 'se_retourne_de_dos' (r45_9), vues de face (F) et de dos (lignes 38-39, 42-44, 50-51). Paires miroir exactes sur la planche : r13_18/19, r14_2/4, r26_7/8, r28_11/12, r29_7/10, r29_8/9, r36_10/14, r36_11/13, r36_15/17, r42_17/20, r42_18/19, r47_3/14, r47_5/16, r47_6/17. DÉCOUPE : slice_sheet.py --exclude 0,2731,1032,136 (cadre blanc de crédits 'Miles Tails Prower - Sonic Advance 3 / ripped by Ren Foxx Ramos' + petit renard en bas, y >= 2735) ; fond déjà transparent (aucun --bg : le blanc pur 255 n'existe que dans ce cadre, les blancs du perso sont 248). Puis work/sasaki/fix_boxes.py : les particules < 60 px (gouttes de sueur, étoiles roses/blanches, traits de choc bleus, bas de tornade, bouts de main) sont recollées à l'image la plus proche (153 morceaux) ; gardés à part : r19_11 et r24_1/r24_3 (effets). ORGANISATION : idles et attentes (l.0-7, dont jumelles), marches/courses (l.7-11), boules (l.11-13), sauts/chutes (l.14-16), vol (l.16-17, 26-27), objets empruntés gants/marteau (l.18-19, 23-24), équilibre (l.20), coup de queue (l.21), tornade et étourdi (l.22-23), dégâts et culbutes (l.32-41), stage spécial de dos (l.38-44), poses de face/victoire/émeraude (l.44-48), course en hélice, départ de dos, sommeil debout (l.49-51). CAPACITÉS (règles du film) : Sasaki VOLE avec ses queues (vol_stationnaire, vol_en_avant, plane_bas, vol_fatigue), attaque avec le coup de queue et la tornade ; il ne fait pas de homing attack (réservée à Evan). Le marteau et les gants de boxe sont des objets empruntés : à n'utiliser que si la scène les justifie. Les jumelles sont le seul 'gadget' : idéal pour son côté intello/repérage. Le moteur doit faire TOURNER les queues en vol (jamais d'image fixe en l'air sauf pose 'vol_neutre' très brève)."
+ "notes": "ÉCHELLE NATIVE x1 : la planche n'est pas pré-agrandie (longueurs de plages de couleur 1,2,3… sans multiples de 2/3 ; 1 pixel planche = 1 pixel sprite). Sasaki debout = 31 px de haut (r0_0, oreilles -> semelles), ~41 px de large avec les queues. STYLE : sprites GBA Sonic Advance 3 (Tails), contour noir (16,16,16), orange (248,184,32)/(232,136,32)/(184,80,16), blanc fourrure/gants (248,248,248) et gris-bleu (168,200,216). SENS : regarde à GAUCHE par défaut ; exceptions : 'celebre_poing_leve_vers_la_droite' (r47_12-r47_20, D), fins de 'demi_tour_en_vol' (r27_13), 'a_plat_ventre_pivote' (r29_10), 'demi_tour_au_sol' (r14_8), 'se_retourne_de_dos' (r45_9), vues de face (F) ; les vues de dos (lignes 38-39, 42-44, 50-51) sont notées 'G' (et non plus 'dos', que engine/catalog.py lisait comme 'D' = droite, d'où un miroir parasite). Paires miroir exactes sur la planche : r13_18/19, r14_2/4, r26_7/8, r28_11/12, r29_7/10, r29_8/9, r36_10/14, r36_11/13, r36_15/17, r42_17/20, r42_18/19, r47_3/14, r47_5/16, r47_6/17. DÉCOUPE : slice_sheet.py --exclude 0,2731,1032,136 (cadre blanc de crédits 'Miles Tails Prower - Sonic Advance 3 / ripped by Ren Foxx Ramos' + petit renard en bas, y >= 2735) ; fond déjà transparent (aucun --bg : le blanc pur 255 n'existe que dans ce cadre, les blancs du perso sont 248). Puis work/sasaki/fix_boxes.py : les particules < 60 px (gouttes de sueur, étoiles roses/blanches, traits de choc bleus, bas de tornade, bouts de main) sont recollées à l'image la plus proche (153 morceaux) ; gardés à part : r19_11 et r24_1/r24_3 (effets). ORGANISATION : idles et attentes (l.0-7, dont jumelles), marches/courses (l.7-11), boules (l.11-13), sauts/chutes (l.14-16), vol (l.16-17, 26-27), objets empruntés gants/marteau (l.18-19, 23-24), équilibre (l.20), coup de queue (l.21), tornade et étourdi (l.22-23), dégâts et culbutes (l.32-41), stage spécial de dos (l.38-44), poses de face/victoire/émeraude (l.44-48), course en hélice, départ de dos, sommeil debout (l.49-51). CAPACITÉS (règles du film) : Sasaki VOLE avec ses queues (vol_stationnaire, vol_en_avant, plane_bas, vol_fatigue), attaque avec le coup de queue et la tornade ; il ne fait pas de homing attack (réservée à Evan). Le marteau et les gants de boxe sont des objets empruntés : à n'utiliser que si la scène les justifie. Les jumelles sont le seul 'gadget' : idéal pour son côté intello/repérage. Le moteur doit faire TOURNER les queues en vol (jamais d'image fixe en l'air sauf pose 'vol_neutre' très brève). RELECTURE ADVERSE (corrections) : boucles nettoyées (vol_de_dos, recroqueville_en_l_air, dort_debout, plane_bas, boule_tourbillon) ; animations fourre-tout découpées (culbutes_projete -> elan_puis_culbutes + culbutes_projete ; vrilles_acrobatiques -> vrille_sur_place + saltos_en_chaine ; de_dos_course_et_saut -> 6 animations de dos, les images d'étourdissement de dos étant isolées ; pivote_vues_diverses -> demi_tour_au_sol + 4 poses) ; noms/descriptions faux corrigés (tire_vers_l_avant, appelle_en_agitant_la_main, accroupi_main_levee, etale_a_plat_ventre, crie_en_l_air_et_se_ramasse, court_tete_vers_la_camera, suspendu_d_une_main, gants déjà enfilés). DÉCOUPE : le trait noir 5x1 px recollé sous r29_5 / r29_6 par fix_boxes.py (morceau détaché qui flottait sous le perso) a été retiré de boxes.json (hauteur de boîte réduite) — à refaire si on relance fix_boxes.py."
 }

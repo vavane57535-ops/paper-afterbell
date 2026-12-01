@@ -1,0 +1,388 @@
+[
+ {
+  "fichier": "tech/scan/scanner_rapide_01.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "scanner",
+   "moteur"
+  ],
+  "description": "Scanner de bureau, aperçu rapide : chariot qui part, balaye et revient (moteur pas à pas). Scan rapide de Metallix.",
+  "duree_s": 7.28,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/scanner-fast-s1414.html",
+  "pack": "BigSoundBank : « Scanner, fast » (#1414)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.6,
+   "niveau95_db": -13.5,
+   "paliers_ecretage_source": 12,
+   "cle_source": "bsb:1414",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/scan/scanner_lent_01.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "scanner",
+   "analyse",
+   "copie"
+  ],
+  "description": "Scanner de bureau, scan lent : longue montée du chariot en grésillant (≈16 s). Analyse lente / copie des capacités.",
+  "duree_s": 14.951,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/scanner-slow-s1415.html",
+  "pack": "BigSoundBank : « Scanner, slow » (#1415)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.6,
+   "niveau95_db": -17.1,
+   "paliers_ecretage_source": 4,
+   "cle_source": "bsb:1415",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/scan/balayage_radio_01.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "radio",
+   "frequence",
+   "signal",
+   "piratage"
+  ],
+  "description": "Balayage manuel d’un tuner radio : souffle, bouts de voix/musique et sifflements qui défilent. Recherche de signal, piratage de fréquence.",
+  "duree_s": 6.113,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/radio-frequency-sweep-1-s2617.html",
+  "pack": "BigSoundBank : « Radio, frequency sweep #1 » (#2617)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient de courts bouts de radio (voix / musique) inintelligibles.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.0,
+   "niveau95_db": -14.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2617",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/scan/balayage_radio_02.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "radio",
+   "frequence",
+   "signal",
+   "piratage"
+  ],
+  "description": "Balayage manuel d’un tuner radio : souffle, bouts de voix/musique et sifflements qui défilent. Recherche de signal, piratage de fréquence.",
+  "duree_s": 11.429,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/radio-frequency-sweep-2-s2618.html",
+  "pack": "BigSoundBank : « Radio, Frequency Sweep #2 » (#2618)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient de courts bouts de radio (voix / musique) inintelligibles.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.7,
+   "niveau95_db": -15.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2618",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/scan/balayage_radio_03.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "radio",
+   "frequence",
+   "signal",
+   "piratage"
+  ],
+  "description": "Balayage manuel d’un tuner radio : souffle, bouts de voix/musique et sifflements qui défilent. Recherche de signal, piratage de fréquence.",
+  "duree_s": 8.004,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/radio-frequency-sweep-3-s2619.html",
+  "pack": "BigSoundBank : « Radio, frequency sweep #3 » (#2619)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient de courts bouts de radio (voix / musique) inintelligibles.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.4,
+   "niveau95_db": -20.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2619",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/scan/balayage_radio_04.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "radio",
+   "frequence",
+   "signal",
+   "piratage"
+  ],
+  "description": "Balayage manuel d’un tuner radio : souffle, bouts de voix/musique et sifflements qui défilent. Recherche de signal, piratage de fréquence.",
+  "duree_s": 3.095,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/radio-frequency-sweep-4-s2620.html",
+  "pack": "BigSoundBank : « Radio, frequency sweep #4 » (#2620)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient de courts bouts de radio (voix / musique) inintelligibles.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.1,
+   "niveau95_db": -13.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2620",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/scan/balayage_radio_05.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "radio",
+   "frequence",
+   "signal",
+   "piratage"
+  ],
+  "description": "Balayage manuel d’un tuner radio : souffle, bouts de voix/musique et sifflements qui défilent. Recherche de signal, piratage de fréquence.",
+  "duree_s": 8.634,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/radio-frequency-sweep-5-s2621.html",
+  "pack": "BigSoundBank : « Radio, frequency sweep #5 » (#2621)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient de courts bouts de radio (voix / musique) inintelligibles.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.9,
+   "niveau95_db": -14.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2621",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/scan/balayage_radio_06.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "radio",
+   "frequence",
+   "signal",
+   "piratage"
+  ],
+  "description": "Balayage manuel d’un tuner radio : souffle, bouts de voix/musique et sifflements qui défilent. Recherche de signal, piratage de fréquence.",
+  "duree_s": 9.596,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/radio-frequency-sweep-6-s2622.html",
+  "pack": "BigSoundBank : « Radio, frequency sweep #6 » (#2622)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient de courts bouts de radio (voix / musique) inintelligibles.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -29.4,
+   "niveau95_db": -23.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2622",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/scan/balayage_radio_07.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "radio",
+   "frequence",
+   "signal",
+   "piratage"
+  ],
+  "description": "Balayage manuel d’un tuner radio : souffle, bouts de voix/musique et sifflements qui défilent. Recherche de signal, piratage de fréquence.",
+  "duree_s": 16.455,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/radio-frequency-sweep-7-s2623.html",
+  "pack": "BigSoundBank : « Radio, frequency sweep #7 » (#2623)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient de courts bouts de radio (voix / musique) inintelligibles.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.2,
+   "niveau95_db": -13.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2623",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/scan/balayage_radio_08.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "radio",
+   "frequence",
+   "signal",
+   "piratage"
+  ],
+  "description": "Balayage manuel d’un tuner radio : souffle, bouts de voix/musique et sifflements qui défilent. Recherche de signal, piratage de fréquence.",
+  "duree_s": 7.779,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/radio-frequency-sweep-8-s2624.html",
+  "pack": "BigSoundBank : « Radio, frequency sweep #8 » (#2624)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient de courts bouts de radio (voix / musique) inintelligibles.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.9,
+   "niveau95_db": -12.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2624",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/scan/balayage_radio_09.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "radio",
+   "frequence",
+   "signal",
+   "piratage"
+  ],
+  "description": "Balayage manuel d’un tuner radio : souffle, bouts de voix/musique et sifflements qui défilent. Recherche de signal, piratage de fréquence.",
+  "duree_s": 10.26,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/radio-frequency-sweep-9-s2625.html",
+  "pack": "BigSoundBank : « Radio, frequency sweep #9 » (#2625)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient de courts bouts de radio (voix / musique) inintelligibles.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -26.1,
+   "niveau95_db": -20.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2625",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/scan/balayage_radio_10.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "radio",
+   "frequence",
+   "signal",
+   "piratage"
+  ],
+  "description": "Balayage manuel d’un tuner radio : souffle, bouts de voix/musique et sifflements qui défilent. Recherche de signal, piratage de fréquence.",
+  "duree_s": 8.495,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/radio-frequency-sweep-10-s2626.html",
+  "pack": "BigSoundBank : « Radio, frequency sweep #10 » (#2626)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient de courts bouts de radio (voix / musique) inintelligibles.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.2,
+   "niveau95_db": -12.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2626",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/scan/imprimante_jet_encre_01.wav",
+  "categorie": "tech/scan",
+  "tags": [
+   "scan",
+   "balayage",
+   "imprimante",
+   "machine",
+   "mecanique"
+  ],
+  "description": "Imprimante à jet d’encre : chariot qui va-et-vient par saccades (10 s). Balayage mécanique, machine qui travaille.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/inkjet-printer-s0169.html",
+  "pack": "BigSoundBank : « Inkjet printer » (#0169)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.3,
+   "niveau95_db": -16.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0169",
+   "morceau": [
+    2.0,
+    12.0
+   ],
+   "conditions": "Studio"
+  }
+ }
+]

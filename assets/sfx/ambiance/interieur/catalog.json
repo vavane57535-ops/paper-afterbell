@@ -1,0 +1,180 @@
+[
+ {
+  "fichier": "ambiance/interieur/piece_calme_appartement_01.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "interieur",
+   "room_tone",
+   "calme",
+   "boucle"
+  ],
+  "description": "Ambiance intérieure (room tone) : appartement parisien, fenêtre fermée : bourdonnement grave lointain, ville étouffée.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/paris-apartment-closed-window-s0080.html",
+  "pack": "BigSoundBank : « Paris Apartment. Closed Window. » (#0080)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -16.4,
+   "niveau95_db": -11.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0080",
+   "morceau": [
+    30.0,
+    60.0
+   ],
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "ambiance/interieur/piece_calme_appartement_02.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "interieur",
+   "room_tone",
+   "calme",
+   "boucle"
+  ],
+  "description": "Ambiance intérieure (room tone) : appartement en rez-de-chaussée, fenêtre fermée, jour de pluie : calme, quelques bruits lointains.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apartment-closed-window-s2387.html",
+  "pack": "BigSoundBank : « Apartment Closed Window » (#2387)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -28.6,
+   "niveau95_db": -20.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2387",
+   "morceau": [
+    20.0,
+    50.0
+   ],
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/interieur/bourdonnement_piece_01.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "interieur",
+   "room_tone",
+   "calme",
+   "boucle"
+  ],
+  "description": "Ambiance intérieure (room tone) : ton de pièce enregistré (bourdonnement électrique de fond, façon vaisseau / salle des serveurs).",
+  "duree_s": 4.574,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ambient-spaceship-hums",
+  "pack": "OpenGameArt : « Ambient spaceship hums (room tone) »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -11.9,
+   "niveau95_db": -8.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ambient-spaceship-hums",
+   "morceau": [
+    0.0,
+    30.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/interieur/bourdonnement_piece_02.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "interieur",
+   "room_tone",
+   "calme",
+   "boucle"
+  ],
+  "description": "Ambiance intérieure (room tone) : ton de pièce enregistré, second bourdonnement.",
+  "duree_s": 2.263,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ambient-spaceship-hums",
+  "pack": "OpenGameArt : « Ambient spaceship hums (room tone) »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -10.5,
+   "niveau95_db": -7.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ambient-spaceship-hums",
+   "morceau": [
+    0.0,
+    30.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/interieur/couloir_hopital_01.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "interieur",
+   "room_tone",
+   "calme",
+   "boucle"
+  ],
+  "description": "Ambiance intérieure (room tone) : couloir de maternité : grand calme, pas et portes au loin.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/motherhood-corridor-s0874.html",
+  "pack": "BigSoundBank : « Motherhood: Corridor » (#0874)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.6,
+   "niveau95_db": -19.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0874",
+   "morceau": [
+    20.0,
+    45.0
+   ],
+   "conditions": "Indoor, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/interieur/horloge_tic_tac_01.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "horloge",
+   "tic_tac",
+   "attente",
+   "suspense",
+   "boucle"
+  ],
+  "description": "Vraie horloge qui fait tic-tac (4 s, boucle). Attente, suspense, silence gênant.",
+  "duree_s": 3.987,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -25.9,
+   "niveau95_db": -17.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ }
+]

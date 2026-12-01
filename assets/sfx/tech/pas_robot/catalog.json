@@ -1,0 +1,422 @@
+[
+ {
+  "fichier": "tech/pas_robot/pas_metal_beton_01.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "metal",
+   "beton",
+   "metallix"
+  ],
+  "description": "Pas d’un pied métallique sur du béton (vrai enregistrement) : impact sec et métallique avec petit tintement. Pas de robot / de Metallix.",
+  "duree_s": 0.128,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/metal-footsteps-on-concrete",
+  "pack": "OpenGameArt : « Metal footsteps on concrete »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.9,
+   "niveau95_db": -17.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:metal-footsteps-on-concrete",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_metal_beton_02.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "metal",
+   "beton",
+   "metallix"
+  ],
+  "description": "Pas d’un pied métallique sur du béton (vrai enregistrement) : impact sec et métallique avec petit tintement. Pas de robot / de Metallix.",
+  "duree_s": 0.081,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/metal-footsteps-on-concrete",
+  "pack": "OpenGameArt : « Metal footsteps on concrete »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -18.1,
+   "niveau95_db": -16.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:metal-footsteps-on-concrete",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_metal_beton_03.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "metal",
+   "beton",
+   "metallix"
+  ],
+  "description": "Pas d’un pied métallique sur du béton (vrai enregistrement) : impact sec et métallique avec petit tintement. Pas de robot / de Metallix.",
+  "duree_s": 0.133,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/metal-footsteps-on-concrete",
+  "pack": "OpenGameArt : « Metal footsteps on concrete »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.1,
+   "niveau95_db": -20.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:metal-footsteps-on-concrete",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_metal_beton_04.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "metal",
+   "beton",
+   "metallix"
+  ],
+  "description": "Pas d’un pied métallique sur du béton (vrai enregistrement) : impact sec et métallique avec petit tintement. Pas de robot / de Metallix.",
+  "duree_s": 0.141,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/metal-footsteps-on-concrete",
+  "pack": "OpenGameArt : « Metal footsteps on concrete »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -23.4,
+   "niveau95_db": -18.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:metal-footsteps-on-concrete",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_metal_beton_05.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "metal",
+   "beton",
+   "metallix"
+  ],
+  "description": "Pas d’un pied métallique sur du béton (vrai enregistrement) : impact sec et métallique avec petit tintement. Pas de robot / de Metallix.",
+  "duree_s": 0.168,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/metal-footsteps-on-concrete",
+  "pack": "OpenGameArt : « Metal footsteps on concrete »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -25.3,
+   "niveau95_db": -20.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:metal-footsteps-on-concrete",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_metal_beton_06.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "metal",
+   "beton",
+   "metallix"
+  ],
+  "description": "Pas d’un pied métallique sur du béton (vrai enregistrement) : impact sec et métallique avec petit tintement. Pas de robot / de Metallix.",
+  "duree_s": 0.151,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/metal-footsteps-on-concrete",
+  "pack": "OpenGameArt : « Metal footsteps on concrete »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -26.0,
+   "niveau95_db": -21.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:metal-footsteps-on-concrete",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_metal_beton_07.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "metal",
+   "beton",
+   "metallix"
+  ],
+  "description": "Pas d’un pied métallique sur du béton (vrai enregistrement) : impact sec et métallique avec petit tintement. Pas de robot / de Metallix.",
+  "duree_s": 0.1,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/metal-footsteps-on-concrete",
+  "pack": "OpenGameArt : « Metal footsteps on concrete »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -19.6,
+   "niveau95_db": -17.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:metal-footsteps-on-concrete",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_metal_beton_08.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "metal",
+   "beton",
+   "metallix"
+  ],
+  "description": "Pas d’un pied métallique sur du béton (vrai enregistrement) : impact sec et métallique avec petit tintement. Pas de robot / de Metallix.",
+  "duree_s": 0.133,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/metal-footsteps-on-concrete",
+  "pack": "OpenGameArt : « Metal footsteps on concrete »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.2,
+   "niveau95_db": -16.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:metal-footsteps-on-concrete",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_metal_beton_09.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "metal",
+   "beton",
+   "metallix"
+  ],
+  "description": "Pas d’un pied métallique sur du béton (vrai enregistrement) : impact sec et métallique avec petit tintement. Pas de robot / de Metallix.",
+  "duree_s": 0.101,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/metal-footsteps-on-concrete",
+  "pack": "OpenGameArt : « Metal footsteps on concrete »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -19.7,
+   "niveau95_db": -17.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:metal-footsteps-on-concrete",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_metal_beton_10.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "metal",
+   "beton",
+   "metallix"
+  ],
+  "description": "Pas d’un pied métallique sur du béton (vrai enregistrement) : impact sec et métallique avec petit tintement. Pas de robot / de Metallix.",
+  "duree_s": 0.142,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/metal-footsteps-on-concrete",
+  "pack": "OpenGameArt : « Metal footsteps on concrete »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.2,
+   "niveau95_db": -16.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:metal-footsteps-on-concrete",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_robot_lourd_01.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "lourd",
+   "metallix",
+   "gros_robot"
+  ],
+  "description": "Pas de gros robot (sonothèque Berklee, Lee Barkovich) : gros pas lourd avec grondement, avec bruit de mécanique.",
+  "duree_s": 0.679,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/robotic-mechanic-step-sounds",
+  "pack": "OpenGameArt : « Robotic/mechanic step sounds »",
+  "auteur": "Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -9.4,
+   "niveau95_db": -6.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:robotic-mechanic-step-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_robot_lourd_02.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "lourd",
+   "metallix",
+   "gros_robot"
+  ],
+  "description": "Pas de gros robot (sonothèque Berklee, Lee Barkovich) : gros pas lourd métallique, avec bruit de mécanique.",
+  "duree_s": 0.699,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/robotic-mechanic-step-sounds",
+  "pack": "OpenGameArt : « Robotic/mechanic step sounds »",
+  "auteur": "Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -9.1,
+   "niveau95_db": -6.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:robotic-mechanic-step-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_robot_lourd_03.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "lourd",
+   "metallix",
+   "gros_robot"
+  ],
+  "description": "Pas de gros robot (sonothèque Berklee, Lee Barkovich) : pas lourd plus court, avec bruit de mécanique.",
+  "duree_s": 0.648,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/robotic-mechanic-step-sounds",
+  "pack": "OpenGameArt : « Robotic/mechanic step sounds »",
+  "auteur": "Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.1,
+   "niveau95_db": -9.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:robotic-mechanic-step-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/pas_robot_lourd_04.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "lourd",
+   "metallix",
+   "gros_robot"
+  ],
+  "description": "Pas de gros robot (sonothèque Berklee, Lee Barkovich) : pas lourd sourd, avec bruit de mécanique.",
+  "duree_s": 0.466,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/robotic-mechanic-step-sounds",
+  "pack": "OpenGameArt : « Robotic/mechanic step sounds »",
+  "auteur": "Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.9,
+   "niveau95_db": -9.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:robotic-mechanic-step-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/pas_robot/robot_ecrase_sol_01.wav",
+  "categorie": "tech/pas_robot",
+  "tags": [
+   "pas",
+   "robot",
+   "stomp",
+   "atterrissage",
+   "lourd"
+  ],
+  "description": "Gros robot qui écrase le sol (stomp) : impact lourd + mécanique qui grince (≈1,6 s).",
+  "duree_s": 1.608,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/robotic-mechanic-step-sounds",
+  "pack": "OpenGameArt : « Robotic/mechanic step sounds »",
+  "auteur": "Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.6,
+   "niveau95_db": -6.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:robotic-mechanic-step-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ }
+]

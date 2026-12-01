@@ -6566,16 +6566,8 @@
 "x": 245,
 "y": 1480,
 "w": 45,
-"h": 31,
-"area": 575,
-"fragments": [
-[
-260,
-1510,
-5,
-1
-]
-],
+"h": 25,
+"area": 570,
 "id": "r29_5",
 "row": 29,
 "k": 5
@@ -6584,16 +6576,8 @@
 "x": 305,
 "y": 1480,
 "w": 45,
-"h": 31,
-"area": 568,
-"fragments": [
-[
-321,
-1510,
-4,
-1
-]
-],
+"h": 25,
+"area": 564,
 "id": "r29_6",
 "row": 29,
 "k": 6
@@ -12191,5 +12175,5 @@
 "k": 16
 }
 ],
-"note": "slice_sheet.py --exclude 0,2731,1032,136 puis work/sasaki/fix_boxes.py (particules < 60 px rattach\u00e9es \u00e0 l'image la plus proche)"
+"note": "slice_sheet.py --exclude 0,2731,1032,136 puis work/sasaki/fix_boxes.py (particules < 60 px rattach\u00e9es \u00e0 l'image la plus proche) ; relecture : fragment noir 5x1 (trait d\u00e9tach\u00e9 sous le corps) retir\u00e9 de r29_5 et r29_6 (hauteur r\u00e9duite)"
 }

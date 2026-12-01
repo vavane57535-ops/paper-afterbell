@@ -1,0 +1,887 @@
+[
+ {
+  "fichier": "tech/bips/bip_montre_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "montre",
+   "notification",
+   "court"
+  ],
+  "description": "Bip d’une vraie montre digitale (enregistré au micro) : bip court et aigu. Validation, notification discrète.",
+  "duree_s": 0.07,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/digital-watch-beep-1-s2254.html",
+  "pack": "BigSoundBank : « Digital watch, beep #1 » (#2254)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.5,
+   "niveau95_db": -16.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2254",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_montre_02.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "montre",
+   "notification",
+   "court"
+  ],
+  "description": "Bip d’une vraie montre digitale (enregistré au micro) : bip court et aigu. Validation, notification discrète.",
+  "duree_s": 0.067,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/digital-watch-beep-2-s2255.html",
+  "pack": "BigSoundBank : « Digital watch, beep #2 » (#2255)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.7,
+   "niveau95_db": -14.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2255",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_appareil_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "appareil",
+   "electronique",
+   "marche_arret"
+  ],
+  "description": "Bip d’un vrai appareil de mesure électronique (marche/arrêt) : bip électronique court.",
+  "duree_s": 0.553,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electronic-device-beeps-s0760.html",
+  "pack": "BigSoundBank : « Electronic device beeps » (#0760)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -10.8,
+   "niveau95_db": -7.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0760",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_appareil_02.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "appareil",
+   "electronique",
+   "marche_arret"
+  ],
+  "description": "Bip d’un vrai appareil de mesure électronique (marche/arrêt) : bip électronique court.",
+  "duree_s": 0.554,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electronic-device-beeps-s0760.html",
+  "pack": "BigSoundBank : « Electronic device beeps » (#0760)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.4,
+   "niveau95_db": -8.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0760",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_appareil_03.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "appareil",
+   "electronique",
+   "marche_arret"
+  ],
+  "description": "Bip d’un vrai appareil de mesure électronique (marche/arrêt) : bip électronique court.",
+  "duree_s": 0.554,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electronic-device-beeps-s0760.html",
+  "pack": "BigSoundBank : « Electronic device beeps » (#0760)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.8,
+   "niveau95_db": -8.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0760",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_onduleur_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "erreur",
+   "alarme",
+   "onduleur",
+   "coupure_courant"
+  ],
+  "description": "Bip d’alarme d’un vrai onduleur (coupure de courant) : bip électronique insistant. Erreur système, batterie faible.",
+  "duree_s": 0.366,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/inverter-beeps-s1030.html",
+  "pack": "BigSoundBank : « Inverter beeps » (#1030)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -10.5,
+   "niveau95_db": -9.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1030",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_onduleur_02.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "erreur",
+   "alarme",
+   "onduleur",
+   "coupure_courant"
+  ],
+  "description": "Bip d’alarme d’un vrai onduleur (coupure de courant) : bip électronique insistant. Erreur système, batterie faible.",
+  "duree_s": 1.068,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/inverter-beeps-s1030.html",
+  "pack": "BigSoundBank : « Inverter beeps » (#1030)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.2,
+   "niveau95_db": -9.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1030",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_onduleur_03.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "erreur",
+   "alarme",
+   "onduleur",
+   "coupure_courant"
+  ],
+  "description": "Bip d’alarme d’un vrai onduleur (coupure de courant) : bip électronique insistant. Erreur système, batterie faible.",
+  "duree_s": 0.448,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/inverter-beeps-s1030.html",
+  "pack": "BigSoundBank : « Inverter beeps » (#1030)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -9.8,
+   "niveau95_db": -8.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1030",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_detecteur_co_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "alerte",
+   "detecteur",
+   "erreur"
+  ],
+  "description": "Série de 4 bips d’un vrai détecteur de monoxyde de carbone. Alerte, erreur répétée.",
+  "duree_s": 0.827,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/carbon-monoxide-detector-s0925.html",
+  "pack": "BigSoundBank : « Carbon monoxide detector » (#0925)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -8.4,
+   "niveau95_db": -5.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0925",
+   "morceau": null,
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_avertisseur_voiture_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "avertissement",
+   "voiture",
+   "repete"
+  ],
+  "description": "Bip d’avertissement de voiture (phares restés allumés) : bips répétés. Avertissement, oubli.",
+  "duree_s": 1.958,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/sonor-signal-headlights-s0096.html",
+  "pack": "BigSoundBank : « Sonor signal: headlights » (#0096)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.9,
+   "niveau95_db": -11.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0096",
+   "morceau": [
+    0.2,
+    2.3
+   ],
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_touche_talkie_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "touche",
+   "code",
+   "clavier",
+   "saisie"
+  ],
+  "description": "Bip de touche d’un talkie-walkie : bip court de clavier électronique. Saisie de code.",
+  "duree_s": 0.438,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/walkie-talkie-keypad-tones-s0590.html",
+  "pack": "BigSoundBank : « Walkie talkie: Keypad tones » (#0590)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.0,
+   "niveau95_db": -22.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0590",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_touche_talkie_02.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "touche",
+   "code",
+   "clavier",
+   "saisie"
+  ],
+  "description": "Bip de touche d’un talkie-walkie : bip court de clavier électronique. Saisie de code.",
+  "duree_s": 0.579,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/walkie-talkie-keypad-tones-s0590.html",
+  "pack": "BigSoundBank : « Walkie talkie: Keypad tones » (#0590)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.9,
+   "niveau95_db": -22.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0590",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_touche_talkie_03.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "touche",
+   "code",
+   "clavier",
+   "saisie"
+  ],
+  "description": "Bip de touche d’un talkie-walkie : bip court de clavier électronique. Saisie de code.",
+  "duree_s": 0.503,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/walkie-talkie-keypad-tones-s0590.html",
+  "pack": "BigSoundBank : « Walkie talkie: Keypad tones » (#0590)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.2,
+   "niveau95_db": -22.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0590",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/bips/bip_touche_talkie_04.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "bip",
+   "touche",
+   "code",
+   "clavier",
+   "saisie"
+  ],
+  "description": "Bip de touche d’un talkie-walkie : bip court de clavier électronique. Saisie de code.",
+  "duree_s": 0.409,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/walkie-talkie-keypad-tones-s0590.html",
+  "pack": "BigSoundBank : « Walkie talkie: Keypad tones » (#0590)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -29.3,
+   "niveau95_db": -22.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0590",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/bips/acces_refuse_buzzer_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "acces_refuse",
+   "buzzer",
+   "erreur",
+   "refus",
+   "mauvaise_reponse"
+  ],
+  "description": "Vrai petit buzzer 12 V : « bzzzt » électrique rauque. ACCÈS REFUSÉ / PERMISSION REFUSÉE, mauvaise réponse.",
+  "duree_s": 0.195,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/buzzer-1-s1583.html",
+  "pack": "BigSoundBank : « Buzzer #1 » (#1583)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.5,
+   "niveau95_db": -9.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1583",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/bips/acces_refuse_buzzer_02.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "acces_refuse",
+   "buzzer",
+   "erreur",
+   "refus",
+   "mauvaise_reponse"
+  ],
+  "description": "Vrai petit buzzer 12 V : « bzzzt » électrique rauque. ACCÈS REFUSÉ / PERMISSION REFUSÉE, mauvaise réponse.",
+  "duree_s": 0.237,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/buzzer-2-s1584.html",
+  "pack": "BigSoundBank : « Buzzer #2 » (#1584)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.8,
+   "niveau95_db": -8.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1584",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/bips/acces_refuse_buzzer_03.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "acces_refuse",
+   "buzzer",
+   "erreur",
+   "refus",
+   "mauvaise_reponse"
+  ],
+  "description": "Vrai petit buzzer 12 V : « bzzzt » électrique rauque. ACCÈS REFUSÉ / PERMISSION REFUSÉE, mauvaise réponse.",
+  "duree_s": 0.475,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/buzzer-3-s1585.html",
+  "pack": "BigSoundBank : « Buzzer #3 » (#1585)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -10.6,
+   "niveau95_db": -8.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1585",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/bips/acces_refuse_buzzer_04.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "acces_refuse",
+   "buzzer",
+   "erreur",
+   "refus",
+   "mauvaise_reponse"
+  ],
+  "description": "Vrai petit buzzer 12 V : « bzzzt » électrique rauque. ACCÈS REFUSÉ / PERMISSION REFUSÉE, mauvaise réponse.",
+  "duree_s": 0.978,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/buzzer-4-s1586.html",
+  "pack": "BigSoundBank : « Buzzer #4 » (#1586)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -9.5,
+   "niveau95_db": -8.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1586",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/bips/acces_refuse_buzzer_05.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "acces_refuse",
+   "buzzer",
+   "erreur",
+   "refus",
+   "mauvaise_reponse"
+  ],
+  "description": "Vrai petit buzzer 12 V : « bzzzt » électrique rauque. ACCÈS REFUSÉ / PERMISSION REFUSÉE, mauvaise réponse.",
+  "duree_s": 2.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/buzzer-5-s1587.html",
+  "pack": "BigSoundBank : « Buzzer #5 » (#1587)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -9.3,
+   "niveau95_db": -9.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1587",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/bips/erreur_buzz_jeu_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "erreur",
+   "buzzer",
+   "acces_refuse",
+   "rate",
+   "comique"
+  ],
+  "description": "Buzzer du jeu « Docteur Maboul » (Operation) quand on touche le bord : « bzzzzz » électrique. Erreur, raté, accès refusé comique.",
+  "duree_s": 0.583,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/operation-game-1-s1682.html",
+  "pack": "BigSoundBank : « Operation (game) #1 » (#1682)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.0,
+   "niveau95_db": -11.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1682",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/bips/erreur_buzz_jeu_02.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "erreur",
+   "buzzer",
+   "acces_refuse",
+   "rate",
+   "comique"
+  ],
+  "description": "Buzzer du jeu « Docteur Maboul » (Operation) quand on touche le bord : « bzzzzz » électrique. Erreur, raté, accès refusé comique.",
+  "duree_s": 0.553,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/operation-game-2-s1683.html",
+  "pack": "BigSoundBank : « Operation (game) #2 » (#1683)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.3,
+   "niveau95_db": -11.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1683",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/bips/erreur_buzz_jeu_03.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "erreur",
+   "buzzer",
+   "acces_refuse",
+   "rate",
+   "comique"
+  ],
+  "description": "Buzzer du jeu « Docteur Maboul » (Operation) quand on touche le bord : « bzzzzz » électrique. Erreur, raté, accès refusé comique.",
+  "duree_s": 2.016,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/operation-game-5-s1686.html",
+  "pack": "BigSoundBank : « Operation (game) #5 » (#1686)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.9,
+   "niveau95_db": -11.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1686",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/bips/gache_electrique_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "acces_autorise",
+   "porte",
+   "deverrouillage",
+   "buzz",
+   "securite"
+  ],
+  "description": "Gâche électrique de porte qui se déverrouille : bourdonnement électrique « bzzz ». Accès autorisé, porte sécurisée qui s’ouvre.",
+  "duree_s": 0.65,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-strike-1-s3442.html",
+  "pack": "BigSoundBank : « Electric strike #1 » (#3442)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.7,
+   "niveau95_db": -16.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3442",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/bips/gache_electrique_02.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "acces_autorise",
+   "porte",
+   "deverrouillage",
+   "buzz",
+   "securite"
+  ],
+  "description": "Gâche électrique de porte qui se déverrouille : bourdonnement électrique « bzzz ». Accès autorisé, porte sécurisée qui s’ouvre.",
+  "duree_s": 0.971,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-strike-2-s3443.html",
+  "pack": "BigSoundBank : « Electric strike #2 » (#3443)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.5,
+   "niveau95_db": -16.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3443",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/bips/gache_electrique_03.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "acces_autorise",
+   "porte",
+   "deverrouillage",
+   "buzz",
+   "securite"
+  ],
+  "description": "Gâche électrique de porte qui se déverrouille : bourdonnement électrique « bzzz ». Accès autorisé, porte sécurisée qui s’ouvre.",
+  "duree_s": 1.581,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-strike-3-s3444.html",
+  "pack": "BigSoundBank : « Electric strike #3 » (#3444)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.2,
+   "niveau95_db": -17.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3444",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/bips/sonnerie_interphone_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "sonnerie",
+   "interphone",
+   "appel",
+   "notification"
+  ],
+  "description": "Sonnerie d’interphone d’appartement : « drrriing » électrique court.",
+  "duree_s": 0.418,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/intercom-ringtone-1-s2373.html",
+  "pack": "BigSoundBank : « Intercom, ringtone #1 » (#2373)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.7,
+   "niveau95_db": -9.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2373",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/bips/sonnerie_interphone_02.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "sonnerie",
+   "interphone",
+   "appel",
+   "notification"
+  ],
+  "description": "Sonnerie d’interphone d’appartement : « drrriing » électrique court.",
+  "duree_s": 0.631,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/intercom-ringtone-2-s2374.html",
+  "pack": "BigSoundBank : « Intercom, ringtone #2 » (#2374)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.4,
+   "niveau95_db": -8.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2374",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/bips/sonnerie_interphone_03.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "sonnerie",
+   "interphone",
+   "appel",
+   "notification"
+  ],
+  "description": "Sonnerie d’interphone d’appartement : « drrriing » électrique court.",
+  "duree_s": 0.791,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/intercom-ringtone-3-s2375.html",
+  "pack": "BigSoundBank : « Intercom, ringtone #3 » (#2375)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.8,
+   "niveau95_db": -9.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2375",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/bips/buzzer_continu_grave_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "buzzer",
+   "continu",
+   "grave",
+   "erreur"
+  ],
+  "description": "Buzzer de talkie-walkie posé sur une table : bourdonnement grave continu.",
+  "duree_s": 4.531,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/low-frequency-continuous-buzzer-s0593.html",
+  "pack": "BigSoundBank : « Low frequency continuous buzzer » (#0593)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -8.2,
+   "niveau95_db": -7.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0593",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/bips/buzzer_continu_aigu_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "buzzer",
+   "continu",
+   "aigu",
+   "erreur"
+  ],
+  "description": "Buzzer de talkie-walkie posé sur une table : bourdonnement aigu continu.",
+  "duree_s": 5.151,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/high-frequency-continuous-buzzer-s0594.html",
+  "pack": "BigSoundBank : « High frequency continuous buzzer » (#0594)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -4.5,
+   "niveau95_db": -4.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0594",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/bips/erreur_instrument_01.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "erreur",
+   "refus",
+   "interface",
+   "instrument"
+  ],
+  "description": "Son « négatif » fait avec un échantillon d’instrument réel (bibliothèques VCSL / VSCO) : note qui retombe. Erreur douce, refus.",
+  "duree_s": 1.03,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications",
+  "pack": "OpenGameArt : « UI sound effects (VCSL / VSCO 2 CE) »",
+  "auteur": "Robin Lamb (échantillons d’instruments réels VCSL et VSCO 2 CE)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.6,
+   "niveau95_db": -15.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/bips/erreur_instrument_02.wav",
+  "categorie": "tech/bips",
+  "tags": [
+   "erreur",
+   "refus",
+   "interface",
+   "instrument"
+  ],
+  "description": "Son « négatif » fait avec un échantillon d’instrument réel (bibliothèques VCSL / VSCO) : note qui retombe. Erreur douce, refus.",
+  "duree_s": 0.665,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications",
+  "pack": "OpenGameArt : « UI sound effects (VCSL / VSCO 2 CE) »",
+  "auteur": "Robin Lamb (échantillons d’instruments réels VCSL et VSCO 2 CE)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -18.2,
+   "niveau95_db": -11.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
+   "morceau": null,
+   "conditions": null
+  }
+ }
+]

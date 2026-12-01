@@ -1,0 +1,152 @@
+[
+ {
+  "fichier": "ambiance/ville/ville_nuit_paris_01.wav",
+  "categorie": "ambiance/ville",
+  "tags": [
+   "ville",
+   "exterieur",
+   "circulation",
+   "boucle"
+  ],
+  "description": "Vraie ville : Paris à 1 h du matin depuis un balcon : circulation lointaine, voix au loin. Fond extérieur lointain.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/paris-by-night-s0680.html",
+  "pack": "BigSoundBank : « Paris by Night » (#0680)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.4,
+   "niveau95_db": -17.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0680",
+   "morceau": [
+    5.0,
+    35.0
+   ],
+   "conditions": "Outdoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/ville/ville_nuit_apres_pluie_01.wav",
+  "categorie": "ambiance/ville",
+  "tags": [
+   "ville",
+   "exterieur",
+   "circulation",
+   "boucle"
+  ],
+  "description": "Vraie ville : nuit après la pluie en hiver : rumeur de ville et route mouillée. Fond extérieur lointain.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/night-after-rain-s0621.html",
+  "pack": "BigSoundBank : « Night after rain » (#0621)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -18.8,
+   "niveau95_db": -15.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0621",
+   "morceau": [
+    5.0,
+    30.0
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/ville/ville_par_fenetre_01.wav",
+  "categorie": "ambiance/ville",
+  "tags": [
+   "ville",
+   "exterieur",
+   "circulation",
+   "boucle"
+  ],
+  "description": "Vraie ville : appartement parisien fenêtre ouverte sur un boulevard. Fond extérieur lointain.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/paris-apartment-open-window-s0081.html",
+  "pack": "BigSoundBank : « Paris Apartment. Open Window » (#0081)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -19.8,
+   "niveau95_db": -15.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0081",
+   "morceau": [
+    30.0,
+    60.0
+   ],
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "ambiance/ville/autoroute_lointaine_01.wav",
+  "categorie": "ambiance/ville",
+  "tags": [
+   "ville",
+   "exterieur",
+   "circulation",
+   "boucle"
+  ],
+  "description": "Vraie ville : autoroute à 50 m : passages de voitures et camions. Fond extérieur lointain.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/highway-s0122.html",
+  "pack": "BigSoundBank : « Highway » (#0122)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.9,
+   "niveau95_db": -12.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0122",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "Outdoor"
+  }
+ },
+ {
+  "fichier": "ambiance/ville/petite_rue_paris_01.wav",
+  "categorie": "ambiance/ville",
+  "tags": [
+   "ville",
+   "exterieur",
+   "circulation",
+   "boucle"
+  ],
+  "description": "Vraie ville : petite rue parisienne le jour. Fond extérieur lointain.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/little-parisian-street-s1713.html",
+  "pack": "BigSoundBank : « Little Parisian Street » (#1713)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -25.9,
+   "niveau95_db": -19.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1713",
+   "morceau": [
+    20.0,
+    45.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ }
+]

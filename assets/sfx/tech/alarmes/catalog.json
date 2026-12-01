@@ -1,0 +1,548 @@
+[
+ {
+  "fichier": "tech/alarmes/alarme_incendie_01.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "incendie",
+   "alerte",
+   "strident",
+   "intrusion"
+  ],
+  "description": "Vraie alarme incendie d’établissement (lycée, collège) : sonnerie électronique stridente. Alerte générale, intrusion.",
+  "duree_s": 1.846,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fire-alarm-communities-1-s0268.html",
+  "pack": "BigSoundBank : « Fire alarm: communities #1 » (#0268)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -12.5,
+   "niveau95_db": -11.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0268",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/alarme_incendie_02.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "incendie",
+   "alerte",
+   "strident",
+   "intrusion"
+  ],
+  "description": "Vraie alarme incendie d’établissement (lycée, collège) : sonnerie électronique stridente. Alerte générale, intrusion.",
+  "duree_s": 0.741,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fire-alarm-communities-2-s0269.html",
+  "pack": "BigSoundBank : « Fire alarm: communities #2 » (#0269)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -12.8,
+   "niveau95_db": -10.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0269",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/alarme_incendie_03.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "incendie",
+   "alerte",
+   "strident",
+   "intrusion"
+  ],
+  "description": "Vraie alarme incendie d’établissement (lycée, collège) : sonnerie électronique stridente. Alerte générale, intrusion.",
+  "duree_s": 8.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fire-alarm-communities-3-s2249.html",
+  "pack": "BigSoundBank : « Fire Alarm: Communities #3 » (#2249)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -13.4,
+   "niveau95_db": -13.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2249",
+   "morceau": [
+    0.0,
+    8.0
+   ],
+   "conditions": "Indoor, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/alarme_incendie_04.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "incendie",
+   "alerte",
+   "strident",
+   "intrusion"
+  ],
+  "description": "Vraie alarme incendie d’établissement (lycée, collège) : sonnerie électronique stridente. Alerte générale, intrusion.",
+  "duree_s": 1.024,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fire-alarm-communities-4-s2250.html",
+  "pack": "BigSoundBank : « Fire alarm: communities #4 » (#2250)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -13.5,
+   "niveau95_db": -13.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2250",
+   "morceau": null,
+   "conditions": "Indoor, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/alarme_evacuation_01.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "evacuation",
+   "sirene",
+   "alerte"
+  ],
+  "description": "Vraie sirène d’évacuation d’une salle de concert (déclenchée par un problème électrique) : tonalité d’alarme. Évacuation, serveur attaqué.",
+  "duree_s": 5.051,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/evacuation-alarm-1-s3411.html",
+  "pack": "BigSoundBank : « Evacuation Alarm #1 » (#3411)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.6,
+   "niveau95_db": -8.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3411",
+   "morceau": null,
+   "conditions": "Indoor, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/alarme_evacuation_02.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "evacuation",
+   "sirene",
+   "alerte"
+  ],
+  "description": "Vraie sirène d’évacuation d’une salle de concert (déclenchée par un problème électrique) : tonalité d’alarme. Évacuation, serveur attaqué.",
+  "duree_s": 5.138,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/evacuation-alarm-2-s3412.html",
+  "pack": "BigSoundBank : « Evacuation alarm #2 » (#3412)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.0,
+   "niveau95_db": -8.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3412",
+   "morceau": null,
+   "conditions": "Indoor, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/alarme_evacuation_03.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "evacuation",
+   "sirene",
+   "alerte"
+  ],
+  "description": "Vraie sirène d’évacuation d’une salle de concert (déclenchée par un problème électrique) : tonalité d’alarme. Évacuation, serveur attaqué.",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/evacuation-alarm-3-s3413.html",
+  "pack": "BigSoundBank : « Evacuation Alarm #3 » (#3413)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.4,
+   "niveau95_db": -8.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3413",
+   "morceau": [
+    0.0,
+    10.0
+   ],
+   "conditions": "Indoor, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/alarme_piezo_01.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "piezo",
+   "bip",
+   "strident",
+   "alerte"
+  ],
+  "description": "Vraie alarme électronique piézo : bips perçants rapides. L’alarme de Sasaki, système d’alerte.",
+  "duree_s": 7.785,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/piezo-alarm-1-s1592.html",
+  "pack": "BigSoundBank : « Piezo Alarm #1 » (#1592)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -9.5,
+   "niveau95_db": -7.7,
+   "paliers_ecretage_source": 6,
+   "cle_source": "bsb:1592",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/alarme_piezo_02.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "piezo",
+   "bip",
+   "strident",
+   "alerte"
+  ],
+  "description": "Vraie alarme électronique piézo : bips perçants rapides. L’alarme de Sasaki, système d’alerte.",
+  "duree_s": 3.9,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/piezo-alarm-2-s1593.html",
+  "pack": "BigSoundBank : « Piezo alarm #2 » (#1593)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -10.6,
+   "niveau95_db": -8.7,
+   "paliers_ecretage_source": 6,
+   "cle_source": "bsb:1593",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/alarme_piezo_03.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "piezo",
+   "bip",
+   "strident",
+   "alerte"
+  ],
+  "description": "Vraie alarme électronique piézo : bips perçants rapides. L’alarme de Sasaki, système d’alerte.",
+  "duree_s": 7.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/piezo-alarm-3-s1996.html",
+  "pack": "BigSoundBank : « Piezo alarm #3 » (#1996)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -10.2,
+   "niveau95_db": -9.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1996",
+   "morceau": [
+    0.0,
+    7.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/detecteur_fumee_01.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "detecteur",
+   "fumee",
+   "bip"
+  ],
+  "description": "Vrai détecteur de fumée : 3 bips aigus forts.",
+  "duree_s": 2.72,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/smoke-detector-alarm-s0800.html",
+  "pack": "BigSoundBank : « Smoke detector alarm #1 » (#0800)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -7.6,
+   "niveau95_db": -4.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0800",
+   "morceau": [
+    0.0,
+    3.3
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/alarme_montre_01.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "montre",
+   "reveil",
+   "bip"
+  ],
+  "description": "Alarme de montre digitale : bips répétés (≈3,5 s). Réveil, minuteur.",
+  "duree_s": 3.364,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/digital-watch-alarm-s2256.html",
+  "pack": "BigSoundBank : « Digital watch, alarm » (#2256)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.4,
+   "niveau95_db": -11.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2256",
+   "morceau": [
+    0.0,
+    3.6
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/sirene_alerte_nationale_01.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "sirene",
+   "alerte",
+   "exterieur",
+   "attaque",
+   "ville"
+  ],
+  "description": "Sirène d’alerte nationale (« sirène du premier mercredi du mois ») enregistrée en extérieur : montée de sirène lointaine et puissante. Alerte, attaque.",
+  "duree_s": 30.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/national-alert-signal-remalard-61-s3257.html",
+  "pack": "BigSoundBank : « National Alert Signal, Rémalard (61) » (#3257)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.0,
+   "niveau95_db": -9.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3257",
+   "morceau": [
+    0.0,
+    30.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/sirene_alerte_test_01.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "sirene",
+   "alerte",
+   "exterieur",
+   "modulee"
+  ],
+  "description": "Sirène d’alerte nationale, essai : son modulé qui monte et descend (25 s).",
+  "duree_s": 25.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/national-alert-signal-test-s3258.html",
+  "pack": "BigSoundBank : « National alert signal, test » (#3258)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.4,
+   "niveau95_db": -9.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3258",
+   "morceau": [
+    0.0,
+    25.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/sirene_fin_alerte_01.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "sirene",
+   "fin_alerte",
+   "continu"
+  ],
+  "description": "Sirène de fin d’alerte : son continu (20 s).",
+  "duree_s": 20.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/national-alert-signal-end-s3260.html",
+  "pack": "BigSoundBank : « National alert signal, end » (#3260)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.9,
+   "niveau95_db": -10.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3260",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/sirene_gendarmerie_01.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "sirene",
+   "police",
+   "gendarmerie",
+   "deux_tons"
+  ],
+  "description": "Sirène deux tons de gendarmerie enregistrée dehors (≈20 s).",
+  "duree_s": 20.992,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/siren-french-gendarmerie-s0886.html",
+  "pack": "BigSoundBank : « Gendarmerie, Outdoor Siren » (#0886)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -10.6,
+   "niveau95_db": -8.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0886",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/sirene_pompiers_01.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "sirene",
+   "pompiers",
+   "camion"
+  ],
+  "description": "Sirène d’un gros camion de la Sécurité civile (20 s).",
+  "duree_s": 20.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/vehicle-siren-s2731.html",
+  "pack": "BigSoundBank : « Vehicle Siren » (#2731)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -21.8,
+   "niveau95_db": -17.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2731",
+   "morceau": [
+    40.0,
+    60.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/sonnerie_passage_a_niveau_01.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "sonnerie",
+   "mecanique",
+   "passage_a_niveau"
+  ],
+  "description": "Sonnerie mécanique de passage à niveau (≈3 s).",
+  "duree_s": 2.28,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/bell-of-a-level-crossing-s0899.html",
+  "pack": "BigSoundBank : « Bell of a level crossing » (#0899)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.2,
+   "niveau95_db": -14.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0899",
+   "morceau": null,
+   "conditions": "Realism : Realistic, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/alarmes/sonnerie_passage_a_niveau_02.wav",
+  "categorie": "tech/alarmes",
+  "tags": [
+   "alarme",
+   "sonnerie",
+   "mecanique",
+   "barriere"
+  ],
+  "description": "Sonnerie mécanique de passage à niveau + barrière qui se ferme (≈16 s).",
+  "duree_s": 15.787,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/level-crossing-warning-s1064.html",
+  "pack": "BigSoundBank : « Level Crossing Warning » (#1064)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.9,
+   "niveau95_db": -15.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1064",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ }
+]

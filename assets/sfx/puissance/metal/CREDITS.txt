@@ -1,12 +1,41 @@
 CRÉDITS — bruitages puissance/metal
 
-Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
-téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
-Aucun son n’a été synthétisé.
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements, voir « note »
+dans catalog.json), téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) /
+fondus 5-10 ms. Aucun son n’a été synthétisé. Licences : CC0, CC-BY 3.0/4.0, Soundimage (attribution).
 
-Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
-InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
-BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+Mention à afficher au générique :
+« Bruitages : DavidGreck, DenisChardonnet, Joseph Sardin (BigSoundBank.com, CC0) ; Gregor Quendel (OpenGameArt.org, CC-BY) ; bart, rubberduck, Thimras (OpenGameArt.org, CC0) »
+
+- BigSoundBank : « Small metal grinding #1 » (#0322)
+  auteur : DavidGreck
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/petit-grincement-metal-1-s0322.html
+  fichiers : metal_crissement_01.wav, metal_crissement_02.wav
+
+- BigSoundBank : « Small metal grinding #2 » (#0323)
+  auteur : DavidGreck
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/petit-grincement-metal-2-s0323.html
+  fichiers : metal_crissement_03.wav, metal_crissement_04.wav
+
+- BigSoundBank : « Grinding Metal Gate #1 » (#0303)
+  auteur : DenisChardonnet
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/grinding-metal-gate-1-s0303.html
+  fichiers : metal_tordu_04.wav
+
+- Free Cinematic Sound Effects (série « Designed Mecha »)
+  auteur : Gregor Quendel
+  licence : CC-BY 4.0
+  source : https://opengameart.org/content/free-cinematic-sound-effects
+  fichiers : metal_impact_lourd_01.wav
+
+- Free Cinematic Sound Effects (série « Designed Plastic »)
+  auteur : Gregor Quendel
+  licence : CC-BY 4.0
+  source : https://opengameart.org/content/free-cinematic-sound-effects
+  fichiers : dechirure_01.wav
 
 - BigSoundBank : « Can that are crushed » (#0118)
   auteur : Joseph Sardin
@@ -50,11 +79,11 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   source : https://bigsoundbank.com/grinder-cutting-s1118.html
   fichiers : metal_decoupe_01.wav, metal_decoupe_02.wav
 
-- BigSoundBank : « Grinding Metal Gate #1 » (#0303)
-  auteur : Joseph Sardin
-  licence : CC0 1.0 (domaine public)
-  source : https://bigsoundbank.com/grinding-metal-gate-1-s0303.html
-  fichiers : metal_tordu_04.wav
+- Battle at sea
+  auteur : Thimras
+  licence : CC0
+  source : https://opengameart.org/content/battle-at-sea
+  fichiers : metal_impact_resonant_01.wav
 
 - 68 Workshop Sounds
   auteur : bart (Bart Kelsey)

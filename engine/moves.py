@@ -5,9 +5,10 @@ Tout se pilote avec des noms du catalogue (catalogue/<clé>.json) ou des ids de 
 Rôles d'un perso (le « kit ») : idle, guard, run, skid, hurt, air, down, getup, ball, fall, land, jump, talk.
 Ils sont pris dans le catalogue par vocabulaire (KIT_VOCAB) ; une scène peut les imposer : S.set_kit(a, hurt='r15_20').
 """
-import math
+import math, os, json
 from .director import Director, FPS, ease
 from .gfx import W, H, hexc
+from . import paths
 
 # rôle -> noms du catalogue essayés dans l'ordre (vocabulaire de CLAUDE.md)
 KIT_VOCAB = dict(
@@ -28,6 +29,50 @@ VOIX = {'evan': ['voix/evan_1', 'voix/evan_2'], 'erzo': ['voix/erzo_1'], 'hanane
 # groupes de bruitages : nom de groupe -> fichiers (« catégorie/fichier » sous assets/sfx). Vide = résolu au mixage
 # par engine/audio.py (catalog.json de assets/sfx) ; une scène peut les remplir : moves.SND['hit_m'] = ['impacts/punch_03', …]
 SND = {}
+_ONSET = {}
+_VFALL = {}
+
+
+def voice_files(who):
+    """petites voix d'un perso : VOIX[who], sinon (Sasaki, Metallix) les vrais enregistrements de
+    assets/sfx/voix/<who>/catalog.json marqués « petite_voix » (de préférence « selection_conseillee »)"""
+    vs = VOIX.get(who) or []
+    if vs: return vs
+    if who in _VFALL: return _VFALL[who]
+    out = []
+    cj = os.path.join(paths.SFX, 'voix', who, 'catalog.json')
+    try:
+        items = json.load(open(cj, encoding='utf-8'))
+        sel = [e for e in items if 'petite_voix' in (e.get('tags') or [])]
+        best = [e for e in sel if 'selection_conseillee' in (e.get('tags') or [])] or sel
+        out = [os.path.relpath(os.path.join(paths.SFX, e['fichier']), paths.ROOT) for e in best
+               if os.path.exists(os.path.join(paths.SFX, e['fichier']))]
+    except Exception:
+        out = []
+    _VFALL[who] = out
+    return out
+
+
+def voice_onset(name, rel_db=-20.0, pre=0.008):
+    """début réel (s) d'un enregistrement de petite voix : premier échantillon à rel_db sous la crête, moins `pre`.
+    Le blip est lancé à partir de là pour que la voix parte À L'IMAGE où le sous-titre apparaît."""
+    v = _ONSET.get(name)
+    if v is not None: return v
+    v = 0.0
+    try:
+        from . import audio
+        import numpy as np, soundfile as sf
+        pth = audio.resolve(name)
+        if pth:
+            x, sr = sf.read(pth, dtype='float32', always_2d=True)
+            m = np.abs(x).max(1)
+            if len(m) and m.max() > 0:
+                i = int(np.argmax(m > m.max() * 10 ** (rel_db / 20.0)))
+                v = max(0.0, i / sr - pre)
+    except Exception:
+        v = 0.0
+    _ONSET[name] = v
+    return v
 
 
 def sgn(v):
@@ -120,12 +165,17 @@ class Stage:
             name = group             # résolu au mixage (engine/audio.py)
         self.D.sfx(name, vol, at=at, rate=rate, delay=delay, pan=pan)
 
-    def blip(self, who, vol=0.9, delay=0):
-        """petite voix du perso au début d'une réplique (fichiers de VOIX, en alternance)"""
-        vs = VOIX.get(who) or []
-        if not vs: return
-        i = self._si.get('v_' + who, 0); self._si['v_' + who] = i + 1
-        self.D.sfx(vs[i % len(vs)], vol, delay=delay)
+    def blip(self, who, vol=0.9, delay=0, pick=None):
+        """petite voix du perso au début d'une réplique (en alternance ; pick = index ou nom de fichier imposé).
+        Le silence de tête du fichier est sauté : le son démarre à l'image même du sous-titre (image D.f + delay)."""
+        vs = voice_files(who)
+        if not vs: return None
+        if isinstance(pick, str): name = pick
+        else:
+            i = self._si.get('v_' + who, 0) if pick is None else int(pick)
+            self._si['v_' + who] = i + 1
+            name = vs[i % len(vs)]
+        return self.D.sfx(name, vol, delay=delay, start=voice_onset(name))
 
     # ---------------------------------------------------------------- états de base
     def idle(self, a, guard=False, breathe=False):
@@ -397,10 +447,14 @@ class Stage:
         import numpy as np
         def wm(a, gk, faces, air):
             fr = a.sh.frame(gk, faces, air)
+            k = a.sh.scale                                         # masque ramené à la grille du monde (échelle de la famille)
             m = fr.mask()
-            if a.face < 0: m = m[:, ::-1]; x0 = a.x - (fr.w - fr.ax)
-            else: x0 = a.x - fr.ax
-            return m, int(round(x0)), int(round(a.y + fr.ay))     # colonne gauche, ligne du haut (y monde vers le haut)
+            if a.face < 0: m = m[:, ::-1]; x0 = a.x - (fr.w - fr.ax) * k
+            else: x0 = a.x - fr.ax * k
+            if abs(k - 1.0) > 1e-3:
+                import cv2
+                m = cv2.resize(m.astype(np.uint8), (max(1, int(round(fr.w * k))), max(1, int(round(fr.h * k)))), interpolation=cv2.INTER_NEAREST) > 0
+            return m, int(round(x0)), int(round(a.y + fr.ay * k))     # colonne gauche, ligne du haut (y monde vers le haut)
         ma, xa, ya = wm(A, gkA, facesA, airA)
         mv, xv, yv = wm(V, V.gk, V.faces, V.air)
         x0, x1 = max(xa, xv), min(xa + ma.shape[1], xv + mv.shape[1])
@@ -559,15 +613,27 @@ class Stage:
         D.go(g(), 'fx')
 
     # ---------------------------------------------------------------- dialogues
-    def reading_time(self, text, cps=14.0, min_f=40):
-        """durée d'affichage (images) : ~14 caractères/s + 0,6 s, au moins min_f"""
-        return max(min_f, int(round(FPS * (0.6 + len(text) / cps))))
+    def reading_time(self, text, per_char=0.041, base=0.82, min_f=40):
+        """durée d'affichage (images), mesurée dans ses vidéos (analysis/ref_serveur.md §2.1) : 0,82 s + 0,041 s par
+        caractère (≈ 16,5 caractères/s), au moins 1,33 s (40 images)"""
+        return max(min_f, int(round(FPS * (base + per_char * len(text)))))
 
-    def sub(self, who, text, dur=None, pos='bas', blip=True, size=68, delay=0):
-        """sous-titre « Nom: texte » (non bloquant) ; renvoie l'élément d'interface"""
+    def sub(self, who, text, dur=None, pos='bas', blip=True, size=None, delay=0, voice=None, **kw):
+        """sous-titre « Nom: texte » (non bloquant) ; renvoie l'élément d'interface. Le sous-titre et sa petite voix
+        partent À LA MÊME IMAGE (D.f + delay) ; il remplace à cette image le sous-titre précédent au même endroit.
+        pos = 'bas' (gros plans, défaut) | 'haut' (plans larges) | 'cri' (1 ligne, très gros) ; size = taille de police imposée
+        (sinon ui.SUB_PRESETS) ; voice = index ou fichier de la petite voix ; kw -> ui.subtitle (cap, x, name, fill,
+        stroke_fill, fade_out)."""
+        D = self.D
         dur = dur or self.reading_time(text)
-        if blip: self.blip(who, delay=delay)
-        return self.D.ui('subtitle', dur, who=who, text=text, pos=pos, size=size)
+        t0 = D.f + int(delay)
+        for u in D.uis:                       # la réplique suivante REMPLACE la précédente à l'image même (pas de chevauchement)
+            if u['kind'] == 'subtitle' and u['p'].get('pos', 'bas') == pos and u['t0'] < t0 and (u['dur'] is None or u['t0'] + u['dur'] > t0):
+                u['dur'] = t0 - u['t0']
+        if blip: self.blip(who, delay=delay, pick=voice)
+        p = dict(who=who, text=text, pos=pos, **kw)
+        if size: p['size'] = size
+        return D.ui('subtitle', dur, delay=delay, **p)
 
     def say(self, who, text, hold=None, pos='bas', blip=True, box=False, side=None, cps=1.7):
         """réplique bloquante. Par défaut : sous-titre dans le style de l'utilisateur. box=True : boîte avec portrait."""
@@ -605,6 +671,175 @@ class Stage:
 
     def stop(self, es, fade=6):
         for e in es: self.D.stop_fx(e, fade)
+
+
+    # ---------------------------------------------------------------- lumière : contour lumineux, noyau, yeux
+    def rim(self, a, color='#cfe6ff', amt=0.75, light=(-1.0, 0.6), width=1, halo=0.35, halo_px=0.9, halo_color=None):
+        """CONTOUR LUMINEUX (rim light) : les pixels du bord côté lumière s'éclaircissent vers `color` (net, en pixels de
+        planche) + halo doux autour. light = direction D'OÙ vient la lumière (monde : x droite, y haut ; None = tout autour).
+        Metallix au crépuscule : bleu-blanc '#cfe6ff', lumière du ciel derrière lui. S.rim(a, None) l'enlève."""
+        a.rim = None if color is None else dict(color=color, amt=amt, light=light, width=int(width), halo=halo, halo_px=halo_px, halo_color=halo_color)
+
+    def _light_task(self, a, attr, values, keep=None):
+        """anime a.<attr>['amt'] sur une liste de valeurs (une par image) ; tâche 'fx' (continue pendant l'arrêt sur image)"""
+        D = self.D
+        old = getattr(a, '_t_' + attr, None)
+        if old is not None: old.alive = False
+        base = dict(getattr(a, attr) or {})
+        def g():
+            for v in values:
+                d = dict(getattr(a, attr) or base); d['amt'] = max(0.0, float(v)); setattr(a, attr, d)
+                yield 1
+            if keep is not None:
+                d = dict(getattr(a, attr) or base); d['amt'] = keep; setattr(a, attr, d)
+        t = D.go(g(), 'fx'); setattr(a, '_t_' + attr, t)
+        return t
+
+    def core(self, a, amt=1.0, dur=6, color='#ff2a1a', r=4.0, spill=0.35):
+        """LUEUR DU NOYAU (ancrée au torse image par image : sprites.core_point) : monte vers amt en dur images et y reste"""
+        cur = (a.core or {}).get('amt', 0.0)
+        a.core = dict(amt=cur, color=color, r=r, spill=spill)
+        return self._light_task(a, 'core', [cur + (amt - cur) * ease(i / max(1, dur), 'io') for i in range(1, dur + 1)], keep=amt)
+
+    def core_pulse(self, a, n=1, period=24, peak=1.0, base=0.12, color='#ff2a1a', r=4.0):
+        """le noyau PULSE n fois (montée rapide, descente lente) puis reste à `base`"""
+        a.core = dict(amt=base, color=color, r=r, spill=0.35)
+        vals = []
+        for k in range(n):
+            for i in range(period):
+                u = i / period
+                vals.append(base + (peak - base) * (math.sin(math.pi * min(1.0, u / 0.3)) if u < 0.15 else (1 - (u - 0.15) / 0.85) ** 1.6))
+        return self._light_task(a, 'core', vals, keep=base)
+
+    def core_blip(self, a, dur=5, peak=1.0, color='#ff2a1a', r=4.0):
+        """le noyau s'allume une fraction de seconde (à chaque coup reçu : il COPIE) puis s'éteint"""
+        base = (a.core or {}).get('amt', 0.0)
+        a.core = dict(amt=base, color=color, r=r, spill=0.4)
+        vals = [peak] * 2 + [base + (peak - base) * (1 - i / max(1, dur - 2)) for i in range(1, dur - 1)]
+        return self._light_task(a, 'core', vals, keep=base)
+
+    def eyes(self, a, amt=1.0, dur=8, color='#ff2a1a', r=1.6, streak=0.0):
+        """lueur des yeux (petites composantes rouges au-dessus du noyau) ; streak > 0 : traînée horizontale (reflet)"""
+        cur = (a.eyes or {}).get('amt', 0.0)
+        a.eyes = dict(amt=cur, color=color, r=r, streak=streak)
+        return self._light_task(a, 'eyes', [cur + (amt - cur) * ease(i / max(1, dur), 'out') for i in range(1, dur + 1)], keep=amt)
+
+    # ---------------------------------------------------------------- effets de la scène d'essai
+    def homing_lock(self, target, dur=18, r=None, scheme='blue', snd=None):
+        """VISEUR BLEU de la homing attack (Evan seulement) qui claque sur la cible, attaché à son torse"""
+        e = self.D.fx('homing_lock', dur, 'over', attach=target, off=(0.0, target.mid), r=r or max(9.0, target.sh.stand_h * 0.38), scheme=scheme)
+        if snd: self.snd(snd, 0.8, at=target, delay=3)
+        return e
+
+    def spear(self, a, dur=60, palm='lead', up=9.0, ang=0.0, ang_to=None, turn=None, length=46.0, w=4.2, form=14, scheme='chaos', snd=None):
+        """LANCE D'ÉNERGIE rouge et noire qui se forme au-dessus de la paume de `a` (copie de la lance du chaos).
+        palm = (x, y) monde, ou 'lead' (point le plus en avant de l'image affichée = la main tendue) ; le talon de la lance flotte
+        `up` unités au-dessus de la paume ; ang/ang_to (deg monde) : elle pivote autour du talon pour viser entre turn=(t0, t1)."""
+        if palm == 'lead':
+            lr, lh = a.sh.lead_point(a.gk, a.faces, a.air)
+            palm = (a.x + a.face * lr, a.y + lh)
+        p = dict(x=palm[0], y=palm[1] + up, anchor='back', ang=ang, len=length, w=w, form=form, palm=palm, scheme=scheme, fadeout=4)
+        if ang_to is not None: p['ang_to'] = ang_to; p['turn'] = turn or (form, form + 10)
+        if snd: self.snd(snd, 0.9, at=a)
+        return self.D.fx('spear', dur, 'over', **p)
+
+    def thrusters(self, a, dur, power=1.0, ang=None, size=0.42, fadein=3, fadeout=5, snd=None):
+        """FLAMMES DES PROPULSEURS (images de la planche : effet catalogue « flammes_propulseur ») sur les bouts des semelles
+        de l'image affichée, à l'opposé du mouvement (ang imposé sinon ; immobile : vers le bas). Derrière le perso."""
+        p = dict(power=power, size=size, fadein=fadein, fadeout=fadeout)
+        if ang is not None: p['ang'] = ang
+        if snd: self.snd(snd, 0.7, at=a)
+        return self.D.fx('thruster', dur, 'under', attach=a, **p)
+
+    # ---------------------------------------------------------------- interface « Discord »
+    def members(self, n, dur=None, **kw):
+        """COMPTEUR « MEMBRES : n » en haut à droite ; renvoie l'élément (S.members_set(e, 8) pour le faire chuter)"""
+        return self.D.ui('members', dur, n=n, **kw)
+
+    def members_set(self, e, n):
+        """change le nombre affiché (l'ancien défile vers le haut, le nouveau clignote en rouge)"""
+        p = e['p']
+        p['prev'] = p['n']; p['n'] = n; p['t_change'] = self.D.f - e['t0']
+        p.pop('t', None)
+
+    def notify(self, who, text, dur=90, role=None, title=None, slot=0, snd=None, **kw):
+        """NOTIFICATION en haut à droite (avatar rond, nom couleur du rôle, pastille de rôle, message)"""
+        if snd: self.snd(snd, 0.6)
+        return self.D.ui('notify', dur, who=who, text=text, role=role, title=title, slot=slot, **kw)
+
+    # ---------------------------------------------------------------- vue scanner v2
+    def scan(self, n, target=None, who=None, label=None, lock_at=10, reticle=True, start=(-330.0, 170.0), card=None,
+             msg=None, copy=None, roles=None, roles_label=None, tint=1.0, contrast=1.0, glitch_at=(), max_s=2.0,
+             visor=True, wave=True, gauge=True, radar=True):
+        """VUE SCANNER de Metallix pendant n images (tâche 'fx', écrit D.post['hud'] avec v=2).
+        target : acteur visé (le réticule part de `start` (px écran par rapport à la cible), dérive, file vers elle avec un
+        petit dépassement et se cale ; à lock_at commence le verrouillage : petit cadre qui clignote, puis grand cadre qui
+        « pop » en glissant vers le bord, avatar de `who` dedans).
+        card = dict(threat='MENACE : NÉGLIGEABLE', t0=lock_at+10, name=, role=, glitch=0) -> FICHE à côté du cadre.
+        msg  = dict(text='ANALYSE', mode='analyse'|'plain'|'type'|'glitch', then='AUCUNE DONNÉE', t_switch=, t0=0).
+        copy = dict(label='VITESSE DU PROPRIÉTAIRE', who='evan', t0=0, fill=16) -> « DONNÉE COPIÉE ».
+        roles = [(clé, 'copie'|'cible'|'')] + roles_label ; glitch_at = images (relatives) où l'image saute ;
+        tint 0 = image en couleurs + interface rouge seulement. Garde-fou : plus de max_s secondes -> avertissement."""
+        D = self.D
+        if n > max_s * FPS:
+            print(f'  [garde-fou rouge] image {D.f} : vue scanner de {n / FPS:.1f} s (> {max_s:.1f} s conseillées ; jamais plus de 4,5 s)')
+        who = who or (target.char if target is not None else None)
+        z, om = 0.45, 0.42
+        wd = om * math.sqrt(1 - z * z)
+        t_go = max(1, lock_at - 9)
+
+        def ret_off(i):
+            ox, oy = start
+            if i < t_go: return ox + 2.6 * i, oy - 3.0 * i           # dérive lente
+            x0, y0 = ox + 2.6 * t_go, oy - 3.0 * t_go
+            tau = i - t_go
+            k = math.exp(-z * om * tau) * (math.cos(wd * tau) + z * om / wd * math.sin(wd * tau))
+            return x0 * k, y0 * k
+
+        def frame_hud(i):
+                hd = dict(v=2, amt=1.0, tint=tint, contrast=contrast, visor=visor, wave=wave, gauge=gauge, radar=radar)
+                if target is not None:
+                    tx, ty = target.x, target.y + target.mid
+                    if reticle:
+                        ox, oy = ret_off(i)
+                        hd['reticle'] = dict(x=tx, y=ty, ox=ox, oy=oy)
+                    if i == lock_at or side[0] is None:     # côté du glissement du cadre, fixé au verrouillage
+                        side[0] = 1 if (tx - D.cam.cx) >= 0 else -1
+                    if i >= lock_at:
+                        hd['locks'] = [dict(x=tx, y=ty, t=i - lock_at, who=who, label=label, side=side[0])]
+                if card is not None:
+                    c = dict(card); c['t'] = i - c.pop('t0', lock_at + 10)
+                    c.setdefault('who', who); c.setdefault('near', 0)
+                    if c['t'] == 0 and target is not None and 'slot' not in card and slot[0] is None:
+                        # place de la fiche choisie UNE fois (à son apparition), d'après la géométrie écran de ce moment
+                        from .camera import Cam
+                        from . import ui as _ui
+                        cm = Cam(*D.cam.tup()); sx_, sy_ = cm.w2s(tx, ty)
+                        L = dict(side=side[0])
+                        w_, h_ = _ui.card_size(c)
+                        slot[0] = _ui.card_place(w_, h_, _ui.lock_box(sx_, sy_, L)[0], _ui.target_box(sx_, sy_, L), side[0])[0]
+                    if slot[0] is not None: c.setdefault('slot', slot[0])
+                    if c['t'] >= 0: hd['card'] = c
+                if msg is not None:
+                    m = dict(msg); m['t'] = i - m.pop('t0', 0)
+                    if m['t'] >= 0: hd['msg'] = m
+                if copy is not None:
+                    c = dict(copy); c['t'] = i - c.pop('t0', 0)
+                    if c['t'] >= 0: hd['copy'] = c
+                if roles: hd['roles'] = roles; hd['roles_label'] = roles_label
+                if i in glitch_at: D.glitch(2, 0.9)
+                D.post['hud'] = hd; mine[0] = hd
+
+        mine = [None]; side = [None]; slot = [None]
+
+        def g():                     # l'image 0 est posée tout de suite (sinon la vue arrive une image après la coupe)
+            for i in range(1, n):
+                if D.post.get('hud') is not mine[0]: return       # une autre vue scanner a pris la main
+                frame_hud(i)
+                yield 1
+            if D.post.get('hud') is mine[0]: D.post.pop('hud', None)
+        frame_hud(0)
+        return D.go(g(), 'fx')
 
 
 # -------------------------------------------------------------------- aides (fondus de fumée, de décor, vue scanner)

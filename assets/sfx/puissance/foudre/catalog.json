@@ -9,7 +9,7 @@
    "grondement"
   ],
   "description": "Coup de tonnerre isolé (sans pluie) : claquement puis long roulement qui s’éloigne.",
-  "duree_s": 17.455,
+  "duree_s": 17.451,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-s2718.html",
   "pack": "BigSoundBank : « Thunder #1 » (#2718)",
@@ -27,11 +27,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre court et sec (sans pluie) : claquement de foudre et bref roulement.",
-  "duree_s": 4.393,
+  "duree_s": 3.941,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-2-s3113.html",
   "pack": "BigSoundBank : « Thunder #2 » (#3113)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -49,7 +49,7 @@
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-3-s3114.html",
   "pack": "BigSoundBank : « Thunder #3 » (#3114)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -63,11 +63,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre puissant (sans pluie) : déchirure de la foudre puis roulement.",
-  "duree_s": 14.212,
+  "duree_s": 14.182,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-4-s3115.html",
   "pack": "BigSoundBank : « Thunder #4 » (#3115)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -81,11 +81,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : grondement qui roule longtemps.",
-  "duree_s": 15.012,
+  "duree_s": 14.809,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/thunder-5-s3116.html",
   "pack": "BigSoundBank : « Thunder #5 » (#3116)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -99,11 +99,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : impact de foudre et roulement.",
-  "duree_s": 9.727,
+  "duree_s": 9.475,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-6-s3179.html",
   "pack": "BigSoundBank : « Thunder #6 » (#3179)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -117,11 +117,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : claquement immédiat puis grondement.",
-  "duree_s": 10.094,
+  "duree_s": 10.084,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-7-s3180.html",
   "pack": "BigSoundBank : « Thunder #7 » (#3180)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -135,11 +135,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : très long roulement, plusieurs vagues.",
-  "duree_s": 15.237,
+  "duree_s": 15.189,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-8-s3181.html",
   "pack": "BigSoundBank : « Thunder #8 » (#3181)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -153,11 +153,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : grondement puissant et long.",
-  "duree_s": 17.826,
+  "duree_s": 17.78,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-9-s3182.html",
   "pack": "BigSoundBank : « Thunder #9 » (#3182)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -171,11 +171,11 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : roulement grave qui s’étire.",
-  "duree_s": 17.222,
+  "duree_s": 17.219,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/thunder-10-s3183.html",
   "pack": "BigSoundBank : « Thunder #10 » (#3183)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -189,31 +189,12 @@
    "grondement"
   ],
   "description": "Coup de tonnerre (sans pluie) : grondement profond et long.",
-  "duree_s": 17.998,
+  "duree_s": 17.63,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/thunder-11-s3184.html",
   "pack": "BigSoundBank : « Thunder #11 » (#3184)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/foudre/tonnerre_proche_01.wav",
-  "categorie": "puissance/foudre",
-  "tags": [
-   "foudre",
-   "tonnerre",
-   "proche",
-   "claquement",
-   "pluie"
-  ],
-  "description": "Foudre qui tombe tout près (pluie en fond) : claquement violent et immédiat puis grondement.",
-  "duree_s": 11.891,
-  "intensite": "forte",
-  "source": "https://opengameart.org/content/thunder-very-close-rain-01",
-  "pack": "Thunder, Very Close, Rain, 01",
-  "auteur": "InspectorJ",
-  "licence": "CC-BY 3.0",
   "enregistrement_reel": true
  },
  {
@@ -227,7 +208,7 @@
    "long"
   ],
   "description": "Pluie forte puis gros coup de tonnerre long.",
-  "duree_s": 17.642,
+  "duree_s": 17.567,
   "intensite": "forte",
   "source": "https://opengameart.org/content/rain-long-thunder",
   "pack": "Rain + Long Thunder",
@@ -251,6 +232,190 @@
   "pack": "Soundimage.org – SFX Weather (Thunder_6-13-22)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_proche_01.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement",
+   "proche"
+  ],
+  "description": "Coup de foudre proche : craquement puissant puis long roulement et réplique. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 14.253,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_long_07.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Coup de tonnerre puis long roulement qui s’éloigne. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 11.982,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_05.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Tonnerre en deux temps : premier coup puis second craquement. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 8.237,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_06.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Coup de tonnerre sec et grondement court. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 9.724,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_07.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Craquement de tonnerre et grondement. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 5.999,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_court_02.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Coup de tonnerre bref. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 5.203,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_08.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement"
+  ],
+  "description": "Grondement de tonnerre en deux vagues. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 6.205,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_lointain_01.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement",
+   "lointain"
+  ],
+  "description": "Tonnerre lointain : grondement sourd qui monte et roule. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 5.759,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_lointain_02.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement",
+   "lointain"
+  ],
+  "description": "Roulement de tonnerre lointain, sourd. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 3.396,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/foudre/tonnerre_lointain_03.wav",
+  "categorie": "puissance/foudre",
+  "tags": [
+   "foudre",
+   "tonnerre",
+   "orage",
+   "grondement",
+   "lointain"
+  ],
+  "description": "Grondement lointain d’orage. (enregistrement de terrain, orage de printemps)",
+  "duree_s": 4.189,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "pack": "Thunder / Lightning Ambience - Field Recording",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
   "enregistrement_reel": true
  }
 ]

@@ -6,7 +6,8 @@ Porté du moteur de la meilleure version précédente, **« Evan & Erzo vs Metal
 depuis `catalogue/<clé>.json`, polices dans `assets/fonts/`. Python 3 + numpy + OpenCV + Pillow, sortie MP4 H.264 via ffmpeg.
 
 Exemple qui tourne : `python3 -I engine/exemples/engine_smoke.py` → `out/engine_smoke.mp4` (5,5 s, 1920×1080, 30 i/s)
-et `out/engine_smoke_*.png`.
+et `out/engine_smoke_*.png`. Effets et interface de la scène d'essai : `python3 -I engine/exemples/fxui_demo.py [section …]`
+→ images de contrôle dans `out/fxui/` (§14).
 
 ---
 
@@ -25,24 +26,27 @@ Deux étapes bien séparées :
 |---|---|
 | `paths.py` | Tous les chemins, calculés depuis la racine du dépôt (`assets/sprites`, `catalogue`, `assets/fonts`, `assets/sfx`, `assets/music`, petites voix, cache `work/engine/cache`, `out`). |
 | `catalog.py` | **Adaptateur catalogue** : charge `catalogue/<clé>.json` + `boxes.json` + `sheet_rgba.png`. Donne les images d'une animation, le sens, l'ancre, l'image d'impact, la boucle, les fps, les poses fixes, les images « à éviter ». Sans catalogue : ids bruts de `boxes.json`. Ne modifie jamais `catalogue/`. |
-| `sprites.py` | Découpe/aligne les images (orientation canonique : regarde à droite), ancres (pieds ou centre), recolorations (`SKINS`), point d'impact (`lead_point`) et bord du corps (`extent_toward`) pour le contact automatique. |
+| `sprites.py` | Découpe/aligne les images (orientation canonique : regarde à droite), ancres (pieds ou centre), recolorations (`SKINS`), point d'impact (`lead_point`) et bord du corps (`extent_toward`) pour le contact automatique. **Échelles à deux familles** (`FAMILLE`, `FACTEUR`, `base_scale`, `film_height`), point du **noyau** (`core_point`), **yeux** (`eye_points`), **tuyères** (`thruster_points`), **contour lumineux** en pixels de planche (`frame_rim`). |
 | `gfx.py` | Dessin bas niveau : bruit fractal, mélanges, sprites prémultipliés, mise à l'échelle **au plus proche voisin** (agrandissement entier puis transformation), flou de mouvement, polygones anticrénelés, halos, courbes d'accélération (`ease`). |
 | `camera.py` | Caméra monde → écran (`Cam`) : centre, zoom, roulis, hauteur d'horizon, tremblement, profondeur. |
 | `backdrop.py` | Décors peints procéduraux (ciel, collines, sapins pixel art, sol en perspective façon mode 7, flou de profondeur) + marques au sol (brûlures, terre, cratères, fissures). Mis en cache dans `work/engine/cache/`. |
 | `fx.py` | Effets (éclats, étincelles, arcs, anneaux, reflets, rayons, éclairs, auras, traînées, lignes de vitesse, flashs, images d'impact…). |
 | `pixfx.py` | Effets pixel art : nuages de poussière / fumée / feu, débris. |
-| `render.py` | Rendu d'une image : décor → ombres → effets « under » → persos → effets « over » → fumée → effets « screen » → étalonnage, bloom, flou radial, aberration, vue scanner, vignette → effets « top » → bandes noires → interface → fondu. Écran partagé. |
-| `ui.py` | Interface : **sous-titres « Nom: texte »** (style de l'utilisateur), boîte de dialogue avec portrait, titre VS, texte géant, panneau, vue scanner (HUD). |
-| `director.py` | `Director` (horloge, tâches, arrêt sur image, effets, interface, audio, liste d'affichage), `Actor` (perso), `CamCtl` (caméra pilotée). |
-| `moves.py` | `Stage` : chorégraphie (coups avec **contact au pixel**, réactions, chocs, explosions, gros plans, sous-titres, auras), + `smoke_to`, `mix_to`, `hud_track`. |
+| `render.py` | Rendu d'une image : décor → ombres → effets « under » → persos (halo du contour lumineux, sprite, noyau/yeux) → effets « over » → fumée → effets « screen » → étalonnage, bloom, flou radial, aberration, vue scanner, vignette → effets « top » → fissures / éclats de l'écran partagé → glitch → bandes noires → interface → fondu. Écran partagé (v1 polygones, v2 diagonale avec une caméra par case). |
+| `ui.py` | Interface : **sous-titres « Nom: texte »** (recette mesurée dans ses vidéos), boîte de dialogue avec portrait, titre VS, texte géant, panneau, **kit « Discord »** (compteur de membres, notification, pastille de rôle, avatar rond), **vue scanner v2** (visière, rouge monochrome, oscillogramme, réticule, cadres de visée, fiches, texte qui glitche, « DONNÉE COPIÉE »), ancienne vue scanner (v1). |
+| `director.py` | `Director` (horloge, tâches, arrêt sur image, effets, interface, audio, liste d'affichage, caméras de cases, écran partagé en diagonale qui se brise, glitch, garde-fou d'échelle), `Actor` (perso : contour lumineux, noyau, yeux), `CamCtl` (caméra pilotée). |
+| `moves.py` | `Stage` : chorégraphie (coups avec **contact au pixel**, réactions, chocs, explosions, gros plans, sous-titres + petites voix calées, auras, contour lumineux, noyau, viseur de homing, lance d'énergie, propulseurs, compteur de membres, notifications, **vue scanner v2** `S.scan`), + `smoke_to`, `mix_to`, `hud_track`. |
 | `audio.py` | Mixage : musique + bruitages + petites voix aux images exactes, side-chain, sonie, limiteur. |
 | `rtool.py` | Planches d'images, PNG pleine taille, encodage d'un intervalle. |
 | `render_all.py` | Rendu parallèle par morceaux + assemblage ffmpeg + ajout du son. |
 | `exemples/engine_smoke.py` | Scène d'exemple complète (le rendu de fumée). |
+| `exemples/fxui_demo.py` | Mini-scènes de contrôle des effets et de l'interface de la scène d'essai (`out/fxui/`, §14). |
 
 ### Unités et repères
-- **Monde** : x vers la droite, y vers le **haut**, unité = **1 pixel de planche**. Le sol est y = 0.
-  Evan et Erzo font ~33-34 px de haut, Metallix ~54 px.
+- **Monde** : x vers la droite, y vers le **haut**, unité = **1 pixel d'une planche de la famille « x3 »** (Evan, Erzo…).
+  Le sol est y = 0. Evan et Erzo font 33-34 unités de haut ; Metallix (54 px de planche, famille « x2 », échelle 2/3)
+  fait **36 unités** (§2). Toutes les mesures du moteur (`stand_h`, `hw`, `head`, `lead_point`, `extent_toward`,
+  `core_point`…) sont en unités du monde.
 - **Zoom `z`** = pixels écran par pixel de planche : z ≈ 4 plan large (Evan ≈ 130 px), 6-8 plan moyen, 13-18 gros plan
   dialogue, 30-40 très gros plan (yeux, poing).
 - **`face`** : +1 regarde à droite, -1 à gauche. Le sens **sur la planche** vient du catalogue (`regarde`) ; le moteur
@@ -79,7 +83,26 @@ l'image ; en l'air, le centre du corps est mis à la hauteur du centre d'un pers
 automatiquement (les 3 couleurs saturées les plus fréquentes de la pose debout) ou imposées dans `sprites.BODY`.
 
 **Recolorations** : `a.skin = 'gold'` (Evan doré) / `'fire'` (Erzo enflammé) ; table `sprites.SKINS` (couleur exacte de
-planche → nouvelle couleur). **Échelle** par perso : `sprites.SCALE['metallix'] = 1.0` (à garder entière, voir §13).
+planche → nouvelle couleur).
+
+**Échelles : deux familles de planches** (`sprites.FAMILLE`, `sprites.FACTEUR`). Les planches n'ont pas la même taille de
+pixel ; chaque famille a un facteur ENTIER (taille d'un pixel de planche au plan de référence) et des tailles relatives
+crédibles (hauteur debout = `hauteur_debout_px` du catalogue × facteur) :
+
+| Famille | Facteur | Persos (hauteur debout planche → « film ») | Échelle moteur |
+|---|---|---|---|
+| `x3` petites planches GBA natives (SA3, Sonic Battle) | ×3 | Sasaki 31 → 93 · Evan 33 → 99 · Erzo 34 → 102 · Ashura 35 → 105 · evan_alt 33 → 99 · erzo_alt 37 → 111 | 1 |
+| `x2` grandes planches custom | ×2 | Luna 46 → 92 · Ink 48 → 96 · Hanane 49 → 98 · Metallix 54 → 108 · Darky 56 → 112 | 2/3 |
+
+L'unité du monde reste 1 px d'une planche `x3` : un perso `x2` est dessiné à 2/3 (ses pixels font 2/3 de ceux d'Evan, dans
+tous les plans). Au zoom z = 3, les deux familles tombent sur des pixels entiers (×3 et ×2). Propositions documentées :
+Ashura `x3` (Sonic Battle, 1:1 natif : un peu plus grand qu'Evan), Luna, Ink, Hanane, Darky `x2` (planches custom) : Luna
+un peu plus petite qu'Evan, Darky le plus grand. `sprites.film_height('metallix')` → 108. Une planche inconnue va en `x2` si
+le perso debout fait ≥ 42 px. `sprites.SCALE['clé'] = k` impose une échelle (déconseillé : le garde-fou le signale).
+Contrôle : `out/fxui/A_echelles_z3.png` (les 9 persos côte à côte à z = 3).
+**Garde-fou** : dans un plan, deux persos d'une même famille à des tailles de pixel différentes (échelle × `sx`/`sy`) pendant
+3 images → `[garde-fou échelle] image 2 (plan 1) : famille x2 à des échelles différentes : metallix x0.667, ink x1.000`
+(message aussi gardé dans `D.warnings` et dans le `.pk`).
 
 ---
 
@@ -153,9 +176,15 @@ Règles d'écriture :
 | `D.flash(dur, color, alpha)` · `D.zoomblur(x, y, amt, dur)` · `D.chroma(px, dur)` | flash plein écran, flou radial, aberration chromatique |
 | `D.impact(n, bg, fg, under=[…], over=[…])` | **images d'impact** : fond uni + silhouettes + effets (voir `S.kw_frames`) |
 | `D.decal(kind, u, v, r)` · `D.clear_decals()` | marque au sol (`scorch`, `dirt`, `crater`, `crack`) |
-| `D.ui(type, dur, **p)` · `D.ui_off(e)` | élément d'interface (§8) |
+| `D.ui(type, dur, delay=0, **p)` · `D.ui_off(e)` | élément d'interface (§8) ; `delay` = images avant son apparition |
 | `D.sfx(nom, vol, at=, pan=, rate=, delay=, dur=, fi=, fo=, start=)` | évènement audio (§9) ; `at=acteur` = panoramique auto |
-| `D.bg = dict(…)` · `D.post[…]` · `D.split = […]` | décor (§7), post-traitements, écran partagé |
+| `D.glitch(dur=2, amt=1.0, jump=True, rgb=True)` | l'image « saute » (bandes horizontales décalées, couches RVB séparées, saut vertical) ; graine = image |
+| `L = D.panel(cx, cy=None, z=4)` | caméra d'une **case** d'écran partagé (une `CamCtl` complète : `cut`, `to`, `follow`, `shake`…, mise à jour à chaque image) |
+| `D.split_diag(L, R, ang=7, pos=0.5, width=17, push=0, white=None, show=None)` | **écran partagé en diagonale** (§6) ; chaque caméra recentrée sur SA case ; `show=[[E], [M]]` = chaque case ne montre que ses persos (et leurs effets attachés) |
+| `D.go(D.split_set(dur, e, push=, pos=, ang=, width=))` · `D.split_off()` | anime / coupe l'écran partagé |
+| `D.split_break(dur=22, at=None, crack=2, n=34, band=230, power=1)` | la diagonale **se brise comme une vitre** : fissures, puis éclats (morceaux de l'image figée) qui volent au-dessus du plan suivant (caméra principale) |
+| `D.bg = dict(…)` · `D.post[…]` · `D.split = […]` | décor (§7), post-traitements, écran partagé (ancienne API) |
+| `D.warnings` | messages des garde-fous (aussi dans le `.pk`) |
 
 **Acteur** (`a = S.add('evan', x, y, face)` ou `D.actor(nom, clé, x, y, face, mid)`) :
 - `a.play(spec, fps=None, loop=None, air=None, start=0, rate=1)` — `loop` : `'loop'`, `'once'`, `'pingpong'`
@@ -165,6 +194,9 @@ Règles d'écriture :
 - Attributs : `x, y, face, rot, sx, sy, alpha, white, mul (BGR), sil (silhouette BGR), add, skin, outline (contour sombre),
   visible, z (ordre d'affichage), shadow, jit (tremblement du perso), trail_n / trail_alpha / trail_sil / trail_step
   (images fantômes), noblur` (le flou de mouvement est automatique au-delà de 16 px/image à l'écran).
+- Lumière (dict ou None, réglés par les aides `S.rim / S.core… / S.eyes`) : `rim` = contour lumineux
+  `dict(color, amt, width (px de planche), light=(lx, ly) d'où vient la lumière, halo, halo_px, halo_color)` ;
+  `core` = lueur du noyau `dict(amt 0..1, color, r, spill, hot)` ; `eyes` = lueur des yeux `dict(amt, color, r, streak)`.
 
 **Stage** (`S = Stage(D)`, `engine/moves.py`) — chorégraphie de haut niveau (les générateurs s'utilisent avec `yield from`) :
 
@@ -182,8 +214,17 @@ Règles d'écriture :
 | `S.bars(True/False, dur)` | bandes noires cinéma |
 | `S.sub(qui, texte, dur=None, pos='bas')` · `S.say(qui, texte, hold=None, box=False)` | sous-titre (+ petite voix) ; bloquant pour `say` |
 | `S.aura(a, scheme, dur, bolts=False)` · `S.stop(effets)` | aura (et éclairs) attachée au perso |
-| `S.snd(groupe)` · `S.blip(qui)` | bruitage / petite voix |
-| `smoke_to(S, dens, dur)` · `mix_to(S, variante, amt, dur)` · `hud_track(S, n, cibles, msg, prog)` | fumée plein écran, fondu de décor, vue scanner |
+| `S.snd(groupe)` · `S.blip(qui, pick=None)` | bruitage / petite voix (silence de tête sauté : la voix part à l'image même) |
+| `S.rim(a, color='#cfe6ff', amt=0.75, light=(-1, 0.6), width=1, halo=0.35)` · `S.rim(a, None)` | **contour lumineux** (bord net côté lumière, en pixels de planche, + halo doux) |
+| `S.core(a, amt=1, dur=6)` · `S.core_pulse(a, n=1, period=24, peak=1, base=0.12)` · `S.core_blip(a, dur=5)` | **lueur du noyau**, ancrée au torse image par image (s'allume / pulse / flash à chaque coup reçu) ; tâches `'fx'` (continuent pendant l'arrêt sur image) |
+| `S.eyes(a, amt=1, dur=8, streak=0)` | lueur des yeux rouges (`streak` > 0 : traînée horizontale) |
+| `S.homing_lock(cible, dur=18, r=None)` | **viseur bleu** de la homing attack (Evan seulement) qui claque sur la cible |
+| `S.spear(a, dur=60, palm='lead', up=9, ang=90, ang_to=None, turn=None, length=46, form=14)` | **lance d'énergie** rouge et noire qui se forme au-dessus de la paume puis pivote pour viser |
+| `S.thrusters(a, dur, power=1, ang=None, size=0.42)` | **flammes des propulseurs** (images de la planche) sur les semelles, opposées au mouvement |
+| `e = S.members(9)` · `S.members_set(e, 8)` | **compteur « MEMBRES : 9 »** en haut à droite (le chiffre défile et clignote en rouge quand il change) |
+| `S.notify(qui, texte, dur=90, role=None, title=None, slot=0)` | **notification** en haut à droite (avatar rond, nom couleur du rôle, pastille de rôle) |
+| `S.scan(n, target=, who=, label=, lock_at=10, card=, msg=, copy=, roles=, roles_label=, tint=1, glitch_at=(), max_s=2)` | **vue scanner v2** de Metallix (§8) |
+| `smoke_to(S, dens, dur)` · `mix_to(S, variante, amt, dur)` · `hud_track(S, n, cibles, msg, prog)` | fumée plein écran, fondu de décor, ancienne vue scanner (v1) |
 
 ---
 
@@ -235,6 +276,9 @@ défaut), `'screen'` (plein écran, avant étalonnage), `'top'` (tout devant, av
 | `motes` | particules d'ambiance (feuilles, braises, poussière) | `n, kind` (`leaf`/`ember`/`dust`), `wind, cols, size, alpha, fadein, fadeout` |
 | `puff` | nuage pixel art | `x, y, kind` (`dust_s/m/l/xl, skid, fire_s/m/l/xl, smoke_m/l/xl, dark_l, white_m, blue_m, ember_m`), `scale, flip, vx, vy, alpha, mul, rot` |
 | `debris` | débris pixel art | `x, y, n, speed, ang, spread, g, pal` (`rock/grass/metal/dark`), `size, ground` |
+| `homing_lock` | viseur BLEU de la homing attack (Evan) : arrive ×2,3 tourné de 45°, se resserre en 3 images (rebond 0,88), « clac » (anneau qui s'ouvre), clignote à la fin ; traits opaques (reste bleu sur tout décor) | `x, y` (ou `attach=cible, off=(0, mid)`), `r` (monde), `color`, `blink` |
+| `spear` | LANCE D'ÉNERGIE rouge et noire (cœur noir, bords rouges, halo, crépitement) : filaments qui convergent, la lance s'allonge, pivote pour viser | `x, y` (centre, ou talon si `anchor='back'`), `ang`, `ang_to`, `turn=(t0, t1)`, `len, w, form, palm, scheme ('chaos'/'blue'), fadeout` |
+| `thruster` | flammes de propulseurs : images `flammes_propulseur` de la planche de Metallix (catalogue, effets) sur les bouts des semelles mesurés image par image, orientées à l'opposé du mouvement (angle lissé), + lueur ; repli HD sobre si la planche n'a pas d'effet | `attach=acteur` (remplit `pts, ang, k`) ou `pts=[(x, y)], ang` ; `power, size, fps, glow, fadein, fadeout, vmin, turn` |
 
 Effets composés (`Stage`) : `S.impact` (4 puissances : éclat, étincelles, anneau, flash, zoom, tremblement, roulis, flou
 radial, aberration), `S.kw_frames` (2 images d'impact noir/blanc), `S.impact_cu` (gros plan d'impact sur fond de vitesse),
@@ -243,8 +287,24 @@ radial, aberration), `S.kw_frames` (2 images d'impact noir/blanc), `S.impact_cu`
 
 Post-traitements (`D.post[…]`) : `smoke` (`dens, pal, seed, speed` ; fondu avec `smoke_to(S, dens, dur)`), `grade`
 (`mul` BGR, `sat, con, lift`), `bloom` (défaut activé) / `bloom_gain`, `vignette` (0.3), `letterbox` (`S.bars(True)`),
-`hud` (vue scanner, `hud_track`), `fade` (`(couleur, 0..1)`). **Écran partagé** : `D.split = [(tuple_caméra, polygone écran),
-…]` (chaque panneau a sa caméra plein cadre : décaler `cx` pour centrer le perso dans son panneau ; bordure noire auto).
+`hud` (vue scanner : `v=2` -> `ui.scanner` via `S.scan`, sinon l'ancienne `ui.hud` via `hud_track`), `glitch` (`D.glitch`),
+`fade` (`(couleur, 0..1)`).
+
+**Écran partagé v2 (diagonale)** — recette MunkyBoi (`analysis/ref_munkyboi.md` §11) : trait noir de 17 px incliné de 7°,
+coupe l'écran au milieu ; chaque case est un plan indépendant avec SA caméra, recentrée sur la case (plus besoin de décaler
+`cx`) ; `show` évite qu'un perso apparaisse dans les deux cases quand ils se rapprochent ; `white={0: 1}` = la case gauche
+entre en blanc 1 image ; `push` 0..1 fait glisser le centre de chaque case vers le trait (les deux persos convergent).
+```python
+L = D.panel(cx=E.x, z=7); R = D.panel(cx=M.x, z=7)
+L.follow(E, z=7, sp=0.35); R.follow(M, z=7, sp=0.35)
+D.split_diag(L, R, ang=7, white={0: 1}, show=[[E], [M]])
+D.go(D.split_set(40, push=0.55))                     # les cases glissent l'une vers l'autre
+yield 44
+cam.cut(cx=0, cy=cam.cyg(5) + 4, z=5)                # le plan d'après (caméra principale)
+D.split_break(dur=24, crack=2)                       # 2 images de fissures, puis les éclats volent 24 images
+D.sfx('puissance/verre/verre_fracas_01', 1.0)
+```
+L'ancienne API `D.split = [(tuple_caméra, polygone écran), …]` marche toujours (seuls les bords entre cases sont tracés).
 
 ---
 
@@ -270,35 +330,88 @@ peinte au premier usage puis mise en cache (`work/engine/cache/bg_<variante>_<em
 
 ## 8. Sous-titres et interface
 
-**Sous-titres dans le style de l'utilisateur** (`ui.subtitle`) : « Nom: texte », Montserrat ExtraBold, gros (68 px par
-défaut), couleur du perso, contour, ombre douce, centré, 1 à 2 lignes (la taille baisse toute seule s'il le faut), dans la zone
-de sécurité, au-dessus des bandes noires : **jamais rogné**.
+**Sous-titres dans le style de l'utilisateur** (`ui.subtitle`) — recette **mesurée au pixel sur ses vidéos**
+(`analysis/ref_serveur.md` §2, images `analysis/stills/serveur/14-16`) : « Nom: texte » en casse normale, **nom et texte de
+la même couleur**, **Montserrat Medium** (`montm`, `assets/fonts/Montserrat-Medium.ttf` ; l'effet « très gras » vient du
+contour), **contour plein extérieur = 0,12 × hauteur des majuscules**, interligne 1,48 × maj., **1 ou 2 lignes** équilibrées
+et centrées (jamais 3 : la taille baisse d'abord), bloc **ancré par son centre vertical**, largeur ≤ 1680 px contour compris
+(marges de 120 px : jamais rogné, lui touche presque les bords), bas du bloc au-dessus des bandes noires, **pas d'ombre, pas
+de boîte**. **Apparition et disparition sèches** : visible à 100 % dès sa première image, la petite voix démarre à cette
+image-là (§9) ; **la réplique suivante remplace la précédente à l'image même** (`S.sub` coupe l'ancienne). Durée de lecture
+par défaut mesurée chez lui : **0,82 s + 0,041 s par caractère** (≥ 1,33 s).
+
+| `pos` (`ui.SUB_PRESETS`) | Quand | Taille de police (maj.) | Contour | Interligne | Centre du bloc |
+|---|---|---|---|---|---|
+| `'bas'` (défaut) | gros plans de dialogue (son style le plus fréquent, « en GROS ») | 124 px (87 px = 8,1 %) | 10 px | 129 px | y = 905 |
+| `'haut'` | plans larges / de groupe, ou bas occupé | 86 px (60 px = 5,5 %) | 7 px | 90 px | y = 150 |
+| `'cri'` | réplique courte criée, **1 ligne** (sinon repasse en `'bas'`) | 155 px (108 px = 10 %) | 13 px | — | y = 905 |
 
 ```python
-S.sub('evan', "T'es prêt à perdre, Erzo ?")             # non bloquant, durée de lecture auto (~14 caractères/s + 0,6 s)
+S.sub('evan', "T'es prêt à perdre, Erzo ?")             # non bloquant, durée de lecture auto (0,82 s + 0,041 s/caractère)
 yield from S.say('erzo', 'Même pas mal.')                # bloquant
-S.sub('darky', '…', pos='haut', size=60, dur=50)
+S.sub('darky', 'BORDEL SASAKI !!!', pos='cri')           # 1 ligne très grosse
+S.sub('hanane', 'Tout ça pour ça.', pos='haut', x=700)   # plan de groupe : en haut, décalé vers la zone vide
+S.sub('evan', '…Hein ?', delay=4, voice=1)               # sous-titre ET voix 4 images plus tard ; 2e fichier de voix
 ```
 
 | Perso | Remplissage | Contour |
 |---|---|---|
-| Evan | `#003ce4` | noir |
-| Erzo | `#f01800` | noir |
-| Ashura | `#f01818` | noir |
-| Hanane | `#00a800` | noir |
-| Luna | `#e2b6f0` | `#783054` |
-| Darky | `#e41818` | `#fcd800` |
-| Ink | `#788490` | `#d8d8d8` |
-| Sasaki | `#ffa400` (**proposition**) | noir |
-| Metallix | `#d4d8e0` (**proposition**) | `#8a0012` |
+| Evan | `#003fe8` | noir |
+| Erzo | `#fd1d00` | noir |
+| Ashura | `#f71f22` | noir |
+| Hanane | `#00b400` | noir |
+| Luna | `#d7bce4` | `#80305c` |
+| Darky | `#ec1c1c` | `#fedb00` |
+| Ink | `#e0dfdf` (clair) | `#7c8a97` (gris-bleu) |
+| Sasaki | `#ffa400` (**proposition** : orangé, distinct des rouges) | noir |
+| Metallix | `#ffffff` (**proposition**) | `#d00000` |
 
-(table `ui.SUB` ; couleurs relevées dans ses vidéos, pack/docs/02).
+(table `ui.SUB` : couleurs **mesurées** sur la vidéo décodée, `analysis/ref_serveur.md` §2.3 ; elles corrigent le doc 02,
+où **Ink était inversé** — remplissage clair, contour foncé — et Luna un peu différente). Contrôle : `out/fxui/G_sous_titres.jpg`
+(les répliques de la scène d'essai, les 3 préréglages), `G_sous_titre_2_lignes.png`, `G_sous_titre_haut.png`.
 
 Autres éléments (`D.ui(type, durée, **p)`) : `dialog` (boîte inclinée avec portrait animé et nom ; `S.say(..., box=True)`),
 `title_vs` (`a, b, ca, cb`), `big_text` (`text, x, y, size, fill, stroke, font, mode='slam'|'fade'|'type'`), `panel`
-(polygone). **Vue scanner** de Metallix (`hud_track(S, n, [(acteur, 'EVAN', verrouillage, statut)], msg, prog)`) : image
-rouge à lignes, bords de visière, onde, radar, viseurs qui se verrouillent, message et barre de progression.
-Polices (`assets/fonts`, OFL) : `mont` (Montserrat ExtraBold), `montb` (Black), `montbold`, `monts`, `anton`, `bangers`,
+(polygone), `members`, `notify` (ci-dessous).
+
+**Kit « Discord »** (sans logo ni marque ; gris d'interface sombre génériques `ui.KIT`) :
+- `ui.ROLES` : rôle -> (nom, couleur **proposée**) : propriétaire `#f0b232`, fondateur `#e67e22`, staff `#3aa0ff`,
+  ancien staff, ancienne fondatrice, membre `#99aab5`, intrus `???` `#d00000`. `ui.MEMBER_ROLE` = rôle **affiché** de chacun
+  (Evan propriétaire, Ink fondateur, Ashura/Luna staff, Erzo/Hanane/Sasaki/Darky membres, Metallix intrus).
+- **Compteur** `D.ui('members', None, n=9)` / `S.members(9)` : pastille sombre en haut à droite (marge 3,5 % / 4,5 %),
+  icône « deux personnes », « MEMBRES : 9 » en Montserrat Bold 40 px (3,7 % de la hauteur : lisible sur téléphone) ;
+  `S.members_set(e, 8)` : l'ancien chiffre monte et s'efface, le nouveau arrive par le bas en rouge, point rouge qui pulse.
+  Apparition sèche (`fade=n` pour un fondu). Tant qu'il est à l'écran, un sous-titre `pos='haut'` descend sous lui.
+- **Notification** `S.notify('luna', 'a quitté le salon #général', slot=1)` : carte arrondie qui glisse depuis la droite
+  (7 images) sous le compteur, liseré et nom de la couleur du rôle, pastille de rôle, avatar rond, 2 lignes max.
+- Briques : `ui.role_pill(dst, x, y, rôle, size)` (pastille : rond de couleur + nom), `ui.avatar_pm(qui, d, fond, mono=None|'red'|'white')`
+  (avatar ROND : la tête du perso prise sur sa meilleure pose de dialogue, gros pixels), `ui.rrect(...)` (rectangle arrondi).
+
+**Vue scanner v2 de Metallix** (`S.scan`, recette `analysis/ref_munkyboi.md` §3) : image en **rouge monochrome**
+(luminance mêlée à la valeur + contraste local : les persos restent lisibles ; noir `#1a0100` → clairs `#e2…`), lignes de
+balayage (période 6 px), **visière en parabole** (3,3 % → 7,7 % de la hauteur, haut et bas), **oscillogramme** redessiné à
+chaque image (x 2,3-26,7 %, y 9,6-23,3 %), jauge verticale, radar discret, **réticule** rose pâle (Ø 12,5 % h, arcs, croix)
+qui dérive puis file vers la cible avec un petit dépassement (ressort amorti), **cadre de visée** : petit cadre qui clignote
+2 images → rien 3 images → grand cadre rayé `#be0f00` bord `#fff9f0` qui « pop » de 50 à 100 % en 5 images en glissant de
+13 % vers le bord (côté fixé au verrouillage), avatar rouge dedans ; grappe de **losanges des rôles** en haut à droite
+(copiés = vifs) ; **fiche** façon messagerie (liseré couleur du rôle, avatar rond, NOM, pastille de rôle, ligne tapée en police
+pixel 58 px), placée une fois pour toutes à côté du cadre sans couvrir la cible ; zone de texte du bas (barre blanche, VT323
+86 px = 4,5 % h, lettres espacées) ; textes réduits pour tenir dans la zone de sécurité.
+```python
+roles = [('evan', ''), ('ink', ''), ('ashura', 'copie'), ('luna', 'copie'), ('erzo', 'cible'), …]
+S.scan(42, target=K, lock_at=9, roles=roles, roles_label='COPIES 2/9',
+       card=dict(threat='MENACE : NÉGLIGEABLE', t0=18))                                  # plan 4 : ERZO — MEMBRE — MENACE
+S.scan(36, msg=dict(text='ANALYSE', mode='analyse', then='AUCUNE DONNÉE', t_switch=14),
+       glitch_at=(15, 23, 30))                                                           # plan 7 : texte qui glitche, image qui saute 3 fois
+S.scan(60, tint=0.0, copy=dict(label='VITESSE DU PROPRIÉTAIRE', who='evan', t0=6))       # plan 17 : interface rouge sur l'image en couleurs
+```
+`msg` : `mode='plain'|'type'|'analyse'|'glitch'`, `plate=True` (plaque sombre derrière). `copy` : cadre de la donnée copiée
+(avatar + pastille de rôle, seule couleur), barre de copie blanche qui se remplit (`fill` images), flash, texte tapé.
+`ui.glitch_text(...)` : texte qui glitche par salves de 4-6 images (caractères remplacés, tranches décalées, double rouge).
+Garde-fou : plus de `max_s` (2 s) → `[garde-fou rouge]`. L'image 0 de la vue est posée tout de suite (pas de retard d'une
+image sur la coupe) et une vue qui en remplace une autre n'est pas effacée par la fin de la précédente.
+Ancienne vue (v1) : `hud_track(S, n, [(acteur, 'EVAN', verrouillage, statut)], msg, prog)`.
+Polices (`assets/fonts`, OFL) : `montm` (Montserrat Medium : sous-titres), `mont` (Montserrat ExtraBold), `montb` (Black), `montbold`, `monts`, `anton`, `bangers`,
 `mono` (Share Tech Mono), `vt` (VT323) — toutes avec les accents français.
 
 ---
@@ -321,6 +434,13 @@ Polices (`assets/fonts`, OFL) : `mont` (Montserrat ExtraBold), `montb` (Black), 
   `music_start` permet de caler un temps fort sur un impact (`DROP - image_impact/30`, voir l'exemple).
 - Sonie : normalisation à `lufs` (pyloudnorm), limiteur à anticipation à -1 dBFS ; l'ajout au MP4 baisse encore de 1,5 dB
   (vérifier ensuite la crête réelle après AAC avec `pack/outils/verif_son.sh`).
+- **Petites voix calées sur le sous-titre** : `S.sub` pose le sous-titre ET la petite voix à la même image (`D.f + delay`,
+  `delay` décale les deux) ; le sous-titre est visible à 100 % dès cette image ; le silence de tête de chaque fichier est
+  sauté (`moves.voice_onset` : premier échantillon à -20 dB sous la crête, moins 8 ms ; ex. `darky_0603_1` : 118 ms de
+  silence). Mesuré dans le mixage (`fxui_demo.py voix`) : la voix part **+4 à +8 ms** après l'image du sous-titre (< 1/4
+  d'image) pour Erzo, Darky, Evan (avec `delay=4`), Metallix et Ink. Sasaki et Metallix (absents de `moves.VOIX`) prennent
+  les vrais enregistrements de `assets/sfx/voix/<clé>/catalog.json` marqués `petite_voix` (de préférence
+  `selection_conseillee`) ; `voice=` / `pick=` impose un fichier.
 - **Aucun son synthétisé** : le moteur ne génère aucun son, il ne fait que placer de vrais enregistrements.
 
 ---
@@ -364,7 +484,12 @@ relancer reprend où on en était (`--force` pour tout refaire).
   (l'ancienne version le faisait : un perso tête en bas se lit comme « à l'envers ») ; léger basculement `tilt` à la place,
   la culbute doit venir des images `projete` du catalogue. Un perso tourné de plus de 60° → `[garde-fou rotation]`.
 - **Kit incomplet** : un rôle sans animation (ex. « a_terre ») retombe sur un autre rôle avec un avertissement `[kit]`.
-- **Textes** : sous-titres repliés/réduits pour tenir dans la zone de sécurité, au-dessus des bandes noires.
+- **Textes** : sous-titres repliés/réduits pour tenir dans la zone de sécurité, au-dessus des bandes noires ; textes de
+  l'interface (fiches, messages du scanner, notifications, compteur) réduits (`ui.fit_size`) et gardés dans `ui.SAFE`.
+- **Échelle** : deux persos d'une même famille de planches à des tailles de pixel différentes dans un plan →
+  `[garde-fou échelle]` (§2). Le contact au pixel (`contact_px`) et toutes les mesures tiennent compte de l'échelle.
+- **Rouge** : une vue scanner plus longue que `max_s` (2 s par défaut, la référence ne dépasse jamais 4,5 s) →
+  `[garde-fou rouge]`.
 
 ---
 
@@ -395,21 +520,23 @@ relancer reprend où on en était (`--force` pour tout refaire).
 - Décors **intérieurs** et « numériques » : le serveur Discord vu comme un lieu (salons = salles, couloirs de données), décors
   de ville/campagne variés — rien de Paper Afterbell. Il n'y a aujourd'hui que le plein air peint (3 lumières) et des fonds
   abstraits. Prévoir des couches peintes génériques (murs, sol carrelé en perspective, objets au premier plan flous).
-- Variantes de lumière par scène (jour, nuit, alerte rouge) **en gardant le contraste des persos** : contre-jour / contour
-  lumineux automatique sur décor chargé (seul `outline` sombre existe).
+- Variantes de lumière par scène (jour, nuit, alerte rouge) **en gardant le contraste des persos** : le contour lumineux
+  existe (`S.rim`), mais il faut le régler par décor (couleur et direction de la lumière du décor, automatiquement).
 
-**Interface Discord** (rien n'existe) : notifications qui glissent, messages de salon, **rôles** avec leur couleur
-(propriétaire > fondateur > staff > membres), commandes, compteur de membres qui chute, **compte à rebours** du raid,
-alerte « serveur attaqué », bannissement, avatars ronds. À faire en éléments `ui.*` (polices déjà là).
+**Interface Discord** : compteur de membres, notification, pastille de rôle et avatar rond existent (§8). Il manque :
+messages de salon (liste de messages qui défilent), commandes (`/ban`), **compte à rebours** du raid, alerte « serveur
+attaqué », bannissement, logs ; et la vraie palette de rôles de son serveur (couleurs proposées dans `ui.ROLES`).
 
 **Persos**
-- **Échelles différentes entre planches** (Metallix ~54 px de haut contre ~33 px pour Evan ; les autres planches peuvent
-  avoir une autre taille de pixel : à mesurer avec `hauteur_debout_px` des catalogues) : il faut une taille de pixel commune
-  par plan ; `sprites.SCALE` existe mais une échelle non entière casse le rendu « gros pixels ».
-  Choisir des facteurs entiers par planche et un zoom de plan adapté, et vérifier automatiquement la règle « même taille de
-  pixel pour tous les persos d'un plan ».
+- Échelles : la règle à deux familles et son garde-fou existent (§2) ; **à faire valider par l'utilisateur** (tailles
+  relatives, surtout Darky et Luna). Les persos `x2` tombent sur des pixels non entiers hors des zooms multiples de 3/2
+  (rendu net quand même : agrandissement entier puis interpolation).
+- Noyau / tuyères / yeux : estimés automatiquement (composantes rouges du sprite) ; contrôle `out/fxui/B_points_noyau_tuyeres.png`.
+  Pour une image où l'estimation tombe mal, renseigner `sprites.CORE[('metallix', 'rXX_Y')] = (x, y)` (point mesuré sur la
+  planche) ou `sprites.THRUST[…] = [(x, y), …]`.
 - **9 persos** : rôles (`KIT_VOCAB`) et coups automatiques dès que les catalogues seront là, mais il faut pour chacun :
-  couleur d'effets (`moves.SCHEME`, proposée), petite voix (`moves.VOIX` : rien pour Sasaki et Metallix), capacités propres
+  couleur d'effets (`moves.SCHEME`, proposée), petite voix (Sasaki et Metallix : enregistrements de `assets/sfx/voix/` pris
+  automatiquement, à faire valider), capacités propres
   (homing attack = Evan seulement, pas de vol ni de kamehameha pour Evan et Erzo) — à vérifier par un garde-fou.
 - **Palette dorée** (forme super) et autres recolorations pour tous : `SKINS` ne connaît que les couleurs exactes des planches
   d'Evan et d'Erzo ; il faut une table par perso (ou une recoloration par teinte).
@@ -421,11 +548,15 @@ alerte « serveur attaqué », bannissement, avatars ronds. À faire en élémen
   (`S.closeup` ne fait qu'un gros plan centré).
 - Un format de **découpage plan par plan** (valeur de plan, mouvement, action, son, réplique) qui génère la scène, et une
   aide « carte des temps forts → images » pour caler coupes et impacts sur la musique.
-- Transitions (fondu enchaîné entre plans, volet), filtre « vieux film » pour les flashbacks, neige de télé, glitch du
-  hacker, reflet dans l'œil, fissures d'écran — à ajouter dans `fx.py`/`render.py`.
+- Transitions (fondu enchaîné entre plans, volet), filtre « vieux film » pour les flashbacks, neige de télé, reflet dans
+  l'œil, fissures d'écran **plein cadre** — à ajouter dans `fx.py`/`render.py` (le glitch `D.glitch`, les fissures et le bris
+  du trait d'écran partagé existent).
+- Écran partagé à **3 cases ou plus** et cases qui entrent/sortent en glissant (seule la diagonale à 2 cases existe).
 
-**Vue scanner** : la vue rouge existe (`hud_track`), à enrichir pour Metallix (fiches des persos avec leur rôle Discord,
-« [DONNÉES COPIÉES] », analyse de la force cachée d'Hanane…).
+**Vue scanner** : la v2 existe (`S.scan` : visière, réticule, cadres, fiches, « ANALYSE… AUCUNE DONNÉE », « DONNÉE
+COPIÉE »). Il manque : la variante « visière fêlée » (fissures noires), la variante « SIGNAL INTERFERENCE » (bandes décalées
+en continu), les cadres de PLUSIEURS cibles verrouillées l'une après l'autre (+19 puis +4 images), l'analyse de la force
+cachée d'Hanane, et des sons de bips réels branchés par la scène (`assets/sfx/tech/`).
 
 **Garde-fous automatiques de pack/docs/06** (à coder dans un `engine/verif.py` qui lit le `.pk` après construction) :
 - Contact : étendre la vérification à **tous** les coups (aujourd'hui seulement ceux de `S.strike`).
@@ -434,4 +565,144 @@ alerte « serveur attaqué », bannissement, avatars ronds. À faire en élémen
 - Continuité : pas de saut de position entre deux images sans coupe ; pas de perso qui sort du cadre sans raison.
 - Lisibilité : contraste perso/décor minimum, pas plus de quelques secondes de quasi-noir ou de tout-rouge (à mesurer sur les
   images rendues), textes dans la zone de sécurité.
-- Échelle : même taille de pixel pour tous les persos d'un plan.
+- Échelle : fait (Director, à chaque image) ; à reprendre dans `verif.py` pour l'avoir dans un rapport.
+
+---
+
+## 14. Effets et interface de la scène d'essai (contrôle)
+
+Toutes ces briques servent à tout le film. `python3 -I engine/exemples/fxui_demo.py [echelles lumiere scanner discord split
+effets soustitres voix]` les construit sur de petites scènes et écrit les images de contrôle dans `out/fxui/` :
+
+| Ajout | API | Images de contrôle |
+|---|---|---|
+| Échelles à deux familles + garde-fou | `sprites.FAMILLE/FACTEUR/base_scale/film_height`, `Director._guard_scale` | `A_echelles_z3.png` |
+| Contour lumineux (rim light) | `S.rim(a, '#cfe6ff', amt, light, width, halo)` ; `Actor.rim` ; `Sheet.frame_rim` | `B_contour_noyau_yeux.jpg` |
+| Lueur du noyau ancrée au torse + yeux | `S.core / S.core_pulse / S.core_blip / S.eyes` ; `Sheet.core_point / eye_points`, `sprites.CORE` | `B_noyau_pic.png`, `B_tgp_noyau_yeux.png`, `B_points_noyau_tuyeres.png` |
+| Vue scanner v2 (plans 4, 7, 17) | `S.scan(...)`, `ui.scanner`, `ui.glitch_text`, `D.glitch` | `C_scanner_plan4_*`, `C_scanner_plan7_*`, `C_scanner_plan17_*` |
+| Compteur « MEMBRES : 9 », notifications, pastilles de rôle, avatars | `S.members / S.members_set / S.notify`, `ui.role_pill / avatar_pm / ROLES / MEMBER_ROLE` | `D_discord_*` |
+| Écran partagé en diagonale qui se brise | `D.panel`, `D.split_diag`, `D.split_set`, `D.split_break` | `E_ecran_partage_bris.jpg`, `E_ecran_partage.png`, `E_bris_vitre.png` |
+| Viseur bleu de la homing attack | `S.homing_lock(cible)`, effet `homing_lock` | `F_viseur_homing*.{jpg,png}` |
+| Lance d'énergie rouge et noire | `S.spear(a, ...)`, effet `spear` | `F_lance_energie.{jpg,png}` |
+| Flammes des propulseurs (images de la planche) | `S.thrusters(a, dur, power)`, effet `thruster`, `Sheet.thruster_points`, `sprites.THRUST` | `F_propulseurs*.{jpg,png}` |
+| Sous-titres « Nom: texte » (recette de `analysis/ref_serveur.md`) | `S.sub(qui, texte, pos='bas' / 'haut' / 'cri', x=, delay=, voice=)`, `ui.subtitle`, `ui.SUB`, `ui.SUB_PRESETS`, `ui.SUB_STYLE`, `ui.subtitle_layout` | `G_sous_titres.jpg`, `G_sous_titre_*.png` |
+| Petites voix calées sur le sous-titre | `S.sub(..., delay=, voice=)`, `S.blip(..., pick=)`, `moves.voice_files`, `moves.voice_onset` | `voix_mix.wav` + mesure affichée |
+
+---
+
+## Décor : la cour de l'école
+
+Module : `engine/decor_ecole.py` (enregistré par **une** ligne à la fin de `backdrop.py`). Décor D2 du film, « la cour de
+l'école en papier », **design original** (rien de Paper Afterbell) : une école de papier et de carton façon livre animé —
+murs en papier de cahier (lignes bleues, marge rouge, panneaux pliés), traits de crayon qui débordent aux angles, coins
+cornés, toits en papier plié en accordéon, piliers en carton ondulé scotchés, arbres découpés en trois épaisseurs de papier,
+tour de l'horloge en blocs de carton avec un cadran de papier qui luit et une girouette en avion de papier, gravier clair.
+Peint procéduralement en calques à des profondeurs réelles (ciel ≈ 6000, tour 1340, bâtiments 1180-1420, arbres 470-720,
+barrière 330, préau 6-250, sol en perspective, premier plan devant les persos) avec **flou de profondeur** : seul le plan
+des persos est net. Images de contrôle : `python3 -I engine/exemples/decor_ecole_controle.py` → `out/decor/*.png`.
+
+### Appel
+
+```python
+from engine import decor_ecole as de
+D.bg = de.bg('cour', 'crepuscule')                       # = dict(kind='world', variant='ecole.cour.crepuscule')
+D.bg = de.bg('cour', 'coucher', miroir=True)             # décor en miroir (préau à droite) : contrechamp / sens de l'action
+D.bg = de.bg('cour', 'crepuscule', mix=('nuit', 0.3))    # mélange de deux lumières (même dessin : le fondu = la lumière change)
+mix_to(S, 'ecole.cour.nuit', 1.0, 90)                    # fondu animé crépuscule -> nuit (moves.mix_to)
+D.bg = de.bg('tour', 'crepuscule', dof=6.0, dim=0.3)     # dof / dim / blur_x comme les autres décors
+```
+Toujours `kind='world'` (ombres des persos et marques au sol). Nom de variante : `ecole.<vue>.<lumière>[.miroir]`.
+
+### Vues
+
+| Vue | Contenu | Repères monde (x, y haut, d = profondeur) | Caméra conseillée |
+|---|---|---|---|
+| `cour` | **plan large de la cour** : tour de l'horloge au centre au fond (x ±100, d 1340, cadran à y 500), corps central et ailes (d 1180-1420, x ±2400), gymnase à toit en arche (x 1450-2380), arbres (d 470-720, centre dégagé), barrière de papier, bancs, projecteurs (x 400, 1250, 2150, -1480 ; d 330), **préau à gauche** : x -1080…-188, piliers en carton à x = -200, -345, -490, -635, -780, -925, -1066 (d 6, h 120), bandeau rouge plié, gradins (4 marches, d 150-250), mur du fond (liège, dessins, patères, fanions) ; sol : gravier, lignes du terrain à la craie (x -260…1500, d 40…640, rond central x 620), marelle (x 760, d -150), dalle du préau, feuilles de cahier au sol | personnage = plan d = 0 | PL z 3 (persos ≈ 100 px), PM z 6-8, GP z 14-18 avec `hc` 20 (bâtiments et ciel derrière la tête) |
+| `plongee` | **la même cour vue d'en haut** (depuis la tour) : toit du préau vu de dessus, lignes du terrain en perspective, feuilles au sol | idem `cour` | `de.cam_plongee(D.cam, cx, z=2.4, hauteur=560, pieds=0.62)` (caméra libre, pas de `follow`) ; descente : `cam.to(n, 'io', hc_base=…, cy=de.cy_plongee(z, pieds))` |
+| `tour` | **pied de la tour en plan serré** : mur de blocs de carton (x ±135, d 14) avec socle (h 7), porte en arc (x 58…116), tableau d'affichage (x -122…-44), blason, gouttière, faces latérales en perspective ; dallage au pied ; bâtiments et arbres derrière | mur à d = 14 : un perso projeté dedans se pose à d = 0 devant | z 4-8, `hc` 30-38 |
+| `facade` | **façade de l'école, fenêtre brisée de #général** : mur de papier (d -4), fenêtre x ±32, y 5…56, éclats de vitre, croisillon cassé, appui avec éclats, étiquette « #général » ; derrière : la classe (d 50-110) chaude, guirlandes, tableau, gâteau de papier, lampe | le perso se place à d = 0 **derrière** le mur, dans l'encadrement | GP z 12-16, `cy` ≈ 30, `hc` ≈ 28, **avec** `premier_plan(D, n, 'facade')` (voir plus bas) |
+
+### Lumières
+
+| Lumière | Usage | Ce qui change |
+|---|---|---|
+| `crepuscule` | **principale** (scène 6, scène d'essai) | ciel violet, **bande d'or derrière la tour**, façades en contre-jour violet, bords dorés, fenêtres allumées, longues ombres douces vers la caméra (atténuées au centre de l'action) |
+| `coucher` | scène 2 (le match) | plus clair et plus chaud, soleil à gauche de la tour, peu de fenêtres allumées |
+| `nuit` | scènes 11-13 | ciel bleu nuit étoilé, **lune bleue** (cratères au crayon), projecteurs du terrain allumés : flaques de lumière chaude sur le gravier (le sol n'est jamais noir sous les persos), lampes sous le préau |
+| `aube` | final du film | ciel bleu pâle et pêche, lumière douce, gravier clair |
+
+Lisibilité mesurée (L* moyen du perso contre L* du fond juste autour, images rendues par le moteur) : Metallix 32 contre
+55 (crépuscule, z 3 à 17), 55 (nuit), 70 (aube), 67 (coucher), 52 (pied de la tour) ; Evan 40 contre 53-70 (écart ≥ 12 partout,
+plus le contraste de teinte : bleu saturé sur gris lavande). Le contour lumineux du moteur (`a.rim`) reste conseillé pour
+Metallix la nuit.
+
+### Caméra et profondeur
+
+- La caméra du moteur (`cx, cy, z, roll, hc`) est complétée par une **distance qui dépend du zoom** :
+  `D(z) = 300 (5/z)^0,35` (vue `plongee` : `680 (2,5/z)^0,25`). Zoomer est donc en partie un travelling : le décor change de
+  perspective quand la caméra avance (effet 3D), les persos restent des sprites 2D au plan d = 0. Les faces de côté (bout du
+  préau, flancs du pied de la tour) et les plans horizontaux (dessous / dessus du toit du préau, marches) sont de vraies
+  projections en perspective.
+- **Flou de profondeur** : sigma = (0,85 z + 2,2) · |d| / (D + d) px (plafonné à 22) ; `dof=` impose la base au lieu de
+  `0,85 z + 2,2`. Le flou de mouvement horizontal (`blur_x`, calculé par le Director pendant les panoramiques) est réparti
+  par calque selon sa vitesse à l'écran.
+- `de.HC_CONSEIL = {'PL': 38, 'PM': 30, 'GP': 20, 'TGP': 14}` : avec `hc` bas en gros plan, l'horizon descend sous les
+  épaules et on voit les bâtiments / le ciel derrière la tête au lieu du gravier.
+
+### Marques (décalcomanies) — `D.decal(kind, u, v, r)`, `D.clear_decals()`
+
+| `kind` | Où | `u, v, r` |
+|---|---|---|
+| `crater` | sol : cuvette sombre, bourrelet de gravier clair, fissures, cailloux éjectés | x, profondeur, rayon |
+| `scorch` · `dirt` · `crack` | sol : brûlure · gravier labouré · fissures | x, profondeur, rayon |
+| `sillon` | sol : traînée creusée (glissade, projection) | x de départ, profondeur, **longueur signée** (+ vers la droite) |
+| `mur_cratere` | mur : creux déchiré (papier arraché, carton ondulé visible, languettes qui rebiquent) + fissures au crayon | x, **hauteur** du centre, rayon |
+| `mur_fissure` · `mur_impact` | mur : fissures seules · petit creux | x, hauteur, rayon |
+| `pilier_plie` | préau (vues `cour`/`plongee`) : le pilier le plus proche de x flambe en « < » comme un tube de carton écrasé | x du pilier, hauteur du pli, **déplacement signé** du pli (px monde) |
+
+Le mur des marques `mur_*` : `tour` → le pied de la tour (coupé au socle et aux bords), `facade` → la façade, `cour` → le
+fond du préau. Les marques s'ajoutent au moment voulu (ex. à l'image d'impact) et restent jusqu'à `D.clear_decals()`.
+Exemple (plan 15 de la scène d'essai) : `D.decal('mur_cratere', M.x, 34, 30)` à l'impact, Metallix posé à `y` ≈ 8 devant.
+
+### Premier plan et feuilles qui volent (effets enregistrés dans `fx.FX`)
+
+```python
+de.premier_plan(D, dur, vue='cour', lumiere='crepuscule', cote='les_deux')   # pupitre à gauche, pile de livres + chaise à droite
+de.premier_plan(D, dur, objets=[('pupitre', 0.08, 0.6, False), ('boule', 0.3, 0.74, False)])
+de.premier_plan(D, dur, 'facade', mise_au_point=('avant', 0, 10, 40))      # plan 23 : net sur les éclats, puis sur Ink
+de.feuilles(D, 60, x, 20, 0, n=14, souffle=2.5, vent=0.6, chute=0.25)      # souffle d'un impact / des propulseurs
+```
+- `premier_plan` : objets flous **devant les persos** (couche `over`) : `pupitre`, `chaise`, `pile`, `cartable`, `boule`,
+  `eclats`. `objets = [(nom, x écran 0..1, profondeur 0..0,9 de D, miroir[, y écran de la base])]`, `cote` = `gauche`,
+  `droite`, `les_deux`, `bas`, `tout`. Ils sont posés pour encadrer **le plan courant**, puis restent fixes dans le monde
+  (ils défilent plus vite que les persos quand la caméra bouge, et grossissent quand elle avance) : en poser de nouveaux à
+  chaque coupe. `flou=` multiplie leur flou. `mise_au_point=(depuis, vers, début, durée)` : profondeurs (`'avant'` = le
+  premier plan, `0` = les persos) ; pendant la mise au point devant, tout ce qui est derrière (décor + persos) est flouté.
+- Vue `facade` : `premier_plan(D, n, 'facade')` **redessine le mur et l'appui devant le perso** : le perso est alors DANS la
+  classe, encadré par la fenêtre (sans cet effet, il est dehors, devant le mur).
+- `feuilles` : feuilles de cahier qui tournoient en vraie rotation 3D (raccourci, ombre selon l'angle), flou de profondeur,
+  disparition douce à la fin ; `etendue=(x, y, d)` = dispersion de départ, `taille=`, `delay=`.
+
+### Cache, vitesse
+
+Chaque couple (vue, lumière) est peint au premier usage (~7-11 s) puis lu dans `work/engine/cache/ecole_<vue>_<lumière>_<empreinte>.npz`
+(écriture atomique, sûr en rendu parallèle). **Changer le code de peinture → augmenter `VERSION`** dans `decor_ecole.py`
+(l'empreinte ne suit que la palette). Rendu : décor seul 50-90 ms/image, plan large complet ~0,09 s/image avec 2 processus
+(mesuré sur `render_all`), ~0,15 s pendant un fondu de lumière (deux décors).
+
+### Limites
+
+- Les persos sont tous au plan d = 0 (limite du moteur) : en plongée ils sont alignés sur une ligne de la cour ; on ne peut
+  pas en mettre un « au fond ». Les verticales restent droites (projection décentrée) : la plongée est une vue stylisée
+  façon livre animé (bâtiments et arbres = découpes debout), pas une vue de dessus vraie.
+- `miroir` retourne tout le décor (le texte « #général » de la vue `facade` serait à l'envers : ne pas l'utiliser avec `facade`).
+- `pilier_plie` ne plie que les piliers du préau ; le toit ne s'affaisse pas. Le préau n'a pas encore de « débris » 3D
+  (utiliser `feuilles`, `dirt`, les nuages de poussière du moteur).
+- Le premier plan de la vue `facade` ignore le roulis de la caméra.
+- La tour de la vue `cour` et le pied de tour de la vue `tour` ont les mêmes matériaux mais pas la même géométrie (tricherie
+  de cinéma, comme un raccord de décor).
+- Pas encore : variante « ruines sous ciel fissuré » (scènes 14-16), angle « toits » (scène 13), cages de but, foule de
+  silhouettes de papier ; l'ombre portée des persos reste celle du moteur (`render.draw_shadow`, teinte fixe).
+- Remarque sur le décor d'origine (`backdrop.py`, non modifié) : ses marques au sol sont estampées à 2 texels par px monde
+  mais lues à 1 (`render_bg` : `du = u - u0` sans `* k`), elles apparaissent décalées et deux fois trop grandes. Les vues
+  `ecole.*` dessinent leurs propres marques et ne sont pas concernées.

@@ -60,6 +60,11 @@ class Actor:
         self.hist = deque(maxlen=40)
         self.noblur = False
         self.flash_t = 0
+        # lumière : contour lumineux (rim light), noyau (lueur ancrée au torse), yeux. None = rien.
+        #   rim  = dict(color='#cfe6ff', amt=0.85, width=1, light=(-1, 0.6) ou None, halo=0.35, halo_color=None)
+        #   core = dict(amt=0..1, color='#ff2a1a', r=3.0)        (S.core_on / S.core_pulse / S.core_blip)
+        #   eyes = dict(amt=0..1, color='#ff2a1a', r=1.6)
+        self.rim = None; self.core = None; self.eyes = None
         self.pose(self.sh.cat.first('idle', 'garde') or self.sh.cat.stand_id)
 
     # ---- animation
@@ -146,8 +151,8 @@ class Actor:
         jx = jy = 0.0
         if self.jit > 0:
             jx = (D.rs.random() - 0.5) * 2 * self.jit; jy = (D.rs.random() - 0.5) * self.jit
-        e = dict(sheet=self.char, gk=self.gk, faces=self.faces, air=self.air, x=self.x + jx, y=self.y + jy, face=self.face)
-        if self.rot: e['rot'] = self.rot; e['pivot'] = self.sh.c0 if self.air else 0.0
+        e = dict(sheet=self.char, gk=self.gk, faces=self.faces, air=self.air, x=self.x + jx, y=self.y + jy, face=self.face, name=self.name)
+        if self.rot: e['rot'] = self.rot; e['pivot'] = self.sh.c0 * self.sh.scale if self.air else 0.0
         if self.sx != 1.0: e['sx'] = self.sx
         if self.sy != 1.0: e['sy'] = self.sy
         if self.alpha != 1.0: e['alpha'] = self.alpha
@@ -158,7 +163,10 @@ class Actor:
         if self.skin: e['skin'] = self.skin
         if self.outline: e['outline'] = self.outline
         if not self.shadow: e['shadow'] = False
-        e['shw'] = self.sh.stand_w * 0.48 * self.sh.scale
+        e['shw'] = self.sh.stand_w * 0.48
+        if self.rim: e['rim'] = dict(self.rim)
+        if self.core and self.core.get('amt', 0) > 0.004: e['core'] = dict(self.core)
+        if self.eyes and self.eyes.get('amt', 0) > 0.004: e['eyes'] = dict(self.eyes)
         if not cam.cut_now and not self.noblur:
             dxw = (self.x - self.px) - (cam.cx - cam.pcx); dyw = (self.y - self.py) - (cam.cy - cam.pcy)
             bx, by = dxw * cam.zeff * 0.55, -dyw * cam.zeff * 0.55
@@ -316,8 +324,14 @@ class Director:
         self.decals = ()
         self._impact = None
         self.split = None
+        self.split2 = None          # écran partagé en diagonale (split_diag), prioritaire sur self.split
+        self.panels = []            # caméras supplémentaires (une par case d'écran partagé), mises à jour à chaque image
+        self._shatter = None
         self.marks = {}
         self.seed = 1
+        self.shot = 0               # numéro de plan (incrémenté à chaque coupe franche de la caméra principale)
+        self._scale_bad = {}
+        self.warnings = []
 
     # ---- actors
     def actor(self, name, sheet_name, x=0, y=0, face=1, mid=16.0):
@@ -350,8 +364,11 @@ class Director:
             for a in self.actors: a.advance()
         self._step()
         self.cam.update()
+        for c in self.panels: c.update()
+        if self.cam.cut_now: self.shot += 1
         self._snapshot()
         self.cam.cut_now = False
+        for c in self.panels: c.cut_now = False
         if self.freeze > 0:
             self.freeze -= 1
             if self.freeze == 0: self.freeze_owner = None
@@ -461,9 +478,62 @@ class Director:
     def chroma(self, px=6, dur=4):
         self.tpost('chroma', dur, lambda age, d=dur, p=px: p * (1 - age / d))
 
+    def glitch(self, dur=2, amt=1.0, jump=True, rgb=True):
+        """image qui « saute » (glitch numérique) pendant dur images : bandes horizontales décalées, couches RVB séparées,
+        saut vertical de toute l'image (jump). amt 0..1. Graine = image -> chaque image est différente."""
+        self.seed += 1
+        sd = self.seed
+        self.tpost('glitch', dur, lambda age, a=amt, j=jump, c=rgb, s=sd: dict(amt=a, jump=j, rgb=c, seed=s * 31 + age))
+
+    # ---- écran partagé en diagonale (2 cases, chacune sa caméra) -------------------------------------------
+    def panel(self, cx=0.0, cy=None, z=4.0, **kw):
+        """caméra d'une case d'écran partagé (CamCtl complète : cut, to, follow, punch, shake…), mise à jour à chaque image"""
+        c = CamCtl(self)
+        c.cut(cx=cx, cy=c.cyg(z) if cy is None else cy, z=z, **kw)
+        self.panels.append(c)
+        return c
+
+    def split_diag(self, left, right, ang=7.0, pos=0.5, width=17, push=0.0, white=None, show=None):
+        """écran partagé en diagonale. left/right = caméras (D.panel). Le trait noir passe par (pos*W, H/2), incliné de
+        `ang` degrés par rapport à la verticale (haut à gauche -> bas à droite pour ang > 0), épaisseur `width` px.
+        Chaque caméra est recentrée sur SA case (le perso suivi est au centre de sa case, pas sur le trait).
+        push 0..1 : le centre de chaque case glisse vers le trait (les deux persos se rapprochent du trait).
+        white = {0: n} : la case 0 (gauche) ou 1 (droite) est blanche pendant n images (entrée « flash »).
+        show = [[acteurs de la case 0], [acteurs de la case 1]] : chaque case ne montre QUE ses persos (et leurs effets
+        attachés) -> deux plans indépendants, pas de perso en double quand ils se rapprochent. None = tout le monde."""
+        self.split2 = dict(cams=[left, right], ang=float(ang), pos=float(pos), width=float(width), push=float(push), t0=self.f,
+                           white=dict(white or {}), show=None if show is None else [[a.name for a in grp] for grp in show])
+        return self.split2
+
+    def split_set(self, dur=0, e='io', **kw):
+        """anime les réglages de l'écran partagé (pos, ang, push, width) : D.go(D.split_set(30, push=0.8))"""
+        sp = self.split2
+        if sp is None: return
+        v0 = {k: sp[k] for k in kw}
+        dur = max(1, int(dur))
+        for i in range(1, dur + 1):
+            if self.split2 is not sp: return
+            u = ease(i / dur, e)
+            for k, v in kw.items(): sp[k] = v0[k] + (float(v) - v0[k]) * u
+            yield 1
+
+    def split_off(self):
+        self.split2 = None; self.split = None
+
+    def split_break(self, dur=22, at=None, crack=2, n=34, band=230, power=1.0):
+        """la diagonale se BRISE comme une vitre : `crack` images de fissures sur le trait, puis l'écran partagé disparaît
+        (la caméra principale reprend en plein cadre) et des éclats du trait et des deux cases volent pendant `dur` images.
+        at = (sx, sy) point d'impact à l'écran (défaut : milieu du trait). Renvoie l'image de la cassure."""
+        sp = self.split2
+        if sp is None: return None
+        self.seed += 1
+        self._shatter = dict(t0=self.f, dur=int(dur) + int(crack), crack=int(crack), at=at, n=int(n), band=float(band),
+                             power=float(power), seed=self.seed, sp=sp, frozen=None)
+        return self.f
     # ---- ui
-    def ui(self, _kind, dur=None, **p):
-        e = dict(kind=_kind, t0=self.f, dur=dur, p=p)
+    def ui(self, _kind, dur=None, delay=0, **p):
+        """élément d'interface ; delay = images avant son apparition (la petite voix d'un sous-titre est décalée d'autant)"""
+        e = dict(kind=_kind, t0=self.f + int(delay), dur=dur, p=p)
         self.uis.append(e)
         return e
 
@@ -514,14 +584,34 @@ class Director:
                     n = p.get('len', 10)
                     hs = list(at.hist)[-n:]
                     p['pts'] = [(h['x'] + e['off'][0], h['y'] + e['off'][1]) for h in hs]
+                elif e['kind'] == 'thruster':
+                    # tuyères mesurées sur l'image affichée ; flamme opposée au mouvement (ou p['ang'] imposé)
+                    ang = p.get('ang')
+                    if ang is None:
+                        hs = list(at.hist)
+                        vx, vy = (hs[-1]['x'] - hs[-2]['x'], hs[-1]['y'] - hs[-2]['y']) if len(hs) > 1 else (0.0, 0.0)
+                        ang = math.degrees(math.atan2(-vy, -vx)) if math.hypot(vx, vy) > p.get('vmin', 1.2) else -90.0
+                        prev = e.get('_ang')                  # lissage : la flamme tourne, elle ne saute pas
+                        if prev is not None:
+                            dlt = (ang - prev + 180.0) % 360.0 - 180.0
+                            ang = prev + dlt * p.get('turn', 0.35)
+                        e['_ang'] = ang
+                    ang_img = ang if at.face > 0 else 180.0 - ang
+                    pts = at.sh.thruster_points(at.gk, at.faces, at.air, ang_img)
+                    p['pts'] = [(at.x + at.face * dx, at.y + dy) for (dx, dy) in pts]
+                    p['ang'] = ang; p['k'] = at.sh.scale
+                elif e['off'] in ('core', 'eyes'):
+                    cx_, cy_ = at.sh.core_point(at.gk, at.faces, at.air)
+                    p['x'] = at.x + at.face * cx_; p['y'] = at.y + cy_
                 else:
                     p['x'] = at.x + e['off'][0] * at.face; p['y'] = at.y + e['off'][1]
                     if 'face' in e['p'] and e['p']['face'] == 'auto': p['face'] = at.face
-            fxl.append((e['kind'], age, e['dur'], e['seed'], p, e['layer']))
+            fxl.append((e['kind'], age, e['dur'], e['seed'], p, e['layer'], at.name if at is not None else None))
         self.fxs = keep
         uil = []
         for u in list(self.uis):
             t = f - u['t0']
+            if t < 0: continue
             if u['dur'] is not None and t >= u['dur']:
                 self.uis.remove(u); continue
             p = dict(u['p']); p.setdefault('t', t)
@@ -540,8 +630,36 @@ class Director:
                 v = (sx, sy, v[3])
             post[key] = v
         self.timed = keep
-        dl = dict(f=f, cam=cam.tup(), cut=cam.cut_now, bg=bg, actors=acts, fx=fxl, ui=uil, post=post)
-        if self.split: dl['split'] = [(tuple(c), [tuple(p) for p in poly]) for (c, poly) in self.split]
+        dl = dict(f=f, cam=cam.tup(), cut=cam.cut_now, bg=bg, actors=acts, fx=fxl, ui=uil, post=post, shot=self.shot)
+        self._guard_scale(acts)
+        sh = self._shatter
+        if sh is not None:
+            age = f - sh['t0']
+            if age >= sh['dur']:
+                self._shatter = None
+            elif age < sh['crack']:
+                sp = sh['sp']
+                dl['split'], dl['split_line'] = self._split_geom(sp)
+                dl['split_white'] = [k for k, n in sp['white'].items() if f - sp['t0'] < n]
+                dl['crack'] = dict(age=age, n=sh['crack'], at=sh['at'] or self._split_mid(sp), seed=sh['seed'], line=dl['split_line'])
+                if age == sh['crack'] - 1:
+                    fz = dict(dl); fz['ui'] = []; fz.pop('crack', None)
+                    sh['frozen'] = fz
+            else:
+                if sh['frozen'] is None:
+                    sp = sh['sp']; fz = dict(dl); fz['ui'] = []
+                    fz['split'], fz['split_line'] = self._split_geom(sp)
+                    sh['frozen'] = fz
+                    self.split2 = None
+                if self.split2 is sh['sp']: self.split2 = None
+                dl['shatter'] = dict(age=age - sh['crack'], dur=sh['dur'] - sh['crack'], at=sh['at'] or self._split_mid(sh['sp']),
+                                     n=sh['n'], band=sh['band'], power=sh['power'], seed=sh['seed'], line=sh['frozen']['split_line'],
+                                     frozen=sh['frozen'], fkey=sh['t0'])
+        if self.split2 is not None and 'split' not in dl:
+            sp = self.split2
+            dl['split'], dl['split_line'] = self._split_geom(sp)
+            dl['split_white'] = [k for k, n in sp['white'].items() if f - sp['t0'] < n]
+        elif self.split and 'split' not in dl: dl['split'] = [(tuple(c), [tuple(p) for p in poly]) for (c, poly) in self.split]
         if self._impact is not None:
             im = self._impact
             age = im['n'] - im['left']
@@ -550,6 +668,55 @@ class Director:
             if im['left'] <= 0: self._impact = None
         self.frames.append(dl)
 
+    def _split_line(self, sp):
+        t = math.tan(math.radians(sp['ang']))
+        xm = sp['pos'] * W
+        return xm - t * H / 2, xm + t * H / 2          # x du trait en haut, en bas
+
+    def _split_mid(self, sp):
+        xt, xb = self._split_line(sp)
+        return ((xt + xb) / 2, H / 2)
+
+    def _split_geom(self, sp):
+        """-> ([(tuple caméra recentrée, polygone écran)] x 2, (x_haut, x_bas, épaisseur))"""
+        xt, xb = self._split_line(sp)
+        xm = (xt + xb) / 2
+        polys = [[(0.0, 0.0), (xt, 0.0), (xb, float(H)), (0.0, float(H))], [(xt, 0.0), (float(W), 0.0), (float(W), float(H)), (xb, float(H))]]
+        centres = [xm / 2, (xm + W) / 2]
+        out = []
+        for c, poly, cxp in zip(sp['cams'], polys, centres):
+            cxp = cxp + (xm - cxp) * sp['push']
+            t = list(c.tup() if hasattr(c, 'tup') else c)
+            t[5] += cxp - W / 2                                    # recentrer la caméra sur sa case (décalage écran)
+            out.append((tuple(t), poly))
+        if sp.get('show'):
+            out = [(ct, poly, tuple(names)) for (ct, poly), names in zip(out, sp['show'])]
+        return out, (xt, xb, sp['width'])
+
+    def _guard_scale(self, acts):
+        """garde-fou ÉCHELLE : dans un plan, deux persos d'une même famille de planches (sprites.FAMILLE) doivent avoir la
+        même taille de pixel (échelle de la planche x sx, sy). Signalé si l'écart dure 3 images ou plus."""
+        from .sprites import sheet as _sheet
+        fam = {}
+        for a in acts:
+            if a.get('alpha', 1.0) < 0.2: continue
+            sh = _sheet(a['sheet'])
+            k = sh.scale * math.sqrt(abs(a.get('sx', 1.0) * a.get('sy', 1.0)))
+            fam.setdefault(sh.family, []).append((a['sheet'], k))
+        for fm, lst in fam.items():
+            if len(lst) < 2: continue
+            ks = [k for _, k in lst]
+            key = (self.shot, fm)
+            if max(ks) / max(1e-6, min(ks)) > 1.02:
+                n = self._scale_bad.get(key, 0) + 1
+                self._scale_bad[key] = n
+                if n == 3:
+                    msg = (f"  [garde-fou échelle] image {self.f} (plan {self.shot}) : famille {fm} à des échelles différentes : "
+                           + ', '.join(f'{nm} x{k:.3f}' for nm, k in lst))
+                    print(msg); self.warnings.append(msg)
+            else:
+                self._scale_bad.pop(key, None)
+
     def save(self, path):
         with open(path, 'wb') as fh:
-            pickle.dump(dict(frames=self.frames, audio=self.audio, marks=self.marks, n=self.N), fh, protocol=pickle.HIGHEST_PROTOCOL)
+            pickle.dump(dict(frames=self.frames, audio=self.audio, marks=self.marks, n=self.N, warnings=self.warnings), fh, protocol=pickle.HIGHEST_PROTOCOL)

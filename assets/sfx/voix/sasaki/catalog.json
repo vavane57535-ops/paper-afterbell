@@ -6,7 +6,8 @@
    "petite_voix",
    "sasaki",
    "enfant",
-   "onomatopee"
+   "onomatopee",
+   "selection_conseillee"
   ],
   "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hé ! » clair et enjoué. À jouer au début d’une réplique.",
   "duree_s": 0.602,
@@ -34,7 +35,8 @@
    "petite_voix",
    "sasaki",
    "enfant",
-   "onomatopee"
+   "onomatopee",
+   "selection_conseillee"
   ],
   "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hé ! » appel. À jouer au début d’une réplique.",
   "duree_s": 0.691,
@@ -62,7 +64,8 @@
    "petite_voix",
    "sasaki",
    "enfant",
-   "onomatopee"
+   "onomatopee",
+   "selection_conseillee"
   ],
   "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hé… » plus posé. À jouer au début d’une réplique.",
   "duree_s": 0.482,
@@ -90,9 +93,104 @@
    "petite_voix",
    "sasaki",
    "enfant",
+   "onomatopee",
+   "selection_conseillee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « oh ! » (premier mot isolé d’une phrase enregistrée). À jouer au début d’une réplique.",
+  "duree_s": 0.514,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.4,
+   "niveau95_db": -13.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": [
+    0.15,
+    0.7
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_oh_02.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee",
+   "selection_conseillee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « oh… » (premier mot isolé d’une phrase enregistrée). À jouer au début d’une réplique.",
+  "duree_s": 0.49,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.3,
+   "niveau95_db": -10.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": [
+    0.08,
+    0.64
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_oh_03.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
    "onomatopee"
   ],
-  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « oh ! » / souffle de surprise façon anime. À jouer au début d’une réplique.",
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « oh ? » un peu plus long (premier mot isolé d’une phrase enregistrée). À jouer au début d’une réplique.",
+  "duree_s": 0.572,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.2,
+   "niveau95_db": -15.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": [
+    0.15,
+    0.84
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_hah_surprise_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hah ! » souffle de surprise façon anime (inspiration brusque). À jouer au début d’une réplique.",
   "duree_s": 0.694,
   "intensite": "moyenne",
   "perso": "sasaki",
@@ -112,7 +210,7 @@
   }
  },
  {
-  "fichier": "voix/sasaki/sasaki_oh_02.wav",
+  "fichier": "voix/sasaki/sasaki_hah_surprise_02.wav",
   "categorie": "voix/sasaki",
   "tags": [
    "petite_voix",
@@ -140,7 +238,7 @@
   }
  },
  {
-  "fichier": "voix/sasaki/sasaki_oh_03.wav",
+  "fichier": "voix/sasaki/sasaki_hah_surprise_03.wav",
   "categorie": "voix/sasaki",
   "tags": [
    "petite_voix",
@@ -230,9 +328,10 @@
    "petite_voix",
    "sasaki",
    "enfant",
-   "onomatopee"
+   "onomatopee",
+   "selection_conseillee"
   ],
-  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hein ? » interrogatif façon anime. À jouer au début d’une réplique.",
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hein ? » / « hm ? » interrogatif façon anime (même comédienne, autre registre). À jouer au début d’une réplique.",
   "duree_s": 0.484,
   "intensite": "moyenne",
   "perso": "sasaki",
@@ -252,13 +351,42 @@
   }
  },
  {
-  "fichier": "voix/sasaki/sasaki_wah_01.wav",
+  "fichier": "voix/sasaki/sasaki_haa_01.wav",
   "categorie": "voix/sasaki",
   "tags": [
    "petite_voix",
    "sasaki",
    "enfant",
    "onomatopee"
+  ],
+  "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « haa… » étonné / admiratif façon anime. À jouer au début d’une réplique.",
+  "duree_s": 0.607,
+  "intensite": "moyenne",
+  "perso": "sasaki",
+  "source": "https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs",
+  "pack": "OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female) »",
+  "auteur": "cicifyre",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.8,
+   "niveau95_db": -8.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:voice-clip-packs-for-visual-novels-and-rpgs",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "voix/sasaki/sasaki_wah_01.wav",
+  "categorie": "voix/sasaki",
+  "tags": [
+   "petite_voix",
+   "sasaki",
+   "enfant",
+   "onomatopee",
+   "selection_conseillee"
   ],
   "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « wah ! » étonné. À jouer au début d’une réplique.",
   "duree_s": 0.649,
@@ -286,7 +414,8 @@
    "petite_voix",
    "sasaki",
    "enfant",
-   "onomatopee"
+   "onomatopee",
+   "selection_conseillee"
   ],
   "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « ah ! ». À jouer au début d’une réplique.",
   "duree_s": 0.492,
@@ -401,7 +530,7 @@
    "onomatopee"
   ],
   "description": "Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : « hiya ! » cri d’action (voix à l’hélium). À jouer au début d’une réplique.",
-  "duree_s": 1.181,
+  "duree_s": 0.585,
   "intensite": "moyenne",
   "perso": "sasaki",
   "source": "https://opengameart.org/content/24-cute-fighting-game-voice-recordings",
@@ -411,8 +540,8 @@
   "enregistrement_reel": true,
   "canaux": 1,
   "_controle": {
-   "rms_db": -17.0,
-   "niveau95_db": -10.8,
+   "rms_db": -14.5,
+   "niveau95_db": -8.8,
    "paliers_ecretage_source": 0,
    "cle_source": "oga:24-cute-fighting-game-voice-recordings",
    "morceau": null,

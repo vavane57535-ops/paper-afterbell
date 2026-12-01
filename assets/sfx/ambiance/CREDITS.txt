@@ -1,0 +1,588 @@
+CRÉDITS DES BRUITAGES — assets/sfx/ambiance/
+========================================================================
+Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
+Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
+114 fichiers, 95 sources.
+
+À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
+  - « Free Crowd Cheering Sounds » par Gregor Quendel (www.gregorquendel.com) — CC-BY 4.0 — https://opengameart.org/content/free-crowd-cheering-sounds
+  - « Ambient spaceship hums (room tone) » par dklon — CC-BY 3.0 — https://opengameart.org/content/ambient-spaceship-hums
+  - « Crickets » par dklon — CC-BY 3.0 — https://opengameart.org/content/crickets
+  - Soundimage.org — SFX Household par Eric Matyas (www.soundimage.org) — Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org ») — https://soundimage.org/sfx-household/
+  Les sources CC0 (BigSoundBank / Joseph Sardin, etc.) ne demandent rien, mais on les remercie aussi.
+
+DÉTAIL PAR SOURCE
+------------------------------------------------------------------------
+Pack    : BigSoundBank : « Apartment Closed Window » (#2387)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/apartment-closed-window-s2387.html
+Fichiers (1) : piece_calme_appartement_02.wav
+
+Pack    : BigSoundBank : « Apartment Door, Closing #1 » (#1704)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/apartment-door-closing-1-s1704.html
+Fichiers (1) : porte_fermeture_01.wav
+
+Pack    : BigSoundBank : « Apartment Door, Opening #1 » (#1702)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/apartment-door-opening-1-s1702.html
+Fichiers (1) : porte_ouverture_01.wav
+
+Pack    : BigSoundBank : « Apartment Door, Opening #2 » (#1703)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/apartment-door-opening-2-s1703.html
+Fichiers (1) : porte_ouverture_02.wav
+
+Pack    : BigSoundBank : « Apartment door, closing #1 » (#2421)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/apartment-door-closing-1-s2421.html
+Fichiers (1) : porte_fermeture_03.wav
+
+Pack    : BigSoundBank : « Apartment door, closing #2 » (#1705)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/apartment-door-closing-2-s1705.html
+Fichiers (1) : porte_fermeture_02.wav
+
+Pack    : BigSoundBank : « Apartment door, closing #2 » (#2422)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/apartment-door-closing-2-s2422.html
+Fichiers (1) : porte_fermeture_04.wav
+
+Pack    : BigSoundBank : « Apartment door, opening #3 » (#2418)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/apartment-door-opening-3-s2418.html
+Fichiers (1) : porte_ouverture_03.wav
+
+Pack    : BigSoundBank : « Apartment door, opening #4 » (#2419)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/apartment-door-opening-4-s2419.html
+Fichiers (1) : porte_ouverture_04.wav
+
+Pack    : BigSoundBank : « Applause Bbout 25-50 People #3 » (#0814)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/applause-about-25-50-people-3-s0814.html
+Fichiers (1) : applaudissements_petit_groupe_02.wav
+
+Pack    : BigSoundBank : « Applause Concert Bar #1 » (#2479)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/applause-concert-bar-1-s2479.html
+Fichiers (1) : applaudissements_bar_01.wav
+
+Pack    : BigSoundBank : « Applause about 25-50 people #1 » (#0812)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/applause-about-25-50-people-1-s0812.html
+Fichiers (1) : applaudissements_petit_groupe_01.wav
+
+Pack    : BigSoundBank : « Applause concert bar #6 » (#2484)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/applause-concert-bar-6-s2484.html
+Fichiers (1) : applaudissements_bar_02.wav
+
+Pack    : BigSoundBank : « Applause from 40 People #1 » (#3517)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/applause-from-40-people-1-s3517.html
+Fichiers (1) : applaudissements_40_01.wav
+
+Pack    : BigSoundBank : « Applause from 40 People #4 » (#3520)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/applause-from-40-people-4-s3520.html
+Fichiers (1) : applaudissements_40_02.wav
+
+Pack    : BigSoundBank : « Applause: 150 People » (#0019)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/applause-150-people-s0019.html
+Fichiers (1) : applaudissements_150_01.wav
+
+Pack    : BigSoundBank : « Applause: 600 People » (#0021)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/applause-600-people-s0021.html
+Fichiers (1) : applaudissements_600_01.wav
+
+Pack    : BigSoundBank : « Applause #1 » (#1765)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/applause-1-s1765.html
+Fichiers (1) : applaudissements_interieur_01.wav
+
+Pack    : BigSoundBank : « Atmosphere Bar #2 » (#0480)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/atmosphere-bar-2-s0480.html
+Fichiers (1) : ambiance_bar_01.wav
+
+Pack    : BigSoundBank : « Atmosphere Bar #2 » (#0481)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/atmosphere-bar-2-s0481.html
+Fichiers (1) : ambiance_bar_02.wav
+
+Pack    : BigSoundBank : « Birds Waking #1 » (#0222)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/awakening-birds-s0222.html
+Fichiers (1) : oiseaux_reveil_01.wav
+
+Pack    : BigSoundBank : « Birds Waking #4 » (#1906)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/birds-waking-4-s1906.html
+Fichiers (1) : oiseaux_aube_01.wav
+
+Pack    : BigSoundBank : « Birds waking #2 » (#0935)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/wake-birds-2-s0935.html
+Fichiers (1) : oiseaux_reveil_02.wav
+
+Pack    : BigSoundBank : « Boy 2-3 years old, tickling #1 » (#1418)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/boy-2-3-years-old-tickling-1-s1418.html
+Fichiers (1) : rire_enfant_chatouilles_01.wav
+
+Pack    : BigSoundBank : « Boy 2-3 years old, tickling #4 » (#1421)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/boy-2-3-years-old-tickling-4-s1421.html
+Fichiers (1) : rire_enfant_chatouilles_02.wav
+
+Pack    : BigSoundBank : « Campaign Morning » (#0912)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/campaign-morning-s0912.html
+Fichiers (1) : matin_campagne_01.wav
+
+Pack    : BigSoundBank : « Campaign at Night #4 » (#1880)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/campaign-at-night-4-s1880.html
+Fichiers (1) : nuit_grillons_campagne_01.wav
+
+Pack    : BigSoundBank : « Campaign at night #1 » (#0110)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/campaign-at-night-1-s0110.html
+Fichiers (1) : nuit_insectes_01.wav
+
+Pack    : BigSoundBank : « Campaign at night #3 » (#1469)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/campaign-at-night-3-s1469.html
+Fichiers (1) : nuit_insectes_vent_01.wav
+
+Pack    : BigSoundBank : « Coffee Shop at the Capucins » (#2561)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html
+Fichiers (1) : ambiance_cafe_01.wav
+
+Pack    : BigSoundBank : « Creaking Door #1 » (#0302)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/creaking-door-s0302.html
+Fichiers (1) : porte_grincement_01.wav
+
+Pack    : BigSoundBank : « Creaking Door #2 » (#3205)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/creaking-door-2-s3205.html
+Fichiers (1) : porte_grincement_ouverture_01.wav
+
+Pack    : BigSoundBank : « Creaking Door #4 » (#3207)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/creaking-door-4-s3207.html
+Fichiers (1) : porte_grincement_fermeture_02.wav
+
+Pack    : BigSoundBank : « Creaking door #3 » (#3206)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/creaking-door-3-s3206.html
+Fichiers (1) : porte_grincement_fermeture_01.wav
+
+Pack    : BigSoundBank : « Crowd of 50-60 People #1 » (#3515)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/crowd-of-50-60-people-1-s3515.html
+Fichiers (1) : murmure_foule_interieur_01.wav
+
+Pack    : BigSoundBank : « Door Slamming #1 » (#0103)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/door-slamming-s0103.html
+Fichiers (1) : porte_claquement_01.wav
+
+Pack    : BigSoundBank : « Door Slamming #2 » (#0223)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/door-slamming-2-s0223.html
+Fichiers (1) : porte_claquement_02.wav
+
+Pack    : BigSoundBank : « Door Slamming #3 » (#1339)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/door-slamming-3-s1339.html
+Fichiers (1) : porte_claquement_03.wav
+
+Pack    : BigSoundBank : « Door Slamming #4 » (#1501)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/door-slamming-4-s1501.html
+Fichiers (1) : porte_claquement_04.wav
+
+Pack    : BigSoundBank : « Door » (#0015)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/door-s0015.html
+Fichiers (1) : porte_frapper_01.wav
+
+Pack    : BigSoundBank : « Evening with Friends: Sofia Coppola » (#0681)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/evening-with-friends-sofia-coppola-s0681.html
+Fichiers (1) : soiree_amis_salon_01.wav
+
+Pack    : BigSoundBank : « Fast Steps on Concrete » (#1318)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fast-steps-on-concrete-s1318.html
+Fichiers (1) : pas_rapides_beton_01.wav
+
+Pack    : BigSoundBank : « Field cricket » (#1020)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/field-cricket-s1020.html
+Fichiers (1) : grillon_seul_01.wav
+
+Pack    : BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html
+Fichiers (1) : course_baskets_beton_01.wav
+
+Pack    : BigSoundBank : « Footsteps, Shoe on Parquet » (#0376)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/footsteps-shoe-on-parquet-s0376.html
+Fichiers (1) : pas_chaussures_parquet_01.wav
+
+Pack    : BigSoundBank : « Heart Beat » (#0218)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/heart-beat-s0218.html
+Fichiers (1) : battement_coeur_02.wav
+
+Pack    : BigSoundBank : « Heart Beat #4 » (#1929)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/heart-beat-4-s1929.html
+Fichiers (1) : battement_coeur_lent_01.wav
+
+Pack    : BigSoundBank : « Heart Beat #5 » (#1930)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/heart-beat-5-s1930.html
+Fichiers (1) : battement_coeur_rapide_01.wav
+
+Pack    : BigSoundBank : « Heartbeat #1 » (#0243)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/heartbeat-1-s0243.html
+Fichiers (1) : battement_coeur_unique_01.wav
+
+Pack    : BigSoundBank : « Heartbeat #2 » (#0244)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/heartbeat-2-s0244.html
+Fichiers (1) : battement_coeur_unique_02.wav
+
+Pack    : BigSoundBank : « Heartbeat #3 » (#0770)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/heartbeat-3-s0770.html
+Fichiers (1) : battement_coeur_03.wav
+
+Pack    : BigSoundBank : « Heels #1 » (#0166)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/heels-s0166.html
+Fichiers (1) : pas_talons_01.wav
+
+Pack    : BigSoundBank : « Heels #2 » (#2627)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/heels-2-s2627.html
+Fichiers (1) : pas_talons_02.wav
+
+Pack    : BigSoundBank : « Highway » (#0122)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/highway-s0122.html
+Fichiers (1) : autoroute_lointaine_01.wav
+
+Pack    : BigSoundBank : « Interior door lock » (#0037)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/interior-door-lock-s0037.html
+Fichiers (1) : porte_serrure_cle_01.wav
+
+Pack    : BigSoundBank : « Intermission at the Palace Theater » (#0642)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/intermission-at-the-palace-theater-s0642.html
+Fichiers (1) : murmure_foule_entracte_01.wav
+
+Pack    : BigSoundBank : « Laughter of Children » (#1660)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/laughter-of-children-s1660.html
+Fichiers (1) : rires_enfants_01.wav
+
+Pack    : BigSoundBank : « Little Parisian Street » (#1713)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/little-parisian-street-s1713.html
+Fichiers (1) : petite_rue_paris_01.wav
+
+Pack    : BigSoundBank : « Locking » (#0047)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/locking-s0047.html
+Fichiers (1) : porte_verrou_01.wav
+
+Pack    : BigSoundBank : « Man Footsteps on the Wooden Floor » (#0165)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/man-footsteps-on-the-wooden-floor-s0165.html
+Fichiers (1) : pas_homme_parquet_01.wav
+
+Pack    : BigSoundBank : « Manifestation #1 » (#0108)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/manifestation-s0108.html
+Fichiers (1) : foule_cris_manifestation_01.wav
+
+Pack    : BigSoundBank : « Metro corridor (Paris) #2 » (#0094)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/metro-corridor-paris-2-s0094.html
+Fichiers (1) : couloir_metro_01.wav
+
+Pack    : BigSoundBank : « Motherhood: Corridor » (#0874)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/motherhood-corridor-s0874.html
+Fichiers (1) : couloir_hopital_01.wav
+
+Pack    : BigSoundBank : « Night after rain » (#0621)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/night-after-rain-s0621.html
+Fichiers (1) : ville_nuit_apres_pluie_01.wav
+
+Pack    : BigSoundBank : « Outside Talks #1 » (#2968)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/outside-talks-1-s2968.html
+Fichiers (1) : murmure_foule_exterieur_01.wav
+
+Pack    : BigSoundBank : « Outside talks #5 » (#3095)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/outside-talks-5-s3095.html
+Fichiers (1) : murmure_foule_exterieur_02.wav
+
+Pack    : BigSoundBank : « Paris Apartment. Closed Window. » (#0080)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/paris-apartment-closed-window-s0080.html
+Fichiers (1) : piece_calme_appartement_01.wav
+
+Pack    : BigSoundBank : « Paris Apartment. Open Window » (#0081)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/paris-apartment-open-window-s0081.html
+Fichiers (1) : ville_par_fenetre_01.wav
+
+Pack    : BigSoundBank : « Paris by Night » (#0680)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/paris-by-night-s0680.html
+Fichiers (1) : ville_nuit_paris_01.wav
+
+Pack    : BigSoundBank : « Pedestrian Place » (#0526)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/pedestrian-place-s0526.html
+Fichiers (1) : murmure_place_publique_01.wav
+
+Pack    : BigSoundBank : « Restaurant #2 » (#3376)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/restaurant-2-s3376.html
+Fichiers (1) : ambiance_restaurant_01.wav
+
+Pack    : BigSoundBank : « Shouts and Applauses of Teens #1 » (#0236)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/shouts-and-applauses-of-teens-1-s0236.html
+Fichiers (1) : acclamations_ados_01.wav
+
+Pack    : BigSoundBank : « Shouts and Applauses of Teens #2 » (#0237)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/shouts-and-applauses-of-teens-2-s0237.html
+Fichiers (1) : acclamations_ados_02.wav
+
+Pack    : BigSoundBank : « Small Restaurant Conversations » (#3542)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/small-restaurant-conversations-s3542.html
+Fichiers (1) : murmure_restaurant_01.wav
+
+Pack    : BigSoundBank : « Squeaky Steps #1 » (#3440)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/squeaky-steps-1-s3440.html
+Fichiers (1) : pas_couloir_sol_plastique_01.wav
+
+Pack    : BigSoundBank : « Steps (slipper on tiling) » (#0179)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html
+Fichiers (1) : pas_chaussons_carrelage_01.wav
+
+Pack    : BigSoundBank : « Steps on a Wooden Floor #1 » (#1515)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/steps-on-a-wooden-floor-1-s1515.html
+Fichiers (1) : pas_parquet_02.wav
+
+Pack    : BigSoundBank : « Strong Wind in a Village » (#0625)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/strong-wind-in-a-village-s0625.html
+Fichiers (1) : vent_fort_village_01.wav
+
+Pack    : BigSoundBank : « Strong Wind #1 » (#0146)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/strong-wind-1-s0146.html
+Fichiers (1) : vent_fort_arbres_01.wav
+
+Pack    : BigSoundBank : « Whistling of the Wind #1 » (#0147)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/whistling-of-the-wind-1-s0147.html
+Fichiers (1) : vent_sifflement_interieur_01.wav
+
+Pack    : BigSoundBank : « Wind from inside #1 » (#1714)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/wind-from-inside-1-s1714.html
+Fichiers (1) : tempete_depuis_interieur_01.wav
+
+Pack    : BigSoundBank : « Wind in the Trees » (#0904)
+Auteur  : Joseph Sardin (BigSoundBank / La Sonothèque)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/forest-wind-in-the-trees-s0904.html
+Fichiers (1) : vent_foret_01.wav
+
+Pack    : OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »
+Auteur  : Kenney (www.kenney.nl)
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/50-rpg-sound-effects
+Fichiers (6) : page_tournee_03.wav, page_tournee_04.wav, page_tournee_05.wav, livre_ouvert_01.wav, livre_ferme_01.wav, livre_pose_01.wav
+
+Pack    : OpenGameArt : « AMB morning sounds (perfect loop) »
+Auteur  : Kresiek The Furry
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/amb-morning-sounds-perfect-loop
+Fichiers (1) : matin_dehors_01.wav
+
+Pack    : OpenGameArt : « Ambient spaceship hums (room tone) »
+Auteur  : dklon
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/ambient-spaceship-hums
+Fichiers (2) : bourdonnement_piece_01.wav, bourdonnement_piece_02.wav
+
+Pack    : OpenGameArt : « Applause in a large hall or church »
+Auteur  : eXpl0it3r
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/applause-in-a-large-hall-or-church
+Fichiers (1) : applaudissements_grande_salle_01.wav
+
+Pack    : OpenGameArt : « Crickets »
+Auteur  : dklon
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/crickets
+Fichiers (1) : grillons_01.wav
+
+Pack    : OpenGameArt : « Crowd shouting/speaking ambience »
+Auteur  : StarNinjas
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/crowd-shoutingspeaking-ambience
+Fichiers (1) : foule_cris_01.wav
+
+Pack    : OpenGameArt : « Free Crowd Cheering Sounds »
+Auteur  : Gregor Quendel (www.gregorquendel.com)
+Licence : CC-BY 4.0
+URL     : https://opengameart.org/content/free-crowd-cheering-sounds
+Fichiers (4) : acclamations_foule_01.wav, acclamations_foule_02.wav, acclamations_foule_rythmees_01.wav, acclamations_foule_03.wav
+
+Pack    : OpenGameArt : « Group giggling »
+Auteur  : AuraVoice (Nocturnal_Vanguard)
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/group-giggling
+Fichiers (1) : gloussements_groupe_01.wav
+
+Pack    : OpenGameArt : « Park ambiences »
+Auteur  : Thimras
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/park-ambiences
+Fichiers (2) : parc_oiseaux_01.wav, vent_parc_01.wav
+
+Pack    : OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »
+Auteur  : OwlishMedia
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/sound-effects-pack
+Fichiers (8) : papier_froisse_01.wav, papier_froisse_02.wav, page_tournee_01.wav, page_tournee_02.wav, feuilles_qui_volent_01.wav, feuilles_qui_volent_02.wav, horloge_tic_tac_01.wav, nuit_grillons_campagne_02.wav
+
+Pack    : OpenGameArt : « Storm & Siren (enregistrement de terrain, inondations de juin 2013) »
+Auteur  : TinyWorlds
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/storm-siren
+Fichiers (1) : tempete_sirene_lointaine_01.wav
+
+Pack    : OpenGameArt : « Well Done (applaudissements) »
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/well-done
+Fichiers (1) : applaudissements_hackathon_01.wav
+
+Pack    : Soundimage.org — SFX Household
+Auteur  : Eric Matyas (www.soundimage.org)
+Licence : Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)
+URL     : https://soundimage.org/sfx-household/
+Fichiers (3) : porte_interieure_fermeture_si_01.wav, porte_verrou_si_01.wav, porte_deverrouillage_si_01.wav
+
+Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/
+           CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/
+           Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)

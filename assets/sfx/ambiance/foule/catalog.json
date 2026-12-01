@@ -1,0 +1,188 @@
+[
+ {
+  "fichier": "ambiance/foule/murmure_foule_exterieur_01.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : une centaine de personnes qui discutent dehors (en français, inintelligible). Fond de murmure à boucler.",
+  "duree_s": 30.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/outside-talks-1-s2968.html",
+  "pack": "BigSoundBank : « Outside Talks #1 » (#2968)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -26.0,
+   "niveau95_db": -22.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2968",
+   "morceau": [
+    20.0,
+    50.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/foule/murmure_foule_exterieur_02.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : une centaine de personnes qui discutent dehors. Fond de murmure à boucler.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/outside-talks-5-s3095.html",
+  "pack": "BigSoundBank : « Outside talks #5 » (#3095)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.3,
+   "niveau95_db": -19.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3095",
+   "morceau": [
+    30.0,
+    55.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/foule/murmure_foule_interieur_01.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : petite foule de 50-60 personnes qui discutent après un concert. Fond de murmure à boucler.",
+  "duree_s": 30.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/crowd-of-50-60-people-1-s3515.html",
+  "pack": "BigSoundBank : « Crowd of 50-60 People #1 » (#3515)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -19.9,
+   "niveau95_db": -15.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3515",
+   "morceau": [
+    10.0,
+    40.0
+   ],
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/foule/murmure_foule_entracte_01.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : entracte dans un théâtre de Londres : brouhaha de salle. Fond de murmure à boucler.",
+  "duree_s": 30.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/intermission-at-the-palace-theater-s0642.html",
+  "pack": "BigSoundBank : « Intermission at the Palace Theater » (#0642)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -28.6,
+   "niveau95_db": -25.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0642",
+   "morceau": [
+    20.0,
+    50.0
+   ],
+   "conditions": "Indoor, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/foule/murmure_restaurant_01.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : petit restaurant d’une quinzaine de personnes, conversations en français. Fond de murmure à boucler.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/small-restaurant-conversations-s3542.html",
+  "pack": "BigSoundBank : « Small Restaurant Conversations » (#3542)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -29.3,
+   "niveau95_db": -23.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3542",
+   "morceau": [
+    20.0,
+    45.0
+   ],
+   "conditions": "Indoor, Realistic, Zoom H4e"
+  }
+ },
+ {
+  "fichier": "ambiance/foule/murmure_place_publique_01.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : une centaine de personnes en terrasse sur une place. Fond de murmure à boucler.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/pedestrian-place-s0526.html",
+  "pack": "BigSoundBank : « Pedestrian Place » (#0526)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -19.0,
+   "niveau95_db": -16.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0526",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "Outdoor"
+  }
+ }
+]

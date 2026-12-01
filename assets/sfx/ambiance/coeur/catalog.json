@@ -1,0 +1,173 @@
+[
+ {
+  "fichier": "ambiance/coeur/battement_coeur_lent_01.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : cœur qui bat lentement (bruitage studio). Tension, suspense, ralenti.",
+  "duree_s": 20.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heart-beat-4-s1929.html",
+  "pack": "BigSoundBank : « Heart Beat #4 » (#1929)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.0,
+   "niveau95_db": -12.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1929",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": "Studio, Foley, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/coeur/battement_coeur_rapide_01.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : cœur qui bat vite, stress (bruitage studio). Tension, suspense, ralenti.",
+  "duree_s": 20.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heart-beat-5-s1930.html",
+  "pack": "BigSoundBank : « Heart Beat #5 » (#1930)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.3,
+   "niveau95_db": -11.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1930",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": "Studio, Foley, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/coeur/battement_coeur_02.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : dix battements de cœur. Tension, suspense, ralenti.",
+  "duree_s": 8.528,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heart-beat-s0218.html",
+  "pack": "BigSoundBank : « Heart Beat » (#0218)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.1,
+   "niveau95_db": -9.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0218",
+   "morceau": null,
+   "conditions": "Studio, Idealized"
+  }
+ },
+ {
+  "fichier": "ambiance/coeur/battement_coeur_03.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : battements de cœur (technique de bruitage de cinéma). Tension, suspense, ralenti.",
+  "duree_s": 15.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heartbeat-3-s0770.html",
+  "pack": "BigSoundBank : « Heartbeat #3 » (#0770)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.7,
+   "niveau95_db": -13.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0770",
+   "morceau": [
+    0.0,
+    15.0
+   ],
+   "conditions": "Studio, Foley"
+  }
+ },
+ {
+  "fichier": "ambiance/coeur/battement_coeur_unique_01.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : un seul battement, sec et percutant. Tension, suspense, ralenti.",
+  "duree_s": 0.738,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/heartbeat-1-s0243.html",
+  "pack": "BigSoundBank : « Heartbeat #1 » (#0243)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -15.5,
+   "niveau95_db": -7.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0243",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/coeur/battement_coeur_unique_02.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : un seul battement de cœur. Tension, suspense, ralenti.",
+  "duree_s": 0.74,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/heartbeat-2-s0244.html",
+  "pack": "BigSoundBank : « Heartbeat #2 » (#0244)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -13.8,
+   "niveau95_db": -6.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0244",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ }
+]

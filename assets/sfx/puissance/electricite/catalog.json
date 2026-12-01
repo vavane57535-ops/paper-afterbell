@@ -9,7 +9,7 @@
    "court"
   ],
   "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
-  "duree_s": 0.749,
+  "duree_s": 0.748,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/short-welds-s0952.html",
   "pack": "BigSoundBank : « Short welds » (#0952)",
@@ -27,7 +27,7 @@
    "court"
   ],
   "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
-  "duree_s": 0.992,
+  "duree_s": 0.99,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/short-welds-s0952.html",
   "pack": "BigSoundBank : « Short welds » (#0952)",
@@ -45,7 +45,7 @@
    "court"
   ],
   "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
-  "duree_s": 0.686,
+  "duree_s": 0.673,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/short-welds-s0952.html",
   "pack": "BigSoundBank : « Short welds » (#0952)",
@@ -63,7 +63,7 @@
    "court"
   ],
   "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
-  "duree_s": 1.042,
+  "duree_s": 0.921,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/short-welds-s0952.html",
   "pack": "BigSoundBank : « Short welds » (#0952)",
@@ -117,7 +117,7 @@
    "etincelle"
   ],
   "description": "Étincelle d’un petit générateur Tesla : décharge électrique sèche.",
-  "duree_s": 0.301,
+  "duree_s": 0.168,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/electricity-sound-effects-0",
   "pack": "Electricity Sound Effects",
@@ -153,7 +153,7 @@
    "repete"
   ],
   "description": "Clôture électrique : décharges sèches régulières (tic… tic…).",
-  "duree_s": 7.0,
+  "duree_s": 6.709,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/electrical-fence-s1252.html",
   "pack": "BigSoundBank : « Electrical fence » (#1252)",
@@ -171,7 +171,7 @@
    "court_circuit"
   ],
   "description": "Choc électrique dans une enceinte : crépitements et claquements électriques irréguliers.",
-  "duree_s": 3.8,
+  "duree_s": 3.654,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/electric-shock-s0134.html",
   "pack": "BigSoundBank : « Electric shock » (#0134)",
@@ -188,7 +188,7 @@
    "claquements"
   ],
   "description": "Choc électrique dans une enceinte : série de claquements électriques rapprochés.",
-  "duree_s": 5.6,
+  "duree_s": 5.413,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/electric-shock-s0134.html",
   "pack": "BigSoundBank : « Electric shock » (#0134)",
@@ -207,7 +207,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 2.317,
+  "duree_s": 2.309,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-4-s2011.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #4 » (#2011)",
@@ -226,7 +226,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 1.656,
+  "duree_s": 1.654,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-7-s2014.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #7 » (#2014)",
@@ -245,7 +245,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 2.168,
+  "duree_s": 2.165,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-8-s2015.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #8 » (#2015)",
@@ -264,7 +264,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 2.205,
+  "duree_s": 2.202,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-9-s2020.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #9 » (#2020)",
@@ -283,7 +283,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 1.352,
+  "duree_s": 1.337,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-3-s2010.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #3 » (#2010)",
@@ -302,7 +302,7 @@
    "panne"
   ],
   "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
-  "duree_s": 1.921,
+  "duree_s": 1.905,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-1-s2008.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #1 » (#2008)",
@@ -320,7 +320,7 @@
    "ronflement"
   ],
   "description": "Ampli qui crache : grosse décharge de craquements et ronflement électrique.",
-  "duree_s": 0.858,
+  "duree_s": 0.831,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-2-s2009.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #2 » (#2009)",
@@ -338,7 +338,7 @@
    "ronflement"
   ],
   "description": "Ampli qui crache : grosse décharge de craquements et ronflement électrique.",
-  "duree_s": 2.838,
+  "duree_s": 2.837,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/amplifier-connection-problem-5-s2012.html",
   "pack": "BigSoundBank : « Amplifier, connection problem #5 » (#2012)",
@@ -356,7 +356,7 @@
    "coupure"
   ],
   "description": "Disjoncteur qui saute / se réarme : claquement électromécanique sec.",
-  "duree_s": 0.213,
+  "duree_s": 0.21,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
   "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
@@ -374,7 +374,7 @@
    "coupure"
   ],
   "description": "Disjoncteur qui saute / se réarme : claquement électromécanique sec.",
-  "duree_s": 0.222,
+  "duree_s": 0.218,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
   "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
@@ -392,7 +392,7 @@
    "coupure"
   ],
   "description": "Disjoncteur qui saute / se réarme : claquement électromécanique sec.",
-  "duree_s": 0.308,
+  "duree_s": 0.304,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
   "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
@@ -411,7 +411,7 @@
    "petit"
   ],
   "description": "Ampoule défectueuse qui clignote : petits « tsit » électriques aigus.",
-  "duree_s": 0.508,
+  "duree_s": 0.507,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/flashing-light-bulb-2-s2144.html",
   "pack": "BigSoundBank : « Flashing light bulb #2 » (#2144)",
@@ -430,7 +430,7 @@
    "petit"
   ],
   "description": "Ampoule défectueuse qui clignote : petits « tsit » électriques aigus.",
-  "duree_s": 1.142,
+  "duree_s": 1.141,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/flashing-light-bulb-4-s2146.html",
   "pack": "BigSoundBank : « Flashing Light Bulb #4 » (#2146)",
@@ -477,44 +477,6 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/electricite/bourdonnement_neon_01.wav",
-  "categorie": "puissance/electricite",
-  "tags": [
-   "electricite",
-   "bourdonnement",
-   "neon",
-   "gresillement",
-   "continu"
-  ],
-  "description": "Néon / transformateur : bourdonnement électrique qui grésille.",
-  "duree_s": 9.6,
-  "intensite": "faible",
-  "source": "https://bigsoundbank.com/neon-or-transformer-1-s2118.html",
-  "pack": "BigSoundBank : « Neon or transformer #1 » (#2118)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/electricite/bourdonnement_neon_02.wav",
-  "categorie": "puissance/electricite",
-  "tags": [
-   "electricite",
-   "bourdonnement",
-   "neon",
-   "gresillement",
-   "continu"
-  ],
-  "description": "Néon / transformateur : bourdonnement électrique qui grésille.",
-  "duree_s": 9.6,
-  "intensite": "faible",
-  "source": "https://bigsoundbank.com/neon-or-transformer-2-s2119.html",
-  "pack": "BigSoundBank : « Neon or transformer #2 » (#2119)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
   "fichier": "puissance/electricite/bourdonnement_ht_03.wav",
   "categorie": "puissance/electricite",
   "tags": [
@@ -528,6 +490,25 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/electric-meter-s1091.html",
   "pack": "BigSoundBank : « Electric meter » (#1091)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/bourdonnement_ht_04.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "bourdonnement",
+   "transformateur",
+   "continu",
+   "aura"
+  ],
+  "description": "Petit transformateur électrique : bourdonnement grave et régulier.",
+  "duree_s": 4.144,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/tansfo-electrique-s0467.html",
+  "pack": "BigSoundBank : « Electric transformer #3 » (#0467)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true

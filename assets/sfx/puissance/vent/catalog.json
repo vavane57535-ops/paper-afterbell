@@ -304,7 +304,7 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/masts-whistling-1-s2443.html",
   "pack": "BigSoundBank : « Masts whistling #1 » (#2443)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Dorian Clair",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -335,7 +335,7 @@
    "jet"
   ],
   "description": "Jet d’air comprimé bref : « pfff » puissant et court (souffle, dash d’énergie).",
-  "duree_s": 0.524,
+  "duree_s": 0.522,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/air-s0138.html",
   "pack": "BigSoundBank : « Air » (#0138)",
@@ -353,7 +353,7 @@
    "jet"
   ],
   "description": "Jet d’air comprimé bref : « pfff » puissant et court (souffle, dash d’énergie).",
-  "duree_s": 0.519,
+  "duree_s": 0.518,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/air-s0138.html",
   "pack": "BigSoundBank : « Air » (#0138)",
@@ -371,7 +371,7 @@
    "jet"
   ],
   "description": "Jet d’air comprimé bref : « pfff » puissant et court (souffle, dash d’énergie).",
-  "duree_s": 0.64,
+  "duree_s": 0.638,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/air-s0138.html",
   "pack": "BigSoundBank : « Air » (#0138)",
@@ -389,7 +389,7 @@
    "jet"
   ],
   "description": "Jet d’air comprimé prolongé : souffle puissant d’une seconde.",
-  "duree_s": 1.075,
+  "duree_s": 1.072,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/air-s0138.html",
   "pack": "BigSoundBank : « Air » (#0138)",
@@ -407,7 +407,7 @@
    "jet"
   ],
   "description": "Jet d’air comprimé prolongé : souffle puissant d’une seconde.",
-  "duree_s": 1.022,
+  "duree_s": 1.009,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/air-s0138.html",
   "pack": "BigSoundBank : « Air » (#0138)",
@@ -425,7 +425,7 @@
    "sifflant"
   ],
   "description": "Soufflette d’air comprimé : souffle violent et sifflant.",
-  "duree_s": 0.946,
+  "duree_s": 0.944,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
   "pack": "BigSoundBank : « Blow on hand » (#0747)",
@@ -443,7 +443,7 @@
    "sifflant"
   ],
   "description": "Soufflette d’air comprimé : souffle violent et sifflant.",
-  "duree_s": 1.174,
+  "duree_s": 1.171,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
   "pack": "BigSoundBank : « Blow on hand » (#0747)",
@@ -461,7 +461,7 @@
    "metallique"
   ],
   "description": "Air comprimé soufflé sur une pièce d’aluminium : souffle dur et métallique.",
-  "duree_s": 1.893,
+  "duree_s": 1.888,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/blow-on-piece-s0748.html",
   "pack": "BigSoundBank : « Blow on piece » (#0748)",
@@ -479,7 +479,7 @@
    "metallique"
   ],
   "description": "Air comprimé soufflé sur une pièce d’aluminium : souffle dur et métallique.",
-  "duree_s": 1.522,
+  "duree_s": 1.519,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/blow-on-piece-s0748.html",
   "pack": "BigSoundBank : « Blow on piece » (#0748)",
@@ -502,7 +502,7 @@
   "intensite": "forte",
   "source": "https://bigsoundbank.com/hiss-of-steam-train-1-s0227.html",
   "pack": "BigSoundBank : « Hiss of steam train #1 » (#0227)",
-  "auteur": "Joseph Sardin",
+  "auteur": "GlaneurDeSons",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -520,7 +520,7 @@
   "intensite": "forte",
   "source": "https://bigsoundbank.com/hiss-of-steam-train-2-s0228.html",
   "pack": "BigSoundBank : « Hiss of Steam Train #2 » (#0228)",
-  "auteur": "Joseph Sardin",
+  "auteur": "GlaneurDeSons",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -588,7 +588,7 @@
    "vide"
   ],
   "description": "Ouverture d’un joint sous vide : appel d’air brutal, « pop » puis sifflement d’air aspiré.",
-  "duree_s": 1.446,
+  "duree_s": 0.632,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/vacuumpressure-seal-opening",
   "pack": "Vacuum/Pressure Seal Opening",
@@ -612,6 +612,63 @@
   "pack": "BigSoundBank : « Air leak » (#1486)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_propulseur_01.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "propulseur",
+   "air",
+   "continu",
+   "puissant"
+  ],
+  "description": "Flux d’air puissant et continu enregistré : souffle de propulseur / réacteur dorsal allumé.",
+  "duree_s": 2.638,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "pack": "100 CC0 SFX #2",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_propulseur_02.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "propulseur",
+   "air",
+   "jet",
+   "bref"
+  ],
+  "description": "Jet d’air d’une seconde : poussée brève de propulseur (décollage, correction de trajectoire).",
+  "duree_s": 0.895,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "pack": "100 CC0 SFX #2",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_bref_04.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "air",
+   "bref",
+   "propulseur",
+   "dash"
+  ],
+  "description": "Bouffée d’air très courte : « pfft » de propulseur ou de dash.",
+  "duree_s": 0.255,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "pack": "100 CC0 SFX #2",
+  "auteur": "rubberduck",
+  "licence": "CC0",
   "enregistrement_reel": true
  }
 ]

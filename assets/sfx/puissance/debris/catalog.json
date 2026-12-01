@@ -27,7 +27,7 @@
    "chute"
   ],
   "description": "Morceaux de pierre qui retombent et rebondissent au sol (retombées après une explosion).",
-  "duree_s": 0.202,
+  "duree_s": 0.199,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -45,7 +45,7 @@
    "chute"
   ],
   "description": "Morceaux de pierre qui retombent et rebondissent au sol (retombées après une explosion).",
-  "duree_s": 0.195,
+  "duree_s": 0.193,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -99,7 +99,7 @@
    "divers"
   ],
   "description": "Objets durs qui tombent et s’éparpillent : débris divers qui retombent.",
-  "duree_s": 0.77,
+  "duree_s": 0.769,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -187,7 +187,7 @@
    "debris"
   ],
   "description": "Objet dur qui se brise net : craquement de cassure.",
-  "duree_s": 0.408,
+  "duree_s": 0.401,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -204,7 +204,7 @@
    "debris"
   ],
   "description": "Objet dur qui se brise net : craquement de cassure.",
-  "duree_s": 0.347,
+  "duree_s": 0.346,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -223,7 +223,7 @@
    "pierre"
   ],
   "description": "Brouette de gravier calcaire renversée : gravats qui se déversent d’un coup et roulent (effondrement de béton, éboulis).",
-  "duree_s": 3.23,
+  "duree_s": 3.112,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/wheelbarrow-of-limestone-reversed-s1634.html",
   "pack": "BigSoundBank : « Wheelbarrow of limestone, reversed » (#1634)",
@@ -259,7 +259,7 @@
    "debris"
   ],
   "description": "Assiette qui tombe sur du béton et éclate en morceaux : éclats durs et cliquetants.",
-  "duree_s": 1.228,
+  "duree_s": 1.227,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/broken-plate-1-s1643.html",
   "pack": "BigSoundBank : « Broken Plate #1 » (#1643)",
@@ -277,7 +277,7 @@
    "debris"
   ],
   "description": "Assiette qui tombe sur du béton et éclate en morceaux : éclats durs et cliquetants.",
-  "duree_s": 0.98,
+  "duree_s": 0.979,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/broken-plate-2-s1644.html",
   "pack": "BigSoundBank : « Broken plate #2 » (#1644)",
@@ -295,7 +295,7 @@
    "debris"
   ],
   "description": "Assiette qui tombe sur du béton et éclate en morceaux : éclats durs et cliquetants.",
-  "duree_s": 1.246,
+  "duree_s": 1.245,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/broken-plate-3-s1645.html",
   "pack": "BigSoundBank : « Broken plate #3 » (#1645)",
@@ -313,7 +313,7 @@
    "remue"
   ],
   "description": "Débris de bois remués et déplacés : planches et morceaux qui s’entrechoquent (décombres).",
-  "duree_s": 2.88,
+  "duree_s": 2.434,
   "intensite": "faible",
   "source": "https://opengameart.org/content/wooden-debris",
   "pack": "Wooden Debris",
@@ -323,25 +323,6 @@
  },
  {
   "fichier": "puissance/debris/effondrement_01.wav",
-  "categorie": "puissance/debris",
-  "tags": [
-   "effondrement",
-   "fracas",
-   "enorme",
-   "bois",
-   "ecroulement"
-  ],
-  "description": "Camion qui déverse 10 stères de bûches : énorme fracas de bois qui s’écroule et roule (effondrement massif).",
-  "duree_s": 8.6,
-  "intensite": "forte",
-  "source": "https://bigsoundbank.com/unloading-logs-s1441.html",
-  "pack": "BigSoundBank : « Unloading logs » (#1441)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/debris/effondrement_02.wav",
   "categorie": "puissance/debris",
   "tags": [
    "effondrement",
@@ -373,6 +354,185 @@
   "intensite": "forte",
   "source": "https://bigsoundbank.com/chainsaw-and-falling-tree-s2750.html",
   "pack": "BigSoundBank : « Chainsaw and falling tree » (#2750)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "gravats"
+  ],
+  "description": "Blocs de pierre / béton qui s’effondrent, s’entrechoquent et roulent (pan de mur qui tombe, éboulement).",
+  "duree_s": 4.75,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_02.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "gravats"
+  ],
+  "description": "Blocs de pierre / béton qui s’effondrent, s’entrechoquent et roulent (pan de mur qui tombe, éboulement).",
+  "duree_s": 3.3,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_03.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "gravats"
+  ],
+  "description": "Blocs de pierre / béton qui s’effondrent, s’entrechoquent et roulent (pan de mur qui tombe, éboulement).",
+  "duree_s": 5.4,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_04.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "gravats"
+  ],
+  "description": "Blocs de pierre / béton qui s’effondrent, s’entrechoquent et roulent (pan de mur qui tombe, éboulement).",
+  "duree_s": 7.5,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_05.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "lourd"
+  ],
+  "description": "Grosses pierres qui cèdent et dégringolent : effondrement lourd, gravats qui roulent.",
+  "duree_s": 4.6,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_06.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "lourd"
+  ],
+  "description": "Grosses pierres qui cèdent et dégringolent : effondrement lourd, gravats qui roulent.",
+  "duree_s": 4.1,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_beton_07.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "beton",
+   "pierre",
+   "eboulement",
+   "lourd"
+  ],
+  "description": "Grosses pierres qui cèdent et dégringolent : effondrement lourd, gravats qui roulent.",
+  "duree_s": 4.75,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Rocks »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres irréguliers, ni raie tonale ni oscillateur"
+ },
+ {
+  "fichier": "puissance/debris/impact_mur_pierre_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "impact",
+   "mur",
+   "pierre",
+   "effrite",
+   "beton",
+   "debris"
+  ],
+  "description": "Boulet qui s’écrase dans un mur de pierre : impact sourd, maçonnerie qui éclate et s’effrite.",
+  "duree_s": 1.331,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/battle-at-sea",
+  "pack": "Battle at sea",
+  "auteur": "Thimras",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "montage sonore de Thimras (OpenGameArt Winter Jam) ; spectrogramme vérifié : débris, craquements et explosions aux textures naturelles, ni raie tonale ni balayage"
+ },
+ {
+  "fichier": "puissance/debris/effondrement_02.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "fracas",
+   "bois",
+   "ecroulement"
+  ],
+  "description": "Benne qui déverse des rondins : écroulement massif, bois qui roule et s’entasse (effondrement de structure).",
+  "duree_s": 8.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/truck-maneuvering-and-unloading-s1449.html",
+  "pack": "BigSoundBank : « Truck, maneuvering and unloading » (#1449)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true

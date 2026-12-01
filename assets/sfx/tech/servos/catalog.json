@@ -1,0 +1,1317 @@
+[
+ {
+  "fichier": "tech/servos/servo_gros_20deg_a.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai gros servomoteur Futaba S3003 qui tourne de 20° : petit « bzzz » mécanique d’engrenages, très bref. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.159,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-1-20-1-s2903.html",
+  "pack": "BigSoundBank : « Servomotor 1, 20° #1 » (#2903)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.4,
+   "niveau95_db": -16.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2903",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_gros_45deg_a.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai gros servomoteur Futaba S3003 qui tourne de 45° : petit « bzzz » mécanique d’engrenages, bref. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.295,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-1-45-1-s2907.html",
+  "pack": "BigSoundBank : « Servomotor 1, 45° #1 » (#2907)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.7,
+   "niveau95_db": -14.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2907",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_gros_90deg_a.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai gros servomoteur Futaba S3003 qui tourne de 90° : petit « bzzz » mécanique d’engrenages, court. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.458,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-1-90-1-s2909.html",
+  "pack": "BigSoundBank : « Servomotor 1, 90° #1 » (#2909)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.5,
+   "niveau95_db": -17.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2909",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_gros_90deg_b.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai gros servomoteur Futaba S3003 qui tourne de 90° : petit « bzzz » mécanique d’engrenages, court. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.47,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-1-90-2-s2910.html",
+  "pack": "BigSoundBank : « Servomotor 1, 90° #2 » (#2910)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.0,
+   "niveau95_db": -18.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2910",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_gros_180deg_a.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai gros servomoteur Futaba S3003 qui tourne de 180° : petit « bzzz » mécanique d’engrenages, plus long. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.69,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-1-180-1-s2911.html",
+  "pack": "BigSoundBank : « Servomotor 1, 180° #1 » (#2911)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.3,
+   "niveau95_db": -17.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2911",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_gros2_20deg.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai gros servomoteur T2M TS-315 qui tourne de 20° : petit « bzzz » mécanique d’engrenages, très bref. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.134,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-2-20-1-s2913.html",
+  "pack": "BigSoundBank : « Servomotor 2, 20° #1 » (#2913)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.4,
+   "niveau95_db": -13.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2913",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_gros2_45deg.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai gros servomoteur T2M TS-315 qui tourne de 45° : petit « bzzz » mécanique d’engrenages, bref. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.24,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-2-45-1-s2917.html",
+  "pack": "BigSoundBank : « Servomotor 2, 45° #1 » (#2917)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.5,
+   "niveau95_db": -13.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2917",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_gros2_90deg.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai gros servomoteur T2M TS-315 qui tourne de 90° : petit « bzzz » mécanique d’engrenages, court. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.423,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-2-90-1-s2919.html",
+  "pack": "BigSoundBank : « Servomotor 2, 90° #1 » (#2919)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.6,
+   "niveau95_db": -14.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2919",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_gros2_180deg_a.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai gros servomoteur T2M TS-315 qui tourne de 180° : petit « bzzz » mécanique d’engrenages, plus long. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.756,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-2-180-1-s2921.html",
+  "pack": "BigSoundBank : « Servomotor 2, 180° #1 » (#2921)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.4,
+   "niveau95_db": -14.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2921",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_gros2_180deg_b.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai gros servomoteur T2M TS-315 qui tourne de 180° : petit « bzzz » mécanique d’engrenages, plus long. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.772,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-2-180-2-s2922.html",
+  "pack": "BigSoundBank : « Servomotor 2, 180° #2 » (#2922)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.3,
+   "niveau95_db": -13.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2922",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_moyen_20deg.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai servomoteur moyen Multiplex MS-X4 qui tourne de 20° : petit « bzzz » mécanique d’engrenages, très bref. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.163,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-3-20-1-s2923.html",
+  "pack": "BigSoundBank : « Servomotor 3, 20° #1 » (#2923)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.1,
+   "niveau95_db": -15.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2923",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_moyen_45deg.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai servomoteur moyen Multiplex MS-X4 qui tourne de 45° : petit « bzzz » mécanique d’engrenages, bref. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.254,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-3-45-1-s2927.html",
+  "pack": "BigSoundBank : « Servomotor 3, 45° #1 » (#2927)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.3,
+   "niveau95_db": -13.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2927",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_moyen_90deg.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai servomoteur moyen Multiplex MS-X4 qui tourne de 90° : petit « bzzz » mécanique d’engrenages, court. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.511,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-3-90-1-s2929.html",
+  "pack": "BigSoundBank : « Servomotor 3, 90° #1 » (#2929)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.1,
+   "niveau95_db": -13.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2929",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_moyen_180deg_a.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai servomoteur moyen Multiplex MS-X4 qui tourne de 180° : petit « bzzz » mécanique d’engrenages, plus long. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.83,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-3-180-1-s2931.html",
+  "pack": "BigSoundBank : « Servomotor 3, 180° #1 » (#2931)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.2,
+   "niveau95_db": -14.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2931",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_moyen_180deg_b.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai servomoteur moyen Multiplex MS-X4 qui tourne de 180° : petit « bzzz » mécanique d’engrenages, plus long. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.849,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-3-180-2-s2932.html",
+  "pack": "BigSoundBank : « Servomotor 3, 180° #2 » (#2932)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.1,
+   "niveau95_db": -16.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2932",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_petit_20deg.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai petit servomoteur Hitec HS-55 qui tourne de 20° : petit « bzzz » mécanique d’engrenages, très bref. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.554,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-4-20-1-s2933.html",
+  "pack": "BigSoundBank : « Servomotor 4, 20° #1 » (#2933)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.2,
+   "niveau95_db": -15.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2933",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_petit_45deg.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai petit servomoteur Hitec HS-55 qui tourne de 45° : petit « bzzz » mécanique d’engrenages, bref. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.308,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-4-45-1-s2937.html",
+  "pack": "BigSoundBank : « Servomotor 4, 45° #1 » (#2937)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.9,
+   "niveau95_db": -15.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2937",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_petit_90deg.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai petit servomoteur Hitec HS-55 qui tourne de 90° : petit « bzzz » mécanique d’engrenages, court. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.464,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-4-90-1-s2939.html",
+  "pack": "BigSoundBank : « Servomotor 4, 90° #1 » (#2939)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.2,
+   "niveau95_db": -14.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2939",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_petit_180deg_a.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai petit servomoteur Hitec HS-55 qui tourne de 180° : petit « bzzz » mécanique d’engrenages, plus long. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.666,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-4-180-1-s2941.html",
+  "pack": "BigSoundBank : « Servomotor 4, 180° #1 » (#2941)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.3,
+   "niveau95_db": -15.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2941",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/servo_petit_180deg_b.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "servomoteur",
+   "robot",
+   "articulation",
+   "mecanique",
+   "moteur"
+  ],
+  "description": "Vrai petit servomoteur Hitec HS-55 qui tourne de 180° : petit « bzzz » mécanique d’engrenages, plus long. Articulation de robot (tête, bras, doigt).",
+  "duree_s": 0.743,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/servomotor-4-180-2-s2942.html",
+  "pack": "BigSoundBank : « Servomotor 4, 180° #2 » (#2942)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.0,
+   "niveau95_db": -15.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2942",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/servos/moteur_pas_a_pas_01.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "moteur",
+   "pas_a_pas",
+   "robot",
+   "visee",
+   "mecanique"
+  ],
+  "description": "Vrai moteur pas à pas NEMA 17 enregistré au micro contact : pas fins : sifflement aigu régulier de moteur pas à pas, par à-coups. Mécanisme de robot qui vise / se règle.",
+  "duree_s": 1.806,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/stepper-motor-pack-1",
+  "pack": "OpenGameArt : « Stepper motor pack 1 (NEMA 17) »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.4,
+   "niveau95_db": -18.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:stepper-motor-pack-1",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/servos/moteur_pas_a_pas_02.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "moteur",
+   "pas_a_pas",
+   "robot",
+   "visee",
+   "mecanique"
+  ],
+  "description": "Vrai moteur pas à pas NEMA 17 enregistré au micro contact : pas moyens : bourdonnement grinçant par séquences, s’arrête et repart. Mécanisme de robot qui vise / se règle.",
+  "duree_s": 7.289,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/stepper-motor-pack-1",
+  "pack": "OpenGameArt : « Stepper motor pack 1 (NEMA 17) »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.6,
+   "niveau95_db": -15.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:stepper-motor-pack-1",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/servos/moteur_pas_a_pas_03.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "moteur",
+   "pas_a_pas",
+   "robot",
+   "visee",
+   "mecanique"
+  ],
+  "description": "Vrai moteur pas à pas NEMA 17 enregistré au micro contact : grands pas : grondement saccadé plus grave. Mécanisme de robot qui vise / se règle.",
+  "duree_s": 3.488,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/stepper-motor-pack-1",
+  "pack": "OpenGameArt : « Stepper motor pack 1 (NEMA 17) »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.1,
+   "niveau95_db": -16.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:stepper-motor-pack-1",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/servos/verin_pneumatique_01.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "pneumatique",
+   "verin",
+   "robot",
+   "articulation",
+   "air"
+  ],
+  "description": "Petit vérin pneumatique (tablette de siège) : « pschit » d’air + glissement. Articulation hydraulique de robot.",
+  "duree_s": 0.973,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/pneumatic-cylinder-small-1-s1491.html",
+  "pack": "BigSoundBank : « Pneumatic cylinder, small #1 » (#1491)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.8,
+   "niveau95_db": -9.5,
+   "paliers_ecretage_source": 8,
+   "cle_source": "bsb:1491",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/verin_pneumatique_02.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "pneumatique",
+   "verin",
+   "robot",
+   "articulation",
+   "air"
+  ],
+  "description": "Petit vérin pneumatique (tablette de siège) : « pschit » d’air + glissement. Articulation hydraulique de robot.",
+  "duree_s": 1.098,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/pneumatic-cylinder-small-2-s1492.html",
+  "pack": "BigSoundBank : « Pneumatic cylinder, small #2 » (#1492)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.6,
+   "niveau95_db": -8.8,
+   "paliers_ecretage_source": 5,
+   "cle_source": "bsb:1492",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/verin_pneumatique_03.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "pneumatique",
+   "verin",
+   "robot",
+   "articulation",
+   "air"
+  ],
+  "description": "Petit vérin pneumatique (tablette de siège) : « pschit » d’air + glissement. Articulation hydraulique de robot.",
+  "duree_s": 1.539,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/pneumatic-cylinder-small-3-s1493.html",
+  "pack": "BigSoundBank : « Pneumatic cylinder, small #3 » (#1493)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.5,
+   "niveau95_db": -11.9,
+   "paliers_ecretage_source": 3,
+   "cle_source": "bsb:1493",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/moteur_electrique_bras_01.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "moteur",
+   "electrique",
+   "robot",
+   "bras",
+   "deploiement"
+  ],
+  "description": "Moteur électrique de vitre de voiture (ouverture, entendue de l’intérieur) : ronronnement de moteur qui force puis s’arrête avec un petit choc. Parfait pour un bras de robot qui se déplie.",
+  "duree_s": 3.382,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electric-car-window-opening-1-s1502.html",
+  "pack": "BigSoundBank : « Electric car window, opening #1 » (#1502)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.5,
+   "niveau95_db": -18.0,
+   "paliers_ecretage_source": 5,
+   "cle_source": "bsb:1502",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/moteur_electrique_bras_02.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "moteur",
+   "electrique",
+   "robot",
+   "bras",
+   "deploiement"
+  ],
+  "description": "Moteur électrique de vitre de voiture (fermeture, entendue de l’intérieur) : ronronnement de moteur qui force puis s’arrête avec un petit choc. Parfait pour un bras de robot qui se déplie.",
+  "duree_s": 4.269,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electric-car-window-closing-1-s1503.html",
+  "pack": "BigSoundBank : « Electric car window, closing #1 » (#1503)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.7,
+   "niveau95_db": -16.0,
+   "paliers_ecretage_source": 2,
+   "cle_source": "bsb:1503",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/moteur_electrique_bras_03.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "moteur",
+   "electrique",
+   "robot",
+   "bras",
+   "deploiement"
+  ],
+  "description": "Moteur électrique de vitre de voiture (ouverture, entendue de l’extérieur) : ronronnement de moteur qui force puis s’arrête avec un petit choc. Parfait pour un bras de robot qui se déplie.",
+  "duree_s": 3.576,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electric-car-window-opening-2-s1504.html",
+  "pack": "BigSoundBank : « Electric car window, opening #2 » (#1504)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.5,
+   "niveau95_db": -20.7,
+   "paliers_ecretage_source": 5,
+   "cle_source": "bsb:1504",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/moteur_electrique_bras_04.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "moteur",
+   "electrique",
+   "robot",
+   "bras",
+   "deploiement"
+  ],
+  "description": "Moteur électrique de vitre de voiture (fermeture, entendue de l’extérieur) : ronronnement de moteur qui force puis s’arrête avec un petit choc. Parfait pour un bras de robot qui se déplie.",
+  "duree_s": 4.708,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electric-car-window-closing-2-s1505.html",
+  "pack": "BigSoundBank : « Electric car window, closing #2 » (#1505)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.1,
+   "niveau95_db": -18.2,
+   "paliers_ecretage_source": 2,
+   "cle_source": "bsb:1505",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/moteur_portail_ouverture_01.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "moteur",
+   "portail",
+   "ouverture",
+   "base",
+   "mecanique"
+  ],
+  "description": "Moteur de portail automatique qui ouvre (≈12 s) : démarrage, ronronnement continu, arrêt. Grosse porte de base / trappe.",
+  "duree_s": 12.715,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/automatic-gate-opening-s1125.html",
+  "pack": "BigSoundBank : « Automatic gate, opening » (#1125)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.1,
+   "niveau95_db": -12.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1125",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/moteur_portail_fermeture_01.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "moteur",
+   "portail",
+   "fermeture",
+   "base",
+   "mecanique"
+  ],
+  "description": "Moteur de portail automatique qui ferme (≈12 s) : claquement au départ, ronronnement, choc final.",
+  "duree_s": 12.459,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/automatic-gate-closing-s1126.html",
+  "pack": "BigSoundBank : « Automatic gate, closing » (#1126)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -33.2,
+   "niveau95_db": -32.1,
+   "paliers_ecretage_source": 5,
+   "cle_source": "bsb:1126",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/visseuse_01.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "visseuse",
+   "moteur",
+   "bricolage",
+   "robot",
+   "outil"
+  ],
+  "description": "Visseuse électrique, vissage court : « vrrrrr » de petit moteur. Outil de bras robotique, Sasaki qui bricole.",
+  "duree_s": 1.95,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-screwdriver-1-s1572.html",
+  "pack": "BigSoundBank : « Electric screwdriver #1 » (#1572)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.9,
+   "niveau95_db": -14.0,
+   "paliers_ecretage_source": 1,
+   "cle_source": "bsb:1572",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/servos/visseuse_02.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "visseuse",
+   "moteur",
+   "bricolage",
+   "robot",
+   "outil"
+  ],
+  "description": "Visseuse électrique, vissage raté qui patine : « vrrrrr » de petit moteur. Outil de bras robotique, Sasaki qui bricole.",
+  "duree_s": 2.196,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-screwdriver-3-s1574.html",
+  "pack": "BigSoundBank : « Electric screwdriver #3 » (#1574)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.1,
+   "niveau95_db": -13.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1574",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/servos/visseuse_03.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "visseuse",
+   "moteur",
+   "bricolage",
+   "robot",
+   "outil"
+  ],
+  "description": "Visseuse électrique, dévissage : « vrrrrr » de petit moteur. Outil de bras robotique, Sasaki qui bricole.",
+  "duree_s": 3.622,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/unscrewer-1-s1576.html",
+  "pack": "BigSoundBank : « Unscrewer #1 » (#1576)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.5,
+   "niveau95_db": -10.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1576",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/servos/visseuse_04.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "visseuse",
+   "moteur",
+   "bricolage",
+   "robot",
+   "outil"
+  ],
+  "description": "Visseuse électrique, dévissage, plus aigu : « vrrrrr » de petit moteur. Outil de bras robotique, Sasaki qui bricole.",
+  "duree_s": 2.997,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/unscrewer-3-s1578.html",
+  "pack": "BigSoundBank : « Unscrewer #3 » (#1578)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.8,
+   "niveau95_db": -10.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1578",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/servos/cliquet_01.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "cliquet",
+   "mecanique",
+   "verrouillage",
+   "armement"
+  ],
+  "description": "Tendeur à cliquet : série de « clic-clic-clic » métalliques réguliers. Mécanisme qui s’arme / se verrouille.",
+  "duree_s": 4.554,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/ratchet-tensioner-s1824.html",
+  "pack": "BigSoundBank : « Ratchet tensioner » (#1824)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -34.5,
+   "niveau95_db": -25.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1824",
+   "morceau": [
+    0.4,
+    5.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/cliquet_02.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "cliquet",
+   "mecanique"
+  ],
+  "description": "Tendeur à cliquet : quelques clics métalliques plus courts.",
+  "duree_s": 2.239,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/ratchet-tensioner-s1824.html",
+  "pack": "BigSoundBank : « Ratchet tensioner » (#1824)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -33.2,
+   "niveau95_db": -23.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1824",
+   "morceau": [
+    5.4,
+    7.7
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/cle_a_choc_01.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "cle_a_choc",
+   "pneumatique",
+   "outil",
+   "robot",
+   "mecanique"
+  ],
+  "description": "Clé à choc pneumatique : rafale de « tac-tac-tac » vibrant et métallique. Outil de robot, vissage violent.",
+  "duree_s": 0.491,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/impact-wrench-1-s0964.html",
+  "pack": "BigSoundBank : « Impact wrench #1 » (#0964)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.7,
+   "niveau95_db": -16.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0964",
+   "morceau": null,
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/cle_a_choc_02.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "cle_a_choc",
+   "pneumatique",
+   "outil",
+   "robot",
+   "mecanique"
+  ],
+  "description": "Clé à choc pneumatique : rafale de « tac-tac-tac » vibrant et métallique. Outil de robot, vissage violent.",
+  "duree_s": 0.519,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/impact-wrench-1-s0964.html",
+  "pack": "BigSoundBank : « Impact wrench #1 » (#0964)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.1,
+   "niveau95_db": -16.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0964",
+   "morceau": null,
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/cle_a_choc_03.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "cle_a_choc",
+   "pneumatique",
+   "outil",
+   "robot",
+   "mecanique"
+  ],
+  "description": "Clé à choc pneumatique : rafale de « tac-tac-tac » vibrant et métallique. Outil de robot, vissage violent.",
+  "duree_s": 0.669,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/impact-wrench-1-s0964.html",
+  "pack": "BigSoundBank : « Impact wrench #1 » (#0964)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.6,
+   "niveau95_db": -17.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0964",
+   "morceau": null,
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/servos/mecanisme_robot_01.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "robot",
+   "mecanique",
+   "moteur",
+   "gros_robot"
+  ],
+  "description": "Bruitage de robot de la sonothèque Berklee (Lee Barkovich) : moteur de robot qui force, grondement court. Son très chargé, mécanique et métallique.",
+  "duree_s": 0.421,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/robotic-mechanic-step-sounds",
+  "pack": "OpenGameArt : « Robotic/mechanic step sounds »",
+  "auteur": "Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.1,
+   "niveau95_db": -9.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:robotic-mechanic-step-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/servos/mecanisme_robot_02.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "robot",
+   "mecanique",
+   "moteur",
+   "gros_robot"
+  ],
+  "description": "Bruitage de robot de la sonothèque Berklee (Lee Barkovich) : ronflement de moteur avec sifflement. Son très chargé, mécanique et métallique.",
+  "duree_s": 0.851,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/robotic-mechanic-step-sounds",
+  "pack": "OpenGameArt : « Robotic/mechanic step sounds »",
+  "auteur": "Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.2,
+   "niveau95_db": -10.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:robotic-mechanic-step-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/servos/mecanisme_robot_03.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "robot",
+   "mecanique",
+   "moteur",
+   "gros_robot"
+  ],
+  "description": "Bruitage de robot de la sonothèque Berklee (Lee Barkovich) : à-coup de mécanisme bruyant. Son très chargé, mécanique et métallique.",
+  "duree_s": 0.505,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/robotic-mechanic-step-sounds",
+  "pack": "OpenGameArt : « Robotic/mechanic step sounds »",
+  "auteur": "Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -9.5,
+   "niveau95_db": -7.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:robotic-mechanic-step-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/servos/mecanisme_robot_04.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "robot",
+   "mecanique",
+   "moteur",
+   "gros_robot"
+  ],
+  "description": "Bruitage de robot de la sonothèque Berklee (Lee Barkovich) : mécanisme qui tourne et cliquette (≈1,8 s). Son très chargé, mécanique et métallique.",
+  "duree_s": 1.815,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/robotic-mechanic-step-sounds",
+  "pack": "OpenGameArt : « Robotic/mechanic step sounds »",
+  "auteur": "Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.7,
+   "niveau95_db": -9.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:robotic-mechanic-step-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/servos/mecanisme_robot_05.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "robot",
+   "mecanique",
+   "moteur",
+   "gros_robot"
+  ],
+  "description": "Bruitage de robot de la sonothèque Berklee (Lee Barkovich) : gros robot qui se relève / se redresse. Son très chargé, mécanique et métallique.",
+  "duree_s": 1.594,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/robotic-mechanic-step-sounds",
+  "pack": "OpenGameArt : « Robotic/mechanic step sounds »",
+  "auteur": "Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.1,
+   "niveau95_db": -8.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:robotic-mechanic-step-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/servos/treuil_electrique_01.wav",
+  "categorie": "tech/servos",
+  "tags": [
+   "treuil",
+   "moteur",
+   "cable",
+   "mecanique"
+  ],
+  "description": "Petit treuil électrique (4x4) : moteur qui tire en continu, grondement mécanique. Câble / grappin de robot.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/little-electric-winch-s0708.html",
+  "pack": "BigSoundBank : « Little electric winch » (#0708)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.4,
+   "niveau95_db": -16.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0708",
+   "morceau": [
+    2.0,
+    12.0
+   ],
+   "conditions": "Studio"
+  }
+ }
+]

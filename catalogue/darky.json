@@ -124,19 +124,19 @@
   },
   {
    "nom": "crie_bras_ouverts",
-   "categorie": "parole",
+   "categorie": "emotion",
    "images": [
     "r3_3",
     "r5_3"
    ],
    "regarde": "D",
-   "boucle": "propre",
+   "boucle": "non",
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Bras écartés et levés, mains ouvertes (même corps sur les 2 images, seule la tête change, 56 px) : r3_3 tête de 3/4 bouche fermée, r5_3 tête rejetée en arrière vers le ciel, bouche grande ouverte. Alternées = il s'égosille, de 3/4.",
-   "usage": "Répliques criées d'exaspération, de 3/4 : « Mais POURQUOI ?! », « ON PEUT PAS REGARDER UN BEST OF TRANQUILLE !!! ». Finir sur r3_3 (bras_ouverts_exaspere) quand il se tait.",
-   "interdit": "Pas pour parler calmement (la tête part en arrière à chaque syllabe) ; ne pas laisser tourner quand il ne parle plus."
+   "description": "Bras écartés et levés, mains ouvertes (même corps sur les 2 images, seule la tête change, 56 px) : r3_3 tête de 3/4 bouche fermée, puis r5_3 tête renversée en arrière vers le ciel, bouche grande ouverte : il lève la tête au ciel et s'égosille. Une transition à jouer UNE fois, puis tenir r5_3 pendant tout le cri.",
+   "usage": "Cri d'exaspération de 3/4 : « Mais POURQUOI ?! », « ON PEUT PAS REGARDER UN BEST OF TRANQUILLE !!! » : r3_3 juste avant la réplique, r5_3 (pose bras_au_ciel) tenu pendant qu'il hurle, retour éventuel à r3_3 (bras_ouverts_exaspere) quand il se tait.",
+   "interdit": "Ne JAMAIS alterner r3_3/r5_3 en boucle pour faire parler : la tête ferait un aller-retour complet (3/4 ↔ renversée) plusieurs fois par seconde, un spasme qui se voit tout de suite. Pas pour parler calmement."
   },
   {
    "nom": "fulmine_poings_leves",
@@ -166,9 +166,9 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Mêmes images que coup_de_poing (seul le bras bouge) : penché en arrière, il hurle en secouant le poing vers la droite. Boucle propre, bouche ouverte tout du long.",
-   "usage": "Menace en criant, de loin : « POIDS EXCESSIF ?? JE VAIS TE DÉMONTER ! », « Tu vas me le payer ! ». À tourner vers celui qu'il menace.",
-   "interdit": "Pas un coup (personne ne doit être touché, pas de bruit d'impact) ; pas pour une réplique calme."
+   "description": "Mêmes images que coup_de_poing (seul le bras de derrière bouge) : penché en arrière, garde haute (le poing de devant cache le bas du visage), l'autre poing part vers la droite et revient : il boxe dans le vide. Boucle propre. On ne voit pas sa bouche (ce n'est pas un cri visible).",
+   "usage": "Provoque ou encourage en boxant dans le vide, de loin : « Viens te battre ! », « VAS-Y EVAN, DÉFONCE-LE !!! » (la voix passe, la bouche cachée ne gêne pas en plan moyen). À tourner vers celui qu'il défie.",
+   "interdit": "Pas un coup (personne ne doit être touché, pas de bruit d'impact) ; pas pour une réplique calme ; pas en gros plan sur le visage (le poing cache la bouche) : pour un cri visible, prendre crie_poings_leves."
   },
   {
    "nom": "remarque_et_pointe",
@@ -224,7 +224,7 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 8,
-   "description": "Marche vers la droite une main relevée au menton / devant la bouche, l'autre bras le long du corps (mêmes jambes que marche_mains_jointes).",
+   "description": "Marche vers la droite une main relevée au menton / devant la bouche, l'autre main dans le dos (mêmes jambes que marche_mains_jointes). Pose d'arrêt : main_au_menton (r2_9, même haut du corps).",
    "usage": "Marche pensive : réfléchit, manigance, ricane en douce en faisant les cent pas.",
    "interdit": "Pas une marche normale pressée ; pas pour avoir peur."
   },
@@ -242,7 +242,7 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Costume gag : haut-de-forme noir, une main au bord du chapeau, canne dans l'autre, corps presque de face ; parade de dandy vers la droite : r8_6 et r8_8 pieds joints (presque identiques), r8_7 et r8_9 la MÊME jambe (la droite) lancée haut devant lui. Ce n'est pas une marche à jambes alternées : c'est une démarche sautillante.",
+   "description": "Costume gag : haut-de-forme noir, une main au bord du chapeau, canne dans l'autre, corps presque de face ; parade de dandy vers la droite : r8_6 et r8_8 pieds joints (presque identiques), r8_7 et r8_9 la MÊME jambe (la droite) lancée haut devant lui. Ce n'est pas une marche à jambes alternées : c'est une démarche sautillante. Pose d'arrêt : salut_chapeau (r4_8, même haut du corps, jambes droites).",
    "usage": "Entrée « classe » comique, fête, fanfaronnade.",
    "interdit": "Le chapeau et la canne n'existent que dans r8_6-r8_9 et r4_8 : ne pas couper vers une image sans chapeau dans le même plan sans raison."
   },
@@ -312,7 +312,7 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 8,
-   "description": "En l'air, les deux poings levés au-dessus de la tête, visage neutre bouche fermée : r9_0 jambes tendues vers le bas (impulsion), r9_1 jambes repliées en arrière, r9_2 jambes repliées sous lui (avant de retomber). C'est le seul saut de la planche (rôle « jump » du moteur).",
+   "description": "En l'air, les deux poings levés au-dessus de la tête, visage neutre bouche fermée (même haut du corps sur les 3 images, seules les jambes changent) : r9_0 jambes tendues vers le bas, pieds pointés (impulsion), r9_1 genoux pliés, pieds ramenés sous lui, r9_2 une jambe tendue vers le bas, l'autre lancée devant lui (avant de retomber). C'est le seul saut de la planche (rôle « jump » du moteur).",
    "usage": "Sauter (le moteur fait la trajectoire), bondir de rage / de joie / de panique sur place. Au retour au sol : image fixe idle (r2_1).",
    "interdit": "Pas une chute ni une mort (il n'est pas projeté), pas une attaque. Pas de « tombe » chez Darky : pour une vraie chute de haut, r9_0 seul tenu en l'air est le moins mauvais choix, à valider à l'œil."
   },
@@ -328,9 +328,9 @@
    "impact": 1,
    "ancre": "pieds",
    "fps_conseille": 10,
-   "description": "Seul le bras change entre les 2 images (504 px) : buste penché en ARRIÈRE, jambes droites, tête rejetée en arrière bouche grande ouverte qui crie ; r9_3 poing armé près de l'épaule, r9_4 bras tendu, poing fermé vers la droite (contact au bout du poing). C'est un coup de poing maladroit, sans fente en avant.",
+   "description": "Seul le bras de derrière change entre les 2 images (504 px) : buste penché en ARRIÈRE, jambes droites ; le poing de DEVANT est remonté devant le bas du visage (garde de boxeur : le gant blanc et sa manchette jaune cachent la bouche et la moustache, on ne voit PAS sa bouche) ; r9_3 l'autre poing armé à hauteur d'épaule, r9_4 bras tendu, poing fermé vers la droite (contact au bout du poing). Un direct maladroit, sans fente en avant.",
    "usage": "Darky frappe (maladroitement) un adversaire collé devant lui. Jouer une fois, tenir r9_4 au contact.",
-   "interdit": "Pas un coup surpuissant (il n'est pas combattant, pas d'élan) ; ne pas répéter en boucle (pour une menace en criant, prendre secoue_le_poing, mêmes images en boucle, SANS contact)."
+   "interdit": "Pas un coup surpuissant (il n'est pas combattant, pas d'élan) ; ne pas répéter en boucle (pour boxer dans le vide sans toucher, prendre secoue_le_poing, mêmes images en boucle, SANS contact). Pas pour une réplique en gros plan : la main cache sa bouche."
   },
   {
    "nom": "touche",
@@ -359,7 +359,7 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 10,
-   "description": "Frappé de face : r9_5 yeux exorbités (blancs), bras en l'air mains ouvertes, une jambe qui part en avant ; r9_6 presque à l'horizontale, emporté en arrière (vers la gauche). Rôle « air » du moteur.",
+   "description": "Frappé de face : r9_5 yeux exorbités (blancs), dents serrées, bras en l'air mains ouvertes, une jambe qui part en avant ; r9_6 même haut du corps, buste penché en arrière, une cuisse levée et l'autre jambe tendue devant lui (à droite) : comme assis en l'air, il part en arrière (vers la gauche) et va tomber sur les fesses (a_terre). Il n'est PAS à l'horizontale. Rôle « air » du moteur.",
    "usage": "Encaisser un gros coup ou le souffle d'une explosion venant de la DROITE (devant lui) ; enchaîner sur la pose a_terre (r9_7), puis se_releve.",
    "interdit": "Le coup doit venir du côté où il regarde. Pas un saut de joie. Pas une mort."
   },
@@ -408,7 +408,7 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 5,
-   "description": "Derrière son pupitre de commande (machine grise avec manettes devant lui), face caméra : r4_4 normal, r4_5 yeux exorbités (sursaut), r4_6 moustache roussie, yeux exorbités, pupitre noirci et cassé.",
+   "description": "Derrière son pupitre de commande (petite console grise à poignée devant lui, la même que levier_console r14_2/r14_3), face caméra : r4_4 normal, r4_5 yeux exorbités (sursaut), r4_6 moustache roussie, yeux exorbités, pupitre noirci et cassé. Pour partir de 3/4, poser d'abord pupitre_travaille (r4_3) : de r4_3 à r4_4 seule la tête change.",
    "usage": "Gag : sa machine lui explose à la figure. Mettre le flash / la fumée d'explosion entre r4_5 et r4_6. Jouer une fois puis tenir r4_6.",
    "interdit": "r4_6 n'est pas une mort. L'explosion elle-même n'est pas dessinée (à ajouter en effet)."
   }
@@ -447,12 +447,12 @@
    "usage": "Dépité, las, épuisé, blasé (« pff… »), blessé debout à défaut d'autre chose."
   },
   {
-   "nom": "bras_leves_crie",
+   "nom": "poings_au_ciel_dents_serrees",
    "image": "r2_7",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Les deux poings levés bien au-dessus de la tête, tête rejetée en arrière, bouche ouverte.",
-   "usage": "Colère explosive (« BORDEL SASAKI !!! ») ou triomphe hurlé (« J'AI RÉUSSI ! »)."
+   "description": "Les deux poings levés bien au-dessus de la tête, tête rejetée en arrière, DENTS SERRÉES (bloc de dents blanches, bouche fermée : il ne crie pas, il grince des dents).",
+   "usage": "Rage impuissante, frustration qui monte (« Grrr… »), juste avant ou juste après un cri ; ou effort / triomphe crispé. Pour une réplique HURLÉE, prendre crie_poings_leves (bouche qui s'ouvre) ou crie_bras_ouverts : pas celle-ci (bouche fermée)."
   },
   {
    "nom": "main_tendue",
@@ -499,7 +499,7 @@
    "image": "r3_9",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Bras avant tendu vers le haut poing fermé, autre main sur le ventre.",
+   "description": "Bras de derrière levé bien haut, poing fermé ; l'autre main dans le dos (même bras que l'idle), tête de 3/4 bouche fermée.",
    "usage": "Menace « vous allez voir ! », détermination, ou victoire."
   },
   {
@@ -507,7 +507,7 @@
    "image": "r3_8",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Bras arrière tendu vers le haut poing fermé.",
+   "description": "Bras de devant (côté dos, à gauche de l'image) levé bien haut, poing fermé ; l'autre main à la hanche ; tête de 3/4 bouche fermée.",
    "usage": "Même usage que poing_leve (variante, à garder pour un 2e plan)."
   },
   {
@@ -515,7 +515,7 @@
    "image": "r4_7",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Poing fermé levé au-dessus de la tête bras plié, autre main sur le ventre.",
+   "description": "Poing fermé levé au-dessus de la tête bras plié, autre main sur le ventre, tête de 3/4 bouche fermée.",
    "usage": "« Ouais ! », petite victoire, ou menace en secouant le poing."
   },
   {
@@ -523,7 +523,7 @@
    "image": "r5_8",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Debout jambes droites, bras tendu vers la droite poing fermé, l'autre bras pendant.",
+   "description": "Debout jambes droites, bras tendu vers la droite poing fermé, l'autre main dans le dos (même bras que l'idle), bouche fermée.",
    "usage": "Menace « toi, là ! », défi, déterminé."
   },
   {
@@ -579,7 +579,7 @@
    "image": "r5_0",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "De profil pur vers la droite, corps étroit, main sur le ventre.",
+   "description": "De profil pur vers la droite, corps étroit, mains dans le dos (le gant est côté dos, pas sur le ventre).",
    "usage": "Regarde droit devant (un écran, un ennemi), sérieux ; plan de côté."
   },
   {
@@ -611,8 +611,8 @@
    "image": "r3_5",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Assis par terre, deux poings levés, bouche ouverte.",
-   "usage": "Caprice / colère assis par terre."
+   "description": "Assis par terre, deux poings levés, tête en arrière, dents serrées (bouche fermée).",
+   "usage": "Caprice / rage assis par terre (il grogne, tape des poings dans le vide)."
   },
   {
    "nom": "assis_tend_la_main",
@@ -651,8 +651,8 @@
    "image": "r4_8",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Haut-de-forme soulevé d'une main, canne dans l'autre, presque de face.",
-   "usage": "Gentleman, « bonsoir », gag classe."
+   "description": "Haut-de-forme sur la tête, une main au bord du chapeau (il ne le soulève PAS : même haut du corps que marche_chapeau_canne), canne dans l'autre, presque de face, jambes droites : pose d'arrêt de la parade.",
+   "usage": "Gentleman, « bonsoir », gag classe ; fin de marche_chapeau_canne."
   },
   {
    "nom": "montre_vers_le_bas",
@@ -695,12 +695,12 @@
    "usage": "Juste après que sa machine lui a explosé dessus (gag)."
   },
   {
-   "nom": "aux_commandes_eggmobile",
+   "nom": "aux_commandes_machine_ronde",
    "image": "r14_0",
    "regarde": "D",
    "ancre": "centre",
-   "description": "Darky assis dans son Egg Mobile rond, vu de face (seule sa tête et le haut du buste dépassent).",
-   "usage": "Arrive / repart dans sa machine, parle depuis sa machine."
+   "description": "Darky dans la grosse machine ronde à tuyau orange (la même que machine_dome_orange r12_6 : bandeau à rivets, bande jaune et noire, tuyau orange, voyant orange à droite ; à la place de la trappe orange, sa tête et le haut du buste dépassent), vue de face. Ce n'est PAS l'Egg Mobile-soucoupe (r12_0).",
+   "usage": "Parle / arrive / attaque depuis sa machine de combat ronde (raccord avec r12_6 vide). Pour l'Egg Mobile-soucoupe, composer soucoupe_avec_darky."
   },
   {
    "nom": "aux_commandes_capsule",
@@ -776,7 +776,7 @@
    ],
    "regarde": "D",
    "description": "Darky aux commandes de l'Egg Mobile, vu de profil, tourné vers la droite : r10_1 (dôme de verre avec sa tête et le haut du buste) est le dessus de la soucoupe r12_0 (dessiné juste au-dessus sur la planche, centré). À composer : dessiner r10_1 D'ABORD, coin haut-gauche à (+5, -11) px du coin haut-gauche de r12_0, puis r12_0 PAR-DESSUS (le bas du dôme passe derrière le rebord ; la petite vitre bleue de r12_0 tombe sur l'avant du dôme). Vérifié à l'œil.",
-   "usage": "Darky arrive / repart / parle depuis sa soucoupe, en plan de côté (r14_0 = la même machine vue de face)."
+   "usage": "Darky arrive / repart / parle depuis sa soucoupe, en plan de côté. Il n'y a PAS de vue de face de cette soucoupe avec Darky (r14_0 est une autre machine : la machine ronde de r12_6)."
   },
   {
    "nom": "machine_ronde_canon",
@@ -801,7 +801,7 @@
    "images": [
     "r12_6"
    ],
-   "description": "Sphère noire avec dôme orange sur le dessus, rangée de pointes orange et grises à gauche, voyant orange à droite.",
+   "description": "Sphère noire, bandeau à rivets et bande jaune et noire, trappe / dôme orange fermé sur le dessus, rangée de pointes orange et grises à gauche, tuyau et voyant orange à droite. Avec Darky aux commandes (trappe ouverte) : pose aux_commandes_machine_ronde (r14_0).",
    "usage": "Autre machine de Darky."
   },
   {
@@ -924,8 +924,8 @@
     "r14_2",
     "r14_3"
    ],
-   "description": "Petite console à poignée sur pied : intacte (r14_2), cassée/grillée (r14_3).",
-   "usage": "Commande dans le labo de Darky."
+   "description": "Petite console à poignée sur pied : intacte (r14_2), cassée/grillée (r14_3). C'est le pupitre de pupitre_travaille / pupitre_explose (r4_3-r4_6) dessiné seul : même dessin.",
+   "usage": "Commande dans le labo de Darky ; console laissée seule quand il s'en éloigne (intacte avant, grillée après l'explosion)."
   },
   {
    "nom": "roue",
@@ -1271,7 +1271,7 @@
   },
   {
    "image": "r15_28",
-   "raison": "Pièce détachée (bras, jambe, buste, main…) de la section « Parts » : jamais seule."
+   "raison": "Fragment de 3 px (1x3, bout détaché d'une pièce de la section « Parts ») : reste de découpe, pas un sprite."
   },
   {
    "image": "r15_30",
@@ -1445,14 +1445,15 @@
   "saut « normal » (bras le long du corps) : le seul saut a les poings levés (saute) ; bond_en_courant ne marche qu'en pleine course",
   "garde, blocage, esquive",
   "coup de pied, attaques variées (un seul coup de poing)",
-  "Darky visible dans la machine marcheuse, l'hélico ou les grosses machines rondes (cockpits vides) ; il n'est aux commandes que dans r14_0 (Egg Mobile de face), r14_1 (capsule) et soucoupe_avec_darky (r12_0 + r10_1, à composer)",
+  "Darky visible dans la machine marcheuse, l'hélico ou les grosses machines rondes (cockpits vides) ; il n'est aux commandes que dans r14_0 (machine ronde à tuyau orange de r12_6, de face), r14_1 (capsule) et soucoupe_avec_darky (r12_0 + r10_1, à composer)",
   "tir des machines en action (flamme de canon, rayon) et explosion : aucun effet d'explosion sur la planche",
   "assis sur une chaise / au clavier devant un ordinateur ou la télé (de_dos r5_1 et pupitre_travaille r4_3 au mieux)",
   "marche vers la caméra / s'éloigne de dos",
   "monter dans sa machine / en sortir",
   "chute de haut (« tombe ») et atterrissage (« atterrit ») : seulement saute (bras levés)",
-  "parler calmement de 3/4 (bouche qui bouge sans crier) : seulement parle_face_camera (de face) et crie_bras_ouverts / crie_poings_leves (en criant)"
+  "parler calmement de 3/4 (bouche qui bouge sans crier) : seulement parle_face_camera (de face) et crie_poings_leves (en criant) ; crie_bras_ouverts n'est PAS une boucle de parole",
+  "crier en levant le poing (pour encourager, bouche ouverte) : les poses poing levé ont la bouche fermée et secoue_le_poing cache la bouche derrière la garde ; au mieux crie_poings_leves"
  ],
  "meilleure_pose_dialogue": "r2_1",
- "notes": "ÉCHELLE : planche NON pré-agrandie (pixels natifs 1:1 : ~55 % de paires de pixels voisins identiques dans les sprites, pareil pour les deux phases, aucun bloc 2x2). Darky debout (r2_1) = 56 px de haut (lunettes-semelles), 38 px de large ; à comparer avec Evan 33 px, Erzo 34 px, Ashura 35 px (planches GBA 1:1) : à la même taille de pixel il fait ~1,7 fois Evan, ce qui correspond aux proportions du jeu. Dans l'ancienne version il paraissait énorme à côté de Tails parce que les planches n'avaient pas la même échelle : garder la même taille de pixel que les autres ; si on veut le réduire, appliquer un seul facteur pour tout le film (ex. ×0,8 ≈ 45 px), jamais variable d'un plan à l'autre. SENS : TOUTES les images du perso regardent vers la DROITE (D) ; aucune n'est retournée sur la planche. Les images « face caméra » (r2_2, r2_5, r2_6, r4_4-r4_6, r4_10, r14_0) gardent le corps de 3/4 droite ou sont de face : le miroir est sans danger. La course (court) a le bras tendu VERS L'ARRIÈRE (à gauche) : la course va vers la droite. DIALOGUE : parle_face_camera (r2_2/r2_5) et crie_poings_leves (r4_0/r4_1) sont de vraies paires bouche fermée/ouverte (seule la bouche change) : idéales pour les répliques en gros plan. Les têtes détachées des lignes 0-1 sont faites pour composer des expressions : r0_2 se colle exactement sur r2_1 en (6,0), r0_8 sur r2_2 en (5,0), r0_6 sur r4_4 en (4,0), r0_9 sur r4_10 en (5,0) ; les têtes 26x12 de droite (r0_10…r0_32, r1_4…r1_10, yeux qui bougent derrière les lunettes) se collent sur r2_1 en (6,0) ; les têtes bouche ouverte r1_0/r0_4 (23x13) ne collent pas au pixel (≈(7,2) sur r2_1, à vérifier à l'œil). Possible plus tard pour faire parler Darky de 3/4, à valider image par image. MACHINES : rangées dans 'effets' (ce ne sont pas le perso ; cockpits vides). La machine marcheuse regarde vers la droite (vitre + phare à droite, la tuyère olive à gauche est l'ARRIÈRE, pas un canon). Darky aux commandes n'existe que dans r14_0 (Egg Mobile de face) et r14_1 (capsule). DÉCOUPE : la ligne 1 et la ligne 2 de « Stand/Gestures » ne sont séparées que de 2 px, d'où --gap 0 + recollage des petits morceaux (work/darky/postfix.py). Images déplacées à droite de la planche pour un recadrage propre : r3_4, r3_5 (assis) et 8 pièces détachées. Fond (149,177,200) absent de la palette du perso : tout pixel de cette couleur est du fond (trous entre les jambes, vitres). CRÉDITS : la planche demande d'être créditée (« GIVE CREDIT ») : Dolphman, Deebs, Metamask, Tonberry2K, NinjaRaccoon, Gardow, FinalBeyond, Dr. Grey, Sk8trHog, Solink, Dr. Helix, Mattifs, OmegaSonic0, SEGA ; à mettre au générique. Couleurs de sous-titres de Darky (doc 02) : #e41818 / #fcd800. RELECTURE (adverse) : corrections appliquées par work/darky_verif/relecture_fix.py (à relancer après build_catalog.py). Rôles du moteur (engine/moves.py KIT_VOCAB, noms exacts) : idle, court, derape, saute, touche, projete, a_terre, se_releve ; pas de garde, atterrit ni parle (le moteur retombe sur l'image fixe idle) et « tombe » retombe sur saute. « Secousses » de 1 px : r2_4 (de r2_3), r2_6 (de r2_5) et r4_2 (de r4_1) ont tout le corps 1 px plus bas, les pieds ne bougent pas. r9_3/r9_4 : seul le bras bouge, buste en arrière, il crie (coup_de_poing une fois avec contact, ou secoue_le_poing en boucle sans contact). r10_1 = dessus de la soucoupe r12_0 avec Darky dedans."
+ "notes": "ÉCHELLE : planche NON pré-agrandie (pixels natifs 1:1 : ~55 % de paires de pixels voisins identiques dans les sprites, pareil pour les deux phases, aucun bloc 2x2). Darky debout (r2_1) = 56 px de haut (lunettes-semelles), 38 px de large ; à comparer avec Evan 33 px, Erzo 34 px, Ashura 35 px (planches GBA 1:1) : à la même taille de pixel il fait ~1,7 fois Evan, ce qui correspond aux proportions du jeu. Dans l'ancienne version il paraissait énorme à côté de Tails parce que les planches n'avaient pas la même échelle : garder la même taille de pixel que les autres ; si on veut le réduire, appliquer un seul facteur pour tout le film (ex. ×0,8 ≈ 45 px), jamais variable d'un plan à l'autre. SENS : TOUTES les images du perso regardent vers la DROITE (D) ; aucune n'est retournée sur la planche. Les images « face caméra » (r2_2, r2_5, r2_6, r4_4-r4_6, r4_10, r14_0) gardent le corps de 3/4 droite ou sont de face : le miroir est sans danger. La course (court) a le bras tendu VERS L'ARRIÈRE (à gauche) : la course va vers la droite. DIALOGUE : parle_face_camera (r2_2/r2_5) et crie_poings_leves (r4_0/r4_1) sont de vraies paires bouche fermée/ouverte (seule la bouche change) : idéales pour les répliques en gros plan. Les têtes détachées des lignes 0-1 sont faites pour composer des expressions : r0_2 se colle exactement sur r2_1 en (6,0), r0_8 sur r2_2 en (5,0), r0_6 sur r4_4 en (4,0), r0_9 sur r4_10 en (5,0) ; les têtes 26x12 de droite (r0_10…r0_32, r1_4…r1_10, yeux qui bougent derrière les lunettes) se collent sur r2_1 en (6,0) ; les têtes bouche ouverte r1_0/r0_4 (23x13) ne collent pas au pixel (≈(7,2) sur r2_1, à vérifier à l'œil). Possible plus tard pour faire parler Darky de 3/4, à valider image par image. MACHINES : rangées dans 'effets' (ce ne sont pas le perso ; cockpits vides). La machine marcheuse regarde vers la droite (vitre + phare à droite, la tuyère olive à gauche est l'ARRIÈRE, pas un canon). Darky aux commandes n'existe que dans r14_0 (machine ronde à tuyau orange, celle de r12_6, de face), r14_1 (capsule) et la soucoupe à composer (r12_0 + r10_1). DÉCOUPE : la ligne 1 et la ligne 2 de « Stand/Gestures » ne sont séparées que de 2 px, d'où --gap 0 + recollage des petits morceaux (work/darky/postfix.py). Images déplacées à droite de la planche pour un recadrage propre : r3_4, r3_5 (assis) et 8 pièces détachées. Fond (149,177,200) absent de la palette du perso : tout pixel de cette couleur est du fond (trous entre les jambes, vitres). CRÉDITS : la planche demande d'être créditée (« GIVE CREDIT ») : Dolphman, Deebs, Metamask, Tonberry2K, NinjaRaccoon, Gardow, FinalBeyond, Dr. Grey, Sk8trHog, Solink, Dr. Helix, Mattifs, OmegaSonic0, SEGA ; à mettre au générique. Couleurs de sous-titres de Darky (doc 02) : #e41818 / #fcd800. RELECTURE (adverse) : corrections appliquées par work/darky_verif/relecture_fix.py (à relancer après build_catalog.py). Rôles du moteur (engine/moves.py KIT_VOCAB, noms exacts) : idle, court, derape, saute, touche, projete, a_terre, se_releve ; pas de garde, atterrit ni parle (le moteur retombe sur l'image fixe idle) et « tombe » retombe sur saute. « Secousses » de 1 px : r2_4 (de r2_3), r2_6 (de r2_5) et r4_2 (de r4_1) ont tout le corps 1 px plus bas, les pieds ne bougent pas. r9_3/r9_4 : seul le bras de derrière bouge, buste en arrière, le poing de devant en garde devant le bas du visage (la bouche est cachée : ce n'est pas un cri) (coup_de_poing une fois avec contact, ou secoue_le_poing en boucle sans contact). r10_1 = dessus de la soucoupe r12_0 avec Darky dedans. RELECTURE 2 (adverse) : work/darky_verif/relecture2_fix.py (à relancer après relecture_fix.py). Bouches vérifiées au zoom : r2_7, r3_5, r4_0, r9_5, r9_6 = dents serrées ; r2_3, r4_1, r5_3 = bouche ouverte ; r3_8, r3_9, r4_7, r5_8, r3_2 = bouche fermée ; r9_3/r9_4 = bouche cachée par le poing. Mêmes hauts du corps (poses d'arrêt) : r2_9 = marche_main_au_menton, r4_8 = marche_chapeau_canne, r13_22 = saute. Le pupitre de r4_3-r4_6 = levier_console r14_2/r14_3."
 }

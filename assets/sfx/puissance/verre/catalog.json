@@ -8,11 +8,11 @@
    "eclats",
    "cassure"
   ],
-  "description": "Verre qui explose au sol : éclatement brillant et violent.",
-  "duree_s": 1.249,
+  "description": "Miroir épais (1 cm) brisé par un objet lourd : grosse vitre qui éclate et s’effondre.",
+  "duree_s": 1.219,
   "intensite": "forte",
-  "source": "https://bigsoundbank.com/glass-burst-s0148.html",
-  "pack": "BigSoundBank : « Glass Burst » (#0148)",
+  "source": "https://bigsoundbank.com/mirror-explodes-s0387.html",
+  "pack": "BigSoundBank : « A Mirror Explodes » (#0387)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -26,11 +26,11 @@
    "eclats",
    "cassure"
   ],
-  "description": "Miroir épais (1 cm) brisé par un objet lourd : grosse vitre qui éclate et s’effondre.",
-  "duree_s": 1.22,
-  "intensite": "forte",
-  "source": "https://bigsoundbank.com/mirror-explodes-s0387.html",
-  "pack": "BigSoundBank : « A Mirror Explodes » (#0387)",
+  "description": "Coupe de champagne qui éclate sur un sol dur.",
+  "duree_s": 0.764,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/broken-glass-of-champagne-s1591.html",
+  "pack": "BigSoundBank : « Broken Glass of Champagne » (#1591)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -44,11 +44,11 @@
    "eclats",
    "cassure"
   ],
-  "description": "Coupe de champagne qui éclate sur un sol dur.",
-  "duree_s": 0.765,
+  "description": "Boule de Noël en verre qui tombe et se brise.",
+  "duree_s": 0.781,
   "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-glass-of-champagne-s1591.html",
-  "pack": "BigSoundBank : « Broken Glass of Champagne » (#1591)",
+  "source": "https://bigsoundbank.com/broken-christmas-ball-1-s1121.html",
+  "pack": "BigSoundBank : « Broken Christmas Ball #1 » (#1121)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -59,14 +59,14 @@
   "tags": [
    "verre",
    "brise",
-   "eclats",
-   "cassure"
+   "vitre",
+   "eclats"
   ],
-  "description": "Boule de Noël en verre qui tombe et se brise.",
-  "duree_s": 0.87,
+  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
+  "duree_s": 0.51,
   "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-christmas-ball-1-s1121.html",
-  "pack": "BigSoundBank : « Broken Christmas Ball #1 » (#1121)",
+  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
+  "pack": "BigSoundBank : « Broken glass » (#0771)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -77,14 +77,14 @@
   "tags": [
    "verre",
    "brise",
-   "eclats",
-   "cassure"
+   "vitre",
+   "eclats"
   ],
-  "description": "Boule de Noël en verre qui se brise en éclats fins.",
-  "duree_s": 1.017,
+  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
+  "duree_s": 0.582,
   "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-christmas-ball-2-s1122.html",
-  "pack": "BigSoundBank : « Broken christmas ball #2 » (#1122)",
+  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
+  "pack": "BigSoundBank : « Broken glass » (#0771)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -95,14 +95,14 @@
   "tags": [
    "verre",
    "brise",
-   "eclats",
-   "cassure"
+   "vitre",
+   "eclats"
   ],
-  "description": "Boule de Noël en verre qui se brise : éclats fins et aigus.",
-  "duree_s": 0.66,
+  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
+  "duree_s": 0.491,
   "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-christmas-ball-3-s1123.html",
-  "pack": "BigSoundBank : « Broken christmas ball #3 » (#1123)",
+  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
+  "pack": "BigSoundBank : « Broken glass » (#0771)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
@@ -117,7 +117,7 @@
    "eclats"
   ],
   "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
-  "duree_s": 0.511,
+  "duree_s": 0.4,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/broken-glass-s0771.html",
   "pack": "BigSoundBank : « Broken glass » (#0771)",
@@ -131,64 +131,10 @@
   "tags": [
    "verre",
    "brise",
-   "vitre",
-   "eclats"
-  ],
-  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
-  "duree_s": 0.616,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
-  "pack": "BigSoundBank : « Broken glass » (#0771)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/verre/verre_brise_09.wav",
-  "categorie": "puissance/verre",
-  "tags": [
-   "verre",
-   "brise",
-   "vitre",
-   "eclats"
-  ],
-  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
-  "duree_s": 0.492,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
-  "pack": "BigSoundBank : « Broken glass » (#0771)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/verre/verre_brise_10.wav",
-  "categorie": "puissance/verre",
-  "tags": [
-   "verre",
-   "brise",
-   "vitre",
-   "eclats"
-  ],
-  "description": "Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.",
-  "duree_s": 0.401,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/broken-glass-s0771.html",
-  "pack": "BigSoundBank : « Broken glass » (#0771)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/verre/verre_brise_11.wav",
-  "categorie": "puissance/verre",
-  "tags": [
-   "verre",
-   "brise",
    "eclats"
   ],
   "description": "Objet en verre qui se brise : éclatement net.",
-  "duree_s": 0.505,
+  "duree_s": 0.504,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -197,7 +143,7 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/verre/verre_brise_12.wav",
+  "fichier": "puissance/verre/verre_brise_09.wav",
   "categorie": "puissance/verre",
   "tags": [
    "verre",
@@ -214,7 +160,7 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/verre/verre_brise_13.wav",
+  "fichier": "puissance/verre/verre_brise_10.wav",
   "categorie": "puissance/verre",
   "tags": [
    "verre",
@@ -222,7 +168,7 @@
    "eclats"
   ],
   "description": "Objet en verre qui se brise : éclatement net.",
-  "duree_s": 0.602,
+  "duree_s": 0.601,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -231,7 +177,7 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/verre/verre_brise_14.wav",
+  "fichier": "puissance/verre/verre_brise_11.wav",
   "categorie": "puissance/verre",
   "tags": [
    "verre",
@@ -248,24 +194,6 @@
   "enregistrement_reel": true
  },
  {
-  "fichier": "puissance/verre/verre_brise_15.wav",
-  "categorie": "puissance/verre",
-  "tags": [
-   "verre",
-   "bouteille",
-   "brise",
-   "fracas"
-  ],
-  "description": "Bouteille en verre fracassée.",
-  "duree_s": 1.063,
-  "intensite": "moyenne",
-  "source": "https://opengameart.org/content/breaking-bottle",
-  "pack": "Breaking Bottle",
-  "auteur": "spookymodem",
-  "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
- },
- {
   "fichier": "puissance/verre/ampoule_eclate_01.wav",
   "categorie": "puissance/verre",
   "tags": [
@@ -276,7 +204,7 @@
    "surcharge"
   ],
   "description": "Ampoule en verre qui éclate : « pop » de verre fin (court-circuit, surcharge).",
-  "duree_s": 0.509,
+  "duree_s": 0.508,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/bulb-bursting-2-s2040.html",
   "pack": "BigSoundBank : « Bulb bursting #2 » (#2040)",
@@ -295,7 +223,7 @@
    "surcharge"
   ],
   "description": "Ampoule en verre qui éclate : « pop » de verre fin (court-circuit, surcharge).",
-  "duree_s": 0.414,
+  "duree_s": 0.413,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/bulb-bursting-4-s2042.html",
   "pack": "BigSoundBank : « Bulb bursting #4 » (#2042)",
@@ -314,7 +242,7 @@
    "surcharge"
   ],
   "description": "Ampoule en verre qui éclate : « pop » de verre fin (court-circuit, surcharge).",
-  "duree_s": 0.523,
+  "duree_s": 0.522,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/bulb-bursting-5-s2043.html",
   "pack": "BigSoundBank : « Bulb bursting #5 » (#2043)",
@@ -333,7 +261,7 @@
    "surcharge"
   ],
   "description": "Ampoule en verre qui éclate : « pop » de verre fin (court-circuit, surcharge).",
-  "duree_s": 0.453,
+  "duree_s": 0.452,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/bulb-bursting-6-s2044.html",
   "pack": "BigSoundBank : « Bulb bursting #6 » (#2044)",
@@ -351,7 +279,7 @@
    "tintement"
   ],
   "description": "Morceaux de verre qui tombent et tintent au sol.",
-  "duree_s": 0.3,
+  "duree_s": 0.298,
   "intensite": "faible",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -387,7 +315,7 @@
    "tintement"
   ],
   "description": "Morceaux de verre qui tombent et tintent au sol.",
-  "duree_s": 0.457,
+  "duree_s": 0.456,
   "intensite": "faible",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -405,7 +333,7 @@
    "tintement"
   ],
   "description": "Morceaux de verre qui tombent et tintent au sol.",
-  "duree_s": 0.527,
+  "duree_s": 0.526,
   "intensite": "faible",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -423,7 +351,7 @@
    "brise"
   ],
   "description": "Bouteilles jetées dans un conteneur à verre : fracas de verre qui se brise en tas.",
-  "duree_s": 1.926,
+  "duree_s": 1.924,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/recycling-bin-glass-s0649.html",
   "pack": "BigSoundBank : « Recycling bin glass #1 » (#0649)",
@@ -441,7 +369,7 @@
    "brise"
   ],
   "description": "Bouteilles jetées dans un conteneur à verre : fracas de verre qui se brise en tas.",
-  "duree_s": 1.543,
+  "duree_s": 1.542,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/recycling-bin-glass-s0649.html",
   "pack": "BigSoundBank : « Recycling bin glass #1 » (#0649)",
@@ -459,10 +387,120 @@
    "brise"
   ],
   "description": "Bouteilles jetées dans un conteneur à verre : fracas de verre qui se brise en tas.",
-  "duree_s": 1.894,
+  "duree_s": 1.892,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/recycling-bin-glass-s0649.html",
   "pack": "BigSoundBank : « Recycling bin glass #1 » (#0649)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/vitre_brisee_01.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "verre",
+   "vitre",
+   "brise",
+   "eclats",
+   "fracas"
+  ],
+  "description": "Vitre qui vole en éclats : fracas de verre dense puis éclats qui tintent.",
+  "duree_s": 1.139,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/glass-break",
+  "pack": "Glass Break",
+  "auteur": "Till Behrend",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/eclats_retombent_05.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "verre",
+   "eclats",
+   "retombee",
+   "tintement"
+  ],
+  "description": "Éclats de verre qui s’entrechoquent et retombent.",
+  "duree_s": 0.387,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "pack": "100 CC0 SFX #2",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/eclats_retombent_06.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "verre",
+   "eclats",
+   "retombee",
+   "tintement"
+  ],
+  "description": "Éclats de verre qui s’entrechoquent et retombent.",
+  "duree_s": 0.428,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "pack": "100 CC0 SFX #2",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/glace_craque_01.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "glace",
+   "craque",
+   "fissure",
+   "cristal"
+  ],
+  "description": "Bloc de glace écrasé : série de craquements secs (glace qui se fissure).",
+  "duree_s": 1.632,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cracking-ice-1-s2205.html",
+  "pack": "BigSoundBank : « Cracking ice #1 » (#2205)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/glace_craque_02.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "glace",
+   "craque",
+   "fissure",
+   "cristal"
+  ],
+  "description": "Bloc de glace écrasé : série de craquements secs (glace qui se fissure).",
+  "duree_s": 0.731,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cracking-ice-3-s2207.html",
+  "pack": "BigSoundBank : « Cracking ice #3 » (#2207)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/verre/ampoule_eclate_05.wav",
+  "categorie": "puissance/verre",
+  "tags": [
+   "verre",
+   "ampoule",
+   "eclate",
+   "pop",
+   "surcharge"
+  ],
+  "description": "Ampoule en verre qui éclate : « pop » de verre fin (court-circuit, surcharge).",
+  "duree_s": 0.383,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/bulb-bursting-1-s2039.html",
+  "pack": "BigSoundBank : « Bulb bursting #1 » (#2039)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true

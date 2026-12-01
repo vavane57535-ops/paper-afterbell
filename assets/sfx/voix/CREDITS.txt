@@ -2,7 +2,7 @@ CRÉDITS DES BRUITAGES — assets/sfx/voix/
 ========================================================================
 Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
 Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
-129 fichiers, 24 sources.
+133 fichiers, 24 sources.
 
 À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
   - « 24 cute fighting game voice recordings » par bart (Bart Kelsey) — voix : sa femme, à l’hélium ; lien opengameart.org demandé — CC-BY 3.0 — https://opengameart.org/content/24-cute-fighting-game-voice-recordings
@@ -110,7 +110,7 @@ Pack    : OpenGameArt : « Free Voice Clip Packs (Bright Female / Mature Female)
 Auteur  : cicifyre
 Licence : CC0 1.0 (domaine public)
 URL     : https://opengameart.org/content/voice-clip-packs-for-visual-novels-and-rpgs
-Fichiers (16) : sasaki_he_01.wav, sasaki_he_02.wav, sasaki_he_03.wav, sasaki_oh_01.wav, sasaki_oh_02.wav, sasaki_oh_03.wav, sasaki_rire_01.wav, sasaki_rire_02.wav, sasaki_hein_01.wav, sasaki_wah_01.wav, sasaki_ah_01.wav, sasaki_euh_01.wav, soupir_femme_01.wav, grognement_agace_femme_01.wav, petit_rire_femme_01.wav, rire_femme_01.wav
+Fichiers (20) : sasaki_he_01.wav, sasaki_he_02.wav, sasaki_he_03.wav, sasaki_oh_01.wav, sasaki_oh_02.wav, sasaki_oh_03.wav, sasaki_hah_surprise_01.wav, sasaki_hah_surprise_02.wav, sasaki_hah_surprise_03.wav, sasaki_rire_01.wav, sasaki_rire_02.wav, sasaki_hein_01.wav, sasaki_haa_01.wav, sasaki_wah_01.wav, sasaki_ah_01.wav, sasaki_euh_01.wav, soupir_femme_01.wav, grognement_agace_femme_01.wav, petit_rire_femme_01.wav, rire_femme_01.wav
 
 Pack    : OpenGameArt : « Generic hero effort noises (Valiant Genericus) »
 Auteur  : tinsin

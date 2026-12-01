@@ -9,7 +9,7 @@
    "resonance"
   ],
   "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
-  "duree_s": 0.617,
+  "duree_s": 0.615,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html",
   "pack": "BigSoundBank : « Falling sheet steel bar #1 » (#1771)",
@@ -27,7 +27,7 @@
    "resonance"
   ],
   "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
-  "duree_s": 0.764,
+  "duree_s": 0.763,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/falling-sheet-steel-bar-3-s1773.html",
   "pack": "BigSoundBank : « Falling sheet steel bar #3 » (#1773)",
@@ -45,7 +45,7 @@
    "resonance"
   ],
   "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
-  "duree_s": 1.532,
+  "duree_s": 1.531,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/falling-sheet-steel-bar-5-s1775.html",
   "pack": "BigSoundBank : « Falling sheet steel bar #5 » (#1775)",
@@ -63,7 +63,7 @@
    "resonance"
   ],
   "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
-  "duree_s": 0.797,
+  "duree_s": 0.796,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/fall-2-sheet-steel-bars-2-s1777.html",
   "pack": "BigSoundBank : « Fall 2 sheet steel bars #2 » (#1777)",
@@ -80,7 +80,7 @@
    "chute"
   ],
   "description": "Objet métallique qui tombe et rebondit : fracas de métal.",
-  "duree_s": 0.793,
+  "duree_s": 0.785,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -97,7 +97,7 @@
    "chute"
   ],
   "description": "Objet métallique qui tombe et rebondit : fracas de métal.",
-  "duree_s": 0.612,
+  "duree_s": 0.611,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -131,7 +131,7 @@
    "chute"
   ],
   "description": "Objet métallique qui tombe et rebondit : fracas de métal.",
-  "duree_s": 0.26,
+  "duree_s": 0.259,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
   "pack": "75 CC0 breaking / falling / hit sfx",
@@ -166,7 +166,7 @@
    "grondement"
   ],
   "description": "Tôle de métal secouée / frappée : grondement métallique qui ondule.",
-  "duree_s": 0.358,
+  "duree_s": 0.354,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
   "pack": "100 CC0 metal and wood SFX",
@@ -184,7 +184,7 @@
    "grondement"
   ],
   "description": "Tôle de métal secouée / frappée : grondement métallique qui ondule.",
-  "duree_s": 0.511,
+  "duree_s": 0.508,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
   "pack": "100 CC0 metal and wood SFX",
@@ -220,7 +220,7 @@
    "plie"
   ],
   "description": "Canette écrasée sous le pied : métal qui se froisse et se plie.",
-  "duree_s": 1.137,
+  "duree_s": 0.605,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/can-that-are-crushed-s0118.html",
   "pack": "BigSoundBank : « Can that are crushed » (#0118)",
@@ -238,7 +238,7 @@
    "plie"
   ],
   "description": "Canette écrasée sous le pied : métal qui se froisse et se plie.",
-  "duree_s": 0.952,
+  "duree_s": 0.904,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/can-that-are-crushed-s0118.html",
   "pack": "BigSoundBank : « Can that are crushed » (#0118)",
@@ -256,7 +256,7 @@
    "tension"
   ],
   "description": "Porte métallique qui grince fort : métal qui se tord et gémit sous l’effort.",
-  "duree_s": 2.3,
+  "duree_s": 2.253,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/creaking-metallic-door-s0616.html",
   "pack": "BigSoundBank : « Creaking metallic door » (#0616)",
@@ -274,7 +274,7 @@
    "tension"
   ],
   "description": "Porte métallique qui grince fort : métal qui se tord et gémit sous l’effort.",
-  "duree_s": 2.4,
+  "duree_s": 2.333,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/creaking-metallic-door-s0616.html",
   "pack": "BigSoundBank : « Creaking metallic door » (#0616)",
@@ -292,7 +292,7 @@
    "tension"
   ],
   "description": "Porte métallique qui grince fort : métal qui se tord et gémit sous l’effort.",
-  "duree_s": 3.3,
+  "duree_s": 3.211,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/creaking-metallic-door-s0616.html",
   "pack": "BigSoundBank : « Creaking metallic door » (#0616)",
@@ -313,7 +313,7 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/grinding-metal-gate-1-s0303.html",
   "pack": "BigSoundBank : « Grinding Metal Gate #1 » (#0303)",
-  "auteur": "Joseph Sardin",
+  "auteur": "DenisChardonnet",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -327,7 +327,7 @@
    "crissement"
   ],
   "description": "Pièce de métal traînée sur le sol : raclement qui crisse (métal qui se déchire).",
-  "duree_s": 2.3,
+  "duree_s": 2.171,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/68-workshop-sounds",
   "pack": "68 Workshop Sounds",
@@ -345,7 +345,7 @@
    "crissement"
   ],
   "description": "Pièce de métal traînée sur le sol : raclement qui crisse (métal qui se déchire).",
-  "duree_s": 5.8,
+  "duree_s": 5.698,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/68-workshop-sounds",
   "pack": "68 Workshop Sounds",
@@ -408,5 +408,141 @@
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
   "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_crissement_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "crissement",
+   "grincement",
+   "tension",
+   "strident"
+  ],
+  "description": "Métal frotté contre du métal : crissement aigu et strident (métal qui cède, qui se tord).",
+  "duree_s": 0.435,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/petit-grincement-metal-1-s0322.html",
+  "pack": "BigSoundBank : « Small metal grinding #1 » (#0322)",
+  "auteur": "DavidGreck",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_crissement_02.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "crissement",
+   "grincement",
+   "tension",
+   "strident"
+  ],
+  "description": "Métal frotté contre du métal : crissement aigu et strident (métal qui cède, qui se tord).",
+  "duree_s": 0.763,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/petit-grincement-metal-1-s0322.html",
+  "pack": "BigSoundBank : « Small metal grinding #1 » (#0322)",
+  "auteur": "DavidGreck",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_crissement_03.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "crissement",
+   "grincement",
+   "tension",
+   "strident"
+  ],
+  "description": "Métal frotté contre du métal : crissement aigu et strident (métal qui cède, qui se tord).",
+  "duree_s": 0.656,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/petit-grincement-metal-2-s0323.html",
+  "pack": "BigSoundBank : « Small metal grinding #2 » (#0323)",
+  "auteur": "DavidGreck",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_crissement_04.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "crissement",
+   "grincement",
+   "tension",
+   "strident"
+  ],
+  "description": "Métal frotté contre du métal : crissement aigu et strident (métal qui cède, qui se tord).",
+  "duree_s": 0.384,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/petit-grincement-metal-2-s0323.html",
+  "pack": "BigSoundBank : « Small metal grinding #2 » (#0323)",
+  "auteur": "DavidGreck",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_impact_lourd_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "impact",
+   "lourd",
+   "carcasse",
+   "robot"
+  ],
+  "description": "Impact métallique lourd : carcasse qui s’écrase, cliquetis et vibrations de tôle.",
+  "duree_s": 1.935,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Mecha »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Mecha ») ; spectrogramme vérifié : chocs métalliques et texture bruitée"
+ },
+ {
+  "fichier": "puissance/metal/dechirure_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "dechirure",
+   "arrache",
+   "craquement",
+   "metal",
+   "tole"
+  ],
+  "description": "Matière rigide qui se déchire en craquant (plastique dur) : utilisable pour une tôle / carcasse qui se déchire.",
+  "duree_s": 2.621,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Plastic »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Plastic ») : déchirure de plastique, pas de métal"
+ },
+ {
+  "fichier": "puissance/metal/metal_impact_resonant_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "impact",
+   "resonance",
+   "fonte",
+   "clang"
+  ],
+  "description": "Boulet qui frappe un canon en fonte : choc métallique énorme qui résonne et vibre.",
+  "duree_s": 2.501,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/battle-at-sea",
+  "pack": "Battle at sea",
+  "auteur": "Thimras",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "montage sonore de Thimras (OpenGameArt Winter Jam) ; spectrogramme vérifié : débris, craquements et explosions aux textures naturelles, ni raie tonale ni balayage"
  }
 ]

@@ -366,3 +366,4 @@ def decal_tex(decals):
     d = dict(img=img, u0=DEC_U0, v0=DEC_V0, k=DEC_K)
     _DEC[decals] = d
     return d
+from . import decor_ecole  # noqa: E402,F401  décor D2 « cour de l'école » : variantes 'ecole.<vue>.<lumière>' (voir decor_ecole.py)

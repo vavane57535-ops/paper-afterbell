@@ -1,0 +1,842 @@
+[
+ {
+  "fichier": "tech/notifications/ding_metallophone_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : note de métallophone (sol) qui résonne : « ding » d’idée de dessin animé. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 2.331,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/idea-2-s1399.html",
+  "pack": "BigSoundBank : « Idea #2 » (#1399)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.0,
+   "niveau95_db": -7.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1399",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/notifications/jingle_metallophone_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : trois notes de métallophone (do-sol-mi) : petit jingle. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 2.849,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/metallophone-jeu-des-milles-euros-1-s3067.html",
+  "pack": "BigSoundBank : « Metallophone, \"jeu des milles euros\" #1 » (#3067)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.4,
+   "niveau95_db": -9.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3067",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/notifications/clochette_comptoir_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : sonnette de comptoir d’hôtel en métal : « ding ! » clair. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 4.313,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/counter-bell-s0479.html",
+  "pack": "BigSoundBank : « Counter bell #1 » (#0479)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.4,
+   "niveau95_db": -30.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0479",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/notifications/clochette_comptoir_02.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : sonnette de comptoir : « ding ! ». Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 5.686,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/counter-bell-2-s2530.html",
+  "pack": "BigSoundBank : « Counter bell #2 » (#2530)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.0,
+   "niveau95_db": -28.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2530",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/notifications/clochette_comptoir_double_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : sonnette de comptoir frappée deux fois : « ding-ding ! ». Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 5.051,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/counter-bell-5-s2533.html",
+  "pack": "BigSoundBank : « Counter Bell #5 » (#2533)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.5,
+   "niveau95_db": -23.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2533",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/notifications/ding_machine_a_ecrire_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : clochette de fin de ligne de machine à écrire : « ting » métallique. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 2.006,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/typewriter-bell-s2844.html",
+  "pack": "BigSoundBank : « Typewriter, Bell #1 » (#2844)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.3,
+   "niveau95_db": -13.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2844",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/notifications/ding_machine_a_ecrire_02.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : clochette de machine à écrire : « ting ». Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 1.842,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/typewriter-bell-s2845.html",
+  "pack": "BigSoundBank : « Typewriter, bell #2 » (#2845)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.2,
+   "niveau95_db": -13.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2845",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/notifications/cloche_bronze_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : petite cloche de bronze. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 3.123,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/bronze-bell-1-s2703.html",
+  "pack": "BigSoundBank : « Bronze bell #1 » (#2703)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.9,
+   "niveau95_db": -15.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2703",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/notifications/cloche_bronze_02.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : petite cloche de bronze, autre frappe. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 4.524,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/bronze-bell-3-s2705.html",
+  "pack": "BigSoundBank : « Bronze bell #3 » (#2705)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.2,
+   "niveau95_db": -17.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2705",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/notifications/cloche_bronze_03.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : petite cloche de bronze, plus brève. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 3.22,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/bronze-bell-5-s2707.html",
+  "pack": "BigSoundBank : « Bronze bell #5 » (#2707)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.7,
+   "niveau95_db": -15.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2707",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/notifications/ding_micro_ondes_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : sonnette de vrai four à micro-ondes : « ding ! » mécanique. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 1.326,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/microwave-bell-s1631.html",
+  "pack": "BigSoundBank : « Microwave Bell » (#1631)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.6,
+   "niveau95_db": -23.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1631",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/notifications/tintement_verres_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : deux verres qui trinquent : « tink » cristallin. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 0.161,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cheers-table-glass-1-s1323.html",
+  "pack": "BigSoundBank : « Cheers, table glass #1 » (#1323)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.2,
+   "niveau95_db": -16.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1323",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/notifications/tintement_verres_02.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : deux petits verres à vin qui trinquent : « tink ». Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 0.423,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cheers-small-wineglass-1-s1325.html",
+  "pack": "BigSoundBank : « Cheers, small wineglass #1 » (#1325)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.8,
+   "niveau95_db": -12.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1325",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/notifications/tintement_verres_03.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : deux verres à vin rouge qui trinquent. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 0.286,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cheers-red-wine-glass-1-s1328.html",
+  "pack": "BigSoundBank : « Cheers, red wine glass #1 » (#1328)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.9,
+   "niveau95_db": -14.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1328",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/notifications/tintement_verres_04.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : deux flûtes à champagne qui trinquent : « ting » aigu. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 0.575,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cheers-champagne-flute-1-s1335.html",
+  "pack": "BigSoundBank : « Cheers, Champagne Flute #1 » (#1335)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.5,
+   "niveau95_db": -13.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1335",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/notifications/verre_toast_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : verre tapé avec un couvert (avant un discours) : « ting-ting-ting ». Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 1.786,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/clink-of-glass-toast-2-s2887.html",
+  "pack": "BigSoundBank : « Clink of glass, Toast #2 » (#2887)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.1,
+   "niveau95_db": -20.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2887",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/notifications/verre_toast_02.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : verre tapé avec un couvert : « ting-ting ». Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 2.546,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/clink-of-glass-toast-3-s2888.html",
+  "pack": "BigSoundBank : « Clink of glass, Toast #3 » (#2888)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -28.8,
+   "niveau95_db": -21.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2888",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/notifications/ding_instrument_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : note de percussion réelle (bibliothèque VCSL/VSCO) : « ding » doux. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 0.643,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications",
+  "pack": "OpenGameArt : « UI sound effects (VCSL / VSCO 2 CE) »",
+  "auteur": "Robin Lamb (échantillons d’instruments réels VCSL et VSCO 2 CE)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -27.0,
+   "niveau95_db": -17.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/ding_instrument_grave_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : note de percussion réelle plus grave : « dong ». Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 1.698,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications",
+  "pack": "OpenGameArt : « UI sound effects (VCSL / VSCO 2 CE) »",
+  "auteur": "Robin Lamb (échantillons d’instruments réels VCSL et VSCO 2 CE)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.9,
+   "niveau95_db": -14.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/carillon_instrument_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : carillon (vrais tubes) : petite cascade de notes. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 2.005,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications",
+  "pack": "OpenGameArt : « UI sound effects (VCSL / VSCO 2 CE) »",
+  "auteur": "Robin Lamb (échantillons d’instruments réels VCSL et VSCO 2 CE)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.0,
+   "niveau95_db": -14.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/clic_instrument_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : petit clic de percussion réelle (bois). Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 0.427,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications",
+  "pack": "OpenGameArt : « UI sound effects (VCSL / VSCO 2 CE) »",
+  "auteur": "Robin Lamb (échantillons d’instruments réels VCSL et VSCO 2 CE)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -28.5,
+   "niveau95_db": -19.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/clic_instrument_02.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : petit clic de percussion réelle. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 0.21,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications",
+  "pack": "OpenGameArt : « UI sound effects (VCSL / VSCO 2 CE) »",
+  "auteur": "Robin Lamb (échantillons d’instruments réels VCSL et VSCO 2 CE)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.4,
+   "niveau95_db": -14.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/pop_instrument_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : petit « doum » de percussion réelle : pop de message. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 0.374,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications",
+  "pack": "OpenGameArt : « UI sound effects (VCSL / VSCO 2 CE) »",
+  "auteur": "Robin Lamb (échantillons d’instruments réels VCSL et VSCO 2 CE)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -18.6,
+   "niveau95_db": -12.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ui-sound-effects-button-clicks-user-feedback-notifications",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/kalimba_deux_notes_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : deux notes de kalimba : notification douce. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 0.713,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/kalimba-two-notes",
+  "pack": "OpenGameArt : « Kalimba two notes »",
+  "auteur": "railkill",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.3,
+   "niveau95_db": -14.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:kalimba-two-notes",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/tambour_langue_acier_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : quelques notes de tambour à langues d’acier qui résonnent : petit mystère. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 5.393,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/mystery-sting",
+  "pack": "OpenGameArt : « Mystery sting (steel tongue drum) »",
+  "auteur": "railkill",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.6,
+   "niveau95_db": -9.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:mystery-sting",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/cloche_verre_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : cloche de verre frappée doucement : « ting » limpide. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 2.992,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/glass-bell-sounds",
+  "pack": "OpenGameArt : « Glass bell sounds »",
+  "auteur": "Varkalandar (hjm)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -26.0,
+   "niveau95_db": -17.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:glass-bell-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/cloche_verre_02.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : cloche de verre frappée doucement. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 3.775,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/glass-bell-sounds",
+  "pack": "OpenGameArt : « Glass bell sounds »",
+  "auteur": "Varkalandar (hjm)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.6,
+   "niveau95_db": -17.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:glass-bell-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/cloche_verre_03.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : cloche de verre frappée doucement. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 3.46,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/glass-bell-sounds",
+  "pack": "OpenGameArt : « Glass bell sounds »",
+  "auteur": "Varkalandar (hjm)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.1,
+   "niveau95_db": -19.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:glass-bell-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/cloche_verre_04.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : cloche de verre frappée doucement. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 2.958,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/glass-bell-sounds",
+  "pack": "OpenGameArt : « Glass bell sounds »",
+  "auteur": "Varkalandar (hjm)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.0,
+   "niveau95_db": -23.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:glass-bell-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/notifications/notif_gazouillis_01.wav",
+  "categorie": "tech/notifications",
+  "tags": [
+   "notification",
+   "ding",
+   "message",
+   "interface",
+   "discord_like"
+  ],
+  "description": "Notification / interface : sonnerie faite à partir d’un vrai poussin qui piaille : « cui-cui » de notification. Peut servir de son de message façon Discord (sans être le vrai son de Discord).",
+  "duree_s": 2.141,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/modern-ringtone-chirptone",
+  "pack": "OpenGameArt : « Modern ringtone (chirptone) »",
+  "auteur": "Zane Little Music",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -23.9,
+   "niveau95_db": -17.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:modern-ringtone-chirptone",
+   "morceau": null,
+   "conditions": null
+  }
+ }
+]

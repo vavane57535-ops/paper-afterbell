@@ -1,0 +1,154 @@
+[
+ {
+  "fichier": "ambiance/soiree/soiree_amis_salon_01.wav",
+  "categorie": "ambiance/soiree",
+  "tags": [
+   "soiree",
+   "salon",
+   "conversations",
+   "boucle"
+  ],
+  "description": "Vraie ambiance : soirée entre amis dans un salon : discussion animée en français, rires. Fond pour une soirée / un salon (en sourdine sous les dialogues).",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/evening-with-friends-sofia-coppola-s0681.html",
+  "pack": "BigSoundBank : « Evening with Friends: Sofia Coppola » (#0681)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient des conversations en français : à garder bas sous les dialogues.",
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -26.6,
+   "niveau95_db": -20.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0681",
+   "morceau": [
+    5.0,
+    35.0
+   ],
+   "conditions": "Indoor, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/soiree/ambiance_bar_01.wav",
+  "categorie": "ambiance/soiree",
+  "tags": [
+   "soiree",
+   "salon",
+   "conversations",
+   "boucle"
+  ],
+  "description": "Vraie ambiance : petit café / bar : conversations, vaisselle. Fond pour une soirée / un salon (en sourdine sous les dialogues).",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/atmosphere-bar-2-s0480.html",
+  "pack": "BigSoundBank : « Atmosphere Bar #2 » (#0480)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient des conversations en français : à garder bas sous les dialogues.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.7,
+   "niveau95_db": -21.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0480",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "En situation"
+  }
+ },
+ {
+  "fichier": "ambiance/soiree/ambiance_bar_02.wav",
+  "categorie": "ambiance/soiree",
+  "tags": [
+   "soiree",
+   "salon",
+   "conversations",
+   "boucle"
+  ],
+  "description": "Vraie ambiance : petit café / bar, autre prise. Fond pour une soirée / un salon (en sourdine sous les dialogues).",
+  "duree_s": 29.213,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/atmosphere-bar-2-s0481.html",
+  "pack": "BigSoundBank : « Atmosphere Bar #2 » (#0481)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient des conversations en français : à garder bas sous les dialogues.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -28.1,
+   "niveau95_db": -24.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0481",
+   "morceau": null,
+   "conditions": "En situation"
+  }
+ },
+ {
+  "fichier": "ambiance/soiree/ambiance_cafe_01.wav",
+  "categorie": "ambiance/soiree",
+  "tags": [
+   "soiree",
+   "salon",
+   "conversations",
+   "boucle"
+  ],
+  "description": "Vraie ambiance : terrasse intérieure d’un café à Brest : conversations, tasses. Fond pour une soirée / un salon (en sourdine sous les dialogues).",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html",
+  "pack": "BigSoundBank : « Coffee Shop at the Capucins » (#2561)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient des conversations en français : à garder bas sous les dialogues.",
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -30.7,
+   "niveau95_db": -27.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2561",
+   "morceau": [
+    30.0,
+    55.0
+   ],
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/soiree/ambiance_restaurant_01.wav",
+  "categorie": "ambiance/soiree",
+  "tags": [
+   "soiree",
+   "salon",
+   "conversations",
+   "boucle"
+  ],
+  "description": "Vraie ambiance : restaurant au brunch, environ 40 personnes. Fond pour une soirée / un salon (en sourdine sous les dialogues).",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/restaurant-2-s3376.html",
+  "pack": "BigSoundBank : « Restaurant #2 » (#3376)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient des conversations en français : à garder bas sous les dialogues.",
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -21.0,
+   "niveau95_db": -17.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3376",
+   "morceau": [
+    20.0,
+    45.0
+   ],
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ }
+]

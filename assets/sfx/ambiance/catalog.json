@@ -1,0 +1,3216 @@
+[
+ {
+  "fichier": "ambiance/foule/murmure_foule_exterieur_01.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : une centaine de personnes qui discutent dehors (en français, inintelligible). Fond de murmure à boucler.",
+  "duree_s": 30.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/outside-talks-1-s2968.html",
+  "pack": "BigSoundBank : « Outside Talks #1 » (#2968)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -26.0,
+   "niveau95_db": -22.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2968",
+   "morceau": [
+    20.0,
+    50.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/foule/murmure_foule_exterieur_02.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : une centaine de personnes qui discutent dehors. Fond de murmure à boucler.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/outside-talks-5-s3095.html",
+  "pack": "BigSoundBank : « Outside talks #5 » (#3095)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.3,
+   "niveau95_db": -19.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3095",
+   "morceau": [
+    30.0,
+    55.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/foule/murmure_foule_interieur_01.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : petite foule de 50-60 personnes qui discutent après un concert. Fond de murmure à boucler.",
+  "duree_s": 30.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/crowd-of-50-60-people-1-s3515.html",
+  "pack": "BigSoundBank : « Crowd of 50-60 People #1 » (#3515)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -19.9,
+   "niveau95_db": -15.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3515",
+   "morceau": [
+    10.0,
+    40.0
+   ],
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/foule/murmure_foule_entracte_01.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : entracte dans un théâtre de Londres : brouhaha de salle. Fond de murmure à boucler.",
+  "duree_s": 30.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/intermission-at-the-palace-theater-s0642.html",
+  "pack": "BigSoundBank : « Intermission at the Palace Theater » (#0642)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -28.6,
+   "niveau95_db": -25.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0642",
+   "morceau": [
+    20.0,
+    50.0
+   ],
+   "conditions": "Indoor, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/foule/murmure_restaurant_01.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : petit restaurant d’une quinzaine de personnes, conversations en français. Fond de murmure à boucler.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/small-restaurant-conversations-s3542.html",
+  "pack": "BigSoundBank : « Small Restaurant Conversations » (#3542)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -29.3,
+   "niveau95_db": -23.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3542",
+   "morceau": [
+    20.0,
+    45.0
+   ],
+   "conditions": "Indoor, Realistic, Zoom H4e"
+  }
+ },
+ {
+  "fichier": "ambiance/foule/murmure_place_publique_01.wav",
+  "categorie": "ambiance/foule",
+  "tags": [
+   "foule",
+   "murmure",
+   "brouhaha",
+   "boucle",
+   "serveur_plein"
+  ],
+  "description": "Vraie foule : une centaine de personnes en terrasse sur une place. Fond de murmure à boucler.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/pedestrian-place-s0526.html",
+  "pack": "BigSoundBank : « Pedestrian Place » (#0526)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -19.0,
+   "niveau95_db": -16.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0526",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "Outdoor"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_150_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : 150 personnes qui applaudissent (sans cris).",
+  "duree_s": 24.878,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/applause-150-people-s0019.html",
+  "pack": "BigSoundBank : « Applause: 150 People » (#0019)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -18.4,
+   "niveau95_db": -15.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0019",
+   "morceau": null,
+   "conditions": "Studio, Idealized"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_600_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : 600 personnes qui applaudissent (sans cris).",
+  "duree_s": 27.945,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/applause-600-people-s0021.html",
+  "pack": "BigSoundBank : « Applause: 600 People » (#0021)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -13.6,
+   "niveau95_db": -11.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0021",
+   "morceau": null,
+   "conditions": "Studio, Idealized"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_petit_groupe_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : 25-50 personnes qui applaudissent dehors.",
+  "duree_s": 8.998,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-about-25-50-people-1-s0812.html",
+  "pack": "BigSoundBank : « Applause about 25-50 people #1 » (#0812)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -31.4,
+   "niveau95_db": -26.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0812",
+   "morceau": null,
+   "conditions": "Outdoor, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_petit_groupe_02.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : 25-50 personnes qui applaudissent dehors.",
+  "duree_s": 9.813,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-about-25-50-people-3-s0814.html",
+  "pack": "BigSoundBank : « Applause Bbout 25-50 People #3 » (#0814)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -32.9,
+   "niveau95_db": -27.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0814",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_40_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : une quarantaine de personnes qui applaudissent.",
+  "duree_s": 20.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-from-40-people-1-s3517.html",
+  "pack": "BigSoundBank : « Applause from 40 People #1 » (#3517)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -35.4,
+   "niveau95_db": -28.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3517",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": "Indoor, Realistic, Zoom H4e"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_40_02.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : une quarantaine de personnes qui applaudissent.",
+  "duree_s": 21.76,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-from-40-people-4-s3520.html",
+  "pack": "BigSoundBank : « Applause from 40 People #4 » (#3520)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -39.6,
+   "niveau95_db": -31.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3520",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Zoom H4e"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_interieur_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : quelques personnes qui applaudissent dans une pièce.",
+  "duree_s": 19.115,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/applause-1-s1765.html",
+  "pack": "BigSoundBank : « Applause #1 » (#1765)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -29.0,
+   "niveau95_db": -19.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1765",
+   "morceau": null,
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_bar_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : public de bar qui applaudit et crie après un morceau.",
+  "duree_s": 6.485,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-concert-bar-1-s2479.html",
+  "pack": "BigSoundBank : « Applause Concert Bar #1 » (#2479)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -17.3,
+   "niveau95_db": -12.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2479",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_bar_02.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : public de bar qui applaudit et siffle.",
+  "duree_s": 8.021,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/applause-concert-bar-6-s2484.html",
+  "pack": "BigSoundBank : « Applause concert bar #6 » (#2484)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -21.2,
+   "niveau95_db": -15.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2484",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_ados_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : ados qui crient « ouais ! » et applaudissent.",
+  "duree_s": 4.183,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/shouts-and-applauses-of-teens-1-s0236.html",
+  "pack": "BigSoundBank : « Shouts and Applauses of Teens #1 » (#0236)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -19.3,
+   "niveau95_db": -13.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0236",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_ados_02.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : ados qui crient « ouais ! » et applaudissent.",
+  "duree_s": 5.48,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/shouts-and-applauses-of-teens-2-s0237.html",
+  "pack": "BigSoundBank : « Shouts and Applauses of Teens #2 » (#0237)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.0,
+   "niveau95_db": -15.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0237",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_foule_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : grosse foule qui acclame fort.",
+  "duree_s": 20.0,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-crowd-cheering-sounds",
+  "pack": "OpenGameArt : « Free Crowd Cheering Sounds »",
+  "auteur": "Gregor Quendel (www.gregorquendel.com)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -14.7,
+   "niveau95_db": -8.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:free-crowd-cheering-sounds",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_foule_02.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : foule qui acclame doucement.",
+  "duree_s": 20.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/free-crowd-cheering-sounds",
+  "pack": "OpenGameArt : « Free Crowd Cheering Sounds »",
+  "auteur": "Gregor Quendel (www.gregorquendel.com)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -18.3,
+   "niveau95_db": -12.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:free-crowd-cheering-sounds",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_foule_rythmees_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : foule qui scande en rythme.",
+  "duree_s": 18.0,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-crowd-cheering-sounds",
+  "pack": "OpenGameArt : « Free Crowd Cheering Sounds »",
+  "auteur": "Gregor Quendel (www.gregorquendel.com)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -17.5,
+   "niveau95_db": -11.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:free-crowd-cheering-sounds",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/acclamations_foule_03.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : foule qui acclame puis bavarde.",
+  "duree_s": 20.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/free-crowd-cheering-sounds",
+  "pack": "OpenGameArt : « Free Crowd Cheering Sounds »",
+  "auteur": "Gregor Quendel (www.gregorquendel.com)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -16.7,
+   "niveau95_db": -11.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:free-crowd-cheering-sounds",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_grande_salle_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : applaudissements d’une foule dans une grande église (on est au milieu).",
+  "duree_s": 20.0,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/applause-in-a-large-hall-or-church",
+  "pack": "OpenGameArt : « Applause in a large hall or church »",
+  "auteur": "eXpl0it3r",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -26.2,
+   "niveau95_db": -23.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:applause-in-a-large-hall-or-church",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/applaudissements_hackathon_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "applaudissements",
+   "public"
+  ],
+  "description": "Vrai enregistrement : gens qui applaudissent à un hackathon : « bravo ! ».",
+  "duree_s": 4.009,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/well-done",
+  "pack": "OpenGameArt : « Well Done (applaudissements) »",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.7,
+   "niveau95_db": -25.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:well-done",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/foule_cris_manifestation_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : manifestants qui crient des slogans en français (inintelligibles).",
+  "duree_s": 17.82,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/manifestation-s0108.html",
+  "pack": "BigSoundBank : « Manifestation #1 » (#0108)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -17.0,
+   "niveau95_db": -13.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0108",
+   "morceau": null,
+   "conditions": "Outdoor"
+  }
+ },
+ {
+  "fichier": "ambiance/foule_reactions/foule_cris_01.wav",
+  "categorie": "ambiance/foule_reactions",
+  "tags": [
+   "foule",
+   "reaction",
+   "acclamations",
+   "public"
+  ],
+  "description": "Vrai enregistrement : voix mélangées qui crient comme une foule en colère / une armée.",
+  "duree_s": 15.0,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/crowd-shoutingspeaking-ambience",
+  "pack": "OpenGameArt : « Crowd shouting/speaking ambience »",
+  "auteur": "StarNinjas",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -11.5,
+   "niveau95_db": -9.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:crowd-shoutingspeaking-ambience",
+   "morceau": [
+    0.0,
+    15.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/rires/rires_enfants_01.wav",
+  "categorie": "ambiance/rires",
+  "tags": [
+   "rires",
+   "enfants",
+   "joie"
+  ],
+  "description": "Deux jeunes enfants qui rient aux éclats (vrai enregistrement).",
+  "duree_s": 4.864,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/laughter-of-children-s1660.html",
+  "pack": "BigSoundBank : « Laughter of Children » (#1660)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.9,
+   "niveau95_db": -12.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1660",
+   "morceau": null,
+   "conditions": "Indoor, Idealized, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/rires/gloussements_groupe_01.wav",
+  "categorie": "ambiance/rires",
+  "tags": [
+   "rires",
+   "groupe",
+   "gloussements",
+   "moquerie"
+  ],
+  "description": "Gloussements de groupe (comédienne de doublage, prises superposées) : petits rires moqueurs.",
+  "duree_s": 5.48,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/group-giggling",
+  "pack": "OpenGameArt : « Group giggling »",
+  "auteur": "AuraVoice (Nocturnal_Vanguard)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.5,
+   "niveau95_db": -12.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:group-giggling",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/rires/rire_enfant_chatouilles_01.wav",
+  "categorie": "ambiance/rires",
+  "tags": [
+   "rires",
+   "enfant",
+   "chatouilles"
+  ],
+  "description": "Petit garçon de 2-3 ans qui rit en se faisant chatouiller (vrai enregistrement).",
+  "duree_s": 4.181,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/boy-2-3-years-old-tickling-1-s1418.html",
+  "pack": "BigSoundBank : « Boy 2-3 years old, tickling #1 » (#1418)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.5,
+   "niveau95_db": -13.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1418",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/rires/rire_enfant_chatouilles_02.wav",
+  "categorie": "ambiance/rires",
+  "tags": [
+   "rires",
+   "enfant",
+   "chatouilles"
+  ],
+  "description": "Petit garçon de 2-3 ans qui rit en se faisant chatouiller (vrai enregistrement).",
+  "duree_s": 4.096,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/boy-2-3-years-old-tickling-4-s1421.html",
+  "pack": "BigSoundBank : « Boy 2-3 years old, tickling #4 » (#1421)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.7,
+   "niveau95_db": -8.8,
+   "paliers_ecretage_source": 2,
+   "cle_source": "bsb:1421",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/interieur/piece_calme_appartement_01.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "interieur",
+   "room_tone",
+   "calme",
+   "boucle"
+  ],
+  "description": "Ambiance intérieure (room tone) : appartement parisien, fenêtre fermée : bourdonnement grave lointain, ville étouffée.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/paris-apartment-closed-window-s0080.html",
+  "pack": "BigSoundBank : « Paris Apartment. Closed Window. » (#0080)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -16.4,
+   "niveau95_db": -11.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0080",
+   "morceau": [
+    30.0,
+    60.0
+   ],
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "ambiance/interieur/piece_calme_appartement_02.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "interieur",
+   "room_tone",
+   "calme",
+   "boucle"
+  ],
+  "description": "Ambiance intérieure (room tone) : appartement en rez-de-chaussée, fenêtre fermée, jour de pluie : calme, quelques bruits lointains.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apartment-closed-window-s2387.html",
+  "pack": "BigSoundBank : « Apartment Closed Window » (#2387)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -28.6,
+   "niveau95_db": -20.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2387",
+   "morceau": [
+    20.0,
+    50.0
+   ],
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/interieur/bourdonnement_piece_01.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "interieur",
+   "room_tone",
+   "calme",
+   "boucle"
+  ],
+  "description": "Ambiance intérieure (room tone) : ton de pièce enregistré (bourdonnement électrique de fond, façon vaisseau / salle des serveurs).",
+  "duree_s": 4.574,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ambient-spaceship-hums",
+  "pack": "OpenGameArt : « Ambient spaceship hums (room tone) »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -11.9,
+   "niveau95_db": -8.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ambient-spaceship-hums",
+   "morceau": [
+    0.0,
+    30.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/interieur/bourdonnement_piece_02.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "interieur",
+   "room_tone",
+   "calme",
+   "boucle"
+  ],
+  "description": "Ambiance intérieure (room tone) : ton de pièce enregistré, second bourdonnement.",
+  "duree_s": 2.263,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/ambient-spaceship-hums",
+  "pack": "OpenGameArt : « Ambient spaceship hums (room tone) »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -10.5,
+   "niveau95_db": -7.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:ambient-spaceship-hums",
+   "morceau": [
+    0.0,
+    30.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/interieur/couloir_hopital_01.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "interieur",
+   "room_tone",
+   "calme",
+   "boucle"
+  ],
+  "description": "Ambiance intérieure (room tone) : couloir de maternité : grand calme, pas et portes au loin.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/motherhood-corridor-s0874.html",
+  "pack": "BigSoundBank : « Motherhood: Corridor » (#0874)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.6,
+   "niveau95_db": -19.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0874",
+   "morceau": [
+    20.0,
+    45.0
+   ],
+   "conditions": "Indoor, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/soiree/soiree_amis_salon_01.wav",
+  "categorie": "ambiance/soiree",
+  "tags": [
+   "soiree",
+   "salon",
+   "conversations",
+   "boucle"
+  ],
+  "description": "Vraie ambiance : soirée entre amis dans un salon : discussion animée en français, rires. Fond pour une soirée / un salon (en sourdine sous les dialogues).",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/evening-with-friends-sofia-coppola-s0681.html",
+  "pack": "BigSoundBank : « Evening with Friends: Sofia Coppola » (#0681)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient des conversations en français : à garder bas sous les dialogues.",
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -26.6,
+   "niveau95_db": -20.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0681",
+   "morceau": [
+    5.0,
+    35.0
+   ],
+   "conditions": "Indoor, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/soiree/ambiance_bar_01.wav",
+  "categorie": "ambiance/soiree",
+  "tags": [
+   "soiree",
+   "salon",
+   "conversations",
+   "boucle"
+  ],
+  "description": "Vraie ambiance : petit café / bar : conversations, vaisselle. Fond pour une soirée / un salon (en sourdine sous les dialogues).",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/atmosphere-bar-2-s0480.html",
+  "pack": "BigSoundBank : « Atmosphere Bar #2 » (#0480)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient des conversations en français : à garder bas sous les dialogues.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.7,
+   "niveau95_db": -21.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0480",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "En situation"
+  }
+ },
+ {
+  "fichier": "ambiance/soiree/ambiance_bar_02.wav",
+  "categorie": "ambiance/soiree",
+  "tags": [
+   "soiree",
+   "salon",
+   "conversations",
+   "boucle"
+  ],
+  "description": "Vraie ambiance : petit café / bar, autre prise. Fond pour une soirée / un salon (en sourdine sous les dialogues).",
+  "duree_s": 29.213,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/atmosphere-bar-2-s0481.html",
+  "pack": "BigSoundBank : « Atmosphere Bar #2 » (#0481)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient des conversations en français : à garder bas sous les dialogues.",
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -28.1,
+   "niveau95_db": -24.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0481",
+   "morceau": null,
+   "conditions": "En situation"
+  }
+ },
+ {
+  "fichier": "ambiance/soiree/ambiance_cafe_01.wav",
+  "categorie": "ambiance/soiree",
+  "tags": [
+   "soiree",
+   "salon",
+   "conversations",
+   "boucle"
+  ],
+  "description": "Vraie ambiance : terrasse intérieure d’un café à Brest : conversations, tasses. Fond pour une soirée / un salon (en sourdine sous les dialogues).",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html",
+  "pack": "BigSoundBank : « Coffee Shop at the Capucins » (#2561)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient des conversations en français : à garder bas sous les dialogues.",
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -30.7,
+   "niveau95_db": -27.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2561",
+   "morceau": [
+    30.0,
+    55.0
+   ],
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/soiree/ambiance_restaurant_01.wav",
+  "categorie": "ambiance/soiree",
+  "tags": [
+   "soiree",
+   "salon",
+   "conversations",
+   "boucle"
+  ],
+  "description": "Vraie ambiance : restaurant au brunch, environ 40 personnes. Fond pour une soirée / un salon (en sourdine sous les dialogues).",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/restaurant-2-s3376.html",
+  "pack": "BigSoundBank : « Restaurant #2 » (#3376)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "remarque": "Contient des conversations en français : à garder bas sous les dialogues.",
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -21.0,
+   "niveau95_db": -17.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3376",
+   "morceau": [
+    20.0,
+    45.0
+   ],
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/nuit/nuit_grillons_campagne_01.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie ambiance de nuit : nuit dans un pré : grillons des champs, quelques grenouilles.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/campaign-at-night-4-s1880.html",
+  "pack": "BigSoundBank : « Campaign at Night #4 » (#1880)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -23.8,
+   "niveau95_db": -19.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1880",
+   "morceau": [
+    30.0,
+    60.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/nuit/nuit_insectes_01.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie ambiance de nuit : campagne la nuit : insectes, route lointaine, pas de vent.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/campaign-at-night-1-s0110.html",
+  "pack": "BigSoundBank : « Campaign at night #1 » (#0110)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.4,
+   "niveau95_db": -17.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0110",
+   "morceau": [
+    5.0,
+    30.0
+   ],
+   "conditions": "Outdoor"
+  }
+ },
+ {
+  "fichier": "ambiance/nuit/nuit_insectes_vent_01.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie ambiance de nuit : campagne à 1 h du matin : insectes nocturnes, vent dans une haie.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/campaign-at-night-3-s1469.html",
+  "pack": "BigSoundBank : « Campaign at night #3 » (#1469)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.8,
+   "niveau95_db": -23.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1469",
+   "morceau": [
+    20.0,
+    45.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "ambiance/nuit/grillon_seul_01.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie ambiance de nuit : un grillon des champs tout proche.",
+  "duree_s": 36.779,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/field-cricket-s1020.html",
+  "pack": "BigSoundBank : « Field cricket » (#1020)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.4,
+   "niveau95_db": -10.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1020",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/nuit/grillons_01.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie ambiance de nuit : grillons enregistrés au Zoom H4N, seulement les insectes.",
+  "duree_s": 18.5,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/crickets",
+  "pack": "OpenGameArt : « Crickets »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.8,
+   "niveau95_db": -15.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:crickets",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/matin/oiseaux_reveil_01.wav",
+  "categorie": "ambiance/matin",
+  "tags": [
+   "matin",
+   "oiseaux",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vraie ambiance du matin : réveil des oiseaux un matin d’hiver à la campagne.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/awakening-birds-s0222.html",
+  "pack": "BigSoundBank : « Birds Waking #1 » (#0222)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -27.5,
+   "niveau95_db": -20.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0222",
+   "morceau": [
+    30.0,
+    60.0
+   ],
+   "conditions": "Outdoor, Realistic"
+  }
+ },
+ {
+  "fichier": "ambiance/matin/oiseaux_reveil_02.wav",
+  "categorie": "ambiance/matin",
+  "tags": [
+   "matin",
+   "oiseaux",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vraie ambiance du matin : campagne à 6 h 45 en avril : oiseaux.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/wake-birds-2-s0935.html",
+  "pack": "BigSoundBank : « Birds waking #2 » (#0935)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.3,
+   "niveau95_db": -14.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0935",
+   "morceau": [
+    5.0,
+    30.0
+   ],
+   "conditions": "Outdoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/matin/oiseaux_aube_01.wav",
+  "categorie": "ambiance/matin",
+  "tags": [
+   "matin",
+   "oiseaux",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vraie ambiance du matin : campagne à l’aube au printemps : chœur d’oiseaux.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/birds-waking-4-s1906.html",
+  "pack": "BigSoundBank : « Birds Waking #4 » (#1906)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -28.1,
+   "niveau95_db": -20.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1906",
+   "morceau": [
+    60.0,
+    90.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/matin/matin_campagne_01.wav",
+  "categorie": "ambiance/matin",
+  "tags": [
+   "matin",
+   "oiseaux",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vraie ambiance du matin : campagne le matin : oiseaux et un peu de vent.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/campaign-morning-s0912.html",
+  "pack": "BigSoundBank : « Campaign Morning » (#0912)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -25.6,
+   "niveau95_db": -19.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0912",
+   "morceau": [
+    20.0,
+    45.0
+   ],
+   "conditions": "Outdoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/matin/matin_dehors_01.wav",
+  "categorie": "ambiance/matin",
+  "tags": [
+   "matin",
+   "oiseaux",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vraie ambiance du matin : matin dehors (oiseaux, fond lointain).",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/amb-morning-sounds-perfect-loop",
+  "pack": "OpenGameArt : « AMB morning sounds (perfect loop) »",
+  "auteur": "Kresiek The Furry",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.9,
+   "niveau95_db": -16.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:amb-morning-sounds-perfect-loop",
+   "morceau": [
+    0.0,
+    25.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/matin/parc_oiseaux_01.wav",
+  "categorie": "ambiance/matin",
+  "tags": [
+   "matin",
+   "oiseaux",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vraie ambiance du matin : parc public près d’un bosquet : oiseaux qui pépient.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/park-ambiences",
+  "pack": "OpenGameArt : « Park ambiences »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -21.2,
+   "niveau95_db": -18.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:park-ambiences",
+   "morceau": [
+    0.0,
+    25.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/vent/vent_fort_arbres_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : vent fort dans un pin, aiguilles qui sifflent.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/strong-wind-1-s0146.html",
+  "pack": "BigSoundBank : « Strong Wind #1 » (#0146)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -26.4,
+   "niveau95_db": -20.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0146",
+   "morceau": [
+    5.0,
+    30.0
+   ],
+   "conditions": "Outdoor, + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/vent/vent_fort_village_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : vent fort dans un village, rafales.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/strong-wind-in-a-village-s0625.html",
+  "pack": "BigSoundBank : « Strong Wind in a Village » (#0625)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.8,
+   "niveau95_db": -16.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0625",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "Outdoor"
+  }
+ },
+ {
+  "fichier": "ambiance/vent/vent_sifflement_interieur_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : léger sifflement du vent entendu de l’intérieur par une fenêtre mal fermée.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/whistling-of-the-wind-1-s0147.html",
+  "pack": "BigSoundBank : « Whistling of the Wind #1 » (#0147)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -23.3,
+   "niveau95_db": -16.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0147",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "ambiance/vent/tempete_depuis_interieur_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : tempête (Ciara) entendue de l’intérieur d’une maison.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/wind-from-inside-1-s1714.html",
+  "pack": "BigSoundBank : « Wind from inside #1 » (#1714)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -17.0,
+   "niveau95_db": -14.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1714",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "ambiance/vent/vent_foret_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : vent dans les arbres d’une forêt.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/forest-wind-in-the-trees-s0904.html",
+  "pack": "BigSoundBank : « Wind in the Trees » (#0904)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.5,
+   "niveau95_db": -19.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0904",
+   "morceau": [
+    30.0,
+    55.0
+   ],
+   "conditions": "Outdoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/vent/vent_parc_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "vent",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vrai vent : vent dans un parc.",
+  "duree_s": 25.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/park-ambiences",
+  "pack": "OpenGameArt : « Park ambiences »",
+  "auteur": "Thimras",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.7,
+   "niveau95_db": -15.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:park-ambiences",
+   "morceau": [
+    0.0,
+    25.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/coeur/battement_coeur_lent_01.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : cœur qui bat lentement (bruitage studio). Tension, suspense, ralenti.",
+  "duree_s": 20.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heart-beat-4-s1929.html",
+  "pack": "BigSoundBank : « Heart Beat #4 » (#1929)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.0,
+   "niveau95_db": -12.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1929",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": "Studio, Foley, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/coeur/battement_coeur_rapide_01.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : cœur qui bat vite, stress (bruitage studio). Tension, suspense, ralenti.",
+  "duree_s": 20.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heart-beat-5-s1930.html",
+  "pack": "BigSoundBank : « Heart Beat #5 » (#1930)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.3,
+   "niveau95_db": -11.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1930",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": "Studio, Foley, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/coeur/battement_coeur_02.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : dix battements de cœur. Tension, suspense, ralenti.",
+  "duree_s": 8.528,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heart-beat-s0218.html",
+  "pack": "BigSoundBank : « Heart Beat » (#0218)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.1,
+   "niveau95_db": -9.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0218",
+   "morceau": null,
+   "conditions": "Studio, Idealized"
+  }
+ },
+ {
+  "fichier": "ambiance/coeur/battement_coeur_03.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : battements de cœur (technique de bruitage de cinéma). Tension, suspense, ralenti.",
+  "duree_s": 15.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heartbeat-3-s0770.html",
+  "pack": "BigSoundBank : « Heartbeat #3 » (#0770)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.7,
+   "niveau95_db": -13.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0770",
+   "morceau": [
+    0.0,
+    15.0
+   ],
+   "conditions": "Studio, Foley"
+  }
+ },
+ {
+  "fichier": "ambiance/coeur/battement_coeur_unique_01.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : un seul battement, sec et percutant. Tension, suspense, ralenti.",
+  "duree_s": 0.738,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/heartbeat-1-s0243.html",
+  "pack": "BigSoundBank : « Heartbeat #1 » (#0243)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -15.5,
+   "niveau95_db": -7.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0243",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/coeur/battement_coeur_unique_02.wav",
+  "categorie": "ambiance/coeur",
+  "tags": [
+   "coeur",
+   "battement",
+   "tension",
+   "suspense"
+  ],
+  "description": "Battement de cœur : un seul battement de cœur. Tension, suspense, ralenti.",
+  "duree_s": 0.74,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/heartbeat-2-s0244.html",
+  "pack": "BigSoundBank : « Heartbeat #2 » (#0244)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -13.8,
+   "niveau95_db": -6.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0244",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_ouverture_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement parisien qui s’ouvre (grincement).",
+  "duree_s": 4.47,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apartment-door-opening-1-s1702.html",
+  "pack": "BigSoundBank : « Apartment Door, Opening #1 » (#1702)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.4,
+   "niveau95_db": -24.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1702",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_ouverture_02.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui s’ouvre.",
+  "duree_s": 3.855,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apartment-door-opening-2-s1703.html",
+  "pack": "BigSoundBank : « Apartment Door, Opening #2 » (#1703)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -34.2,
+   "niveau95_db": -29.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1703",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_ouverture_03.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui s’ouvre.",
+  "duree_s": 1.76,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apartment-door-opening-3-s2418.html",
+  "pack": "BigSoundBank : « Apartment door, opening #3 » (#2418)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -36.4,
+   "niveau95_db": -27.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2418",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_ouverture_04.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui s’ouvre.",
+  "duree_s": 2.084,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/apartment-door-opening-4-s2419.html",
+  "pack": "BigSoundBank : « Apartment door, opening #4 » (#2419)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -35.5,
+   "niveau95_db": -29.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2419",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_fermeture_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui se ferme.",
+  "duree_s": 2.897,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/apartment-door-closing-1-s1704.html",
+  "pack": "BigSoundBank : « Apartment Door, Closing #1 » (#1704)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -29.4,
+   "niveau95_db": -22.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1704",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_fermeture_02.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui se ferme.",
+  "duree_s": 3.779,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/apartment-door-closing-2-s1705.html",
+  "pack": "BigSoundBank : « Apartment door, closing #2 » (#1705)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -33.4,
+   "niveau95_db": -32.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1705",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_fermeture_03.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui se ferme.",
+  "duree_s": 2.813,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/apartment-door-closing-1-s2421.html",
+  "pack": "BigSoundBank : « Apartment door, closing #1 » (#2421)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.8,
+   "niveau95_db": -20.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2421",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_fermeture_04.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte d’appartement qui se ferme.",
+  "duree_s": 1.913,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/apartment-door-closing-2-s2422.html",
+  "pack": "BigSoundBank : « Apartment door, closing #2 » (#2422)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.5,
+   "niveau95_db": -24.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2422",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_claquement_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui claque.",
+  "duree_s": 4.28,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/door-slamming-s0103.html",
+  "pack": "BigSoundBank : « Door Slamming #1 » (#0103)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -26.5,
+   "niveau95_db": -21.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0103",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_claquement_02.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui claque.",
+  "duree_s": 3.436,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/door-slamming-2-s0223.html",
+  "pack": "BigSoundBank : « Door Slamming #2 » (#0223)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.5,
+   "niveau95_db": -10.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0223",
+   "morceau": null,
+   "conditions": "Studio (1 Rode NT5)"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_claquement_03.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte intérieure qui claque avec un courant d’air.",
+  "duree_s": 0.453,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/door-slamming-3-s1339.html",
+  "pack": "BigSoundBank : « Door Slamming #3 » (#1339)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.8,
+   "niveau95_db": -12.8,
+   "paliers_ecretage_source": 2,
+   "cle_source": "bsb:1339",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_claquement_04.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte intérieure qui claque avec un courant d’air.",
+  "duree_s": 0.488,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/door-slamming-4-s1501.html",
+  "pack": "BigSoundBank : « Door Slamming #4 » (#1501)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.0,
+   "niveau95_db": -9.3,
+   "paliers_ecretage_source": 3,
+   "cle_source": "bsb:1501",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_grincement_ouverture_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui grince en s’ouvrant.",
+  "duree_s": 2.904,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/creaking-door-2-s3205.html",
+  "pack": "BigSoundBank : « Creaking Door #2 » (#3205)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.0,
+   "niveau95_db": -17.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3205",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_grincement_fermeture_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui grince en se fermant.",
+  "duree_s": 4.604,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/creaking-door-3-s3206.html",
+  "pack": "BigSoundBank : « Creaking door #3 » (#3206)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.4,
+   "niveau95_db": -17.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3206",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_grincement_fermeture_02.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui grince en se fermant.",
+  "duree_s": 5.958,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/creaking-door-4-s3207.html",
+  "pack": "BigSoundBank : « Creaking Door #4 » (#3207)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.7,
+   "niveau95_db": -17.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3207",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_grincement_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte qui grince.",
+  "duree_s": 1.209,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/creaking-door-s0302.html",
+  "pack": "BigSoundBank : « Creaking Door #1 » (#0302)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.9,
+   "niveau95_db": -21.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0302",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_frapper_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : on frappe à une porte légère : toc (x5) puis toc-toc-toc.",
+  "duree_s": 3.908,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/door-s0015.html",
+  "pack": "BigSoundBank : « Door » (#0015)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.7,
+   "niveau95_db": -23.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0015",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_verrou_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : verrou de salle de bain : on ferme, on ouvre, on ferme.",
+  "duree_s": 3.6,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/locking-s0047.html",
+  "pack": "BigSoundBank : « Locking » (#0047)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.4,
+   "niveau95_db": -24.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0047",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_serrure_cle_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : clé qui ferme une porte intérieure légère.",
+  "duree_s": 2.354,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/interior-door-lock-s0037.html",
+  "pack": "BigSoundBank : « Interior door lock » (#0037)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.1,
+   "niveau95_db": -18.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0037",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_interieure_fermeture_si_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte intérieure qui se ferme (Soundimage).",
+  "duree_s": 0.465,
+  "intensite": "moyenne",
+  "source": "https://soundimage.org/sfx-household/",
+  "pack": "Soundimage.org — SFX Household",
+  "auteur": "Eric Matyas (www.soundimage.org)",
+  "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.2,
+   "niveau95_db": -7.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "si:household",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_verrou_si_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte intérieure qu’on verrouille (Soundimage).",
+  "duree_s": 1.877,
+  "intensite": "faible",
+  "source": "https://soundimage.org/sfx-household/",
+  "pack": "Soundimage.org — SFX Household",
+  "auteur": "Eric Matyas (www.soundimage.org)",
+  "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.7,
+   "niveau95_db": -15.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "si:household",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/portes/porte_deverrouillage_si_01.wav",
+  "categorie": "ambiance/portes",
+  "tags": [
+   "porte",
+   "interieur",
+   "foley"
+  ],
+  "description": "Vraie porte : porte intérieure qu’on déverrouille (Soundimage).",
+  "duree_s": 0.847,
+  "intensite": "faible",
+  "source": "https://soundimage.org/sfx-household/",
+  "pack": "Soundimage.org — SFX Household",
+  "auteur": "Eric Matyas (www.soundimage.org)",
+  "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -23.0,
+   "niveau95_db": -16.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "si:household",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_homme_parquet_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : un homme qui marche sur un parquet (13 pas).",
+  "duree_s": 8.111,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/man-footsteps-on-the-wooden-floor-s0165.html",
+  "pack": "BigSoundBank : « Man Footsteps on the Wooden Floor » (#0165)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.8,
+   "niveau95_db": -20.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0165",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_chaussures_parquet_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas en chaussures sur un vieux parquet.",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/footsteps-shoe-on-parquet-s0376.html",
+  "pack": "BigSoundBank : « Footsteps, Shoe on Parquet » (#0376)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.2,
+   "niveau95_db": -15.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0376",
+   "morceau": [
+    2.0,
+    14.0
+   ],
+   "conditions": "Studio (1 Rode NT5)"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_parquet_02.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas en chaussures sur un plancher, frottements de vêtements.",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/steps-on-a-wooden-floor-1-s1515.html",
+  "pack": "BigSoundBank : « Steps on a Wooden Floor #1 » (#1515)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.3,
+   "niveau95_db": -24.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1515",
+   "morceau": [
+    3.0,
+    15.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_chaussons_carrelage_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas en chaussons sur du carrelage.",
+  "duree_s": 16.911,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html",
+  "pack": "BigSoundBank : « Steps (slipper on tiling) » (#0179)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -33.6,
+   "niveau95_db": -25.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0179",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_talons_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas en talons (9 pas).",
+  "duree_s": 5.136,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heels-s0166.html",
+  "pack": "BigSoundBank : « Heels #1 » (#0166)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.2,
+   "niveau95_db": -20.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0166",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_talons_02.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas en talons.",
+  "duree_s": 10.902,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heels-2-s2627.html",
+  "pack": "BigSoundBank : « Heels #2 » (#2627)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.6,
+   "niveau95_db": -22.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2627",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_rapides_beton_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas rapides en chaussures sur du béton.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fast-steps-on-concrete-s1318.html",
+  "pack": "BigSoundBank : « Fast Steps on Concrete » (#1318)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -34.6,
+   "niveau95_db": -26.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1318",
+   "morceau": [
+    2.0,
+    12.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/course_baskets_beton_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : quelqu’un qui court en baskets sur du béton.",
+  "duree_s": 9.997,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
+  "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -32.7,
+   "niveau95_db": -27.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0514",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_couloir_sol_plastique_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas qui crissent sur un sol plastique de couloir (école, bureau).",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/squeaky-steps-1-s3440.html",
+  "pack": "BigSoundBank : « Squeaky Steps #1 » (#3440)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -31.0,
+   "niveau95_db": -24.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3440",
+   "morceau": [
+    2.0,
+    14.0
+   ],
+   "conditions": "Indoor, Realistic, Zoom H4e"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/couloir_metro_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : couloir du métro parisien : pas qui résonnent, escalator.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/metro-corridor-paris-2-s0094.html",
+  "pack": "BigSoundBank : « Metro corridor (Paris) #2 » (#0094)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.1,
+   "niveau95_db": -16.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0094",
+   "morceau": [
+    0.0,
+    25.0
+   ],
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "ambiance/ville/ville_nuit_paris_01.wav",
+  "categorie": "ambiance/ville",
+  "tags": [
+   "ville",
+   "exterieur",
+   "circulation",
+   "boucle"
+  ],
+  "description": "Vraie ville : Paris à 1 h du matin depuis un balcon : circulation lointaine, voix au loin. Fond extérieur lointain.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/paris-by-night-s0680.html",
+  "pack": "BigSoundBank : « Paris by Night » (#0680)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.4,
+   "niveau95_db": -17.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0680",
+   "morceau": [
+    5.0,
+    35.0
+   ],
+   "conditions": "Outdoor, Realistic, Tascam DR-40"
+  }
+ },
+ {
+  "fichier": "ambiance/ville/ville_nuit_apres_pluie_01.wav",
+  "categorie": "ambiance/ville",
+  "tags": [
+   "ville",
+   "exterieur",
+   "circulation",
+   "boucle"
+  ],
+  "description": "Vraie ville : nuit après la pluie en hiver : rumeur de ville et route mouillée. Fond extérieur lointain.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/night-after-rain-s0621.html",
+  "pack": "BigSoundBank : « Night after rain » (#0621)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -18.8,
+   "niveau95_db": -15.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0621",
+   "morceau": [
+    5.0,
+    30.0
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/ville/ville_par_fenetre_01.wav",
+  "categorie": "ambiance/ville",
+  "tags": [
+   "ville",
+   "exterieur",
+   "circulation",
+   "boucle"
+  ],
+  "description": "Vraie ville : appartement parisien fenêtre ouverte sur un boulevard. Fond extérieur lointain.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/paris-apartment-open-window-s0081.html",
+  "pack": "BigSoundBank : « Paris Apartment. Open Window » (#0081)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -19.8,
+   "niveau95_db": -15.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0081",
+   "morceau": [
+    30.0,
+    60.0
+   ],
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "ambiance/ville/autoroute_lointaine_01.wav",
+  "categorie": "ambiance/ville",
+  "tags": [
+   "ville",
+   "exterieur",
+   "circulation",
+   "boucle"
+  ],
+  "description": "Vraie ville : autoroute à 50 m : passages de voitures et camions. Fond extérieur lointain.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/highway-s0122.html",
+  "pack": "BigSoundBank : « Highway » (#0122)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.9,
+   "niveau95_db": -12.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0122",
+   "morceau": [
+    10.0,
+    35.0
+   ],
+   "conditions": "Outdoor"
+  }
+ },
+ {
+  "fichier": "ambiance/ville/petite_rue_paris_01.wav",
+  "categorie": "ambiance/ville",
+  "tags": [
+   "ville",
+   "exterieur",
+   "circulation",
+   "boucle"
+  ],
+  "description": "Vraie ville : petite rue parisienne le jour. Fond extérieur lointain.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/little-parisian-street-s1713.html",
+  "pack": "BigSoundBank : « Little Parisian Street » (#1713)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -25.9,
+   "niveau95_db": -19.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1713",
+   "morceau": [
+    20.0,
+    45.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "ambiance/papier/papier_froisse_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : feuille de papier qu’on froisse en boule (≈1,8 s).",
+  "duree_s": 1.713,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.3,
+   "niveau95_db": -20.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/papier_froisse_02.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : papier froissé, plus doux et plus long (≈2,2 s).",
+  "duree_s": 1.981,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -29.0,
+   "niveau95_db": -25.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/page_tournee_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : page qu’on tourne vite : « frrt ».",
+  "duree_s": 0.551,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.1,
+   "niveau95_db": -14.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/page_tournee_02.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : page de livre qu’on tourne, avec froissement.",
+  "duree_s": 1.571,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.7,
+   "niveau95_db": -14.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/page_tournee_03.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : page qu’on tourne (claquement de papier).",
+  "duree_s": 0.689,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -31.0,
+   "niveau95_db": -20.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/page_tournee_04.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : page qu’on tourne.",
+  "duree_s": 0.429,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -30.1,
+   "niveau95_db": -25.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/page_tournee_05.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : page qu’on tourne.",
+  "duree_s": 0.208,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -28.3,
+   "niveau95_db": -23.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/livre_ouvert_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : livre qu’on ouvre.",
+  "duree_s": 0.151,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -23.7,
+   "niveau95_db": -19.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/livre_ferme_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : livre qu’on referme d’un coup : « clap ».",
+  "duree_s": 0.189,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.4,
+   "niveau95_db": -14.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/livre_pose_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : livre / liasse de papiers posé sur une table.",
+  "duree_s": 0.267,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/50-rpg-sound-effects",
+  "pack": "OpenGameArt : « 50 RPG sound effects (bruitages enregistrés) »",
+  "auteur": "Kenney (www.kenney.nl)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.1,
+   "niveau95_db": -12.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:50-rpg-sound-effects",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/feuilles_qui_volent_01.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : pages de carnet qu’on fait défiler vite : feuilles qui claquent et volent (≈9 s).",
+  "duree_s": 9.023,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -35.1,
+   "niveau95_db": -28.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/papier/feuilles_qui_volent_02.wav",
+  "categorie": "ambiance/papier",
+  "tags": [
+   "papier",
+   "foley",
+   "feuille"
+  ],
+  "description": "Vrai papier : pages de carnet qui défilent et claquent (≈8 s).",
+  "duree_s": 8.108,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -44.2,
+   "niveau95_db": -39.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/interieur/horloge_tic_tac_01.wav",
+  "categorie": "ambiance/interieur",
+  "tags": [
+   "horloge",
+   "tic_tac",
+   "attente",
+   "suspense",
+   "boucle"
+  ],
+  "description": "Vraie horloge qui fait tic-tac (4 s, boucle). Attente, suspense, silence gênant.",
+  "duree_s": 3.987,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -25.9,
+   "niveau95_db": -17.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/nuit/nuit_grillons_campagne_02.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie nuit à la campagne : grillons et insectes (30 s).",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -25.2,
+   "niveau95_db": -20.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": [
+    20.0,
+    50.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/vent/tempete_sirene_lointaine_01.wav",
+  "categorie": "ambiance/vent",
+  "tags": [
+   "tempete",
+   "sirene",
+   "alerte",
+   "pluie",
+   "vent",
+   "exterieur"
+  ],
+  "description": "Vrai enregistrement de tempête (inondations, Allemagne 2013) : pluie, vent et sirène d’alerte au loin (30 s). Ambiance d’alerte, ville menacée.",
+  "duree_s": 30.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/storm-siren",
+  "pack": "OpenGameArt : « Storm & Siren (enregistrement de terrain, inondations de juin 2013) »",
+  "auteur": "TinyWorlds",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.3,
+   "niveau95_db": -17.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:storm-siren",
+   "morceau": [
+    0.0,
+    30.0
+   ],
+   "conditions": null
+  }
+ }
+]

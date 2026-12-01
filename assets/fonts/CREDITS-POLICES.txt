@@ -4,7 +4,13 @@ Polices utilisées par le moteur (engine/ui.py) — toutes sous licence SIL Open
 Montserrat (ExtraBold, Black, Bold, SemiBold)
   Copyright 2011 The Montserrat Project Authors
   Source : https://github.com/JulietaUla/Montserrat (fonts/ttf/)          Licence : OFL.txt
-  Usage  : sous-titres « Nom: texte » (style de l'utilisateur), textes de dialogue
+  Usage  : interface, textes de dialogue
+
+Montserrat Medium (500) — Montserrat-Medium.ttf
+  Copyright 2011 The Montserrat Project Authors (même famille, même licence OFL.txt)
+  Source : paquet npm @fontsource/montserrat 5.0.19 (montserrat-latin-500-normal.woff, sous-ensemble latin),
+           converti en TTF avec fontTools ; vérifié : graisse 500, accents français, « » … ’ œ présents
+  Usage  : sous-titres « Nom: texte » (c'est la graisse de ses vidéos : analysis/ref_serveur.md §2)
 
 Anton (Regular)
   Copyright 2020 The Anton Project Authors

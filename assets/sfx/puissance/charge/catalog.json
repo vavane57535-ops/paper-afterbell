@@ -124,7 +124,7 @@
    "agressif"
   ],
   "description": "Disqueuse de 230 mm qui démarre : montée en régime aiguë et agressive.",
-  "duree_s": 2.6,
+  "duree_s": 2.468,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
   "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
@@ -143,7 +143,7 @@
    "agressif"
   ],
   "description": "Disqueuse de 230 mm qui démarre : montée en régime aiguë et agressive.",
-  "duree_s": 2.6,
+  "duree_s": 2.459,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
   "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
@@ -162,7 +162,7 @@
    "agressif"
   ],
   "description": "Disqueuse de 230 mm qui démarre : montée en régime aiguë et agressive.",
-  "duree_s": 2.6,
+  "duree_s": 2.485,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
   "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
@@ -234,7 +234,7 @@
    "vrombissement"
   ],
   "description": "Perceuse électrique qui monte en régime : vrombissement qui grimpe.",
-  "duree_s": 3.74,
+  "duree_s": 3.732,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/68-workshop-sounds",
   "pack": "68 Workshop Sounds",
@@ -270,7 +270,7 @@
    "vrombissement"
   ],
   "description": "Perceuse électrique qui monte en régime : vrombissement qui grimpe.",
-  "duree_s": 4.951,
+  "duree_s": 4.949,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/68-workshop-sounds",
   "pack": "68 Workshop Sounds",
@@ -310,30 +310,12 @@
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/hair-dryer-s2680.html",
   "pack": "BigSoundBank : « Hair-dryer » (#2680)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Pierre Sibanarco",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
  {
   "fichier": "puissance/charge/charge_longue_01.wav",
-  "categorie": "puissance/charge",
-  "tags": [
-   "charge",
-   "continu",
-   "moteur",
-   "accumulation"
-  ],
-  "description": "Compresseur électrique qui se charge : moteur qui force, régime qui évolue (accumulation).",
-  "duree_s": 10.0,
-  "intensite": "moyenne",
-  "source": "https://bigsoundbank.com/air-compressor-s1487.html",
-  "pack": "BigSoundBank : « Air compressor » (#1487)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "puissance/charge/charge_longue_02.wav",
   "categorie": "puissance/charge",
   "tags": [
    "charge",
@@ -384,7 +366,7 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/wind-turbine-5-s3226.html",
   "pack": "BigSoundBank : « Wind turbine #5 » (#3226)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -403,7 +385,7 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/wind-turbine-contact-1-s3224.html",
   "pack": "BigSoundBank : « Wind turbine, contact #1 » (#3224)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },
@@ -440,7 +422,7 @@
   "intensite": "faible",
   "source": "https://bigsoundbank.com/ventilation-5-s3598.html",
   "pack": "BigSoundBank : «  » (#3598)",
-  "auteur": "Joseph Sardin",
+  "auteur": "Joseph Sardin & Axeline T.",
   "licence": "CC0 1.0 (domaine public)",
   "enregistrement_reel": true
  },

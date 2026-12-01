@@ -1,0 +1,287 @@
+[
+ {
+  "fichier": "ambiance/pas/pas_homme_parquet_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : un homme qui marche sur un parquet (13 pas).",
+  "duree_s": 8.111,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/man-footsteps-on-the-wooden-floor-s0165.html",
+  "pack": "BigSoundBank : « Man Footsteps on the Wooden Floor » (#0165)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.8,
+   "niveau95_db": -20.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0165",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_chaussures_parquet_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas en chaussures sur un vieux parquet.",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/footsteps-shoe-on-parquet-s0376.html",
+  "pack": "BigSoundBank : « Footsteps, Shoe on Parquet » (#0376)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.2,
+   "niveau95_db": -15.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0376",
+   "morceau": [
+    2.0,
+    14.0
+   ],
+   "conditions": "Studio (1 Rode NT5)"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_parquet_02.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas en chaussures sur un plancher, frottements de vêtements.",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/steps-on-a-wooden-floor-1-s1515.html",
+  "pack": "BigSoundBank : « Steps on a Wooden Floor #1 » (#1515)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.3,
+   "niveau95_db": -24.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1515",
+   "morceau": [
+    3.0,
+    15.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_chaussons_carrelage_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas en chaussons sur du carrelage.",
+  "duree_s": 16.911,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html",
+  "pack": "BigSoundBank : « Steps (slipper on tiling) » (#0179)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -33.6,
+   "niveau95_db": -25.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0179",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_talons_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas en talons (9 pas).",
+  "duree_s": 5.136,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heels-s0166.html",
+  "pack": "BigSoundBank : « Heels #1 » (#0166)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.2,
+   "niveau95_db": -20.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0166",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_talons_02.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas en talons.",
+  "duree_s": 10.902,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/heels-2-s2627.html",
+  "pack": "BigSoundBank : « Heels #2 » (#2627)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.6,
+   "niveau95_db": -22.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2627",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_rapides_beton_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas rapides en chaussures sur du béton.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fast-steps-on-concrete-s1318.html",
+  "pack": "BigSoundBank : « Fast Steps on Concrete » (#1318)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -34.6,
+   "niveau95_db": -26.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1318",
+   "morceau": [
+    2.0,
+    12.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/course_baskets_beton_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : quelqu’un qui court en baskets sur du béton.",
+  "duree_s": 9.997,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
+  "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -32.7,
+   "niveau95_db": -27.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0514",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/pas_couloir_sol_plastique_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : pas qui crissent sur un sol plastique de couloir (école, bureau).",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/squeaky-steps-1-s3440.html",
+  "pack": "BigSoundBank : « Squeaky Steps #1 » (#3440)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -31.0,
+   "niveau95_db": -24.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3440",
+   "morceau": [
+    2.0,
+    14.0
+   ],
+   "conditions": "Indoor, Realistic, Zoom H4e"
+  }
+ },
+ {
+  "fichier": "ambiance/pas/couloir_metro_01.wav",
+  "categorie": "ambiance/pas",
+  "tags": [
+   "pas",
+   "couloir",
+   "marche",
+   "foley"
+  ],
+  "description": "Vrais pas : couloir du métro parisien : pas qui résonnent, escalator.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/metro-corridor-paris-2-s0094.html",
+  "pack": "BigSoundBank : « Metro corridor (Paris) #2 » (#0094)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -22.1,
+   "niveau95_db": -16.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0094",
+   "morceau": [
+    0.0,
+    25.0
+   ],
+   "conditions": "Indoor"
+  }
+ }
+]

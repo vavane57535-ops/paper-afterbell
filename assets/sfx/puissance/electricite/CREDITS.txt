@@ -1,12 +1,11 @@
 CRÉDITS — bruitages puissance/electricite
 
-Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
-téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
-Aucun son n’a été synthétisé.
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements, voir « note »
+dans catalog.json), téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) /
+fondus 5-10 ms. Aucun son n’a été synthétisé. Licences : CC0, CC-BY 3.0/4.0, Soundimage (attribution).
 
-Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
-InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
-BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+Mention à afficher au générique :
+« Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; BMacZero (OpenGameArt.org, CC0) »
 
 - Electricity Sound Effects
   auteur : BMacZero (Brian MacIntosh)
@@ -86,6 +85,12 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   source : https://bigsoundbank.com/electric-transformer-1-s0064.html
   fichiers : bourdonnement_ht_01.wav
 
+- BigSoundBank : « Electric transformer #3 » (#0467)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/tansfo-electrique-s0467.html
+  fichiers : bourdonnement_ht_04.wav
+
 - BigSoundBank : « Electric transformer #4 » (#2437)
   auteur : Joseph Sardin
   licence : CC0 1.0 (domaine public)
@@ -121,18 +126,6 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   licence : CC0 1.0 (domaine public)
   source : https://bigsoundbank.com/long-welding-2-s0951.html
   fichiers : arc_continu_02.wav
-
-- BigSoundBank : « Neon or transformer #1 » (#2118)
-  auteur : Joseph Sardin
-  licence : CC0 1.0 (domaine public)
-  source : https://bigsoundbank.com/neon-or-transformer-1-s2118.html
-  fichiers : bourdonnement_neon_01.wav
-
-- BigSoundBank : « Neon or transformer #2 » (#2119)
-  auteur : Joseph Sardin
-  licence : CC0 1.0 (domaine public)
-  source : https://bigsoundbank.com/neon-or-transformer-2-s2119.html
-  fichiers : bourdonnement_neon_02.wav
 
 - BigSoundBank : « Short welds » (#0952)
   auteur : Joseph Sardin

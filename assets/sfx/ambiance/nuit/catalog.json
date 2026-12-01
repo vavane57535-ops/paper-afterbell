@@ -1,0 +1,185 @@
+[
+ {
+  "fichier": "ambiance/nuit/nuit_grillons_campagne_01.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie ambiance de nuit : nuit dans un pré : grillons des champs, quelques grenouilles.",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/campaign-at-night-4-s1880.html",
+  "pack": "BigSoundBank : « Campaign at Night #4 » (#1880)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -23.8,
+   "niveau95_db": -19.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1880",
+   "morceau": [
+    30.0,
+    60.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "ambiance/nuit/nuit_insectes_01.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie ambiance de nuit : campagne la nuit : insectes, route lointaine, pas de vent.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/campaign-at-night-1-s0110.html",
+  "pack": "BigSoundBank : « Campaign at night #1 » (#0110)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -20.4,
+   "niveau95_db": -17.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0110",
+   "morceau": [
+    5.0,
+    30.0
+   ],
+   "conditions": "Outdoor"
+  }
+ },
+ {
+  "fichier": "ambiance/nuit/nuit_insectes_vent_01.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie ambiance de nuit : campagne à 1 h du matin : insectes nocturnes, vent dans une haie.",
+  "duree_s": 25.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/campaign-at-night-3-s1469.html",
+  "pack": "BigSoundBank : « Campaign at night #3 » (#1469)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -24.8,
+   "niveau95_db": -23.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1469",
+   "morceau": [
+    20.0,
+    45.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "ambiance/nuit/grillon_seul_01.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie ambiance de nuit : un grillon des champs tout proche.",
+  "duree_s": 36.779,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/field-cricket-s1020.html",
+  "pack": "BigSoundBank : « Field cricket » (#1020)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.4,
+   "niveau95_db": -10.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1020",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/nuit/grillons_01.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie ambiance de nuit : grillons enregistrés au Zoom H4N, seulement les insectes.",
+  "duree_s": 18.5,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/crickets",
+  "pack": "OpenGameArt : « Crickets »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.8,
+   "niveau95_db": -15.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:crickets",
+   "morceau": [
+    0.0,
+    20.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/nuit/nuit_grillons_campagne_02.wav",
+  "categorie": "ambiance/nuit",
+  "tags": [
+   "nuit",
+   "grillons",
+   "insectes",
+   "calme",
+   "boucle"
+  ],
+  "description": "Vraie nuit à la campagne : grillons et insectes (30 s).",
+  "duree_s": 30.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »",
+  "auteur": "OwlishMedia",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -25.2,
+   "niveau95_db": -20.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:sound-effects-pack",
+   "morceau": [
+    20.0,
+    50.0
+   ],
+   "conditions": null
+  }
+ }
+]

@@ -1,0 +1,811 @@
+[
+ {
+  "fichier": "tech/glitch/interference_gsm_01.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "interference",
+   "gsm",
+   "piratage",
+   "numerique",
+   "donnees_corrompues"
+  ],
+  "description": "Vraie interférence de téléphone portable dans un ampli (« titititit-brrr » numérique). Piratage, données corrompues, signal brouillé.",
+  "duree_s": 7.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/interference-with-a-mobile-phone-2-s0774.html",
+  "pack": "BigSoundBank : « Interference with a mobile phone #2 » (#0774)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.3,
+   "niveau95_db": -13.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0774",
+   "morceau": [
+    0.0,
+    7.0
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/glitch/interference_gsm_02.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "interference",
+   "gsm",
+   "piratage",
+   "numerique",
+   "donnees_corrompues"
+  ],
+  "description": "Vraie interférence de téléphone portable dans un ampli (« titititit-brrr » numérique). Piratage, données corrompues, signal brouillé.",
+  "duree_s": 6.119,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/interference-with-a-mobile-phone-2-s0774.html",
+  "pack": "BigSoundBank : « Interference with a mobile phone #2 » (#0774)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.9,
+   "niveau95_db": -13.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0774",
+   "morceau": [
+    7.0,
+    14.0
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/glitch/interference_gsm_03.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "interference",
+   "gsm",
+   "piratage",
+   "numerique",
+   "donnees_corrompues"
+  ],
+  "description": "Vraie interférence de téléphone portable dans un ampli (« titititit-brrr » numérique). Piratage, données corrompues, signal brouillé.",
+  "duree_s": 8.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/interference-with-a-mobile-phone-s0484.html",
+  "pack": "BigSoundBank : « Interference with a mobile phone » (#0484)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.1,
+   "niveau95_db": -11.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0484",
+   "morceau": [
+    0.0,
+    8.0
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/glitch/interference_gsm_04.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "interference",
+   "gsm",
+   "piratage",
+   "numerique",
+   "donnees_corrompues"
+  ],
+  "description": "Vraie interférence de téléphone portable dans un ampli (« titititit-brrr » numérique). Piratage, données corrompues, signal brouillé.",
+  "duree_s": 7.961,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/interference-with-a-mobile-phone-s0484.html",
+  "pack": "BigSoundBank : « Interference with a mobile phone » (#0484)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.3,
+   "niveau95_db": -12.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0484",
+   "morceau": [
+    8.0,
+    16.0
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/glitch/interference_hf_01.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "interference",
+   "radio",
+   "coupure",
+   "bug",
+   "neige_tele_substitut"
+  ],
+  "description": "Interférence entre deux systèmes audio sans fil (HF) : craquements, souffle et coupures. Écran qui bug, transmission piratée.",
+  "duree_s": 6.571,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/radio-interference-1-s2510.html",
+  "pack": "BigSoundBank : « Radio interference #1 » (#2510)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.3,
+   "niveau95_db": -17.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2510",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/glitch/interference_hf_02.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "interference",
+   "radio",
+   "coupure",
+   "bug",
+   "neige_tele_substitut"
+  ],
+  "description": "Interférence entre deux systèmes audio sans fil (HF) : craquements, souffle et coupures. Écran qui bug, transmission piratée.",
+  "duree_s": 1.195,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/radio-interference-2-s2511.html",
+  "pack": "BigSoundBank : « Radio interference #2 » (#2511)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.2,
+   "niveau95_db": -17.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2511",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/glitch/interference_hf_03.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "interference",
+   "radio",
+   "coupure",
+   "bug",
+   "neige_tele_substitut"
+  ],
+  "description": "Interférence entre deux systèmes audio sans fil (HF) : craquements, souffle et coupures. Écran qui bug, transmission piratée.",
+  "duree_s": 8.704,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/radio-interference-3-s2512.html",
+  "pack": "BigSoundBank : « Radio interference #3 » (#2512)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.4,
+   "niveau95_db": -22.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2512",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/glitch/interference_hf_04.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "interference",
+   "radio",
+   "coupure",
+   "bug",
+   "neige_tele_substitut"
+  ],
+  "description": "Interférence entre deux systèmes audio sans fil (HF) : craquements, souffle et coupures. Écran qui bug, transmission piratée.",
+  "duree_s": 3.499,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/radio-interference-4-s2513.html",
+  "pack": "BigSoundBank : « Radio interference #4 » (#2513)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.4,
+   "niveau95_db": -17.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2513",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/glitch/interference_hf_05.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "interference",
+   "radio",
+   "coupure",
+   "bug",
+   "neige_tele_substitut"
+  ],
+  "description": "Interférence entre deux systèmes audio sans fil (HF) : craquements, souffle et coupures. Écran qui bug, transmission piratée.",
+  "duree_s": 1.621,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/radio-interference-5-s2514.html",
+  "pack": "BigSoundBank : « Radio interference #5 » (#2514)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.7,
+   "niveau95_db": -15.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2514",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/glitch/interference_hf_06.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "interference",
+   "radio",
+   "coupure",
+   "bug",
+   "neige_tele_substitut"
+  ],
+  "description": "Interférence entre deux systèmes audio sans fil (HF) : craquements, souffle et coupures. Écran qui bug, transmission piratée.",
+  "duree_s": 1.963,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/radio-interference-6-s2515.html",
+  "pack": "BigSoundBank : « Radio interference #6 » (#2515)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.8,
+   "niveau95_db": -16.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2515",
+   "morceau": null,
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/glitch/champ_electromagnetique_01.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "electromagnetique",
+   "numerique",
+   "piratage",
+   "donnees",
+   "bourdonnement"
+  ],
+  "description": "Champ électromagnétique d’appareils électroniques capté avec une sonde EM : bourdonnements, bips et grésillements numériques bizarres. Données qui transitent, piratage, IA qui calcule.",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/em-fields-pack-1",
+  "pack": "OpenGameArt : « EM fields pack 1 »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.4,
+   "niveau95_db": -12.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:em-fields-pack-1",
+   "morceau": [
+    0.0,
+    12.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/glitch/champ_electromagnetique_02.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "electromagnetique",
+   "numerique",
+   "piratage",
+   "donnees",
+   "bourdonnement"
+  ],
+  "description": "Champ électromagnétique d’appareils électroniques capté avec une sonde EM : bourdonnements, bips et grésillements numériques bizarres. Données qui transitent, piratage, IA qui calcule.",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/em-fields-pack-1",
+  "pack": "OpenGameArt : « EM fields pack 1 »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -23.9,
+   "niveau95_db": -15.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:em-fields-pack-1",
+   "morceau": [
+    0.0,
+    12.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/glitch/champ_electromagnetique_03.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "electromagnetique",
+   "numerique",
+   "piratage",
+   "donnees",
+   "bourdonnement"
+  ],
+  "description": "Champ électromagnétique d’appareils électroniques capté avec une sonde EM : bourdonnements, bips et grésillements numériques bizarres. Données qui transitent, piratage, IA qui calcule.",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/em-fields-pack-1",
+  "pack": "OpenGameArt : « EM fields pack 1 »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -26.0,
+   "niveau95_db": -18.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:em-fields-pack-1",
+   "morceau": [
+    0.0,
+    12.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/glitch/champ_electromagnetique_04.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "electromagnetique",
+   "numerique",
+   "piratage",
+   "donnees",
+   "bourdonnement"
+  ],
+  "description": "Champ électromagnétique d’appareils électroniques capté avec une sonde EM : bourdonnements, bips et grésillements numériques bizarres. Données qui transitent, piratage, IA qui calcule.",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/em-fields-pack-1",
+  "pack": "OpenGameArt : « EM fields pack 1 »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.8,
+   "niveau95_db": -16.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:em-fields-pack-1",
+   "morceau": [
+    0.0,
+    12.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/glitch/champ_electromagnetique_05.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "electromagnetique",
+   "numerique",
+   "piratage",
+   "donnees",
+   "bourdonnement"
+  ],
+  "description": "Champ électromagnétique d’appareils électroniques capté avec une sonde EM : bourdonnements, bips et grésillements numériques bizarres. Données qui transitent, piratage, IA qui calcule.",
+  "duree_s": 11.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/em-fields-pack-1",
+  "pack": "OpenGameArt : « EM fields pack 1 »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.3,
+   "niveau95_db": -19.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:em-fields-pack-1",
+   "morceau": [
+    1.0,
+    12.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/glitch/champ_electromagnetique_06.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "electromagnetique",
+   "numerique",
+   "piratage",
+   "donnees",
+   "bourdonnement"
+  ],
+  "description": "Champ électromagnétique d’appareils électroniques capté avec une sonde EM : bourdonnements, bips et grésillements numériques bizarres. Données qui transitent, piratage, IA qui calcule.",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/em-fields-pack-1",
+  "pack": "OpenGameArt : « EM fields pack 1 »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.7,
+   "niveau95_db": -25.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:em-fields-pack-1",
+   "morceau": [
+    0.0,
+    12.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/glitch/champ_electromagnetique_07.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "electromagnetique",
+   "numerique",
+   "piratage",
+   "donnees",
+   "bourdonnement"
+  ],
+  "description": "Champ électromagnétique d’appareils électroniques capté avec une sonde EM : bourdonnements, bips et grésillements numériques bizarres. Données qui transitent, piratage, IA qui calcule.",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/em-fields-pack-1",
+  "pack": "OpenGameArt : « EM fields pack 1 »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.1,
+   "niveau95_db": -14.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:em-fields-pack-1",
+   "morceau": [
+    3.0,
+    15.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/glitch/ampoule_clignote_01.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "electrique",
+   "ampoule",
+   "clignote",
+   "coupure"
+  ],
+  "description": "Ampoule à filament défectueuse qui clignote : petit grésillement électrique. Lumière qui saute, coupure, bug.",
+  "duree_s": 0.271,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/flashing-light-bulb-1-s2143.html",
+  "pack": "BigSoundBank : « Flashing light bulb #1 » (#2143)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.2,
+   "niveau95_db": -15.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2143",
+   "morceau": null,
+   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/glitch/ampoule_clignote_02.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "electrique",
+   "ampoule",
+   "clignote",
+   "coupure"
+  ],
+  "description": "Ampoule à filament défectueuse qui clignote : petit grésillement électrique. Lumière qui saute, coupure, bug.",
+  "duree_s": 0.552,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/flashing-light-bulb-2-s2144.html",
+  "pack": "BigSoundBank : « Flashing light bulb #2 » (#2144)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.1,
+   "niveau95_db": -15.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2144",
+   "morceau": null,
+   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/glitch/ampoule_clignote_03.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "electrique",
+   "ampoule",
+   "clignote",
+   "coupure"
+  ],
+  "description": "Ampoule à filament défectueuse qui clignote : petit grésillement électrique. Lumière qui saute, coupure, bug.",
+  "duree_s": 0.403,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/flashing-light-bulb-3-s2145.html",
+  "pack": "BigSoundBank : « Flashing light bulb #3 » (#2145)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.7,
+   "niveau95_db": -15.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2145",
+   "morceau": null,
+   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/glitch/ampoule_clignote_04.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "glitch",
+   "electrique",
+   "ampoule",
+   "clignote",
+   "coupure"
+  ],
+  "description": "Ampoule à filament défectueuse qui clignote : petit grésillement électrique. Lumière qui saute, coupure, bug.",
+  "duree_s": 1.133,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/flashing-light-bulb-4-s2146.html",
+  "pack": "BigSoundBank : « Flashing Light Bulb #4 » (#2146)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -23.8,
+   "niveau95_db": -15.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2146",
+   "morceau": null,
+   "conditions": "Studio, Idealized, SoundDevices MixPre-3 + Neumann KM184"
+  }
+ },
+ {
+  "fichier": "tech/glitch/modem_connexion_01.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "modem",
+   "connexion",
+   "piratage",
+   "donnees",
+   "internet",
+   "hacker"
+  ],
+  "description": "Vrai modem 56k qui se connecte : tonalités, sifflements et chuintements de négociation (≈18 s). Piratage, connexion au serveur.",
+  "duree_s": 17.297,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/internet-connection-2-s0158.html",
+  "pack": "BigSoundBank : « Internet Connection #2 » (#0158)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.4,
+   "niveau95_db": -14.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0158",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/glitch/modem_connexion_02.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "modem",
+   "connexion",
+   "piratage",
+   "donnees",
+   "internet",
+   "hacker"
+  ],
+  "description": "Vrai modem 56k, autre connexion : tonalités et crissements numériques (16 s).",
+  "duree_s": 16.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/internet-connection-1-s0156.html",
+  "pack": "BigSoundBank : « Internet connection #1 » (#0156)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.5,
+   "niveau95_db": -14.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0156",
+   "morceau": [
+    0.0,
+    16.0
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/glitch/larsen_megaphone_01.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "larsen",
+   "sifflement",
+   "megaphone",
+   "strident",
+   "piratage"
+  ],
+  "description": "Larsen dans un mégaphone électrique : sifflement strident qui part tout seul. Prise de contrôle des haut-parleurs, signal qui sature.",
+  "duree_s": 0.328,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/megaphone-larsen-1-s3139.html",
+  "pack": "BigSoundBank : « Megaphone, larsen #1 » (#3139)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -10.1,
+   "niveau95_db": -4.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3139",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/glitch/larsen_megaphone_02.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "larsen",
+   "sifflement",
+   "megaphone",
+   "strident",
+   "piratage"
+  ],
+  "description": "Larsen dans un mégaphone électrique : sifflement strident qui part tout seul. Prise de contrôle des haut-parleurs, signal qui sature.",
+  "duree_s": 2.094,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/megaphone-larsen-2-s3140.html",
+  "pack": "BigSoundBank : « Megaphone, larsen #2 » (#3140)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -8.1,
+   "niveau95_db": -4.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3140",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/glitch/larsen_aigu_01.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "larsen",
+   "sifflement",
+   "strident",
+   "aigu"
+  ],
+  "description": "Larsen (accrochage micro / haut-parleur) aigu : sifflement électroacoustique strident.",
+  "duree_s": 1.178,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/2-6-khz-feedback-s3579.html",
+  "pack": "BigSoundBank : « 2.6 kHz feedback » (#3579)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.4,
+   "niveau95_db": -5.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3579",
+   "morceau": null,
+   "conditions": "Studio, Realistic, Zoom H4e"
+  }
+ },
+ {
+  "fichier": "tech/glitch/larsen_aigu_02.wav",
+  "categorie": "tech/glitch",
+  "tags": [
+   "larsen",
+   "sifflement",
+   "strident",
+   "aigu"
+  ],
+  "description": "Larsen (accrochage micro / haut-parleur) aigu : sifflement électroacoustique strident.",
+  "duree_s": 1.591,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/3-feedback-peaks-between-2-3-and-7-khz-s3586.html",
+  "pack": "BigSoundBank : « 3 feedback peaks between 2.3 and 7 kHz » (#3586)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -13.2,
+   "niveau95_db": -7.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:3586",
+   "morceau": null,
+   "conditions": "Studio, Realistic, Zoom H4e"
+  }
+ }
+]

@@ -1,0 +1,107 @@
+[
+ {
+  "fichier": "ambiance/rires/rires_enfants_01.wav",
+  "categorie": "ambiance/rires",
+  "tags": [
+   "rires",
+   "enfants",
+   "joie"
+  ],
+  "description": "Deux jeunes enfants qui rient aux éclats (vrai enregistrement).",
+  "duree_s": 4.864,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/laughter-of-children-s1660.html",
+  "pack": "BigSoundBank : « Laughter of Children » (#1660)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.9,
+   "niveau95_db": -12.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1660",
+   "morceau": null,
+   "conditions": "Indoor, Idealized, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/rires/gloussements_groupe_01.wav",
+  "categorie": "ambiance/rires",
+  "tags": [
+   "rires",
+   "groupe",
+   "gloussements",
+   "moquerie"
+  ],
+  "description": "Gloussements de groupe (comédienne de doublage, prises superposées) : petits rires moqueurs.",
+  "duree_s": 5.48,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/group-giggling",
+  "pack": "OpenGameArt : « Group giggling »",
+  "auteur": "AuraVoice (Nocturnal_Vanguard)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.5,
+   "niveau95_db": -12.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:group-giggling",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "ambiance/rires/rire_enfant_chatouilles_01.wav",
+  "categorie": "ambiance/rires",
+  "tags": [
+   "rires",
+   "enfant",
+   "chatouilles"
+  ],
+  "description": "Petit garçon de 2-3 ans qui rit en se faisant chatouiller (vrai enregistrement).",
+  "duree_s": 4.181,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/boy-2-3-years-old-tickling-1-s1418.html",
+  "pack": "BigSoundBank : « Boy 2-3 years old, tickling #1 » (#1418)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.5,
+   "niveau95_db": -13.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1418",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "ambiance/rires/rire_enfant_chatouilles_02.wav",
+  "categorie": "ambiance/rires",
+  "tags": [
+   "rires",
+   "enfant",
+   "chatouilles"
+  ],
+  "description": "Petit garçon de 2-3 ans qui rit en se faisant chatouiller (vrai enregistrement).",
+  "duree_s": 4.096,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/boy-2-3-years-old-tickling-4-s1421.html",
+  "pack": "BigSoundBank : « Boy 2-3 years old, tickling #4 » (#1421)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.7,
+   "niveau95_db": -8.8,
+   "paliers_ecretage_source": 2,
+   "cle_source": "bsb:1421",
+   "morceau": null,
+   "conditions": "Indoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ }
+]

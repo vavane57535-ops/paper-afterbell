@@ -78,6 +78,12 @@ OGA = {
     'middle-mouse-click': ('Middle mouse click', '1j01 (Isaiah Odhner)', 'CC0', True),
     'modern-ringtone-chirptone': ('Modern ringtone (chirptone)', 'Zane Little Music', 'CC0', True),
     'click': ('Click', 'qubodup (Iwan Gabovitch), d’après pdsounds.org', 'CC0', True),
+    'sound-effects-pack': ('Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements)', 'OwlishMedia', 'CC0', True),
+    '50-rpg-sound-effects': ('50 RPG sound effects (bruitages enregistrés)', 'Kenney (www.kenney.nl)', 'CC0', True),
+    'storm-siren': ('Storm & Siren (enregistrement de terrain, inondations de juin 2013)', 'TinyWorlds', 'CC0', True),
+    'space-ship-engine-sounds': ('Space Ship engine sounds (bourdonnement de micro-ondes enregistré, ralenti)', 'Reemax', 'CC-BY 4.0', True),
+    'underwater-or-space-engine-rumble': ('underwater or space engine rumble (enregistrement de mer filtré)', 'gmason', 'CC0', True),
+    'jet-engine-takeoff': ('Jet Engine Takeoff', 'dklon', 'CC-BY 3.0', True),
 }
 SI = {'pack': 'Soundimage.org — SFX Household', 'auteur': 'Eric Matyas (www.soundimage.org)',
       'licence': 'Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)',
@@ -375,8 +381,6 @@ for f, n, d in [('robotstep1.wav', '01', 'gros pas lourd avec grondement'), ('ro
       ['pas', 'robot', 'lourd', 'metallix', 'gros_robot'], int='forte')
 A(T + 'pas_robot/robot_ecrase_sol_01.wav', 'oga:robotic-mechanic-step-sounds/x/robotic/robotstomp.wav',
   'Gros robot qui écrase le sol (stomp) : impact lourd + mécanique qui grince (≈1,6 s).', ['pas', 'robot', 'stomp', 'atterrissage', 'lourd'], int='forte')
-A(T + 'pas_robot/robot_stomp_grave_01.wav', 'oga:mech-stomp-step-sound/stomp.flac',
-  'Pas de « mech » : impact grave et distordu (enregistrement retravaillé). Pas très lourd, sourd.', ['pas', 'robot', 'stomp', 'grave'], int='forte')
 
 # --- propulseurs / réacteurs (vrais souffles de gaz et d'air)
 A(T + 'propulseurs/chalumeau_allumage_01.wav', bsb('0930'), 'Chalumeau à gaz : clic d’allumage piézo puis « fwoosh » de flamme qui s’établit. Démarrage de propulseur.',
@@ -624,17 +628,13 @@ A(T + 'alarmes/sirene_alerte_test_01.wav', bsb('3258'), 'Sirène d’alerte nati
   ['sirene', 'alerte', 'exterieur', 'modulee'], int='forte', seg=(0.0, 25.0), mode='amb')
 A(T + 'alarmes/sirene_fin_alerte_01.wav', bsb('3260'), 'Sirène de fin d’alerte : son continu (20 s).', ['sirene', 'fin_alerte', 'continu'], int='forte', seg=(0.0, 20.0), mode='amb')
 A(T + 'alarmes/sirene_gendarmerie_01.wav', bsb('0886'), 'Sirène deux tons de gendarmerie enregistrée dehors (≈20 s).', ['sirene', 'police', 'gendarmerie', 'deux_tons'], int='forte', mode='amb')
-A(T + 'alarmes/sirene_ambulance_3tons_01.wav', bsb('1463'), 'Klaxon trois tons d’ambulance française, sans moteur (≈20 s).', ['sirene', 'ambulance', 'trois_tons'], int='forte', mode='amb')
-A(T + 'alarmes/sirene_2tons_01.wav', bsb('1464'), 'Sirène deux tons (pin-pon), sans moteur (≈9 s).', ['sirene', 'pin_pon', 'deux_tons'], int='forte', mode='amb')
-A(T + 'alarmes/sirene_ambulance_moteur_01.wav', bsb('1465'), 'Klaxon trois tons d’ambulance avec moteur qui tourne (≈20 s).', ['sirene', 'ambulance', 'moteur'], int='forte', mode='amb')
 A(T + 'alarmes/sirene_pompiers_01.wav', bsb('2731'), 'Sirène d’un gros camion de la Sécurité civile (20 s).', ['sirene', 'pompiers', 'camion'], int='forte', seg=(40.0, 60.0), mode='amb')
 A(T + 'alarmes/sonnerie_passage_a_niveau_01.wav', bsb('0899'), 'Sonnerie mécanique de passage à niveau (≈3 s).', ['alarme', 'sonnerie', 'mecanique', 'passage_a_niveau'], int='forte')
 A(T + 'alarmes/sonnerie_passage_a_niveau_02.wav', bsb('1064'), 'Sonnerie mécanique de passage à niveau + barrière qui se ferme (≈16 s).', ['alarme', 'sonnerie', 'mecanique', 'barriere'], int='forte', mode='amb')
 
 # --- notifications courtes (instruments et objets réels ; PAS le son de Discord)
 for nom, src, d, kw in [
-        ('ding_metallophone_01', bsb('1398'), 'note de métallophone (sol) qui résonne : « ding » d’idée de dessin animé', {}),
-        ('ding_metallophone_02', bsb('1399'), 'note de métallophone (sol), autre frappe', {}),
+        ('ding_metallophone_01', bsb('1399'), 'note de métallophone (sol) qui résonne : « ding » d’idée de dessin animé', {}),
         ('jingle_metallophone_01', bsb('3067'), 'trois notes de métallophone (do-sol-mi) : petit jingle', {}),
         ('clochette_comptoir_01', bsb('0479'), 'sonnette de comptoir d’hôtel en métal : « ding ! » clair', {}),
         ('clochette_comptoir_02', bsb('2530'), 'sonnette de comptoir : « ding ! »', {}),
@@ -702,6 +702,29 @@ for k, sid in enumerate(['3061', '3062', '3063']):
 A(T + 'machines/moteur_carte_graphique_01.wav', 'oga:toy-car-motor-loop/toy_car_motor_engine_loop_sound.flac',
   'Ventilateur de carte graphique et disque dur enregistrés et mis en boucle : ronflement électrique serré (1,7 s). PC qui force, machine qui tourne.',
   ['machine', 'ventilateur', 'ordinateur', 'boucle'], int='moyenne', mode='amb')
+
+# --- ajouts (2e passage) : réacteurs graves, débranchement, souris
+A(T + 'propulseurs/reacteur_decollage_01.wav', 'oga:jet-engine-takeoff/engine_takeoff.wav',
+  'Réacteur d’avion qui décolle (≈3,6 s) : rugissement qui enfle avec le « flanger » naturel du passage (effet Doppler). Gros propulseur qui part, fusée.',
+  ['propulseur', 'reacteur', 'decollage', 'puissant', 'fusee', 'passage'], int='forte', mode='amb')
+for k, f in enumerate(['engine1_0.wav', 'engine2.wav', 'engine3.wav']):
+    A(T + 'propulseurs/reacteur_vaisseau_grave_%02d.wav' % (k + 1), 'oga:space-ship-engine-sounds/' + f,
+      'Ronflement très grave de moteur de vaisseau (bourdonnement de four à micro-ondes enregistré, ralenti et grossi) : propulseur au ralenti, vaisseau / base de Metallix.',
+      ['propulseur', 'reacteur', 'vaisseau', 'grave', 'continu', 'boucle'], int='moyenne', mode='amb')
+A(T + 'propulseurs/grondement_grave_continu_01.wav', 'oga:underwater-or-space-engine-rumble/underwater_engine.mp3',
+  'Grondement grave continu (mer agitée enregistrée, filtrée dans le grave) : moteur énorme au loin, salle des machines, sous-marin (20 s).',
+  ['grondement', 'grave', 'moteur', 'continu', 'boucle', 'machine'], int='faible', seg=(10.0, 30.0), mode='amb')
+A(T + 'propulseurs/grondement_grave_continu_02.wav', 'oga:underwater-or-space-engine-rumble/deep_rumble.ogg',
+  'Grondement très grave (mer enregistrée, filtrée à 100 Hz) : sous-couche de tension, réacteur lointain (20 s).',
+  ['grondement', 'grave', 'continu', 'boucle', 'tension'], int='faible', seg=(30.0, 50.0), mode='amb')
+OW = 'oga:sound-effects-pack/x_Owlish Media Sound Effects/'
+A(T + 'machines/debranchement_prise_01.wav', OW + 'Technology/plugpull.wav', 'Prise électrique qu’on arrache du mur : petit « clac » plastique. Ordinateur / robot débranché.',
+  ['prise', 'debranchement', 'coupure_courant', 'clic', 'ordinateur'], int='faible')
+for k, ev in enumerate([0, 2, 4]):
+    A(T + 'machines/debranchement_prise_%02d.wav' % (k + 2), OW + 'Technology/plugpull2.wav', 'Prise qu’on débranche / rebranche : « clac » plastique sec.',
+      ['prise', 'debranchement', 'branchement', 'clic'], int='faible', ev=(ev, 0.15))
+A(T + 'clavier/souris_clics_molette_01.wav', OW + 'Technology/mouse-clicks-scrolls.wav', 'Vraie souris : clics et molette qui défile (≈16 s). Quelqu’un navigue sur l’ordinateur / sur Discord.',
+  ['souris', 'clic', 'molette', 'ordinateur', 'navigation'], int='faible', mode='amb')
 
 # ============================================== AMBIANCE ========================================================
 M = 'ambiance/'
@@ -826,6 +849,30 @@ for nom, sid, s, d in [('ville_nuit_paris_01', '0680', (5, 35), 'Paris à 1 h du
                        ('petite_rue_paris_01', '1713', (20, 45), 'petite rue parisienne le jour')]:
     A(M + 'ville/%s.wav' % nom, bsb(sid), 'Vraie ville : %s. Fond extérieur lointain.' % d, ['ville', 'exterieur', 'circulation', 'boucle'], int='faible', seg=s, mode='amb')
 
+# --- papier (froissé, pages, feuilles)
+KE = 'oga:50-rpg-sound-effects/x_RPGsounds_Kenney/OGG/'
+for nom, src, d, kw in [
+        ('papier_froisse_01', OW + 'Paper/crumples1.wav', 'feuille de papier qu’on froisse en boule (≈1,8 s)', {}),
+        ('papier_froisse_02', OW + 'Paper/crumples2.wav', 'papier froissé, plus doux et plus long (≈2,2 s)', {}),
+        ('page_tournee_01', OW + 'Paper/pageturn1.wav', 'page qu’on tourne vite : « frrt »', {}),
+        ('page_tournee_02', OW + 'Paper/pageturn2.wav', 'page de livre qu’on tourne, avec froissement', {}),
+        ('page_tournee_03', KE + 'bookFlip1.ogg', 'page qu’on tourne (claquement de papier)', {}),
+        ('page_tournee_04', KE + 'bookFlip2.ogg', 'page qu’on tourne', {}),
+        ('page_tournee_05', KE + 'bookFlip3.ogg', 'page qu’on tourne', {}),
+        ('livre_ouvert_01', KE + 'bookOpen.ogg', 'livre qu’on ouvre', {}),
+        ('livre_ferme_01', KE + 'bookClose.ogg', 'livre qu’on referme d’un coup : « clap »', {}),
+        ('livre_pose_01', KE + 'bookPlace1.ogg', 'livre / liasse de papiers posé sur une table', {}),
+        ('feuilles_qui_volent_01', OW + 'Paper/paper-sketchbook-page-flips-1.wav', 'pages de carnet qu’on fait défiler vite : feuilles qui claquent et volent (≈9 s)', dict(mode='amb')),
+        ('feuilles_qui_volent_02', OW + 'Paper/paper-sketchbook-page-flips-2.wav', 'pages de carnet qui défilent et claquent (≈8 s)', dict(mode='amb'))]:
+    A(M + 'papier/%s.wav' % nom, src, 'Vrai papier : %s.' % d, ['papier', 'foley', 'feuille'], int='faible', **kw)
+# --- divers : horloge, nuit, tempête avec sirène
+A(M + 'interieur/horloge_tic_tac_01.wav', OW + 'Ambience/loopable-ticking-clock.wav', 'Vraie horloge qui fait tic-tac (4 s, boucle). Attente, suspense, silence gênant.',
+  ['horloge', 'tic_tac', 'attente', 'suspense', 'boucle'], int='faible', mode='amb')
+A(M + 'nuit/nuit_grillons_campagne_02.wav', OW + 'Ambience/night-crickets-ambience-on-rural-property.wav', 'Vraie nuit à la campagne : grillons et insectes (30 s).',
+  ['nuit', 'grillons', 'insectes', 'calme', 'boucle'], int='faible', seg=(20.0, 50.0), mode='amb')
+A(M + 'vent/tempete_sirene_lointaine_01.wav', 'oga:storm-siren/storm_3_siren.ogg', 'Vrai enregistrement de tempête (inondations, Allemagne 2013) : pluie, vent et sirène d’alerte au loin (30 s). Ambiance d’alerte, ville menacée.',
+  ['tempete', 'sirene', 'alerte', 'pluie', 'vent', 'exterieur'], int='moyenne', seg=(0.0, 30.0), mode='amb')
+
 # ================================================ VOIX ==========================================================
 V = 'voix/'
 BR = 'oga:voice-clip-packs-for-visual-novels-and-rpgs/Free Voice Clips Pack - Bright Female_0/Free Voice Clips Pack - Bright Female/'
@@ -835,12 +882,16 @@ for nom, src, d, kw in [
         ('sasaki_he_01', BR + '02-hey.wav', '« hé ! » clair et enjoué', {}),
         ('sasaki_he_02', BR + '01-hey.wav', '« hé ! » appel', {}),
         ('sasaki_he_03', BR + '03-hey.wav', '« hé… » plus posé', {}),
-        ('sasaki_oh_01', BR + '02-anime gasp.wav', '« oh ! » / souffle de surprise façon anime', {}),
-        ('sasaki_oh_02', BR + '01-anime gasp.wav', 'souffle de surprise façon anime', {}),
-        ('sasaki_oh_03', BR + '03-anime gasp.wav', 'souffle de surprise façon anime', {}),
+        ('sasaki_oh_01', BR + "02-oh is this the kinda thing you're into.wav", '« oh ! » (premier mot isolé d’une phrase enregistrée)', dict(seg=(0.15, 0.70))),
+        ('sasaki_oh_02', BR + "01-oh is this the kinda thing you're into.wav", '« oh… » (premier mot isolé d’une phrase enregistrée)', dict(seg=(0.08, 0.64))),
+        ('sasaki_oh_03', BR + "03-oh is this the kinda thing you're into.wav", '« oh ? » un peu plus long (premier mot isolé d’une phrase enregistrée)', dict(seg=(0.15, 0.84))),
+        ('sasaki_hah_surprise_01', BR + '02-anime gasp.wav', '« hah ! » souffle de surprise façon anime (inspiration brusque)', {}),
+        ('sasaki_hah_surprise_02', BR + '01-anime gasp.wav', 'souffle de surprise façon anime', {}),
+        ('sasaki_hah_surprise_03', BR + '03-anime gasp.wav', 'souffle de surprise façon anime', {}),
         ('sasaki_rire_01', BR + '02-laughter.wav', 'petit rire « hihi »', {}),
         ('sasaki_rire_02', BR + '01-laughter.wav', 'petit rire', {}),
-        ('sasaki_hein_01', MA + 'anime_eh.wav', '« hein ? » interrogatif façon anime', {}),
+        ('sasaki_hein_01', MA + 'anime_eh.wav', '« hein ? » / « hm ? » interrogatif façon anime (même comédienne, autre registre)', {}),
+        ('sasaki_haa_01', MA + 'anime_haa.wav', '« haa… » étonné / admiratif façon anime', {}),
         ('sasaki_wah_01', MA + 'anime_wah.wav', '« wah ! » étonné', {}),
         ('sasaki_ah_01', MA + 'anime_ah.wav', '« ah ! »', {}),
         ('sasaki_euh_01', MA + 'anime_uh.wav', '« euh… » hésitant', {}),
@@ -849,8 +900,8 @@ for nom, src, d, kw in [
         ('sasaki_cartoon_hiya_01', CU + 'Hiya 1.wav', '« hiya ! » cri d’action (voix à l’hélium)', dict(ev=(0, 0.1))),
         ('sasaki_cartoon_aie_02', CU + 'Ouch 1.wav', '« aouch ! » (voix à l’hélium)', {})]:
     A(V + 'sasaki/%s.wav' % nom, src, 'Petite voix pour Sasaki (voix féminine claire et jeune, façon doublage de jeune garçon d’anime) : %s. À jouer au début d’une réplique.' % d,
-      ['petite_voix', 'sasaki', 'enfant', 'onomatopee'], int='moyenne', perso='sasaki', ch='mono', maxlen=1.2)
-for k, ev in enumerate([1, 3, 5, 6, 8, 10, 11, 14, 16, 20, 24, 28]):
+      ['petite_voix', 'sasaki', 'enfant', 'onomatopee'], int='moyenne', perso='sasaki', ch='mono', maxlen=1.2, **kw)
+for k, ev in enumerate([1, 3, 5, 6, 8, 11, 14, 16, 22, 24, 30, 31]):
     A(V + 'metallix/metallix_voix_%02d.wav' % (k + 1), 'oga:female-and-male-alienrobot-vocal-sfx/malealienrobotvocalsfxpack.wav',
       'Petite voix de Metallix : voix d’homme grave passée dans un effet robot (métallique, menaçante), sans mot reconnaissable. À jouer au début d’une réplique.',
       ['petite_voix', 'metallix', 'robot', 'vocoder', 'menacant'], int='moyenne', perso='metallix', ch='mono', maxlen=1.2, ev=(ev, 0.2))
@@ -937,6 +988,15 @@ for nom, src, d, ints, kw in [
         ('baillement_homme_01', bsb('1406'), 'homme qui bâille', 'faible', {})]:
     A(V + 'generique/%s.wav' % nom, src, 'Réaction vocale : %s.' % d, ['voix', 'reaction', 'generique'], int=ints, perso='generique', ch='mono', optionnel=True, **kw)
 
+
+# Sélection conseillée pour la scène d'essai (petites voix courtes de début de réplique)
+RECO = {'voix/metallix/' + n + '.wav' for n in ['metallix_grave_01', 'metallix_grave_02', 'metallix_grave_03', 'metallix_grave_04',
+                                                 'metallix_voix_01', 'metallix_voix_08', 'metallix_voix_11', 'metallix_voix_12']} | \
+       {'voix/sasaki/' + n + '.wav' for n in ['sasaki_he_01', 'sasaki_he_02', 'sasaki_he_03', 'sasaki_oh_01', 'sasaki_oh_02',
+                                               'sasaki_hein_01', 'sasaki_ah_01', 'sasaki_wah_01']}
+for _it in ITEMS:
+    if _it['out'] in RECO:
+        _it['tags'] = _it['tags'] + ['selection_conseillee']
 
 # ----------------------------------------------------------------------------------------------------------------
 def credits(recs, titre):

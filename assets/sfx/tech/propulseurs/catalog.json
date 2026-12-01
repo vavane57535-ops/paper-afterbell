@@ -1,0 +1,1010 @@
+[
+ {
+  "fichier": "tech/propulseurs/chalumeau_allumage_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "reacteur",
+   "allumage",
+   "demarrage",
+   "flamme",
+   "gaz"
+  ],
+  "description": "Chalumeau à gaz : clic d’allumage piézo puis « fwoosh » de flamme qui s’établit. Démarrage de propulseur.",
+  "duree_s": 4.141,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blowtorch-s0930.html",
+  "pack": "BigSoundBank : « Blowtorch » (#0930)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -33.3,
+   "niveau95_db": -30.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0930",
+   "morceau": [
+    2.0,
+    7.0
+   ],
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/chalumeau_continu_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "reacteur",
+   "continu",
+   "boucle",
+   "flamme",
+   "gaz"
+  ],
+  "description": "Chalumeau à gaz allumé : souffle de flamme continu (10 s, à boucler). Propulseur qui tourne.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blowtorch-s0930.html",
+  "pack": "BigSoundBank : « Blowtorch » (#0930)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.6,
+   "niveau95_db": -15.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0930",
+   "morceau": [
+    12.0,
+    22.0
+   ],
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/chalumeau_arret_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "reacteur",
+   "arret",
+   "flamme",
+   "gaz"
+  ],
+  "description": "Chalumeau à gaz : flamme puis coupure (le souffle s’éteint). Arrêt de propulseur.",
+  "duree_s": 4.423,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blowtorch-s0930.html",
+  "pack": "BigSoundBank : « Blowtorch » (#0930)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.1,
+   "niveau95_db": -14.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0930",
+   "morceau": [
+    32.5,
+    37.28
+   ],
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/chalumeau_continu_02.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "continu",
+   "boucle",
+   "flamme",
+   "gaz",
+   "doux"
+  ],
+  "description": "Chalumeau qui chauffe un tube de cuivre : souffle de flamme continu et doux (10 s).",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/blowtorch-and-heating-s0931.html",
+  "pack": "BigSoundBank : « Blowtorch and heating » (#0931)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.6,
+   "niveau95_db": -15.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0931",
+   "morceau": [
+    6.0,
+    16.0
+   ],
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/chalumeau_oxy_allumage_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "reacteur",
+   "allumage",
+   "demarrage",
+   "flamme",
+   "puissant"
+  ],
+  "description": "Chalumeau oxyacétylénique : allumage brutal, gros « pouf » puis rugissement de flamme. Allumage de réacteur.",
+  "duree_s": 4.403,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/welding-oxyacetylene-s0932.html",
+  "pack": "BigSoundBank : « Welding oxyacetylene » (#0932)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -33.4,
+   "niveau95_db": -28.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0932",
+   "morceau": [
+    1.3,
+    6.0
+   ],
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/chalumeau_oxy_continu_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "reacteur",
+   "continu",
+   "boucle",
+   "flamme"
+  ],
+  "description": "Chalumeau oxyacétylénique allumé : sifflement de flamme dure et continue (10 s). Réacteur qui tourne.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/welding-oxyacetylene-s0932.html",
+  "pack": "BigSoundBank : « Welding oxyacetylene » (#0932)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.8,
+   "niveau95_db": -20.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0932",
+   "morceau": [
+    8.0,
+    18.0
+   ],
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/chalumeau_oxy_arret_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "reacteur",
+   "arret",
+   "flamme"
+  ],
+  "description": "Chalumeau oxyacétylénique : fin de flamme et coupure.",
+  "duree_s": 4.746,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/welding-oxyacetylene-s0932.html",
+  "pack": "BigSoundBank : « Welding oxyacetylene » (#0932)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.7,
+   "niveau95_db": -15.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0932",
+   "morceau": [
+    36.0,
+    41.25
+   ],
+   "conditions": "Studio, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/bruleur_gaz_demarrage_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "demarrage",
+   "bruleur",
+   "gaz",
+   "ventilateur"
+  ],
+  "description": "Chaudière à gaz : allumage du brûleur (« woumf ») puis ventilateur qui monte. Démarrage de moteur / réacteur sourd.",
+  "duree_s": 8.874,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/gas-water-heater-s0203.html",
+  "pack": "BigSoundBank : « Gas water heater » (#0203)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -24.9,
+   "niveau95_db": -23.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0203",
+   "morceau": [
+    0.0,
+    9.0
+   ],
+   "conditions": "Studio (1 Rode NT5)"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/bruleur_gaz_continu_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "continu",
+   "boucle",
+   "bruleur"
+  ],
+  "description": "Chaudière à gaz en marche : souffle et ronronnement continus (10 s).",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/gas-water-heater-s0203.html",
+  "pack": "BigSoundBank : « Gas water heater » (#0203)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.1,
+   "niveau95_db": -12.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0203",
+   "morceau": [
+    12.0,
+    22.0
+   ],
+   "conditions": "Studio (1 Rode NT5)"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/gaz_allumage_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "allumage",
+   "gaz",
+   "flamme",
+   "clic",
+   "propulseur"
+  ],
+  "description": "Gazinière : clic-clic d’allumage piézo puis « pouf » de gaz qui s’enflamme. Petit propulseur qui s’allume.",
+  "duree_s": 4.65,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/gas-stove-1-s0057.html",
+  "pack": "BigSoundBank : « Gas stove #1 » (#0057)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -35.1,
+   "niveau95_db": -38.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0057",
+   "morceau": [
+    1.8,
+    6.5
+   ],
+   "conditions": "Studio, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/jet_air_comprime_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "jet",
+   "air",
+   "poussee",
+   "dash"
+  ],
+  "description": "Soufflette à air comprimé : jet d’air puissant (« pshhhh »). Poussée de propulseur, jet de dash, retro-fusée.",
+  "duree_s": 1.008,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
+  "pack": "BigSoundBank : « Blow on hand » (#0747)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.4,
+   "niveau95_db": -13.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0747",
+   "morceau": null,
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/jet_air_comprime_02.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "jet",
+   "air",
+   "poussee",
+   "dash"
+  ],
+  "description": "Soufflette à air comprimé : jet d’air puissant (« pshhhh »). Poussée de propulseur, jet de dash, retro-fusée.",
+  "duree_s": 1.645,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
+  "pack": "BigSoundBank : « Blow on hand » (#0747)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.3,
+   "niveau95_db": -12.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0747",
+   "morceau": null,
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/jet_air_comprime_03.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "jet",
+   "air",
+   "poussee",
+   "dash"
+  ],
+  "description": "Soufflette à air comprimé : jet d’air puissant (« pshhhh »). Poussée de propulseur, jet de dash, retro-fusée.",
+  "duree_s": 5.483,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
+  "pack": "BigSoundBank : « Blow on hand » (#0747)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.2,
+   "niveau95_db": -15.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0747",
+   "morceau": null,
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/jet_air_comprime_04.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "jet",
+   "air",
+   "poussee",
+   "dash"
+  ],
+  "description": "Soufflette à air comprimé : jet d’air puissant (« pshhhh »). Poussée de propulseur, jet de dash, retro-fusée.",
+  "duree_s": 1.757,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
+  "pack": "BigSoundBank : « Blow on hand » (#0747)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -16.5,
+   "niveau95_db": -13.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0747",
+   "morceau": null,
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/jet_air_comprime_05.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "jet",
+   "air",
+   "poussee",
+   "dash"
+  ],
+  "description": "Soufflette à air comprimé : jet d’air puissant (« pshhhh »). Poussée de propulseur, jet de dash, retro-fusée.",
+  "duree_s": 0.791,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
+  "pack": "BigSoundBank : « Blow on hand » (#0747)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -15.6,
+   "niveau95_db": -11.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0747",
+   "morceau": null,
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/jet_air_comprime_06.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "jet",
+   "air",
+   "poussee",
+   "dash"
+  ],
+  "description": "Soufflette à air comprimé : jet d’air puissant (« pshhhh »). Poussée de propulseur, jet de dash, retro-fusée.",
+  "duree_s": 2.541,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
+  "pack": "BigSoundBank : « Blow on hand » (#0747)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.5,
+   "niveau95_db": -15.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0747",
+   "morceau": null,
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/jet_air_comprime_07.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "jet",
+   "air",
+   "poussee"
+  ],
+  "description": "Soufflette à air comprimé sur une pièce d’aluminium : jet d’air sifflant. Poussée de propulseur.",
+  "duree_s": 1.546,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blow-on-piece-s0748.html",
+  "pack": "BigSoundBank : « Blow on piece » (#0748)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.3,
+   "niveau95_db": -15.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0748",
+   "morceau": null,
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/jet_air_comprime_08.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "jet",
+   "air",
+   "poussee"
+  ],
+  "description": "Soufflette à air comprimé sur une pièce d’aluminium : jet d’air sifflant. Poussée de propulseur.",
+  "duree_s": 1.723,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blow-on-piece-s0748.html",
+  "pack": "BigSoundBank : « Blow on piece » (#0748)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -17.6,
+   "niveau95_db": -14.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0748",
+   "morceau": null,
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/jet_air_comprime_09.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "jet",
+   "air",
+   "poussee"
+  ],
+  "description": "Soufflette à air comprimé sur une pièce d’aluminium : jet d’air sifflant. Poussée de propulseur.",
+  "duree_s": 2.974,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blow-on-piece-s0748.html",
+  "pack": "BigSoundBank : « Blow on piece » (#0748)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.1,
+   "niveau95_db": -13.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0748",
+   "morceau": null,
+   "conditions": "Indoor"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/fuite_air_continu_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "continu",
+   "air",
+   "sifflement",
+   "boucle"
+  ],
+  "description": "Fuite d’air (pneu crevé) : sifflement d’air fort et continu (8 s). Réacteur / propulseur continu, fuite de pression.",
+  "duree_s": 8.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/air-leak-s1486.html",
+  "pack": "BigSoundBank : « Air leak » (#1486)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.9,
+   "niveau95_db": -11.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1486",
+   "morceau": [
+    2.0,
+    10.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/vapeur_sifflement_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "vapeur",
+   "sifflement",
+   "decompression",
+   "propulseur"
+  ],
+  "description": "Échappement de vapeur de locomotive : grand « pschhhh » sifflant. Décompression, purge de réacteur.",
+  "duree_s": 3.531,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/hiss-of-steam-train-1-s0227.html",
+  "pack": "BigSoundBank : « Hiss of steam train #1 » (#0227)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -19.6,
+   "niveau95_db": -13.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0227",
+   "morceau": null,
+   "conditions": "Outdoor"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/vapeur_sifflement_02.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "vapeur",
+   "sifflement",
+   "decompression",
+   "propulseur"
+  ],
+  "description": "Échappement de vapeur de locomotive, plus long : sifflement puissant.",
+  "duree_s": 7.298,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/hiss-of-steam-train-2-s0228.html",
+  "pack": "BigSoundBank : « Hiss of Steam Train #2 » (#0228)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -18.9,
+   "niveau95_db": -14.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0228",
+   "morceau": null,
+   "conditions": "Outdoor, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/turbine_demarrage_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "turbine",
+   "demarrage",
+   "soufflerie",
+   "propulseur"
+  ],
+  "description": "Sèche-cheveux qui démarre : la soufflerie monte en régime. Petite turbine / réacteur qui démarre.",
+  "duree_s": 6.989,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/hair-dryer-s2680.html",
+  "pack": "BigSoundBank : « Hair-dryer » (#2680)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -27.3,
+   "niveau95_db": -25.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2680",
+   "morceau": [
+    0.0,
+    7.0
+   ],
+   "conditions": "Indoor, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/turbine_arret_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "turbine",
+   "arret",
+   "soufflerie",
+   "propulseur"
+  ],
+  "description": "Sèche-cheveux à la 2e vitesse puis arrêt : la soufflerie redescend.",
+  "duree_s": 7.5,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/hair-dryer-s2680.html",
+  "pack": "BigSoundBank : « Hair-dryer » (#2680)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -25.4,
+   "niveau95_db": -21.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2680",
+   "morceau": [
+    20.5,
+    28.0
+   ],
+   "conditions": "Indoor, Realistic"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/turbine_continu_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "turbine",
+   "continu",
+   "boucle",
+   "soufflerie",
+   "propulseur"
+  ],
+  "description": "Sèche-cheveux à fond : souffle de turbine continu (10 s). Réacteur dorsal / jetpack qui tourne.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/hair-dryer-maximum-speed-s0662.html",
+  "pack": "BigSoundBank : « Hair dryer - maximum speed » (#0662)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -14.6,
+   "niveau95_db": -13.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0662",
+   "morceau": [
+    5.0,
+    15.0
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/meche_qui_crepite_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "meche",
+   "crepitement",
+   "etincelles",
+   "fusee"
+  ],
+  "description": "Mèche lente qui brûle : grésillement d’étincelles continu. Petit propulseur / fusée qui fuse, compte à rebours.",
+  "duree_s": 8.8,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/slow-wick-1--s1306.html",
+  "pack": "BigSoundBank : « Slow wick 1 » (#1306)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.4,
+   "niveau95_db": -21.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1306",
+   "morceau": [
+    1.6,
+    10.4
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/cierge_magique_continu_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "etincelles",
+   "crepitement",
+   "continu",
+   "fusee",
+   "boucle"
+  ],
+  "description": "Cierge magique qui brûle : crépitement d’étincelles serré et continu (10 s). Moteur-fusée miniature, étincelles d’énergie.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/sparkling-candle-1-s1278.html",
+  "pack": "BigSoundBank : « Sparkling Candle #1 » (#1278)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -32.2,
+   "niveau95_db": -28.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1278",
+   "morceau": [
+    5.0,
+    15.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/compresseur_continu_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "compresseur",
+   "moteur",
+   "continu",
+   "machine",
+   "boucle"
+  ],
+  "description": "Petit compresseur d’air électrique en charge : ronflement mécanique fort et continu (10 s). Moteur de machine / de robot.",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/air-compressor-s1487.html",
+  "pack": "BigSoundBank : « Air compressor » (#1487)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.9,
+   "niveau95_db": -11.8,
+   "paliers_ecretage_source": 22,
+   "cle_source": "bsb:1487",
+   "morceau": [
+    5.0,
+    15.0
+   ],
+   "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/reacteur_decollage_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "reacteur",
+   "decollage",
+   "puissant",
+   "fusee",
+   "passage"
+  ],
+  "description": "Réacteur d’avion qui décolle (≈3,6 s) : rugissement qui enfle avec le « flanger » naturel du passage (effet Doppler). Gros propulseur qui part, fusée.",
+  "duree_s": 3.591,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/jet-engine-takeoff",
+  "pack": "OpenGameArt : « Jet Engine Takeoff »",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -12.6,
+   "niveau95_db": -10.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:jet-engine-takeoff",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/reacteur_vaisseau_grave_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "reacteur",
+   "vaisseau",
+   "grave",
+   "continu",
+   "boucle"
+  ],
+  "description": "Ronflement très grave de moteur de vaisseau (bourdonnement de four à micro-ondes enregistré, ralenti et grossi) : propulseur au ralenti, vaisseau / base de Metallix.",
+  "duree_s": 2.448,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/space-ship-engine-sounds",
+  "pack": "OpenGameArt : « Space Ship engine sounds (bourdonnement de micro-ondes enregistré, ralenti) »",
+  "auteur": "Reemax",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -5.8,
+   "niveau95_db": -4.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:space-ship-engine-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/reacteur_vaisseau_grave_02.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "reacteur",
+   "vaisseau",
+   "grave",
+   "continu",
+   "boucle"
+  ],
+  "description": "Ronflement très grave de moteur de vaisseau (bourdonnement de four à micro-ondes enregistré, ralenti et grossi) : propulseur au ralenti, vaisseau / base de Metallix.",
+  "duree_s": 2.448,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/space-ship-engine-sounds",
+  "pack": "OpenGameArt : « Space Ship engine sounds (bourdonnement de micro-ondes enregistré, ralenti) »",
+  "auteur": "Reemax",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -7.6,
+   "niveau95_db": -5.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:space-ship-engine-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/reacteur_vaisseau_grave_03.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "propulseur",
+   "reacteur",
+   "vaisseau",
+   "grave",
+   "continu",
+   "boucle"
+  ],
+  "description": "Ronflement très grave de moteur de vaisseau (bourdonnement de four à micro-ondes enregistré, ralenti et grossi) : propulseur au ralenti, vaisseau / base de Metallix.",
+  "duree_s": 2.448,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/space-ship-engine-sounds",
+  "pack": "OpenGameArt : « Space Ship engine sounds (bourdonnement de micro-ondes enregistré, ralenti) »",
+  "auteur": "Reemax",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -7.8,
+   "niveau95_db": -5.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:space-ship-engine-sounds",
+   "morceau": null,
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/grondement_grave_continu_01.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "grondement",
+   "grave",
+   "moteur",
+   "continu",
+   "boucle",
+   "machine"
+  ],
+  "description": "Grondement grave continu (mer agitée enregistrée, filtrée dans le grave) : moteur énorme au loin, salle des machines, sous-marin (20 s).",
+  "duree_s": 20.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/underwater-or-space-engine-rumble",
+  "pack": "OpenGameArt : « underwater or space engine rumble (enregistrement de mer filtré) »",
+  "auteur": "gmason",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -14.9,
+   "niveau95_db": -12.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:underwater-or-space-engine-rumble",
+   "morceau": [
+    10.0,
+    30.0
+   ],
+   "conditions": null
+  }
+ },
+ {
+  "fichier": "tech/propulseurs/grondement_grave_continu_02.wav",
+  "categorie": "tech/propulseurs",
+  "tags": [
+   "grondement",
+   "grave",
+   "continu",
+   "boucle",
+   "tension"
+  ],
+  "description": "Grondement très grave (mer enregistrée, filtrée à 100 Hz) : sous-couche de tension, réacteur lointain (20 s).",
+  "duree_s": 20.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/underwater-or-space-engine-rumble",
+  "pack": "OpenGameArt : « underwater or space engine rumble (enregistrement de mer filtré) »",
+  "auteur": "gmason",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 2,
+  "_controle": {
+   "rms_db": -14.9,
+   "niveau95_db": -12.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "oga:underwater-or-space-engine-rumble",
+   "morceau": [
+    30.0,
+    50.0
+   ],
+   "conditions": null
+  }
+ }
+]

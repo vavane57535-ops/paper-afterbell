@@ -1,12 +1,11 @@
 CRÉDITS — bruitages puissance/feu
 
-Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
-téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
-Aucun son n’a été synthétisé.
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements, voir « note »
+dans catalog.json), téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) /
+fondus 5-10 ms. Aucun son n’a été synthétisé. Licences : CC0, CC-BY 3.0/4.0, Soundimage (attribution).
 
-Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
-InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
-BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+Mention à afficher au générique :
+« Bruitages : gamin, Joseph Sardin, Joseph Sardin & Axeline T. (BigSoundBank.com, CC0) ; Gregor Quendel, qubodup, spookymodem (OpenGameArt.org, CC-BY) ; AntumDeluge, LEGIT Audio, qubodup (OpenGameArt.org, CC0) »
 
 - Fire Crackling
   auteur : AntumDeluge (Jordan Irwin)
@@ -18,7 +17,7 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   auteur : Gregor Quendel
   licence : CC-BY 4.0
   source : https://opengameart.org/content/free-cinematic-sound-effects
-  fichiers : boule_de_feu_04.wav, boule_de_feu_05.wav, tornade_feu_01.wav, tornade_feu_02.wav
+  fichiers : boule_de_feu_04.wav, boule_de_feu_05.wav, tornade_feu_01.wav
 
 - BigSoundBank : « Big Branching Fire #1 » (#0987)
   auteur : Joseph Sardin
@@ -50,12 +49,6 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   source : https://bigsoundbank.com/cigarette-ignition-s2131.html
   fichiers : allumage_briquet_03.wav
 
-- BigSoundBank : « Fire, Foley » (#3322)
-  auteur : Joseph Sardin
-  licence : CC0 1.0 (domaine public)
-  source : https://bigsoundbank.com/fire-foley-s3322.html
-  fichiers : crepitement_03.wav
-
 - BigSoundBank : « Fireplace #1 » (#0030)
   auteur : Joseph Sardin
   licence : CC0 1.0 (domaine public)
@@ -84,7 +77,7 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   auteur : Joseph Sardin
   licence : CC0 1.0 (domaine public)
   source : https://bigsoundbank.com/gasoline-fire-3-s1342.html
-  fichiers : boule_de_feu_03.wav, tornade_feu_03.wav
+  fichiers : boule_de_feu_03.wav, tornade_feu_02.wav
 
 - BigSoundBank : « Gasoline fire #4 » (#1343)
   auteur : Joseph Sardin
@@ -146,11 +139,23 @@ BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que l
   source : https://bigsoundbank.com/welding-oxyacetylene-s0932.html
   fichiers : allumage_chalumeau_02.wav, souffle_flamme_07.wav
 
+- BigSoundBank : « Fire, Foley » (#3322)
+  auteur : Joseph Sardin & Axeline T.
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fire-foley-s3322.html
+  fichiers : crepitement_03.wav
+
+- Fire Staff Sound Effects
+  auteur : LEGIT Audio
+  licence : CC0
+  source : https://opengameart.org/content/fire-staff-sound-effects
+  fichiers : boule_de_feu_06.wav, boule_de_feu_07.wav, brasier_04.wav, crepitement_06.wav, jet_de_flammes_01.wav, jet_de_flammes_02.wav, jet_de_flammes_03.wav, jet_de_flammes_continu_01.wav, moulinet_flammes_01.wav, moulinet_flammes_02.wav, souffle_flamme_08.wav, souffle_flamme_09.wav, souffle_flamme_10.wav
+
 - BigSoundBank : « Wood stove "devil" » (#0217)
-  auteur : Joseph Sardin
+  auteur : gamin
   licence : CC0 1.0 (domaine public)
   source : https://bigsoundbank.com/wood-stove-devil-s0217.html
-  fichiers : tornade_feu_04.wav
+  fichiers : tornade_feu_03.wav
 
 - Fire Loop
   auteur : qubodup (Iwan Gabovitch)

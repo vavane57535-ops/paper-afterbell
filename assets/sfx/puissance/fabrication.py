@@ -7,6 +7,17 @@ passer en 48 kHz 16 bits (mono si la source est mono ou en fausse stéréo), nor
 usage : python3 -I assets/sfx/puissance/fabrication.py      (depuis la racine du dépôt)
 Écrit assets/sfx/puissance/<sous-dossier>/*.wav, catalog.json (global + un par sous-dossier), CREDITS.txt,
 et le rapport de contrôle assets/sfx/_raw/puissance_controle.json.
+
+Contrôles (passe de vérification du 1er déc. 2026) :
+- écrêtage : on mesure, sur l'extrait SOURCE (avant rééchantillonnage), les paliers d'échantillons identiques collés
+  à la crête ; palier >= 8 échantillons ou >= 10 paliers de 3+ => extrait REJETÉ (son saturé), noté dans le rapport ;
+  sources ogg/mp3 : crête décodée > +0,34 dB (1,04) ou >= 20 échantillons à pleine échelle => écrêtée avant compression ;
+  son ponctuel dont la crête est atteinte >= 20 fois au même niveau => limiteur / écrêtage, rejeté ;
+- attaque : pour tout son non continu, la tête est coupée 4 ms avant le premier instant où le niveau (RMS 5 ms)
+  arrive à -30 dB de son maximum => le son démarre pile sur l'attaque (fondu d'entrée 5 ms) ;
+- rejets manuels (paramètre rejet=…) : source signalée saturée par son auteur, ou fabriquée par ordinateur
+  (fiche BigSoundBank « Conditions : Computer ») ;
+- les noms de fichiers (préfixe_NN) sont attribués APRÈS les rejets : numérotation continue.
 """
 import os, sys, json, glob
 sys.dont_write_bytecode = True
@@ -62,6 +73,23 @@ PACKS = {
     'spooky_bottle': dict(pack='Breaking Bottle', auteur='spookymodem', licence='CC-BY 3.0', source=OGA + 'breaking-bottle'),
     'spooky_wood': dict(pack='Wooden Debris', auteur='spookymodem', licence='CC-BY 3.0', source=OGA + 'wooden-debris'),
     'workshop': dict(pack='68 Workshop Sounds', auteur='bart (Bart Kelsey)', licence='CC0', source=OGA + '68-workshop-sounds'),
+    # --- ajouts de la passe de vérification (licence revérifiée sur chaque page OpenGameArt, 1er déc. 2026) ---
+    'gq_thunder': dict(pack='Thunder / Lightning Ambience - Field Recording', auteur='Gregor Quendel', licence='CC-BY 4.0',
+                       source=OGA + 'thunder-lightning-ambience-field-recording'),
+    'gq_rocks': dict(pack='Free Cinematic Sound Effects (série « Designed Rocks »)', auteur='Gregor Quendel',
+                     licence='CC-BY 4.0', source=OGA + 'free-cinematic-sound-effects'),
+    'gq_mecha': dict(pack='Free Cinematic Sound Effects (série « Designed Mecha »)', auteur='Gregor Quendel',
+                     licence='CC-BY 4.0', source=OGA + 'free-cinematic-sound-effects'),
+    'gq_plastic': dict(pack='Free Cinematic Sound Effects (série « Designed Plastic »)', auteur='Gregor Quendel',
+                       licence='CC-BY 4.0', source=OGA + 'free-cinematic-sound-effects'),
+    'thimras': dict(pack='Battle at sea', auteur='Thimras', licence='CC0', source=OGA + 'battle-at-sea'),
+    'till_glass': dict(pack='Glass Break', auteur='Till Behrend', licence='CC0', source=OGA + 'glass-break'),
+    'ignasd_ice': dict(pack='Ice breaking/shattering', auteur='IgnasD', licence='CC0', source=OGA + 'ice-breakingshattering'),
+    'rd_sfx1': dict(pack='100 CC0 SFX', auteur='rubberduck', licence='CC0', source=OGA + '100-cc0-sfx'),
+    'rd_sfx2': dict(pack='100 CC0 SFX #2', auteur='rubberduck', licence='CC0', source=OGA + '100-cc0-sfx-2'),
+    'legit_fire': dict(pack='Fire Staff Sound Effects', auteur='LEGIT Audio', licence='CC0',
+                       source=OGA + 'fire-staff-sound-effects'),
+    'qubo_dull': dict(pack='Dull explosion', auteur='qubodup (Iwan Gabovitch)', licence='CC0', source=OGA + 'dull-explosion'),
 }
 BSB_META = json.load(open(os.path.join(HERE, '_sources_bsb.json')))
 
@@ -69,14 +97,11 @@ BSB_META = json.load(open(os.path.join(HERE, '_sources_bsb.json')))
 # Sélection
 # --------------------------------------------------------------------------------------------
 ITEMS = []
-_counters = {}
 
 
 def add(sub, prefix, src, pack, desc, tags, intensite, ev=None, t0=None, t1=None, gap=0.12, tail=0.4, reel=True,
-        head_db=45, tail_db=55, note=None, cont=None, maxdur=None):
-    key = (sub, prefix)
-    _counters[key] = _counters.get(key, 0) + 1
-    name = f"{prefix}_{_counters[key]:02d}.wav"
+        head_db=45, tail_db=55, note=None, cont=None, maxdur=None, rejet=None):
+    name = prefix  # le numéro (_NN) est ajouté dans main(), après les rejets
     bsb = None
     if pack == 'bsb':
         bsb = src
@@ -88,7 +113,7 @@ def add(sub, prefix, src, pack, desc, tags, intensite, ev=None, t0=None, t1=None
         t1 = t0 + MAX_CONTINU  # textures continues : 10 s suffisent (le moteur les boucle / enchaîne), poids du dépôt
     ITEMS.append(dict(sub=sub, name=name, src=src, pack=pack, desc=desc, tags=tags, intensite=intensite, ev=ev, t0=t0,
                       t1=t1, gap=gap, tail=tail, bsb=bsb, reel=reel, head_db=head_db, tail_db=tail_db, note=note, cont=cont,
-                      maxdur=maxdur))
+                      maxdur=maxdur, prefix=prefix, rejet=rejet))
 
 
 MAX_CONTINU = 10.0
@@ -311,7 +336,7 @@ add('vent', 'aspiration', '0721', 'bsb', 'Aspirateur à pleine puissance : aspir
     ['aspiration', 'continu', 'puissant', 'moteur'], 'moyenne', t0=3.5, t1=8.5)
 add('vent', 'aspiration', R + '/oga_vacuumpressure-seal-opening/vacuum_seal_opening.wav', 'vacseal',
     'Ouverture d’un joint sous vide : appel d’air brutal, « pop » puis sifflement d’air aspiré.',
-    ['aspiration', 'appel_d_air', 'pop', 'vide'], 'moyenne')
+    ['aspiration', 'appel_d_air', 'pop', 'vide'], 'moyenne', cont=False)
 add('vent', 'aspiration', '1486', 'bsb', 'Fuite d’air (pneu crevé) : sifflement d’air continu et puissant.',
     ['air', 'fuite', 'sifflement', 'continu'], 'moyenne', t0=0.0, t1=8.0)
 
@@ -354,9 +379,9 @@ add('feu', 'boule_de_feu', GQ + 'Short - Swoosh Burst Sizzling 01.mp3', 'gq_cine
     'forte', note=GQ_NOTE)
 add('feu', 'tornade_feu', GQ + 'Swooshes - Burst Evolving 19.mp3', 'gq_cine',
     'Souffle de feu qui gonfle et évolue : tourbillon de flammes.', ['feu', 'tornade', 'souffle', 'tourbillon', 'design'], 'forte',
-    note=GQ_NOTE)
+    note=GQ_NOTE, cont=False)
 add('feu', 'tornade_feu', GQ + 'Winds - Swoosh 04.mp3', 'gq_cine', 'Vent de feu : grand souffle de flammes qui tourne et s’éteint.',
-    ['feu', 'tornade', 'vent', 'souffle', 'design'], 'forte', note=GQ_NOTE)
+    ['feu', 'tornade', 'vent', 'souffle', 'design'], 'forte', note=GQ_NOTE, cont=False)
 add('feu', 'tornade_feu', '1342', 'bsb', 'Grand feu d’essence qui ronfle : flammes qui rugissent et tourbillonnent.',
     ['feu', 'tornade', 'rugissement', 'continu', 'essence'], 'forte', t0=8.0, t1=22.0)
 add('feu', 'tornade_feu', '0217', 'bsb', 'Poêle à bois « diable » qui ronfle : tirage puissant, grondement de flammes aspirées.',
@@ -400,7 +425,7 @@ add('electricite', 'decharge_tesla', R + '/oga_electricity-sound-effects-0/spark
 add('electricite', 'decharge_tesla', R + '/oga_electricity-sound-effects-0/continuousspark.wav', 'bmac_elec',
     'Générateur Tesla : crépitement d’étincelles en rafale très brève.', ['electricite', 'decharge', 'tesla', 'crepitement'], 'moyenne')
 add('electricite', 'decharge_cloture', '1252', 'bsb', 'Clôture électrique : décharges sèches régulières (tic… tic…).',
-    ['electricite', 'decharge', 'cloture', 'repete'], 'faible', t0=1.4, t1=8.4)
+    ['electricite', 'decharge', 'cloture', 'repete'], 'faible', t0=1.4, t1=8.4, cont=False)
 add('electricite', 'gresillement', '0134', 'bsb', 'Choc électrique dans une enceinte : crépitements et claquements électriques irréguliers.',
     ['electricite', 'gresillement', 'crepitement', 'court_circuit'], 'moyenne', t0=2.2, t1=6.0)
 add('electricite', 'gresillement', '0134', 'bsb', 'Choc électrique dans une enceinte : série de claquements électriques rapprochés.',
@@ -424,7 +449,8 @@ add('electricite', 'bourdonnement_ht', '2437', 'bsb', 'Transformateur haute tens
     ['electricite', 'bourdonnement', 'haute_tension', 'continu', 'aura'], 'moyenne', t0=0.5, t1=12.5)
 for i in ['2118', '2119']:
     add('electricite', 'bourdonnement_neon', i, 'bsb', 'Néon / transformateur : bourdonnement électrique qui grésille.',
-        ['electricite', 'bourdonnement', 'neon', 'gresillement', 'continu'], 'faible', t0=0.2, t1=9.8)
+        ['electricite', 'bourdonnement', 'neon', 'gresillement', 'continu'], 'faible', t0=0.2, t1=9.8,
+        rejet='fiche BigSoundBank : « Conditions : Computer / Realism : Idealized » = fabriqué par ordinateur, pas un enregistrement')
 add('electricite', 'bourdonnement_ht', '1091', 'bsb', 'Compteur électrique : bourdonnement de transformateur, grave et régulier.',
     ['electricite', 'bourdonnement', 'continu', 'grave'], 'faible', t0=0.5, t1=12.5)
 
@@ -495,7 +521,8 @@ for i, d in [('0148', 'Verre qui explose au sol : éclatement brillant et violen
              ('1122', 'Boule de Noël en verre qui se brise en éclats fins.'),
              ('1123', 'Boule de Noël en verre qui se brise : éclats fins et aigus.')]:
     add('verre', 'verre_brise', i, 'bsb', d, ['verre', 'brise', 'eclats', 'cassure'], 'forte' if i in ('0148', '0387') else 'moyenne',
-        ev=0 if i == '0148' else None, tail=0.6)
+        ev=0 if i == '0148' else None, tail=0.6,
+        rejet='fiche BigSoundBank : « The sound saturates slightly » (son saturé)' if i == '0148' else None)
 for k in range(4):
     add('verre', 'verre_brise', '0771', 'bsb', 'Verre brisé (bruitage cinéma) : vitre qui casse et éclats qui tombent.',
         ['verre', 'brise', 'vitre', 'eclats'], 'moyenne', ev=k, gap=0.3, tail=0.8)
@@ -578,16 +605,184 @@ for i in ['1110', '2553']:
         ['magie', 'resonance', 'mystique', 'bol', 'aura'], 'faible', t0=0.0, t1=12.0)
 
 
+# ============================================================================================
+# AJOUTS — passe de vérification et de complément (1er déc. 2026)
+# (sources : _raw/bsb déjà présent, + packs OpenGameArt dont la licence a été revérifiée sur la page)
+# ============================================================================================
+GQD = (R + '/oga_free-cinematic-sound-effects/x_gregor_quendel_-_free_cinematic_sound_effects_-_mp3/'
+       'Gregor Quendel - Designed Series - Free Downloads/')
+GQ_ROCKS = GQD + 'Gregor Quendel - Designed Rocks - Free Sounds/Gregor Quendel - Designed Rocks - '
+GQT = R + '/oga_thunder-lightning-ambience-field-recording/gregor_quendel_-_free_thunder_ambience_-_mp3_0.mp3'
+LEG = R + '/oga_fire-staff-sound-effects/x_fire_staff/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff '
+RD1 = R + '/oga_100-cc0-sfx/x_100-CC0-SFX/'
+RD2 = R + '/oga_100-cc0-sfx-2/x_sfx_100_v2/sfx100v2_'
+THI = R + '/oga_battle-at-sea/'
+NOTE_GQ_ROCKS = ('design sonore de Gregor Quendel (série « Designed Rocks ») ; spectrogramme vérifié : chocs de pierres '
+                 'irréguliers, ni raie tonale ni oscillateur')
+NOTE_LEGIT = ('design sonore de LEGIT Audio (bâton enflammé) ; spectrogramme vérifié : souffle de flamme et crépitements '
+              'organiques, ni raie tonale ni oscillateur')
+NOTE_THIM = ('montage sonore de Thimras (OpenGameArt Winter Jam) ; spectrogramme vérifié : débris, craquements et explosions '
+             'aux textures naturelles, ni raie tonale ni balayage')
+
+# ---- explosions : salves de détonations (remplacent les pétards 1137-1140, saturés) ----
+for t in [157.0, 185.4, 215.55]:
+    add('explosions', 'salve_detonations', '0826', 'bsb',
+        'Mascletà de Valence : salve de détonations très puissantes et rapprochées (rafale de pétards), écho entre les immeubles.',
+        ['explosion', 'salve', 'rafale', 'detonation', 'ville', 'echo'], 'forte', t0=t - 0.05, t1=t + 1.3)
+for t in [40.15, 90.7, 108.0]:
+    add('explosions', 'salve_detonations', '0831', 'bsb',
+        'Feu d’artifice en ville : salve de bombes qui éclatent coup sur coup, crépitements et écho.',
+        ['explosion', 'salve', 'rafale', 'feu_artifice', 'echo'], 'forte', t0=t - 0.05, t1=t + 1.6)
+for t in [1.30, 48.05, 64.45]:
+    add('explosions', 'salve_lointaine', '2672', 'bsb',
+        'Feu d’artifice tiré dans une vallée de montagne, entendu de loin : quelques détonations qui se suivent et leur écho.',
+        ['explosion', 'lointaine', 'salve', 'echo', 'vallee', 'distance'], 'moyenne', t0=t - 0.05, t1=t + 1.8)
+add('explosions', 'explosion_petite', RD1 + 'explosion.ogg', 'rd_sfx1',
+    'Petite explosion enregistrée (téléphone) : « boum » bref et sale, avec le bruit de fond du lieu.',
+    ['explosion', 'petite', 'courte', 'boum'], 'moyenne')
+add('explosions', 'explosion_debris', THI + 'cannon_hit_1.ogg', 'thimras',
+    'Boulet qui frappe un navire et fait éclater le pont : explosion, bois qui vole en éclats, débris qui retombent.',
+    ['explosion', 'debris', 'bois', 'eclats', 'impact'], 'forte', note=NOTE_THIM)
+add('explosions', 'explosions_en_chaine', THI + 'ship_destroyed_1.ogg', 'thimras',
+    'Navire qui saute : plusieurs explosions qui s’enchaînent, craquements de bois et débris, incendie.',
+    ['explosion', 'en_chaine', 'debris', 'destruction', 'incendie'], 'forte', t0=0.0, t1=8.7, note=NOTE_THIM)
+
+# ---- béton / pierre qui s'effondre ----
+for a, b in [(0.0, 4.75), (4.8, 8.1), (8.1, 13.5), (13.5, 21.0)]:
+    add('debris', 'effondrement_beton', GQ_ROCKS + 'Sequences 02.mp3', 'gq_rocks',
+        'Blocs de pierre / béton qui s’effondrent, s’entrechoquent et roulent (pan de mur qui tombe, éboulement).',
+        ['effondrement', 'beton', 'pierre', 'eboulement', 'gravats'], 'forte', t0=a, t1=b, note=NOTE_GQ_ROCKS)
+for a, b in [(0.3, 4.9), (9.1, 13.2), (13.2, 17.95)]:
+    add('debris', 'effondrement_beton', GQ_ROCKS + 'Sequences 24.mp3', 'gq_rocks',
+        'Grosses pierres qui cèdent et dégringolent : effondrement lourd, gravats qui roulent.',
+        ['effondrement', 'beton', 'pierre', 'eboulement', 'lourd'], 'forte', t0=a, t1=b, note=NOTE_GQ_ROCKS)
+add('debris', 'impact_mur_pierre', THI + 'cannon_hit_wall_no_splash.ogg', 'thimras',
+    'Boulet qui s’écrase dans un mur de pierre : impact sourd, maçonnerie qui éclate et s’effrite.',
+    ['impact', 'mur', 'pierre', 'effrite', 'beton', 'debris'], 'forte', note=NOTE_THIM)
+for a, b in [(98.0, 106.0)]:
+    add('debris', 'effondrement', '1449', 'bsb',
+        'Benne qui déverse des rondins : écroulement massif, bois qui roule et s’entasse (effondrement de structure).',
+        ['effondrement', 'fracas', 'bois', 'ecroulement'], 'forte', t0=a, t1=b)
+
+# ---- grondements : fenêtres non encore exploitées des prises au micro de contact (remplacent les extraits saturés) ----
+add('grondements', 'tremblement', '2753', 'bsb',
+    'Micro de contact (Geofón) sur un lampadaire au passage d’un camion : le grondement enfle, culmine et fait tout vibrer '
+    '(tremblement de terre, onde de choc qui traverse le sol).',
+    ['tremblement', 'seisme', 'grondement', 'vibration', 'onde_de_choc'], 'forte', t0=8.0, t1=18.0)
+for a, b in [(108.0, 118.0), (127.0, 137.0)]:
+    add('grondements', 'grondement_sol', '2752', 'bsb',
+        'Micro de contact (Geofón) : grondement sourd transmis par le sol qui monte jusqu’à une vibration forte.',
+        ['grondement', 'seisme', 'vibration', 'grave', 'enfle'], 'moyenne', t0=a, t1=b)
+
+# ---- vent : souffles de propulseurs ----
+add('vent', 'souffle_propulseur', RD2 + 'air_01.ogg', 'rd_sfx2',
+    'Flux d’air puissant et continu enregistré : souffle de propulseur / réacteur dorsal allumé.',
+    ['souffle', 'propulseur', 'air', 'continu', 'puissant'], 'moyenne', cont=True)
+add('vent', 'souffle_propulseur', RD2 + 'air_02.ogg', 'rd_sfx2',
+    'Jet d’air d’une seconde : poussée brève de propulseur (décollage, correction de trajectoire).',
+    ['souffle', 'propulseur', 'air', 'jet', 'bref'], 'moyenne')
+add('vent', 'souffle_bref', RD2 + 'air_03.ogg', 'rd_sfx2', 'Bouffée d’air très courte : « pfft » de propulseur ou de dash.',
+    ['souffle', 'air', 'bref', 'propulseur', 'dash'], 'faible')
+
+# ---- feu (LEGIT Audio, bâton enflammé) ----
+for n in [1, 3]:
+    add('feu', 'boule_de_feu', LEG + f'{n}-Audio.wav', 'legit_fire',
+        'Flamme qui s’embrase d’un coup : « vwoumf » puis souffle qui s’éteint (boule de feu lancée).',
+        ['feu', 'boule_de_feu', 'embrasement', 'souffle'], 'forte', note=NOTE_LEGIT)
+for n in [6, 7, 11]:
+    add('feu', 'jet_de_flammes', LEG + f'{n}-Audio.wav', 'legit_fire', 'Jet de flammes bref et violent qui part puis retombe.',
+        ['feu', 'jet', 'flamme', 'bref', 'attaque'], 'forte', note=NOTE_LEGIT)
+for n in [13, 14]:
+    add('feu', 'moulinet_flammes', LEG + f'{n}-Audio.wav', 'legit_fire',
+        'Bâton enflammé qu’on fait tournoyer : deux ou trois « vwoosh » de flammes qui passent (tourbillon de feu).',
+        ['feu', 'souffle', 'tourbillon', 'whoosh', 'tornade'], 'moyenne', note=NOTE_LEGIT)
+for n in [17, 19, 20]:
+    add('feu', 'souffle_flamme', LEG + f'{n}-Audio.wav', 'legit_fire', 'Souffle de flamme nourri d’une à deux secondes.',
+        ['feu', 'souffle', 'flamme', 'whoosh'], 'moyenne', note=NOTE_LEGIT, cont=False)
+add('feu', 'jet_de_flammes_continu', LEG + '4-Audio.wav', 'legit_fire', 'Flamme puissante entretenue pendant quatre secondes (lance-flammes).',
+    ['feu', 'jet', 'flamme', 'continu', 'lance_flammes'], 'forte', note=NOTE_LEGIT, cont=True)
+add('feu', 'brasier', LEG + '22-Audio.wav', 'legit_fire', 'Grand feu qui ronfle avec des crépitements (se boucle).',
+    ['feu', 'brasier', 'crepitement', 'continu'], 'moyenne', t0=0.0, t1=10.0, note=NOTE_LEGIT)
+add('feu', 'crepitement', LEG + '23-Audio.wav', 'legit_fire', 'Braises qui crépitent et claquent par moments (fond calme).',
+    ['feu', 'crepitement', 'braises', 'continu'], 'faible', t0=0.0, t1=10.0, note=NOTE_LEGIT)
+
+# ---- foudre : enregistrement de terrain d'un orage (Gregor Quendel) ----
+GQT_ITEMS = [((642.6, 655.6), 'tonnerre_proche', 'Foudre toute proche : claquement énorme, roulement, puis second coup.', 'forte'),
+             ((611.1, 625.6), 'tonnerre_proche', 'Coup de foudre proche : craquement puissant puis long roulement et réplique.', 'forte'),
+             ((134.9, 146.9), 'tonnerre_long', 'Coup de tonnerre puis long roulement qui s’éloigne.', 'forte'),
+             ((537.4, 545.9), 'tonnerre', 'Tonnerre en deux temps : premier coup puis second craquement.', 'forte'),
+             ((295.9, 305.9), 'tonnerre', 'Coup de tonnerre sec et grondement court.', 'forte'),
+             ((172.9, 178.9), 'tonnerre', 'Craquement de tonnerre et grondement.', 'moyenne'),
+             ((595.6, 600.9), 'tonnerre_court', 'Coup de tonnerre bref.', 'moyenne'),
+             ((484.6, 490.9), 'tonnerre', 'Grondement de tonnerre en deux vagues.', 'moyenne'),
+             ((445.3, 451.9), 'tonnerre_lointain', 'Tonnerre lointain : grondement sourd qui monte et roule.', 'faible'),
+             ((196.8, 201.0), 'tonnerre_lointain', 'Roulement de tonnerre lointain, sourd.', 'faible'),
+             ((245.4, 250.0), 'tonnerre_lointain', 'Grondement lointain d’orage.', 'faible')]
+for (a, b), pref, d, inten in GQT_ITEMS:
+    add('foudre', pref, GQT, 'gq_thunder', d + ' (enregistrement de terrain, orage de printemps)',
+        ['foudre', 'tonnerre', 'orage', 'grondement'] + (['proche'] if 'proche' in pref else ['lointain'] if 'lointain' in pref else []),
+        inten, t0=a, t1=b)
+
+# ---- électricité ----
+add('electricite', 'bourdonnement_ht', '0467', 'bsb', 'Petit transformateur électrique : bourdonnement grave et régulier.',
+    ['electricite', 'bourdonnement', 'transformateur', 'continu', 'aura'], 'faible', t0=0.5, t1=10.5)
+
+# ---- charge / aura ----
+
+# ---- verre / glace ----
+add('verre', 'vitre_brisee', R + '/oga_glass-break/glass_breaking.wav', 'till_glass',
+    'Vitre qui vole en éclats : fracas de verre dense puis éclats qui tintent.', ['verre', 'vitre', 'brise', 'eclats', 'fracas'],
+    'forte')
+for f in ['glass_02', 'glass_03']:
+    add('verre', 'eclats_retombent', RD2 + f + '.ogg', 'rd_sfx2', 'Éclats de verre qui s’entrechoquent et retombent.',
+        ['verre', 'eclats', 'retombee', 'tintement'], 'faible')
+for f in ['LedasLuzta33', 'LedasLuzta4', 'LedasLuzta5']:
+    add('verre', 'glace_brisee', R + f'/oga_ice-breakingshattering/x_IceShatters_0/IceShatters/{f}.ogg', 'ignasd_ice',
+        'Bloc de glace qui éclate : craquement cristallin et morceaux qui volent (glace / cristal brisé).',
+        ['glace', 'brise', 'eclats', 'cristal', 'verre'], 'moyenne')
+for i in ['2205', '2207']:
+    add('verre', 'glace_craque', i, 'bsb', 'Bloc de glace écrasé : série de craquements secs (glace qui se fissure).',
+        ['glace', 'craque', 'fissure', 'cristal'], 'faible')
+add('verre', 'ampoule_eclate', '2039', 'bsb', 'Ampoule en verre qui éclate : « pop » de verre fin (court-circuit, surcharge).',
+    ['verre', 'ampoule', 'eclate', 'pop', 'surcharge'], 'moyenne')
+
+# ---- métal ----
+for i in ['0322', '0323']:
+    for k in [0, 1]:
+        add('metal', 'metal_crissement', i, 'bsb', 'Métal frotté contre du métal : crissement aigu et strident (métal qui cède, qui se tord).',
+            ['metal', 'crissement', 'grincement', 'tension', 'strident'], 'moyenne', ev=k, gap=0.12, tail=0.15)
+add('metal', 'metal_impact_lourd', GQD + 'Gregor Quendel - Designed Mecha - Free Sounds/Gregor Quendel - Designed Mecha - Elements - Impact 01.mp3',
+    'gq_mecha', 'Impact métallique lourd : carcasse qui s’écrase, cliquetis et vibrations de tôle.',
+    ['metal', 'impact', 'lourd', 'carcasse', 'robot'], 'forte',
+    note='design sonore de Gregor Quendel (série « Designed Mecha ») ; spectrogramme vérifié : chocs métalliques et texture bruitée')
+add('metal', 'dechirure', GQD + 'Gregor Quendel - Designed Plastic - Free Sounds/Gregor Quendel - Designed Plastic - Elements - Ripping 03.mp3',
+    'gq_plastic', 'Matière rigide qui se déchire en craquant (plastique dur) : utilisable pour une tôle / carcasse qui se déchire.',
+    ['dechirure', 'arrache', 'craquement', 'metal', 'tole'], 'moyenne',
+    note='design sonore de Gregor Quendel (série « Designed Plastic ») : déchirure de plastique, pas de métal')
+add('metal', 'metal_impact_resonant', THI + 'cannon_hit_cannon_1.ogg', 'thimras',
+    'Boulet qui frappe un canon en fonte : choc métallique énorme qui résonne et vibre.',
+    ['metal', 'impact', 'resonance', 'fonte', 'clang'], 'forte', note=NOTE_THIM)
+
+# ---- téléportation / disparition ----
+for f in ['plop_01', 'plop_02']:
+    add('teleportation', 'disparition_pop', RD1 + f + '.ogg', 'rd_sfx1', 'Petit « plop » d’air enregistré (disparition comique, apparition).',
+        ['teleportation', 'disparition', 'pop', 'plop', 'comique'], 'faible')
+add('teleportation', 'disparition_pop', R + '/oga_dull-explosion/explosion_dull.flac', 'qubo_dull',
+    'Boîte de pâte à pain qu’on ouvre : « pouf » sourd (disparition dans un nuage, mini-explosion comique).',
+    ['teleportation', 'disparition', 'pop', 'sourd', 'comique'], 'faible')
+
+
 # --------------------------------------------------------------------------------------------
 # Traitement
 # --------------------------------------------------------------------------------------------
 
-def extract(y, sr, it):
+def bounds(y, sr, it):
+    """(début, fin) de l'extrait en échantillons, à la fréquence d'échantillonnage de la source."""
     mono = y.mean(axis=0)
     if it['t0'] is not None or it['t1'] is not None:
         a = 0 if it['t0'] is None else max(0, int(it['t0'] * sr))
         b = y.shape[1] if it['t1'] is None else min(y.shape[1], int(it['t1'] * sr))
-        return y[:, a:b]
+        return a, b
     if it['ev'] is not None:
         evs = split_events(mono, sr, min_gap=it['gap'])
         s, e = evs[it['ev']]
@@ -595,19 +790,91 @@ def extract(y, sr, it):
         nxt = evs[it['ev'] + 1][0] if it['ev'] + 1 < len(evs) else len(mono)
         a = max(prev_end, s - int(0.03 * sr))
         b = max(e, min(nxt - int(0.01 * sr), e + int(it['tail'] * sr), len(mono)))
-        return y[:, a:b]
-    return y
+        return a, b
+    return 0, y.shape[1]
 
 
-def process(it):
+CLIP_RUN, CLIP_COUNT = 8, 10
+LOSSY = ('.ogg', '.mp3', '.m4a')
+
+
+def clip_stats(seg):
+    """Écrêtage numérique : paliers d'échantillons strictement identiques à >= 98 % de la crête de l'extrait.
+    Renvoie (plus long palier, nombre de paliers de 3 échantillons ou plus)."""
+    mx = np.abs(seg).max()
+    worst, n = 0, 0
+    if mx <= 0:
+        return 0, 0
+    for c in seg:
+        same = np.concatenate([[False], np.diff(c) == 0]) & (np.abs(c) >= 0.98 * mx)
+        d = np.diff(np.concatenate([[0], same.astype(int), [0]]))
+        r = np.flatnonzero(d == -1) - np.flatnonzero(d == 1)
+        if len(r):
+            worst = max(worst, int(r.max()) + 1)
+            n += int((r >= 2).sum())
+    return worst, n
+
+
+def saturation(seg, sr, src, cont):
+    """Raison du rejet si l'extrait source est saturé, sinon None.
+    1) paliers plats (sources sans perte) ; 2) sources compressées (ogg/mp3) : le décodage d'un signal écrêté AVANT
+    compression dépasse nettement 0 dBFS, ou colle à la pleine échelle sur beaucoup d'échantillons ;
+    3) son ponctuel dont la crête est atteinte à l'identique 20 fois ou plus = crête rabotée par un limiteur."""
+    worst, n = clip_stats(seg)
+    if worst >= CLIP_RUN or n >= CLIP_COUNT:
+        return f'écrêtage dans la source (palier de {worst} échantillons, {n} paliers) : son saturé'
+    a = np.abs(seg).max(axis=0)
+    pk = float(a.max())
+    if src.lower().endswith(LOSSY):
+        nfs = int((a >= 0.999).sum())
+        if pk > 1.04:
+            return f'source compressée qui dépasse 0 dBFS au décodage (+{20 * np.log10(pk):.1f} dB) : écrêtée avant compression'
+        if pk > 1.0 and nfs >= 20:
+            return f'source compressée collée à la pleine échelle ({nfs} échantillons) : écrêtée'
+    if not cont:
+        idx = np.flatnonzero(a >= 0.98 * pk)
+        cl = 1 + int((np.diff(idx) > 0.001 * sr).sum()) if len(idx) else 0
+        if cl >= 20:
+            return f'crête atteinte {cl} fois au même niveau (limiteur / écrêtage) : son écrasé'
+    return None
+
+
+def env_db(mono, sr, win=0.005):
+    """RMS glissant (fenêtre centrée, bords complétés par du silence) en dB."""
+    n = max(1, int(sr * win))
+    c = np.cumsum(np.insert(np.pad(mono.astype(np.float64) ** 2, (n // 2, n - n // 2 - 1)), 0, 0))
+    return 10 * np.log10((c[n:] - c[:-n]) / n + 1e-14)
+
+
+def attack_trim(y, sr, thr_db=30.0, pre=0.004):
+    """Coupe la tête : le son commence 4 ms avant d'atteindre -30 dB de son maximum (RMS 5 ms)."""
+    env = env_db(y.mean(axis=0), sr)
+    on = int(np.argmax(env > env.max() - thr_db))
+    return y[:, max(0, on - int(pre * sr)):]
+
+
+def onset_s(y, sr, thr_db=30.0):
+    env = env_db(y.mean(axis=0), sr)
+    return float(np.argmax(env > env.max() - thr_db)) / sr
+
+
+def process(it, out_name):
+    """Renvoie (mesures, None) si le fichier est écrit, (None, raison) si l'extrait est rejeté."""
     y, sr = load(it['src'])
-    if sr > SR:
-        y, sr = to48k(y, sr)
-    seg = extract(y, sr, it)
+    a, b = bounds(y, sr, it)
+    seg = y[:, a:b]
+    why = saturation(seg, sr, it['src'], it['cont'])
+    if why:
+        return None, why
+    worst, nclip = clip_stats(seg)
     src_plateau = plateau_ratio(seg)
-    # fenêtre choisie à la main (t0/t1) : on la garde telle quelle ; sinon on enlève le silence de début/fin
+    if sr > SR:
+        seg, sr = to48k(seg, sr)
+    # fenêtre choisie à la main (t0/t1) : on garde la fin telle quelle ; sinon on enlève le silence de début/fin
     if it['t0'] is None and it['t1'] is None and not it['cont']:
         seg = trim(seg, sr, it['head_db'], it['tail_db'])
+    if not it['cont']:
+        seg = attack_trim(seg, sr)  # démarrage pile sur l'attaque
     if it['maxdur'] and seg.shape[1] > it['maxdur'] * sr:
         # queue trop longue (roulement de tonnerre…) : on coupe au point le plus calme des 3 dernières secondes autorisées
         env50 = envelope(seg.mean(axis=0), sr, win=0.05)
@@ -623,15 +890,16 @@ def process(it):
     seg, _ = to48k(seg, sr)
     seg = fades(seg, SR)
     seg = seg * (PEAK / np.abs(seg).max())
-    out = os.path.join(OUT, it['sub'], it['name'])
+    out = os.path.join(OUT, it['sub'], out_name)
     sf.write(out, seg.T.astype(np.float32), SR, subtype='PCM_16')
     z, zsr = sf.read(out, always_2d=True)
     zm = z.mean(axis=1).astype(np.float32)
     flat = float(np.median(librosa.feature.spectral_flatness(y=zm + 1e-9, n_fft=1024, hop_length=256)))
     return dict(dur=round(len(zm) / zsr, 3), peak_db=round(float(20 * np.log10(np.abs(z).max() + 1e-12)), 2),
                 rms_db=round(float(20 * np.log10(np.sqrt(np.mean(zm.astype(np.float64) ** 2)) + 1e-12)), 1), ch=int(z.shape[1]),
-                flat=round(flat, 4), tonal=round(float(tonal_ratio(zm)), 3), harmo=round(float(harmonic_regularity(zm, zsr)), 3),
-                plateau_src=round(float(src_plateau), 5))
+                attaque_s=round(onset_s(z.T, zsr), 3), flat=round(flat, 4), tonal=round(float(tonal_ratio(zm)), 3),
+                harmo=round(float(harmonic_regularity(zm, zsr)), 3), plateau_src=round(float(src_plateau), 5),
+                ecretage_src=[worst, nclip]), None
 
 
 def meta_of(it):
@@ -645,7 +913,7 @@ def meta_of(it):
 
 
 def main():
-    missing = [it['src'] for it in ITEMS if not os.path.exists(it['src'])]
+    missing = [it['src'] for it in ITEMS if not os.path.exists(it['src']) and not it['rejet']]
     if missing:
         sys.exit('sources manquantes :\n' + '\n'.join(missing))
     subs = sorted({it['sub'] for it in ITEMS})
@@ -656,44 +924,74 @@ def main():
                 if f.endswith('.wav') or f == 'catalog.json' or f == 'CREDITS.txt':
                     os.remove(os.path.join(d, f))
         os.makedirs(d, exist_ok=True)
-    catalog, report = [], []
+    catalog, report, rejets, counters = [], [], [], {}
     for it in ITEMS:
-        q = process(it)
+        where = f"{it['sub']}/{it['prefix']} <- {os.path.relpath(it['src'], RAW)}" + (
+            f" [{it['t0']}-{it['t1']} s]" if it['t0'] is not None else f" [événement {it['ev']}]" if it['ev'] is not None else '')
+        if it['rejet']:
+            rejets.append(dict(extrait=where, raison=it['rejet']))
+            print(f'REJET  {where} : {it["rejet"]}', flush=True)
+            continue
+        key = (it['sub'], it['prefix'])
+        name = f"{it['prefix']}_{counters.get(key, 0) + 1:02d}.wav"
+        q, why = process(it, name)
+        if q is None:
+            rejets.append(dict(extrait=where, raison=why))
+            print(f'REJET  {where} : {why}', flush=True)
+            continue
+        counters[key] = counters.get(key, 0) + 1
         P = meta_of(it)
-        e = dict(fichier=f"puissance/{it['sub']}/{it['name']}", categorie=f"puissance/{it['sub']}", tags=it['tags'],
+        e = dict(fichier=f"puissance/{it['sub']}/{name}", categorie=f"puissance/{it['sub']}", tags=it['tags'],
                  description=it['desc'], duree_s=q['dur'], intensite=it['intensite'], source=P['source'], pack=P['pack'],
                  auteur=P['auteur'], licence=P['licence'], enregistrement_reel=it['reel'])
         if it['note']:
             e['note'] = it['note']
         catalog.append(e)
-        report.append(dict(fichier=e['fichier'], src=os.path.relpath(it['src'], RAW), **q))
-        print(f"{e['fichier']:52s} {q['dur']:6.2f}s ch{q['ch']} pk{q['peak_db']:6.2f} rms{q['rms_db']:6.1f} "
-              f"flat{q['flat']:.3f} ton{q['tonal']:.2f} harm{q['harmo']:.2f} plat{q['plateau_src']:.4f}", flush=True)
+        report.append(dict(fichier=e['fichier'], src=os.path.relpath(it['src'], RAW), t0=it['t0'], t1=it['t1'], ev=it['ev'], **q))
+        print(f"{e['fichier']:52s} {q['dur']:6.2f}s ch{q['ch']} pk{q['peak_db']:6.2f} rms{q['rms_db']:6.1f} att{q['attaque_s']:.3f} "
+              f"flat{q['flat']:.3f} ton{q['tonal']:.2f} clip{q['ecretage_src']}", flush=True)
     json.dump(catalog, open(os.path.join(OUT, 'catalog.json'), 'w'), ensure_ascii=False, indent=1)
     for sub in subs:
         cat = [c for c in catalog if c['categorie'] == f'puissance/{sub}']
         json.dump(cat, open(os.path.join(OUT, sub, 'catalog.json'), 'w'), ensure_ascii=False, indent=1)
         write_credits(os.path.join(OUT, sub, 'CREDITS.txt'), cat, f'puissance/{sub}')
-    write_credits(os.path.join(OUT, 'CREDITS.txt'), catalog, 'puissance (toutes sous-catégories)')
-    json.dump(report, open(os.path.join(RAW, 'puissance_controle.json'), 'w'), indent=0)
-    print(len(catalog), 'fichiers')
+    write_credits(os.path.join(OUT, 'CREDITS.txt'), catalog, 'puissance (toutes sous-catégories)', rejets)
+    json.dump(dict(fichiers=report, rejets=rejets), open(os.path.join(RAW, 'puissance_controle.json'), 'w'), indent=0,
+              ensure_ascii=False)
+    print(len(catalog), 'fichiers,', len(rejets), 'extraits rejetés')
 
 
-def write_credits(path, cat, titre):
+def mention(cat):
+    """Ligne de générique construite à partir des auteurs réellement utilisés."""
+    groups = {}
+    for c in cat:
+        src = 'BigSoundBank.com' if 'bigsoundbank' in c['source'] else 'www.soundimage.org' if 'soundimage' in c['source'] \
+            else 'OpenGameArt.org'
+        lic = 'CC0' if c['licence'].startswith('CC0') else 'CC-BY' if c['licence'].startswith('CC-BY') else 'attribution'
+        a = c['auteur'].split(' (')[0] if src != 'www.soundimage.org' else 'Eric Matyas'
+        groups.setdefault((src, lic), set()).add(a)
+    parts = [f"{', '.join(sorted(v, key=str.lower))} ({src}{', ' + lic if lic != 'attribution' else ''})"
+             for (src, lic), v in sorted(groups.items())]
+    return 'Bruitages : ' + ' ; '.join(parts)
+
+
+def write_credits(path, cat, titre, rejets=None):
     by = {}
     for c in cat:
         k = (c['auteur'], c['pack'], c['source'], c['licence'])
         by.setdefault(k, []).append(os.path.basename(c['fichier']))
     lines = [f'CRÉDITS — bruitages {titre}', '',
-             'Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),',
-             'téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.',
-             'Aucun son n’a été synthétisé.', '',
-             'Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;',
-             'InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,',
-             'BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).', '']
+             'Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements, voir « note »',
+             'dans catalog.json), téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) /',
+             'fondus 5-10 ms. Aucun son n’a été synthétisé. Licences : CC0, CC-BY 3.0/4.0, Soundimage (attribution).', '',
+             'Mention à afficher au générique :', '« ' + mention(cat) + ' »', '']
     for (auteur, pack, source, licence), files in sorted(by.items()):
         lines += [f'- {pack}', f'  auteur : {auteur}', f'  licence : {licence}', f'  source : {source}',
                   f'  fichiers : {", ".join(sorted(files))}', '']
+    if rejets:
+        lines += ['', 'Extraits écartés au contrôle (non livrés) :']
+        lines += [f'- {r["extrait"]} : {r["raison"]}' for r in rejets]
+        lines += ['']
     open(path, 'w').write('\n'.join(lines))
 
 

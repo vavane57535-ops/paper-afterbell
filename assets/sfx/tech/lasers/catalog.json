@@ -1,0 +1,798 @@
+[
+ {
+  "fichier": "tech/lasers/blaster_ressort_01.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, fait en vrai bruitage (câble / ressort tendu frappé) : « piou » métallique qui file. Tir laser.",
+  "duree_s": 0.284,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-2-s1758.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #2 » (#1758)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.9,
+   "niveau95_db": -12.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1758",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/blaster_ressort_02.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, fait en vrai bruitage (câble / ressort tendu frappé) : « piou » métallique qui file. Tir laser.",
+  "duree_s": 0.263,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-3-s1759.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #3 » (#1759)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.1,
+   "niveau95_db": -12.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1759",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/blaster_ressort_03.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, fait en vrai bruitage (câble / ressort tendu frappé) : « piou » métallique qui file. Tir laser.",
+  "duree_s": 0.26,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-4-s1760.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #4 » (#1760)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.6,
+   "niveau95_db": -14.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1760",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/blaster_ressort_04.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, fait en vrai bruitage (câble / ressort tendu frappé) : « piou » métallique qui file. Tir laser.",
+  "duree_s": 0.286,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-5-s1761.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #5 » (#1761)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.8,
+   "niveau95_db": -13.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:1761",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/blaster_ressort_05.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, bruitage réel (ressort/câble frappé) : « piou » métallique. Tir laser.",
+  "duree_s": 0.318,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-s0614.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #1 » (#0614)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.7,
+   "niveau95_db": -12.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0614",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/blaster_ressort_06.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, bruitage réel (ressort/câble frappé) : « piou » métallique. Tir laser.",
+  "duree_s": 0.332,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-s0614.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #1 » (#0614)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.1,
+   "niveau95_db": -13.9,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0614",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/blaster_ressort_07.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, bruitage réel (ressort/câble frappé) : « piou » métallique. Tir laser.",
+  "duree_s": 0.27,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-s0614.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #1 » (#0614)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.1,
+   "niveau95_db": -14.3,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0614",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/blaster_ressort_08.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, bruitage réel (ressort/câble frappé) : « piou » métallique. Tir laser.",
+  "duree_s": 0.32,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-s0614.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #1 » (#0614)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.6,
+   "niveau95_db": -13.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0614",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/blaster_ressort_09.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, bruitage réel (ressort/câble frappé) : « piou » métallique. Tir laser.",
+  "duree_s": 0.267,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-s0614.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #1 » (#0614)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.0,
+   "niveau95_db": -13.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0614",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/blaster_ressort_10.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, bruitage réel (ressort/câble frappé) : « piou » métallique. Tir laser.",
+  "duree_s": 0.293,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-s0614.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #1 » (#0614)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.6,
+   "niveau95_db": -13.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0614",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/blaster_ressort_11.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, bruitage réel (ressort/câble frappé) : « piou » métallique. Tir laser.",
+  "duree_s": 0.319,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-s0614.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #1 » (#0614)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.3,
+   "niveau95_db": -13.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0614",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/blaster_ressort_12.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "tir",
+   "blaster",
+   "rayon",
+   "piou"
+  ],
+  "description": "Tir de « blaster » façon Star Wars, bruitage réel (ressort/câble frappé) : « piou » métallique. Tir laser.",
+  "duree_s": 0.264,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/star-wars-blaster-s0614.html",
+  "pack": "BigSoundBank : « Star Wars Blaster #1 » (#0614)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.0,
+   "niveau95_db": -13.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0614",
+   "morceau": null,
+   "conditions": "Studio, Foley, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/ressort_slinky_01.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "rayon",
+   "energie",
+   "ressort",
+   "champ_de_force"
+  ],
+  "description": "Ressort métallique (Slinky) qu’on agite : vibrations métalliques qui « chantent » (≈6,5 s). Rayon d’énergie, champ de force, téléporteur.",
+  "duree_s": 6.695,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/metal-slinky-s0633.html",
+  "pack": "BigSoundBank : « Metal Slinky » (#0633)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -22.5,
+   "niveau95_db": -16.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0633",
+   "morceau": [
+    0.1,
+    6.8
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/lasers/ressort_slinky_02.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "laser",
+   "rayon",
+   "energie",
+   "ressort"
+  ],
+  "description": "Ressort métallique (Slinky), seconde prise : vibrations métalliques (≈4 s).",
+  "duree_s": 4.354,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/metal-slinky-s0633.html",
+  "pack": "BigSoundBank : « Metal Slinky » (#0633)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -20.9,
+   "niveau95_db": -15.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0633",
+   "morceau": [
+    6.9,
+    11.34
+   ],
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/lasers/grand_ressort_tension_01.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "ressort",
+   "tension",
+   "charge",
+   "metal",
+   "canon"
+  ],
+  "description": "Gros ressort qu’on tend et relâche : grincement et vibration métallique grave. Canon d’énergie qui se charge, mécanisme sous tension.",
+  "duree_s": 3.238,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/large-spring-s0206.html",
+  "pack": "BigSoundBank : « Large spring » (#0206)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -19.6,
+   "niveau95_db": -11.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0206",
+   "morceau": null,
+   "conditions": "Studio (1 Rode NT5)"
+  }
+ },
+ {
+  "fichier": "tech/lasers/grand_ressort_tension_02.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "ressort",
+   "tension",
+   "charge",
+   "metal",
+   "canon"
+  ],
+  "description": "Gros ressort qu’on tend et relâche : grincement et vibration métallique grave. Canon d’énergie qui se charge, mécanisme sous tension.",
+  "duree_s": 4.895,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/large-spring-s0206.html",
+  "pack": "BigSoundBank : « Large spring » (#0206)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.5,
+   "niveau95_db": -15.0,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0206",
+   "morceau": null,
+   "conditions": "Studio (1 Rode NT5)"
+  }
+ },
+ {
+  "fichier": "tech/lasers/grand_ressort_tension_03.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "ressort",
+   "tension",
+   "charge",
+   "metal",
+   "canon"
+  ],
+  "description": "Gros ressort qu’on tend et relâche : grincement et vibration métallique grave. Canon d’énergie qui se charge, mécanisme sous tension.",
+  "duree_s": 4.198,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/large-spring-s0206.html",
+  "pack": "BigSoundBank : « Large spring » (#0206)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -18.7,
+   "niveau95_db": -13.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0206",
+   "morceau": null,
+   "conditions": "Studio (1 Rode NT5)"
+  }
+ },
+ {
+  "fichier": "tech/lasers/grand_ressort_tension_04.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "ressort",
+   "tension",
+   "charge",
+   "metal",
+   "canon"
+  ],
+  "description": "Gros ressort qu’on tend et relâche : grincement et vibration métallique grave. Canon d’énergie qui se charge, mécanisme sous tension.",
+  "duree_s": 5.709,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/large-spring-s0206.html",
+  "pack": "BigSoundBank : « Large spring » (#0206)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.6,
+   "niveau95_db": -23.1,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0206",
+   "morceau": null,
+   "conditions": "Studio (1 Rode NT5)"
+  }
+ },
+ {
+  "fichier": "tech/lasers/decharge_electrique_hp_01.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "electrique",
+   "decharge",
+   "bzzt",
+   "court_circuit",
+   "energie"
+  ],
+  "description": "Décharge électrique dans un haut-parleur (appareils branchés sur le même circuit) : « bzzt » électrique sale. Rayon qui touche, court-circuit, électrocution légère.",
+  "duree_s": 0.522,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-shock-s0134.html",
+  "pack": "BigSoundBank : « Electric shock » (#0134)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -25.6,
+   "niveau95_db": -20.6,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0134",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/lasers/decharge_electrique_hp_02.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "electrique",
+   "decharge",
+   "bzzt",
+   "court_circuit",
+   "energie"
+  ],
+  "description": "Décharge électrique dans un haut-parleur (appareils branchés sur le même circuit) : « bzzt » électrique sale. Rayon qui touche, court-circuit, électrocution légère.",
+  "duree_s": 0.141,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-shock-s0134.html",
+  "pack": "BigSoundBank : « Electric shock » (#0134)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -21.5,
+   "niveau95_db": -17.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0134",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/lasers/decharge_electrique_hp_03.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "electrique",
+   "decharge",
+   "bzzt",
+   "court_circuit",
+   "energie"
+  ],
+  "description": "Décharge électrique dans un haut-parleur (appareils branchés sur le même circuit) : « bzzt » électrique sale. Rayon qui touche, court-circuit, électrocution légère.",
+  "duree_s": 0.097,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-shock-s0134.html",
+  "pack": "BigSoundBank : « Electric shock » (#0134)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -29.6,
+   "niveau95_db": -26.8,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0134",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ },
+ {
+  "fichier": "tech/lasers/soudure_arc_01.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "arc_electrique",
+   "soudure",
+   "crepitement",
+   "rayon",
+   "energie"
+  ],
+  "description": "Soudure à l’arc (MIG) : grésillement électrique crépitant (≈1 s). Rayon d’énergie qui brûle, arc électrique.",
+  "duree_s": 0.753,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/short-welds-s0952.html",
+  "pack": "BigSoundBank : « Short welds » (#0952)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -36.1,
+   "niveau95_db": -27.4,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0952",
+   "morceau": null,
+   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/soudure_arc_02.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "arc_electrique",
+   "soudure",
+   "crepitement",
+   "rayon",
+   "energie"
+  ],
+  "description": "Soudure à l’arc (MIG) : grésillement électrique crépitant (≈1 s). Rayon d’énergie qui brûle, arc électrique.",
+  "duree_s": 0.955,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/short-welds-s0952.html",
+  "pack": "BigSoundBank : « Short welds » (#0952)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -30.1,
+   "niveau95_db": -24.2,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0952",
+   "morceau": null,
+   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/soudure_arc_03.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "arc_electrique",
+   "soudure",
+   "crepitement",
+   "rayon",
+   "energie"
+  ],
+  "description": "Soudure à l’arc (MIG) : grésillement électrique crépitant (≈1 s). Rayon d’énergie qui brûle, arc électrique.",
+  "duree_s": 0.682,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/short-welds-s0952.html",
+  "pack": "BigSoundBank : « Short welds » (#0952)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -31.9,
+   "niveau95_db": -27.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0952",
+   "morceau": null,
+   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/soudure_arc_04.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "arc_electrique",
+   "soudure",
+   "crepitement",
+   "rayon",
+   "energie"
+  ],
+  "description": "Soudure à l’arc (MIG) : grésillement électrique crépitant (≈1 s). Rayon d’énergie qui brûle, arc électrique.",
+  "duree_s": 0.923,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/short-welds-s0952.html",
+  "pack": "BigSoundBank : « Short welds » (#0952)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -27.4,
+   "niveau95_db": -22.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0952",
+   "morceau": null,
+   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/soudure_arc_continu_01.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "arc_electrique",
+   "soudure",
+   "continu",
+   "rayon",
+   "faisceau",
+   "boucle"
+  ],
+  "description": "Longue soudure à l’arc : crépitement électrique continu (10 s). Rayon laser maintenu, faisceau.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/long-welding-1-s0950.html",
+  "pack": "BigSoundBank : « Long Welding #1 » (#0950)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -38.9,
+   "niveau95_db": -34.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0950",
+   "morceau": [
+    2.0,
+    12.0
+   ],
+   "conditions": "Outdoor, Tascam DR-40 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/bourdonnement_transfo_ht_01.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "bourdonnement",
+   "electrique",
+   "transformateur",
+   "charge",
+   "energie",
+   "boucle"
+  ],
+  "description": "Transformateur haute tension : bourdonnement électrique grave et puissant (50 Hz et harmoniques), continu. Canon d’énergie chargé, générateur.",
+  "duree_s": 8.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/electric-transformer-4-s2437.html",
+  "pack": "BigSoundBank : « Electric transformer #4 » (#2437)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -8.8,
+   "niveau95_db": -8.7,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:2437",
+   "morceau": [
+    1.0,
+    9.0
+   ],
+   "conditions": "Outdoor, Realistic, SoundDevices MixPre-3 + Sennheiser ME66"
+  }
+ },
+ {
+  "fichier": "tech/lasers/bourdonnement_transfo_02.wav",
+  "categorie": "tech/lasers",
+  "tags": [
+   "bourdonnement",
+   "electrique",
+   "transformateur",
+   "energie"
+  ],
+  "description": "Transformateur électrique : bourdonnement grave (≈2,4 s). Machine sous tension.",
+  "duree_s": 2.428,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-transformer-2-s0086.html",
+  "pack": "BigSoundBank : « Electric Transformer #2 » (#0086)",
+  "auteur": "Joseph Sardin (BigSoundBank / La Sonothèque)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "rms_db": -11.5,
+   "niveau95_db": -7.5,
+   "paliers_ecretage_source": 0,
+   "cle_source": "bsb:0086",
+   "morceau": null,
+   "conditions": "Studio"
+  }
+ }
+]
