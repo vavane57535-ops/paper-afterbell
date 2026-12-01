@@ -1,0 +1,1036 @@
+{
+ "perso": "Ink",
+ "key": "ink",
+ "planche": "pack/references/sprites/Ink_Silver.png",
+ "dossier_sprites": "assets/sprites/ink",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 48,
+ "style": "Sprites custom style Sonic Advance (GBA) de Silver (base Shock Rabbit, ajouts Nebula / Daniel Sidney, planche Cylent Nite), échelle native 1:1, contour gris-bleu foncé, 3/4 vers la droite ; aura psychique cyan dessinée dans certaines images",
+ "animations": [
+  {
+   "nom": "cligne_des_yeux",
+   "categorie": "idle",
+   "images": [
+    "r0_2",
+    "r0_9",
+    "r0_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Pose neutre de 3/4 vers la droite (poing arrière à la taille, bras avant le long du corps) : yeux ouverts (0), paupières mi-closes (1), rouverts (2). Seuls les yeux bougent.",
+   "usage": "à insérer de temps en temps (toutes les 3 à 5 s) sur la pose fixe 'neutre' (r0_2) pendant un dialogue, pour qu'il ne soit pas figé",
+   "interdit": "ne pas jouer en boucle continue (effet GIF) ; pas pour montrer la fatigue (prendre la pose fixe 'blase' r0_9)"
+  },
+  {
+   "nom": "tape_du_pied",
+   "categorie": "emotion",
+   "images": [
+    "r0_2",
+    "r0_4"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Pose neutre ; la pointe du pied avant se lève (1) et retombe (0). Rien d'autre ne bouge.",
+   "usage": "impatience, agacement ('bon, on y va ?') : 2 à 4 tapes puis revenir à la pose fixe",
+   "interdit": "ne pas laisser tourner pendant toute une réplique ; ce n'est pas un pas de marche"
+  },
+  {
+   "nom": "tape_du_pied_blase",
+   "categorie": "emotion",
+   "images": [
+    "r0_9",
+    "r0_10"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Même tape du pied mais paupières mi-closes (air blasé).",
+   "usage": "ennui, exaspération blasée ('c'est long…') : 2 à 4 tapes puis pose fixe 'blase'",
+   "interdit": "ne pas laisser tourner en continu ; pas une marche"
+  },
+  {
+   "nom": "se_met_a_reflechir",
+   "categorie": "emotion",
+   "images": [
+    "r0_2",
+    "r0_6",
+    "r0_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Depuis la pose neutre, lève la main arrière (paume aux cercles cyan) vers le visage (1) puis la pose sous le menton (2).",
+   "usage": "réflexion, doute, 'hmm…' ; rester ensuite sur la dernière image (pose fixe 'reflexion' r0_5)",
+   "interdit": "ne pas boucler ; ce n'est pas un geste de psychokinèse (la main ne vise rien)"
+  },
+  {
+   "nom": "tour_complet_sur_lui_meme",
+   "categorie": "transition",
+   "images": [
+    "r1_0",
+    "r1_1",
+    "r1_2",
+    "r1_3",
+    "r1_4",
+    "r1_5",
+    "r1_6",
+    "r1_7",
+    "r1_8",
+    "r1_9",
+    "r1_10",
+    "r1_11"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Turnaround complet sur place : de dos (0), 3/4 dos vers la gauche (1), profil gauche (2-3), 3/4 gauche (4), presque de face (5), de face (6), presque de face côté droit (7), 3/4 droite (8), profil droit (9), 3/4 dos côté droit (10-11) ; la 11 enchaîne sur la 0. La moitié droite est le miroir de la moitié gauche.",
+   "usage": "pirouette, présentation du perso ; sert surtout de réserve d'images pour les demi-tours ci-dessous",
+   "interdit": "pas pour un coup tournoyant ni une attaque ; ne pas faire plus d'un tour (effet toupie)"
+  },
+  {
+   "nom": "demi_tour_par_la_face",
+   "categorie": "transition",
+   "images": [
+    "r1_4",
+    "r1_5",
+    "r1_6",
+    "r1_7",
+    "r1_8"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Part de 3/4 vers la GAUCHE (0), passe presque de face (1), de face (2), presque de face côté droit (3) et finit 3/4 vers la DROITE dans la pose d'idle (4).",
+   "usage": "se retourner sur place pour changer de côté (en miroir : de la droite vers la gauche) ; se tourner vers la caméra en s'arrêtant sur l'image 2",
+   "interdit": "attention : il commence tourné à GAUCHE et finit tourné à DROITE (sur la planche)"
+  },
+  {
+   "nom": "se_retourne_de_dos",
+   "categorie": "transition",
+   "images": [
+    "r1_8",
+    "r1_9",
+    "r1_10",
+    "r1_11",
+    "r1_12"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "De 3/4 droite (0), profil droit (1), 3/4 dos (2-3), complètement de dos (4).",
+   "usage": "tourner le dos à quelqu'un (vexé, part, regarde au loin)",
+   "interdit": "aucune marche de dos n'existe : ne pas faire glisser l'image de dos pour simuler une marche"
+  },
+  {
+   "nom": "se_retourne_depuis_le_dos",
+   "categorie": "transition",
+   "images": [
+    "r1_12",
+    "r1_11",
+    "r1_10",
+    "r1_9",
+    "r1_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Les mêmes images que se_retourne_de_dos dans l'ordre inverse (légitime : c'est une rotation sur place) : de dos (0) jusqu'à 3/4 droite (4).",
+   "usage": "se retourne vers son interlocuteur après lui avoir tourné le dos ('…Quoi ?')",
+   "interdit": "finit en regardant à DROITE (sur la planche)"
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r2_0",
+    "r2_1",
+    "r2_2",
+    "r2_3",
+    "r2_4",
+    "r2_5",
+    "r2_6",
+    "r2_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Cycle de marche de 8 images, tête de profil (un seul œil visible), bras le long du corps ; la 7 enchaîne sur la 0.",
+   "usage": "marche normale vers la droite (miroir pour la gauche)",
+   "interdit": "ne jamais jouer à l'envers (il reculerait) ; pas pour courir"
+  },
+  {
+   "nom": "marche_tete_tournee",
+   "categorie": "deplacement",
+   "images": [
+    "r2_8",
+    "r2_9",
+    "r2_10",
+    "r2_11",
+    "r2_12",
+    "r2_13",
+    "r2_14",
+    "r2_15"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Même cycle de marche (corps identique pixel pour pixel) mais tête tournée de 3/4 vers la caméra (deux yeux visibles).",
+   "usage": "marcher en parlant ou en regardant un peu vers la caméra / vers quelqu'un qui le suit",
+   "interdit": "ne jamais jouer à l'envers ; pas pour courir"
+  },
+  {
+   "nom": "marche_main_tendue",
+   "categorie": "deplacement",
+   "images": [
+    "r8_0",
+    "r8_1",
+    "r8_2",
+    "r8_3",
+    "r8_4",
+    "r8_5",
+    "r8_6",
+    "r8_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Marche de 8 images en gardant le bras avant tendu, main ouverte paume vers l'avant (pouvoir maintenu en avançant).",
+   "usage": "avance en maintenant un objet ou un ennemi figé / repoussé par psychokinèse",
+   "interdit": "pas pour une marche normale (le bras tendu n'a de sens qu'avec un pouvoir actif) ; ne pas jouer à l'envers"
+  },
+  {
+   "nom": "marche_main_tendue_aura_legere",
+   "categorie": "deplacement",
+   "images": [
+    "r9_0",
+    "r9_1",
+    "r9_2",
+    "r9_3",
+    "r9_4",
+    "r9_5",
+    "r9_6",
+    "r9_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Mêmes images que marche_main_tendue avec un liseré d'aura cyan autour du corps et des yeux qui virent au vert.",
+   "usage": "psychokinèse qui monte en puissance pendant qu'il avance ; on peut passer d'une ligne d'aura à la suivante au même index (positions identiques)",
+   "interdit": "pas pour une marche normale ; ne pas jouer à l'envers"
+  },
+  {
+   "nom": "marche_main_tendue_aura_forte",
+   "categorie": "deplacement",
+   "images": [
+    "r10_0",
+    "r10_1",
+    "r10_2",
+    "r10_3",
+    "r10_4",
+    "r10_5",
+    "r10_6",
+    "r10_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Mêmes images, aura cyan sur presque tout le corps (seules les mèches restent grises).",
+   "usage": "pouvoir très actif en avançant (repousse une foule, tient un gros objet)",
+   "interdit": "pas pour une marche normale ; ne pas jouer à l'envers"
+  },
+  {
+   "nom": "marche_main_tendue_aura_pleine",
+   "categorie": "deplacement",
+   "images": [
+    "r11_0",
+    "r11_1",
+    "r11_2",
+    "r11_3",
+    "r11_4",
+    "r11_5",
+    "r11_6",
+    "r11_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Mêmes images, tout le corps blanc-cyan lumineux.",
+   "usage": "puissance maximale en avançant (moment épique)",
+   "interdit": "pas pour une marche normale ; pas en dialogue calme ; ne pas jouer à l'envers"
+  },
+  {
+   "nom": "court",
+   "categorie": "deplacement",
+   "images": [
+    "r8_8",
+    "r8_9",
+    "r8_10",
+    "r8_11",
+    "r8_12",
+    "r8_13",
+    "r8_14",
+    "r8_15"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 15,
+   "description": "Course de 8 images : penché en avant, grandes enjambées, bras qui balancent ; la 7 enchaîne sur la 0.",
+   "usage": "course vers la droite (miroir pour la gauche)",
+   "interdit": "ne jamais jouer à l'envers ; pas pour une marche lente"
+  },
+  {
+   "nom": "court_aura_legere",
+   "categorie": "deplacement",
+   "images": [
+    "r9_8",
+    "r9_9",
+    "r9_10",
+    "r9_11",
+    "r9_12",
+    "r9_13",
+    "r9_14",
+    "r9_15"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 15,
+   "description": "Même course avec liseré d'aura cyan et yeux verts.",
+   "usage": "court en chargeant son pouvoir ; passer de ligne en ligne au même index pour faire monter l'aura",
+   "interdit": "ne jamais jouer à l'envers"
+  },
+  {
+   "nom": "court_aura_forte",
+   "categorie": "deplacement",
+   "images": [
+    "r10_8",
+    "r10_9",
+    "r10_10",
+    "r10_11",
+    "r10_12",
+    "r10_13",
+    "r10_14",
+    "r10_15"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 15,
+   "description": "Même course, aura cyan sur presque tout le corps.",
+   "usage": "course en pleine puissance (poursuite, charge vers l'ennemi)",
+   "interdit": "ne jamais jouer à l'envers"
+  },
+  {
+   "nom": "court_aura_pleine",
+   "categorie": "deplacement",
+   "images": [
+    "r11_8",
+    "r11_9",
+    "r11_10",
+    "r11_11",
+    "r11_12",
+    "r11_13",
+    "r11_14",
+    "r11_15"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 15,
+   "description": "Même course, tout le corps blanc-cyan lumineux.",
+   "usage": "course à puissance maximale (moment épique)",
+   "interdit": "ne jamais jouer à l'envers ; pas en scène calme"
+  },
+  {
+   "nom": "vol_horizontal",
+   "categorie": "deplacement",
+   "images": [
+    "r3_0",
+    "r3_1",
+    "r3_2",
+    "r3_3",
+    "r3_4"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "Vole à plat ventre façon super-héros, tête relevée, jambes repliées qui pendent : mains sous le menton (0), bras lancés vers l'avant (1-2), bras rabattus le long du corps (3-4) ; la 4 est presque identique à la 0.",
+   "usage": "déplacement en vol rapide (voyage, poursuite aérienne) ; pour un long trajet, tenir l'image 3 ou 4 (bras en arrière) plutôt que boucler",
+   "interdit": "ce n'est PAS un perso allongé au sol ni un KO (il est en l'air, rien ne touche le sol) ; ne pas jouer à l'envers"
+  },
+  {
+   "nom": "saute",
+   "categorie": "saut",
+   "images": [
+    "r6_0",
+    "r6_1",
+    "r6_2",
+    "r6_3",
+    "r6_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 12,
+   "description": "Debout de profil, bras croisés, tête relevée (0), s'accroupit bras repliés contre le torse (1), décolle bras levé devant la tête, jambes repliées (2), en l'air un bras devant (3), en l'air bras arrière levé derrière la tête, jambes tendues vers le bas (4).",
+   "usage": "saut / décollage ; enchaîner sur en_l_air ou sur activation_levitation (qui commence par la même image que la 4)",
+   "interdit": "pas pour une chute ni un atterrissage (seule l'image 1 peut servir de réception accroupie)"
+  },
+  {
+   "nom": "en_l_air",
+   "categorie": "saut",
+   "images": [
+    "r6_6",
+    "r6_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 6,
+   "description": "En l'air, bras arrière levé derrière la tête, main avant devant le menton, jambes pendantes ; entre les deux images seul le bout des mèches arrière bouge.",
+   "usage": "suspendu en l'air, sommet d'un saut, descente contrôlée",
+   "interdit": "ce n'est pas la lévitation psychique (pas d'aura, bras pas écartés) ; pas pour un perso projeté par un coup"
+  },
+  {
+   "nom": "activation_levitation",
+   "categorie": "special",
+   "images": [
+    "r7_0",
+    "r7_1",
+    "r7_2",
+    "r7_3",
+    "r7_4",
+    "r7_5",
+    "r7_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 12,
+   "description": "En l'air sans aura (0, identique à r6_4), puis devient entièrement blanc-cyan lumineux, bras écartés, avec une gerbe de particules cyan derrière/sous ses pieds (1) qui se dissipe peu à peu (2-5) ; aura seule sans particules (6).",
+   "usage": "il active sa lévitation / son pouvoir en plein saut ; enchaîner sur levitation_aura (ou couper sur levitation pour revenir aux couleurs normales)",
+   "interdit": "les particules partent du côté opposé à son regard : ne pas les faire partir devant lui ; pas un dégât (ce n'est pas une électrocution)"
+  },
+  {
+   "nom": "levitation_aura",
+   "categorie": "special",
+   "images": [
+    "r6_5",
+    "r7_6"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 4,
+   "description": "Lévite tout illuminé blanc-cyan, bras écartés paumes ouvertes, jambes pendantes ; mains et jambes oscillent légèrement entre les deux images.",
+   "usage": "lévitation pleine puissance, moment épique, pendant qu'il soulève quelque chose d'énorme",
+   "interdit": "pas pour un dialogue calme (trop intense) ; pas comme dégât"
+  },
+  {
+   "nom": "levitation",
+   "categorie": "special",
+   "images": [
+    "r7_7",
+    "r7_8"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 4,
+   "description": "Flotte en couleurs normales, bras écartés paumes ouvertes (cercles cyan des gants), jambes pendantes ; mains et jambes oscillent légèrement entre les deux images.",
+   "usage": "lévitation calme, plane au-dessus des autres, parle en l'air (si plan fixe : tenir une seule image)",
+   "interdit": "pas pour une chute ni pour un perso projeté"
+  },
+  {
+   "nom": "psychokinese_tend_la_main",
+   "categorie": "special",
+   "images": [
+    "r4_0",
+    "r4_1",
+    "r4_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Garde poings devant (0), tend le bras avant main ouverte paume vers l'avant (1), lève la main plus haut en fléchissant un peu les jambes (2) : saisir puis soulever à distance. Sans aura.",
+   "usage": "soulever / figer un objet ou un ennemi à distance (le moteur ajoute un contour cyan sur la cible) ; s'arrêter sur 1 pour figer, sur 2 pour soulever",
+   "interdit": "ce n'est pas un coup de poing ni une poussée au contact ; ne pas boucler"
+  },
+  {
+   "nom": "psychokinese_aura",
+   "categorie": "special",
+   "images": [
+    "r4_3",
+    "r4_4",
+    "r4_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Même geste avec l'aura qui monte : garde avec liseré cyan et yeux verts (0), bras tendu, aura sur tout le corps (1), bras tendu entièrement blanc-cyan lumineux (2).",
+   "usage": "psychokinèse puissante (projeter, figer un groupe, arrêter un projectile) ; tenir l'image 2 pendant l'effort",
+   "interdit": "ne pas boucler (l'aura clignoterait) ; ce n'est pas une transformation 'super'"
+  },
+  {
+   "nom": "accroupi_charge_aura",
+   "categorie": "special",
+   "images": [
+    "r4_9",
+    "r4_10",
+    "r4_11",
+    "r4_12"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Un genou à terre, une main posée au sol et l'autre levée près de la tête, regard droit devant (0), puis l'aura cyan monte des pieds (1), couvre le corps (2), tout blanc-cyan (3).",
+   "usage": "il rassemble sa puissance avant un grand coup psychique, ou se relève plein d'énergie après une réception",
+   "interdit": "pas pour un perso blessé qui s'effondre (il est stable et regarde devant lui)"
+  },
+  {
+   "nom": "poussee_psychique",
+   "categorie": "attaque",
+   "images": [
+    "r6_8",
+    "r6_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Fente avant jambes écartées, buste penché, paume avant projetée à bout de bras (main tramée = mouvement rapide / onde) (0) ; même pose, mèches arrière fouettées vers l'arrière (1).",
+   "usage": "repousser quelqu'un d'une onde de la paume ; précéder d'une garde (r4_0) tenue 3-4 images ; contact sur l'image 0",
+   "interdit": "jouer une seule fois (pas en boucle) ; ce n'est pas un coup de poing (main ouverte)"
+  },
+  {
+   "nom": "se_retourne_main_tendue",
+   "categorie": "special",
+   "images": [
+    "r5_0",
+    "r5_1",
+    "r5_2",
+    "r5_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Garde 3/4 droite poings levés (0), pivote de face (1), de face, le bras part vers la gauche (2), finit 3/4 vers la GAUCHE bras tendu paume ouverte (3).",
+   "usage": "se retourner pour arrêter par psychokinèse quelque chose qui arrive dans son dos (projectile, ennemi)",
+   "interdit": "il finit tourné à GAUCHE (sur la planche) : enchaîner avec saisie_psychique_poing, qui regarde G"
+  },
+  {
+   "nom": "saisie_psychique_poing",
+   "categorie": "special",
+   "images": [
+    "r5_3",
+    "r5_4",
+    "r5_5"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Tourné vers la gauche, bras tendu paume ouverte (0), la main remonte doigts recourbés (1), serre le poing (2) ; l'autre main reste contre la poitrine.",
+   "usage": "attrape, écrase ou broie quelque chose à distance ; menace ('je te tiens')",
+   "interdit": "pas un coup de poing (le bras ne frappe pas) ; regarde à GAUCHE sur la planche"
+  },
+  {
+   "nom": "concentration_de_face_ouvre_les_yeux",
+   "categorie": "special",
+   "images": [
+    "r3_10",
+    "r3_12"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 4,
+   "description": "De face, bras écartés mains grandes ouvertes doigts tendus : yeux fermés (0), puis yeux ouverts (1).",
+   "usage": "il se concentre puis déploie son pouvoir face caméra (plan épique) ; tenir l'image 1 ensuite",
+   "interdit": "ne pas alterner 0/1 en boucle (il clignerait) ; pas en dialogue banal"
+  },
+  {
+   "nom": "emeraude_levitee_de_face",
+   "categorie": "special",
+   "images": [
+    "r3_11",
+    "r3_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 4,
+   "description": "Même pose de face, une émeraude verte flotte devant sa poitrine : yeux fermés (0), puis ouverts (1).",
+   "usage": "fait léviter un objet précieux devant lui (émeraude = cristal / cœur du serveur si l'histoire en a un)",
+   "interdit": "ne pas alterner 0/1 en boucle ; ne pas enchaîner avec concentration_de_face (l'émeraude apparaîtrait/disparaîtrait)"
+  },
+  {
+   "nom": "tend_l_emeraude",
+   "categorie": "special",
+   "images": [
+    "r3_8",
+    "r3_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout de profil, tient une émeraude verte près du buste (0), puis la tend à bout de bras (1) ; l'autre main reste basse, ouverte.",
+   "usage": "tendre / présenter un objet à quelqu'un",
+   "interdit": "pas un coup (le bras ne frappe pas)"
+  },
+  {
+   "nom": "crie",
+   "categorie": "emotion",
+   "images": [
+    "r4_6",
+    "r4_7",
+    "r4_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Garde poings devant (0), se penche en arrière bouche grande ouverte (rouge), yeux grands ouverts, poing avant serré devant la poitrine (1), même pose, mèches arrière qui retombent (2).",
+   "usage": "crier de colère, s'exclamer avec force, cri d'effort, recul choqué ('Quoi ?!') ; rester sur l'image 1 ou 2",
+   "interdit": "ce n'est pas une anim de dégât (pas de grimace de douleur) ; pas pour parler normalement"
+  },
+  {
+   "nom": "projete_en_arriere",
+   "categorie": "degat",
+   "images": [
+    "r4_13",
+    "r4_14"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "Projeté en l'air en vrille, corps renversé : tête au centre tournée vers le haut-droite, bouche ouverte, un œil plissé de douleur, mains en haut à gauche, une jambe en l'air à droite, l'autre vers le bas ; seules les mains bougent entre les 2 images.",
+   "usage": "touché par un gros coup venant du côté où il regarde : il vole en arrière (vers la gauche sur la planche) en tournant",
+   "interdit": "pas pour un saut, une vrille volontaire ou un vol ; pas en dialogue"
+  },
+  {
+   "nom": "hurle_tete_renversee",
+   "categorie": "degat",
+   "images": [
+    "r3_14"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "De face, bras écartés mains ouvertes, jambes écartées, tête renversée en arrière : on ne voit que le dessous du museau, la bouche grande ouverte (rouge) et le nez noir en haut.",
+   "usage": "cri de douleur extrême (frappé par une énergie, électrocuté) ou hurlement de rage / désespoir quand il libère toute sa puissance (image fixe, avec tremblement)",
+   "interdit": "jamais en dialogue normal ; pas une simple surprise (c'est un hurlement)"
+  },
+  {
+   "nom": "choc_de_face_bras_en_l_air",
+   "categorie": "ko",
+   "images": [
+    "r4_15"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 1,
+   "description": "De face, bras levés mains ouvertes, jambes écartées, yeux grands ouverts, bouche en O : c'est la pose de 'mort' des jeux Sonic Advance.",
+   "usage": "KO façon jeu vidéo : soufflé par une explosion, éjecté hors de l'écran ou vers la caméra",
+   "interdit": "ne pas l'utiliser comme simple surprise en dialogue ; ce n'est pas un perso allongé au sol"
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre",
+   "image": "r0_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout 3/4 vers la droite, poing arrière à la taille, bras avant le long du corps, regard droit légèrement plissé.",
+   "usage": "dialogue : neutre, sérieux, calme, sûr de lui (meilleure pose de gros plan)"
+  },
+  {
+   "nom": "neutre_regard_ouvert",
+   "image": "r0_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Même pose, yeux grands ouverts, regard plus doux.",
+   "usage": "dialogue : écoute, attentif, curieux, gentil"
+  },
+  {
+   "nom": "blase",
+   "image": "r0_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Même pose, paupières mi-closes.",
+   "usage": "dialogue : blasé, sceptique, pas impressionné, fatigué, ironie"
+  },
+  {
+   "nom": "yeux_fermes",
+   "image": "r0_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout, yeux fermés, bras avant détendu.",
+   "usage": "dialogue : soupir, patience, résignation, tristesse contenue, 'laisse tomber…'"
+  },
+  {
+   "nom": "bras_croises",
+   "image": "r0_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout 3/4, bras croisés devant le torse (à cette taille on voit surtout les deux gants, un de chaque côté), regard droit.",
+   "usage": "dialogue : sûr de lui, agacé, attend une explication, désapprouve"
+  },
+  {
+   "nom": "reflexion",
+   "image": "r0_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Main sous le menton (paume aux cercles cyan), regard devant.",
+   "usage": "dialogue : réflexion, doute, 'hmm…', analyse un plan"
+  },
+  {
+   "nom": "hesite_main_levee",
+   "image": "r0_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Main levée à hauteur de poitrine, en chemin vers le menton.",
+   "usage": "dialogue : hésite, cherche ses mots, 'euh… attends'"
+  },
+  {
+   "nom": "mains_ouvertes",
+   "image": "r0_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Les deux mains ouvertes de chaque côté, paumes vers le haut, à hauteur de taille.",
+   "usage": "dialogue : haussement d'épaules, 'je sais pas', explique, se justifie, 'qu'est-ce que tu veux que je fasse ?'"
+  },
+  {
+   "nom": "pointe_du_doigt",
+   "image": "r0_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Pointe l'index vers l'avant, l'autre main contre la poitrine.",
+   "usage": "dialogue : accuse, désigne, donne un ordre, 'toi !'"
+  },
+  {
+   "nom": "face_camera",
+   "image": "r1_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, bras le long du corps, poings souples, regard sérieux (vue de face : le miroir ne change rien).",
+   "usage": "dialogue : s'adresse au groupe ou à la caméra, annonce, discours de chef"
+  },
+  {
+   "nom": "presque_de_face",
+   "image": "r1_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Presque de face, légèrement tourné vers la droite, bras le long du corps.",
+   "usage": "dialogue : parle à quelqu'un à côté de lui en restant tourné vers la caméra"
+  },
+  {
+   "nom": "profil_droit",
+   "image": "r1_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil strict vers la droite, bras le long du corps.",
+   "usage": "dialogue : face-à-face de profil, deux persos qui se toisent"
+  },
+  {
+   "nom": "de_dos",
+   "image": "r1_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Complètement de dos, bras le long du corps.",
+   "usage": "dialogue : tourne le dos, regarde au loin, départ dramatique, plan par-dessus l'épaule"
+  },
+  {
+   "nom": "bras_croises_tete_haute",
+   "image": "r6_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout de profil, bras croisés (même corps que r0_0), tête relevée, regard vers le haut, paupières un peu baissées.",
+   "usage": "dialogue : fier, hautain, 'pff', regarde le ciel / au loin"
+  },
+  {
+   "nom": "pret_au_combat",
+   "image": "r4_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Garde basse, poings devant le corps, jambes un peu écartées.",
+   "usage": "prêt à agir, vigilant ; anticipation avant un pouvoir ou la poussée psychique"
+  },
+  {
+   "nom": "garde_poings_leves",
+   "image": "r5_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Garde 3/4 droite, poings levés devant lui.",
+   "usage": "dialogue : déterminé, défi, 'viens te battre'"
+  },
+  {
+   "nom": "garde_de_face",
+   "image": "r5_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Presque de face, un poing levé devant lui, l'autre bras bas.",
+   "usage": "dialogue : déterminé face caméra, prêt à se battre"
+  },
+  {
+   "nom": "bras_croises_regard_gauche",
+   "image": "r5_6",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Presque de face, bras croisés, tête tournée vers la GAUCHE.",
+   "usage": "dialogue : boude, désapprouve en regardant ailleurs, sûr de lui"
+  },
+  {
+   "nom": "main_tendue_stop",
+   "image": "r5_3",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Tourné vers la GAUCHE, bras tendu paume ouverte vers l'avant, l'autre main contre la poitrine.",
+   "usage": "dialogue : 'Stop !', 'Arrête !', retient quelqu'un ; psychokinèse dirigée vers la gauche"
+  },
+  {
+   "nom": "poing_serre",
+   "image": "r5_5",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Tourné vers la GAUCHE, poing serré levé devant lui, l'autre main contre la poitrine.",
+   "usage": "dialogue : colère contenue, détermination, 'je vais t'écraser'"
+  },
+  {
+   "nom": "main_tendue_psychokinese",
+   "image": "r4_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras avant tendu, main ouverte paume vers l'avant, sans aura.",
+   "usage": "psychokinèse : fige / retient à distance (ajouter le contour cyan sur la cible) ; dialogue : 'pas un geste'"
+  },
+  {
+   "nom": "souleve",
+   "image": "r4_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Main tendue levée plus haut, jambes un peu fléchies.",
+   "usage": "psychokinèse : soulève un objet ou un ennemi à distance"
+  },
+  {
+   "nom": "main_tendue_aura",
+   "image": "r4_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras tendu main ouverte, aura cyan sur tout le corps, yeux verts.",
+   "usage": "psychokinèse puissante (projette, fige un groupe, arrête un projectile)"
+  },
+  {
+   "nom": "pleine_puissance",
+   "image": "r4_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras tendu, corps entièrement blanc-cyan lumineux.",
+   "usage": "puissance maximale, effort extrême"
+  },
+  {
+   "nom": "concentration_de_face",
+   "image": "r3_10",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, bras écartés mains grandes ouvertes, yeux fermés.",
+   "usage": "concentration, rassemble son pouvoir, médite"
+  },
+  {
+   "nom": "pouvoir_deploye_de_face",
+   "image": "r3_12",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, bras écartés mains grandes ouvertes, yeux ouverts sévères.",
+   "usage": "dialogue/action : menaçant, déterminé, pouvoir déployé face caméra"
+  },
+  {
+   "nom": "emeraude_levitee",
+   "image": "r3_13",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, bras écartés, une émeraude verte flotte devant sa poitrine, yeux ouverts.",
+   "usage": "fait léviter un objet précieux devant lui"
+  },
+  {
+   "nom": "crie",
+   "image": "r4_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Penché en arrière, bouche grande ouverte, yeux grands ouverts, poing serré devant la poitrine.",
+   "usage": "dialogue : colère, crie sur quelqu'un, exclamation choquée"
+  },
+  {
+   "nom": "genou_a_terre",
+   "image": "r4_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Un genou à terre, une main au sol, l'autre levée près de la tête, regard droit devant.",
+   "usage": "épuisé mais tient tête, à bout de souffle ; ou réception façon super-héros"
+  },
+  {
+   "nom": "accroupi_bras_replies",
+   "image": "r6_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Accroupi de profil, bras repliés contre le torse, mèches dressées.",
+   "usage": "élan juste avant un saut, ou réception accroupie d'un saut"
+  },
+  {
+   "nom": "brandit_emeraude",
+   "image": "r3_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout de profil, brandit une émeraude verte à hauteur du visage.",
+   "usage": "montre fièrement un objet, triomphe ('je l'ai !')"
+  },
+  {
+   "nom": "deux_emeraudes",
+   "image": "r3_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tient une émeraude verte dans une main et une violette dans l'autre, à hauteur de poitrine.",
+   "usage": "compare / présente deux objets"
+  },
+  {
+   "nom": "tend_emeraude_main_poitrine",
+   "image": "r3_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tend une émeraude verte à bout de bras, l'autre main contre la poitrine.",
+   "usage": "offre / remet un objet à quelqu'un"
+  },
+  {
+   "nom": "levitation_calme",
+   "image": "r7_7",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Flotte en couleurs normales, bras écartés paumes ouvertes, jambes pendantes.",
+   "usage": "dialogue en l'air, domine la scène, calme et puissant"
+  },
+  {
+   "nom": "levitation_aura",
+   "image": "r6_5",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Flotte tout illuminé blanc-cyan, bras écartés.",
+   "usage": "moment épique, pleine puissance en l'air"
+  },
+  {
+   "nom": "en_l_air",
+   "image": "r6_6",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, bras arrière levé derrière la tête, jambes pendantes.",
+   "usage": "sommet d'un saut, suspendu un instant"
+  }
+ ],
+ "effets": [],
+ "a_eviter": [
+  {
+   "image": "r5_7",
+   "raison": "Amy (autre personnage, rose) qui serre Silver dans ses bras : pas Ink, personnage absent du film"
+  },
+  {
+   "image": "r5_8",
+   "raison": "Amy qui serre Silver dans ses bras (2e image) : pas Ink, personnage absent du film"
+  },
+  {
+   "image": "r6_10",
+   "raison": "Silver SANS BRAS (calque de base pour le câlin d'Amy) : inutilisable seul"
+  },
+  {
+   "image": "r6_11",
+   "raison": "Silver SANS BRAS (calque de base pour le câlin d'Amy, variante) : inutilisable seul"
+  },
+  {
+   "image": "r7_9",
+   "raison": "seulement les deux chaussures (morceau du montage du câlin d'Amy)"
+  }
+ ],
+ "manque": [
+  "bouche qui parle (aucune image de parole : poses fixes + gestes r0_7 / r0_8 / r4_7)",
+  "sourire / rire",
+  "peur (recule effrayé, se protège)",
+  "tristesse tête basse / larmes",
+  "surprise simple (r4_15 est la pose de mort : interdite pour ça)",
+  "blessé debout (se tient le bras, essoufflé, titube)",
+  "touché léger debout (petit recul de douleur sur place)",
+  "KO allongé au sol / a_terre",
+  "se relève",
+  "chute dédiée (tombe) et atterrissage dédié (seul r6_1 peut servir de réception)",
+  "victoire (poing levé, pouce levé)",
+  "garde / bouclier psychique qui bloque un coup",
+  "geste de lancer / projeter un objet par psychokinèse (seule la poussée de paume r6_8 existe)",
+  "coups au corps à corps (poing, pied, combo) — logique pour un perso psychique",
+  "effets séparés : contour cyan à poser sur les objets soulevés, ondes, débris, projectiles psychiques (à dessiner par le moteur)",
+  "désactivation de la lévitation (passage brutal de l'aura r7_6 aux couleurs normales r7_7) et atterrissage depuis la lévitation",
+  "marche ou course de face / de dos",
+  "freinage / dérapage"
+ ],
+ "meilleure_pose_dialogue": "r0_2",
+ "notes": "Échelle native 1:1 (vérifié : seulement 20 % de blocs 2x2 uniformes et 50 % de voisins identiques, comme un sprite non agrandi) : la planche n'est PAS pré-agrandie. Ink debout en idle = 48 px (r0_2), nettement plus grand qu'Evan (33) ou Ashura (35) : le moteur doit le réduire (~0,7) pour garder des tailles cohérentes. Style : sprites custom façon Sonic Advance (GBA), 3/4 vers la droite, contour gris-bleu foncé, gants aux cercles cyan ; les lignes 9, 10 et 11 reprennent exactement la ligne 8 (marche main tendue + course) avec une aura cyan de plus en plus forte (mêmes positions : on peut changer de ligne au même index). Pour les vues de face (r1_6, r3_10-13, r3_14, r4_15, r5_1), 'regarde'=D par convention : le miroir ne change rien. Seules regardent à GAUCHE : r1_1-r1_5 (moitié gauche du turnaround) et r5_2-r5_6 ; demi_tour_par_la_face, se_retourne_main_tendue et se_retourne_de_dos changent de direction en cours de route (écrit dans chaque description). Aucune image n'est un effet séparé : les émeraudes sont tenues/lévitées dans l'image, les particules de r7_1-r7_5 sont collées au perso. Le groupe en haut à droite (r5_7, r5_8, r6_10, r6_11, r7_9) est un montage de câlin avec Amy : à éviter. Découpe : python3 -I tools/slice_sheet.py pack/references/sprites/Ink_Silver.png assets/sprites/ink --bg 0,64,64 --exclude 0,0,740,240 --keep-enclosed 0 puis python3 -I work/ink/fix_boxes.py (sépare r3_7/r3_8 que --gap 1 soudait — 2 colonnes vides entre eux — et supprime un éclat de particules de la ligne 7 déjà contenu dans la boîte de r7_4 ; renumérote et refait les planches-contact). --exclude retire le logo 'Cylent Nite', les crédits et le trait de séparation (y<240) ; --keep-enclosed 0 car les trous entre bras/jambes sont du fond (0,64,64), le perso n'utilise jamais cette couleur."
+}

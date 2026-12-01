@@ -1,0 +1,577 @@
+[
+ {
+  "fichier": "combat/sol/debris_pierres_01.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "impact",
+   "eboulis"
+  ],
+  "description": "Galets de 1 à 3 kg qui tombent sur un tas de pierres : impact pierreux + petits débris qui roulent.",
+  "duree_s": 0.495,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+  "pack": "BigSoundBank : « Fall of Stone » (#1022)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_pierres_02.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "impact",
+   "eboulis"
+  ],
+  "description": "Galets de 1 à 3 kg qui tombent sur un tas de pierres : impact pierreux + petits débris qui roulent.",
+  "duree_s": 0.755,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+  "pack": "BigSoundBank : « Fall of Stone » (#1022)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_pierres_03.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "impact",
+   "eboulis"
+  ],
+  "description": "Galets de 1 à 3 kg qui tombent sur un tas de pierres : impact pierreux + petits débris qui roulent.",
+  "duree_s": 0.692,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+  "pack": "BigSoundBank : « Fall of Stone » (#1022)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_pierres_04.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "impact",
+   "eboulis"
+  ],
+  "description": "Galets de 1 à 3 kg qui tombent sur un tas de pierres : impact pierreux + petits débris qui roulent.",
+  "duree_s": 0.395,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+  "pack": "BigSoundBank : « Fall of Stone » (#1022)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_pierres_05.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "impact",
+   "eboulis"
+  ],
+  "description": "Galets de 1 à 3 kg qui tombent sur un tas de pierres : impact pierreux + petits débris qui roulent.",
+  "duree_s": 0.23,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+  "pack": "BigSoundBank : « Fall of Stone » (#1022)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_pierres_06.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "impact",
+   "eboulis"
+  ],
+  "description": "Galets de 1 à 3 kg qui tombent sur un tas de pierres : impact pierreux + petits débris qui roulent.",
+  "duree_s": 0.674,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+  "pack": "BigSoundBank : « Fall of Stone » (#1022)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_pierres_07.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "impact",
+   "eboulis"
+  ],
+  "description": "Galets de 1 à 3 kg qui tombent sur un tas de pierres : impact pierreux + petits débris qui roulent.",
+  "duree_s": 0.749,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+  "pack": "BigSoundBank : « Fall of Stone » (#1022)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_pierres_08.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "impact",
+   "eboulis"
+  ],
+  "description": "Galets de 1 à 3 kg qui tombent sur un tas de pierres : impact pierreux + petits débris qui roulent.",
+  "duree_s": 0.588,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+  "pack": "BigSoundBank : « Fall of Stone » (#1022)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_pierres_09.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "impact",
+   "eboulis"
+  ],
+  "description": "Galets de 1 à 3 kg qui tombent sur un tas de pierres : impact pierreux + petits débris qui roulent.",
+  "duree_s": 0.636,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+  "pack": "BigSoundBank : « Fall of Stone » (#1022)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_pierres_10.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "impact",
+   "eboulis"
+  ],
+  "description": "Galets de 1 à 3 kg qui tombent sur un tas de pierres : impact pierreux + petits débris qui roulent.",
+  "duree_s": 0.339,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+  "pack": "BigSoundBank : « Fall of Stone » (#1022)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/eboulement_01.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "eboulement",
+   "pierre",
+   "debris",
+   "long"
+  ],
+  "description": "Pierres qui dégringolent (éboulement) pendant plusieurs secondes.",
+  "duree_s": 3.252,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/falling-rock",
+  "pack": "Falling Rock",
+  "auteur": "spookymodem",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/eboulement_02.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "eboulement",
+   "grondement",
+   "sol",
+   "effondrement"
+  ],
+  "description": "Grondement d’éboulement (lentilles versées dans une marmite, enregistrement ralenti et égalisé) : sol qui s’effondre.",
+  "duree_s": 3.595,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/cave-in",
+  "pack": "Cave In",
+  "auteur": "StarNinjas",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "note": "enregistrement réel retravaillé (ralenti + égalisation) par l’auteur"
+ },
+ {
+  "fichier": "combat/sol/impact_pierre_01.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "pierre",
+   "impact",
+   "roche",
+   "dur"
+  ],
+  "description": "Pioche qui frappe la roche : impact dur et minéral sur la pierre.",
+  "duree_s": 0.526,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/mining-pick",
+  "pack": "Mining Pick",
+  "auteur": "spookymodem",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/impact_pierre_02.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "pierre",
+   "impact",
+   "roche",
+   "dur"
+  ],
+  "description": "Pioche qui frappe la roche : impact dur et minéral sur la pierre.",
+  "duree_s": 0.689,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/mining-pick",
+  "pack": "Mining Pick",
+  "auteur": "spookymodem",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/impact_pierre_03.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "pierre",
+   "impact",
+   "roche",
+   "dur"
+  ],
+  "description": "Pioche qui frappe la roche : impact dur et minéral sur la pierre.",
+  "duree_s": 0.51,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/mining-pick",
+  "pack": "Mining Pick",
+  "auteur": "spookymodem",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/impact_pierre_04.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "pierre",
+   "impact",
+   "roche",
+   "dur"
+  ],
+  "description": "Pioche qui frappe la roche : impact dur et minéral sur la pierre.",
+  "duree_s": 0.495,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/mining-pick",
+  "pack": "Mining Pick",
+  "auteur": "spookymodem",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/impact_pierre_05.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "pierre",
+   "impact"
+  ],
+  "description": "Impact d’un objet sur de la pierre.",
+  "duree_s": 0.416,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/impact",
+  "pack": "Impact",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_rocher_01.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "cassure",
+   "chute"
+  ],
+  "description": "Morceaux de roche qui cassent / tombent : petits débris pierreux.",
+  "duree_s": 0.478,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_rocher_02.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "cassure",
+   "chute"
+  ],
+  "description": "Morceaux de roche qui cassent / tombent : petits débris pierreux.",
+  "duree_s": 0.781,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_rocher_03.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "cassure",
+   "chute"
+  ],
+  "description": "Morceaux de roche qui cassent / tombent : petits débris pierreux.",
+  "duree_s": 0.383,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_rocher_04.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "cassure",
+   "chute"
+  ],
+  "description": "Morceaux de roche qui cassent / tombent : petits débris pierreux.",
+  "duree_s": 0.813,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_rocher_05.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "cassure",
+   "chute"
+  ],
+  "description": "Morceaux de roche qui cassent / tombent : petits débris pierreux.",
+  "duree_s": 0.672,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_rocher_06.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "cassure",
+   "chute"
+  ],
+  "description": "Morceaux de roche qui cassent / tombent : petits débris pierreux.",
+  "duree_s": 0.207,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_rocher_07.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "cassure",
+   "chute"
+  ],
+  "description": "Morceaux de roche qui cassent / tombent : petits débris pierreux.",
+  "duree_s": 0.285,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_rocher_08.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "cassure",
+   "chute"
+  ],
+  "description": "Morceaux de roche qui cassent / tombent : petits débris pierreux.",
+  "duree_s": 0.532,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/debris_rocher_09.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "debris",
+   "pierre",
+   "cassure",
+   "chute"
+  ],
+  "description": "Morceaux de roche qui cassent / tombent : petits débris pierreux.",
+  "duree_s": 0.098,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/sol_craque_01.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "craquement",
+   "fissure",
+   "sol",
+   "cassure"
+  ],
+  "description": "Série de craquements profonds (os / matière qui casse) : le sol qui se fissure sous un impact.",
+  "duree_s": 0.833,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+  "pack": "Deep Bone Crack/Break SFX",
+  "auteur": "Zane Little Music",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/sol_craque_02.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "craquement",
+   "fissure",
+   "sol",
+   "cassure"
+  ],
+  "description": "Série de craquements profonds (os / matière qui casse) : le sol qui se fissure sous un impact.",
+  "duree_s": 0.662,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+  "pack": "Deep Bone Crack/Break SFX",
+  "auteur": "Zane Little Music",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/sol_craque_03.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "craquement",
+   "fissure",
+   "sol",
+   "cassure"
+  ],
+  "description": "Série de craquements profonds (os / matière qui casse) : le sol qui se fissure sous un impact.",
+  "duree_s": 0.609,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+  "pack": "Deep Bone Crack/Break SFX",
+  "auteur": "Zane Little Music",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/sol_craque_04.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "craquement",
+   "fissure",
+   "sol",
+   "cassure"
+  ],
+  "description": "Série de craquements profonds (os / matière qui casse) : le sol qui se fissure sous un impact.",
+  "duree_s": 0.817,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+  "pack": "Deep Bone Crack/Break SFX",
+  "auteur": "Zane Little Music",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/sol_craque_05.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "craquement",
+   "fissure",
+   "sol",
+   "cassure"
+  ],
+  "description": "Série de craquements profonds (os / matière qui casse) : le sol qui se fissure sous un impact.",
+  "duree_s": 0.623,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+  "pack": "Deep Bone Crack/Break SFX",
+  "auteur": "Zane Little Music",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/sol/sol_craque_06.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "craquement",
+   "fissure",
+   "sol",
+   "cassure"
+  ],
+  "description": "Série de craquements profonds (os / matière qui casse) : le sol qui se fissure sous un impact.",
+  "duree_s": 0.703,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+  "pack": "Deep Bone Crack/Break SFX",
+  "auteur": "Zane Little Music",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ }
+]

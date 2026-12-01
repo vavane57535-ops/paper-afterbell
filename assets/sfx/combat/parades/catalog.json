@@ -1,0 +1,389 @@
+[
+ {
+  "fichier": "combat/parades/parade_garde_01.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "garde",
+   "avant_bras",
+   "sourd"
+  ],
+  "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
+  "duree_s": 0.714,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/10-impactshield-blocks",
+  "pack": "10 Impact/Shield Blocks",
+  "auteur": "StarNinjas",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_garde_02.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "garde",
+   "avant_bras",
+   "sourd"
+  ],
+  "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
+  "duree_s": 0.192,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/10-impactshield-blocks",
+  "pack": "10 Impact/Shield Blocks",
+  "auteur": "StarNinjas",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_garde_03.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "garde",
+   "avant_bras",
+   "sourd"
+  ],
+  "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
+  "duree_s": 0.648,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/10-impactshield-blocks",
+  "pack": "10 Impact/Shield Blocks",
+  "auteur": "StarNinjas",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_garde_04.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "garde",
+   "avant_bras",
+   "sourd"
+  ],
+  "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
+  "duree_s": 0.459,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/10-impactshield-blocks",
+  "pack": "10 Impact/Shield Blocks",
+  "auteur": "StarNinjas",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_garde_05.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "garde",
+   "avant_bras",
+   "sourd"
+  ],
+  "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
+  "duree_s": 0.311,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/10-impactshield-blocks",
+  "pack": "10 Impact/Shield Blocks",
+  "auteur": "StarNinjas",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_garde_06.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "garde",
+   "avant_bras",
+   "sourd"
+  ],
+  "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
+  "duree_s": 0.324,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/10-impactshield-blocks",
+  "pack": "10 Impact/Shield Blocks",
+  "auteur": "StarNinjas",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/choc_batons_01.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "choc",
+   "parade",
+   "coups_qui_se_rencontrent",
+   "bois",
+   "sec"
+  ],
+  "description": "Deux manches en bois qui s’entrechoquent : choc sec, comme deux coups qui se rencontrent.",
+  "duree_s": 0.314,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
+  "pack": "Medieval sound effects - Weapon impacts",
+  "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/choc_batons_02.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "choc",
+   "parade",
+   "coups_qui_se_rencontrent",
+   "bois",
+   "sec"
+  ],
+  "description": "Deux manches en bois qui s’entrechoquent : choc sec, comme deux coups qui se rencontrent.",
+  "duree_s": 0.284,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
+  "pack": "Medieval sound effects - Weapon impacts",
+  "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/choc_batons_03.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "choc",
+   "parade",
+   "coups_qui_se_rencontrent",
+   "bois",
+   "sec"
+  ],
+  "description": "Deux manches en bois qui s’entrechoquent : choc sec, comme deux coups qui se rencontrent.",
+  "duree_s": 0.421,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
+  "pack": "Medieval sound effects - Weapon impacts",
+  "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/choc_batons_04.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "choc",
+   "parade",
+   "coups_qui_se_rencontrent",
+   "bois"
+  ],
+  "description": "Deux hampes de lance en bois qui se heurtent : choc net de deux frappes qui se rencontrent.",
+  "duree_s": 0.465,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
+  "pack": "Medieval sound effects - Weapon impacts",
+  "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/choc_batons_05.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "choc",
+   "parade",
+   "coups_qui_se_rencontrent",
+   "bois"
+  ],
+  "description": "Deux hampes de lance en bois qui se heurtent : choc net de deux frappes qui se rencontrent.",
+  "duree_s": 0.499,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
+  "pack": "Medieval sound effects - Weapon impacts",
+  "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/choc_batons_06.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "choc",
+   "parade",
+   "coups_qui_se_rencontrent",
+   "bois"
+  ],
+  "description": "Deux hampes de lance en bois qui se heurtent : choc net de deux frappes qui se rencontrent.",
+  "duree_s": 0.369,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
+  "pack": "Medieval sound effects - Weapon impacts",
+  "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_lourde_01.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "lourd",
+   "bois"
+  ],
+  "description": "Masse qui frappe un manche en bois tenu en garde : blocage lourd et sec.",
+  "duree_s": 0.269,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
+  "pack": "Medieval sound effects - Weapon impacts",
+  "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_lourde_02.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "lourd",
+   "bois"
+  ],
+  "description": "Masse qui frappe un manche en bois tenu en garde : blocage lourd et sec.",
+  "duree_s": 0.363,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
+  "pack": "Medieval sound effects - Weapon impacts",
+  "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_lourde_03.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "lourd",
+   "bois"
+  ],
+  "description": "Masse qui frappe un manche en bois tenu en garde : blocage lourd et sec.",
+  "duree_s": 0.335,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
+  "pack": "Medieval sound effects - Weapon impacts",
+  "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_sourde_01.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "sourd",
+   "bref"
+  ],
+  "description": "Coup sourd sur un objet : blocage bref, coup arrêté par la garde.",
+  "duree_s": 0.516,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_sourde_02.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "sourd",
+   "bref"
+  ],
+  "description": "Coup sourd sur un objet : blocage bref, coup arrêté par la garde.",
+  "duree_s": 0.226,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_sourde_03.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "sourd",
+   "bref"
+  ],
+  "description": "Coup sourd sur un objet : blocage bref, coup arrêté par la garde.",
+  "duree_s": 0.115,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_sourde_04.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "sourd",
+   "bref"
+  ],
+  "description": "Coup sourd sur un objet : blocage bref, coup arrêté par la garde.",
+  "duree_s": 0.454,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/parade_sourde_05.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "blocage",
+   "sourd",
+   "bref"
+  ],
+  "description": "Coup sourd sur un objet : blocage bref, coup arrêté par la garde.",
+  "duree_s": 0.301,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "combat/parades/choc_sec_bois_01.wav",
+  "categorie": "combat/parades",
+  "tags": [
+   "parade",
+   "choc",
+   "bois",
+   "sec"
+  ],
+  "description": "Impact sec sur du bois : petit choc de parade.",
+  "duree_s": 0.402,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/impact",
+  "pack": "Impact",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ }
+]

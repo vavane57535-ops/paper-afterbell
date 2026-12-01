@@ -1,0 +1,2235 @@
+{
+ "perso": "Evan",
+ "key": "evan",
+ "planche": "pack/references/sprites/Evan_Sonic_SonicAdvance3.png",
+ "dossier_sprites": "assets/sprites/evan",
+ "regarde_par_defaut": "G",
+ "hauteur_debout_px": 33,
+ "style": "Sonic Advance 3 (GBA), contour noir, pixels natifs 1:1, ripé par Ren « Foxx » Ramos",
+ "animations": [
+  {
+   "nom": "idle_tape_du_pied",
+   "categorie": "idle",
+   "images": [
+    "r0_0",
+    "r0_1",
+    "r0_2",
+    "r0_3",
+    "r0_4",
+    "r0_5",
+    "r0_6",
+    "r0_7",
+    "r0_8",
+    "r0_9"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout de profil, poings serrés, léger balancement du buste ; il tapote du pied arrière (petits grains de poussière blancs au talon) et bouge un peu le poing avant. r0_9 ≈ r0_1, donc retour propre sur r0_0.",
+   "usage": "attente en plan moyen ou large quand Evan ne parle pas (quelques secondes).",
+   "interdit": "ne pas l'utiliser en gros plan de dialogue (image fixe r0_0 à la place) ni pour marcher ; pas en boucle pendant une longue réplique (effet GIF)."
+  },
+  {
+   "nom": "leve_la_pointe_du_pied",
+   "categorie": "idle",
+   "images": [
+    "r0_10",
+    "r0_11",
+    "r0_12",
+    "r0_13"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout, il relève la pointe du pied arrière bien haut (chaussure presque verticale) puis la repose ; r0_13 = retour debout, poing avant tendu.",
+   "usage": "impatience pendant une attente (« bon, il arrive ? »).",
+   "interdit": "ce n'est pas un coup de pied ni une chute."
+  },
+  {
+   "nom": "baille_et_s_etire",
+   "categorie": "emotion",
+   "images": [
+    "r0_14",
+    "r0_15",
+    "r0_16",
+    "r0_17"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Porte la main devant la bouche (bâillement), puis lève le bras et pose la main sur le dessus de la tête (s'étire / se gratte la tête), tête un peu relevée.",
+   "usage": "ennui, fatigue, décontraction (« pfff, c'est long »).",
+   "interdit": "pas un salut, pas une main en visière, pas une parade."
+  },
+  {
+   "nom": "s_accroupit",
+   "categorie": "transition",
+   "images": [
+    "r0_18",
+    "r0_19",
+    "r0_20",
+    "r0_21"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Plie les genoux et se baisse ; finit accroupi tout bas, tête penchée vers le sol (tenir r0_21).",
+   "usage": "se baisser pour esquiver un coup par-dessous, se cacher, regarder quelque chose par terre.",
+   "interdit": "pas une chute, pas un KO, pas une charge de coup."
+  },
+  {
+   "nom": "regarde_en_haut",
+   "categorie": "emotion",
+   "images": [
+    "r0_22",
+    "r0_23",
+    "r0_24",
+    "r0_25",
+    "r0_26",
+    "r1_0"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Tend le bras avant main ouverte, puis bascule la tête en arrière et lève les yeux vers le ciel (dernière image r1_0 : tête levée).",
+   "usage": "regarder quelque chose qui arrive d'en haut (vaisseau, ennemi sur un toit, écran géant).",
+   "interdit": "pas un « stop » ni un salut : le regard part vers le haut."
+  },
+  {
+   "nom": "regarde_en_haut_retour",
+   "categorie": "transition",
+   "images": [
+    "r1_1",
+    "r1_2"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Revient de la pose « regarde en haut » : tête droite, bras encore tendu main ouverte.",
+   "usage": "enchaîner après regarde_en_haut.",
+   "interdit": "ne pas jouer seul."
+  },
+  {
+   "nom": "s_assoit_et_s_allonge",
+   "categorie": "idle",
+   "images": [
+    "r1_4",
+    "r1_5",
+    "r1_6",
+    "r1_7",
+    "r1_8",
+    "r1_9",
+    "r1_10",
+    "r1_11"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Se baisse, s'assoit par terre jambes tendues devant lui, puis s'allonge sur le côté, appuyé sur le coude, tête posée dans la main (pose décontractée, tenir r1_11).",
+   "usage": "se poser tranquillement, s'ennuyer, attendre longtemps (gag « réveillez-moi quand c'est fini »).",
+   "interdit": "pas une chute, pas un KO, pas une mort : il se couche de lui-même, calmement."
+  },
+  {
+   "nom": "allonge_bulle_points",
+   "categorie": "emotion",
+   "images": [
+    "r1_12",
+    "r1_13",
+    "r1_14",
+    "r1_15",
+    "r1_16",
+    "r1_17",
+    "r1_18"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Allongé sur le côté, tête dans la main ; une bulle de pensée apparaît au-dessus de lui et se remplit de points de suspension « … » (r1_15 à r1_17), puis redevient vide (r1_18).",
+   "usage": "silence gêné, ennui, « … » comique en réponse à une réplique.",
+   "interdit": "ne pas utiliser debout ; ne pas faire boucler la bulle indéfiniment."
+  },
+  {
+   "nom": "se_gratte_la_tete_gene",
+   "categorie": "emotion",
+   "images": [
+    "r1_19",
+    "r1_20",
+    "r1_21",
+    "r1_22",
+    "r2_0",
+    "r2_1"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout, baisse les yeux, tourne la tête vers l'arrière et passe la main derrière la tête (se gratte l'arrière du crâne, tête basse).",
+   "usage": "gêné, embarrassé, « euh… oups » ; tenir r2_0 pour une réplique gênée.",
+   "interdit": "pas un salut, pas un coup."
+  },
+  {
+   "nom": "agite_l_index",
+   "categorie": "parole",
+   "images": [
+    "r2_2",
+    "r2_3",
+    "r2_4",
+    "r2_5",
+    "r2_6"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Se tourne de trois-quarts vers nous, lève la main, pointe du doigt (r2_4) puis lève l'index et l'agite (r2_5 / r2_6 : « non, non »). Pour prolonger le geste, alterner r2_5 et r2_6.",
+   "usage": "faire la leçon, taquiner, refuser avec assurance (« tss tss, trop lent »).",
+   "interdit": "ne pas utiliser pour un coup de poing."
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r2_7",
+    "r2_8",
+    "r2_9",
+    "r2_10",
+    "r2_11",
+    "r2_12",
+    "r2_13",
+    "r2_14"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Marche normale de profil, bras le long du corps qui se balancent ; cycle de 8 images (r2_7 et r2_11 = jambes croisées).",
+   "usage": "marcher calmement, s'approcher de quelqu'un pour parler.",
+   "interdit": "faire avancer le perso vers la gauche (ou miroir) — jamais à reculons."
+  },
+  {
+   "nom": "marche_rapide",
+   "categorie": "deplacement",
+   "images": [
+    "r2_15",
+    "r2_16",
+    "r2_17",
+    "r2_18",
+    "r2_19",
+    "r2_20",
+    "r2_21",
+    "r2_22"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Marche rapide, plus grandes enjambées, bras qui balancent davantage ; cycle de 8 images.",
+   "usage": "marcher d'un pas décidé, rejoindre quelqu'un.",
+   "interdit": "jamais à reculons (il regarde à gauche, il doit avancer vers la gauche)."
+  },
+  {
+   "nom": "trottine",
+   "categorie": "deplacement",
+   "images": [
+    "r2_23",
+    "r2_24",
+    "r2_25",
+    "r2_26",
+    "r3_0",
+    "r3_1",
+    "r3_2",
+    "r3_3"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Petite course (jogging), buste un peu penché, bras pliés ; cycle de 8 images (doublon exact : r32_14…r32_21).",
+   "usage": "courir sans se presser, transition marche → course.",
+   "interdit": "jamais à reculons."
+  },
+  {
+   "nom": "court",
+   "categorie": "deplacement",
+   "images": [
+    "r3_4",
+    "r3_5",
+    "r3_6",
+    "r3_7",
+    "r3_8",
+    "r3_9",
+    "r3_10",
+    "r3_11"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 16,
+   "description": "Course franche, penché en avant, grandes foulées, bras qui pompent ; cycle de 8 images.",
+   "usage": "courir vite (poursuite, arrivée sur le lieu du combat).",
+   "interdit": "jamais à reculons ; ne pas utiliser à l'arrêt."
+  },
+  {
+   "nom": "sprint",
+   "categorie": "deplacement",
+   "images": [
+    "r3_12",
+    "r3_13",
+    "r3_14",
+    "r3_15",
+    "r3_16",
+    "r3_17",
+    "r3_18",
+    "r3_19"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 20,
+   "description": "Pleine vitesse : très penché, bras tendus en arrière, jambes en « roue » ; deux fois le même cycle de 4 (r3_12≈r3_16, r3_13≈r3_17).",
+   "usage": "vitesse maximale d'Evan (traverser l'écran, foncer sur l'ennemi avant la homing attack).",
+   "interdit": "jamais à reculons ; ne pas utiliser pour un perso qui marche."
+  },
+  {
+   "nom": "avance_tire_par_la_main_lent",
+   "categorie": "deplacement",
+   "images": [
+    "r3_20",
+    "r3_21",
+    "r3_22",
+    "r4_0",
+    "r4_1",
+    "r4_2",
+    "r4_3",
+    "r4_4"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Marche le buste droit, le bras avant tendu devant lui main ouverte (comme s'il tenait la main de quelqu'un qui le tire) ; cycle de 8 images.",
+   "usage": "se faire entraîner par la main par un allié placé devant lui.",
+   "interdit": "pas une marche normale (le bras reste figé tendu), pas un coup de poing, pas un « stop »."
+  },
+  {
+   "nom": "avance_tire_par_la_main_moyen",
+   "categorie": "deplacement",
+   "images": [
+    "r4_5",
+    "r4_6",
+    "r4_7",
+    "r4_8",
+    "r4_9",
+    "r4_10",
+    "r4_11",
+    "r4_12"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Même chose en plus rapide (enjambées moyennes), bras avant toujours tendu main ouverte.",
+   "usage": "être entraîné par la main en trottinant.",
+   "interdit": "pas une marche normale ni un coup."
+  },
+  {
+   "nom": "avance_tire_par_la_main_rapide",
+   "categorie": "deplacement",
+   "images": [
+    "r4_13",
+    "r4_14",
+    "r4_15",
+    "r4_16",
+    "r4_17",
+    "r4_18",
+    "r4_19",
+    "r4_20"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Même chose en courant (grandes enjambées, buste un peu en arrière), bras avant tendu main ouverte.",
+   "usage": "être tiré par la main en courant (gag : un allié le traîne).",
+   "interdit": "pas une course normale ni un coup."
+  },
+  {
+   "nom": "court_vers_le_fond",
+   "categorie": "deplacement",
+   "images": [
+    "r23_5",
+    "r23_6",
+    "r23_7",
+    "r23_8",
+    "r23_9",
+    "r23_10",
+    "r23_11",
+    "r23_12"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Vu de dos : court en s'éloignant vers le fond de l'écran, bras écartés qui balancent, jambes qui alternent ; cycle de 8 (r23_5 = r23_9). Pas de visage visible.",
+   "usage": "plan de profondeur : Evan fonce vers le décor / vers l'ennemi au loin (le réduire progressivement).",
+   "interdit": "ne pas l'utiliser pour un déplacement latéral ; 'regarde' n'a pas de sens ici (de dos)."
+  },
+  {
+   "nom": "court_vers_la_camera",
+   "categorie": "deplacement",
+   "images": [
+    "r32_6",
+    "r32_7",
+    "r32_8",
+    "r32_9"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Vu de face (léger trois-quarts gauche) : court vers nous, bras qui pompent ; cycle de 4 (r32_10 = r32_6).",
+   "usage": "plan de profondeur : Evan arrive du fond vers la caméra (l'agrandir progressivement).",
+   "interdit": "pas un déplacement latéral."
+  },
+  {
+   "nom": "saute_monte",
+   "categorie": "saut",
+   "images": [
+    "r6_15",
+    "r6_16",
+    "r6_17"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "En l'air en montée : genoux pliés, semelles vers le bas, un bras levé vers l'arrière (saut sans boule).",
+   "usage": "phase montante d'un saut « normal » (pas en boule).",
+   "interdit": "pas une chute, pas un coup."
+  },
+  {
+   "nom": "tombe",
+   "categorie": "saut",
+   "images": [
+    "r6_18",
+    "r6_19",
+    "r6_20"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "Redescend tout droit, jambes tendues serrées, bras avant tendu vers le bas.",
+   "usage": "phase descendante d'un saut normal, sauter d'une hauteur.",
+   "interdit": "pas une chute après un coup (il contrôle sa descente)."
+  },
+  {
+   "nom": "atterrit",
+   "categorie": "saut",
+   "images": [
+    "r6_21",
+    "r6_22",
+    "r6_23",
+    "r6_24",
+    "r6_25",
+    "r6_26"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Fin de descente jambes écartées (r6_21-22), touche le sol, plie les genoux puis se redresse bras tendu.",
+   "usage": "réception au sol après tombe / saute_monte.",
+   "interdit": "pas un KO."
+  },
+  {
+   "nom": "bondit_poing_leve",
+   "categorie": "saut",
+   "images": [
+    "r7_8",
+    "r7_9",
+    "r7_10",
+    "r7_11",
+    "r7_12",
+    "r7_13",
+    "r7_14"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "S'accroupit tout bas (r7_8-9), puis bondit vers le haut genou levé, poing levé au-dessus de la tête (r7_12 à r7_14).",
+   "usage": "bondir de joie, s'élancer vers une plateforme haute, « c'est parti ! ».",
+   "interdit": "ce n'est pas un uppercut : le poing ne frappe pas devant lui."
+  },
+  {
+   "nom": "jaillit_vers_le_haut",
+   "categorie": "saut",
+   "images": [
+    "r25_8",
+    "r25_9",
+    "r25_10"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "Tout étiré à la verticale, un bras tendu droit vers le haut, jambes tendues (super saut / jaillit).",
+   "usage": "jaillir très haut d'un coup.",
+   "interdit": "pas une chute."
+  },
+  {
+   "nom": "boule_roule",
+   "categorie": "saut",
+   "images": [
+    "r4_21",
+    "r4_22",
+    "r4_23",
+    "r4_24"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Boule ovale un peu écrasée, reflet en haut, liseré rouge des chaussures en bas : boule qui roule / tourne au sol.",
+   "usage": "rouler au sol en boule, charger un spin dash sur place.",
+   "interdit": "ne jamais faire tourner l'image (la rotation est dans le dessin)."
+  },
+  {
+   "nom": "spin_dash_boule_etiree",
+   "categorie": "saut",
+   "images": [
+    "r4_25",
+    "r5_0",
+    "r5_1",
+    "r5_2"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Boule étirée en forme de haricot, penchée vers l'avant (boule lancée à grande vitesse).",
+   "usage": "départ / pleine vitesse du spin dash.",
+   "interdit": "ne pas faire pivoter l'image."
+  },
+  {
+   "nom": "boule_saut",
+   "categorie": "saut",
+   "images": [
+    "r5_3",
+    "r5_4",
+    "r5_5",
+    "r5_6"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Boule ronde qui tourne, reflet blanc ; r5_6 a des traits de vitesse (doublons : r10_19-21, r11_0-4).",
+   "usage": "saut en boule, boule en l'air, approche de la homing attack.",
+   "interdit": "ne pas faire pivoter l'image pour simuler la rotation."
+  },
+  {
+   "nom": "pirouette_en_l_air",
+   "categorie": "saut",
+   "images": [
+    "r21_9",
+    "r21_10",
+    "r21_11",
+    "r21_12",
+    "r21_13"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 12,
+   "description": "En l'air, fait un tour complet sur lui-même à l'horizontale (profil → dos → profil), bras et jambes écartés ; jamais tête en bas.",
+   "usage": "figure acrobatique en sautant (esquive aérienne frimeuse).",
+   "interdit": "pas pour un perso touché."
+  },
+  {
+   "nom": "salto_avant",
+   "categorie": "saut",
+   "images": [
+    "r17_2",
+    "r17_3",
+    "r17_4",
+    "r17_5",
+    "r17_6",
+    "r17_7",
+    "r17_8",
+    "r17_9"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Salto avant complet en l'air : se penche, passe tête en bas (r17_4 à r17_8) et se rétablit.",
+   "usage": "esquive acrobatique, saut par-dessus un ennemi.",
+   "interdit": "jouer en entier et vite ; jamais une image isolée (tête en bas)."
+  },
+  {
+   "nom": "salto_arriere",
+   "categorie": "saut",
+   "images": [
+    "r17_20",
+    "r17_21",
+    "r17_22",
+    "r17_23",
+    "r17_24",
+    "r18_0",
+    "r18_1",
+    "r18_2",
+    "r18_3",
+    "r18_4",
+    "r18_5"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Salto arrière complet : se renverse visage vers le ciel, passe tête en bas, se rétablit (r18_5 debout en l'air).",
+   "usage": "esquive acrobatique vers l'arrière.",
+   "interdit": "jouer en entier ; jamais une image isolée (tête en bas) ; pas pour un perso touché."
+  },
+  {
+   "nom": "suspendu_une_main",
+   "categorie": "special",
+   "images": [
+    "r13_0",
+    "r13_1",
+    "r13_2",
+    "r13_3",
+    "r13_4",
+    "r13_5"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 6,
+   "description": "Suspendu par une main levée (à une barre / un rebord hors image), corps qui pend, jambes qui balancent un peu.",
+   "usage": "accroché à un rebord, une poignée, un vaisseau (la main doit toucher l'objet).",
+   "interdit": "pas debout au sol."
+  },
+  {
+   "nom": "suspendu_deux_mains",
+   "categorie": "special",
+   "images": [
+    "r13_6",
+    "r13_7"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 4,
+   "description": "Vu de face, suspendu à deux mains au-dessus de la tête, jambes pendantes.",
+   "usage": "accroché à deux mains (barre, rebord).",
+   "interdit": "pas debout."
+  },
+  {
+   "nom": "homing_attack",
+   "categorie": "attaque",
+   "images": [
+    "r7_15",
+    "r7_16",
+    "r7_17",
+    "r7_18",
+    "r7_19",
+    "r7_20",
+    "r7_21",
+    "r7_22"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Plonge vers l'avant (r7_15), se roule en vrille (r7_16), part en boule avec une flamme jaune à l'avant (r7_17), devient un éclair blanc-jaune (r7_18 = contact, Sonic caché dans la flamme), traînée comète (r7_19), boule allongée (r7_20) puis se déroule (r7_21-22). Tout part vers la GAUCHE (flamme devant, pointes derrière).",
+   "usage": "homing attack d'Evan (son attaque signature, à lui seul) : la boule doit toucher l'ennemi sur r7_18.",
+   "interdit": "réservé à Evan ; jamais en boucle ; jouer une seule fois par coup ; miroir obligatoire si on va à droite."
+  },
+  {
+   "nom": "vrille_sur_place",
+   "categorie": "special",
+   "images": [
+    "r6_8",
+    "r6_9",
+    "r6_10",
+    "r6_11",
+    "r6_12",
+    "r6_13"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Se met à tourner sur lui-même : son corps se tord dans un tourbillon bleu / rouge / blanc (r6_10 à r6_13 = spirale avec Sonic dedans).",
+   "usage": "démarrer une attaque tournoyante, transformation en boule.",
+   "interdit": "jouer en entier et vite ; jamais une image isolée (r6_9 = Sonic tête en bas)."
+  },
+  {
+   "nom": "tornade",
+   "categorie": "attaque",
+   "images": [
+    "r16_16",
+    "r16_17",
+    "r16_18",
+    "r16_19",
+    "r16_20",
+    "r16_21",
+    "r17_0",
+    "r17_1"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Tourne sur lui-même au sol dans un anneau de vent doré qui grandit (corps flou à la fin).",
+   "usage": "attaque tournoyante qui repousse les ennemis autour de lui (contact quand l'anneau touche, r16_18).",
+   "interdit": "une seule fois par attaque (pas en boucle infinie) ; ce n'est pas un vol."
+  },
+  {
+   "nom": "coup_de_pied_haut",
+   "categorie": "attaque",
+   "images": [
+    "r13_19",
+    "r13_20",
+    "r13_21",
+    "r13_22",
+    "r13_23"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Fait un pas, puis lance la jambe avant tendue vers le haut : à hauteur de tête en r13_21 (contact), au-dessus de la tête en r13_22, puis la redescend.",
+   "usage": "coup de pied montant au visage / au menton de l'adversaire placé à gauche.",
+   "interdit": "une seule fois par coup ; pas un saut."
+  },
+  {
+   "nom": "coup_de_pied_nonchalant",
+   "categorie": "attaque",
+   "images": [
+    "r30_0",
+    "r30_1",
+    "r30_2",
+    "r30_3",
+    "r30_4",
+    "r30_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Tourné vers la DROITE, yeux fermés, l'air sûr de lui : donne un coup de pied vers l'avant (jambe tendue à hauteur de taille en r30_2-3) puis la repose.",
+   "usage": "coup de pied désinvolte (dégager un sbire sans le regarder, shooter dans un objet).",
+   "interdit": "attention : regarde à droite (miroir si l'ennemi est à gauche)."
+  },
+  {
+   "nom": "glissade_tacle",
+   "categorie": "attaque",
+   "images": [
+    "r9_14",
+    "r9_15",
+    "r9_16",
+    "r9_17",
+    "r9_18",
+    "r9_19",
+    "r10_0",
+    "r10_1",
+    "r10_2"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Glisse sur les fesses, jambes tendues devant (pieds vers la gauche), puis un gros nuage de poussière se forme derrière lui (r9_17 à r10_2).",
+   "usage": "glissade-tacle pour faucher l'adversaire aux jambes, ou freinage en catastrophe.",
+   "interdit": "doit avancer vers la gauche (poussière derrière) ; pas une chute."
+  },
+  {
+   "nom": "coup_de_marteau_gag",
+   "categorie": "attaque",
+   "images": [
+    "r10_3",
+    "r10_4",
+    "r10_5",
+    "r10_6",
+    "r10_7",
+    "r10_8",
+    "r10_9",
+    "r10_10",
+    "r10_11",
+    "r10_12",
+    "r10_13",
+    "r10_14"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 8,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Sort un énorme marteau rayé rouge/bleu, le traîne derrière lui, le fait tourner au-dessus de la tête et l'abat devant lui (r10_11 : impact au sol avec gerbe de flammes), puis le tient à l'horizontale.",
+   "usage": "gag uniquement (Evan sort un marteau géant, référence comique).",
+   "interdit": "ce n'est pas l'arme habituelle d'Evan ; pas dans un combat sérieux."
+  },
+  {
+   "nom": "marteau_disparait",
+   "categorie": "transition",
+   "images": [
+    "r10_16",
+    "r10_18"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Le marteau a disparu dans des étincelles (petites étoiles blanches et jaunes devant ses mains).",
+   "usage": "fin du gag du marteau.",
+   "interdit": "ne pas utiliser sans le marteau avant."
+  },
+  {
+   "nom": "touche_tombe_assis_sonne",
+   "categorie": "degat",
+   "images": [
+    "r15_7",
+    "r15_8",
+    "r15_9",
+    "r15_10",
+    "r15_11"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Touché : yeux en croix (+), recule, tombe sur les fesses et reste assis, sonné, bouche ouverte.",
+   "usage": "encaisser un coup et tomber assis, sonné (comique ou sérieux).",
+   "interdit": "pas pour un perso qui s'assoit volontairement ; une seule fois."
+  },
+  {
+   "nom": "projete_culbute",
+   "categorie": "degat",
+   "images": [
+    "r15_12",
+    "r15_13",
+    "r15_14",
+    "r15_15",
+    "r15_16",
+    "r15_17"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 14,
+   "description": "Projeté en arrière par un coup : vole à l'horizontale yeux en croix, fait une culbute arrière (tête en bas r15_15 à r15_17).",
+   "usage": "gros coup qui l'envoie valser ; enchaîner avec assis_etourdi.",
+   "interdit": "jouer en entier, jamais une image isolée (tête en bas) ; pas une esquive."
+  },
+  {
+   "nom": "assis_etourdi",
+   "categorie": "ko",
+   "images": [
+    "r15_18",
+    "r15_19",
+    "r15_20"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Assis par terre, jambes devant, yeux en croix, petites étoiles au-dessus de la tête, bouche ouverte.",
+   "usage": "sonné après un gros coup (avant de se relever).",
+   "interdit": "pas une pose de repos."
+  },
+  {
+   "nom": "vacille_panique",
+   "categorie": "emotion",
+   "images": [
+    "r8_17",
+    "r8_18",
+    "r8_19",
+    "r8_20",
+    "r8_21",
+    "r8_22",
+    "r8_23",
+    "r9_0"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Sur un pied, mouline des bras en panique, gouttes de sueur, bouche ouverte (perd l'équilibre). Doublon exact : r23_21…r24_5.",
+   "usage": "perdre l'équilibre au bord du vide, panique comique.",
+   "interdit": "pas pour un coup reçu."
+  },
+  {
+   "nom": "penche_au_bord_du_vide",
+   "categorie": "emotion",
+   "images": [
+    "r8_8",
+    "r8_9",
+    "r8_10",
+    "r8_11",
+    "r8_12",
+    "r8_13",
+    "r8_14",
+    "r8_15"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Penché en avant au-dessus du vide, bras qui moulinent derrière lui, gouttes de sueur.",
+   "usage": "au bord d'un précipice / d'un toit, regarde le vide en paniquant.",
+   "interdit": "pas une attaque."
+  },
+  {
+   "nom": "sursaut",
+   "categorie": "emotion",
+   "images": [
+    "r9_1",
+    "r9_2"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Fait un bond en arrière, bouche grande ouverte (surprise), puis se reprend en position fléchie.",
+   "usage": "surprise brutale (« QUOI ?! »), quelqu'un apparaît d'un coup.",
+   "interdit": "pas un coup reçu."
+  },
+  {
+   "nom": "panique_cri_de_face",
+   "categorie": "emotion",
+   "images": [
+    "r15_21",
+    "r15_22",
+    "r15_23",
+    "r16_0",
+    "r16_1"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "De face, bras levés, yeux écarquillés puis bouche grande ouverte (il hurle), et finit recroquevillé jambes en l'air (il tombe).",
+   "usage": "peur panique, tomber dans un trou vu de face (gag « AAAAH »).",
+   "interdit": "pas pour la joie ; r16_0-1 = il tombe, pas debout."
+  },
+  {
+   "nom": "pose_defi_de_face",
+   "categorie": "parole",
+   "images": [
+    "r14_4",
+    "r14_5",
+    "r14_6",
+    "r14_7",
+    "r14_8",
+    "r14_9",
+    "r14_10",
+    "r14_11",
+    "r14_12",
+    "r14_13"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "De face, se met en garde poings serrés (r14_5-7), lève le bras qui passe au-dessus de la tête (r14_8-11), puis pointe l'index vers l'avant (vers la gauche, r14_12-13).",
+   "usage": "défi, provocation, victoire (« à ton tour ! », « trop lent ! »).",
+   "interdit": "pas un coup de poing."
+  },
+  {
+   "nom": "sautille_et_pointe",
+   "categorie": "parole",
+   "images": [
+    "r14_17",
+    "r14_18",
+    "r14_19",
+    "r14_20",
+    "r14_21",
+    "r14_22",
+    "r14_23",
+    "r14_24",
+    "r14_25",
+    "r15_0",
+    "r15_1",
+    "r15_2"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Sautille de face, lève le poing (r14_21-24), puis se penche et pointe l'index vers l'avant (r14_25, r15_0) avant de baisser le bras.",
+   "usage": "provocation joyeuse, « viens te battre ! ».",
+   "interdit": "pas une attaque."
+  },
+  {
+   "nom": "se_frotte_les_mains",
+   "categorie": "emotion",
+   "images": [
+    "r29_11",
+    "r29_12",
+    "r29_13",
+    "r29_14",
+    "r29_15",
+    "r29_16",
+    "r29_17",
+    "r29_18",
+    "r29_19",
+    "r29_20",
+    "r29_21",
+    "r29_22"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Tourné vers la DROITE, s'époussette / se frotte les mains l'une contre l'autre (petite poussière blanche).",
+   "usage": "travail terminé, satisfait (« et voilà ! », « trop facile »).",
+   "interdit": "regarde à droite (miroir si besoin)."
+  },
+  {
+   "nom": "geste_cool_du_doigt",
+   "categorie": "emotion",
+   "images": [
+    "r30_6",
+    "r30_7",
+    "r30_8",
+    "r30_9",
+    "r30_10",
+    "r30_11",
+    "r30_12",
+    "r30_13",
+    "r30_14",
+    "r30_15",
+    "r30_16",
+    "r30_17",
+    "r30_18"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Se tourne vers la DROITE, lève la main puis fait une pichenette / claque des doigts vers l'avant (petit trait blanc), finit l'index pointé.",
+   "usage": "frimer, « cool », « à plus ! », réplique crâneuse.",
+   "interdit": "regarde à droite ; pas une attaque."
+  },
+  {
+   "nom": "gene_sueur_pointe",
+   "categorie": "emotion",
+   "images": [
+    "r34_11",
+    "r34_12",
+    "r34_13",
+    "r34_14",
+    "r34_15",
+    "r34_16",
+    "r34_17"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Tourné vers la DROITE, une goutte de sueur apparaît, il grimace les yeux plissés et pointe du doigt vers la droite (rire nerveux).",
+   "usage": "gêné, pris en faute, « hé hé… c'est pas moi ».",
+   "interdit": "regarde à droite."
+  },
+  {
+   "nom": "choque_puis_proteste",
+   "categorie": "parole",
+   "images": [
+    "r34_18",
+    "r34_19",
+    "r34_20"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Tourné vers la DROITE en pointant : traits de choc (r34_18, yeux écarquillés), bouche ouverte (r34_19), puis bouche plate agacée (r34_20).",
+   "usage": "choqué puis râle (« hein ?! », « non mais sérieux… »).",
+   "interdit": "regarde à droite."
+  },
+  {
+   "nom": "haussement_d_epaules",
+   "categorie": "parole",
+   "images": [
+    "r34_21",
+    "r34_22",
+    "r34_23"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Écarte les mains paumes ouvertes (r34_21-22 trois-quarts droite), puis de face bouche ouverte (r34_23).",
+   "usage": "« bah quoi ? », incompréhension, « j'en sais rien ».",
+   "interdit": "r34_23 est de face."
+  },
+  {
+   "nom": "se_gratte_la_tete",
+   "categorie": "emotion",
+   "images": [
+    "r34_0",
+    "r34_1",
+    "r34_2",
+    "r34_3",
+    "r34_4",
+    "r34_5"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Main posée sur le dessus de la tête (r34_0), puis la redescend devant lui et revient debout.",
+   "usage": "gêné ou en train de réfléchir (« hmm… »).",
+   "interdit": "pas un salut."
+  },
+  {
+   "nom": "poing_leve_puis_pouce",
+   "categorie": "emotion",
+   "images": [
+    "r32_0",
+    "r32_1",
+    "r32_2",
+    "r32_3",
+    "r32_4",
+    "r32_5"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "De face : main au front (r32_0), lève le poing au ciel (r32_1-2), le redescend puis fait un pouce levé (r32_4-5).",
+   "usage": "victoire, encouragement (« yes ! », « on gère ! »).",
+   "interdit": "pas un coup."
+  },
+  {
+   "nom": "pouce_leve_de_face",
+   "categorie": "emotion",
+   "images": [
+    "r28_6",
+    "r28_7",
+    "r28_8",
+    "r28_9",
+    "r28_10",
+    "r28_11",
+    "r28_12"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Se tourne vers nous, et fait un pouce levé de la main droite (côté droit de l'image), l'autre bras le long du corps (r28_8 à r28_11), puis baisse la main.",
+   "usage": "« ok ! », sûr de lui, rassurer un ami.",
+   "interdit": "pas un coup."
+  },
+  {
+   "nom": "attrape_l_emeraude",
+   "categorie": "special",
+   "images": [
+    "r28_18",
+    "r28_19",
+    "r28_20",
+    "r28_21",
+    "r28_23",
+    "r28_24",
+    "r28_25",
+    "r28_26",
+    "r28_27"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Saute, attrape une émeraude verte (petite étincelle), retombe et la tend devant lui.",
+   "usage": "récupérer un objet précieux (émeraude, clé…).",
+   "interdit": "l'émeraude est verte et dessinée dans l'image."
+  },
+  {
+   "nom": "montre_et_lance_l_emeraude",
+   "categorie": "special",
+   "images": [
+    "r29_0",
+    "r29_1",
+    "r29_2",
+    "r29_3",
+    "r29_4",
+    "r29_5",
+    "r29_6",
+    "r29_8"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Tient l'émeraude verte devant lui (r29_0-4), la lance en l'air (r29_5-6, étincelle) et la rattrape (r29_8).",
+   "usage": "montrer un objet, frimer avec l'émeraude.",
+   "interdit": "—"
+  },
+  {
+   "nom": "se_retourne_vers_le_fond",
+   "categorie": "transition",
+   "images": [
+    "r34_6",
+    "r34_7",
+    "r34_8",
+    "r34_9"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Pivote du profil (regarde à gauche) au dos (on ne voit plus son visage).",
+   "usage": "se retourner pour partir / regarder vers le fond du décor.",
+   "interdit": "pas pour se retourner vers la droite (il finit de dos)."
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre_profil",
+   "image": "r0_0",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Debout de profil, poings serrés le long du corps, regard droit.",
+   "usage": "dialogue : neutre, écoute, calme, sûr de lui (pose de base des gros plans)."
+  },
+  {
+   "nom": "neutre_de_face",
+   "image": "r5_7",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Debout face caméra, bras le long du corps, regard vers nous.",
+   "usage": "dialogue face caméra : neutre, annonce, s'adresse au groupe."
+  },
+  {
+   "nom": "neutre_de_face_2",
+   "image": "r5_8",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Debout face caméra, regard un peu vers la gauche.",
+   "usage": "dialogue face caméra : écoute quelqu'un à gauche."
+  },
+  {
+   "nom": "tend_la_main",
+   "image": "r0_22",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De profil, bras avant tendu, main ouverte.",
+   "usage": "dialogue : « attends », « tiens », propose son aide, montre quelque chose."
+  },
+  {
+   "nom": "regarde_en_l_air",
+   "image": "r1_0",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Tête basculée en arrière, regarde vers le haut, bras tendu.",
+   "usage": "dialogue / réaction : découvre quelque chose en hauteur, étonné."
+  },
+  {
+   "nom": "regarde_en_bas",
+   "image": "r1_20",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Debout, tête un peu baissée, regarde vers le sol devant lui.",
+   "usage": "émotion : pensif, hésitant, un peu abattu (pas de larmes)."
+  },
+  {
+   "nom": "accroupi",
+   "image": "r0_21",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Accroupi tout bas, tête vers le sol.",
+   "usage": "se cacher, examiner le sol, se faire tout petit."
+  },
+  {
+   "nom": "baille",
+   "image": "r0_14",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Main devant la bouche, il bâille.",
+   "usage": "émotion : ennui, fatigue, « pfff »."
+  },
+  {
+   "nom": "main_sur_la_tete",
+   "image": "r0_16",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Main posée sur le dessus de la tête, tête relevée.",
+   "usage": "émotion : décontracté / s'étire, un peu gêné."
+  },
+  {
+   "nom": "gene_main_derriere_la_tete",
+   "image": "r2_0",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Tête tournée vers l'arrière et baissée, main derrière la tête.",
+   "usage": "émotion : gêné, « oups », s'excuse."
+  },
+  {
+   "nom": "se_gratte_la_tete",
+   "image": "r34_0",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Main sur le dessus de la tête, regard en avant.",
+   "usage": "émotion : réflexion, perplexe, « hmm »."
+  },
+  {
+   "nom": "pointe_du_doigt",
+   "image": "r2_4",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De trois-quarts, bras tendu, index pointé vers la gauche.",
+   "usage": "dialogue : accuse, désigne, « toi ! », « là-bas ! »."
+  },
+  {
+   "nom": "agite_l_index",
+   "image": "r2_5",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Index levé, main à hauteur d'épaule (« non, non »).",
+   "usage": "dialogue : taquin, fait la leçon, refuse."
+  },
+  {
+   "nom": "pointe_du_doigt_defi_de_face",
+   "image": "r14_12",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De face, bras tendu, index pointé vers la gauche.",
+   "usage": "dialogue : défi, « à ton tour ! »."
+  },
+  {
+   "nom": "pointe_du_doigt_dynamique",
+   "image": "r13_24",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Penché en avant, bras tendu index pointé, jambe arrière relevée.",
+   "usage": "dialogue : provocation énergique, « toi ! »."
+  },
+  {
+   "nom": "pointe_penche_de_face",
+   "image": "r14_25",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Penché, bras tendu index pointé vers la gauche, de trois-quarts.",
+   "usage": "dialogue : « viens ! », provocation."
+  },
+  {
+   "nom": "en_garde_de_face",
+   "image": "r14_6",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De face, jambes écartées, poings serrés, regard décidé.",
+   "usage": "émotion : déterminé, prêt à se battre."
+  },
+  {
+   "nom": "poing_leve_victoire",
+   "image": "r32_2",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De face, poing levé bien haut au-dessus de la tête.",
+   "usage": "émotion : victoire, « YES ! », motivation."
+  },
+  {
+   "nom": "pouce_leve_de_face",
+   "image": "r28_9",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De face, pouce levé (main côté droit de l'image).",
+   "usage": "émotion : « ok ! », confiance, félicite un ami."
+  },
+  {
+   "nom": "pouce_leve_de_face_2",
+   "image": "r32_5",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De face, pouce levé devant la poitrine (main côté gauche), sourire.",
+   "usage": "émotion : encouragement, « bien joué »."
+  },
+  {
+   "nom": "surpris_bras_leves_de_face",
+   "image": "r15_21",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De face, bras levés, yeux grands ouverts, bouche fermée.",
+   "usage": "émotion : surprise, stupeur."
+  },
+  {
+   "nom": "peur_cri_de_face",
+   "image": "r15_22",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De face, bras levés, bouche grande ouverte (il hurle).",
+   "usage": "émotion : peur, panique, « AAAH ! »."
+  },
+  {
+   "nom": "sursaut",
+   "image": "r9_1",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Bondit en arrière, bouche grande ouverte, bras écartés.",
+   "usage": "émotion : surprise brutale, choc."
+  },
+  {
+   "nom": "vacille_panique",
+   "image": "r8_20",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Sur un pied, bras qui moulinent, bouche ouverte, sueur.",
+   "usage": "émotion : panique comique."
+  },
+  {
+   "nom": "sonne_assis",
+   "image": "r15_10",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Assis par terre, yeux en croix, bouche ouverte.",
+   "usage": "état : sonné, KO léger après un coup."
+  },
+  {
+   "nom": "etourdi_etoiles",
+   "image": "r15_19",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Assis, yeux en croix, étoiles au-dessus de la tête.",
+   "usage": "état : complètement étourdi."
+  },
+  {
+   "nom": "allonge_decontracte",
+   "image": "r1_11",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Allongé sur le côté, tête dans la main.",
+   "usage": "émotion : ennui, décontraction, « réveillez-moi »."
+  },
+  {
+   "nom": "allonge_bulle_points",
+   "image": "r1_17",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Allongé, bulle « … » au-dessus de la tête.",
+   "usage": "émotion : silence gêné, blasé."
+  },
+  {
+   "nom": "assis_par_terre_de_face",
+   "image": "r13_14",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Assis par terre face caméra, genoux relevés, mains sur les genoux.",
+   "usage": "dialogue posé : se repose, écoute une histoire, attend."
+  },
+  {
+   "nom": "gene_sueur",
+   "image": "r34_14",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tourné à droite, goutte de sueur, grimace, pointe du doigt.",
+   "usage": "émotion : gêné, rire nerveux, pris en faute."
+  },
+  {
+   "nom": "choque",
+   "image": "r34_18",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tourné à droite, traits de choc, yeux écarquillés, pointe du doigt.",
+   "usage": "émotion : choqué, outré."
+  },
+  {
+   "nom": "proteste_bouche_ouverte",
+   "image": "r34_19",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tourné à droite, bouche ouverte, pointe du doigt.",
+   "usage": "dialogue : crie, proteste, accuse."
+  },
+  {
+   "nom": "agace",
+   "image": "r34_20",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tourné à droite, bouche plate, pointe du doigt, air blasé.",
+   "usage": "émotion : agacé, « sérieux ? »."
+  },
+  {
+   "nom": "haussement_d_epaules",
+   "image": "r34_22",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Trois-quarts droite, mains écartées paumes ouvertes.",
+   "usage": "dialogue : « bah quoi ? », « aucune idée »."
+  },
+  {
+   "nom": "s_exclame_de_face",
+   "image": "r34_23",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De face, bouche ouverte, mains écartées.",
+   "usage": "dialogue : s'exclame, proteste (« comment ça ?! »)."
+  },
+  {
+   "nom": "s_exclame_trois_quarts",
+   "image": "r34_24",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Trois-quarts gauche, bouche grande ouverte, mains écartées.",
+   "usage": "dialogue : crie sur quelqu'un à gauche, indignation."
+  },
+  {
+   "nom": "satisfait_mains",
+   "image": "r29_15",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tourné à droite, se frotte les mains.",
+   "usage": "émotion : satisfait, « et voilà »."
+  },
+  {
+   "nom": "geste_cool",
+   "image": "r30_16",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tourné à droite, pichenette du doigt avec un petit trait blanc.",
+   "usage": "émotion : frime, « trop facile »."
+  },
+  {
+   "nom": "index_pointe_cool",
+   "image": "r30_18",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tourné à droite, bras tendu, index pointé, l'air détendu.",
+   "usage": "dialogue : « toi, là », crâneur."
+  },
+  {
+   "nom": "bondit_poing_leve",
+   "image": "r7_12",
+   "regarde": "G",
+   "ancre": "centre",
+   "description": "En l'air, genou levé, poing levé au-dessus de la tête.",
+   "usage": "émotion : joie, « c'est parti ! »."
+  },
+  {
+   "nom": "accroupi_atterrissage_de_face",
+   "image": "r21_15",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De face, accroupi, mains près du sol (réception de saut).",
+   "usage": "arrivée héroïque en retombant du ciel."
+  },
+  {
+   "nom": "de_dos",
+   "image": "r26_12",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Debout vu de dos, bras légèrement écartés.",
+   "usage": "plan par-dessus l'épaule / regarde au loin vers l'ennemi ou le décor."
+  },
+  {
+   "nom": "montre_l_emeraude",
+   "image": "r29_0",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Tient une émeraude verte devant lui.",
+   "usage": "dialogue : montre l'objet."
+  },
+  {
+   "nom": "suspendu",
+   "image": "r13_3",
+   "regarde": "G",
+   "ancre": "centre",
+   "description": "Suspendu d'une main.",
+   "usage": "accroché à un rebord."
+  },
+  {
+   "nom": "tete_seule_face",
+   "image": "r26_4",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Tête seule (coupée au cou), de face, petite (≈ 19 px).",
+   "usage": "icône / vignette / avatar à l'écran uniquement — jamais comme perso entier."
+  },
+  {
+   "nom": "tete_seule_profil",
+   "image": "r26_8",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Tête seule (coupée au cou), profil gauche.",
+   "usage": "icône / vignette uniquement."
+  }
+ ],
+ "effets": [
+  {
+   "nom": "eclair_vitesse_homing",
+   "images": [
+    "r7_18"
+   ],
+   "description": "Gerbe blanche et jaune, masse blanche à gauche, rayons qui filent vers la droite : flash de pleine vitesse / d'impact pour un mouvement vers la GAUCHE."
+  },
+  {
+   "nom": "traine_comete",
+   "images": [
+    "r7_19"
+   ],
+   "description": "Traînée de comète blanche-jaune, tête ronde à gauche, queue effilée à droite (déplacement vers la gauche)."
+  },
+  {
+   "nom": "gerbe_verticale",
+   "images": [
+    "r12_0",
+    "r12_1"
+   ],
+   "description": "Gerbe blanche/jaune verticale puis traînée fine : jaillissement vers le HAUT (pointe en haut, base large en bas pour r12_0)."
+  },
+  {
+   "nom": "souffle_d_eau",
+   "images": [
+    "r11_5",
+    "r11_6",
+    "r11_7",
+    "r11_8",
+    "r11_9",
+    "r11_10",
+    "r11_11",
+    "r11_13"
+   ],
+   "description": "Vague / souffle blanc et bleu clair en croissant qui se forme (r11_5 à r11_9) puis se dissipe en tourbillon d'eau (r11_10, r11_11, r11_13)."
+  },
+  {
+   "nom": "bulles",
+   "images": [
+    "r11_25",
+    "r11_26",
+    "r11_27"
+   ],
+   "description": "Grandes bulles d'eau transparentes (contour cyan, reflets)."
+  },
+  {
+   "nom": "disques_bleus",
+   "images": [
+    "r12_7",
+    "r12_8"
+   ],
+   "description": "Disques bleu ciel pleins (flash / onde, à mettre en transparence)."
+  },
+  {
+   "nom": "emeraudes_du_chaos",
+   "images": [
+    "r31_2",
+    "r31_3",
+    "r31_4",
+    "r31_6",
+    "r31_7",
+    "r31_8",
+    "r31_10"
+   ],
+   "description": "Les 7 émeraudes : rouge, bleue, jaune, verte, blanche, cyan, violette (≈ 9×8 px chacune)."
+  },
+  {
+   "nom": "silhouette_cristal",
+   "images": [
+    "r26_3"
+   ],
+   "description": "Silhouette de Sonic en cristal cyan transparent (glace / hologramme / électricité) — à utiliser seulement comme effet spécial, pas comme Evan normal."
+  }
+ ],
+ "a_eviter": [
+  {
+   "image": "r6_9",
+   "raison": "vrille où l'on voit Sonic tête en bas : seulement dans une animation complète jouée vite"
+  },
+  {
+   "image": "r11_15",
+   "raison": "vrille où l'on voit Sonic tête en bas : seulement dans une animation complète jouée vite"
+  },
+  {
+   "image": "r11_16",
+   "raison": "vrille où l'on voit Sonic tête en bas : seulement dans une animation complète jouée vite"
+  },
+  {
+   "image": "r12_6",
+   "raison": "vrille où l'on voit Sonic tête en bas : seulement dans une animation complète jouée vite"
+  },
+  {
+   "image": "r7_21",
+   "raison": "vrille où l'on voit Sonic tête en bas : seulement dans une animation complète jouée vite"
+  },
+  {
+   "image": "r9_3",
+   "raison": "plongeon + roue sur les mains (r9_6 à r9_11 tête en bas) : ambigu, ressemble à une chute"
+  },
+  {
+   "image": "r9_4",
+   "raison": "plongeon + roue sur les mains (r9_6 à r9_11 tête en bas) : ambigu, ressemble à une chute"
+  },
+  {
+   "image": "r9_5",
+   "raison": "plongeon + roue sur les mains (r9_6 à r9_11 tête en bas) : ambigu, ressemble à une chute"
+  },
+  {
+   "image": "r9_6",
+   "raison": "plongeon + roue sur les mains (r9_6 à r9_11 tête en bas) : ambigu, ressemble à une chute"
+  },
+  {
+   "image": "r9_7",
+   "raison": "plongeon + roue sur les mains (r9_6 à r9_11 tête en bas) : ambigu, ressemble à une chute"
+  },
+  {
+   "image": "r9_8",
+   "raison": "plongeon + roue sur les mains (r9_6 à r9_11 tête en bas) : ambigu, ressemble à une chute"
+  },
+  {
+   "image": "r9_9",
+   "raison": "plongeon + roue sur les mains (r9_6 à r9_11 tête en bas) : ambigu, ressemble à une chute"
+  },
+  {
+   "image": "r9_10",
+   "raison": "plongeon + roue sur les mains (r9_6 à r9_11 tête en bas) : ambigu, ressemble à une chute"
+  },
+  {
+   "image": "r9_11",
+   "raison": "plongeon + roue sur les mains (r9_6 à r9_11 tête en bas) : ambigu, ressemble à une chute"
+  },
+  {
+   "image": "r9_12",
+   "raison": "plongeon + roue sur les mains (r9_6 à r9_11 tête en bas) : ambigu, ressemble à une chute"
+  },
+  {
+   "image": "r9_13",
+   "raison": "plongeon + roue sur les mains (r9_6 à r9_11 tête en bas) : ambigu, ressemble à une chute"
+  },
+  {
+   "image": "r13_8",
+   "raison": "jambes qui disparaissent / s'enfonce (pixels rouges éparpillés) : incompréhensible hors du jeu"
+  },
+  {
+   "image": "r13_9",
+   "raison": "jambes qui disparaissent / s'enfonce (pixels rouges éparpillés) : incompréhensible hors du jeu"
+  },
+  {
+   "image": "r13_11",
+   "raison": "jambes qui disparaissent / s'enfonce (pixels rouges éparpillés) : incompréhensible hors du jeu"
+  },
+  {
+   "image": "r13_12",
+   "raison": "jambes qui disparaissent / s'enfonce (pixels rouges éparpillés) : incompréhensible hors du jeu"
+  },
+  {
+   "image": "r24_15",
+   "raison": "image découpée en tranches verticales (effet de jeu) : ratée"
+  },
+  {
+   "image": "r24_6",
+   "raison": "à plat ventre / plonge à l'horizontale : ambigu (chute ? glissade ?)"
+  },
+  {
+   "image": "r24_7",
+   "raison": "à plat ventre / plonge à l'horizontale : ambigu (chute ? glissade ?)"
+  },
+  {
+   "image": "r24_8",
+   "raison": "à plat ventre / plonge à l'horizontale : ambigu (chute ? glissade ?)"
+  },
+  {
+   "image": "r24_9",
+   "raison": "à plat ventre / plonge à l'horizontale : ambigu (chute ? glissade ?)"
+  },
+  {
+   "image": "r25_3",
+   "raison": "poirier / tête en bas"
+  },
+  {
+   "image": "r25_4",
+   "raison": "poirier / tête en bas"
+  },
+  {
+   "image": "r25_5",
+   "raison": "poirier / tête en bas"
+  },
+  {
+   "image": "r25_6",
+   "raison": "poirier / tête en bas"
+  },
+  {
+   "image": "r25_7",
+   "raison": "poirier / tête en bas"
+  },
+  {
+   "image": "r25_22",
+   "raison": "chute vue de face/de dos jambes en l'air (stage spécial) : tête en bas"
+  },
+  {
+   "image": "r25_23",
+   "raison": "chute vue de face/de dos jambes en l'air (stage spécial) : tête en bas"
+  },
+  {
+   "image": "r25_24",
+   "raison": "chute vue de face/de dos jambes en l'air (stage spécial) : tête en bas"
+  },
+  {
+   "image": "r25_25",
+   "raison": "chute vue de face/de dos jambes en l'air (stage spécial) : tête en bas"
+  },
+  {
+   "image": "r25_26",
+   "raison": "chute vue de face/de dos jambes en l'air (stage spécial) : tête en bas"
+  },
+  {
+   "image": "r25_27",
+   "raison": "chute vue de face/de dos jambes en l'air (stage spécial) : tête en bas"
+  },
+  {
+   "image": "r26_0",
+   "raison": "chute vue de face/de dos jambes en l'air (stage spécial) : tête en bas"
+  },
+  {
+   "image": "r26_1",
+   "raison": "chute vue de face/de dos jambes en l'air (stage spécial) : tête en bas"
+  },
+  {
+   "image": "r26_2",
+   "raison": "chute vue de face/de dos jambes en l'air (stage spécial) : tête en bas"
+  },
+  {
+   "image": "r30_19",
+   "raison": "breakdance / sur les mains, tête en bas"
+  },
+  {
+   "image": "r30_20",
+   "raison": "breakdance / sur les mains, tête en bas"
+  },
+  {
+   "image": "r30_21",
+   "raison": "breakdance / sur les mains, tête en bas"
+  },
+  {
+   "image": "r30_22",
+   "raison": "breakdance / sur les mains, tête en bas"
+  },
+  {
+   "image": "r30_23",
+   "raison": "breakdance / sur les mains, tête en bas"
+  },
+  {
+   "image": "r30_24",
+   "raison": "breakdance / sur les mains, tête en bas"
+  },
+  {
+   "image": "r31_0",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_1",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_5",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_9",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_11",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_12",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_13",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_14",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_15",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_16",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_17",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_18",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_19",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_20",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_21",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r31_22",
+   "raison": "culbutes et roulades tête en bas (stage spécial)"
+  },
+  {
+   "image": "r21_18",
+   "raison": "salto du stage spécial, tête en bas"
+  },
+  {
+   "image": "r21_19",
+   "raison": "salto du stage spécial, tête en bas"
+  },
+  {
+   "image": "r22_0",
+   "raison": "salto du stage spécial, tête en bas"
+  },
+  {
+   "image": "r22_1",
+   "raison": "salto du stage spécial, tête en bas"
+  },
+  {
+   "image": "r22_2",
+   "raison": "salto du stage spécial, tête en bas"
+  },
+  {
+   "image": "r22_3",
+   "raison": "salto du stage spécial, tête en bas"
+  },
+  {
+   "image": "r22_4",
+   "raison": "salto du stage spécial, tête en bas"
+  },
+  {
+   "image": "r22_5",
+   "raison": "salto du stage spécial, tête en bas"
+  },
+  {
+   "image": "r22_6",
+   "raison": "salto du stage spécial, tête en bas"
+  },
+  {
+   "image": "r22_7",
+   "raison": "salto du stage spécial, tête en bas"
+  },
+  {
+   "image": "r22_8",
+   "raison": "salto du stage spécial, tête en bas"
+  },
+  {
+   "image": "r18_13",
+   "raison": "vrille aérienne tête en bas"
+  },
+  {
+   "image": "r18_14",
+   "raison": "vrille aérienne tête en bas"
+  },
+  {
+   "image": "r18_15",
+   "raison": "vrille aérienne tête en bas"
+  },
+  {
+   "image": "r18_16",
+   "raison": "vrille aérienne tête en bas"
+  },
+  {
+   "image": "r18_17",
+   "raison": "vrille aérienne tête en bas"
+  },
+  {
+   "image": "r18_18",
+   "raison": "vrille aérienne tête en bas"
+  },
+  {
+   "image": "r18_19",
+   "raison": "vrille aérienne tête en bas"
+  },
+  {
+   "image": "r18_20",
+   "raison": "vrille aérienne tête en bas"
+  },
+  {
+   "image": "r18_21",
+   "raison": "vrille aérienne tête en bas"
+  },
+  {
+   "image": "r18_22",
+   "raison": "vrille aérienne tête en bas"
+  },
+  {
+   "image": "r5_12",
+   "raison": "rotation sur lui-même (profil droit → dos → profil gauche) : on ne sait pas où il regarde"
+  },
+  {
+   "image": "r5_13",
+   "raison": "rotation sur lui-même (profil droit → dos → profil gauche) : on ne sait pas où il regarde"
+  },
+  {
+   "image": "r5_14",
+   "raison": "rotation sur lui-même (profil droit → dos → profil gauche) : on ne sait pas où il regarde"
+  },
+  {
+   "image": "r5_15",
+   "raison": "rotation sur lui-même (profil droit → dos → profil gauche) : on ne sait pas où il regarde"
+  },
+  {
+   "image": "r5_16",
+   "raison": "rotation sur lui-même (profil droit → dos → profil gauche) : on ne sait pas où il regarde"
+  },
+  {
+   "image": "r5_17",
+   "raison": "rotation sur lui-même (profil droit → dos → profil gauche) : on ne sait pas où il regarde"
+  },
+  {
+   "image": "r5_18",
+   "raison": "rotation sur lui-même (profil droit → dos → profil gauche) : on ne sait pas où il regarde"
+  },
+  {
+   "image": "r5_21",
+   "raison": "accroupi en l'air bras tendu en arrière : ambigu (lancé par un partenaire dans le jeu)"
+  },
+  {
+   "image": "r5_22",
+   "raison": "accroupi en l'air bras tendu en arrière : ambigu (lancé par un partenaire dans le jeu)"
+  },
+  {
+   "image": "r12_17",
+   "raison": "tient une barre invisible / assis sur un objet invisible (dans le jeu il est porté) : ambigu"
+  },
+  {
+   "image": "r12_18",
+   "raison": "tient une barre invisible / assis sur un objet invisible (dans le jeu il est porté) : ambigu"
+  },
+  {
+   "image": "r12_19",
+   "raison": "tient une barre invisible / assis sur un objet invisible (dans le jeu il est porté) : ambigu"
+  },
+  {
+   "image": "r12_20",
+   "raison": "tient une barre invisible / assis sur un objet invisible (dans le jeu il est porté) : ambigu"
+  },
+  {
+   "image": "r12_21",
+   "raison": "tient une barre invisible / assis sur un objet invisible (dans le jeu il est porté) : ambigu"
+  },
+  {
+   "image": "r12_22",
+   "raison": "tient une barre invisible / assis sur un objet invisible (dans le jeu il est porté) : ambigu"
+  },
+  {
+   "image": "r22_12",
+   "raison": "vrilles et vol à l'horizontale bras écartés : ambigu, ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r22_13",
+   "raison": "vrilles et vol à l'horizontale bras écartés : ambigu, ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r22_14",
+   "raison": "vrilles et vol à l'horizontale bras écartés : ambigu, ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r22_15",
+   "raison": "vrilles et vol à l'horizontale bras écartés : ambigu, ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r22_16",
+   "raison": "vrilles et vol à l'horizontale bras écartés : ambigu, ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r22_17",
+   "raison": "vrilles et vol à l'horizontale bras écartés : ambigu, ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r22_18",
+   "raison": "vrilles et vol à l'horizontale bras écartés : ambigu, ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r22_19",
+   "raison": "vrilles et vol à l'horizontale bras écartés : ambigu, ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r27_5",
+   "raison": "boules colorées à flammes (effets du stage spécial) : sens incertain"
+  },
+  {
+   "image": "r27_6",
+   "raison": "boules colorées à flammes (effets du stage spécial) : sens incertain"
+  },
+  {
+   "image": "r27_7",
+   "raison": "boules colorées à flammes (effets du stage spécial) : sens incertain"
+  },
+  {
+   "image": "r27_8",
+   "raison": "boules colorées à flammes (effets du stage spécial) : sens incertain"
+  },
+  {
+   "image": "r15_4",
+   "raison": "boule écrasée / étirée verticalement (rebond) : peut ressembler à une flaque ou à un Sonic tête en bas"
+  },
+  {
+   "image": "r15_5",
+   "raison": "boule écrasée / étirée verticalement (rebond) : peut ressembler à une flaque ou à un Sonic tête en bas"
+  },
+  {
+   "image": "r15_6",
+   "raison": "boule écrasée / étirée verticalement (rebond) : peut ressembler à une flaque ou à un Sonic tête en bas"
+  },
+  {
+   "image": "r7_0",
+   "raison": "en l'air genou levé, 3 images identiques : sens incertain (ressort du jeu)"
+  },
+  {
+   "image": "r7_1",
+   "raison": "en l'air genou levé, 3 images identiques : sens incertain (ressort du jeu)"
+  },
+  {
+   "image": "r7_2",
+   "raison": "en l'air genou levé, 3 images identiques : sens incertain (ressort du jeu)"
+  },
+  {
+   "nom": "inutile_surf",
+   "image": "r19_3",
+   "images": [
+    "r19_3",
+    "r19_4",
+    "r19_5",
+    "r19_6",
+    "r19_7",
+    "r19_8",
+    "r19_9",
+    "r19_10",
+    "r19_11",
+    "r19_12",
+    "r19_13",
+    "r19_14",
+    "r19_15",
+    "r19_16",
+    "r19_17",
+    "r19_18",
+    "r19_19",
+    "r19_20",
+    "r20_0",
+    "r20_1",
+    "r20_2",
+    "r20_3",
+    "r20_4",
+    "r20_5",
+    "r20_6",
+    "r20_7",
+    "r20_8",
+    "r20_9",
+    "r20_10",
+    "r20_11",
+    "r20_12",
+    "r20_13",
+    "r20_14",
+    "r20_15",
+    "r20_16",
+    "r20_17",
+    "r20_18",
+    "r20_19",
+    "r21_0",
+    "r21_1",
+    "r21_2",
+    "r21_3",
+    "r21_4",
+    "r21_5",
+    "r21_6",
+    "r21_7",
+    "r21_8"
+   ],
+   "raison": "inutile_surf : r19_3 à r21_8 = Sonic sur sa planche de surf (Sonic Advance 3) — inutile pour le film"
+  }
+ ],
+ "manque": [
+  "parle (bouche qui s'ouvre/se ferme) de profil : aucune ; seules quelques images bouche ouverte isolées (r34_19, r34_23, r34_24, r9_1)",
+  "bras croisés",
+  "colère franche (sourcils froncés, poings serrés, dents serrées) — seulement 'agacé' (r34_20) et 'choqué' (r34_18)",
+  "tristesse / larmes / abattu",
+  "rire franc (seulement rire gêné r34_13-17)",
+  "coup de poing simple et combo de poings",
+  "garde / blocage d'un coup",
+  "KO allongé inconscient, mort, se relever du sol",
+  "blessé debout / épuisé (mains sur les genoux, essoufflé)",
+  "charge d'énergie / aura, cri de puissance",
+  "forme Super (dorée) — absente des deux planches",
+  "gros plans / portraits grand format (seulement des petites têtes r26_4-11 à l'échelle du jeu)",
+  "se faire attraper / soulever / étrangler par un ennemi",
+  "coup reçu simple sans chute (recul léger debout)"
+ ],
+ "meilleure_pose_dialogue": "r0_0",
+ "notes": "Échelle native : 1 pixel du sprite = 1 pixel de la planche (vérifié : aucun bloc 2×2/3×3, un pixel sur deux est aussi souvent identique à son voisin quelle que soit la parité). Evan debout = 33 px (r0_0), 23 px de large. Style : sprites GBA Sonic Advance 3, contour noir (16,16,16), bleu (0,64,232)/(0,32,152)/(0,0,96), gants (248,248,248). Sens par défaut : regarde à GAUCHE ; exceptions tournées à DROITE : r29_11-26, r30_0-18, r34_11-22, r5_10-12, r5_19 (voir 'regarde' de chaque entrée). Découpe : slice_sheet --bg 255,255,255 --exclude 0,1810,1032,133 (cadre de crédits exclu) puis work/evan/merge_fragments.py qui recolle 10 petits morceaux détachés dans leur image (r10_15→r10_16, r10_17→r10_18, r11_12→r11_11, r13_10→r13_9, r24_14→r24_13, r24_16/17→r24_15, r28_22→r28_21, r29_7→r29_6, r34_10→r34_11) ; --gap 2 aurait fusionné des images voisines. À relancer après toute nouvelle découpe. Le blanc pur 255 n'apparaît que dans le cadre de crédits : gants/yeux (248) intacts. Quelques étincelles de moins de 12 px (min-area) restent hors boîtes, sans importance. Doublons exacts sur la planche : r25_11-20 = r0_0-9 ; r32_14-21 = r2_23-r3_3 ; r23_21-r24_5 = r8_17-r9_0 ; r10_19-21/r11_0-4 = boules r5_3-6 ; r6_1/r6_2 = r5_24/r5_23 ; r7_16 = r6_11 ; r18_9/10 = r12_10/11 ; r34_11 = r29_11. Beaucoup d'images viennent d'actions propres au jeu (partenaires, stage spécial, figures) : seules celles dont le sens est clair sont cataloguées ; le reste des acrobaties tête en bas est dans a_eviter. Pas de bouche qui parle de profil : pour les dialogues, utiliser une pose fixe + sous-titre (les poses bouche ouverte r34_19/r34_23/r34_24 servent aux cris/protestations). Compléments utiles (garde, coups de poing, bras croisés, oui/non de la tête, expressions) : voir catalogue/evan_alt.json."
+}

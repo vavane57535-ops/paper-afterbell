@@ -7,3 +7,7 @@ __pycache__/
 assets/sfx/_raw/
 assets/music/*.wav
 assets/music/**/*.wav
+assets/music/libres/**/*.mp3
+assets/music/libres/**/*.ogg
+assets/music/libres/**/*.flac
+assets/music/libres/**/*.wav

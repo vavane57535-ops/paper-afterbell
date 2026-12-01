@@ -1,0 +1,30 @@
+Polices utilisées par le moteur (engine/ui.py) — toutes sous licence SIL Open Font License 1.1 (OFL)
+=====================================================================================================
+
+Montserrat (ExtraBold, Black, Bold, SemiBold)
+  Copyright 2011 The Montserrat Project Authors
+  Source : https://github.com/JulietaUla/Montserrat (fonts/ttf/)          Licence : OFL.txt
+  Usage  : sous-titres « Nom: texte » (style de l'utilisateur), textes de dialogue
+
+Anton (Regular)
+  Copyright 2020 The Anton Project Authors
+  Source : https://github.com/google/fonts (ofl/anton/)                   Licence : OFL-anton.txt
+  Usage  : titres, étiquettes de nom
+
+Bangers (Regular)
+  Copyright 2010 The Bangers Project Authors
+  Source : https://github.com/google/fonts (ofl/bangers/)                 Licence : OFL-bangers.txt
+  Usage  : « VS » du titre
+
+Share Tech Mono (Regular)
+  Copyright (c) 2012, Carrois Type Design, Ralph du Carrois (Reserved Font Name 'Share')
+  Source : https://github.com/google/fonts (ofl/sharetechmono/)           Licence : OFL-sharetechmono.txt
+  Usage  : vue scanner de Metallix (HUD), textes « machine »
+
+VT323 (Regular)
+  Copyright 2011, The VT323 Project Authors
+  Source : https://github.com/google/fonts (ofl/vt323/)                   Licence : OFL-vt323.txt
+  Usage  : textes terminal / rétro (optionnel)
+
+Téléchargées le 2026-12-01. L'OFL autorise l'usage dans une vidéo (y compris commerciale) sans attribution
+à l'écran ; garder ces fichiers de licence avec les sources du projet.

@@ -1,0 +1,1037 @@
+{
+ "perso": "Evan",
+ "key": "evan_alt",
+ "planche": "pack/references/sprites/Evan_Sonic_planche_sonichedge707.png",
+ "dossier_sprites": "assets/sprites/evan_alt",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 33,
+ "style": "montage communautaire de sprites Sonic Advance 3 / Sonic Battle retouchés, recoloré en palette Sonic Advance 3",
+ "animations": [
+  {
+   "nom": "parle",
+   "categorie": "parole",
+   "images": [
+    "r62_11",
+    "r62_12",
+    "r62_13"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "De profil (regarde à DROITE), debout, poings le long du corps : bouche grande ouverte (r62_11), entrouverte (r62_12), presque fermée (r62_13). Les trois images ne diffèrent que par la bouche.",
+   "usage": "faire parler Evan en plan moyen / gros plan (alterner les 3 images au rythme de la voix, puis tenir r62_13).",
+   "interdit": "ne pas laisser tourner quand il ne parle pas (image fixe r62_13)."
+  },
+  {
+   "nom": "bras_croises_tape_du_pied",
+   "categorie": "emotion",
+   "images": [
+    "r3_23",
+    "r3_24",
+    "r3_25",
+    "r3_26",
+    "r3_27",
+    "r3_28"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Trois-quarts droite, bras croisés sur la poitrine, regard en coin ; il tapote du pied avant (seul le pied bouge).",
+   "usage": "dialogue : agacé, sûr de lui, attend une réponse (« alors ? »).",
+   "interdit": "ne pas boucler pendant une longue réplique (tenir r3_23)."
+  },
+  {
+   "nom": "bras_croises_de_face",
+   "categorie": "emotion",
+   "images": [
+    "r2_12",
+    "r2_13",
+    "r2_14",
+    "r2_15"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 4,
+   "description": "Presque de face (léger trois-quarts droite), bras croisés à l'horizontale devant la poitrine, petit balancement.",
+   "usage": "dialogue : fermé, boude, sceptique, chef qui écoute.",
+   "interdit": "pas pour parler avec de grands gestes."
+  },
+  {
+   "nom": "sourire_mains_jointes",
+   "categorie": "emotion",
+   "images": [
+    "r1_0",
+    "r1_1",
+    "r1_2",
+    "r1_3"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Tourné à droite, grand sourire (dents visibles, yeux plissés), mains jointes devant le ventre.",
+   "usage": "dialogue : malicieux, content de lui, « j'ai un plan ».",
+   "interdit": "pas pour la peur ni la tristesse."
+  },
+  {
+   "nom": "rire_tete_en_arriere",
+   "categorie": "emotion",
+   "images": [
+    "r62_0",
+    "r62_1"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Tête renversée en arrière, yeux fermés, bouche grande ouverte : il éclate de rire.",
+   "usage": "rire franc, se moquer de quelqu'un, blague réussie.",
+   "interdit": "pas un cri de douleur."
+  },
+  {
+   "nom": "abattu_plie_en_avant",
+   "categorie": "emotion",
+   "images": [
+    "r62_2",
+    "r62_3"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 4,
+   "description": "Regarde à GAUCHE, plié en avant, tête basse, bras qui pendent jusqu'au sol (r62_3 plus bas).",
+   "usage": "tristesse, découragement, épuisement moral (« c'est fini… »).",
+   "interdit": "pas un coup reçu au ventre (voir touche_au_ventre)."
+  },
+  {
+   "nom": "gesticule_en_criant",
+   "categorie": "parole",
+   "images": [
+    "r62_18",
+    "r62_19",
+    "r62_20",
+    "r62_21"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Tourné à droite : bouche ouverte, il agite les poings et les bras, avance une jambe (r62_19), finit poing levé près du visage (r62_21).",
+   "usage": "colère, s'énerver en parlant, menacer du poing (« tu vas voir ! »).",
+   "interdit": "pas un vrai coup (aucun contact)."
+  },
+  {
+   "nom": "proteste_de_face",
+   "categorie": "parole",
+   "images": [
+    "r62_27",
+    "r62_28",
+    "r62_29",
+    "r62_30",
+    "r62_31"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "De face, yeux grands ouverts, bouche grande ouverte, bras écartés qui gesticulent (style Sonic Battle, tête plus grosse : 40 px de haut).",
+   "usage": "s'indigner, crier « QUOI ?! » face caméra.",
+   "interdit": "plus grand que les autres images (×1,2) : ne pas l'enchaîner directement avec un sprite SA3 dans le même plan."
+  },
+  {
+   "nom": "hoche_la_tete_oui",
+   "categorie": "parole",
+   "images": [
+    "r60_0",
+    "r60_1",
+    "r60_2",
+    "r60_3",
+    "r60_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Tourné à droite, debout : baisse la tête (r60_1 à r60_3, yeux qui se ferment) puis la relève : « oui ».",
+   "usage": "acquiescer, être d'accord (jouer 1 ou 2 fois).",
+   "interdit": "pas en boucle infinie."
+  },
+  {
+   "nom": "secoue_la_tete_non",
+   "categorie": "parole",
+   "images": [
+    "r61_0",
+    "r61_1",
+    "r61_2",
+    "r61_3",
+    "r61_4",
+    "r61_5",
+    "r61_6",
+    "r61_7",
+    "r61_8",
+    "r61_9",
+    "r61_10",
+    "r61_11",
+    "r61_12",
+    "r61_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Tourné à droite : tourne la tête vers l'arrière (on voit ses piquants, r61_3 à r61_7) puis la ramène vers la droite (r61_8 à r61_13) : « non » / refus dédaigneux.",
+   "usage": "refuser, désapprouver, « non non non ».",
+   "interdit": "pas pour se retourner en entier (le corps ne bouge pas)."
+  },
+  {
+   "nom": "se_met_en_garde",
+   "categorie": "defense",
+   "images": [
+    "r41_0",
+    "r41_1",
+    "r41_2",
+    "r41_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Tourné à droite, fléchi : avance les mains ouvertes puis lève les poings devant le visage (garde).",
+   "usage": "parer un coup qui arrive (tenir r41_1 au moment du contact).",
+   "interdit": "pas une attaque."
+  },
+  {
+   "nom": "garde_haute",
+   "categorie": "defense",
+   "images": [
+    "r41_5",
+    "r41_6",
+    "r41_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout, poings serrés relevés devant le visage et la poitrine (garde de boxeur).",
+   "usage": "garde / bloquer un coup ; attente en combat.",
+   "interdit": "pas une attaque."
+  },
+  {
+   "nom": "garde_bras_croises",
+   "categorie": "defense",
+   "images": [
+    "r41_12",
+    "r41_13",
+    "r41_14",
+    "r41_15",
+    "r41_16",
+    "r41_17"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Bras croisés en X devant le visage pour encaisser (r41_14-15 un peu redressé) ; tenir r41_13 pendant le choc.",
+   "usage": "bloquer un coup puissant ou un projectile.",
+   "interdit": "pas une pose de dialogue « bras croisés » (ici ils protègent le visage)."
+  },
+  {
+   "nom": "direct_du_poing",
+   "categorie": "attaque",
+   "images": [
+    "r18_10",
+    "r18_11",
+    "r18_12",
+    "r18_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Tourné à droite : bras tendu, poing en avant (r18_10-11 = contact), puis ramène le poing en garde.",
+   "usage": "coup de poing direct (faire précéder d'une image de garde, ex. garde_haute r41_5, pour l'anticipation).",
+   "interdit": "une seule fois par coup ; pas de boucle."
+  },
+  {
+   "nom": "jab",
+   "categorie": "attaque",
+   "images": [
+    "r19_0",
+    "r19_1",
+    "r19_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Tourné à droite : poing avant tendu (contact r19_0), puis le ramène.",
+   "usage": "petit coup rapide, début de combo.",
+   "interdit": "une seule fois par coup."
+  },
+  {
+   "nom": "direct_appuye",
+   "categorie": "attaque",
+   "images": [
+    "r19_3",
+    "r19_4",
+    "r19_5",
+    "r19_6",
+    "r19_7",
+    "r19_8",
+    "r19_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "En garde (r19_3-4), puis se fend en avant bras tendu, gros poing (r19_5 = contact, r19_6 tenu), puis revient en garde (r19_7-9).",
+   "usage": "coup de poing puissant avec anticipation (bon pour un impact avec arrêt sur image).",
+   "interdit": "une seule fois par coup."
+  },
+  {
+   "nom": "coup_de_pied_lateral",
+   "categorie": "attaque",
+   "images": [
+    "r19_9",
+    "r19_10",
+    "r19_11",
+    "r19_12",
+    "r19_13",
+    "r19_14"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Depuis la garde, lance la jambe tendue sur le côté à hauteur de poitrine (r19_10 = contact, r19_11 tenu), puis la ramène et revient en garde.",
+   "usage": "coup de pied latéral (fin de combo).",
+   "interdit": "une seule fois par coup."
+  },
+  {
+   "nom": "combo_3_coups",
+   "categorie": "attaque",
+   "images": [
+    "r19_0",
+    "r19_1",
+    "r19_2",
+    "r19_3",
+    "r19_4",
+    "r19_5",
+    "r19_6",
+    "r19_7",
+    "r19_8",
+    "r19_9",
+    "r19_10",
+    "r19_11",
+    "r19_12",
+    "r19_13",
+    "r19_14"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 5,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Enchaînement : jab (contact r19_0), garde, direct appuyé (contact r19_5 = impact principal), garde, coup de pied latéral (contact r19_10), garde. Trois contacts : index 0, 5 et 10.",
+   "usage": "combo complet au corps à corps (caler les 3 contacts sur l'adversaire).",
+   "interdit": "une seule fois ; ne pas couper au milieu d'un coup."
+  },
+  {
+   "nom": "charge_d_energie",
+   "categorie": "special",
+   "images": [
+    "r66_0",
+    "r66_1",
+    "r66_2",
+    "r66_3",
+    "r66_4",
+    "r66_5",
+    "r66_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Croise les bras devant lui puis écarte les poings serrés le long du corps, fléchi, piquants hérissés : il se concentre et charge sa puissance (tenir r66_6).",
+   "usage": "se concentrer avant le coup final, montée de puissance (ajouter une aura en effet).",
+   "interdit": "pas de vol, pas de kamehameha : seulement la charge."
+  },
+  {
+   "nom": "cri_de_puissance_de_face",
+   "categorie": "special",
+   "images": [
+    "r66_12",
+    "r66_13",
+    "r66_14"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "De face, poings serrés, puis hurle bouche grande ouverte (style Sonic Battle, 42 px : plus grand).",
+   "usage": "cri de rage / de puissance face caméra.",
+   "interdit": "plus grand que les sprites SA3 (×1,25) ; ne pas utiliser pour la peur."
+  },
+  {
+   "nom": "touche_au_ventre",
+   "categorie": "degat",
+   "images": [
+    "r47_0",
+    "r47_1",
+    "r47_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Plié en deux vers l'avant, yeux fermés de douleur (coup dans le ventre), puis se redresse un peu (r47_2).",
+   "usage": "encaisser un coup de poing au ventre (la frappe vient de la droite, devant lui).",
+   "interdit": "pas pour l'épuisement (voir epuise_essouffle)."
+  },
+  {
+   "nom": "blesse_se_tient_le_bras",
+   "categorie": "degat",
+   "images": [
+    "r47_38",
+    "r47_39",
+    "r47_40",
+    "r47_41"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout tête basse, yeux mi-clos, il se tient le bras / le flanc.",
+   "usage": "blessé debout, souffre mais tient encore.",
+   "interdit": "pas pour la tristesse."
+  },
+  {
+   "nom": "epuise_essouffle",
+   "categorie": "degat",
+   "images": [
+    "r47_42",
+    "r47_43"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 4,
+   "description": "Voûté, bras ballants poings serrés, tête penchée : essoufflé (léger mouvement de respiration).",
+   "usage": "épuisé après un long combat, reprend son souffle.",
+   "interdit": "pas un coup reçu."
+  },
+  {
+   "nom": "projete_sur_le_dos",
+   "categorie": "degat",
+   "images": [
+    "r48_3",
+    "r48_4",
+    "r48_5",
+    "r48_6",
+    "r48_7",
+    "r48_8",
+    "r48_9",
+    "r48_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Touché de face : bascule en arrière (vers la gauche), jambes en l'air, et retombe sur le dos au sol.",
+   "usage": "gros coup qui le fait tomber à la renverse (enchaîner avec ko_sur_le_dos ou se_releve).",
+   "interdit": "jouer en entier ; la chute part vers l'arrière (gauche quand il regarde à droite)."
+  },
+  {
+   "nom": "se_releve",
+   "categorie": "transition",
+   "images": [
+    "r51_12",
+    "r51_13",
+    "r51_14"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Un genou à terre tête basse (r51_12), se redresse en se tenant le bras (r51_13) puis debout (r51_14).",
+   "usage": "se relever après être tombé / après un coup.",
+   "interdit": "pas pour s'accroupir volontairement."
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre_profil_droite",
+   "image": "r0_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout de profil, regarde à DROITE (même dessin que r0_0 principal, miroir).",
+   "usage": "base de dialogue tournée à droite (même pose que la planche principale)."
+  },
+  {
+   "nom": "parle_bouche_fermee",
+   "image": "r62_13",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De profil droite, bouche presque fermée (fin de phrase).",
+   "usage": "dialogue : écoute / entre deux phrases."
+  },
+  {
+   "nom": "bras_croises",
+   "image": "r3_23",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Trois-quarts droite, bras croisés, regard en coin.",
+   "usage": "dialogue : agacé, sûr de lui, sceptique."
+  },
+  {
+   "nom": "bras_croises_de_face",
+   "image": "r2_12",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Presque de face, bras croisés devant la poitrine.",
+   "usage": "dialogue : boude, écoute sans être convaincu."
+  },
+  {
+   "nom": "sourire_malicieux",
+   "image": "r1_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Grand sourire dents visibles, mains jointes.",
+   "usage": "émotion : malice, fierté, « j'ai un plan »."
+  },
+  {
+   "nom": "rire",
+   "image": "r62_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tête renversée, bouche ouverte, il rit.",
+   "usage": "émotion : rire, moquerie."
+  },
+  {
+   "nom": "abattu",
+   "image": "r62_3",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Plié en avant, tête basse, bras ballants (regarde à gauche).",
+   "usage": "émotion : tristesse, découragement."
+  },
+  {
+   "nom": "victoire_v_accroupi",
+   "image": "r62_4",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Accroupi de trois-quarts, fait le V de la victoire avec les doigts.",
+   "usage": "émotion : victoire décontractée, photo souvenir."
+  },
+  {
+   "nom": "colere_poing",
+   "image": "r62_21",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poing levé près du visage, mâchoire serrée.",
+   "usage": "émotion : colère contenue, menace."
+  },
+  {
+   "nom": "crie_en_gesticulant",
+   "image": "r62_19",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bouche ouverte, bras qui s'agitent, une jambe en avant.",
+   "usage": "dialogue : s'énerve, engueule quelqu'un."
+  },
+  {
+   "nom": "quoi_de_face",
+   "image": "r62_29",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De face, bouche grande ouverte, bras écartés (plus grand : 40 px).",
+   "usage": "dialogue : indignation, « QUOI ?! »."
+  },
+  {
+   "nom": "garde",
+   "image": "r41_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poings serrés levés devant le visage.",
+   "usage": "combat : en garde, déterminé."
+  },
+  {
+   "nom": "bloque_bras_en_x",
+   "image": "r41_13",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras croisés en X devant le visage.",
+   "usage": "combat : encaisse un coup."
+  },
+  {
+   "nom": "blesse_debout",
+   "image": "r47_39",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout tête basse, se tient le bras.",
+   "usage": "état : blessé mais debout."
+  },
+  {
+   "nom": "essouffle",
+   "image": "r47_42",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Voûté, bras ballants, essoufflé.",
+   "usage": "état : épuisé."
+  },
+  {
+   "nom": "touche_au_ventre",
+   "image": "r47_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Plié en deux, yeux fermés de douleur.",
+   "usage": "état : vient de prendre un coup au ventre."
+  },
+  {
+   "nom": "ko_sur_le_dos",
+   "image": "r50_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Allongé sur le dos, tête à droite, bras le long du corps, immobile.",
+   "usage": "KO / inconscient au sol (pas de mort explicite)."
+  },
+  {
+   "nom": "ko_a_plat_ventre",
+   "image": "r50_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Allongé à plat ventre, tête à droite, immobile.",
+   "usage": "KO au sol."
+  },
+  {
+   "nom": "un_genou_a_terre",
+   "image": "r51_12",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Un genou à terre, tête basse.",
+   "usage": "état : à bout de forces, va se relever."
+  },
+  {
+   "nom": "charge_d_energie",
+   "image": "r66_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Fléchi, poings serrés écartés, piquants hérissés, regard concentré.",
+   "usage": "émotion : détermination absolue avant l'assaut final."
+  },
+  {
+   "nom": "hurle_tete_en_arriere",
+   "image": "r65_26",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tête renversée, hurle, poings serrés, une jambe pliée.",
+   "usage": "émotion : rage, cri de puissance."
+  }
+ ],
+ "effets": [],
+ "a_eviter": [
+  {
+   "image": "r51_0",
+   "raison": "relevés en « kip-up » avec images tête en bas : ambigus hors contexte"
+  },
+  {
+   "image": "r51_1",
+   "raison": "relevés en « kip-up » avec images tête en bas : ambigus hors contexte"
+  },
+  {
+   "image": "r51_2",
+   "raison": "relevés en « kip-up » avec images tête en bas : ambigus hors contexte"
+  },
+  {
+   "image": "r51_3",
+   "raison": "relevés en « kip-up » avec images tête en bas : ambigus hors contexte"
+  },
+  {
+   "image": "r51_4",
+   "raison": "relevés en « kip-up » avec images tête en bas : ambigus hors contexte"
+  },
+  {
+   "image": "r51_5",
+   "raison": "relevés en « kip-up » avec images tête en bas : ambigus hors contexte"
+  },
+  {
+   "image": "r51_15",
+   "raison": "relevés en « kip-up » avec images tête en bas : ambigus hors contexte"
+  },
+  {
+   "image": "r51_16",
+   "raison": "relevés en « kip-up » avec images tête en bas : ambigus hors contexte"
+  },
+  {
+   "image": "r51_17",
+   "raison": "relevés en « kip-up » avec images tête en bas : ambigus hors contexte"
+  },
+  {
+   "image": "r65_15",
+   "raison": "aura blanche en forme d'ailes : ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r65_16",
+   "raison": "aura blanche en forme d'ailes : ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r65_17",
+   "raison": "aura blanche en forme d'ailes : ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r65_18",
+   "raison": "aura blanche en forme d'ailes : ressemble à du vol (interdit pour Evan)"
+  },
+  {
+   "image": "r45_0",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_1",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_2",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_3",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_4",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_5",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_6",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_7",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_8",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_9",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_10",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_11",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_12",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_13",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_14",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_15",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_16",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_17",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_18",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_19",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_20",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_21",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_22",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_23",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_24",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_25",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_26",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_27",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_28",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_29",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_30",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_31",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_32",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_33",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_34",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_35",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_36",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_37",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_38",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_39",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r45_40",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_0",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_1",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_2",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_3",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_4",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_5",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_6",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_7",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_8",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_9",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_10",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_11",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_12",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_13",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_14",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_15",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_16",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_17",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_18",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_19",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_20",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_21",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_22",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_23",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_24",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_25",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_26",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_27",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r46_28",
+   "raison": "section « Flying » (vol) : Evan ne vole pas"
+  },
+  {
+   "image": "r79_3",
+   "raison": "gag : porte un énorme chili-dog / plateau au-dessus de la tête (hors sujet sauf gag voulu)"
+  },
+  {
+   "image": "r79_4",
+   "raison": "gag : porte un énorme chili-dog / plateau au-dessus de la tête (hors sujet sauf gag voulu)"
+  },
+  {
+   "image": "r79_5",
+   "raison": "gag : porte un énorme chili-dog / plateau au-dessus de la tête (hors sujet sauf gag voulu)"
+  },
+  {
+   "image": "r79_6",
+   "raison": "gag : porte un énorme chili-dog / plateau au-dessus de la tête (hors sujet sauf gag voulu)"
+  },
+  {
+   "image": "r79_7",
+   "raison": "gag : porte un énorme chili-dog / plateau au-dessus de la tête (hors sujet sauf gag voulu)"
+  },
+  {
+   "image": "r79_8",
+   "raison": "gag : porte un énorme chili-dog / plateau au-dessus de la tête (hors sujet sauf gag voulu)"
+  },
+  {
+   "image": "r79_9",
+   "raison": "gag : porte un énorme chili-dog / plateau au-dessus de la tête (hors sujet sauf gag voulu)"
+  },
+  {
+   "image": "r79_10",
+   "raison": "gag : porte un énorme chili-dog / plateau au-dessus de la tête (hors sujet sauf gag voulu)"
+  },
+  {
+   "image": "r79_11",
+   "raison": "gag : porte un énorme chili-dog / plateau au-dessus de la tête (hors sujet sauf gag voulu)"
+  }
+ ],
+ "manque": [
+  "forme Super (dorée) : absente (la section « Transformations » n'a que des poses de charge, sans changement de couleur ; une recoloration dorée serait à faire nous-mêmes)",
+  "gros plans / portraits grand format : absents (les sprites style Sonic Battle font 40-42 px, pas des gros plans)",
+  "tristesse avec larmes / pleure",
+  "mort"
+ ],
+ "meilleure_pose_dialogue": "r62_13",
+ "notes": "Complément de catalogue/evan.json (planche principale) : on n'a gardé que ce qui manque à la planche principale et dont le sens est clair (parler, bras croisés, rire, abattu, colère, oui/non de la tête, garde, coups de poing, combo, charge d'énergie, blessé, KO au sol, se relever). Échelle native 1:1 comme la planche principale (Evan debout r0_0 = 23×33 px, identique au r0_0 principal) ; quelques images style Sonic Battle sont plus grandes (r62_27-31 ≈ 40 px, r66_12-14 ≈ 42 px). Sens par défaut : regarde à DROITE (l'inverse de la planche principale) ; exceptions notées dans 'regarde'. Découpe : slice_sheet --bg 186,238,166 --keep-enclosed 0 --gap 0 --exclude <titres de sections, logo, cadres de crédits> (liste dans work/evan/alt_excludes.txt) ; --keep-enclosed 0 car le fond est une couleur unie (sinon les trous entre bras et corps restaient verts) ; --gap 0 car les sprites se touchent presque (gap 1 fusionnait ~150 paires). Planche très hétérogène (4648 images, ~70 auteurs) : seules les entrées ci-dessus ont été vérifiées image par image ; le reste n'est PAS validé. COULEURS : la planche d'origine utilise une palette Sonic Battle « teintée » (bleu nuit 10,0,184). work/evan/recolor_alt.py la convertit vers la palette Sonic Advance 3 ; assets/sprites/evan_alt/sheet_rgba.png est la version recolorée (l'originale est sheet_rgba_original.png ; les pages contact_pNN montrent encore les couleurs d'origine). Après toute re-découpe, relancer : python3 -I work/evan/recolor_alt.py assets/sprites/evan_alt/sheet_rgba.png assets/sprites/evan_alt/sheet_rgba.png."
+}

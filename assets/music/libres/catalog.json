@@ -1,0 +1,1161 @@
+{
+ "titre": "Musiques libres de droits candidates pour le remake du Grand Raid",
+ "genere_le": "2026-12-01",
+ "important": [
+  "Il n'existe PAS de musiques de Sonic libres de droit : elles appartiennent à SEGA (même celles marquées « no copyright » sur YouTube). Ces morceaux sont des musiques libres « dans la même énergie ».",
+  "Licences acceptées seulement : CC0, CC-BY 3.0, CC-BY 4.0 (OpenGameArt, vérifiées sur la page de chaque morceau le 2026-12-01) et la licence Soundimage d'Eric Matyas (attribution obligatoire dans la vidéo elle-même). Aucune licence SA ni NC.",
+  "Aucun son n'a été généré : ce sont les fichiers originaux des auteurs (les WAV ont seulement été convertis en FLAC, sans perte).",
+  "Les notes /10 et les descriptions d'énergie viennent de la description de l'auteur, des tags et de mesures (librosa, LUFS) : personne n'a écouté ces morceaux à l'oreille. À valider en écoutant avant le montage.",
+  "Crédits prêts à coller : assets/music/CREDITS-MUSIQUES.txt"
+ ],
+ "ambiances": [
+  {
+   "id": "01_ouverture_cyber",
+   "ambiance": "Ouverture cyber sombre / menace d'un hacker",
+   "dossier": "assets/music/libres/01_ouverture_cyber/",
+   "candidats": [
+    {
+     "titre": "Cyberpunk Moonlight Sonata",
+     "auteur": "Joth",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/cyberpunk-moonlight-sonata",
+     "licence": "CC0 1.0 (domaine public)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "« Cyberpunk Moonlight Sonata » par Joth (OpenGameArt, CC0) — attribution appréciée, pas obligatoire",
+     "fichier": "assets/music/libres/01_ouverture_cyber/cyberpunk_moonlight_sonata.mp3",
+     "duree_s": 116.74,
+     "lufs_integre": -15.1,
+     "crete_dbfs": 0.3,
+     "tempo_bpm": 108.0,
+     "tempo_alternatif_bpm": 216.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -1.3,
+      0.5,
+      -0.2,
+      -1.1
+     ],
+     "attaques_par_s": 6.17,
+     "part_percussive": 0.46,
+     "boucle": "oui probablement (finit à plein volume, début et fin très proches)",
+     "energie": "La Sonate au clair de lune de Beethoven version électro cyberpunk (3 temps, valse), sombre et froide, pulsation électronique régulière, peu de variations de volume. Classe et menaçant : un génie du mal derrière ses écrans.",
+     "usage_conseille": "Ouverture du film : écrans de Metallix, code qui défile, serveur visé. Bon aussi en fond sous un monologue du méchant.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Techno Grunge",
+     "auteur": "Eric Matyas",
+     "site": "Soundimage.org",
+     "url": "https://soundimage.org/technology-2/",
+     "licence": "Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo)",
+     "licence_url": "https://soundimage.org/attribution-info/",
+     "credit": "« Techno Grunge » by Eric Matyas www.soundimage.org",
+     "fichier": "assets/music/libres/01_ouverture_cyber/techno_grunge.mp3",
+     "duree_s": 147.62,
+     "lufs_integre": -14.9,
+     "crete_dbfs": -0.8,
+     "tempo_bpm": 130.0,
+     "tempo_alternatif_bpm": 65.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      1.0,
+      2.7,
+      2.8,
+      -1.7
+     ],
+     "attaques_par_s": 4.43,
+     "part_percussive": 0.78,
+     "boucle": "non (version avec fin ; une version « _Looping » existe sur la page)",
+     "energie": "Électro industrielle très percussive et sale (beat lourd, textures grinçantes), énergie moyenne-forte qui monte en milieu de morceau. Cyberpunk, sombre, agressif sans être une bataille.",
+     "usage_conseille": "Piratage en cours, Metallix qui infiltre le serveur, montage rapide d'écrans et de glitchs.",
+     "note_sur_10": 7
+    },
+    {
+     "titre": "Ominous Technology",
+     "auteur": "Eric Matyas",
+     "site": "Soundimage.org",
+     "url": "https://soundimage.org/technology-2/",
+     "licence": "Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo)",
+     "licence_url": "https://soundimage.org/attribution-info/",
+     "credit": "« Ominous Technology » by Eric Matyas www.soundimage.org",
+     "fichier": "assets/music/libres/01_ouverture_cyber/ominous_technology.mp3",
+     "duree_s": 75.31,
+     "lufs_integre": -13.7,
+     "crete_dbfs": -0.9,
+     "tempo_bpm": 126.7,
+     "tempo_alternatif_bpm": 63.3,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -3.4,
+      -0.1,
+      0.5,
+      -10.5
+     ],
+     "attaques_par_s": 1.79,
+     "part_percussive": 0.15,
+     "boucle": "non (version avec fin ; une version « _Looping » existe sur la page)",
+     "energie": "Nappe électronique inquiétante, peu de batterie, tension sourde et constante (énergie basse-moyenne). « Technologie menaçante. »",
+     "usage_conseille": "Premières images du hacker, message de menace, plan large du serveur avant l'attaque ; se met facilement sous des dialogues.",
+     "note_sur_10": 7
+    }
+   ]
+  },
+  {
+   "id": "02_soiree_potes",
+   "ambiance": "Soirée tranquille entre potes, légère, un peu comique",
+   "dossier": "assets/music/libres/02_soiree_potes/",
+   "candidats": [
+    {
+     "titre": "Chillin' With My Friends",
+     "auteur": "Eric Matyas",
+     "site": "Soundimage.org",
+     "url": "https://soundimage.org/rock/",
+     "licence": "Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo)",
+     "licence_url": "https://soundimage.org/attribution-info/",
+     "credit": "« Chillin' With My Friends » by Eric Matyas www.soundimage.org",
+     "fichier": "assets/music/libres/02_soiree_potes/chillin_with_my_friends.mp3",
+     "duree_s": 128.21,
+     "lufs_integre": -19.1,
+     "crete_dbfs": -0.8,
+     "tempo_bpm": 144.0,
+     "tempo_alternatif_bpm": 72.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -4.0,
+      0.5,
+      -1.8,
+      -4.2
+     ],
+     "attaques_par_s": 3.07,
+     "part_percussive": 0.29,
+     "boucle": "non (fin)",
+     "energie": "Rock détendu et chaleureux, tempo moyen, guitares légères : « la vie était plus simple ». Énergie moyenne, ambiance de bande de potes.",
+     "usage_conseille": "Soirée tranquille sur le serveur avant le raid : vannes, discussions, moments drôles.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Deliciously Sour",
+     "auteur": "Matthew Pablo",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/deliciously-sour",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Deliciously Sour » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/02_soiree_potes/deliciously_sour.mp3",
+     "duree_s": 92.76,
+     "lufs_integre": -20.0,
+     "crete_dbfs": 0.2,
+     "tempo_bpm": 110.0,
+     "tempo_alternatif_bpm": 220.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -5.8,
+      -2.1,
+      -2.4,
+      -17.8
+     ],
+     "attaques_par_s": 3.28,
+     "part_percussive": 0.24,
+     "boucle": "non (l'auteur précise qu'il ne boucle pas)",
+     "energie": "Groove léger et malicieux, touches latines, côté « espion comique » de sitcom ; volume assez bas (se met bien sous les voix).",
+     "usage_conseille": "Scènes comiques, quelqu'un qui manigance une blague, Darky ou Sasaki qui font les idiots.",
+     "note_sur_10": 7
+    },
+    {
+     "titre": "Night of Friday",
+     "auteur": "Alexandr Zhelanov",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/night-of-friday",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Night of Friday » par Alexandr Zhelanov (https://soundcloud.com/alexandr-zhelanov) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/02_soiree_potes/night_of_friday.ogg",
+     "duree_s": 43.88,
+     "lufs_integre": -9.3,
+     "crete_dbfs": 0.7,
+     "tempo_bpm": 160.0,
+     "tempo_alternatif_bpm": 80.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -1.4,
+      0.3,
+      0.4,
+      -6.4
+     ],
+     "attaques_par_s": 4.54,
+     "part_percussive": 0.35,
+     "boucle": "non (fin, morceau court)",
+     "energie": "Petit rock'n'roll comique et rapide (44 s), énergique et bon enfant : un vendredi soir qui part en vrille.",
+     "usage_conseille": "Gag court, transition rigolote, soirée qui dégénère. Trop court pour une longue scène.",
+     "note_sur_10": 6
+    }
+   ]
+  },
+  {
+   "id": "03_tension_intrusion",
+   "ambiance": "Tension / intrusion / alarme",
+   "dossier": "assets/music/libres/03_tension_intrusion/",
+   "candidats": [
+    {
+     "titre": "Security Breach",
+     "auteur": "Eric Matyas",
+     "site": "Soundimage.org",
+     "url": "https://soundimage.org/sci-fi/",
+     "licence": "Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo)",
+     "licence_url": "https://soundimage.org/attribution-info/",
+     "credit": "« Security Breach » by Eric Matyas www.soundimage.org",
+     "fichier": "assets/music/libres/03_tension_intrusion/security_breach.mp3",
+     "duree_s": 60.47,
+     "lufs_integre": -23.2,
+     "crete_dbfs": -8.3,
+     "tempo_bpm": 157.3,
+     "tempo_alternatif_bpm": 78.6,
+     "pulsation": "faible (rubato / pas de batterie : tempo indicatif)",
+     "energie_par_quart_db": [
+      -23.9,
+      0.7,
+      0.7,
+      -13.0
+     ],
+     "attaques_par_s": 2.5,
+     "part_percussive": 0.19,
+     "boucle": "non (version avec fin ; une version « _Looping » existe sur la page)",
+     "energie": "Sirène futuriste étrange par-dessus une musique sourdement menaçante (début très calme puis plein). Exactement « faille de sécurité ».",
+     "usage_conseille": "L'alarme du serveur se déclenche, intrusion détectée, panique des admins.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Perpetual Tension",
+     "auteur": "Zander Noriega",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/perpetual-tension",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Perpetual Tension » par Zander Noriega — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/03_tension_intrusion/perpetual_tension.mp3",
+     "duree_s": 162.06,
+     "lufs_integre": -14.4,
+     "crete_dbfs": 0.3,
+     "tempo_bpm": 120.0,
+     "tempo_alternatif_bpm": 60.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -1.7,
+      0.3,
+      -0.8,
+      -3.5
+     ],
+     "attaques_par_s": 7.11,
+     "part_percussive": 0.21,
+     "boucle": "non (fin)",
+     "energie": "Tension sombre et constante (guitares claires, nappes), régulièrement secouée par de grosses frappes de batterie violentes. Thriller / action.",
+     "usage_conseille": "Infiltration, traque dans le serveur, compte à rebours ; les grosses frappes servent de coups de théâtre.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Alert! Outsider!",
+     "auteur": "Alexandr Zhelanov",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/alert-outsider",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Alert! Outsider! » par Alexandr Zhelanov (https://soundcloud.com/alexandr-zhelanov) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/03_tension_intrusion/alert_outsider.mp3",
+     "duree_s": 132.05,
+     "lufs_integre": -14.3,
+     "crete_dbfs": 0.3,
+     "tempo_bpm": 120.0,
+     "tempo_alternatif_bpm": 240.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -0.8,
+      0.2,
+      2.6,
+      -3.8
+     ],
+     "attaques_par_s": 7.07,
+     "part_percussive": 0.4,
+     "boucle": "non (fin)",
+     "energie": "Action sci-fi sombre, rythme serré et nerveux (beaucoup d'attaques), alerte qui monte : « Alerte ! Intrus ! ».",
+     "usage_conseille": "Course pour défendre le serveur, mobilisation de l'équipe, premiers bots de Metallix.",
+     "note_sur_10": 7
+    }
+   ]
+  },
+  {
+   "id": "04_arrivee_mechant",
+   "ambiance": "Arrivée terrifiante du méchant",
+   "dossier": "assets/music/libres/04_arrivee_mechant/",
+   "candidats": [
+    {
+     "titre": "They're Here",
+     "auteur": "Eric Matyas",
+     "site": "Soundimage.org",
+     "url": "https://soundimage.org/sci-fi/",
+     "licence": "Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo)",
+     "licence_url": "https://soundimage.org/attribution-info/",
+     "credit": "« They're Here » by Eric Matyas www.soundimage.org",
+     "fichier": "assets/music/libres/04_arrivee_mechant/theyre_here.mp3",
+     "duree_s": 119.46,
+     "lufs_integre": -26.4,
+     "crete_dbfs": -11.0,
+     "tempo_bpm": 116.1,
+     "tempo_alternatif_bpm": 232.2,
+     "pulsation": "faible (rubato / pas de batterie : tempo indicatif)",
+     "energie_par_quart_db": [
+      -2.1,
+      -1.7,
+      2.0,
+      -6.0
+     ],
+     "attaques_par_s": 6.56,
+     "part_percussive": 0.18,
+     "boucle": "non (version avec fin ; une version « _Looping » existe sur la page)",
+     "energie": "Invasion de robots / quelque chose qui approche : pulsations rapides et inquiétantes, montée progressive ; volume d'origine bas (≈ −26 LUFS, à remonter au mixage).",
+     "usage_conseille": "Metallix (un robot) se matérialise : fumée, yeux rouges, vue HUD rouge, silhouettes.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Dark Descent",
+     "auteur": "Matthew Pablo",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/dark-descent",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Dark Descent » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/04_arrivee_mechant/dark_descent.mp3",
+     "duree_s": 83.33,
+     "lufs_integre": -9.4,
+     "crete_dbfs": 1.2,
+     "tempo_bpm": 134.0,
+     "tempo_alternatif_bpm": 67.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -0.9,
+      1.0,
+      -0.9,
+      -32.8
+     ],
+     "attaques_par_s": 1.6,
+     "part_percussive": 0.33,
+     "boucle": "non (fin en fondu)",
+     "energie": "Orchestre épique et sombre avec chœurs, cordes et percussions qui cognent. Grandiose et terrifiant.",
+     "usage_conseille": "Révélation du méchant en plan large, démonstration de puissance, le serveur qui tombe.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Evil Approach",
+     "auteur": "nene",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/evil-approach",
+     "licence": "CC0 1.0 (domaine public)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "« Evil Approach » par nene (OpenGameArt, CC0)",
+     "fichier": "assets/music/libres/04_arrivee_mechant/evil_approach.flac",
+     "duree_s": 67.85,
+     "lufs_integre": -15.4,
+     "crete_dbfs": -2.1,
+     "tempo_bpm": 146.1,
+     "tempo_alternatif_bpm": 73.0,
+     "pulsation": "faible (rubato / pas de batterie : tempo indicatif)",
+     "energie_par_quart_db": [
+      -6.9,
+      -1.6,
+      1.6,
+      -0.5
+     ],
+     "attaques_par_s": 2.56,
+     "part_percussive": 0.22,
+     "boucle": "non (fin)",
+     "energie": "Orchestre « maléfique » : cuivres, cordes, timbales ; démarre plus bas puis s'impose. Le mal qui s'approche, un peu old-school.",
+     "usage_conseille": "Metallix qui avance lentement vers les héros, menace avant le premier combat.",
+     "note_sur_10": 7,
+     "conversion": "WAV d'origine converti en FLAC (sans perte, audio identique)"
+    }
+   ]
+  },
+  {
+   "id": "05_bataille_epique",
+   "ambiance": "Bataille épique (rock / électro / orchestral énergique, pas de chiptune)",
+   "dossier": "assets/music/libres/05_bataille_epique/",
+   "candidats": [
+    {
+     "titre": "Vilified",
+     "auteur": "Matthew Pablo",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/vilified",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Vilified » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/05_bataille_epique/vilified.mp3",
+     "duree_s": 316.84,
+     "lufs_integre": -7.1,
+     "crete_dbfs": 2.1,
+     "tempo_bpm": 150.0,
+     "tempo_alternatif_bpm": 75.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -0.5,
+      0.1,
+      -0.6,
+      -22.8
+     ],
+     "attaques_par_s": 2.84,
+     "part_percussive": 0.4,
+     "boucle": "non (fin)",
+     "energie": "Rock orchestral épique : guitare électrique qui shredde, orchestre, puis côté très électronique vers la fin. Rapide (~150 BPM) et très fort du début à la fin : la plus proche de « l'énergie Sonic » (boss rock).",
+     "usage_conseille": "Grande bataille, combat d'Evan, final collectif. 5 min : on peut couper aux changements de section.",
+     "note_sur_10": 9
+    },
+    {
+     "titre": "ArcLight - Epic Orchestral/Rock Soundtrack",
+     "auteur": "Matthew Pablo",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/arclight-epic-orchestralrock-soundtrack",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« ArcLight » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/05_bataille_epique/arclight.mp3",
+     "duree_s": 330.03,
+     "lufs_integre": -10.1,
+     "crete_dbfs": 1.0,
+     "tempo_bpm": 160.0,
+     "tempo_alternatif_bpm": 80.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -1.5,
+      0.6,
+      -1.9,
+      -9.7
+     ],
+     "attaques_par_s": 2.94,
+     "part_percussive": 0.43,
+     "boucle": "non (fin)",
+     "energie": "Orchestre complet + chœur + guitares lourdes et batterie, accords « de film ». Épique et dramatique, rapide, avec des passages plus posés (5 min 30).",
+     "usage_conseille": "Bataille de groupe contre l'armée de bots, moments héroïques pendant le combat.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Space Boss Battle Theme (Orbital Colossus)",
+     "auteur": "Matthew Pablo",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/space-boss-battle-theme",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Orbital Colossus » (Space Boss Battle Theme) par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/05_bataille_epique/orbital_colossus_space_boss_battle.mp3",
+     "duree_s": 151.42,
+     "lufs_integre": -11.8,
+     "crete_dbfs": -0.3,
+     "tempo_bpm": 163.9,
+     "tempo_alternatif_bpm": 82.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      0.2,
+      0.1,
+      -0.2,
+      -8.2
+     ],
+     "attaques_par_s": 5.16,
+     "part_percussive": 0.39,
+     "boucle": "non (l'auteur précise qu'il ne boucle pas)",
+     "energie": "Électro de boss (techno/trance/dubstep), rapide (~160 BPM), très dense en attaques et constant en volume. Énergie cyber, idéal contre un robot hacker.",
+     "usage_conseille": "Combat contre Metallix dans le monde numérique / le serveur.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Dream Raid (Cinematic Action Soundtrack) - Full Version",
+     "auteur": "Matthew Pablo",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/dream-raid-cinematic-action-soundtrack",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Dream Raid » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/05_bataille_epique/dream_raid_full.mp3",
+     "duree_s": 239.86,
+     "lufs_integre": -12.6,
+     "crete_dbfs": -0.0,
+     "tempo_bpm": 142.4,
+     "tempo_alternatif_bpm": 71.2,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -2.7,
+      4.7,
+      -1.0,
+      -13.3
+     ],
+     "attaques_par_s": 2.41,
+     "part_percussive": 0.27,
+     "boucle": "non (3 sections, fin)",
+     "energie": "Musique de film d'action orchestrale : grosses percussions, cordes intenses, cuivres graves. Suspense et puissance, plus « poursuite » que « baston » ; 3 parties (4 min). Le nom colle au film (« raid »).",
+     "usage_conseille": "Assaut sur le serveur, poursuite, préparation du raid, combats plus dramatiques.",
+     "note_sur_10": 7
+    },
+    {
+     "titre": "Fight Them Until We Can't",
+     "auteur": "Zander Noriega",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/fight-them-until-we-cant",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Fight Them Until We Can't » par Zander Noriega — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/05_bataille_epique/fight_them_until_we_cant.mp3",
+     "duree_s": 166.06,
+     "lufs_integre": -8.2,
+     "crete_dbfs": 0.8,
+     "tempo_bpm": 122.5,
+     "tempo_alternatif_bpm": 61.2,
+     "pulsation": "faible (rubato / pas de batterie : tempo indicatif)",
+     "energie_par_quart_db": [
+      -1.9,
+      -0.2,
+      0.6,
+      -14.6
+     ],
+     "attaques_par_s": 0.72,
+     "part_percussive": 0.32,
+     "boucle": "non (fin)",
+     "energie": "Rock lourd guidé par les guitares, froid, violent et puissant ; très compressé, assez peu d'attaques isolées (mur de son).",
+     "usage_conseille": "Combat rageur (Erzo / Ashura), rage, contre-attaque brutale.",
+     "note_sur_10": 7
+    },
+    {
+     "titre": "Boss Battle #2 [Symphonic Metal]",
+     "auteur": "nene",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/boss-battle-2-symphonic-metal",
+     "licence": "CC0 1.0 (domaine public)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "« Boss Battle #2 [Symphonic Metal] » par nene (OpenGameArt, CC0)",
+     "fichier": "assets/music/libres/05_bataille_epique/boss_battle_2_symphonic_metal.flac",
+     "duree_s": 39.72,
+     "lufs_integre": -16.0,
+     "crete_dbfs": -3.5,
+     "tempo_bpm": 145.1,
+     "tempo_alternatif_bpm": 72.5,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -9.0,
+      -0.2,
+      0.4,
+      1.1
+     ],
+     "attaques_par_s": 3.02,
+     "part_percussive": 0.26,
+     "boucle": "oui : ouverture (40 s) + partie qui boucle (26 s). ATTENTION : l'auteur dit que les noms dans le zip sont inversés ; ici c'est corrigé (fichier principal = ouverture, *_boucle = boucle)",
+     "energie": "Métal symphonique sans voix (guitares, batterie, orchestre, piano), rapide (~144 BPM), énergique. Court mais extensible grâce à la boucle.",
+     "usage_conseille": "Combat de boss court, duel, à prolonger en répétant la boucle.",
+     "note_sur_10": 7,
+     "conversion": "WAV d'origine converti en FLAC (sans perte, audio identique)",
+     "fichiers_supplementaires": [
+      {
+       "fichier": "assets/music/libres/05_bataille_epique/boss_battle_2_symphonic_metal_boucle.flac",
+       "duree_s": 26.48,
+       "tempo_bpm": 144.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "06_tristesse_perte",
+   "ambiance": "Tristesse / perte (piano, cordes)",
+   "dossier": "assets/music/libres/06_tristesse_perte/",
+   "candidats": [
+    {
+     "titre": "Leap Into Eternity (Live Orchestra)",
+     "auteur": "Matthew Pablo",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/leap-into-eternity-live-orchestra",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Leap Into Eternity » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/06_tristesse_perte/leap_into_eternity_live_orchestra.mp3",
+     "duree_s": 110.81,
+     "lufs_integre": -17.7,
+     "crete_dbfs": -3.3,
+     "tempo_bpm": 126.6,
+     "tempo_alternatif_bpm": 63.3,
+     "pulsation": "faible (rubato / pas de batterie : tempo indicatif)",
+     "energie_par_quart_db": [
+      -4.7,
+      -0.4,
+      -0.6,
+      -9.2
+     ],
+     "attaques_par_s": 0.85,
+     "part_percussive": 0.07,
+     "boucle": "non (fin)",
+     "energie": "Vrai orchestre enregistré en studio, cordes graves, ambiance sombre et calme, très peu d'attaques : deuil, perte.",
+     "usage_conseille": "Un perso tombe (le serveur détruit, un ami perdu), silence après la défaite.",
+     "note_sur_10": 9
+    },
+    {
+     "titre": "A Sad Goodbye (Remixed)",
+     "auteur": "Eric Matyas",
+     "site": "Soundimage.org",
+     "url": "https://soundimage.org/drama/",
+     "licence": "Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo)",
+     "licence_url": "https://soundimage.org/attribution-info/",
+     "credit": "« A Sad Goodbye » by Eric Matyas www.soundimage.org",
+     "fichier": "assets/music/libres/06_tristesse_perte/a_sad_goodbye.mp3",
+     "duree_s": 68.26,
+     "lufs_integre": -15.7,
+     "crete_dbfs": -0.7,
+     "tempo_bpm": 152.0,
+     "tempo_alternatif_bpm": 76.0,
+     "pulsation": "moyenne",
+     "energie_par_quart_db": [
+      0.5,
+      1.2,
+      -0.0,
+      -13.3
+     ],
+     "attaques_par_s": 0.79,
+     "part_percussive": 0.13,
+     "boucle": "non (version avec fin ; une version « _Looping » existe sur la page)",
+     "energie": "Piano doux-amer, lent, calme : un adieu.",
+     "usage_conseille": "Moment intime : adieu, regrets, Hanane qui se souvient d'avoir passé le flambeau.",
+     "note_sur_10": 7
+    },
+    {
+     "titre": "Sad orchestral theme",
+     "auteur": "obscure music (Gichco)",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/sad-orchestral-theme",
+     "licence": "CC0 1.0 (domaine public)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "« Sad orchestral theme » par Gichco (obscure music, OpenGameArt, CC0)",
+     "fichier": "assets/music/libres/06_tristesse_perte/sad_orchestral_theme.flac",
+     "duree_s": 316.38,
+     "lufs_integre": -8.7,
+     "crete_dbfs": 0.5,
+     "tempo_bpm": 120.1,
+     "tempo_alternatif_bpm": 60.1,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -10.9,
+      -3.2,
+      3.2,
+      1.0
+     ],
+     "attaques_par_s": 1.25,
+     "part_percussive": 0.28,
+     "boucle": "non (fin)",
+     "energie": "Post-rock orchestral : cordes, violon, piano ; démarre calme et triste puis monte fort (tags « sad », « angry ») : de la tristesse à la rage. Long (5 min).",
+     "usage_conseille": "Perte qui se transforme en colère : un héros qui craque puis se relève fou de rage.",
+     "note_sur_10": 7,
+     "conversion": "WAV d'origine converti en FLAC (sans perte, audio identique)"
+    }
+   ]
+  },
+  {
+   "id": "07_flashback_nostalgique",
+   "ambiance": "Flashback nostalgique",
+   "dossier": "assets/music/libres/07_flashback_nostalgique/",
+   "candidats": [
+    {
+     "titre": "I Miss You",
+     "auteur": "Patrick de Arteaga (Varon Kein)",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/i-miss-you",
+     "licence": "CC-BY 4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "« I Miss You » par Patrick de Arteaga (patrickdearteaga.com) — CC-BY 4.0, OpenGameArt",
+     "fichier": "assets/music/libres/07_flashback_nostalgique/i_miss_you.ogg",
+     "duree_s": 100.0,
+     "lufs_integre": -9.3,
+     "crete_dbfs": -0.4,
+     "tempo_bpm": 120.0,
+     "tempo_alternatif_bpm": 240.0,
+     "pulsation": "moyenne",
+     "energie_par_quart_db": [
+      -3.3,
+      -0.5,
+      -0.6,
+      -0.3
+     ],
+     "attaques_par_s": 0.98,
+     "part_percussive": 0.09,
+     "boucle": "non (fin)",
+     "energie": "Doux-amer, nostalgique, vibraphone et cordes, très peu de percussions : tendre et sentimental.",
+     "usage_conseille": "Flashback : la création du serveur, Hanane qui donne le serveur à Evan, souvenirs du groupe.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Forget Me Not",
+     "auteur": "Kistol",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/forget-me-not",
+     "licence": "CC0 1.0 (domaine public)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "« Forget Me Not », music by Kistol (OpenGameArt, CC0)",
+     "fichier": "assets/music/libres/07_flashback_nostalgique/forget_me_not.ogg",
+     "duree_s": 188.9,
+     "lufs_integre": -22.4,
+     "crete_dbfs": -4.7,
+     "tempo_bpm": 100.1,
+     "tempo_alternatif_bpm": 200.1,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      0.1,
+      -1.5,
+      0.1,
+      -10.4
+     ],
+     "attaques_par_s": 1.31,
+     "part_percussive": 0.2,
+     "boucle": "non (cette version) ; une version « looped » existe sur la page",
+     "energie": "Piano néo-classique doux et nostalgique en fa majeur, calme et lumineux, assez long (3 min).",
+     "usage_conseille": "Souvenirs heureux, retour en arrière sur les débuts du serveur, scène calme.",
+     "note_sur_10": 7
+    },
+    {
+     "titre": "Going Different Ways (Remixed)",
+     "auteur": "Eric Matyas",
+     "site": "Soundimage.org",
+     "url": "https://soundimage.org/drama/",
+     "licence": "Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo)",
+     "licence_url": "https://soundimage.org/attribution-info/",
+     "credit": "« Going Different Ways » by Eric Matyas www.soundimage.org",
+     "fichier": "assets/music/libres/07_flashback_nostalgique/going_different_ways.mp3",
+     "duree_s": 57.21,
+     "lufs_integre": -16.7,
+     "crete_dbfs": -2.1,
+     "tempo_bpm": 91.4,
+     "tempo_alternatif_bpm": 182.8,
+     "pulsation": "moyenne",
+     "energie_par_quart_db": [
+      -3.1,
+      1.1,
+      1.5,
+      -14.4
+     ],
+     "attaques_par_s": 0.59,
+     "part_percussive": 0.12,
+     "boucle": "non (version avec fin ; une version « _Looping » existe sur la page)",
+     "energie": "Piano calme et lent, pensé par l'auteur pour « un au revoir ou un flashback ». Court (57 s).",
+     "usage_conseille": "Courte séquence de souvenir (Erzo ancien staff, Hanane ancienne fondatrice).",
+     "note_sur_10": 7
+    }
+   ]
+  },
+  {
+   "id": "08_espoir_remontee",
+   "ambiance": "Espoir / remontée héroïque",
+   "dossier": "assets/music/libres/08_espoir_remontee/",
+   "candidats": [
+    {
+     "titre": "Rise of Spirit",
+     "auteur": "Alexandr Zhelanov",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/rise-of-spirit",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Rise of Spirit » par Alexandr Zhelanov (https://soundcloud.com/alexandr-zhelanov) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/08_espoir_remontee/rise_of_spirit.ogg",
+     "duree_s": 82.34,
+     "lufs_integre": -10.8,
+     "crete_dbfs": 0.7,
+     "tempo_bpm": 93.9,
+     "tempo_alternatif_bpm": 187.9,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -10.0,
+      1.5,
+      3.5,
+      -10.9
+     ],
+     "attaques_par_s": 3.51,
+     "part_percussive": 0.24,
+     "boucle": "non (fin)",
+     "energie": "Épique style bande-annonce : démarre calme puis monte jusqu'à un sommet héroïque (le volume grimpe de ~13 dB). L'âme qui se relève.",
+     "usage_conseille": "Les héros se relèvent, force cachée d'Hanane / Erzo qui ressurgit, transformation d'Evan.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Heroic Demise [Updated Version]",
+     "auteur": "Matthew Pablo",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/heroic-demise-updated-version",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Heroic Demise » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/08_espoir_remontee/heroic_demise.mp3",
+     "duree_s": 301.98,
+     "lufs_integre": -13.4,
+     "crete_dbfs": 0.8,
+     "tempo_bpm": 122.1,
+     "tempo_alternatif_bpm": 61.1,
+     "pulsation": "moyenne",
+     "energie_par_quart_db": [
+      -3.5,
+      0.8,
+      -0.7,
+      -13.3
+     ],
+     "attaques_par_s": 2.15,
+     "part_percussive": 0.34,
+     "boucle": "non (fin)",
+     "energie": "Thème de héros orchestral avec chœurs et cordes, noble et émouvant, alterne passages calmes et envolées (5 min).",
+     "usage_conseille": "Remontée héroïque, discours avant le final, le groupe qui se regroupe.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Heroic Minority (Героическая минорная)",
+     "auteur": "Alexandr Zhelanov",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/heroic-minority",
+     "licence": "CC-BY 3.0",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+     "credit": "« Heroic Minority » par Alexandr Zhelanov (https://soundcloud.com/alexandr-zhelanov) — CC-BY 3.0, OpenGameArt",
+     "fichier": "assets/music/libres/08_espoir_remontee/heroic_minority.mp3",
+     "duree_s": 130.14,
+     "lufs_integre": -11.8,
+     "crete_dbfs": -0.6,
+     "tempo_bpm": 127.1,
+     "tempo_alternatif_bpm": 63.6,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -4.4,
+      0.3,
+      -0.1,
+      -0.5
+     ],
+     "attaques_par_s": 3.52,
+     "part_percussive": 0.31,
+     "boucle": "non (fin)",
+     "energie": "Orchestral héroïque en mineur, déterminé et grave, énergie moyenne-forte.",
+     "usage_conseille": "Courage malgré tout : les héros repartent au combat en sachant que c'est dur.",
+     "note_sur_10": 7
+    }
+   ]
+  },
+  {
+   "id": "09_epilogue_joyeux",
+   "ambiance": "Épilogue joyeux",
+   "dossier": "assets/music/libres/09_epilogue_joyeux/",
+   "candidats": [
+    {
+     "titre": "Careless Summer",
+     "auteur": "Eric Matyas",
+     "site": "Soundimage.org",
+     "url": "https://soundimage.org/positive-upbeat/",
+     "licence": "Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo)",
+     "licence_url": "https://soundimage.org/attribution-info/",
+     "credit": "« Careless Summer » by Eric Matyas www.soundimage.org",
+     "fichier": "assets/music/libres/09_epilogue_joyeux/careless_summer.mp3",
+     "duree_s": 148.14,
+     "lufs_integre": -15.9,
+     "crete_dbfs": 0.9,
+     "tempo_bpm": 121.0,
+     "tempo_alternatif_bpm": 60.5,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -0.6,
+      -0.6,
+      0.1,
+      -5.2
+     ],
+     "attaques_par_s": 2.78,
+     "part_percussive": 0.35,
+     "boucle": "non (version avec fin ; une version « _Looping » existe sur la page)",
+     "energie": "Joyeux et insouciant, entre potes, « quand on n'avait aucun souci » ; énergie moyenne, régulière.",
+     "usage_conseille": "Épilogue : le serveur réparé, tout le monde se vanne à nouveau.",
+     "note_sur_10": 8
+    },
+    {
+     "titre": "Outdoor Adventures",
+     "auteur": "Eric Matyas",
+     "site": "Soundimage.org",
+     "url": "https://soundimage.org/rock/",
+     "licence": "Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo)",
+     "licence_url": "https://soundimage.org/attribution-info/",
+     "credit": "« Outdoor Adventures » by Eric Matyas www.soundimage.org",
+     "fichier": "assets/music/libres/09_epilogue_joyeux/outdoor_adventures.mp3",
+     "duree_s": 108.17,
+     "lufs_integre": -17.3,
+     "crete_dbfs": -0.9,
+     "tempo_bpm": 150.1,
+     "tempo_alternatif_bpm": 75.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -0.4,
+      -0.5,
+      0.2,
+      -5.8
+     ],
+     "attaques_par_s": 3.06,
+     "part_percussive": 0.48,
+     "boucle": "non (version avec fin ; une version « _Looping » existe sur la page)",
+     "energie": "Rock positif et entraînant (« avec de bons amis »), assez percussif, ~150 BPM.",
+     "usage_conseille": "Fin joyeuse, fête de victoire, montage des persos qui rigolent.",
+     "note_sur_10": 7
+    },
+    {
+     "titre": "Happy Endings (Looping)",
+     "auteur": "Eric Matyas",
+     "site": "Soundimage.org",
+     "url": "https://soundimage.org/positive-upbeat/",
+     "licence": "Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo)",
+     "licence_url": "https://soundimage.org/attribution-info/",
+     "credit": "« Happy Endings » by Eric Matyas www.soundimage.org",
+     "fichier": "assets/music/libres/09_epilogue_joyeux/happy_endings.mp3",
+     "duree_s": 72.05,
+     "lufs_integre": -18.4,
+     "crete_dbfs": -1.4,
+     "tempo_bpm": 90.0,
+     "tempo_alternatif_bpm": 180.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      0.2,
+      -0.1,
+      1.0,
+      0.2
+     ],
+     "attaques_par_s": 4.61,
+     "part_percussive": 0.43,
+     "boucle": "oui (version « Looping »)",
+     "energie": "Doux et heureux, positif, tempo modéré, sonne « fin heureuse ».",
+     "usage_conseille": "Dernière scène calme et souriante, avant le générique.",
+     "note_sur_10": 7
+    }
+   ]
+  },
+  {
+   "id": "10_generique",
+   "ambiance": "Générique",
+   "dossier": "assets/music/libres/10_generique/",
+   "candidats": [
+    {
+     "titre": "Techno Celebration",
+     "auteur": "Eric Matyas",
+     "site": "Soundimage.org",
+     "url": "https://soundimage.org/dance-techno/",
+     "licence": "Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo)",
+     "licence_url": "https://soundimage.org/attribution-info/",
+     "credit": "« Techno Celebration » by Eric Matyas www.soundimage.org",
+     "fichier": "assets/music/libres/10_generique/techno_celebration.mp3",
+     "duree_s": 130.04,
+     "lufs_integre": -24.9,
+     "crete_dbfs": -10.8,
+     "tempo_bpm": 132.0,
+     "tempo_alternatif_bpm": 66.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -5.9,
+      -0.2,
+      0.0,
+      -9.6
+     ],
+     "attaques_par_s": 4.1,
+     "part_percussive": 0.47,
+     "boucle": "non (version avec fin ; une version « Looping » existe sur la page)",
+     "energie": "Électro festive, enjouée et pleine d'entrain (2 min 10), volume bas d'origine (−25 LUFS : à remonter au mixage).",
+     "usage_conseille": "Générique de fin sur fond de bêtisier / images du serveur.",
+     "note_sur_10": 7
+    },
+    {
+     "titre": "Ending Scene (V3)",
+     "auteur": "nene",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/ending-scene",
+     "licence": "CC0 1.0 (domaine public)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "« Ending Scene » par nene (OpenGameArt, CC0)",
+     "fichier": "assets/music/libres/10_generique/ending_scene_v3.flac",
+     "duree_s": 112.34,
+     "lufs_integre": -22.9,
+     "crete_dbfs": -3.5,
+     "tempo_bpm": 94.0,
+     "tempo_alternatif_bpm": 188.0,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -3.1,
+      0.2,
+      11.5,
+      -23.4
+     ],
+     "attaques_par_s": 1.96,
+     "part_percussive": 0.27,
+     "boucle": "non (fin)",
+     "energie": "Orchestral avec un peu de rock, positif et émouvant, monte vers un sommet vers les 3/4 puis se termine.",
+     "usage_conseille": "Générique plus émouvant / épique (si le film finit sur une note forte).",
+     "note_sur_10": 7,
+     "conversion": "WAV d'origine converti en FLAC (sans perte, audio identique)"
+    },
+    {
+     "titre": "Anime-esque Intro-Outro Theme (« Play Now »)",
+     "auteur": "Cleyton Kauffman",
+     "site": "OpenGameArt.org",
+     "url": "https://opengameart.org/content/anime-esque-intro-outro-theme",
+     "licence": "CC0 1.0 (domaine public)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "credit": "« Play Now » (Anime-esque Intro-Outro Theme), music by Cleyton Kauffman — https://soundcloud.com/cleytonkauffman (OpenGameArt, CC0)",
+     "fichier": "assets/music/libres/10_generique/anime_esque_intro_outro_play_now.ogg",
+     "duree_s": 34.11,
+     "lufs_integre": -8.8,
+     "crete_dbfs": 0.4,
+     "tempo_bpm": 95.6,
+     "tempo_alternatif_bpm": 191.2,
+     "pulsation": "nette",
+     "energie_par_quart_db": [
+      -9.3,
+      -1.4,
+      -1.2,
+      -2.0
+     ],
+     "attaques_par_s": 2.11,
+     "part_percussive": 0.4,
+     "boucle": "non pour la version complète (34 s) ; le pack contient intro + pont qui boucle + fin pour l'allonger",
+     "energie": "Générique d'anime J-pop/rock instrumental, pêchu et lumineux, mais très court (34 s).",
+     "usage_conseille": "Carton de fin / générique court façon anime ; pour un générique plus long, enchaîner intro + pont en boucle + fin.",
+     "note_sur_10": 7,
+     "fichiers_supplementaires": [
+      {
+       "fichier": "assets/music/libres/10_generique/anime_esque_intro_outro_intro.ogg",
+       "duree_s": 11.37,
+       "tempo_bpm": 96.3
+      },
+      {
+       "fichier": "assets/music/libres/10_generique/anime_esque_intro_outro_pont_boucle.ogg",
+       "duree_s": 10.11,
+       "tempo_bpm": 95.0
+      },
+      {
+       "fichier": "assets/music/libres/10_generique/anime_esque_intro_outro_fin.ogg",
+       "duree_s": 12.63,
+       "tempo_bpm": 94.9
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "duree_totale_candidats_s": 4434.5,
+ "selection_conseillee": {
+  "explication": "Une proposition (à valider à l'écoute) : un morceau par moment du film. Il faut ~20 min de musique libre en plus de ses 3 musiques (10 min 37 au total) ; cette sélection en contient davantage pour pouvoir couper aux bons endroits. Sa musique de 3 min 32 reste pour le final.",
+  "duree_totale_s": 2049.3,
+  "duree_totale": "34 min 09 s",
+  "morceaux": [
+   {
+    "ambiance": "Ouverture cyber sombre / menace d'un hacker",
+    "fichier": "assets/music/libres/01_ouverture_cyber/cyberpunk_moonlight_sonata.mp3",
+    "titre": "Cyberpunk Moonlight Sonata",
+    "duree_s": 116.74,
+    "scene": "Ouverture : Metallix devant ses écrans, menace sur le serveur"
+   },
+   {
+    "ambiance": "Soirée tranquille entre potes, légère, un peu comique",
+    "fichier": "assets/music/libres/02_soiree_potes/chillin_with_my_friends.mp3",
+    "titre": "Chillin' With My Friends",
+    "duree_s": 128.21,
+    "scene": "Soirée tranquille sur le serveur, vannes entre potes"
+   },
+   {
+    "ambiance": "Soirée tranquille entre potes, légère, un peu comique",
+    "fichier": "assets/music/libres/02_soiree_potes/deliciously_sour.mp3",
+    "titre": "Deliciously Sour",
+    "duree_s": 92.76,
+    "scene": "Gags / quelqu'un qui manigance une blague"
+   },
+   {
+    "ambiance": "Tension / intrusion / alarme",
+    "fichier": "assets/music/libres/03_tension_intrusion/security_breach.mp3",
+    "titre": "Security Breach",
+    "duree_s": 60.47,
+    "scene": "L'alarme se déclenche : intrusion détectée"
+   },
+   {
+    "ambiance": "Tension / intrusion / alarme",
+    "fichier": "assets/music/libres/03_tension_intrusion/perpetual_tension.mp3",
+    "titre": "Perpetual Tension",
+    "duree_s": 162.06,
+    "scene": "Traque dans le serveur, tension, compte à rebours"
+   },
+   {
+    "ambiance": "Arrivée terrifiante du méchant",
+    "fichier": "assets/music/libres/04_arrivee_mechant/theyre_here.mp3",
+    "titre": "They're Here",
+    "duree_s": 119.46,
+    "scene": "Metallix se matérialise (fumée, yeux rouges, HUD)"
+   },
+   {
+    "ambiance": "Bataille épique (rock / électro / orchestral énergique, pas de chiptune)",
+    "fichier": "assets/music/libres/05_bataille_epique/orbital_colossus_space_boss_battle.mp3",
+    "titre": "Space Boss Battle Theme (Orbital Colossus)",
+    "duree_s": 151.42,
+    "scene": "Premier combat contre Metallix (monde numérique)"
+   },
+   {
+    "ambiance": "Bataille épique (rock / électro / orchestral énergique, pas de chiptune)",
+    "fichier": "assets/music/libres/05_bataille_epique/arclight.mp3",
+    "titre": "ArcLight - Epic Orchestral/Rock Soundtrack",
+    "duree_s": 330.03,
+    "scene": "Bataille de groupe contre les bots (couper aux changements de section)"
+   },
+   {
+    "ambiance": "Tristesse / perte (piano, cordes)",
+    "fichier": "assets/music/libres/06_tristesse_perte/leap_into_eternity_live_orchestra.mp3",
+    "titre": "Leap Into Eternity (Live Orchestra)",
+    "duree_s": 110.81,
+    "scene": "La perte : défaite, serveur détruit, ami à terre"
+   },
+   {
+    "ambiance": "Flashback nostalgique",
+    "fichier": "assets/music/libres/07_flashback_nostalgique/i_miss_you.ogg",
+    "titre": "I Miss You",
+    "duree_s": 100.0,
+    "scene": "Flashback : la création du serveur, Hanane passe le flambeau à Evan"
+   },
+   {
+    "ambiance": "Espoir / remontée héroïque",
+    "fichier": "assets/music/libres/08_espoir_remontee/rise_of_spirit.ogg",
+    "titre": "Rise of Spirit",
+    "duree_s": 82.34,
+    "scene": "Remontée : les forces cachées ressurgissent"
+   },
+   {
+    "ambiance": "Bataille épique (rock / électro / orchestral énergique, pas de chiptune)",
+    "fichier": "assets/music/libres/05_bataille_epique/vilified.mp3",
+    "titre": "Vilified",
+    "duree_s": 316.84,
+    "scene": "Bataille finale collective (avant la musique d'Evan & Erzo vs Metallix)"
+   },
+   {
+    "ambiance": "Épilogue joyeux",
+    "fichier": "assets/music/libres/09_epilogue_joyeux/careless_summer.mp3",
+    "titre": "Careless Summer",
+    "duree_s": 148.14,
+    "scene": "Épilogue joyeux"
+   },
+   {
+    "ambiance": "Générique",
+    "fichier": "assets/music/libres/10_generique/techno_celebration.mp3",
+    "titre": "Techno Celebration",
+    "duree_s": 130.04,
+    "scene": "Générique de fin"
+   }
+  ],
+  "ses_musiques": [
+   {
+    "fichier": "assets/music/evan_erzo_vs_metallix_3m32.wav",
+    "carte": "assets/music/evan_erzo_vs_metallix_3m32.beats.json",
+    "usage": "FINAL (combat contre Metallix), caler les coups sur ses temps forts"
+   },
+   {
+    "fichier": "assets/music/jeu_hide_and_seek_rage_x_final_zone_3m25.wav",
+    "carte": "assets/music/jeu_hide_and_seek_rage_x_final_zone_3m25.beats.json",
+    "usage": "si l'utilisateur est d'accord : une grosse bataille du milieu (passages hachés = combos)"
+   },
+   {
+    "fichier": "assets/music/jeu_music_inconnue_3m40.wav",
+    "carte": "assets/music/jeu_music_inconnue_3m40.beats.json",
+    "usage": "si l'utilisateur est d'accord : ouverture sombre / raid (intro piquée) ou chute + remontée (breakdown 143-176 s)"
+   }
+  ]
+ },
+ "format": {
+  "candidat": "titre, auteur, site, url (page vérifiée), licence + licence_url, credit (texte à mettre au générique), fichier, duree_s, lufs_integre, crete_dbfs, tempo_bpm (+ tempo_alternatif_bpm = demi/double), pulsation (nette/moyenne/faible), energie_par_quart_db (volume de chaque quart du morceau par rapport à sa médiane), attaques_par_s, part_percussive, boucle, energie (description), usage_conseille, note_sur_10"
+ }
+}

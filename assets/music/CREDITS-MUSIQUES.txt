@@ -1,0 +1,248 @@
+CRÉDITS DES MUSIQUES — remake du « Grand Raid »
+============================================================
+Fichier tenu à jour avec assets/music/libres/catalog.json. Généré le 2026-12-01.
+
+RAPPEL : il n'existe pas de musiques de Sonic libres de droit (elles appartiennent à SEGA).
+Les musiques libres ci-dessous ont été choisies « dans la même énergie ».
+Aucun son n'a été créé par nous : fichiers originaux des auteurs (WAV seulement convertis en FLAC, sans perte).
+
+1. MUSIQUES FOURNIES PAR L'UTILISATEUR
+------------------------------------------------------------
+- assets/music/evan_erzo_vs_metallix_3m32.wav  (212.8 s, 155.0 BPM)
+  Tag du fichier : Hide & Seek V2 (Rage Mode) x Shock The World (Melody Version) (Mashup) — artiste du tag : miranaevan — « made with suno »
+  Source : pack/references/son/musique_evan_erzo_vs_metallix_3m32_Hide_and_Seek_x_Shock_The_World.mp3
+  Musique d'« Evan & Erzo vs Metallix » (et de l'animation d'octobre).
+- assets/music/jeu_music_inconnue_3m40.wav  (220.5 s, 191.7 BPM)
+  Tag du fichier : Bite By Night OST Final Slaughter x Shock The World (Melody Version) (Mashup) — artiste du tag : miranaevan — « made with suno »
+  Source : pack/references/son/musiques_donnees/jeu_music_inconnue.mp3
+  Donnée pour le jeu « Signal Perdu » : à utiliser dans le film seulement s'il est d'accord.
+- assets/music/jeu_hide_and_seek_rage_x_final_zone_3m25.wav  (205.0 s, 193.6 BPM)
+  Tag du fichier : Hide & Seek V2 (Rage Mode) OUTCOME MEMORIES OST x FINAL ZONE (Loopable) (Mashup) — artiste du tag : punchyturntablists769 — « made with suno »
+  Source : pack/references/son/musiques_donnees/jeu_Hide_and_Seek_Rage_Mode_x_FINAL_ZONE.mp3
+  Donnée pour le jeu « Signal Perdu » : à utiliser dans le film seulement s'il est d'accord.
+  Ce sont des mashups « made with suno » qui reprennent des morceaux existants (Hide & Seek, Shock The World,
+  Bite By Night, Final Zone) : ils ne sont PAS libres de droits. OK pour une vidéo perso / le serveur ; en cas de
+  publication (YouTube…), risque de signalement : c'est à lui de décider.
+
+2. MUSIQUES LIBRES DE DROITS (par ambiance)
+------------------------------------------------------------
+Licences : CC0 = domaine public (crédit facultatif) ; CC-BY 3.0 / 4.0 = crédit OBLIGATOIRE (auteur, titre, licence) ;
+Soundimage (Eric Matyas) = crédit OBLIGATOIRE DANS LA VIDÉO (pas seulement dans la description YouTube).
+
+[01_ouverture_cyber] Ouverture cyber sombre / menace d'un hacker
+  - « Cyberpunk Moonlight Sonata » — Joth
+      Licence : CC0 1.0 (domaine public) — https://creativecommons.org/publicdomain/zero/1.0/
+      Page : https://opengameart.org/content/cyberpunk-moonlight-sonata
+      Fichier : assets/music/libres/01_ouverture_cyber/cyberpunk_moonlight_sonata.mp3  (fichier original, non modifié)
+      Crédit : « Cyberpunk Moonlight Sonata » par Joth (OpenGameArt, CC0) — attribution appréciée, pas obligatoire
+  - « Techno Grunge » — Eric Matyas
+      Licence : Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo) — https://soundimage.org/attribution-info/
+      Page : https://soundimage.org/technology-2/
+      Fichier : assets/music/libres/01_ouverture_cyber/techno_grunge.mp3  (fichier original, non modifié)
+      Crédit : « Techno Grunge » by Eric Matyas www.soundimage.org
+  - « Ominous Technology » — Eric Matyas
+      Licence : Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo) — https://soundimage.org/attribution-info/
+      Page : https://soundimage.org/technology-2/
+      Fichier : assets/music/libres/01_ouverture_cyber/ominous_technology.mp3  (fichier original, non modifié)
+      Crédit : « Ominous Technology » by Eric Matyas www.soundimage.org
+
+[02_soiree_potes] Soirée tranquille entre potes, légère, un peu comique
+  - « Chillin' With My Friends » — Eric Matyas
+      Licence : Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo) — https://soundimage.org/attribution-info/
+      Page : https://soundimage.org/rock/
+      Fichier : assets/music/libres/02_soiree_potes/chillin_with_my_friends.mp3  (fichier original, non modifié)
+      Crédit : « Chillin' With My Friends » by Eric Matyas www.soundimage.org
+  - « Deliciously Sour » — Matthew Pablo
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/deliciously-sour
+      Fichier : assets/music/libres/02_soiree_potes/deliciously_sour.mp3  (fichier original, non modifié)
+      Crédit : « Deliciously Sour » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt
+  - « Night of Friday » — Alexandr Zhelanov
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/night-of-friday
+      Fichier : assets/music/libres/02_soiree_potes/night_of_friday.ogg  (fichier original, non modifié)
+      Crédit : « Night of Friday » par Alexandr Zhelanov (https://soundcloud.com/alexandr-zhelanov) — CC-BY 3.0, OpenGameArt
+
+[03_tension_intrusion] Tension / intrusion / alarme
+  - « Security Breach » — Eric Matyas
+      Licence : Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo) — https://soundimage.org/attribution-info/
+      Page : https://soundimage.org/sci-fi/
+      Fichier : assets/music/libres/03_tension_intrusion/security_breach.mp3  (fichier original, non modifié)
+      Crédit : « Security Breach » by Eric Matyas www.soundimage.org
+  - « Perpetual Tension » — Zander Noriega
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/perpetual-tension
+      Fichier : assets/music/libres/03_tension_intrusion/perpetual_tension.mp3  (fichier original, non modifié)
+      Crédit : « Perpetual Tension » par Zander Noriega — CC-BY 3.0, OpenGameArt
+  - « Alert! Outsider! » — Alexandr Zhelanov
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/alert-outsider
+      Fichier : assets/music/libres/03_tension_intrusion/alert_outsider.mp3  (fichier original, non modifié)
+      Crédit : « Alert! Outsider! » par Alexandr Zhelanov (https://soundcloud.com/alexandr-zhelanov) — CC-BY 3.0, OpenGameArt
+
+[04_arrivee_mechant] Arrivée terrifiante du méchant
+  - « They're Here » — Eric Matyas
+      Licence : Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo) — https://soundimage.org/attribution-info/
+      Page : https://soundimage.org/sci-fi/
+      Fichier : assets/music/libres/04_arrivee_mechant/theyre_here.mp3  (fichier original, non modifié)
+      Crédit : « They're Here » by Eric Matyas www.soundimage.org
+  - « Dark Descent » — Matthew Pablo
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/dark-descent
+      Fichier : assets/music/libres/04_arrivee_mechant/dark_descent.mp3  (fichier original, non modifié)
+      Crédit : « Dark Descent » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt
+  - « Evil Approach » — nene
+      Licence : CC0 1.0 (domaine public) — https://creativecommons.org/publicdomain/zero/1.0/
+      Page : https://opengameart.org/content/evil-approach
+      Fichier : assets/music/libres/04_arrivee_mechant/evil_approach.flac  (WAV d'origine converti en FLAC (sans perte, audio identique))
+      Crédit : « Evil Approach » par nene (OpenGameArt, CC0)
+
+[05_bataille_epique] Bataille épique (rock / électro / orchestral énergique, pas de chiptune)
+  - « Vilified » — Matthew Pablo
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/vilified
+      Fichier : assets/music/libres/05_bataille_epique/vilified.mp3  (fichier original, non modifié)
+      Crédit : « Vilified » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt
+  - « ArcLight - Epic Orchestral/Rock Soundtrack » — Matthew Pablo
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/arclight-epic-orchestralrock-soundtrack
+      Fichier : assets/music/libres/05_bataille_epique/arclight.mp3  (fichier original, non modifié)
+      Crédit : « ArcLight » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt
+  - « Space Boss Battle Theme (Orbital Colossus) » — Matthew Pablo
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/space-boss-battle-theme
+      Fichier : assets/music/libres/05_bataille_epique/orbital_colossus_space_boss_battle.mp3  (fichier original, non modifié)
+      Crédit : « Orbital Colossus » (Space Boss Battle Theme) par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt
+  - « Dream Raid (Cinematic Action Soundtrack) - Full Version » — Matthew Pablo
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/dream-raid-cinematic-action-soundtrack
+      Fichier : assets/music/libres/05_bataille_epique/dream_raid_full.mp3  (fichier original, non modifié)
+      Crédit : « Dream Raid » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt
+  - « Fight Them Until We Can't » — Zander Noriega
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/fight-them-until-we-cant
+      Fichier : assets/music/libres/05_bataille_epique/fight_them_until_we_cant.mp3  (fichier original, non modifié)
+      Crédit : « Fight Them Until We Can't » par Zander Noriega — CC-BY 3.0, OpenGameArt
+  - « Boss Battle #2 [Symphonic Metal] » — nene
+      Licence : CC0 1.0 (domaine public) — https://creativecommons.org/publicdomain/zero/1.0/
+      Page : https://opengameart.org/content/boss-battle-2-symphonic-metal
+      Fichier : assets/music/libres/05_bataille_epique/boss_battle_2_symphonic_metal.flac  (WAV d'origine converti en FLAC (sans perte, audio identique))
+      + assets/music/libres/05_bataille_epique/boss_battle_2_symphonic_metal_boucle.flac
+      Crédit : « Boss Battle #2 [Symphonic Metal] » par nene (OpenGameArt, CC0)
+
+[06_tristesse_perte] Tristesse / perte (piano, cordes)
+  - « Leap Into Eternity (Live Orchestra) » — Matthew Pablo
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/leap-into-eternity-live-orchestra
+      Fichier : assets/music/libres/06_tristesse_perte/leap_into_eternity_live_orchestra.mp3  (fichier original, non modifié)
+      Crédit : « Leap Into Eternity » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt
+  - « A Sad Goodbye (Remixed) » — Eric Matyas
+      Licence : Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo) — https://soundimage.org/attribution-info/
+      Page : https://soundimage.org/drama/
+      Fichier : assets/music/libres/06_tristesse_perte/a_sad_goodbye.mp3  (fichier original, non modifié)
+      Crédit : « A Sad Goodbye » by Eric Matyas www.soundimage.org
+  - « Sad orchestral theme » — obscure music (Gichco)
+      Licence : CC0 1.0 (domaine public) — https://creativecommons.org/publicdomain/zero/1.0/
+      Page : https://opengameart.org/content/sad-orchestral-theme
+      Fichier : assets/music/libres/06_tristesse_perte/sad_orchestral_theme.flac  (WAV d'origine converti en FLAC (sans perte, audio identique))
+      Crédit : « Sad orchestral theme » par Gichco (obscure music, OpenGameArt, CC0)
+
+[07_flashback_nostalgique] Flashback nostalgique
+  - « I Miss You » — Patrick de Arteaga (Varon Kein)
+      Licence : CC-BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+      Page : https://opengameart.org/content/i-miss-you
+      Fichier : assets/music/libres/07_flashback_nostalgique/i_miss_you.ogg  (fichier original, non modifié)
+      Crédit : « I Miss You » par Patrick de Arteaga (patrickdearteaga.com) — CC-BY 4.0, OpenGameArt
+  - « Forget Me Not » — Kistol
+      Licence : CC0 1.0 (domaine public) — https://creativecommons.org/publicdomain/zero/1.0/
+      Page : https://opengameart.org/content/forget-me-not
+      Fichier : assets/music/libres/07_flashback_nostalgique/forget_me_not.ogg  (fichier original, non modifié)
+      Crédit : « Forget Me Not », music by Kistol (OpenGameArt, CC0)
+  - « Going Different Ways (Remixed) » — Eric Matyas
+      Licence : Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo) — https://soundimage.org/attribution-info/
+      Page : https://soundimage.org/drama/
+      Fichier : assets/music/libres/07_flashback_nostalgique/going_different_ways.mp3  (fichier original, non modifié)
+      Crédit : « Going Different Ways » by Eric Matyas www.soundimage.org
+
+[08_espoir_remontee] Espoir / remontée héroïque
+  - « Rise of Spirit » — Alexandr Zhelanov
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/rise-of-spirit
+      Fichier : assets/music/libres/08_espoir_remontee/rise_of_spirit.ogg  (fichier original, non modifié)
+      Crédit : « Rise of Spirit » par Alexandr Zhelanov (https://soundcloud.com/alexandr-zhelanov) — CC-BY 3.0, OpenGameArt
+  - « Heroic Demise [Updated Version] » — Matthew Pablo
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/heroic-demise-updated-version
+      Fichier : assets/music/libres/08_espoir_remontee/heroic_demise.mp3  (fichier original, non modifié)
+      Crédit : « Heroic Demise » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt
+  - « Heroic Minority (Героическая минорная) » — Alexandr Zhelanov
+      Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+      Page : https://opengameart.org/content/heroic-minority
+      Fichier : assets/music/libres/08_espoir_remontee/heroic_minority.mp3  (fichier original, non modifié)
+      Crédit : « Heroic Minority » par Alexandr Zhelanov (https://soundcloud.com/alexandr-zhelanov) — CC-BY 3.0, OpenGameArt
+
+[09_epilogue_joyeux] Épilogue joyeux
+  - « Careless Summer » — Eric Matyas
+      Licence : Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo) — https://soundimage.org/attribution-info/
+      Page : https://soundimage.org/positive-upbeat/
+      Fichier : assets/music/libres/09_epilogue_joyeux/careless_summer.mp3  (fichier original, non modifié)
+      Crédit : « Careless Summer » by Eric Matyas www.soundimage.org
+  - « Outdoor Adventures » — Eric Matyas
+      Licence : Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo) — https://soundimage.org/attribution-info/
+      Page : https://soundimage.org/rock/
+      Fichier : assets/music/libres/09_epilogue_joyeux/outdoor_adventures.mp3  (fichier original, non modifié)
+      Crédit : « Outdoor Adventures » by Eric Matyas www.soundimage.org
+  - « Happy Endings (Looping) » — Eric Matyas
+      Licence : Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo) — https://soundimage.org/attribution-info/
+      Page : https://soundimage.org/positive-upbeat/
+      Fichier : assets/music/libres/09_epilogue_joyeux/happy_endings.mp3  (fichier original, non modifié)
+      Crédit : « Happy Endings » by Eric Matyas www.soundimage.org
+
+[10_generique] Générique
+  - « Techno Celebration » — Eric Matyas
+      Licence : Soundimage International Public License (gratuit, attribution obligatoire DANS la vidéo) — https://soundimage.org/attribution-info/
+      Page : https://soundimage.org/dance-techno/
+      Fichier : assets/music/libres/10_generique/techno_celebration.mp3  (fichier original, non modifié)
+      Crédit : « Techno Celebration » by Eric Matyas www.soundimage.org
+  - « Ending Scene (V3) » — nene
+      Licence : CC0 1.0 (domaine public) — https://creativecommons.org/publicdomain/zero/1.0/
+      Page : https://opengameart.org/content/ending-scene
+      Fichier : assets/music/libres/10_generique/ending_scene_v3.flac  (WAV d'origine converti en FLAC (sans perte, audio identique))
+      Crédit : « Ending Scene » par nene (OpenGameArt, CC0)
+  - « Anime-esque Intro-Outro Theme (« Play Now ») » — Cleyton Kauffman
+      Licence : CC0 1.0 (domaine public) — https://creativecommons.org/publicdomain/zero/1.0/
+      Page : https://opengameart.org/content/anime-esque-intro-outro-theme
+      Fichier : assets/music/libres/10_generique/anime_esque_intro_outro_play_now.ogg  (fichier original, non modifié)
+      + assets/music/libres/10_generique/anime_esque_intro_outro_intro.ogg
+      + assets/music/libres/10_generique/anime_esque_intro_outro_pont_boucle.ogg
+      + assets/music/libres/10_generique/anime_esque_intro_outro_fin.ogg
+      Crédit : « Play Now » (Anime-esque Intro-Outro Theme), music by Cleyton Kauffman — https://soundcloud.com/cleytonkauffman (OpenGameArt, CC0)
+
+3. TEXTE À METTRE DANS LE GÉNÉRIQUE DU FILM (ne garder que les morceaux réellement utilisés)
+------------------------------------------------------------
+MUSIQUE
+« Deliciously Sour » — Matthew Pablo — CC-BY 3.0 — https://opengameart.org/content/deliciously-sour
+« Night of Friday » — Alexandr Zhelanov — CC-BY 3.0 — https://opengameart.org/content/night-of-friday
+« Perpetual Tension » — Zander Noriega — CC-BY 3.0 — https://opengameart.org/content/perpetual-tension
+« Alert! Outsider! » — Alexandr Zhelanov — CC-BY 3.0 — https://opengameart.org/content/alert-outsider
+« Dark Descent » — Matthew Pablo — CC-BY 3.0 — https://opengameart.org/content/dark-descent
+« Vilified » — Matthew Pablo — CC-BY 3.0 — https://opengameart.org/content/vilified
+« ArcLight - Epic Orchestral/Rock Soundtrack » — Matthew Pablo — CC-BY 3.0 — https://opengameart.org/content/arclight-epic-orchestralrock-soundtrack
+« Space Boss Battle Theme (Orbital Colossus) » — Matthew Pablo — CC-BY 3.0 — https://opengameart.org/content/space-boss-battle-theme
+« Dream Raid (Cinematic Action Soundtrack) - Full Version » — Matthew Pablo — CC-BY 3.0 — https://opengameart.org/content/dream-raid-cinematic-action-soundtrack
+« Fight Them Until We Can't » — Zander Noriega — CC-BY 3.0 — https://opengameart.org/content/fight-them-until-we-cant
+« Leap Into Eternity (Live Orchestra) » — Matthew Pablo — CC-BY 3.0 — https://opengameart.org/content/leap-into-eternity-live-orchestra
+« I Miss You » — Patrick de Arteaga (Varon Kein) — CC-BY 4.0 — https://opengameart.org/content/i-miss-you
+« Rise of Spirit » — Alexandr Zhelanov — CC-BY 3.0 — https://opengameart.org/content/rise-of-spirit
+« Heroic Demise [Updated Version] » — Matthew Pablo — CC-BY 3.0 — https://opengameart.org/content/heroic-demise-updated-version
+« Heroic Minority (Героическая минорная) » — Alexandr Zhelanov — CC-BY 3.0 — https://opengameart.org/content/heroic-minority
+« Techno Grunge » « Ominous Technology » « Chillin' With My Friends » « Security Breach » « They're Here » « A Sad Goodbye » « Going Different Ways » « Careless Summer » « Outdoor Adventures » « Happy Endings » « Techno Celebration » by Eric Matyas www.soundimage.org
+« Cyberpunk Moonlight Sonata » — Joth (CC0)
+« Evil Approach » — nene (CC0)
+« Boss Battle #2 [Symphonic Metal] » — nene (CC0)
+« Sad orchestral theme » — obscure music (Gichco) (CC0)
+« Forget Me Not » — Kistol (CC0)
+« Ending Scene (V3) » — nene (CC0)
+« Anime-esque Intro-Outro Theme (« Play Now ») » — Cleyton Kauffman (CC0)
++ les musiques fournies par l'auteur du film (mashups Suno), avec leur titre : « Hide & Seek V2 (Rage Mode) x Shock The World (Mashup) », etc.
+

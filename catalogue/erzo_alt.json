@@ -1,0 +1,165 @@
+{
+ "perso": "Erzo",
+ "key": "erzo_alt",
+ "planche": "pack/references/sprites/Erzo_Knuckles_planche_nettoyee_par_Claude.png",
+ "dossier_sprites": "assets/sprites/erzo_alt",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 37,
+ "style": "Knuckles Sonic Advance (GBA), même dessin que la planche SA3 mais palette ternie (contours brun foncé au lieu de noir, chaussures beige/brun, blancs rosés), retournée vers la droite",
+ "decoupe": "python3 -I tools/slice_sheet.py pack/references/sprites/Erzo_Knuckles_planche_nettoyee_par_Claude.png assets/sprites/erzo_alt --gap 0  (505 images, 21 lignes ; avec --gap 1 les sprites collés fusionnaient : 331)",
+ "animations": [
+  {
+   "nom": "rire_main_devant_la_bouche",
+   "categorie": "emotion",
+   "images": [
+    "r19_6",
+    "r19_7",
+    "r19_8",
+    "r19_9"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "De profil tourné vers la droite, une main devant la bouche, yeux fermés, bouche ouverte qui rit (ricanement 'hé hé'), épaules qui sautillent.",
+   "usage": "Rire moqueur ou complice, se moquer de quelqu'un. 2-3 boucles maximum.",
+   "interdit": "Pas une toux ni une douleur."
+  },
+  {
+   "nom": "crie_en_pointant",
+   "categorie": "parole",
+   "images": [
+    "r19_10",
+    "r19_11",
+    "r19_12"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Yeux plissés, bouche grande ouverte (crie), lève le poing (r19_10) puis tend le bras droit devant lui vers la droite, main ouverte (r19_11-r19_12).",
+   "usage": "Interpeller/accuser quelqu'un en criant : 'TOI !', 'c'est lui !'.",
+   "interdit": "Pas un coup de poing (bras tendu sans élan, main ouverte)."
+  },
+  {
+   "nom": "carbonise_titube",
+   "categorie": "degat",
+   "images": [
+    "r19_0",
+    "r19_1",
+    "r19_2",
+    "r19_3",
+    "r19_4",
+    "r19_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Corps entièrement noirci/carbonisé (seuls les yeux et les gants restent blancs), petites fumées grises au-dessus de la tête, bras levés, titube.",
+   "usage": "Gag : vient de se prendre une explosion en pleine figure.",
+   "interdit": "Pas une mort, pas une scène sérieuse (c'est un gag)."
+  },
+  {
+   "nom": "carbonise_accroupi",
+   "categorie": "degat",
+   "images": [
+    "r18_22",
+    "r18_23"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Carbonisé (noir), accroupi, bras levés, se redresse.",
+   "usage": "Début du gag carbonisé (juste après l'explosion), puis carbonise_titube.",
+   "interdit": "Pas une mort."
+  },
+  {
+   "nom": "se_met_en_boule",
+   "categorie": "saut",
+   "images": [
+    "r3_21",
+    "r3_22"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 14,
+   "description": "Se recroqueville (r3_21) puis tourbillon de transition (r3_22) vers la boule.",
+   "usage": "Entrée dans un saut en boule.",
+   "interdit": "Pas une homing attack (réservée à Evan)."
+  },
+  {
+   "nom": "boule",
+   "categorie": "saut",
+   "images": [
+    "r3_23",
+    "r4_0",
+    "r4_1"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Boule rouge pleine qui tourne (reflet blanc, chaussures visibles en bas). r4_2 = même boule avec traînée de vitesse.",
+   "usage": "Saut en boule / rouler (la planche principale n'a pas de vraie boule).",
+   "interdit": "Pas de homing attack (Evan seulement) ; ne pas faire voler la boule."
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "rire",
+   "image": "r19_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Main devant la bouche, yeux fermés, rit.",
+   "usage": "Rire moqueur, amusé."
+  },
+  {
+   "nom": "crie_et_pointe",
+   "image": "r19_11",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bouche grande ouverte, bras tendu vers la droite.",
+   "usage": "Accuse, interpelle en criant."
+  },
+  {
+   "nom": "carbonise",
+   "image": "r19_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tout noir, fumant, yeux blancs écarquillés.",
+   "usage": "Gag après une explosion."
+  }
+ ],
+ "effets": [
+  {
+   "nom": "bulle_exclamation",
+   "images": [
+    "r15_0"
+   ],
+   "description": "Petite bulle blanche avec un '!' noir (12x14 px) : surprise, alerte. À placer au-dessus de la tête."
+  },
+  {
+   "nom": "bulle_colere",
+   "images": [
+    "r18_4",
+    "r18_6"
+   ],
+   "description": "Petite bulle blanche avec le symbole 'veine de colère' (13x15 px) : énervement."
+  }
+ ],
+ "a_eviter": [],
+ "manque": [
+  "Voir catalogue/erzo.json : cette planche ne sert que de complément (rire, cri, gag carbonisé, boule, bulles)."
+ ],
+ "meilleure_pose_dialogue": "r19_7",
+ "notes": "COMPLÉMENT de catalogue/erzo.json, entrées utiles seulement. Échelle native 1:1 comme la planche SA3 (debout droit 36-38 px ici contre 36-37 px sur SA3 : compatible). Le reste de cette planche reprend les mêmes animations que la planche principale (idle, coups, course, glide, mort…) en moins bonne qualité : toujours prendre la version de erzo.json. Palette différente : contours brun foncé, couleurs ternes, chaussures beige -> ne pas alterner les deux planches dans un même plan ; si on utilise ces images en gros plan, recoloriser vers la palette SA3 (contour (16,16,16), rouges (248,32,0)/(184,0,0)/(112,0,0)). Regarde à DROITE par défaut. Effets de flamme de cette planche fragmentés par le nettoyage : non retenus."
+}
