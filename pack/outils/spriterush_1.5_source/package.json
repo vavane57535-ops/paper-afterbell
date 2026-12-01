@@ -1,0 +1,9 @@
+{
+  "name": "spriterush",
+  "productName": "SpriteRush",
+  "version": "1.5.0",
+  "description": "Studio d'animation de sprites — découpe auto, scènes, effets, export vidéo.",
+  "main": "main.js",
+  "author": "SpriteRush",
+  "license": "MIT"
+}

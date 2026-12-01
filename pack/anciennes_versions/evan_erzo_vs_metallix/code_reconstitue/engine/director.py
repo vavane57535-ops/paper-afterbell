@@ -1,0 +1,517 @@
+"""Director: tick-based simulation with coroutines. Produces one display list per frame + audio events."""
+import math, pickle
+from collections import deque
+import numpy as np
+from gfx import W, H, ease as _ease
+from sprites import sheet
+
+FPS = 30
+
+
+def ease(t, kind='io'):
+    return _ease(t, kind)
+
+
+class Task:
+    __slots__ = ('gen', 'wait', 'cat', 'alive')
+
+    def __init__(self, gen, cat):
+        self.gen, self.wait, self.cat, self.alive = gen, 0, cat, True
+
+
+class Actor:
+    def __init__(self, D, name, sheet_name, x=0.0, y=0.0, face=1, mid=16.0):
+        self.D = D; self.name = name; self.char = sheet_name; self.sh = sheet(sheet_name)
+        self.x, self.y, self.face = float(x), float(y), face
+        self.px, self.py = self.x, self.y
+        self.rot = 0.0; self.sx = 1.0; self.sy = 1.0; self.alpha = 1.0; self.white = 0.0
+        self.mul = None; self.sil = None; self.add = None; self.skin = None; self.outline = 0.0
+        self.visible = True; self.z = 0; self.shadow = True; self.mid = mid
+        self.frames = None; self.t = 0.0; self.fps = 10.0; self.loop = 'loop'; self.rate = 1.0
+        self.air = False; self.faces = None; self.anim = None
+        self.gk = None
+        self.jit = 0.0; self.jit_d = 0.7
+        self.trail_n = 0; self.trail_alpha = 0.5; self.trail_sil = None; self.trail_step = 2
+        self.hist = deque(maxlen=40)
+        self.noblur = False
+        self.flash_t = 0
+        self.pose('idle')
+
+    # ---- animation
+    def play(self, name, fps=None, loop=None, air=None, start=0, rate=1.0):
+        a = self.sh.anims[name]
+        self.anim = name; self.frames = a['frames']; self.faces = a['faces']
+        self.fps = float(fps if fps is not None else a['fps']); self.loop = loop or a['loop']
+        self.t = float(start); self.rate = rate
+        if air is not None: self.air = air
+        self._set()
+        return self
+
+    def pose(self, name, k=0, air=None):
+        a = self.sh.anims[name]
+        self.anim = name; self.frames = [a['frames'][k % len(a['frames'])]]; self.faces = a['faces']
+        self.fps = 0.0; self.loop = 'once'; self.t = 0.0
+        if air is not None: self.air = air
+        self._set()
+        return self
+
+    def raw(self, gk, faces=None, air=None):
+        self.anim = None; self.frames = [tuple(gk)]; self.faces = faces or self.sh.faces; self.fps = 0.0; self.t = 0.0
+        if air is not None: self.air = air
+        self._set()
+        return self
+
+    def nframes(self):
+        return len(self.frames)
+
+    def done(self):
+        return self.loop == 'once' and self.t >= len(self.frames) - 1
+
+    def _set(self):
+        n = len(self.frames); i = int(math.floor(self.t + 1e-6))
+        if self.loop == 'loop': i %= n
+        elif self.loop == 'pingpong':
+            m = max(1, 2 * n - 2); i %= m
+            if i >= n: i = m - i
+        else: i = min(n - 1, i)
+        self.gk = self.frames[max(0, i)]
+
+    def advance(self):
+        if self.fps > 0:
+            self.t += self.fps / FPS * self.rate
+            self._set()
+        if self.jit > 0.05: self.jit *= self.jit_d
+        else: self.jit = 0.0
+        if self.flash_t > 0:
+            self.flash_t -= 1
+            if self.flash_t == 0: self.white = 0.0
+
+    # ---- helpers
+    def warp(self, x=None, y=None):
+        if x is not None: self.x = float(x)
+        if y is not None: self.y = float(y)
+        self.px, self.py = self.x, self.y
+        self.hist.clear()
+
+    def look(self, other):
+        self.face = 1 if (other.x if hasattr(other, 'x') else other) >= self.x else -1
+
+    def flash(self, n=2, amt=1.0):
+        self.white = amt; self.flash_t = n
+
+    def cx(self): return self.x
+
+    def cy(self): return self.y + self.mid
+
+    def snap(self, D):
+        cam = D.cam
+        jx = jy = 0.0
+        if self.jit > 0:
+            jx = (D.rs.random() - 0.5) * 2 * self.jit; jy = (D.rs.random() - 0.5) * self.jit
+        e = dict(sheet=self.char, gk=self.gk, faces=self.faces, air=self.air, x=self.x + jx, y=self.y + jy, face=self.face)
+        if self.rot: e['rot'] = self.rot; e['pivot'] = self.sh.c0 if self.air else 0.0
+        if self.sx != 1.0: e['sx'] = self.sx
+        if self.sy != 1.0: e['sy'] = self.sy
+        if self.alpha != 1.0: e['alpha'] = self.alpha
+        if self.white: e['white'] = self.white
+        if self.mul is not None: e['mul'] = self.mul
+        if self.sil is not None: e['sil'] = self.sil
+        if self.add is not None: e['add'] = self.add
+        if self.skin: e['skin'] = self.skin
+        if self.outline: e['outline'] = self.outline
+        if not self.shadow: e['shadow'] = False
+        if self.char == 'metallix': e['shw'] = 16.0
+        if not cam.cut_now and not self.noblur:
+            dxw = (self.x - self.px) - (cam.cx - cam.pcx); dyw = (self.y - self.py) - (cam.cy - cam.pcy)
+            bx, by = dxw * cam.zeff * 0.55, -dyw * cam.zeff * 0.55
+            L = math.hypot(bx, by)
+            if L > 16:
+                if L > 240: bx, by = bx * 240 / L, by * 240 / L
+                e['blur'] = (bx, by)
+        if self.trail_n > 0 and len(self.hist) > 1:
+            gs = []
+            n = self.trail_n
+            for i in range(n, 0, -1):
+                j = len(self.hist) - 1 - i * self.trail_step
+                if j < 0: continue
+                h = self.hist[j]
+                g = dict(h); g['alpha'] = self.trail_alpha * (1 - i / (n + 1)) * self.alpha
+                if self.trail_sil is not None: g['sil'] = self.trail_sil
+                gs.append(g)
+            if gs: e['ghosts'] = gs
+        st = dict(gk=self.gk, faces=self.faces, air=self.air, x=self.x, y=self.y, face=self.face)
+        if self.rot: st['rot'] = self.rot; st['pivot'] = e['pivot']
+        if self.sx != 1.0: st['sx'] = self.sx
+        if self.sy != 1.0: st['sy'] = self.sy
+        self.hist.append(st)
+        self.px, self.py = self.x, self.y
+        return e
+
+
+class CamCtl:
+    def __init__(self, D):
+        self.D = D
+        self.cx, self.cy, self.z, self.roll = 0.0, 40.0, 4.0, 0.0
+        self.hc_base = 38.0; self.hc = 38.0; self.auto_hc = True
+        self.mode = 'free'; self.targets = []; self.fz = None; self.zmin = 2.4; self.zmax = 8.0
+        self.padx = 46.0; self.pady = 34.0; self.offx = 0.0; self.offy = 0.0; self.sp = 0.2; self.sz = 0.14
+        self.zmul = 1.0
+        self.tw = {}
+        self.punch_v = 0.0; self.punch_d = 0.72; self.kick_v = 0.0; self.kick_d = 0.7
+        self.shakes = []
+        self.cut_now = True
+        self.pcx, self.pcy = self.cx, self.cy
+        self.zeff = self.z; self.shx = self.shy = 0.0; self.roll_eff = 0.0
+
+    def cyg(self, z):
+        return 0.19 * H / z
+
+    def cut(self, cx=None, cy=None, z=None, roll=None, hc=None, auto_hc=None):
+        self.mode = 'free'; self.tw.clear(); self.zmul = 1.0; self.offx = self.offy = 0.0
+        if cx is not None: self.cx = float(cx)
+        if z is not None: self.z = float(z)
+        if cy is not None: self.cy = float(cy)
+        if roll is not None: self.roll = float(roll)
+        if hc is not None: self.hc_base = float(hc)
+        if auto_hc is not None: self.auto_hc = auto_hc
+        self.cut_now = True; self.punch_v = 0.0; self.kick_v = 0.0
+        return self
+
+    def to(self, dur, ease='io', **kw):
+        for k, v in kw.items():
+            self.tw[k] = [getattr(self, k), float(v), 0, max(1, int(dur)), ease]
+        return self
+
+    def follow(self, *actors, z=None, zmin=None, zmax=None, padx=None, pady=None, offx=None, offy=None, snap=False, sp=None, sz=None):
+        self.mode = 'follow'; self.targets = list(actors); self.fz = z
+        for k in ('cx', 'cy', 'z'): self.tw.pop(k, None)
+        if zmin is not None: self.zmin = zmin
+        if zmax is not None: self.zmax = zmax
+        if padx is not None: self.padx = padx
+        if pady is not None: self.pady = pady
+        if offx is not None: self.offx = offx; self.tw.pop('offx', None)
+        if offy is not None: self.offy = offy; self.tw.pop('offy', None)
+        if sp is not None: self.sp = sp
+        if sz is not None: self.sz = sz
+        if snap:
+            cx, cy, z_ = self._target()
+            self.cx, self.cy, self.z = cx, cy, z_
+            self.cut_now = True; self.zmul = 1.0; self.tw.pop('zmul', None)
+        return self
+
+    def free(self):
+        self.mode = 'free'
+        return self
+
+    def punch(self, amt=0.10, decay=0.72):
+        self.punch_v = max(self.punch_v, amt); self.punch_d = decay
+
+    def kick(self, deg=3.0, decay=0.7):
+        self.kick_v = deg; self.kick_d = decay
+
+    def shake(self, amp=14.0, dur=10):
+        self.shakes.append([float(amp), int(dur), 0])
+
+    def _target(self):
+        xs = [a.x for a in self.targets]; ys = [a.y + a.mid for a in self.targets]
+        minx, maxx, miny, maxy = min(xs), max(xs), min(ys), max(ys)
+        if self.fz is not None: zt = self.fz
+        else:
+            zt = min(W * 0.70 / (maxx - minx + 2 * self.padx), H * 0.62 / (maxy - miny + 2 * self.pady))
+            zt = max(self.zmin, min(self.zmax, zt))
+        cx = (minx + maxx) / 2 + self.offx
+        mid = (miny + maxy) / 2
+        base = min(a.mid for a in self.targets)
+        cy = self.cyg(zt) + max(0.0, mid - base) * 0.9 + self.offy
+        return cx, cy, zt
+
+    def update(self):
+        self.pcx, self.pcy = self.cx, self.cy
+        for k in list(self.tw.keys()):
+            v0, v1, t, dur, e = self.tw[k]
+            t += 1
+            u = ease(t / dur, e)
+            setattr(self, k, v0 + (v1 - v0) * u)
+            if t >= dur: del self.tw[k]
+            else: self.tw[k][2] = t
+        if self.mode == 'follow' and self.targets:
+            cx, cy, zt = self._target()
+            self.cx += (cx - self.cx) * self.sp; self.cy += (cy - self.cy) * self.sp
+            self.z *= (zt / self.z) ** self.sz
+        ze = self.z * self.zmul
+        if self.auto_hc: self.hc = self.hc_base + 0.5 * max(0.0, self.cy - self.cyg(ze))
+        else: self.hc = self.hc_base
+        self.zeff = ze * (1 + self.punch_v)
+        self.punch_v *= self.punch_d
+        if self.punch_v < 0.003: self.punch_v = 0.0
+        self.roll_eff = self.roll + self.kick_v
+        self.kick_v *= -self.kick_d if abs(self.kick_v) > 0.15 else 0.0
+        sx = sy = 0.0
+        rs = self.D.rs
+        for s in self.shakes:
+            a = s[0] * (1 - s[2] / s[1]) ** 1.3
+            ang = rs.random() * 2 * math.pi
+            sx += math.cos(ang) * a; sy += math.sin(ang) * a * 0.8
+            s[2] += 1
+        self.shakes = [s for s in self.shakes if s[2] < s[1]]
+        self.shx, self.shy = sx, sy
+
+    def tup(self):
+        return (self.cx, self.cy, self.zeff, self.roll_eff, self.hc, self.shx, self.shy)
+
+
+class Director:
+    def __init__(self, n_frames):
+        self.N = n_frames; self.f = 0
+        self.rs = np.random.default_rng(20261114)
+        self.actors = []
+        self.cam = CamCtl(self)
+        self.bg = dict(kind='world', variant='gold')
+        self.post = {}
+        self.timed = []      # (key, t0, dur, fn)
+        self.fxs = []
+        self.uis = []
+        self.tasks = []
+        self.frames = []
+        self.audio = []
+        self.freeze = 0; self.freeze_owner = None; self.cur = None
+        self.decals = ()
+        self._impact = None
+        self.split = None
+        self.marks = {}
+        self.seed = 1
+
+    # ---- actors
+    def actor(self, name, sheet_name, x=0, y=0, face=1, mid=16.0):
+        a = Actor(self, name, sheet_name, x, y, face, mid)
+        self.actors.append(a)
+        return a
+
+    # ---- tasks
+    def go(self, gen, cat='act'):
+        t = Task(gen, cat); self.tasks.append(t)
+        return t
+
+    def _step(self):
+        for t in list(self.tasks):
+            if not t.alive: continue
+            if self.freeze > 0 and t.cat == 'act' and t is not self.freeze_owner: continue
+            if t.wait > 0:
+                t.wait -= 1; continue
+            self.cur = t
+            try:
+                v = next(t.gen)
+                t.wait = max(0, int(v or 1) - 1)
+            except StopIteration:
+                t.alive = False
+        self.cur = None
+        self.tasks = [t for t in self.tasks if t.alive]
+
+    def tick(self):
+        if self.freeze == 0:
+            for a in self.actors: a.advance()
+        self._step()
+        self.cam.update()
+        self._snapshot()
+        self.cam.cut_now = False
+        if self.freeze > 0:
+            self.freeze -= 1
+            if self.freeze == 0: self.freeze_owner = None
+        self.f += 1
+
+    def run(self, main):
+        self.go(main, 'main')
+        while self.f < self.N:
+            self.tick()
+        return self
+
+    # ---- timing helpers (generators)
+    def wait(self, n):
+        if n > 0: yield int(n)
+
+    def until(self, frame=None, t=None, soft=0):
+        if t is not None: frame = int(round(t * FPS))
+        n = frame - self.f
+        if n < 0:
+            if -n <= soft:
+                print(f'  (soft overrun {-n}f at {frame})')
+                return
+            raise RuntimeError(f'timeline overrun: now {self.f} ({self.f / FPS:.2f}s) > target {frame} ({frame / FPS:.2f}s)')
+        if n > 0: yield n
+
+    def left(self, frame=None, t=None):
+        if t is not None: frame = int(round(t * FPS))
+        return frame - self.f
+
+    def join(self, *tasks):
+        while any(t.alive for t in tasks):
+            yield 1
+
+    def hitstop(self, n):
+        if n <= 0: return
+        self.freeze = max(self.freeze, int(n)); self.freeze_owner = self.cur
+        yield int(n)
+
+    def mark(self, name):
+        self.marks[name] = self.f
+
+    # ---- tweens (generators)
+    def move(self, a, x=None, y=None, dur=10, e='io', dx=None, dy=None, arc=0.0):
+        x0, y0 = a.x, a.y
+        x1 = x0 + dx if dx is not None else (x if x is not None else x0)
+        y1 = y0 + dy if dy is not None else (y if y is not None else y0)
+        dur = max(1, int(dur))
+        for i in range(1, dur + 1):
+            u = i / dur; k = ease(u, e)
+            a.x = x0 + (x1 - x0) * k
+            a.y = y0 + (y1 - y0) * k + arc * 4 * u * (1 - u)
+            yield 1
+
+    def tween(self, obj, attr, v1, dur=10, e='io'):
+        v0 = getattr(obj, attr); dur = max(1, int(dur))
+        for i in range(1, dur + 1):
+            setattr(obj, attr, v0 + (v1 - v0) * ease(i / dur, e))
+            yield 1
+
+    def fly(self, a, vx, vy, g=0.55, spin=0.0, floor=0.0, maxf=200, drag=1.0):
+        """ballistic until the floor is reached"""
+        for i in range(maxf):
+            a.x += vx; a.y += vy; vy -= g; vx *= drag; a.rot += spin
+            if a.y <= floor and vy < 0:
+                a.y = floor
+                return
+            yield 1
+
+    # ---- fx
+    def fx(self, _kind, dur=8, layer='over', attach=None, off=(0.0, 0.0), delay=0, **p):
+        self.seed += 1
+        e = dict(kind=_kind, t0=self.f + delay, dur=int(dur), seed=self.seed, p=p, layer=layer, attach=attach, off=off)
+        self.fxs.append(e)
+        return e
+
+    def stop_fx(self, e, fade=0):
+        if e is None: return
+        if fade:
+            e['dur'] = min(e['dur'], self.f - e['t0'] + fade)
+        else:
+            e['dur'] = min(e['dur'], self.f - e['t0'])
+
+    def decal(self, kind, u, v=0.0, r=30.0):
+        self.seed += 1
+        self.decals = self.decals + ((kind, round(float(u), 1), round(float(v), 1), round(float(r), 1), self.seed),)
+
+    def clear_decals(self):
+        self.decals = ()
+
+    def impact(self, n=2, bg='#000000', fg='#ffffff', under=(), over=()):
+        """under/over: lists of (kind, dur, params)"""
+        self.seed += 1
+        self._impact = dict(left=int(n), n=int(n), bg=bg, fg=fg, under=[(k, d, self.seed + i, p) for i, (k, d, p) in enumerate(under)], over=[(k, d, self.seed + 50 + i, p) for i, (k, d, p) in enumerate(over)])
+
+    def tpost(self, key, dur, fn):
+        self.timed.append((key, self.f, int(dur), fn))
+
+    def flash(self, dur=5, color=(255, 255, 255), alpha=1.0, layer='screen', **kw):
+        return self.fx('flash', dur, layer, color=color, alpha=alpha, **kw)
+
+    def zoomblur(self, x, y, amt=0.08, dur=4):
+        """x, y in world coords"""
+        def fn(age, d=dur, a=amt, x=x, y=y):
+            return ('w', x, y, a * (1 - age / d))
+        self.tpost('zoomblur', dur, fn)
+
+    def chroma(self, px=6, dur=4):
+        self.tpost('chroma', dur, lambda age, d=dur, p=px: p * (1 - age / d))
+
+    # ---- ui
+    def ui(self, _kind, dur=None, **p):
+        e = dict(kind=_kind, t0=self.f, dur=dur, p=p)
+        self.uis.append(e)
+        return e
+
+    def ui_off(self, e):
+        if e in self.uis: self.uis.remove(e)
+
+    # ---- audio
+    def sfx(self, name, vol=1.0, at=None, pan=None, rate=1.0, delay=0, dur=None, fi=0.0, fo=0.0, start=0.0):
+        """at: actor or world x for auto-pan. dur/fi/fo/start in seconds (for long ambiences)."""
+        if pan is None:
+            if at is not None:
+                x = at.x if hasattr(at, 'x') else float(at)
+                pan = max(-0.75, min(0.75, (x - self.cam.cx) * self.cam.z / (W / 2) * 0.6))
+            else: pan = 0.0
+        e = dict(f=self.f + delay, name=name, vol=float(vol), pan=float(pan), rate=float(rate))
+        if dur is not None: e['dur'] = float(dur)
+        if fi: e['fi'] = float(fi)
+        if fo: e['fo'] = float(fo)
+        if start: e['start'] = float(start)
+        self.audio.append(e)
+        return e
+
+    # ---- snapshot
+    def _snapshot(self):
+        cam = self.cam
+        f = self.f
+        bg = dict(self.bg)
+        if bg.get('kind', 'world') == 'world':
+            bg['decals'] = self.decals
+            if not cam.cut_now:
+                bl = abs(cam.cx - cam.pcx) * cam.zeff * 0.6
+                if bl > 14: bg['blur_x'] = min(140.0, bl)
+        acts = [a.snap(self) for a in sorted([a for a in self.actors if a.visible], key=lambda a: a.z)]
+        for a in self.actors:
+            if not a.visible: a.px, a.py = a.x, a.y
+        fxl = []
+        keep = []
+        for e in self.fxs:
+            age = f - e['t0']
+            if age >= e['dur']: continue
+            keep.append(e)
+            if age < 0: continue
+            p = e['p']
+            at = e['attach']
+            if at is not None:
+                p = dict(p)
+                if e['kind'] == 'trail':
+                    n = p.get('len', 10)
+                    hs = list(at.hist)[-n:]
+                    p['pts'] = [(h['x'] + e['off'][0], h['y'] + e['off'][1]) for h in hs]
+                else:
+                    p['x'] = at.x + e['off'][0] * at.face; p['y'] = at.y + e['off'][1]
+                    if 'face' in e['p'] and e['p']['face'] == 'auto': p['face'] = at.face
+            fxl.append((e['kind'], age, e['dur'], e['seed'], p, e['layer']))
+        self.fxs = keep
+        uil = []
+        for u in list(self.uis):
+            t = f - u['t0']
+            if u['dur'] is not None and t >= u['dur']:
+                self.uis.remove(u); continue
+            p = dict(u['p']); p.setdefault('t', t)
+            if u['dur'] is not None: p.setdefault('dur', u['dur'])
+            uil.append((u['kind'], p))
+        post = dict(self.post)
+        keep = []
+        for (key, t0, dur, fn) in self.timed:
+            age = f - t0
+            if age >= dur: continue
+            keep.append((key, t0, dur, fn))
+            v = fn(age)
+            if key == 'zoomblur' and v[0] == 'w':
+                from camera import Cam
+                c = Cam(*cam.tup()); sx, sy = c.w2s(v[1], v[2])
+                v = (sx, sy, v[3])
+            post[key] = v
+        self.timed = keep
+        dl = dict(f=f, cam=cam.tup(), cut=cam.cut_now, bg=bg, actors=acts, fx=fxl, ui=uil, post=post)
+        if self.split: dl['split'] = [(tuple(c), [tuple(p) for p in poly]) for (c, poly) in self.split]
+        if self._impact is not None:
+            im = self._impact
+            age = im['n'] - im['left']
+            dl['impact'] = dict(bg=im['bg'], fg=im['fg'], under=[(k, age, d, s, p) for (k, d, s, p) in im['under']], over=[(k, age, d, s, p) for (k, d, s, p) in im['over']])
+            im['left'] -= 1
+            if im['left'] <= 0: self._impact = None
+        self.frames.append(dl)
+
+    def save(self, path):
+        with open(path, 'wb') as fh:
+            pickle.dump(dict(frames=self.frames, audio=self.audio, marks=self.marks, n=self.N), fh, protocol=pickle.HIGHEST_PROTOCOL)

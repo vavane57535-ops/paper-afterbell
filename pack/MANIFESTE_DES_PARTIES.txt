@@ -1,0 +1,193 @@
+# Pack « Remake du Grand Raid » — quelle partie contient quel fichier
+# TOTAL_PARTIES = 16
+# Colonnes (séparées par des tabulations) : partie, taille en octets, chemin, [morceau : début–fin dans la vidéo entière]
+# Les morceaux « .morceauXsurN.mp4 » se recollent avec : bash outils/recoller_videos.sh
+# Vérifier ce qui manque : python3 outils/verifier_pack.py
+
+01	7581	CLAUDE.md
+01	3049	LISEZ-MOI.md
+01	13470	MANIFESTE_DES_PARTIES.txt
+01	13470	MANIFESTE_DES_PARTIES.txt
+01	593	anciennes_versions/combats_sonic_knuckles/A_LIRE.txt
+01	754	anciennes_versions/combats_sonic_knuckles/code_reconstitue/fight4/export4.py
+01	8171	anciennes_versions/combats_sonic_knuckles/code_reconstitue/fight4/film4.py
+01	773	anciennes_versions/combats_sonic_knuckles/code_reconstitue/fight4/frames.py
+01	26970	anciennes_versions/combats_sonic_knuckles/code_reconstitue/fight4/kit4.py
+01	461	anciennes_versions/combats_sonic_knuckles/code_reconstitue/fight4/look.py
+01	16119	anciennes_versions/combats_sonic_knuckles/code_reconstitue/fight4/make_bg4.py
+01	2515	anciennes_versions/combats_sonic_knuckles/code_reconstitue/fight5/envtest.py
+01	24841	anciennes_versions/combats_sonic_knuckles/code_reconstitue/fight5/film5.py
+01	26580	anciennes_versions/combats_sonic_knuckles/code_reconstitue/fight5/kit5.py
+01	4278	anciennes_versions/combats_sonic_knuckles/code_reconstitue/fight5/make_base5.py
+01	10319	anciennes_versions/combats_sonic_knuckles/code_reconstitue/fight5/make_env.py
+01	893	anciennes_versions/evan_erzo_vs_metallix/AJOUTE_LA_VIDEO_ICI.txt
+01	1875	anciennes_versions/evan_erzo_vs_metallix/CREDITS-SONS.txt
+01	8106	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/NOTES.md
+01	19041	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/engine/backdrop.py
+01	1638	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/engine/camera.py
+01	20185	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/engine/director.py
+01	23417	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/engine/fx.py
+01	13574	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/engine/gfx.py
+01	26970	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/engine/moves.py
+01	6478	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/engine/pixfx.py
+01	14949	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/engine/render.py
+01	8120	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/engine/sprites.py
+01	14771	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/engine/ui.py
+01	564	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/film/assemble.sh
+01	5180	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/film/audio.py
+01	106543	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/film/film.py
+01	847	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/film/render_all.py
+01	3024	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/film/rtool.py
+01	1146	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/test/t_micro.py
+01	1644	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/test/t_misc.py
+01	428	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/tools/burst.sh
+01	1380	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/tools/sheet.py
+01	1121	anciennes_versions/evan_erzo_vs_metallix/code_reconstitue/tools/stills.py
+01	768	anciennes_versions/le_grand_raid/A_LIRE.txt
+01	9719	anciennes_versions/le_grand_raid/code_reconstitue/NOTES.md
+01	331	anciennes_versions/le_grand_raid/code_reconstitue/fonts/LICENSES.txt
+01	868	anciennes_versions/le_grand_raid/code_reconstitue/ref/ev.py
+01	2541	anciennes_versions/le_grand_raid/code_reconstitue/ref/extract.py
+01	2538	anciennes_versions/le_grand_raid/code_reconstitue/ref/extract2.py
+01	724	anciennes_versions/le_grand_raid/code_reconstitue/ref/grid.py
+01	862	anciennes_versions/le_grand_raid/code_reconstitue/ref/spec.py
+01	14331	anciennes_versions/le_grand_raid/code_reconstitue/scenario.md
+01	3287	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s00_open.py
+01	697	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s01_title.py
+01	7745	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s02_general.py
+01	10622	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s05_metallix.py
+01	8664	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s07_escape.py
+01	1994	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s07b_lair.py
+01	7486	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s08_archive.py
+01	8193	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s10b_walk.py
+01	16669	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s11_cour.py
+01	1764	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s12b_corbeille.py
+01	2077	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s13b_delete.py
+01	3633	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s14_ruines.py
+01	2261	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s15_corbeille.py
+01	25798	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s16_toit.py
+01	2220	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s17b_apres.py
+01	3198	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s18_epilogue.py
+01	901	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/s19_stinger.py
+01	1023	anciennes_versions/le_grand_raid/code_reconstitue/scenes_src/t_test.py
+01	5180	anciennes_versions/le_grand_raid/code_reconstitue/sheets/CATALOG_BRIEF.md
+01	9805	anciennes_versions/le_grand_raid/code_reconstitue/tools/build_base.py
+01	2465	anciennes_versions/le_grand_raid/code_reconstitue/tools/contact.py
+01	2833	anciennes_versions/le_grand_raid/code_reconstitue/tools/credits.py
+01	3684	anciennes_versions/le_grand_raid/code_reconstitue/tools/fight.py
+01	13681	anciennes_versions/le_grand_raid/code_reconstitue/tools/hd.py
+01	45686	anciennes_versions/le_grand_raid/code_reconstitue/tools/kit30.py
+01	31178	anciennes_versions/le_grand_raid/code_reconstitue/tools/lines.py
+01	8132	anciennes_versions/le_grand_raid/code_reconstitue/tools/make_hd.py
+01	9154	anciennes_versions/le_grand_raid/code_reconstitue/tools/post.py
+01	2237	anciennes_versions/le_grand_raid/code_reconstitue/tools/review.py
+01	2871	anciennes_versions/le_grand_raid/code_reconstitue/tools/stage.py
+01	1825	anciennes_versions/le_grand_raid/code_reconstitue/tools/zoom.py
+01	19185	docs/01_demandes_mot_pour_mot.md
+01	7736	docs/02_lore_et_personnages.md
+01	14279	docs/03_erreurs_et_lecons.md
+01	10171	docs/04_analyse_videos_reference.md
+01	10144	docs/05_analyse_grand_raid_et_metallix.md
+01	8097	docs/06_methode_conseillee.md
+01	3579	docs/07_checklist_qualite.md
+01	6061	docs/08_inventaire.md
+01	3655	docs/09_pistes_pour_le_remake.md
+01	783	outils/decoupe_livraison.sh
+01	255	outils/images_cles_ffprobe.sh
+01	1234	outils/planche_contact.py
+01	410	outils/rafale.sh
+01	1614	outils/recoller_videos.sh
+01	980	outils/rythme_coupes.py
+01	9068	outils/spriterush_1.5_source/LISEZ-MOI-SpriteRush.txt
+01	9010	outils/spriterush_1.5_source/app/assets/demo/brik_sheet.png
+01	107644	outils/spriterush_1.5_source/app/assets/demo/demo.srush
+01	15480	outils/spriterush_1.5_source/app/assets/demo/kaze_sheet.png
+01	5397	outils/spriterush_1.5_source/app/assets/demo/stage.png
+01	2930	outils/spriterush_1.5_source/app/assets/icons/icon-512.png
+01	12371	outils/spriterush_1.5_source/app/assets/icons/icon.ico
+01	1267	outils/spriterush_1.5_source/app/assets/icons/icon.png
+01	31625	outils/spriterush_1.5_source/app/css/app.css
+01	7692	outils/spriterush_1.5_source/app/fonts/pixelify-sans-latin-400-normal.woff2
+01	8096	outils/spriterush_1.5_source/app/fonts/pixelify-sans-latin-500-normal.woff2
+01	8216	outils/spriterush_1.5_source/app/fonts/pixelify-sans-latin-600-normal.woff2
+01	7904	outils/spriterush_1.5_source/app/fonts/pixelify-sans-latin-700-normal.woff2
+01	5360	outils/spriterush_1.5_source/app/fonts/pixelify-sans-latin-ext-400-normal.woff2
+01	5416	outils/spriterush_1.5_source/app/fonts/pixelify-sans-latin-ext-700-normal.woff2
+01	2756	outils/spriterush_1.5_source/app/index.html
+01	47546	outils/spriterush_1.5_source/app/js/api.js
+01	29806	outils/spriterush_1.5_source/app/js/app.js
+01	3460	outils/spriterush_1.5_source/app/js/audio.js
+01	16087	outils/spriterush_1.5_source/app/js/export.js
+01	29193	outils/spriterush_1.5_source/app/js/fx.js
+01	7956	outils/spriterush_1.5_source/app/js/icons.js
+01	12532	outils/spriterush_1.5_source/app/js/library.js
+01	21118	outils/spriterush_1.5_source/app/js/presets.js
+01	33760	outils/spriterush_1.5_source/app/js/render.js
+01	35837	outils/spriterush_1.5_source/app/js/rig-ui.js
+01	16973	outils/spriterush_1.5_source/app/js/rig.js
+01	19617	outils/spriterush_1.5_source/app/js/sceneops.js
+01	50304	outils/spriterush_1.5_source/app/js/slicer.js
+01	11927	outils/spriterush_1.5_source/app/js/store.js
+01	29884	outils/spriterush_1.5_source/app/js/tab-anim.js
+01	71479	outils/spriterush_1.5_source/app/js/tab-scene.js
+01	41022	outils/spriterush_1.5_source/app/js/tab-slice.js
+01	29106	outils/spriterush_1.5_source/app/js/timeline.js
+01	21947	outils/spriterush_1.5_source/app/js/ui.js
+01	7974	outils/spriterush_1.5_source/app/js/util.js
+01	22648	outils/spriterush_1.5_source/app/vendor/gifenc.js
+01	73921	outils/spriterush_1.5_source/app/vendor/mp4-muxer.js
+01	69013	outils/spriterush_1.5_source/app/vendor/webm-muxer.js
+01	17597	outils/spriterush_1.5_source/main.js
+01	247	outils/spriterush_1.5_source/package.json
+01	2243	outils/spriterush_1.5_source/preload.js
+01	291	outils/verif_son.sh
+01	2022	outils/verifier_pack.py
+01	4855950	references/son/musique_evan_erzo_vs_metallix_3m32_Hide_and_Seek_x_Shock_The_World.mp3
+01	679	references/son/musiques_donnees/A_LIRE.txt
+01	44204	references/son/petites_voix/ashura_1.wav
+01	86444	references/son/petites_voix/darky_0603_1.wav
+01	86444	references/son/petites_voix/darky_0603_2.wav
+01	86444	references/son/petites_voix/darky_0603_3.wav
+01	76844	references/son/petites_voix/darky_1.wav
+01	105644	references/son/petites_voix/darky_4.wav
+01	69164	references/son/petites_voix/erzo_1.wav
+01	53800	references/son/petites_voix/evan_1.wav
+01	69164	references/son/petites_voix/evan_2.wav
+01	46124	references/son/petites_voix/hanane_1.wav
+01	101804	references/son/petites_voix/ink_1.wav
+01	42280	references/son/petites_voix/luna_1.wav
+01	82604	references/son/petites_voix/luna_2.wav
+01	132524	references/son/petites_voix/raven_1.wav
+01	272419	references/sprites/Ashura_Shadow_SonicBattle.png
+01	99392	references/sprites/Darky_Eggman.png
+01	176084	references/sprites/Erzo_Knuckles_SonicAdvance3.png
+01	526936	references/sprites/Erzo_Knuckles_planche_nettoyee_par_Claude.png
+01	377396	references/sprites/Erzo_Knuckles_planche_originale.webp
+01	234474	references/sprites/Evan_Sonic_SonicAdvance3.png
+01	2802785	references/sprites/Evan_Sonic_planche_sonichedge707.png
+01	75921	references/sprites/Hanane_Surge.png
+01	115134	references/sprites/Ink_Silver.png
+01	444649	references/sprites/Luna_Blaze.png
+01	446457	references/sprites/Metallix.png
+01	565932	references/sprites/Sasaki_Tails_SonicAdvance3.png
+01	1405892	references/videos/ref1_video_du_serveur_0603.mp4
+02	12498818	references/videos/ref2_video_du_serveur_0605.mp4
+02	5907659	references/videos/ref5_combat_tiktok_vs_mighty.mp4
+03	5073810	references/son/musiques_donnees/jeu_music_inconnue.mp3
+03	13599813	references/videos/ref4_sprite_battle_SvK.morceau1sur2.mp4	début 0:00.0 – fin 1:02.3 dans la vidéo entière
+04	4622268	references/son/musiques_donnees/jeu_Hide_and_Seek_Rage_Mode_x_FINAL_ZONE.mp3
+04	13319526	references/videos/ref4_sprite_battle_SvK.morceau2sur2.mp4	début 1:02.3 – fin 1:49.9 dans la vidéo entière
+05	17872609	references/videos/ref3_munkyboi_sonic_shadow_vs_metallix.morceau1sur5.mp4	début 0:00.0 – fin 2:42.6 dans la vidéo entière
+06	17457970	references/videos/ref3_munkyboi_sonic_shadow_vs_metallix.morceau2sur5.mp4	début 2:42.6 – fin 4:44.1 dans la vidéo entière
+07	18012302	references/videos/ref3_munkyboi_sonic_shadow_vs_metallix.morceau3sur5.mp4	début 4:44.1 – fin 6:57.8 dans la vidéo entière
+08	17332765	references/videos/ref3_munkyboi_sonic_shadow_vs_metallix.morceau4sur5.mp4	début 6:57.8 – fin 10:02.9 dans la vidéo entière
+09	17202777	references/videos/ref3_munkyboi_sonic_shadow_vs_metallix.morceau5sur5.mp4	début 10:02.9 – fin 13:05.7 dans la vidéo entière
+10	18844968	anciennes_versions/le_grand_raid/le_grand_raid_partie1_360p.morceau1sur3.mp4	début 0:00.0 – fin 6:24.9 dans la vidéo entière
+11	18227812	anciennes_versions/le_grand_raid/le_grand_raid_partie1_360p.morceau2sur3.mp4	début 6:24.9 – fin 12:09.2 dans la vidéo entière
+12	7298303	anciennes_versions/le_grand_raid/le_grand_raid_partie1_360p.morceau3sur3.mp4	début 12:09.2 – fin 14:38.7 dans la vidéo entière
+12	10631011	anciennes_versions/le_grand_raid/le_grand_raid_partie2_360p.morceau1sur3.mp4	début 0:00.0 – fin 2:54.3 dans la vidéo entière
+13	17872509	anciennes_versions/le_grand_raid/le_grand_raid_partie2_360p.morceau2sur3.mp4	début 2:54.3 – fin 8:47.9 dans la vidéo entière
+14	18370480	anciennes_versions/le_grand_raid/le_grand_raid_partie2_360p.morceau3sur3.mp4	début 8:47.9 – fin 15:30.6 dans la vidéo entière
+15	14932472	anciennes_versions/combats_sonic_knuckles/combat_v5_le_vrai_combat.mp4
+16	7103781	anciennes_versions/combats_sonic_knuckles/combat_v4_trois_terrains.mp4
+16	6748048	anciennes_versions/evan_vs_erzo_octobre/evan_vs_erzo_octobre.html

@@ -1,0 +1,7 @@
+- le_grand_raid_partie1_360p.mp4 / partie2_360p.mp4 : copies allégées (360p) du film livré le 2 novembre 2026 (30 min 09).
+  Les originaux 1080p sont chez l'utilisateur (Le-Grand-Raid-Partie-1.mp4 et -2.mp4).
+- code_reconstitue/ : scenario.md (le scénario d'origine), NOTES.md (notes de production), tools/lines.py (toutes les
+  répliques), scenes_src/ (une scène par fichier), tools/kit30.py (le kit de mise en scène), post.py (rendu/mixage/montage).
+  Rejoué depuis l'historique : très proche de la version finale mais pas garanti identique. Ce code pilotait SpriteRush
+  par une API : il ne tourne pas tel quel. Les catalogues de sprites, les décors peints et les bruitages téléchargés
+  (produits par des sous-agents) n'ont pas pu être récupérés.

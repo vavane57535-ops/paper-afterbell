@@ -1,0 +1,5 @@
+Les deux derniers essais de combat Sonic (Evan) vs Knuckles (Erzo), fin octobre 2026, recompressés en 720p :
+- combat_v4_trois_terrains.mp4 (41 s) : fait avec des membres découpés (« pantin ») -> rejeté (« on ressent pas la puissance des coups »).
+- combat_v5_le_vrai_combat.mp4 (40 s) : décors 3D, plusieurs plans, images d'impact. Pas de retour ; trop plat / trop GBA avec le recul.
+Les versions 1 à 3 ne sont plus disponibles (voir docs/03 pour leurs défauts).
+code_reconstitue/ : une partie des scripts de ces combats (fight4, fight5), rejoués depuis l'historique, incomplets.

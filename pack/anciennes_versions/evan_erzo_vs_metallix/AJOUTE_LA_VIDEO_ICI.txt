@@ -1,0 +1,10 @@
+La vidéo finale « Evan-Erzo-vs-Metallix.mp4 » (3 min 32, 1080p, livrée le 14 novembre 2026) n'a pas pu être mise ici :
+elle n'existe plus dans l'espace de travail de Claude. L'utilisateur l'a : s'il la fournit, la mettre dans ce dossier.
+
+Ici :
+- code_reconstitue/ : le moteur (engine/) et la chorégraphie complète (film/film.py), les notes de travail (NOTES.md :
+  analyse des références, carte de la musique, décisions). Rejoué depuis l'historique de la conversation : très proche
+  de la version finale, pas garanti identique. Les catalogues de sprites (*_anims.json) qu'il utilisait n'ont pas pu
+  être récupérés (ils venaient de sous-agents) : il faut refaire le catalogue des planches.
+- CREDITS-SONS.txt : les crédits des bruitages utilisés (modèle à suivre).
+Musique utilisée : references/son/musique_evan_erzo_vs_metallix_3m32_Hide_and_Seek_x_Shock_The_World.mp3

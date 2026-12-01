@@ -1,0 +1,7 @@
+# vidéos de référence (trop lourdes pour git, elles restent dans pack/ en local)
+pack/**/*.mp4
+out/
+work/
+__pycache__/
+*.pyc
+assets/sfx/_raw/

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' file: data: blob:; font-src 'self' file: data:; connect-src 'self' file: data: blob:; worker-src 'self' blob:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpriteRush</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand" title="SpriteRush — studio d'animation de sprites">
+        <span class="logo">SpriteRush</span>
+        <span id="proj-name" class="proj-name">Sans titre</span>
+      </div>
+      <nav class="steps" role="tablist" aria-label="Étapes">
+        <button class="step" data-tab="slice" role="tab" title="Étape 1 (touche 1)"><span class="num">1</span><span class="step-l">Découper</span></button>
+        <button class="step" data-tab="anim" role="tab" title="Étape 2 (touche 2)"><span class="num">2</span><span class="step-l">Animer</span></button>
+        <button class="step" data-tab="scene" role="tab" title="Étape 3 (touche 3)"><span class="num">3</span><span class="step-l">Scène</span></button>
+      </nav>
+      <div class="top-actions" id="top-actions"></div>
+    </header>
+    <main>
+      <section id="tab-slice" class="tab" role="tabpanel"></section>
+      <section id="tab-anim" class="tab" role="tabpanel"></section>
+      <section id="tab-scene" class="tab" role="tabpanel"></section>
+    </main>
+    <footer class="statusbar">
+      <span id="status-msg"></span>
+      <span id="claude-indicator"></span>
+    </footer>
+  </div>
+  <div class="drop-overlay"><div>Lâche ton fichier ici</div></div>
+
+  <script src="vendor/mp4-muxer.js"></script>
+  <script src="vendor/webm-muxer.js"></script>
+  <script src="vendor/gifenc.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/slicer.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/sceneops.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/rig.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/rig-ui.js"></script>
+  <script src="js/tab-slice.js"></script>
+  <script src="js/tab-anim.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/tab-scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

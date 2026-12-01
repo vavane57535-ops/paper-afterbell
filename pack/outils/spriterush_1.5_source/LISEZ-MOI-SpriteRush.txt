@@ -1,0 +1,139 @@
+SpriteRush 1.5 - studio d'animation de sprites
+===============================================
+
+NOUVEAU DANS LA 1.5 : DÉCORS 3D ET COUPS QUI FRAPPENT
+  Les persos restent des sprites normaux ; c'est le décor autour qui devient 3D,
+  pour filmer un combat comme au cinéma.
+  - Onglet Scène, colonne de gauche > « Décors 3D » > « Nouveau décor 3D » :
+      le ciel = une image panoramique (tout le tour, 360°),
+      le sol = une petite texture qui se répète (pavés, sable...), vue en perspective.
+      « Ajouter des objets... » : rochers, colonnes, arbres posés sur le sol
+      (X = le long du combat, Profondeur = vers le fond, ou devant si négative).
+      Brume (couleur et distance), ombres sous les persos, « Visible dès / Jusqu'à »
+      pour changer de décor en cours de film.
+  - Sélectionne la Caméra > « Vue 3D » :
+      Angle autour : 0 = vue de côté classique, la caméra tourne autour du combat.
+      Hauteur : basse = contre-plongée (le perso paraît énorme), haute = plongée.
+      Distance : courte = grand-angle, perspective forte.
+      Boutons rapides : Contre-plongée, Plongée, Trois-quarts, De face.
+      Pour un vrai découpage, mets le mouvement « Instantané (saut) » (coupe franche) entre
+      deux plans : plan large, gros plan, contre-champ par-dessus l'épaule...
+  - Effet « Image d'impact » (Effets > Combat) : une ou deux images où tout devient
+    à plat, fond uni, traits qui jaillissent du coup, persos en silhouette
+    (blanc, noir, rouge, bleu, en alternance). Avec « Arrêt sur image » et un
+    tremblement, le coup se sent vraiment.
+  - Pendant un arrêt sur image, la caméra continue : une clé « Angle autour » qui
+    change pendant l'arrêt fait tourner la caméra autour du coup (bullet time).
+  - Le projet « Sonic vs Knuckles - Le vrai combat » montre tout ça : deux décors 3D
+    (canyon au coucher du soleil, ruines de nuit), une soixantaine de plans,
+    13 coups au contact exact.
+
+NOUVEAU DANS LA 1.4 : LE PANTIN (MEMBRES)
+  Un perso peut être découpé en membres qui tournent autour de leurs articulations :
+  tu lui fais prendre n'importe quelle pose, même sans avoir le sprite exact.
+  - Onglet Animer > « Pantin (membres) » > « Créer un pantin... » :
+      « Découper une pièce... » : choisis un sprite, peins les pixels de la pièce
+        (tête, main, chaussure...), le crayon complète ce qui était caché.
+      « Membre dessiné... » : un segment de bras ou de jambe aux couleurs du perso,
+        qui tourne proprement.
+      Pour chaque pièce : à quoi elle est accrochée, son pivot (l'épaule pour un bras),
+      l'ordre (devant / derrière), d'autres images (poing / main ouverte).
+      Dans l'aperçu, glisse le point jaune pour placer l'articulation.
+  - Onglet Scène > Animation > « ★ Pantin (membres) » :
+      un angle par membre (glisse sur le nom pour régler), décalage, « Pieds au sol »,
+      et la transition vers la pose suivante (douce, rapide puis lente...).
+      Sur la scène, glisse un bras ou une jambe du perso sélectionné : il tourne autour
+      de son articulation (Alt + glisser = déplacer le perso).
+      Les poses se gardent (« Enregistrer... ») et se réappliquent en un clic.
+  - Les rotations gardent l'aspect pixel (méthode RotSprite), sans flou.
+  - Le projet « Sonic vs Knuckles - Trois terrains » contient les deux pantins et
+    une trentaine de poses prêtes (garde, jab, direct, uppercut, coups de pied,
+    blocage, touché, course, saut...).
+
+NOUVEAU DANS LA 1.3
+  - Mode miroir et outils de sprite (onglet Animer, « Outils du sprite ») : Miroir,
+    Tête en bas, Tourner 90° / -90° / 180°, Étirer (largeur / hauteur en %), Contour.
+    Sur la frame affichée ou toute l'animation ; le sprite d'origine est gardé.
+  - « Regarde vers la gauche sur la planche » : pour une planche dont les persos
+    regardent à gauche. Dans la scène, Miroir décoché = regarde à droite, toujours.
+  - Sprites seuls, sans animation : bouton « Sprite seul (sans animation)… » sous
+    chaque perso de la scène, ou « Sprite fixe » dans la liste Animation. Le perso
+    garde cette pose jusqu'au prochain changement d'animation.
+  - Dans la scène : « Largeur × » et « Hauteur × » pour étirer ou écraser un perso,
+    « Tête en bas », « Retourner » (à partir de l'image courante), et les boutons
+    rapides « Écrasement » / « Étirement » pour les impacts et les sauts.
+
+NOUVEAU DANS LA 1.2
+  - Les animations suivent la planche, plus les lignes : une ligne qui contient
+    plusieurs animations (debout, s'étirer, taper du pied...) est coupée là où
+    l'espacement change, même quand les images sont collées ou très espacées.
+  - Réglage « Séparer les animations » (Moins / Normal / Plus / Beaucoup plus, ou
+    Une par ligne) : la planche est regroupée aussitôt, sans tout redécouper.
+  - Correction en un geste : clique une image puis C pour commencer une nouvelle
+    animation à cette image, ou J pour la recoller à l'animation d'avant
+    (boutons « Couper ici » et « Joindre »).
+  - Un clic sur une animation de la liste la montre sur la planche.
+  - Les petits sprites sombres (boules, poussière, souffles) ne sont plus pris pour
+    du texte.
+
+NOUVEAU DANS LA 1.1
+  - Beaucoup plus fluide : l'appli ne travaille plus quand rien ne bouge, et la découpe
+    des grandes planches se fait en arrière-plan (la fenêtre ne se fige plus).
+  - Le texte des planches (titres, noms d'animations, crédits, numéros) n'est plus pris
+    pour des sprites, même anti-aliasé, avec contour ou ombre.
+  - Une ligne de sprites = une animation : les lignes ne se mélangent plus, même dans
+    un grand cadre de couleur ou quand un sprite déborde sur la ligne d'à côté.
+  - Les frames collées (1 px d'écart) sont séparées, et l'alignement automatique ne
+    dérive plus au fil de la boucle.
+
+LANCER
+  Double-clique sur SpriteRush.exe (pas besoin d'installer).
+  Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur »
+  (l'appli n'est pas signée) : clique sur « Informations complémentaires »,
+  puis sur « Exécuter quand même ».
+  Garde le dossier entier : SpriteRush.exe a besoin des fichiers à côté de lui.
+  Astuce : clic droit sur SpriteRush.exe > « Envoyer vers » > « Bureau (créer un raccourci) ».
+
+EN 3 ÉTAPES
+  1. Découper : glisse une planche de sprites (PNG de préférence).
+     Le fond, le texte et les cadres sont retirés, les sprites sont rangés en
+     animations d'après leur espacement (une ligne peut en contenir plusieurs).
+     Corrige si besoin (C = couper à cette image, J = recoller à la précédente,
+     Fusionner, Supprimer, Nouvelle anim), puis « Ajouter à la bibliothèque ».
+  2. Animer : règle la vitesse, recale une frame en la glissant (pelure d'oignon),
+     corrige un sprite (miroir, tête en bas, rotation, étirer, contour),
+     exporte en GIF ou « Pour un jeu » (bande PNG + JSON).
+  3. Scène : ajoute un fond, glisse tes persos, sélectionne-en un et utilise les
+     mouvements assistés : Combo auto (un échange complet en un clic), Dash éclair,
+     Coup sur..., Saut, Projeter, Téléportation, Zoom dramatique, Caméra qui suit.
+     Ajoute des effets (impact, slash, poussière, tremblement, lignes de vitesse,
+     texte...) et tes propres sons, puis « Exporter » (MP4 1080p ou vertical
+     TikTok, GIF, images PNG).
+
+  Pour voir ce que ça donne : menu Projet > « Ouvrir le projet d'exemple », puis Espace.
+
+MODE CLAUDE (Claude utilise l'appli sans contrôler ton PC)
+  Roue dentée (Paramètres) > « Activer le Mode Claude » > « Copier le message pour Claude »,
+  puis colle ce message dans ta conversation avec Claude.
+  Claude envoie alors des commandes à SpriteRush (découper, animer, ajouter des effets,
+  exporter) par une adresse locale protégée par un jeton secret. Il ne voit ni ne
+  contrôle ta souris, ton clavier ou ton écran, et seules les applis de ce PC peuvent
+  s'y connecter. Tu vois tout se faire en direct dans la fenêtre.
+  Raccourci : « SpriteRush - Mode Claude.bat » ouvre l'appli avec le mode déjà actif.
+  Documentation technique (pour Claude) : CLAUDE-API.md
+
+RACCOURCIS
+  Espace          lecture / pause
+  , et .          image précédente / suivante (Maj = 10 images)
+  Flèches         déplacer le perso ou la frame (Maj = 10 px)
+  F / K           miroir / poser une clé
+  Suppr           supprimer la sélection
+  Ctrl+Z, Ctrl+Y  annuler / rétablir
+  Ctrl+S          enregistrer      Ctrl+E  exporter
+  1, 2, 3         changer d'étape
+  C / J           (découpe) couper l'animation à cette image / la recoller à la précédente
+
+FICHIERS
+  Projets : fichiers .srush (tout est dedans, images et sons compris).
+  Exports : Documents\SpriteRush par défaut.
+  Réglages et sauvegarde de secours : %APPDATA%\SpriteRush

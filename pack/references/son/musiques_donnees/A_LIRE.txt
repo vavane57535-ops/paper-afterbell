@@ -1,0 +1,10 @@
+Musiques données par l'utilisateur pendant la conversation :
+
+- jeu_music_inconnue.mp3 (3:40) et jeu_Hide_and_Seek_Rage_Mode_x_FINAL_ZONE.mp3 (3:25) :
+  données pour les moments clés de son jeu « Signal Perdu ». Utilisables dans le film SI l'utilisateur est d'accord.
+
+Retirées du pack (pour qu'il soit moins lourd) : les trois musiques de son jeu Paper Afterbell. Elles ne doivent de
+toute façon PAS aller dans le film : il a demandé « pas de Simon ou quoi que ce soit ».
+
+La musique du film Evan & Erzo vs Metallix (3:32) est un dossier au-dessus :
+musique_evan_erzo_vs_metallix_3m32_Hide_and_Seek_x_Shock_The_World.mp3 (la même que celle de l'animation d'octobre).

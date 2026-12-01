@@ -1,0 +1,3 @@
+All fonts here are under the SIL Open Font License 1.1 (free for any use, including videos):
+Montserrat (Julieta Ulanovsky), Share Tech Mono (Carrois), VT323 (Peter Hull), Bangers (Vernon Adams),
+Anton (Vernon Adams), Noto Sans (Google), Rubik (Hubert & Fischer). Sources: github.com/google/fonts, github.com/JulietaUla/Montserrat
