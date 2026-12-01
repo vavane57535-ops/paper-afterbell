@@ -180,7 +180,10 @@ def build():
         hx = Att.x + Att.face * (lr - 1.0); hy = Att.y + lh
         n = S.contact_px(Att, an['frames'][m['contact']], an['faces'], Att.air, Vic)
         if n == 0:
-            msg = f'[garde-fou contact] image {D.f}: {Att.char}.{mv} ne touche pas {Vic.char}'
+            fv = Vic.sh.frame(Vic.gk, Vic.faces, Vic.air)
+            msg = (f'[garde-fou contact] image {D.f}: {Att.char}.{mv} ne touche pas {Vic.char} '
+                   f'(att x={Att.x:.1f} y={Att.y:.1f} face={Att.face} lead=({lr:.1f},{lh:.1f}) ; vic x={Vic.x:.1f} y={Vic.y:.1f} gk={Vic.gk} '
+                   f'w={fv.w * Vic.sh.scale:.1f} ax={fv.ax * Vic.sh.scale:.1f})')
             print('  ' + msg); TL['avertissements'].append(msg)
         if ang is None: ang = 0 if Att.face > 0 else 180
         S.impact(Att, Vic, hx, hy, power, scheme, ang=ang, quiet=quiet)
@@ -280,7 +283,7 @@ def build():
         cur_plan[0] = n
         TL['plans'].append(dict(plan=n, debut=p[1], fin=p[2], debut_s=round(p[1] / FPS, 3), fin_s=round(p[2] / FPS, 3),
                                 duree_s=round((p[2] - p[1]) / FPS, 3), valeur=p[3], decor=p[4], camera=p[5]))
-        cam.offx = cam.offy = 0.0
+        cam.offx = cam.offy = 0.0; cam.roll = 0.0
         D.post.pop('hud', None)
 
     def smoke_column(x, y, dur, every=7, kind='smoke_m', scale=0.7, vy=0.35):
@@ -308,7 +311,9 @@ def build():
         smoke_column(X_MET, 2, 600, every=8, scale=0.8)
         smoke_column(X_LUNA, 2, 600, every=11, kind='smoke_m', scale=0.5, vy=0.3)
         D.fx('motes', 230, 'over', kind='ember', n=26, wind=(1.5, -0.6), alpha=0.9, fadein=1, fadeout=30)
-        sfx('ambiance/vent/vent_parc_01', 0.55, dur=25.0, fi=0.4, fo=1.0)
+        sfx('ambiance/vent/vent_parc_01', 0.55, dur=25.0, fi=0.4, fo=1.5)
+        sfx('ambiance/vent/vent_foret_01', 0.5, f=690, dur=25.0, fi=1.5, fo=1.5)
+        sfx('ambiance/vent/vent_parc_01', 0.5, f=1420, start=3.0, dur=8.0, fi=1.5, fo=0.3)
         sfx('puissance/feu/crepitement_02', 0.35, dur=7.0, fi=0.3, fo=2.0)
         sfx('combat/metal/metal_cliquetis_01', 0.22, f=24, at=M)
         sfx('combat/metal/metal_cliquetis_03', 0.18, f=61, at=M)
@@ -439,9 +444,9 @@ def build():
         F8 = int(round(tf(18.701)))                                     # 393 : temps 51 du morceau
         # Erzo réarme (arme_le_poing) en avançant : le revers le cueille
         yield from D.until(frame=F8 - 8)
+        K.pose('arme_le_poing')
         xe8 = contact_x(M, K, 'revers_de_main_de_face')                  # où Metallix devrait être…
         need = K.x + (M.x - xe8)                                         # … donc où Erzo doit être (Metallix ne bouge pas)
-        K.pose('arme_le_poing')
         D.go(D.move(K, x=need, dur=6, e='out'))
         yield from D.until(frame=F8 - 3)
         M.play('revers_de_main_de_face', fps=10, loop='once')
@@ -460,8 +465,9 @@ def build():
         F9c = int(round(tf(20.171)))                                     # 437 : temps 55 du morceau = choc contre le pilier
         K.face = 1
         frames_at(K, 'projete_roule_sonne', [(D.f, 0), (D.f + 4, 1), (F9c - 13, 2), (F9c - 10, 3), (F9c - 7, 4), (F9c - 4, 5), (F9c - 1, 6), (F9c + 8, 7)], air=True)
-        xl = X_PIL + 46
-        path(K, [(D.f, x0, 4), (D.f + 22, -150, 46), (F9c - 14, xl, 12), (F9c - 8, xl - 14, 2), (F9c, X_PIL + 13, 3)], e='lin')
+        f0 = D.f
+        path(K, [(f0, x0, 4), (f0 + 12, -60, 40), (f0 + 24, -190, 52), (F9c - 11, -260, 40), (F9c - 7, -300, 14),
+                 (F9c - 4, -318, 2), (F9c, X_PIL + 13, 3)], e='lin')
         sfx('combat/whoosh/whoosh_lourd_05', 0.6, f=D.f + 2, at=K)
         yield 2
         cam.to(6, 'in3', cx=K.x - 70)                                    # panoramique fouetté (6 images)
@@ -522,6 +528,7 @@ def build():
         yield from plan(12)
         E.face = 1; E.play('court', fps=16, loop='loop')
         K.pose('sonne_etoiles')
+        M.pose('idle'); M.face = -1
         cam.cut(cx=E.x + 40, cy=cam.cyg(3.1) + 8, z=3.1, hc=36)
         xk1 = contact_x(E, M, 'coup_de_pied_haut', y=0.0)
         path(E, [(D.f, E.x, 0), (D.f + 6, E.x + 18, 0), (P0[13] + 4, xk1 - 8, 0)], e='in')
@@ -545,9 +552,10 @@ def build():
         cam.to(78, 'io', cx=mid + 10, z=10.6, roll=-1.8)
         D.fx('lines_d', 6, 'screen', ang=180, n=24, speed=380, len=600, alpha=0.3, fadeout=5)
         S.dusty(E, 5, every=2, k='skid', back=-2)
-        F13 = [int(round(tf(t))) for t in (26.953, 27.684, 28.415)]     # 641, 663, 685 : accents « et » des temps 74, 76, 78
+        F13 = [int(round(tf(t))) for t in (26.953, 27.684, 28.415)]     # 640, 662, 684 : accents « et » des temps 74, 76, 78
         # coup 1 : coup_de_pied_haut au torse (contact = image 2 du catalogue)
         yield from D.until(frame=F13[0] - 5)
+        xk1 = contact_x(E, M, 'coup_de_pied_haut', y=0.0)
         E.play('coup_de_pied_haut', fps=12, loop='once')
         D.go(D.move(E, x=xk1, dur=5, e='out'))
         yield from D.until(frame=F13[0])
@@ -665,9 +673,7 @@ def build():
         frames_at(E, 'homing_attack', [(D.f, 4), (D.f + 2, 5), (D.f + 5, 6), (D.f + 7, 7)], air=True)
         path(E, [(D.f, E.x, 1.0), (D.f + 3, TOUR_MX + 30, 6), (D.f + 8, TOUR_MX + 6, 34), (F15[1] - 6, TOUR_MX - 34, 40)], e='lin')
         yield from D.until(frame=F15[1] - 6)
-        M_x2 = M.x + 22 - (D.f - (F15[0] + 3)) * 0                       # Metallix finit sa glissade pendant la plongée
-        xh2 = contact_x(E, M, 'homing_attack', y=0.0)
-        xh2 += 22 * (1 - ease(min(1.0, (F15[1] - F15[0] - 3) / 12.0), 'out3')) * 0
+        xh2 = contact_x(E, M, 'homing_attack', y=0.0)                    # Metallix a fini de glisser
         E.y = 40
         E.play('homing_attack', fps=16, loop='once', air=True)
         path(E, [(D.f, E.x, 40), (F15[1], xh2 + 3, 1.0)], e='in')
@@ -750,7 +756,7 @@ def build():
         # -------------------------------------------------------------- 19. écran partagé en diagonale qui se brise
         yield from plan(19)
         show(E, M)
-        E.warp(-1500, 0); E.face = 1; E.play('sprint', fps=24, loop='loop'); E.air = False
+        E.warp(200, 0); E.face = 1; E.play('sprint', fps=24, loop='loop'); E.air = False   # zones du monde disjointes
         E.trail_n = 3; E.trail_sil = (255, 150, 40); E.trail_alpha = 0.5
         M.face = -1; M.play('fonce_en_vol', fps=10, loop='once', air=True); M.x = M.x - 4; M.y = 12; M.shadow = True
         Lc = D.panel(cx=E.x, z=7.0); Rc = D.panel(cx=M.x, z=7.0)
@@ -788,17 +794,19 @@ def build():
         M.warp(150, 4); M.face = -1; M.play('fonce_en_vol', fps=10, loop='once', air=True); M.t = 1.0; M._set(); M.shadow = True
         xe20 = -46.0
         path(E, [(D.f, -150, 0), (F20[0] - 3, xe20, 0)], e='out')
+        EA.x = xe20; EA.y = 0; EA.face = 1; EA.pose('touche_au_ventre')       # (invisible) pour calculer le contact du genou
+        M.pose('coup_de_genou'); M.air = True
+        xm = contact_x(M, EA, 'coup_de_genou', y=2.0)
+        M.play('fonce_en_vol', fps=10, loop='once', air=True); M.t = 1.0; M._set(); M.y = 4.0
+        path(M, [(D.f, 150, 4.0), (F20[0], xm, 2.0)], e='in')
         cam.cut(cx=-10, cy=cam.cyg(8.6) + 8, z=8.6, hc=30)
         cam.follow(E, M, zmin=7.6, zmax=9.4, sp=0.3, padx=36)
         handheld(P0[21] - D.f, amp=1.3, roll=0.8)
         S.thrusters(M, 16, power=1.3)
         sfx('tech/propulseurs/jet_air_comprime_03', 0.6, at=M, dur=0.6, fo=0.2)
         # coup 1 : coup de genou (image unique = contact), en arrivant
-        yield from D.until(frame=F20[0] - 6)
-        E.pose('sprint', k=0)
-        M.pose('coup_de_genou'); M.air = True; M.y = 2.0
-        xm = contact_x(M, E, 'coup_de_genou', y=2.0)
-        path(M, [(D.f, M.x, 4.0), (F20[0], xm, 2.0)], e='out')
+        yield from D.until(frame=F20[0] - 4)
+        M.pose('coup_de_genou'); M.air = True
         sfx('combat/whoosh/whoosh_lourd_02', 0.6, f=F20[0], at=M)
         yield from D.until(frame=F20[0])
         M.x = xm; M.y = 2.0
@@ -854,7 +862,7 @@ def build():
         D.fx('trail', 14, 'under', attach=E, off=(0, E.mid), len=8, w=7, scheme='red', alpha=0.5)
         sfx('combat/whoosh/whoosh_lourd_01', 0.6, at=E)
         yield 13
-        E.play('assis_etourdi', fps=6, loop='once', air=False); E.y = 0
+        frames_at(E, 'assis_etourdi', [(D.f, 0), (D.f + 6, 1)], air=False); E.y = 0      # r15_18 puis r15_19 tenue
         D.go(D.move(E, dx=-22, dur=10, e='out3'))
         S.dusty(E, 10, every=2, k='skid', back=-2)
         decal('cour', 'sillon', E.x, 0, -26)
@@ -953,24 +961,29 @@ def build():
         M.pose('face_vol_tete_basse'); M.air = True; M.y = 2
         S.eyes(M, 1.0, dur=4, streak=1.0)
         S.thrusters(M, F_NOIR - D.f + 2, power=1.6)
-        ex, ey = M.sh.eye_points(M.gk, M.faces, M.air)[0]
-        cam.to(F_NOIR - D.f, 'in3', cx=M.x, cy=M.y + 30, z=11.0)
-        D.go(D.move(M, y=10.0, dur=F_NOIR - D.f, e='in'))
+        eh = sum(p[1] for p in M.sh.eye_points(M.gk, M.faces, M.air)) / 2.0
         D.fx('lines_r', F_NOIR - D.f, 'screen', sx=W / 2, sy=H * 0.42, n=60, inner=0.35, alpha=0.6, fadein=6)
         sfx('tech/propulseurs/reacteur_decollage_01', 0.9, start=0.6, dur=0.9, fi=0.05, fo=0.1, align=False)
         sfx('combat/whoosh/whoosh_lourd_05', 0.8, f=F_NOIR - 2)
-        yield 8
-        L.visible = False                                                 # hors champ (la caméra s'est resserrée)
-        A.visible = False
-        k0 = D.f
+        cam.free(); cam.tw.clear()
+        c0 = (cam.cx, cam.cy, cam.z); f0 = D.f
 
-        def grow():
-            n = F_NOIR - k0
+        def dash():
+            # il fonce vers la caméra : la caméra se resserre sur ses yeux pendant que le sprite grandit (perspective) ;
+            # Luna (même famille de planche) sort du cadre avant que l'échelle de Metallix ne change
+            n = F_NOIR - f0
             for i in range(1, n + 1):
-                s = 1.0 + 3.4 * ease(i / n, 'in3')
+                u = i / n
+                M.y = 2 + 8 * ease(u, 'in')
+                if i == 8: L.visible = False; A.visible = False
+                s = 1.0 + 3.4 * ease(max(0.0, (i - 8) / (n - 8)), 'in3') if i >= 8 else 1.0
                 M.sx = M.sy = s
+                k = ease(u, 'in3')
+                cam.cx = c0[0] + (M.x - c0[0]) * k
+                cam.z = c0[2] + (11.0 - c0[2]) * k
+                cam.cy = c0[1] + (M.y + eh * s - 1.5 - c0[1]) * k
                 yield 1
-        now(grow(), 'fx')
+        now(dash(), 'fx')
 
         # -------------------------------------------------------------- 26. carton (coupe au noir sur l'accent)
         yield from plan(26)
