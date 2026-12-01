@@ -270,6 +270,7 @@ défaut), `'screen'` (plein écran, avant étalonnage), `'top'` (tout devant, av
 | `lines_r` | lignes de vitesse radiales | `x, y` ou `sx, sy`, `n, inner, alpha, color, thick, hold, add, fadein, fadeout` |
 | `lines_d` | lignes de vitesse directionnelles | `ang, n, speed, len, thick, alpha, color, add, fadein, fadeout` |
 | `flash` | flash plein écran | `color, alpha, curve` (`out`/`in`/`hold`), `pow, add` |
+| `shade` | dégradé plein écran SANS bord (pas une boîte) qui assombrit ou éclaircit une bande de l'image (sous un sous-titre peu lisible sur son fond) | `y0, y1` (fractions de H : transparent à y0 -> `amt` à y1), `amt, color` (BGR), `fadein, fadeout` |
 | `jag` | éclat plat dentelé (images d'impact) | `x, y` ou `sx, sy`, `r, n, rin, color, alpha, ax, ay, rot` |
 | `rays` | rayons divins | `x, y` ou `sx, sy`, `n, len, color, alpha, spin, fadein, fadeout` |
 | `streak` | trait de vitesse entre deux points (dash, téléportation) | `x, y, x2, y2, w, scheme, alpha` |
@@ -352,6 +353,7 @@ yield from S.say('erzo', 'Même pas mal.')                # bloquant
 S.sub('darky', 'BORDEL SASAKI !!!', pos='cri')           # 1 ligne très grosse
 S.sub('hanane', 'Tout ça pour ça.', pos='haut', x=700)   # plan de groupe : en haut, décalé vers la zone vide
 S.sub('evan', '…Hein ?', delay=4, voice=1)               # sous-titre ET voix 4 images plus tard ; 2e fichier de voix
+S.sub('evan', 'Ok. À moi.', x=1420, maxw=900)            # bloc plus étroit posé à droite : le perso (même couleur) est au tiers gauche
 ```
 
 | Perso | Remplissage | Contour |
@@ -394,8 +396,8 @@ chaque image (x 2,3-26,7 %, y 9,6-23,3 %), jauge verticale, radar discret, **ré
 qui dérive puis file vers la cible avec un petit dépassement (ressort amorti), **cadre de visée** : petit cadre qui clignote
 2 images → rien 3 images → grand cadre rayé `#be0f00` bord `#fff9f0` qui « pop » de 50 à 100 % en 5 images en glissant de
 13 % vers le bord (côté fixé au verrouillage), avatar rouge dedans ; grappe de **losanges des rôles** en haut à droite
-(copiés = vifs) ; **fiche** façon messagerie (liseré couleur du rôle, avatar rond, NOM, pastille de rôle, ligne tapée en police
-pixel 58 px), placée une fois pour toutes à côté du cadre sans couvrir la cible ; zone de texte du bas (barre blanche, VT323
+(copiés = vifs) ; **fiche** façon messagerie (liseré couleur du rôle, avatar rond, NOM, pastille de rôle 44 px, ligne tapée en
+police pixel 64 px ; `edge='#ff1a10', edge_w=7, fond=(4, 0, 60)` : la fiche qui « claque » en rouge sur la cible), placée une fois pour toutes à côté du cadre sans couvrir la cible ; zone de texte du bas (barre blanche, VT323
 86 px = 4,5 % h, lettres espacées) ; textes réduits pour tenir dans la zone de sécurité.
 ```python
 roles = [('evan', ''), ('ink', ''), ('ashura', 'copie'), ('luna', 'copie'), ('erzo', 'cible'), …]
@@ -584,7 +586,7 @@ effets soustitres voix]` les construit sur de petites scènes et écrit les imag
 | Écran partagé en diagonale qui se brise | `D.panel`, `D.split_diag`, `D.split_set`, `D.split_break` | `E_ecran_partage_bris.jpg`, `E_ecran_partage.png`, `E_bris_vitre.png` |
 | Viseur bleu de la homing attack | `S.homing_lock(cible)`, effet `homing_lock` | `F_viseur_homing*.{jpg,png}` |
 | Lance d'énergie rouge et noire | `S.spear(a, ...)`, effet `spear` | `F_lance_energie.{jpg,png}` |
-| Flammes des propulseurs (images de la planche) | `S.thrusters(a, dur, power)`, effet `thruster`, `Sheet.thruster_points`, `sprites.THRUST` | `F_propulseurs*.{jpg,png}` |
+| Flammes des propulseurs (images de la planche) | `S.thrusters(a, dur, power)`, effet `thruster`, `Sheet.thruster_points`, `sprites.THRUST` ; suivent `a.sx/a.sy` (perso qui grandit en fonçant vers la caméra) | `F_propulseurs*.{jpg,png}` |
 | Sous-titres « Nom: texte » (recette de `analysis/ref_serveur.md`) | `S.sub(qui, texte, pos='bas' / 'haut' / 'cri', x=, delay=, voice=)`, `ui.subtitle`, `ui.SUB`, `ui.SUB_PRESETS`, `ui.SUB_STYLE`, `ui.subtitle_layout` | `G_sous_titres.jpg`, `G_sous_titre_*.png` |
 | Petites voix calées sur le sous-titre | `S.sub(..., delay=, voice=)`, `S.blip(..., pick=)`, `moves.voice_files`, `moves.voice_onset` | `voix_mix.wav` + mesure affichée |
 
@@ -681,7 +683,8 @@ de.feuilles(D, 60, x, 20, 0, n=14, souffle=2.5, vent=0.6, chute=0.25)      # sou
 - Vue `facade` : `premier_plan(D, n, 'facade')` **redessine le mur et l'appui devant le perso** : le perso est alors DANS la
   classe, encadré par la fenêtre (sans cet effet, il est dehors, devant le mur).
 - `feuilles` : feuilles de cahier qui tournoient en vraie rotation 3D (raccourci, ombre selon l'angle), flou de profondeur,
-  disparition douce à la fin ; `etendue=(x, y, d)` = dispersion de départ, `taille=`, `delay=`.
+  disparition douce à la fin ; `etendue=(x, y, d)` = dispersion de départ, `taille=`, `delay=` ; `sol=h` : elles se posent à la
+  hauteur h (ex. sur la tête d'un perso assis) et n'en bougent plus, couchées face caméra.
 
 ### Cache, vitesse
 

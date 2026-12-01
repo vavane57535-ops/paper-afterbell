@@ -407,6 +407,29 @@ def flash(dst, cam, age, dur, seed, p):
         cv2.addWeighted(dst, 1 - a, np.full_like(dst, col.astype(np.uint8)), a, 0, dst=dst)
 
 
+@fx('shade')
+def shade(dst, cam, age, dur, seed, p):
+    """dégradé sombre plein écran (sans bord : ce n'est pas une boîte) qui assombrit une bande de l'image, pour qu'un texte clair
+    reste lisible sur un fond clair. p: y0, y1 (fractions de H : de transparent à y0 jusqu'à amt à y1), amt (0..1),
+    color (BGR, défaut violet très sombre), fadein, fadeout (images)"""
+    amt = p.get('amt', 0.45)
+    if 'fadein' in p: amt *= min(1.0, (age + 1) / max(1, p['fadein']))
+    if 'fadeout' in p and age >= dur - p['fadeout']: amt *= max(0.0, (dur - age) / max(1, p['fadeout']))
+    if amt <= 0.004: return
+    y0, y1 = int(H * p.get('y0', 0.62)), int(H * p.get('y1', 1.0))
+    a, b = min(y0, y1), max(y0, y1)
+    if b - a < 2: return
+    u = np.linspace(0.0, 1.0, b - a, dtype=np.float32)
+    if y1 < y0: u = u[::-1]
+    w = (u * u * (3 - 2 * u)) * amt                                   # smoothstep : aucun bord visible
+    col = np.array(p.get('color', (16, 4, 10)), np.float32)
+    band = dst[a:b].astype(np.float32)
+    band = band * (1 - w[:, None, None]) + col[None, None, :] * w[:, None, None]
+    if b < H and y1 > y0:                                             # sous la bande : assombri au maximum
+        dst[b:] = (dst[b:].astype(np.float32) * (1 - amt) + col * amt).astype(np.uint8)
+    dst[a:b] = np.clip(band, 0, 255).astype(np.uint8)
+
+
 @fx('jag')
 def jag(dst, cam, age, dur, seed, p):
     """flat jagged burst (impact frames). p: x,y (world) or sx,sy; r (screen px), n, color, rin, ax, ay"""

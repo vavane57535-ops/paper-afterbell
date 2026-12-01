@@ -185,6 +185,7 @@ def subtitle(dst, f, p):
     son centre vertical (pos 'bas' y=905 / 'haut' y=150 / 'cri'), jamais rogné (largeur ≤ 1680 px contour compris, bas du bloc
     au-dessus des bandes noires). Apparition sèche à t=0 (la petite voix part à cette image), disparition sèche.
     p: who, text, t, dur, pos, size (taille de police imposée), cap (hauteur des majuscules, fraction de H), x (centre),
+       maxw (largeur maximale du bloc, px : bloc plus étroit posé d'un côté, à l'écart du perso qui parle),
        name (remplace le nom ; '' = pas de nom), fill, stroke_fill, shadow, fade_out"""
     who = p['who']
     name, fill, stroke_col = SUB.get(who, (who.capitalize(), '#ffffff', '#000000'))
@@ -198,7 +199,7 @@ def subtitle(dst, f, p):
     if al <= 0.01: return
     fname = p.get('font', SUB_STYLE['font'])
     pos = p.get('pos', 'bas')
-    lines, size, stroke, pitch, yc = subtitle_layout(txt, pos, p.get('size'), p.get('cap'), fname)
+    lines, size, stroke, pitch, yc = subtitle_layout(txt, pos, p.get('size'), p.get('cap'), fname, p.get('maxw'))
     capp = size * cap_ratio(fname)
     n = len(lines)
     base0 = yc - (capp + (n - 1) * pitch) / 2 + capp              # ancrage par le CENTRE du bloc, comme lui
@@ -768,7 +769,7 @@ def card_size(c):
     name = c.get('name') or SUB.get(who, (str(who),))[0].upper()
     role = c.get('role') or role_of(who)
     threat = c.get('threat', '')
-    nsz, psz, tsz = int(60 * s), int(30 * s), int(58 * s)
+    nsz, psz, tsz = int(60 * s), int(44 * s), int(64 * s)
     w_txt = max(text_w(name, 'mont', nsz), text_w(ROLES.get(role, ('x',))[0].upper(), 'montbold', psz) + psz * 3, text_w(threat, 'vt', tsz) + 3 * len(threat))
     return 22 * s * 3 + int(108 * s) + w_txt + 10 * s, 22 * s * 2 + nsz * 1.05 + psz * 1.55 + 10 * s + tsz * 1.0
 
@@ -818,7 +819,8 @@ def target_box(tx, ty, L):
 
 def _card(dst, f, c, a, near=None):
     """FICHE façon messagerie : liseré de couleur du rôle, avatar rond, NOM, pastille de rôle, ligne de menace tapée.
-    c: who, name, role, threat, t, x, y (coin haut gauche ; sinon à côté du cadre `near`), scale, glitch"""
+    c: who, name, role, threat, t, x, y (coin haut gauche ; sinon à côté du cadre `near`), scale, glitch, edge (couleur du liseré),
+       edge_w (épaisseur), fond (BGR du fond)"""
     t = c['t']
     if t < 0: return
     s = sfull = c.get('scale', 1.0)
@@ -831,7 +833,7 @@ def _card(dst, f, c, a, near=None):
     shown = threat[:max(0, int((t - 3) * c.get('cps', 2.0)))] if t > 3 else ''
 
     def dims(s):
-        nsz, psz, tsz = int(60 * s), int(30 * s), int(58 * s)
+        nsz, psz, tsz = int(60 * s), int(44 * s), int(64 * s)
         w_txt = max(text_w(name, 'mont', nsz), text_w(ROLES.get(role, ('x',))[0].upper(), 'montbold', psz) + psz * 3, text_w(threat, 'vt', tsz) + 3 * len(threat))
         return 22 * s * 3 + int(108 * s) + w_txt + 10 * s, 22 * s * 2 + nsz * 1.05 + psz * 1.55 + 10 * s + tsz * 1.0
     w, h = dims(s)                                 # placement calculé à la taille finale (pas de saut pendant le « pop »)
@@ -850,10 +852,12 @@ def _card(dst, f, c, a, near=None):
         w, h = dims(s)
         x0, y0 = cx_ - w / 2, cy_ - h / 2
     pad = 22 * s; av = int(108 * s)
-    nsz = int(60 * s); psz = int(30 * s); tsz = int(58 * s)
+    nsz = int(60 * s); psz = int(44 * s); tsz = int(64 * s)
     x1, y1 = x0 + w, y0 + h
-    fill_poly(dst, rrect(x0, y0, x1, y1, 16 * s), (6, 0, 20), 0.90 * al)
-    line_mask_draw(dst, [np.vstack([rrect(x0, y0, x1, y1, 16 * s), rrect(x0, y0, x1, y1, 16 * s)[:1]])], hexc(SC['white']), width=3, alpha=0.85 * al, additive=False)
+    fill_poly(dst, rrect(x0, y0, x1, y1, 16 * s), tuple(c.get('fond', (6, 0, 20))), 0.90 * al)
+    edge = c.get('edge')                           # liseré imposé (ex. '#ff1a10' : la fiche qui « claque » en rouge sur la cible)
+    line_mask_draw(dst, [np.vstack([rrect(x0, y0, x1, y1, 16 * s), rrect(x0, y0, x1, y1, 16 * s)[:1]])], hexc(edge or SC['white']),
+                   width=c.get('edge_w', 3), alpha=0.85 * al if edge is None else al, additive=False)
     rcol = ROLES.get(role, ('', '#99aab5'))[1]
     fill_poly(dst, rrect(x0 + 3, y0 + 10 * s, x0 + 3 + 9 * s, y1 - 10 * s, 4 * s), hexc(rcol), al)
     ax, ay = x0 + pad + 8 * s, y0 + pad
@@ -933,7 +937,7 @@ def _copy(dst, f, c, a):
     if who and k > 0.7:
         d = int(bh * 0.72)
         over_pm(dst, avatar_pm(who, d, SC['frame'], 'red'), int(cx - d / 2), int(cy - d / 2), a)
-    if k >= 1.0: _pill_centered(dst, cx, y0 + bh + 16, role, 30, a)
+    if k >= 1.0: _pill_centered(dst, cx, y0 + bh + 16, role, 44, a)
     tx = x0 + bw + gap
     prog = min(1.0, max(0.0, (t - 2) / float(nf)))
     by = y0 + tsz * 2.35
@@ -979,7 +983,7 @@ def _roles(dst, f, roles, label, a):
             i += 1
     if label:
         y = cy0 + len(rows) * gy + 2 * d + 8
-        sz = fit_size(label, 'vt', 50, W * 0.17, 0, 30)
+        sz = fit_size(label, 'vt', 74, W * 0.2, 0, 44)            # >= 4 % de la hauteur (téléphone)
         put_text(dst, label, W * 0.95, y, 'vt', sz, SC['text'], anchor='r', alpha=a, spacing=3)
 
 

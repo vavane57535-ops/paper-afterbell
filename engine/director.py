@@ -598,8 +598,9 @@ class Director:
                         e['_ang'] = ang
                     ang_img = ang if at.face > 0 else 180.0 - ang
                     pts = at.sh.thruster_points(at.gk, at.faces, at.air, ang_img)
-                    p['pts'] = [(at.x + at.face * dx, at.y + dy) for (dx, dy) in pts]
-                    p['ang'] = ang; p['k'] = at.sh.scale
+                    # le sprite est agrandi autour de son ancre (sx, sy) : les tuyères et la taille des flammes suivent
+                    p['pts'] = [(at.x + at.face * dx * at.sx, at.y + dy * at.sy) for (dx, dy) in pts]
+                    p['ang'] = ang; p['k'] = at.sh.scale * math.sqrt(abs(at.sx * at.sy))
                 elif e['off'] in ('core', 'eyes'):
                     cx_, cy_ = at.sh.core_point(at.gk, at.faces, at.air)
                     p['x'] = at.x + at.face * cx_; p['y'] = at.y + cy_

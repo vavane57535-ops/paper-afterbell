@@ -2420,12 +2420,14 @@ def fx_premier_plan(dst, cam, age, dur, seed, p):
 
 
 def feuilles(D, dur, x, y=20.0, d=0.0, n=14, souffle=2.5, vent=0.6, chute=0.25, etendue=(40.0, 25.0, 60.0), lumiere='crepuscule',
-             vue='cour', taille=1.0, layer='over', delay=0):
+             vue='cour', taille=1.0, layer='over', delay=0, sol=None):
     """feuilles de cahier qui volent et retombent en tournoyant (vraie rotation 3D, flou de profondeur).
     x, y, d : point de départ (monde) ; souffle : vitesse d'éjection (px monde / image) ; vent : dérive en x ; chute : vitesse de
-    chute ; etendue : dispersion de départ (x, y, profondeur). Ex. souffle d'un impact, des propulseurs, d'une course."""
+    chute ; etendue : dispersion de départ (x, y, profondeur). Ex. souffle d'un impact, des propulseurs, d'une course.
+    sol : hauteur où les feuilles se posent et restent immobiles (ex. la tête d'un perso assis) ; défaut : le sol."""
+    kw = {} if sol is None else dict(sol=float(sol))
     return D.fx('ecole_feuilles', dur, layer, delay=delay, x=float(x), y=float(y), d=float(d), n=int(n), souffle=float(souffle),
-                vent=float(vent), chute=float(chute), etendue=tuple(float(v) for v in etendue), lum=lumiere, vue=vue, taille=float(taille))
+                vent=float(vent), chute=float(chute), etendue=tuple(float(v) for v in etendue), lum=lumiere, vue=vue, taille=float(taille), **kw)
 
 
 def _rot3(ax, ay, az):
@@ -2453,13 +2455,27 @@ def fx_feuilles(dst, cam, age, dur, seed, p):
         sp = p['souffle'] * (0.4 + 0.8 * r.random())
         vx, vy, vd = math.cos(a) * sp, abs(math.sin(a)) * sp * 1.1 + 0.6, (r.random() - 0.5) * sp * 0.8
         T = 10.0 + 8 * r.random()
-        tau = T * (1 - math.exp(-t / T))
         fl = 2.0 + 3.0 * r.random(); w_ = 0.10 + 0.08 * r.random(); ph = r.random() * 6.28
-        x = x0 + vx * tau + p['vent'] * t + math.sin(w_ * t + ph) * fl
-        y = y0 + vy * tau - p['chute'] * t * (0.7 + 0.6 * r.random()) - abs(math.cos(w_ * t * 0.5 + ph)) * fl * 0.4
-        dd = d0 + vd * tau
+        kc = 0.7 + 0.6 * r.random()
+        ra = [r.random() for _ in range(6)]
+
+        def at_t(t):
+            tau = T * (1 - math.exp(-t / T))
+            return (x0 + vx * tau + p['vent'] * t + math.sin(w_ * t + ph) * fl,
+                    y0 + vy * tau - p['chute'] * t * kc - abs(math.cos(w_ * t * 0.5 + ph)) * fl * 0.4, d0 + vd * tau)
+        tt = t
+        sol = p.get('sol')                    # sol=(hauteur) : la feuille se pose à cette hauteur (sur une tête) et n'en bouge plus
+        if sol is not None:
+            for k_ in range(int(t) + 1):
+                if at_t(float(k_))[1] <= sol: tt = float(k_); break
+        x, y, dd = at_t(tt)
         if y < 0.4: y = 0.4
-        ang = (r.random() * 6.28 + (0.05 + 0.10 * r.random()) * t, r.random() * 6.28 + (0.04 + 0.12 * r.random()) * t, r.random() * 6.28 + 0.05 * t * (r.random() - 0.5))
+        if sol is not None and y < sol: y = sol
+        ang = (ra[0] * 6.28 + (0.05 + 0.10 * ra[1]) * tt, ra[2] * 6.28 + (0.04 + 0.12 * ra[3]) * tt, ra[4] * 6.28 + 0.05 * tt * (ra[5] - 0.5))
+        if sol is not None and tt < t:          # posée : elle se couche face à nous en 4 images (sinon on la voit par la tranche)
+            ka = min(1.0, (t - tt) / 4.0)
+            pa = p.get('sol_ang', (0.55, 0.2, 0.35 + 0.3 * (ra[5] - 0.5)))
+            ang = tuple(a0 + (a1 - a0) * ka for a0, a1 in zip((math.atan2(math.sin(v), math.cos(v)) for v in ang), pa))
         items.append((dd, x, y, ang, p.get('taille', 1.0) * (0.8 + 0.4 * r.random())))
     for (dd, x, y, ang, sz) in sorted(items, key=lambda it: -it[0]):
         if P.D + dd < 0.15 * P.D: continue

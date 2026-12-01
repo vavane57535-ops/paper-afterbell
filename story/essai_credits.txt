@@ -1,0 +1,315 @@
+LE GRAND RAID — scène d'essai « Frappez-moi » — crédits
+
+MUSIQUE
+  « Space Boss Battle Theme (Orbital Colossus) » — Matthew Pablo (www.matthewpablo.com)
+    Licence : CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+    Page : https://opengameart.org/content/space-boss-battle-theme
+    Passage utilisé : 5.604 s -> 60.604 s du morceau (fichier original non modifié dans le dépôt ;
+    dans le film : filtre grave en ouverture, volume automatisé, baissé sous les répliques).
+
+PETITES VOIX (enregistrements des vidéos du serveur, pack de l'utilisateur)
+  pack/references/son/petites_voix/darky_1.wav
+  pack/references/son/petites_voix/erzo_1.wav
+  pack/references/son/petites_voix/evan_1.wav
+  pack/references/son/petites_voix/evan_2.wav
+  pack/references/son/petites_voix/raven_1.wav
+
+BRUITAGES ET VOIX DE METALLIX (vrais enregistrements libres de droits, d'après les catalog.json de assets/sfx)
+  ambiance/papier/feuilles_qui_volent_01.wav
+    auteur : OwlishMedia — pack : OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »
+    licence : CC0 1.0 (domaine public) — source : https://opengameart.org/content/sound-effects-pack
+  ambiance/papier/feuilles_qui_volent_02.wav
+    auteur : OwlishMedia — pack : OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »
+    licence : CC0 1.0 (domaine public) — source : https://opengameart.org/content/sound-effects-pack
+  ambiance/papier/page_tournee_02.wav
+    auteur : OwlishMedia — pack : OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »
+    licence : CC0 1.0 (domaine public) — source : https://opengameart.org/content/sound-effects-pack
+  ambiance/papier/papier_froisse_01.wav
+    auteur : OwlishMedia — pack : OpenGameArt : « Sound Effects Pack (dossiers Paper, Technology, Ambience : enregistrements) »
+    licence : CC0 1.0 (domaine public) — source : https://opengameart.org/content/sound-effects-pack
+  ambiance/vent/vent_foret_01.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Wind in the Trees » (#0904)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/forest-wind-in-the-trees-s0904.html
+  ambiance/vent/vent_parc_01.wav
+    auteur : Thimras — pack : OpenGameArt : « Park ambiences »
+    licence : CC0 1.0 (domaine public) — source : https://opengameart.org/content/park-ambiences
+  combat/chutes/chute_corps_sol_01.wav
+    auteur : dklon — pack : Super Foley Pack
+    licence : CC-BY 3.0 — source : https://opengameart.org/content/super-foley-pack
+  combat/chutes/chute_corps_sol_04.wav
+    auteur : dklon — pack : Super Foley Pack
+    licence : CC-BY 3.0 — source : https://opengameart.org/content/super-foley-pack
+  combat/chutes/glissade_pierre_05.wav
+    auteur : Jordan Irwin (AntumDeluge) — pack : Scrapes
+    licence : CC0 — source : https://opengameart.org/content/scrapes
+  combat/chutes/glissade_terre_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Dig With a Shovel » (#1305)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/dig-with-a-shovel-s1305.html
+  combat/chutes/glissade_terre_03.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Dig With a Shovel » (#1305)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/dig-with-a-shovel-s1305.html
+  combat/chutes/glissade_terre_04.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Dig With a Shovel » (#1305)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/dig-with-a-shovel-s1305.html
+  combat/chutes/glissade_terre_06.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Dig With a Shovel » (#1305)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/dig-with-a-shovel-s1305.html
+  combat/chutes/impact_mur_01.wav
+    auteur : rubberduck — pack : 100 CC0 metal and wood SFX
+    licence : CC0 — source : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+  combat/chutes/impact_mur_02.wav
+    auteur : rubberduck — pack : 100 CC0 metal and wood SFX
+    licence : CC0 — source : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+  combat/coups/claque_legere_02.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Spanking » (#1152)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/spanking-s1152.html
+  combat/coups/coup_leger_fouette_01.wav
+    auteur : qubodup (Iwan Gabovitch) — pack : 40 wet towel club/pound/hit/attack sounds
+    licence : CC0 — source : https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds
+  combat/coups/coup_leger_fouette_02.wav
+    auteur : qubodup (Iwan Gabovitch) — pack : 40 wet towel club/pound/hit/attack sounds
+    licence : CC0 — source : https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds
+  combat/coups/coup_lourd_cuir_02.wav
+    auteur : dklon — pack : Super Foley Pack
+    licence : CC-BY 3.0 — source : https://opengameart.org/content/super-foley-pack
+  combat/coups/coup_poing_lourd_02.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Punch #2 » (#0444)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/punches-s0444.html
+  combat/coups/coup_poing_lourd_04.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Punch #2 » (#0444)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/punches-s0444.html
+  combat/coups/coup_poing_lourd_06.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Punch #2 » (#0444)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/punches-s0444.html
+  combat/coups/coup_poing_lourd_07.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Punch #2 » (#0444)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/punches-s0444.html
+  combat/coups/coup_poing_tres_lourd_02.wav
+    auteur : qubodup (Iwan Gabovitch) — pack : Punch
+    licence : CC0 — source : https://opengameart.org/content/punch
+  combat/coups/coup_poing_tres_lourd_04.wav
+    auteur : qubodup (Iwan Gabovitch) — pack : Punch
+    licence : CC0 — source : https://opengameart.org/content/punch
+  combat/coups/coup_tres_lourd_kungfu_01.wav
+    auteur : CGEffex (enregistrement, freesound #98341), adapté par congusbongus — pack : Punch, slap, n' kick
+    licence : CC-BY 3.0 — source : https://opengameart.org/content/punch-slap-n-kick
+  combat/coups/coup_ventre_02.wav
+    auteur : dklon — pack : Super Foley Pack
+    licence : CC-BY 3.0 — source : https://opengameart.org/content/super-foley-pack
+  combat/metal/metal_clank_01.wav
+    auteur : Eric Matyas (www.soundimage.org) — pack : Soundimage.org – SFX Combat (Metal Clanks)
+    licence : Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org ») — source : https://soundimage.org/sfx-combat/
+  combat/metal/metal_clank_02.wav
+    auteur : Eric Matyas (www.soundimage.org) — pack : Soundimage.org – SFX Combat (Metal Clanks)
+    licence : Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org ») — source : https://soundimage.org/sfx-combat/
+  combat/metal/metal_clank_03.wav
+    auteur : Eric Matyas (www.soundimage.org) — pack : Soundimage.org – SFX Combat (Metal Clanks)
+    licence : Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org ») — source : https://soundimage.org/sfx-combat/
+  combat/metal/metal_clank_05.wav
+    auteur : Eric Matyas (www.soundimage.org) — pack : Soundimage.org – SFX Combat (Metal Clanks)
+    licence : Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org ») — source : https://soundimage.org/sfx-combat/
+  combat/metal/metal_cliquetis_01.wav
+    auteur : Ogrebane (artisticdude) — pack : Wood and Metal Sound Effects: Volume 2
+    licence : CC0 — source : https://opengameart.org/content/wood-and-metal-sound-effects-volume-2
+  combat/metal/metal_cliquetis_03.wav
+    auteur : Ogrebane (artisticdude) — pack : Wood and Metal Sound Effects: Volume 2
+    licence : CC0 — source : https://opengameart.org/content/wood-and-metal-sound-effects-volume-2
+  combat/metal/metal_coup_02.wav
+    auteur : rubberduck — pack : 100 CC0 metal and wood SFX
+    licence : CC0 — source : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+  combat/metal/metal_masse_02.wav
+    auteur : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm — pack : Medieval sound effects - Weapon impacts
+    licence : CC0 — source : https://opengameart.org/content/medieval-sound-effects-weapon-impacts
+  combat/metal/metal_sourd_05.wav
+    auteur : blacklodgegames — pack : 27 Metal Audio Samples (SFX)
+    licence : CC0 — source : https://opengameart.org/content/27-metal-audio-samples-sfx
+  combat/metal/metal_tres_lourd_03.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Metal barrier: Closure #3 » (#2360)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/grinding-metal-barrier-closure-3-s2360.html
+  combat/pas/atterrissage_beton_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Jumping on concrete #1 » (#1835)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/jumping-on-concrete-1-s1835.html
+  combat/pas/atterrissage_terre_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Jumping on dirt road #1 » (#1837)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/jumping-on-dirt-road-1-s1837.html
+  combat/pas/pas_gravier_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Footsteps on gravels #1 » (#0510)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/steps-on-gravels-s0510.html
+  combat/pas/pas_gravier_02.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Footsteps on gravels #1 » (#0510)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/steps-on-gravels-s0510.html
+  combat/pas/pas_gravier_03.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Footsteps on gravels #1 » (#0510)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/steps-on-gravels-s0510.html
+  combat/pas/pas_gravier_04.wav
+    auteur : TinyWorlds — pack : Different steps on wood, stone, leaves, gravel and mud
+    licence : CC0 — source : https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud
+  combat/pas/saut_complet_terre_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Jumping on dirt road #2 » (#1838)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/jumping-on-dirt-road-2-s1838.html
+  combat/sol/craquement_sec_02.wav
+    auteur : rubberduck — pack : 100 CC0 metal and wood SFX
+    licence : CC0 — source : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+  combat/sol/fracas_bois_01.wav
+    auteur : rubberduck — pack : 100 CC0 metal and wood SFX
+    licence : CC0 — source : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+  combat/whoosh/dash_rapide_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Whoosh #7 » (#1800)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/whoosh-7-s1800.html
+  combat/whoosh/dash_rapide_02.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Whoosh #8 » (#1801)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/whoosh-8-s1801.html
+  combat/whoosh/dash_ultra_rapide_02.wav
+    auteur : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm — pack : Medieval sound effects - Weapon Textures
+    licence : CC0 — source : https://opengameart.org/content/medieval-sound-effects-weapon-textures
+  combat/whoosh/dash_ultra_rapide_05.wav
+    auteur : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm — pack : Medieval sound effects - Weapon Textures
+    licence : CC0 — source : https://opengameart.org/content/medieval-sound-effects-weapon-textures
+  combat/whoosh/dash_ultra_rapide_06.wav
+    auteur : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm — pack : Medieval sound effects - Weapon Textures
+    licence : CC0 — source : https://opengameart.org/content/medieval-sound-effects-weapon-textures
+  combat/whoosh/whoosh_lourd_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Whoosh #3 » (#1795)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/whoosh-3-s1795.html
+  combat/whoosh/whoosh_lourd_02.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Whoosh #4 » (#1796)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/whoosh-4-s1796.html
+  combat/whoosh/whoosh_lourd_03.wav
+    auteur : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm — pack : Medieval sound effects - Weapon Textures
+    licence : CC0 — source : https://opengameart.org/content/medieval-sound-effects-weapon-textures
+  combat/whoosh/whoosh_lourd_04.wav
+    auteur : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm — pack : Medieval sound effects - Weapon Textures
+    licence : CC0 — source : https://opengameart.org/content/medieval-sound-effects-weapon-textures
+  combat/whoosh/whoosh_lourd_05.wav
+    auteur : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm — pack : Medieval sound effects - Weapon Textures
+    licence : CC0 — source : https://opengameart.org/content/medieval-sound-effects-weapon-textures
+  combat/whoosh/whoosh_lourd_06.wav
+    auteur : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm — pack : Medieval sound effects - Weapon Textures
+    licence : CC0 — source : https://opengameart.org/content/medieval-sound-effects-weapon-textures
+  combat/whoosh/whoosh_moyen_04.wav
+    auteur : qubodup (Iwan Gabovitch) — pack : Swish - bamboo stick weapon swhoshes
+    licence : CC0 — source : https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes
+  combat/whoosh/whoosh_rapide_02.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Whoosh #1 » (#0572)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/whoosh-1-s0572.html
+  puissance/charge/montee_puissance_03.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Vacuum - on and off » (#0721)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/vacuum-on-and-off-s0721.html
+  puissance/charge/montee_puissance_07.wav
+    auteur : bart (Bart Kelsey) — pack : 68 Workshop Sounds
+    licence : CC0 — source : https://opengameart.org/content/68-workshop-sounds
+  puissance/debris/debris_bois_01.wav
+    auteur : spookymodem — pack : Wooden Debris
+    licence : CC-BY 3.0 — source : https://opengameart.org/content/wooden-debris
+  puissance/debris/eboulis_gravats_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Wheelbarrow of limestone, reversed » (#1634)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/wheelbarrow-of-limestone-reversed-s1634.html
+  puissance/debris/impact_mur_pierre_01.wav
+    auteur : Thimras — pack : Battle at sea
+    licence : CC0 — source : https://opengameart.org/content/battle-at-sea
+  puissance/debris/retombee_pierres_02.wav
+    auteur : rubberduck — pack : 75 CC0 breaking / falling / hit sfx
+    licence : CC0 — source : https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  puissance/electricite/ampoule_gresille_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Flashing light bulb #2 » (#2144)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/flashing-light-bulb-2-s2144.html
+  puissance/electricite/arc_continu_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Long Welding #1 » (#0950)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/long-welding-1-s0950.html
+  puissance/electricite/arc_electrique_02.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Short welds » (#0952)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/short-welds-s0952.html
+  puissance/electricite/gresillement_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Electric shock » (#0134)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/electric-shock-s0134.html
+  puissance/feu/crepitement_02.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Fireplace #3 » (#2855)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/fireplace-3-s2855.html
+  puissance/grondements/grondement_fond_01.wav
+    auteur : gryc — pack : Background Rumble Noise
+    licence : CC-BY 3.0 — source : https://opengameart.org/content/background-rumble-noise
+  puissance/grondements/tremblement_01.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Trafic at the Geofón #2 » (#2753)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/trafic-at-the-geofon-2-s2753.html
+  puissance/vent/souffle_bref_02.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Air » (#0138)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/air-s0138.html
+  puissance/vent/souffle_bref_03.wav
+    auteur : Joseph Sardin — pack : BigSoundBank : « Air » (#0138)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/air-s0138.html
+  puissance/vent/souffle_propulseur_01.wav
+    auteur : rubberduck — pack : 100 CC0 SFX #2
+    licence : CC0 — source : https://opengameart.org/content/100-cc0-sfx-2
+  puissance/verre/eclats_retombent_02.wav
+    auteur : rubberduck — pack : 75 CC0 breaking / falling / hit sfx
+    licence : CC0 — source : https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  puissance/verre/vitre_brisee_01.wav
+    auteur : Till Behrend — pack : Glass Break
+    licence : CC0 — source : https://opengameart.org/content/glass-break
+  tech/bips/acces_refuse_buzzer_02.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Buzzer #2 » (#1584)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/buzzer-2-s1584.html
+  tech/bips/bip_appareil_01.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Electronic device beeps » (#0760)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/electronic-device-beeps-s0760.html
+  tech/bips/bip_appareil_02.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Electronic device beeps » (#0760)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/electronic-device-beeps-s0760.html
+  tech/bips/bip_montre_01.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Digital watch, beep #1 » (#2254)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/digital-watch-beep-1-s2254.html
+  tech/bips/bip_montre_02.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Digital watch, beep #2 » (#2255)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/digital-watch-beep-2-s2255.html
+  tech/bips/bip_onduleur_01.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Inverter beeps » (#1030)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/inverter-beeps-s1030.html
+  tech/bips/bip_touche_talkie_02.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Walkie talkie: Keypad tones » (#0590)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/walkie-talkie-keypad-tones-s0590.html
+  tech/bips/bip_touche_talkie_03.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Walkie talkie: Keypad tones » (#0590)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/walkie-talkie-keypad-tones-s0590.html
+  tech/glitch/ampoule_clignote_01.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Flashing light bulb #1 » (#2143)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/flashing-light-bulb-1-s2143.html
+  tech/glitch/ampoule_clignote_03.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Flashing light bulb #3 » (#2145)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/flashing-light-bulb-3-s2145.html
+  tech/pas_robot/pas_robot_lourd_02.wav
+    auteur : Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup — pack : OpenGameArt : « Robotic/mechanic step sounds »
+    licence : CC-BY 3.0 — source : https://opengameart.org/content/robotic-mechanic-step-sounds
+  tech/pas_robot/robot_ecrase_sol_01.wav
+    auteur : Lee Barkovich (Berklee, archive.org Berklee44Barkovich), publié par qubodup — pack : OpenGameArt : « Robotic/mechanic step sounds »
+    licence : CC-BY 3.0 — source : https://opengameart.org/content/robotic-mechanic-step-sounds
+  tech/propulseurs/chalumeau_oxy_allumage_01.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Welding oxyacetylene » (#0932)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/welding-oxyacetylene-s0932.html
+  tech/propulseurs/jet_air_comprime_03.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Blow on hand » (#0747)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/blow-on-hand-s0747.html
+  tech/propulseurs/reacteur_decollage_01.wav
+    auteur : dklon — pack : OpenGameArt : « Jet Engine Takeoff »
+    licence : CC-BY 3.0 — source : https://opengameart.org/content/jet-engine-takeoff
+  tech/propulseurs/reacteur_vaisseau_grave_02.wav
+    auteur : Reemax — pack : OpenGameArt : « Space Ship engine sounds (bourdonnement de micro-ondes enregistré, ralenti) »
+    licence : CC-BY 4.0 — source : https://opengameart.org/content/space-ship-engine-sounds
+  tech/servos/servo_gros_45deg_a.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Servomotor 1, 45° #1 » (#2907)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/servomotor-1-45-1-s2907.html
+  tech/servos/servo_gros_90deg_a.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Servomotor 1, 90° #1 » (#2909)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/servomotor-1-90-1-s2909.html
+  tech/servos/servo_moyen_45deg.wav
+    auteur : Joseph Sardin (BigSoundBank / La Sonothèque) — pack : BigSoundBank : « Servomotor 3, 45° #1 » (#2927)
+    licence : CC0 1.0 (domaine public) — source : https://bigsoundbank.com/servomotor-3-45-1-s2927.html
+  voix/metallix/metallix_grave_01.wav
+    auteur : PrettyLobster — pack : OpenGameArt : « Monster Battle Sounds (vocoder) »
+    licence : CC-BY 3.0 — source : https://opengameart.org/content/monster-battle-sounds
+  voix/metallix/metallix_voix_08.wav
+    auteur : RUOK — pack : OpenGameArt : « Female and Male Alien/Robot Vocal SFX »
+    licence : CC0 1.0 (domaine public) — source : https://opengameart.org/content/female-and-male-alienrobot-vocal-sfx
+
+POLICE : Montserrat (Julieta Ulanovsky et al.), SIL Open Font License 1.1 — assets/fonts/CREDITS-POLICES.txt
+SPRITES : planches du pack de l'utilisateur (voir catalogue/*.json, champ « planche »).
+DÉCOR : « la cour de l'école en papier », peint par le moteur (engine/decor_ecole.py).
