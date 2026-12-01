@@ -290,6 +290,10 @@ def build():
         return emitter(dur, every, lambda i: D.fx('puff', 34, x=x + (i % 3 - 1) * 3, y=y, kind=kind, scale=scale, vx=0.12, vy=vy, alpha=0.55, flip=(i // every) % 2 == 0))
 
     S.rim(M, '#cfe6ff', amt=0.85, light=(1.0, 0.7), width=1, halo=0.4)
+    # coups utilisés (entrées du catalogue, image d'impact = « impact » du catalogue) ; recouvrement visé : 3 unités
+    for a_, mv in ((M, 'revers_de_main_de_face'), (M, 'coup_de_genou'), (M, 'direct_en_fente'), (M, 'second_direct'),
+                   (E, 'coup_de_pied_haut'), (E, 'glissade_tacle'), (E, 'homing_attack'), (K, 'grand_direct')):
+        S.define_move(a_, mv, overlap=3.0)
 
     # ================================================================== LE FILM
     def main():
@@ -794,7 +798,7 @@ def build():
         M.warp(150, 4); M.face = -1; M.play('fonce_en_vol', fps=10, loop='once', air=True); M.t = 1.0; M._set(); M.shadow = True
         xe20 = -46.0
         path(E, [(D.f, -150, 0), (F20[0] - 3, xe20, 0)], e='out')
-        EA.x = xe20; EA.y = 0; EA.face = 1; EA.pose('touche_au_ventre')       # (invisible) pour calculer le contact du genou
+        EA.x = xe20; EA.y = 0; EA.face = 1; EA.pose('touche_au_ventre', k=1)       # (invisible) pour calculer le contact du genou
         M.pose('coup_de_genou'); M.air = True
         xm = contact_x(M, EA, 'coup_de_genou', y=2.0)
         M.play('fonce_en_vol', fps=10, loop='once', air=True); M.t = 1.0; M._set(); M.y = 4.0
@@ -810,7 +814,7 @@ def build():
         sfx('combat/whoosh/whoosh_lourd_02', 0.6, f=F20[0], at=M)
         yield from D.until(frame=F20[0])
         M.x = xm; M.y = 2.0
-        show(EA, M); EA.x = E.x; EA.y = 0; EA.face = 1; EA.pose('touche_au_ventre')
+        show(EA, M); EA.x = E.x; EA.y = 0; EA.face = 1; EA.pose('touche_au_ventre', k=1)
         hx, hy = contact(M, EA, 'coup_de_genou', 3, 'red', ang=180, label='genou au ventre')
         tint(EA, 'RBRS')
         D.fx('smear', 5, 'over', x=M.x - 3, y=hy, r=12, w=5, a0=-30, a1=40, scheme='red', face=-1)
