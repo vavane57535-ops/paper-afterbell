@@ -1,0 +1,465 @@
+[
+ {
+  "fichier": "puissance/charge/montee_puissance_01.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "montee",
+   "moteur",
+   "demarrage",
+   "sifflement"
+  ],
+  "description": "Aspirateur qui démarre : moteur qui monte en régime en sifflant (charge d’énergie).",
+  "duree_s": 3.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/vacuum-on-and-off-s0721.html",
+  "pack": "BigSoundBank : « Vacuum - on and off » (#0721)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/montee_puissance_02.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "montee",
+   "moteur",
+   "demarrage",
+   "sifflement"
+  ],
+  "description": "Aspirateur qui démarre : moteur qui monte en régime en sifflant (charge d’énergie).",
+  "duree_s": 3.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/vacuum-on-and-off-s0721.html",
+  "pack": "BigSoundBank : « Vacuum - on and off » (#0721)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/montee_puissance_03.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "montee",
+   "moteur",
+   "demarrage",
+   "sifflement"
+  ],
+  "description": "Aspirateur qui démarre : moteur qui monte en régime en sifflant (charge d’énergie).",
+  "duree_s": 3.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/vacuum-on-and-off-s0721.html",
+  "pack": "BigSoundBank : « Vacuum - on and off » (#0721)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/descente_puissance_01.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "descente",
+   "moteur",
+   "arret",
+   "extinction"
+  ],
+  "description": "Aspirateur qu’on coupe : moteur qui ralentit et s’éteint (perte d’énergie).",
+  "duree_s": 3.9,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/vacuum-on-and-off-s0721.html",
+  "pack": "BigSoundBank : « Vacuum - on and off » (#0721)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/descente_puissance_02.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "descente",
+   "moteur",
+   "arret",
+   "extinction"
+  ],
+  "description": "Aspirateur qu’on coupe : moteur qui ralentit et s’éteint (perte d’énergie).",
+  "duree_s": 4.1,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/vacuum-on-and-off-s0721.html",
+  "pack": "BigSoundBank : « Vacuum - on and off » (#0721)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/descente_puissance_03.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "descente",
+   "moteur",
+   "arret",
+   "extinction"
+  ],
+  "description": "Aspirateur qu’on coupe : moteur qui ralentit et s’éteint (perte d’énergie).",
+  "duree_s": 3.8,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/vacuum-on-and-off-s0721.html",
+  "pack": "BigSoundBank : « Vacuum - on and off » (#0721)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/montee_puissance_04.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "montee",
+   "moteur",
+   "aigu",
+   "agressif"
+  ],
+  "description": "Disqueuse de 230 mm qui démarre : montée en régime aiguë et agressive.",
+  "duree_s": 2.6,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
+  "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/montee_puissance_05.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "montee",
+   "moteur",
+   "aigu",
+   "agressif"
+  ],
+  "description": "Disqueuse de 230 mm qui démarre : montée en régime aiguë et agressive.",
+  "duree_s": 2.6,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
+  "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/montee_puissance_06.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "montee",
+   "moteur",
+   "aigu",
+   "agressif"
+  ],
+  "description": "Disqueuse de 230 mm qui démarre : montée en régime aiguë et agressive.",
+  "duree_s": 2.6,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
+  "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/descente_puissance_04.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "descente",
+   "moteur",
+   "ralentit"
+  ],
+  "description": "Disqueuse qu’on relâche : le disque ralentit en sifflant vers le grave.",
+  "duree_s": 4.2,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
+  "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/descente_puissance_05.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "descente",
+   "moteur",
+   "ralentit"
+  ],
+  "description": "Disqueuse qu’on relâche : le disque ralentit en sifflant vers le grave.",
+  "duree_s": 4.6,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
+  "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/descente_puissance_06.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "descente",
+   "moteur",
+   "ralentit"
+  ],
+  "description": "Disqueuse qu’on relâche : le disque ralentit en sifflant vers le grave.",
+  "duree_s": 4.5,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/grinder-230mm-s0853.html",
+  "pack": "BigSoundBank : « Grinder (230mm) » (#0853)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/montee_puissance_07.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "montee",
+   "moteur",
+   "vrombissement"
+  ],
+  "description": "Perceuse électrique qui monte en régime : vrombissement qui grimpe.",
+  "duree_s": 3.74,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/68-workshop-sounds",
+  "pack": "68 Workshop Sounds",
+  "auteur": "bart (Bart Kelsey)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/montee_puissance_08.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "montee",
+   "moteur",
+   "vrombissement"
+  ],
+  "description": "Perceuse électrique qui monte en régime : vrombissement qui grimpe.",
+  "duree_s": 4.562,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/68-workshop-sounds",
+  "pack": "68 Workshop Sounds",
+  "auteur": "bart (Bart Kelsey)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/montee_puissance_09.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "montee",
+   "moteur",
+   "vrombissement"
+  ],
+  "description": "Perceuse électrique qui monte en régime : vrombissement qui grimpe.",
+  "duree_s": 4.951,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/68-workshop-sounds",
+  "pack": "68 Workshop Sounds",
+  "auteur": "bart (Bart Kelsey)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/montee_puissance_10.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "montee",
+   "moteur",
+   "vrombissement"
+  ],
+  "description": "Perceuse électrique qui monte en régime : vrombissement qui grimpe.",
+  "duree_s": 4.452,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/68-workshop-sounds",
+  "pack": "68 Workshop Sounds",
+  "auteur": "bart (Bart Kelsey)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/montee_puissance_11.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "montee",
+   "souffle",
+   "moteur"
+  ],
+  "description": "Sèche-cheveux qu’on allume puis qu’on passe en vitesse 2 : souffle qui grossit.",
+  "duree_s": 5.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/hair-dryer-s2680.html",
+  "pack": "BigSoundBank : « Hair-dryer » (#2680)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/charge_longue_01.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "continu",
+   "moteur",
+   "accumulation"
+  ],
+  "description": "Compresseur électrique qui se charge : moteur qui force, régime qui évolue (accumulation).",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/air-compressor-s1487.html",
+  "pack": "BigSoundBank : « Air compressor » (#1487)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/charge_longue_02.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "charge",
+   "continu",
+   "moteur",
+   "tension"
+  ],
+  "description": "Petit compresseur qui se charge : ronronnement mécanique qui peine (tension qui monte).",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/small-air-compressor-s0856.html",
+  "pack": "BigSoundBank : « Small air compressor » (#0856)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/aura_01.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "aura",
+   "vibration",
+   "mystique",
+   "continu",
+   "concentration"
+  ],
+  "description": "Bol tibétain qu’on fait chanter par frottement : note qui gonfle et vibre (aura, concentration).",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/tibetan-bowl-singing-s1109.html",
+  "pack": "BigSoundBank : « Tibetan bowl singing » (#1109)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/aura_02.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "aura",
+   "pulsation",
+   "rotation",
+   "souffle",
+   "continu"
+  ],
+  "description": "Éolienne qui tourne vite : souffle pulsé des pales (rotation d’énergie, tourbillon).",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/wind-turbine-5-s3226.html",
+  "pack": "BigSoundBank : « Wind turbine #5 » (#3226)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/aura_03.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "aura",
+   "bourdonnement",
+   "reacteur",
+   "vibration",
+   "continu"
+  ],
+  "description": "Mât d’éolienne capté par micro de contact : bourdonnement de transformateur et vibration (réacteur).",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/wind-turbine-contact-1-s3224.html",
+  "pack": "BigSoundBank : « Wind turbine, contact #1 » (#3224)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/aura_04.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "aura",
+   "souffle",
+   "reacteur",
+   "machine",
+   "continu"
+  ],
+  "description": "Grosse ventilation : souffle grave et régulier (salle des machines, réacteur).",
+  "duree_s": 8.002,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/ventilation-1-s0032.html",
+  "pack": "BigSoundBank : «  » (#0032)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/aura_05.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "aura",
+   "souffle",
+   "machine",
+   "continu"
+  ],
+  "description": "Grosse ventilation : souffle puissant et grave, continu.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/ventilation-5-s3598.html",
+  "pack": "BigSoundBank : «  » (#3598)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/charge/aura_06.wav",
+  "categorie": "puissance/charge",
+  "tags": [
+   "aura",
+   "ronronnement",
+   "machine",
+   "continu"
+  ],
+  "description": "Extracteur d’air : ronronnement électrique régulier.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/air-extractor-s1032.html",
+  "pack": "BigSoundBank : «  » (#1032)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ }
+]

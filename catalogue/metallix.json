@@ -1,0 +1,1997 @@
+{
+ "perso": "Metallix",
+ "key": "metallix",
+ "planche": "pack/references/sprites/Metallix.png",
+ "dossier_sprites": "assets/sprites/metallix",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 54,
+ "style": "Planche custom « Metallix » (sprite type Sonic Advance / Sonic Battle, GBA), pixels 1:1, contour sombre ; métal bleu nuit, chrome gris, yeux et emblème rouges, chaussures rouges à semelles-propulseurs. Planche MODULAIRE.",
+ "animations": [
+  {
+   "nom": "idle",
+   "categorie": "idle",
+   "images": [
+    "r2_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Debout de profil vers la droite, jambes légèrement écartées, bras le long du corps, poings serrés, tête droite, bouche fermée. Image fixe.",
+   "usage": "Metallix immobile au sol, plan large ou moyen ; pose de base des dialogues.",
+   "interdit": "Ne pas l'animer en boucle avec r2_9 / r2_11 : ce sont la même pose avec la tête levée / baissée, pas une respiration (effet GIF)."
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r10_0",
+    "r10_1",
+    "r10_2",
+    "r10_3",
+    "r10_4",
+    "r10_5",
+    "r10_6",
+    "r10_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Cycle de marche de profil vers la droite, 8 images, pas lourd et posé (jambes qui alternent, bras qui balancent).",
+   "usage": "Avance calmement et menaçant vers une cible ; arrivée lente dans une scène.",
+   "interdit": "Pas pour courir ni foncer (trop lent) ; ne pas la jouer sur place sans faire avancer le perso."
+  },
+  {
+   "nom": "marche_vers_camera",
+   "categorie": "deplacement",
+   "images": [
+    "r10_8",
+    "r10_9",
+    "r10_10",
+    "r10_11",
+    "r10_12",
+    "r10_13",
+    "r10_14",
+    "r10_15"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Vu DE FACE : marche vers la caméra, 8 images (un pied puis l'autre se soulève, bras écartés, yeux rouges face caméra).",
+   "usage": "Plan de face : il avance lentement vers le spectateur / vers les héros (moment de terreur).",
+   "interdit": "Pas pour un déplacement latéral ; ne pas la jouer sur place trop longtemps (il doit grandir dans le cadre ou la caméra reculer)."
+  },
+  {
+   "nom": "court",
+   "categorie": "deplacement",
+   "images": [
+    "r3_0",
+    "r3_1",
+    "r3_2",
+    "r3_3",
+    "r3_4",
+    "r3_5",
+    "r3_6",
+    "r3_7",
+    "r3_8",
+    "r3_9"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Cycle de course, 10 images, ATTENTION : dessiné vers la GAUCHE sur la planche (museau à gauche, piquants vers la droite), buste penché, bras qui pompent.",
+   "usage": "Course au sol. Le moteur doit le retourner en miroir pour courir vers la droite.",
+   "interdit": "Ne jamais l'afficher sans miroir pour un Metallix qui avance vers la droite (il courrait « à l'envers ») ; pas pour un vol."
+  },
+  {
+   "nom": "sprint",
+   "categorie": "deplacement",
+   "images": [
+    "r3_11",
+    "r3_12",
+    "r3_13"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 16,
+   "description": "Sprint très allongé vers la GAUCHE (sur la planche) : jambes tendues loin derrière, buste à l'horizontale, poing en avant. 3 images. r3_10 (non inclus) est l'image de passage course -> sprint.",
+   "usage": "Pointe de vitesse au sol, juste avant un impact ou pour traverser l'écran.",
+   "interdit": "Regarde à GAUCHE : miroir obligatoire pour aller vers la droite. Pas pour un vol (les pieds frôlent le sol)."
+  },
+  {
+   "nom": "vol_stationnaire",
+   "categorie": "deplacement",
+   "images": [
+    "r2_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 1,
+   "description": "En l'air (pointes des pieds vers le bas), droit, bras le long du corps, poings serrés, tête droite. Image fixe.",
+   "usage": "Vol stationnaire / lévitation : le faire flotter avec un léger va-et-vient vertical du moteur (sans changer d'image). Variantes tête haute r2_0, tête basse r2_2.",
+   "interdit": "Ne pas alterner r2_0 / r2_1 / r2_2 en boucle (ce sont des orientations de tête, pas une animation)."
+  },
+  {
+   "nom": "vol_stationnaire_bras_croises",
+   "categorie": "deplacement",
+   "images": [
+    "r1_18"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 1,
+   "description": "En l'air, bras croisés sur la poitrine, tête droite, regard froid. Image fixe. Variantes tête haute r1_17, tête basse r1_19.",
+   "usage": "Le grand méchant qui domine la scène depuis le ciel ; dialogue de menace en vol.",
+   "interdit": "Pas pour un déplacement rapide (il est immobile, bras croisés) ; ne pas le laisser figé des dizaines de secondes dans un coin."
+  },
+  {
+   "nom": "fonce_en_vol",
+   "categorie": "deplacement",
+   "images": [
+    "r0_10",
+    "r0_11"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "Se penche puis s'allonge à l'horizontale vers la droite, jambes tendues derrière, tête en avant (départ d'un vol propulsé). La 2e image se tient pendant le trajet.",
+   "usage": "Propulsion / dash aérien vers une cible (avec traînée et flammes r56_* derrière les pieds).",
+   "interdit": "Pas pour une chute ni pour un coup reçu (c'est un élan vers l'avant, tête la première)."
+  },
+  {
+   "nom": "glissade_propulsee",
+   "categorie": "deplacement",
+   "images": [
+    "r3_17",
+    "r3_18",
+    "r3_19"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Se baisse puis glisse au ras du sol vers la droite, buste penché très en avant, jambes traînant derrière, main en griffe tendue devant.",
+   "usage": "Dash au ras du sol (propulseurs) pour fondre sur un adversaire et l'attraper / le frapper.",
+   "interdit": "Pas pour marcher ou courir ; pas pour une chute."
+  },
+  {
+   "nom": "tir_canon_bras",
+   "categorie": "attaque",
+   "images": [
+    "r0_14",
+    "r0_15",
+    "r0_16",
+    "r0_17"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Debout vers la droite : remonte le bras devant le visage (r0_14), tend l'avant-bras transformé en canon (r0_15, r0_16), la bouche du canon s'allume en blanc (r0_17 = départ du tir).",
+   "usage": "Tir de canon / laser depuis le bras : faire partir le projectile ou le rayon depuis la bouche du canon à l'image d'impact.",
+   "interdit": "Pas pour un coup de poing (le bras ne frappe pas, il tire) ; jouer une seule fois par tir."
+  },
+  {
+   "nom": "tir_mitrailleuse_en_vol",
+   "categorie": "attaque",
+   "images": [
+    "r4_8",
+    "r4_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "En l'air : ramène le bras-canon (r4_8) puis le tend devant lui en fonçant, canon multitube vers la droite (r4_9).",
+   "usage": "Rafale ou tir en vol vers l'avant (projectiles qui partent du canon à l'image d'impact).",
+   "interdit": "Pas au sol (pieds dans le vide)."
+  },
+  {
+   "nom": "coup_de_poing_aerien",
+   "categorie": "attaque",
+   "images": [
+    "r0_4",
+    "r0_5",
+    "r0_6",
+    "r0_7",
+    "r0_8",
+    "r0_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 5,
+   "ancre": "centre",
+   "fps_conseille": 14,
+   "description": "En l'air : poing près du torse (r0_4), le bras monte, passe au-dessus de la tête et part loin derrière (r0_5 à r0_8 = élan), puis se jette en avant poing tendu (r0_9 = coup).",
+   "usage": "Gros coup de poing plongeant en vol ; impact sur r0_9.",
+   "interdit": "Les images r0_5 à r0_8 ne sont pas un salut ni un uppercut : c'est l'élan du bras vers l'arrière."
+  },
+  {
+   "nom": "coup_de_pied_aerien",
+   "categorie": "attaque",
+   "images": [
+    "r0_1",
+    "r0_2",
+    "r0_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "centre",
+   "fps_conseille": 12,
+   "description": "En l'air : jambe levée très haut en diagonale (r0_1), qui retombe tendue vers l'avant-bas (r0_2 = contact), puis jambe repliée (r0_3).",
+   "usage": "Coup de pied sauté qui s'abat sur un adversaire devant / en dessous.",
+   "interdit": "Pas au sol (les deux pieds sont dans le vide)."
+  },
+  {
+   "nom": "coup_de_pied_frontal",
+   "categorie": "attaque",
+   "images": [
+    "r7_0",
+    "r7_1",
+    "r7_2",
+    "r7_3",
+    "r7_4",
+    "r7_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Debout vers la droite : poings devant le visage (r7_0), genou levé, semelle-propulseur face à l'ennemi (r7_1), jambe projetée à l'horizontale avec traits de vitesse (r7_2 = contact), jambe tendue (r7_3), retour en appui (r7_4, r7_5).",
+   "usage": "Coup de pied de face qui repousse l'adversaire ; enchaîner avec second_coup_de_pied_frontal pour un double coup.",
+   "interdit": "Le disque rouge foncé au bout de la jambe est la SEMELLE vue de face, pas un canon ni un projectile."
+  },
+  {
+   "nom": "second_coup_de_pied_frontal",
+   "categorie": "attaque",
+   "images": [
+    "r7_5",
+    "r7_6",
+    "r7_7",
+    "r7_8",
+    "r7_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Deuxième coup de pied de face : appui (r7_5), jambe projetée avec traits de vitesse (r7_6 = contact), jambe tendue (r7_7), retour en garde (r7_8, r7_9).",
+   "usage": "Suite de coup_de_pied_frontal.",
+   "interdit": "Ne pas boucler les deux coups (effet GIF)."
+  },
+  {
+   "nom": "uppercut",
+   "categorie": "attaque",
+   "images": [
+    "r2_13",
+    "r2_14",
+    "r2_15"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Poing armé à la poitrine (r2_13), poing qui monte devant le visage (r2_14), uppercut bras tendu au-dessus de la tête, corps étiré, pieds qui décollent (r2_15 = contact).",
+   "usage": "Uppercut qui envoie l'adversaire en l'air.",
+   "interdit": "r2_15 seul n'est pas un salut ni un « doigt levé »."
+  },
+  {
+   "nom": "direct_en_fente",
+   "categorie": "attaque",
+   "images": [
+    "r2_16",
+    "r2_17",
+    "r5_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Fente basse vers la droite (jambe arrière tendue) : poing armé (r2_16), le poing part (r2_17), bras complètement tendu (r5_0 = contact). r5_1 = même coup, autre bras dans l'ombre.",
+   "usage": "Coup de poing direct en se jetant en avant.",
+   "interdit": "Pas pour courir (les pieds restent en fente)."
+  },
+  {
+   "nom": "coup_de_pied_saute",
+   "categorie": "attaque",
+   "images": [
+    "r6_5",
+    "r6_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "En l'air, buste en arrière : jambe qui monte (r6_5) puis jambe tendue vers l'avant-haut, bras-canon levé (r6_6 = contact).",
+   "usage": "Coup de pied sauté vers un adversaire en hauteur.",
+   "interdit": "Pas pour un coup reçu ni une chute en arrière."
+  },
+  {
+   "nom": "coup_de_pied_propulse_montant",
+   "categorie": "attaque",
+   "images": [
+    "r4_13",
+    "r4_12"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "En l'air : jambes pendantes (r4_13) puis jambe lancée très haut, semelle-propulseur allumée (r4_12 = contact). Ordre inversé par rapport à la planche (sur la planche r4_12 est avant r4_13).",
+   "usage": "Coup de pied montant en vol.",
+   "interdit": "Pas au sol."
+  },
+  {
+   "nom": "crochet_vers_camera",
+   "categorie": "attaque",
+   "images": [
+    "r32_9",
+    "r32_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Vu de FACE, debout : bras droit armé, levé sur le côté gauche de l'écran, poing à hauteur de tête (r32_9), puis le poing revient au centre, devant la poitrine (r32_8 = contact : crochet vers la caméra). Ordre inversé par rapport à la planche (r32_8 puis r32_9). Lu dans l'ordre de la planche, c'est un revers vers le côté gauche de l'écran.",
+   "usage": "Plan de face / POV de la victime : Metallix frappe le spectateur (crochet). Impact sur r32_8.",
+   "interdit": "Pas pour un plan de profil. Ne pas mettre l'impact sur r32_9 : à cette image le poing est sur le côté, pas vers la caméra."
+  },
+  {
+   "nom": "crochet_vers_camera_en_vol",
+   "categorie": "attaque",
+   "images": [
+    "r32_11",
+    "r32_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "En vol (pieds pointés vers le bas), vu de face : bras armé levé sur le côté (r32_11), puis poing ramené au centre devant la poitrine (r32_10 = contact, crochet vers la caméra). Ordre inversé par rapport à la planche.",
+   "usage": "POV de la victime, Metallix en vol.",
+   "interdit": "Pas au sol. Impact sur r32_10, pas sur r32_11."
+  },
+  {
+   "nom": "lame_tourbillon",
+   "categorie": "attaque",
+   "images": [
+    "r12_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "En l'air, il tourne sur lui-même dans une immense lame d'énergie violette en spirale (traînée incluse dans l'image).",
+   "usage": "Coup spécial à l'épée d'énergie (1 image d'impact, à tenir 3-4 images puis passer à la suite).",
+   "interdit": "Ne pas boucler ; ne pas l'utiliser hors combat."
+  },
+  {
+   "nom": "lame_horizontale",
+   "categorie": "attaque",
+   "images": [
+    "r12_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "Grande taillade horizontale en croissant violet, Metallix au centre bras tendu vers l'arrière.",
+   "usage": "Coup spécial à l'épée d'énergie, balayage horizontal.",
+   "interdit": "Ne pas boucler."
+  },
+  {
+   "nom": "lame_plongeante",
+   "categorie": "attaque",
+   "images": [
+    "r12_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "Taillade en grand croissant violet de haut en bas devant lui, Metallix accroupi en l'air.",
+   "usage": "Coup spécial à l'épée d'énergie, frappe vers le bas / l'avant.",
+   "interdit": "Ne pas boucler."
+  },
+  {
+   "nom": "lame_verticale",
+   "categorie": "attaque",
+   "images": [
+    "r12_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "Taillade verticale : rideau de lame violette droit devant lui.",
+   "usage": "Coup spécial à l'épée d'énergie, coupe verticale / parade.",
+   "interdit": "Ne pas boucler."
+  },
+  {
+   "nom": "coup_de_sabres",
+   "categorie": "attaque",
+   "images": [
+    "r13_3",
+    "r13_1",
+    "r13_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "Deux sabres laser violets : sabres levés au-dessus de l'épaule (r13_3), bras écartés en pleine rotation (r13_1), estoc horizontal vers l'avant (r13_0 = contact). Ordre choisi par nous (sur la planche : r13_0, r13_1, r13_2, r13_3).",
+   "usage": "Attaque aux deux sabres laser (Metallix qui a copié une arme).",
+   "interdit": "Les sabres ne sont pas des rayons : pas pour un tir."
+  },
+  {
+   "nom": "se_met_en_boule_a_pointes",
+   "categorie": "special",
+   "images": [
+    "r15_9",
+    "r15_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "Se ramasse vers l'avant, piquants hérissés (r15_9), puis s'enroule à moitié, piquants sortis de partout (r15_10).",
+   "usage": "Transition avant boule_a_pointes.",
+   "interdit": "Pas pour un coup reçu."
+  },
+  {
+   "nom": "yeux_s_allument_de_face",
+   "categorie": "special",
+   "images": [
+    "r7_17",
+    "r7_18"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 3,
+   "description": "Vu de face, en l'air (pointes des pieds vers le bas), jambes et bras écartés, poings serrés : les yeux sont ÉTEINTS (bande noire, r7_17) puis s'allument en rouge (r7_18). Seuls 10 pixels changent : les yeux.",
+   "usage": "Réveil / activation de Metallix, plan de révélation (tenir r7_17 longtemps, puis passer à r7_18 avec un flash rouge du moteur dans les yeux).",
+   "interdit": "Ne pas boucler (clignotement = effet GIF). Pas au sol (les pieds pointent vers le bas)."
+  },
+  {
+   "nom": "s_eteint_de_face",
+   "categorie": "ko",
+   "images": [
+    "r7_18",
+    "r7_17"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 3,
+   "description": "Inverse de yeux_s_allument_de_face : yeux rouges (r7_18) qui s'éteignent (r7_17, bande noire). Le corps ne bouge pas (pose écartée, en l'air).",
+   "usage": "Défaite / mise hors service : Metallix s'éteint (gros plan ou plan moyen de face, les yeux doivent être lisibles). Le moteur peut ensuite le faire tomber d'un bloc (image fixe r7_17) sans autre animation.",
+   "interdit": "Seulement pour sa défaite / mise en veille : jamais pendant un combat normal ni pour un simple coup reçu."
+  },
+  {
+   "nom": "boule_a_pointes",
+   "categorie": "special",
+   "images": [
+    "r15_0",
+    "r15_1",
+    "r15_2"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Boule bleu nuit hérissée de grandes pointes, noyau gris au centre, qui tourne (3 images, pointes longues).",
+   "usage": "Attaque en boule à pointes (roule / fonce sur l'ennemi). Enchaîner après se_met_en_boule_a_pointes.",
+   "interdit": "Pas pour un objet immobile (la boule tourne) ; pas pour Evan (homing = Evan seulement, ici c'est une boule de Metallix)."
+  },
+  {
+   "nom": "boule_a_pointes_de_biais",
+   "categorie": "special",
+   "images": [
+    "r15_3",
+    "r15_4",
+    "r15_5",
+    "r15_6",
+    "r15_7",
+    "r15_8"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 18,
+   "description": "La même boule à pointes vue DE BIAIS (ovale : 36 px de large au lieu de 48), qui tourne : r15_6..r15_8 = r15_3..r15_5 tournées d'un demi-tour, donc 6 images = un tour complet (boucle propre).",
+   "usage": "Boule à pointes qui file en diagonale / qui commence à se tourner vers la tranche (enchaîner face r15_0-2 -> biais -> tranche r16_*).",
+   "interdit": "Idem boule_a_pointes ; pas pour une boule vue de face (utiliser boule_a_pointes)."
+  },
+  {
+   "nom": "boule_a_pointes_de_profil",
+   "categorie": "special",
+   "images": [
+    "r16_0",
+    "r16_1",
+    "r16_2",
+    "r16_3",
+    "r16_4",
+    "r16_5"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 18,
+   "description": "La boule vue par la tranche : fuseau bleu vertical qui tourne comme une toupie / une scie (6 images).",
+   "usage": "Boule à pointes qui tourne sur place comme une scie ou qui fonce vers la caméra.",
+   "interdit": "Ne ressemble pas à Metallix : ne jamais l'utiliser seule sans avoir montré la transformation en boule."
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre",
+   "image": "r2_10",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout de profil, bras le long du corps, tête droite, bouche fermée.",
+   "usage": "Dialogue neutre, froid, calculateur ; écoute."
+  },
+  {
+   "nom": "regard_haut",
+   "image": "r2_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Même pose, tête très légèrement relevée (quelques pixels de différence avec r2_10 : peu lisible).",
+   "usage": "Arrogance, fierté, s'adresse à quelqu'un plus haut que lui."
+  },
+  {
+   "nom": "regard_bas",
+   "image": "r2_11",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Même pose, tête baissée, regarde vers le bas.",
+   "usage": "Mépris (« insecte »), analyse / scan d'une cible à terre, réflexion."
+  },
+  {
+   "nom": "tete_vers_camera",
+   "image": "r2_12",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Même pose, tête tournée face caméra, deux yeux rouges visibles.",
+   "usage": "S'adresse au spectateur, menace directe en gros plan, révélation."
+  },
+  {
+   "nom": "bras_croises",
+   "image": "r2_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout, bras croisés sur la poitrine, tête droite.",
+   "usage": "Sûr de lui, impatient, dédaigneux ; attend."
+  },
+  {
+   "nom": "bras_croises_tete_haute",
+   "image": "r2_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras croisés, menton levé.",
+   "usage": "Arrogance, « vous ne faites pas le poids »."
+  },
+  {
+   "nom": "bras_croises_tete_basse",
+   "image": "r2_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras croisés, tête baissée.",
+   "usage": "Réflexion, calcul, regard noir par en dessous."
+  },
+  {
+   "nom": "main_tendue",
+   "image": "r2_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout, une main tendue devant lui paume ouverte, tête droite.",
+   "usage": "« Stop. », ordonne, explique, réclame (« Donnez-moi le serveur. »)."
+  },
+  {
+   "nom": "main_tendue_tete_haute",
+   "image": "r2_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Main tendue paume ouverte, menton levé.",
+   "usage": "Ordre hautain, proclamation."
+  },
+  {
+   "nom": "main_tendue_tete_basse",
+   "image": "r2_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Main tendue paume ouverte, tête baissée.",
+   "usage": "Menace calme, « dernière chance »."
+  },
+  {
+   "nom": "index_leve",
+   "image": "r1_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout, index levé vers le ciel, bras tendu au-dessus de la tête.",
+   "usage": "« Erreur. », « Une seule règle... », fait la leçon ; aussi « je suis le numéro un »."
+  },
+  {
+   "nom": "index_leve_tete_haute",
+   "image": "r1_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Index levé, menton levé.",
+   "usage": "Proclamation arrogante, victoire."
+  },
+  {
+   "nom": "index_leve_tete_basse",
+   "image": "r1_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Index levé, tête baissée.",
+   "usage": "Avertissement, « pas si vite »."
+  },
+  {
+   "nom": "poings_leves",
+   "image": "r1_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout un pied en avant, les deux poings levés devant la poitrine.",
+   "usage": "Déterminé, prêt à se battre ; « Approchez. »"
+  },
+  {
+   "nom": "poings_leves_tete_haute",
+   "image": "r1_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poings levés, menton levé.",
+   "usage": "Défi, provocation."
+  },
+  {
+   "nom": "poings_leves_tete_basse",
+   "image": "r1_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poings levés, tête baissée.",
+   "usage": "Concentration avant le combat, regard noir."
+  },
+  {
+   "nom": "crie_poing_arme",
+   "image": "r1_9",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Corps de trois quarts, jambes écartées, bouche grande ouverte, TÊTE TOURNÉE VERS LA GAUCHE (vers le poing) : brandit un poing levé du côté où il regarde, l'autre poing bas. (r1_8 = même image, poing 1 px plus haut : doublon.)",
+   "usage": "Colère, hurle une menace en brandissant le poing vers celui à qui il parle."
+  },
+  {
+   "nom": "crie_montre_derriere",
+   "image": "r1_11",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Corps de trois quarts, jambes écartées, bouche ouverte, tête tournée vers la DROITE, bras tendu loin derrière lui (vers la gauche) main ouverte.",
+   "usage": "Désigne quelque chose derrière lui, grand geste en parlant (« Tout ça va disparaître ! »)."
+  },
+  {
+   "nom": "crie_bras_tendu_vers_lui",
+   "image": "r1_10",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Même corps que r1_11 mais tête tournée vers la GAUCHE, du côté du bras tendu main ouverte : il tend le bras VERS celui qu'il regarde, bouche ouverte.",
+   "usage": "Interpelle / ordonne à quelqu'un en face (« Toi ! », « Donne-moi ça ! »), réclame."
+  },
+  {
+   "nom": "crie_griffe",
+   "image": "r1_13",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Corps de trois quarts, jambes écartées, bouche ouverte, tête tournée vers la DROITE, main en griffe tendue derrière lui (à gauche), poing devant.",
+   "usage": "Rage, « Je vais vous détruire ! »"
+  },
+  {
+   "nom": "crie_griffe_tendue_vers_lui",
+   "image": "r1_12",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Même corps que r1_13 mais tête tournée vers la GAUCHE, du côté de la griffe : il tend la main en griffe VERS celui qu'il regarde, bouche ouverte.",
+   "usage": "Rage, « Je vais t'arracher ça ! », menace directe."
+  },
+  {
+   "nom": "crie_poings_bas",
+   "image": "r1_15",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Corps de trois quarts, jambes écartées, bouche grande ouverte, tête tournée vers la DROITE, poings bas écartés.",
+   "usage": "Hurle, rire méchant, cri de rage."
+  },
+  {
+   "nom": "crie_poings_bas_bis",
+   "image": "r1_14",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Même pose que r1_15 mais tête tournée vers la GAUCHE (le corps de trois quarts est presque symétrique : c'est la même pose dans l'autre sens).",
+   "usage": "Hurle, rire méchant (variante de crie_poings_bas)."
+  },
+  {
+   "nom": "menace_griffes",
+   "image": "r5_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Jambes écartées, les deux mains en griffes ouvertes à hauteur de poitrine, bouche ouverte.",
+   "usage": "Menace, « Je vais vous briser », juste avant d'attaquer."
+  },
+  {
+   "nom": "rire_griffes",
+   "image": "r5_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Même pose, tête rejetée en arrière, bouche ouverte.",
+   "usage": "Rire maléfique, triomphe."
+  },
+  {
+   "nom": "menace_griffes_regard_noir",
+   "image": "r5_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Même pose, tête baissée, regard par en dessous.",
+   "usage": "Menace froide, colère contenue."
+  },
+  {
+   "nom": "posture_ouverte",
+   "image": "r1_16",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout de trois quarts, torse ouvert, poings bas écartés.",
+   "usage": "Provocation, « C'est tout ? »."
+  },
+  {
+   "nom": "defi_trois_quarts",
+   "image": "r7_12",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout de trois quarts face, jambes écartées, poings près des hanches.",
+   "usage": "Défi, se dresse devant les héros."
+  },
+  {
+   "nom": "defi_poing_leve",
+   "image": "r7_13",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Comme r7_12 (trois quarts face, jambes écartées) mais un poing levé devant la poitrine.",
+   "usage": "« Approche. », prêt à frapper, défi."
+  },
+  {
+   "nom": "se_ramasse",
+   "image": "r6_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout un peu voûté, bras serrés contre le corps, poings aux hanches.",
+   "usage": "Concentre son énergie, se prépare, charge (avant un tir ou une attaque spéciale)."
+  },
+  {
+   "nom": "garde",
+   "image": "r4_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Garde de combat : fente légère, les deux poings levés devant lui.",
+   "usage": "Combat, attente d'un échange de coups."
+  },
+  {
+   "nom": "garde_en_vol",
+   "image": "r3_14",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air (pointes des pieds vers le bas), les deux poings levés en garde, tête droite. (r3_15, r3_16 : mêmes poses, jambes qui bougent ; ne pas les boucler.)",
+   "usage": "Combat aérien, attend l'adversaire en vol."
+  },
+  {
+   "nom": "recule_en_fente",
+   "image": "r4_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Fente arrière : jambe arrière tendue, buste en retrait, bras repliés.",
+   "usage": "Esquive en reculant, prend ses distances."
+  },
+  {
+   "nom": "arme_son_poing",
+   "image": "r7_10",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Fente avant, poing ramené loin derrière (élan).",
+   "usage": "Image d'anticipation avant un gros coup de poing."
+  },
+  {
+   "nom": "fente_griffe",
+   "image": "r0_12",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Fente basse, main en griffe à hauteur de poitrine.",
+   "usage": "Prêt à bondir / attraper."
+  },
+  {
+   "nom": "vise_au_canon",
+   "image": "r0_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Fente basse, bras tendu devant lui transformé en canon, bouche du canon ouverte (noire).",
+   "usage": "Vise / menace avec son canon (« Un pas de plus... »)."
+  },
+  {
+   "nom": "pointe_du_doigt_en_foncant",
+   "image": "r3_20",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Penché au ras du sol, bras tendu, index pointé vers l'avant.",
+   "usage": "Désigne / accuse sa cible en fonçant sur elle."
+  },
+  {
+   "nom": "direct_allonge",
+   "image": "r34_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Plongé presque à l'horizontale au ras du sol, bras tendu poing en avant.",
+   "usage": "Image d'impact d'un coup de poing plongeant."
+  },
+  {
+   "nom": "coup_de_poing_vole",
+   "image": "r4_14",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, corps lancé vers l'avant, un poing tendu devant, l'autre en arrière.",
+   "usage": "Image d'impact d'un coup de poing en vol (super-punch)."
+  },
+  {
+   "nom": "coup_de_pied_propulse",
+   "image": "r4_15",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, une jambe tendue vers l'avant semelle-propulseur face à l'ennemi, l'autre semelle tournée vers le bas.",
+   "usage": "Image d'impact d'un coup de pied propulsé."
+  },
+  {
+   "nom": "estoc_sabre_en_fente",
+   "image": "r13_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "AU SOL, fente très basse (jambe arrière tendue, semelle visible) : un sabre laser violet pointé droit devant (estoc), l'autre levé derrière.",
+   "usage": "Image d'impact d'un coup d'estoc au sabre au sol (coup_de_sabres est en l'air)."
+  },
+  {
+   "nom": "saute",
+   "image": "r7_11",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Décolle vers le haut, buste en arrière, jambes tendues sous lui.",
+   "usage": "Départ d'un saut / d'un envol."
+  },
+  {
+   "nom": "monte_genou_leve",
+   "image": "r5_16",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, un genou relevé, buste droit.",
+   "usage": "Montée d'un saut, esquive vers le haut."
+  },
+  {
+   "nom": "descend_bras_ecartes",
+   "image": "r5_15",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, jambes écartées, bras tendus vers le bas mains ouvertes.",
+   "usage": "Descente lente / atterrissage imposant."
+  },
+  {
+   "nom": "atterrit_accroupi",
+   "image": "r5_17",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Accroupi au sol, genoux pliés, buste penché.",
+   "usage": "Réception d'un saut ou d'une chute contrôlée (pas KO)."
+  },
+  {
+   "nom": "accroupi_de_face",
+   "image": "r4_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, atterrissage « super-héros » : tête baissée, un pied posé (à gauche de l'écran), un genou et le poing au sol (à droite).",
+   "usage": "Atterrissage lourd de face après une chute du ciel / un saut, juste avant de se relever."
+  },
+  {
+   "nom": "accroupi_de_face_main_levee",
+   "image": "r4_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Suite de r4_0 : un genou au sol, tête baissée, bras levé sur le côté (gauche de l'écran), main ouverte.",
+   "usage": "Atterrissage de face, fait signe / ordonne en se relevant."
+  },
+  {
+   "nom": "accroupi_de_face_bras_ecartes",
+   "image": "r10_16",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, à genoux (on ne voit que les genoux gris, pas les chaussures), tête baissée, bras écartés à l'horizontale, mains en griffes.",
+   "usage": "Arrivée fracassante (atterrissage à genoux), ou concentre sa puissance avant de se relever."
+  },
+  {
+   "nom": "vol",
+   "image": "r2_1",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, droit, bras le long du corps, tête droite.",
+   "usage": "Vol stationnaire, dialogue en vol."
+  },
+  {
+   "nom": "vol_tete_haute",
+   "image": "r2_0",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, menton levé.",
+   "usage": "Arrogance en vol."
+  },
+  {
+   "nom": "vol_tete_basse",
+   "image": "r2_2",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, tête baissée.",
+   "usage": "Regarde les héros d'en haut, mépris."
+  },
+  {
+   "nom": "vol_bras_croises",
+   "image": "r1_18",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, bras croisés.",
+   "usage": "Domine la scène, menace calme."
+  },
+  {
+   "nom": "vol_bras_croises_tete_haute",
+   "image": "r1_17",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, bras croisés, menton levé.",
+   "usage": "Arrogance."
+  },
+  {
+   "nom": "vol_bras_croises_tete_basse",
+   "image": "r1_19",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, bras croisés, tête baissée.",
+   "usage": "Toise les héros en dessous."
+  },
+  {
+   "nom": "vol_voute",
+   "image": "r1_0",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, voûté, genoux pliés, bras pendants, tête basse.",
+   "usage": "Plane au-dessus d'une proie, descente menaçante."
+  },
+  {
+   "nom": "vol_griffes",
+   "image": "r5_11",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, mains en griffes ouvertes, bouche ouverte.",
+   "usage": "Menace / rire en vol."
+  },
+  {
+   "nom": "vol_rire_griffes",
+   "image": "r5_9",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, griffes ouvertes, tête rejetée en arrière, bouche ouverte.",
+   "usage": "Rire maléfique en vol."
+  },
+  {
+   "nom": "vol_griffes_regard_noir",
+   "image": "r5_13",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, griffes ouvertes, tête baissée.",
+   "usage": "Colère froide en vol."
+  },
+  {
+   "nom": "vol_horizontal",
+   "image": "r3_21",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "À l'horizontale, tête vers la droite, jambes tendues derrière.",
+   "usage": "Vol propulsé, traverse le ciel."
+  },
+  {
+   "nom": "vu_de_dessous_envol",
+   "image": "r7_14",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu d'en dessous (contre-plongée) en vol : petite tête et torse en haut, bras écartés à l'horizontale, deux grosses semelles-propulseurs à point jaune face caméra.",
+   "usage": "Il passe au-dessus de la caméra / décolle, vu par les héros au sol."
+  },
+  {
+   "nom": "vu_de_dessous_bras_serres",
+   "image": "r7_15",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu d'en dessous, bras serrés, semelles-propulseurs face caméra.",
+   "usage": "Envol rapide vers le haut, vu d'en bas."
+  },
+  {
+   "nom": "face",
+   "image": "r8_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, debout, bras le long du corps, yeux rouges face caméra.",
+   "usage": "Plan de face neutre, arrivée, révélation."
+  },
+  {
+   "nom": "face_tete_basse",
+   "image": "r8_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, debout, bras le long du corps, tête baissée : on voit le dessus du crâne, les yeux rouges par en dessous.",
+   "usage": "Regard noir face caméra, menace froide, « Insecte. »"
+  },
+  {
+   "nom": "face_tete_haute",
+   "image": "r8_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, debout, bras le long du corps, menton levé (visage gris et emblème bien visibles).",
+   "usage": "Arrogance face caméra, regarde de haut."
+  },
+  {
+   "nom": "face_mains_dans_le_dos",
+   "image": "r8_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, debout, bras passés derrière le dos.",
+   "usage": "Chef calme et sûr de lui, discours."
+  },
+  {
+   "nom": "face_bras_croises",
+   "image": "r8_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, debout, bras croisés.",
+   "usage": "Défi, attente, dédain (face caméra)."
+  },
+  {
+   "nom": "face_puissance",
+   "image": "r7_18",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de face, EN L'AIR (pointes des pieds vers le bas), jambes très écartées, bras écartés, poings serrés, yeux rouges allumés.",
+   "usage": "Démonstration de puissance en vol, « Contemplez ! »."
+  },
+  {
+   "nom": "face_yeux_eteints",
+   "image": "r7_17",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Même pose que face_puissance (en l'air, membres écartés) mais yeux ÉTEINTS (bande noire, pas de rouge).",
+   "usage": "Metallix en veille / pas encore activé, ou éteint après sa défaite. Ne pas l'utiliser quand il parle ou se bat."
+  },
+  {
+   "nom": "face_vol",
+   "image": "r8_12",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de face, en l'air, bras le long du corps.",
+   "usage": "Flotte face caméra."
+  },
+  {
+   "nom": "face_vol_griffes",
+   "image": "r8_18",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de face, en l'air, bras écartés mains en griffes.",
+   "usage": "Menace face caméra en vol, prise de pouvoir."
+  },
+  {
+   "nom": "face_vol_bras_croises",
+   "image": "r9_0",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de face, en l'air, bras croisés.",
+   "usage": "Domine face caméra."
+  },
+  {
+   "nom": "face_vol_mains_dans_le_dos",
+   "image": "r9_1",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de face, en l'air, bras derrière le dos.",
+   "usage": "Discours en vol, calme."
+  },
+  {
+   "nom": "face_vol_bras_ecartes_bas",
+   "image": "r33_0",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de face, en l'air, bras écartés vers le bas.",
+   "usage": "Descend du ciel face caméra."
+  },
+  {
+   "nom": "dos",
+   "image": "r9_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de dos, debout (gros propulseur noir dans le dos).",
+   "usage": "Il tourne le dos aux héros / regarde le serveur qu'il attaque."
+  },
+  {
+   "nom": "dos_regarde_par_dessus_epaule",
+   "image": "r9_8",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Vu de dos, tête tournée vers la GAUCHE de l'écran, un œil rouge visible par-dessus l'épaule.",
+   "usage": "« Vous êtes encore là ? », menace en partant."
+  },
+  {
+   "nom": "vu_de_dessus_vol",
+   "image": "r7_16",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de face et D'AU-DESSUS (plongée) : on voit le dessus du crâne et la crête, bras le long du corps, jambes en dessous, pointes des pieds vers le bas (en l'air).",
+   "usage": "Plan en plongée : la caméra est au-dessus de lui (il monte vers la caméra, ou les héros le regardent d'en haut). Pendant de vu_de_dessous_*."
+  },
+  {
+   "nom": "dos_vol",
+   "image": "r9_10",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de dos, en l'air, semelles-propulseurs visibles.",
+   "usage": "S'éloigne en vol / regarde la ville."
+  },
+  {
+   "nom": "dos_vol_bras_ecartes",
+   "image": "r8_21",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Vu de dos et d'en dessous : bras écartés, deux semelles-propulseurs à point jaune face caméra.",
+   "usage": "Il s'envole / s'éloigne vers le ciel, vu par les héros restés au sol."
+  },
+  {
+   "nom": "dos_vol_regarde_epaule",
+   "image": "r9_12",
+   "regarde": "G",
+   "ancre": "centre",
+   "description": "Vu de dos, en l'air, tête tournée vers la GAUCHE de l'écran (œil rouge par-dessus l'épaule).",
+   "usage": "Dernière réplique avant de s'envoler."
+  },
+  {
+   "nom": "trois_quarts_dos",
+   "image": "r9_14",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Trois quarts dos (tourné vers le fond à droite), debout, poings visibles.",
+   "usage": "Plan par-dessus l'épaule pendant un dialogue avec les héros."
+  },
+  {
+   "nom": "trois_quarts_dos_vol",
+   "image": "r9_17",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Trois quarts dos, en l'air.",
+   "usage": "Plan par-dessus l'épaule en vol."
+  },
+  {
+   "nom": "dos_elan_bras_tendu",
+   "image": "r9_20",
+   "regarde": "G",
+   "ancre": "centre",
+   "description": "Vu de dos (propulseur noir visible), en l'air : tête tournée vers la GAUCHE (œil rouge), bras tendu vers la gauche index pointé, l'autre poing levé, une jambe repliée.",
+   "usage": "Plan de dos : il s'élance vers / désigne une cible devant lui (côté où il regarde)."
+  },
+  {
+   "nom": "endommage_etincelles",
+   "image": "r17_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout de profil, carcasse abîmée : étincelles rouges et jaunes, fils, pièces arrachées sur la tête et le corps.",
+   "usage": "Blessé, court-circuit, épuisé, fin de combat (« Impossible... »)."
+  },
+  {
+   "nom": "neutre_trois_quarts",
+   "image": "r11_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout de trois quarts vers la droite, bras le long du corps, emblème rouge sur la poitrine bien visible.",
+   "usage": "Pose neutre alternative (dialogue)."
+  },
+  {
+   "nom": "neutre_trois_quarts_bis",
+   "image": "r11_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Comme r11_0, légère variante de bras.",
+   "usage": "Pose neutre alternative."
+  },
+  {
+   "nom": "neutre_variante_sombre",
+   "image": "r11_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout de trois quarts, tête plus sombre aux yeux rouges en fente, bras le long du corps.",
+   "usage": "Variante plus inquiétante (scène sombre, apparition)."
+  },
+  {
+   "nom": "grand_format_pied",
+   "image": "r14_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "GRAND SPRITE détaillé (161 px de haut, ~3x la taille normale) : Metallix en pied, de trois quarts vers la droite, poings serrés, emblème rouge en losange sur la poitrine. C'est une illustration de présentation (artwork), pas une image d'animation.",
+   "usage": "Plan de révélation / présentation en gros plan (arrivée de Metallix). NE PAS mélanger avec les sprites de 54 px dans le même plan sans le réduire à l'échelle."
+  },
+  {
+   "nom": "portrait_buste",
+   "image": "r35_1",
+   "regarde": "G",
+   "ancre": "centre",
+   "description": "Portrait en buste (74x70), haute définition, tête de trois quarts tournée vers la GAUCHE (yeux rouge-orange à gauche, piquants vers la droite), emblème rouge.",
+   "usage": "Portrait de boîte de dialogue / très gros plan du visage (yeux qui s'allument, scan)."
+  }
+ ],
+ "effets": [
+  {
+   "nom": "lames_energie_seules",
+   "images": [
+    "r30_0",
+    "r30_1",
+    "r30_2",
+    "r30_3",
+    "r30_4",
+    "r30_5",
+    "r31_0"
+   ],
+   "description": "Traînées de lame d'énergie violette SANS Metallix (croissants, spirale, rideau ; r31_0 = anneau plat horizontal). Mêmes formes que lame_tourbillon / lame_horizontale / lame_plongeante (r30_0..r30_2 et r30_3 = variante de r30_0)."
+  },
+  {
+   "nom": "sabre_laser_lames",
+   "images": [
+    "r28_0",
+    "r28_1",
+    "r28_2",
+    "r28_3"
+   ],
+   "description": "Lame de sabre laser violette seule, à 4 angles (verticale, penchée, diagonale, presque horizontale)."
+  },
+  {
+   "nom": "sabre_laser_allumage",
+   "images": [
+    "r29_0",
+    "r29_1",
+    "r29_2",
+    "r29_3"
+   ],
+   "description": "Le sabre laser qui s'allume : point violet (r29_0) puis lame de plus en plus longue (r29_1 à r29_3)."
+  },
+  {
+   "nom": "flammes_propulseur",
+   "images": [
+    "r56_0",
+    "r56_1",
+    "r56_2",
+    "r56_3"
+   ],
+   "description": "Flamme de propulseur jaune-orange (4 images, boucle propre) : partie dense et arrondie à DROITE (côté tuyère), pointes qui s'effilochent vers la GAUCHE. Telle quelle, elle se colle derrière un Metallix qui vole vers la droite (dos / pieds) ; la retourner pour un vol vers la gauche."
+  },
+  {
+   "nom": "missiles",
+   "images": [
+    "r40_6",
+    "r40_7",
+    "r40_8"
+   ],
+   "description": "Bombes / missiles bleus : vue de trois quarts avant, pointe rouge-jaune incandescente (r40_6), vue de l'arrière avec la tuyère (r40_7), long missile vu de profil, ailettes en haut et pointe rouge-jaune en bas (r40_8). Sur la planche ils tombent vers le BAS : les tourner selon la trajectoire."
+  },
+  {
+   "nom": "canon_pieces",
+   "images": [
+    "r40_3",
+    "r40_4",
+    "r40_5",
+    "r39_3",
+    "r39_4",
+    "r39_5",
+    "r39_6",
+    "r39_7",
+    "r39_8",
+    "r39_9",
+    "r40_0",
+    "r40_1",
+    "r40_2"
+   ],
+   "description": "Pièces de canon : tube bleu hexagonal (r40_3 à r40_5), canon gris multitube de profil (r39_3 à r39_5, r40_0 à r40_2), en perspective (r39_6 à r39_8), vu de face (r39_9). Pièces de montage, pas un perso."
+  },
+  {
+   "nom": "sphere_oeil",
+   "images": [
+    "r39_10"
+   ],
+   "description": "Petite sphère blanche à reflets bleus (œil / capteur / bille). Peut servir de drone-caméra pour le scan."
+  },
+  {
+   "nom": "tourelle",
+   "images": [
+    "r45_0"
+   ],
+   "description": "Grosse tourelle grise à 7 canons noirs en hexagone, deux pointes en étoile et deux chenilles, vue de face (122x154). Arme lourde / canon géant de Metallix ou défense du repaire."
+  },
+  {
+   "nom": "emeraudes",
+   "images": [
+    "r48_10",
+    "r49_3",
+    "r49_4",
+    "r50_6",
+    "r51_23",
+    "r51_24",
+    "r52_25"
+   ],
+   "description": "Les 7 émeraudes : jaune, verte, bleue, blanche, violette, cyan, rouge. Objets, pas des persos."
+  },
+  {
+   "nom": "tetes",
+   "images": [
+    "r36_0",
+    "r36_1",
+    "r36_2",
+    "r36_3",
+    "r36_4",
+    "r36_5",
+    "r36_6",
+    "r36_7",
+    "r36_8",
+    "r36_9",
+    "r36_10",
+    "r36_11",
+    "r36_12",
+    "r36_13",
+    "r36_14",
+    "r36_15",
+    "r36_16",
+    "r36_17",
+    "r36_18",
+    "r36_19",
+    "r36_20",
+    "r36_21",
+    "r36_22",
+    "r36_23",
+    "r36_24",
+    "r36_25",
+    "r37_0",
+    "r37_1",
+    "r37_2",
+    "r37_3",
+    "r37_4",
+    "r37_5",
+    "r37_6",
+    "r37_7",
+    "r37_8",
+    "r37_9",
+    "r37_10",
+    "r37_11",
+    "r37_12",
+    "r37_13",
+    "r37_14",
+    "r37_15",
+    "r38_0",
+    "r38_1",
+    "r38_2",
+    "r38_3",
+    "r38_4",
+    "r38_5",
+    "r38_6",
+    "r38_7",
+    "r38_8",
+    "r38_9",
+    "r38_10",
+    "r38_11",
+    "r38_12",
+    "r38_13",
+    "r38_14",
+    "r38_15",
+    "r38_16",
+    "r38_17",
+    "r38_18",
+    "r38_19",
+    "r38_20",
+    "r38_21",
+    "r38_22",
+    "r38_23",
+    "r38_24",
+    "r38_25",
+    "r38_26",
+    "r38_27"
+   ],
+   "description": "Têtes séparées (planche modulaire) : 3 séries de la tête normale (face, dos, profils, regard haut/bas, bouche ouverte) + série de têtes plus hérissées aux yeux jaunes ; les petites calottes grises (r36_13, r37_15, r38_27) sont des dessus de tête. À poser sur les corps sans tête uniquement ; NE JAMAIS afficher seules."
+  },
+  {
+   "nom": "tetes_endommagees",
+   "images": [
+    "r39_0",
+    "r39_1",
+    "r39_2"
+   ],
+   "description": "Têtes abîmées avec étincelles rouges/jaunes (vont avec le corps endommagé sans tête r41_0). Ne jamais afficher seules."
+  },
+  {
+   "nom": "corps_sans_tete",
+   "images": [
+    "r20_0",
+    "r20_1",
+    "r20_2",
+    "r20_3",
+    "r20_4",
+    "r20_5",
+    "r20_6",
+    "r20_7",
+    "r20_8",
+    "r20_9",
+    "r20_10",
+    "r20_11",
+    "r20_12",
+    "r20_13",
+    "r20_14",
+    "r20_15",
+    "r20_16",
+    "r20_17",
+    "r21_0",
+    "r21_1",
+    "r21_2",
+    "r21_3",
+    "r21_4",
+    "r21_5",
+    "r21_6",
+    "r21_7",
+    "r21_8",
+    "r21_9",
+    "r21_10",
+    "r21_11",
+    "r21_12",
+    "r21_13",
+    "r21_14",
+    "r21_15",
+    "r21_16",
+    "r21_17",
+    "r21_18",
+    "r21_19",
+    "r22_0",
+    "r22_1",
+    "r22_2",
+    "r22_3",
+    "r22_4",
+    "r22_5",
+    "r22_6",
+    "r22_7",
+    "r22_8",
+    "r22_9",
+    "r22_10",
+    "r22_11",
+    "r22_12",
+    "r22_13",
+    "r22_14",
+    "r22_15",
+    "r22_16",
+    "r22_17",
+    "r22_18",
+    "r22_19",
+    "r22_20",
+    "r22_21",
+    "r23_0",
+    "r23_1",
+    "r23_2",
+    "r23_3",
+    "r23_4",
+    "r23_5",
+    "r23_6",
+    "r23_7",
+    "r23_8",
+    "r23_9",
+    "r23_10",
+    "r23_11",
+    "r23_12",
+    "r23_13",
+    "r23_14",
+    "r23_15",
+    "r23_16",
+    "r23_17",
+    "r23_18",
+    "r24_0",
+    "r24_1",
+    "r24_2",
+    "r24_3",
+    "r24_4",
+    "r24_5",
+    "r24_6",
+    "r24_7",
+    "r24_8",
+    "r24_9",
+    "r24_10",
+    "r24_11",
+    "r24_12",
+    "r24_13",
+    "r24_14",
+    "r24_15",
+    "r24_16",
+    "r24_17",
+    "r25_0",
+    "r25_1",
+    "r25_2",
+    "r25_3",
+    "r25_4",
+    "r25_5",
+    "r25_6",
+    "r25_7",
+    "r25_8",
+    "r25_9",
+    "r25_10",
+    "r25_11",
+    "r25_12",
+    "r25_13",
+    "r25_14",
+    "r25_15",
+    "r25_16",
+    "r25_17",
+    "r26_0",
+    "r26_1",
+    "r26_2",
+    "r26_3",
+    "r26_4",
+    "r26_5",
+    "r26_6",
+    "r26_7",
+    "r26_8",
+    "r26_9",
+    "r26_10",
+    "r26_11",
+    "r26_12",
+    "r26_13",
+    "r26_14",
+    "r26_15",
+    "r26_16",
+    "r26_17",
+    "r26_18",
+    "r26_19",
+    "r26_20",
+    "r26_21",
+    "r27_0",
+    "r27_1",
+    "r27_2",
+    "r27_3",
+    "r27_4",
+    "r27_5",
+    "r27_6",
+    "r27_7",
+    "r27_8",
+    "r27_9",
+    "r27_10",
+    "r27_11",
+    "r27_12",
+    "r27_13",
+    "r27_14",
+    "r27_15",
+    "r27_16",
+    "r32_0",
+    "r32_1",
+    "r32_2",
+    "r32_3",
+    "r34_0",
+    "r34_1",
+    "r34_2",
+    "r34_3",
+    "r41_0"
+   ],
+   "description": "Corps SANS TÊTE : copies des poses des lignes 0 à 10 (et des coups d'épée / de sabres r32_0..3, r34_0..3, du corps endommagé r41_0) prévues pour y coller une tête de la série « tetes ». NE JAMAIS les afficher tels quels (perso décapité)."
+  },
+  {
+   "nom": "torses_et_epaules",
+   "images": [
+    "r18_0",
+    "r18_1",
+    "r18_2",
+    "r18_3",
+    "r18_4",
+    "r18_5",
+    "r18_6",
+    "r18_7",
+    "r18_8",
+    "r18_9",
+    "r18_10",
+    "r18_11",
+    "r18_12",
+    "r18_13",
+    "r18_14",
+    "r18_15",
+    "r18_16",
+    "r18_17",
+    "r18_18",
+    "r18_19",
+    "r18_20",
+    "r18_21",
+    "r18_22",
+    "r18_23",
+    "r18_24",
+    "r18_25",
+    "r18_26",
+    "r18_27",
+    "r18_28",
+    "r18_29",
+    "r18_30",
+    "r19_0",
+    "r19_1",
+    "r19_2",
+    "r19_3",
+    "r19_4",
+    "r19_5",
+    "r19_6",
+    "r19_7",
+    "r19_8",
+    "r19_9",
+    "r19_10",
+    "r19_11",
+    "r19_12",
+    "r19_13",
+    "r19_14",
+    "r19_15",
+    "r19_16",
+    "r19_17",
+    "r19_18",
+    "r19_19",
+    "r19_20",
+    "r19_21",
+    "r19_22",
+    "r19_23",
+    "r19_24",
+    "r19_25"
+   ],
+   "description": "Morceaux de buste : épaules et emblème vus de face / de dos / de profil, petites pièces de cou ; r19_6 = corps accroupi sans tête, r19_11..13 = buste avec bras. Pièces de montage, jamais seules."
+  },
+  {
+   "nom": "mains",
+   "images": [
+    "r41_1",
+    "r41_2",
+    "r41_3",
+    "r41_4",
+    "r41_5",
+    "r41_6",
+    "r41_7",
+    "r41_8",
+    "r41_9",
+    "r41_10",
+    "r41_11",
+    "r41_12",
+    "r41_13",
+    "r41_14",
+    "r41_15"
+   ],
+   "description": "Mains gantées seules (ouverte, poing, griffe, index pointé, paume…). Pièces de montage."
+  },
+  {
+   "nom": "bras",
+   "images": [
+    "r42_0",
+    "r42_1",
+    "r42_2",
+    "r42_3",
+    "r42_4",
+    "r42_5",
+    "r42_6",
+    "r42_7",
+    "r42_8",
+    "r42_9",
+    "r42_10",
+    "r42_11",
+    "r42_12",
+    "r42_13",
+    "r42_14",
+    "r42_15",
+    "r42_16",
+    "r42_17",
+    "r42_18",
+    "r42_19",
+    "r42_20",
+    "r42_21",
+    "r42_22",
+    "r42_23",
+    "r42_24",
+    "r42_25",
+    "r42_26",
+    "r42_27",
+    "r42_28",
+    "r43_0",
+    "r43_1",
+    "r43_2",
+    "r43_3",
+    "r43_4",
+    "r43_5",
+    "r43_6",
+    "r43_7",
+    "r43_8",
+    "r43_9",
+    "r43_10",
+    "r43_11",
+    "r43_12",
+    "r43_13",
+    "r43_14",
+    "r43_15",
+    "r43_16",
+    "r43_17",
+    "r43_18",
+    "r43_19",
+    "r43_20",
+    "r43_21",
+    "r43_22",
+    "r43_23",
+    "r43_24",
+    "r43_25",
+    "r43_26",
+    "r43_27",
+    "r43_28",
+    "r43_29",
+    "r44_0",
+    "r44_1",
+    "r44_2",
+    "r44_3",
+    "r44_4",
+    "r44_5",
+    "r44_6",
+    "r44_7",
+    "r44_8",
+    "r44_9",
+    "r46_0",
+    "r46_1",
+    "r46_2",
+    "r47_0",
+    "r47_1",
+    "r47_2",
+    "r47_3",
+    "r47_4",
+    "r47_5",
+    "r48_0",
+    "r48_1",
+    "r48_2",
+    "r48_3",
+    "r48_4",
+    "r48_5",
+    "r48_6",
+    "r48_7",
+    "r48_8",
+    "r48_9",
+    "r49_0",
+    "r49_1",
+    "r49_2",
+    "r50_0",
+    "r50_1",
+    "r50_2",
+    "r50_3",
+    "r50_4",
+    "r50_5"
+   ],
+   "description": "Bras et avant-bras seuls dans toutes les positions (dont r46_2 et r49_2 : avant-bras tenant un sabre laser ; r43_23..29 : petites tiges grises d'articulation). Pièces de montage."
+  },
+  {
+   "nom": "jambes",
+   "images": [
+    "r51_0",
+    "r51_1",
+    "r51_2",
+    "r51_3",
+    "r51_4",
+    "r51_5",
+    "r51_6",
+    "r51_7",
+    "r51_8",
+    "r51_9",
+    "r51_10",
+    "r51_11",
+    "r51_12",
+    "r51_13",
+    "r51_14",
+    "r51_15",
+    "r51_16",
+    "r51_17",
+    "r51_18",
+    "r51_19",
+    "r51_20",
+    "r51_21",
+    "r51_22",
+    "r52_0",
+    "r52_1",
+    "r52_2",
+    "r52_3",
+    "r52_4",
+    "r52_5",
+    "r52_6",
+    "r52_7",
+    "r52_8",
+    "r52_9",
+    "r52_10",
+    "r52_11",
+    "r52_12",
+    "r52_13",
+    "r52_14",
+    "r52_15",
+    "r52_16",
+    "r52_17",
+    "r52_18",
+    "r52_19",
+    "r52_20",
+    "r52_21",
+    "r52_22",
+    "r52_23",
+    "r52_24",
+    "r53_0",
+    "r53_1",
+    "r53_2",
+    "r53_3",
+    "r53_4",
+    "r53_5",
+    "r53_6",
+    "r53_7",
+    "r53_8",
+    "r53_9",
+    "r53_10",
+    "r53_11",
+    "r54_0",
+    "r54_1",
+    "r54_2",
+    "r54_3",
+    "r54_4",
+    "r54_5",
+    "r54_6",
+    "r54_7",
+    "r54_8",
+    "r54_9",
+    "r54_10",
+    "r54_11",
+    "r54_12",
+    "r54_13",
+    "r54_14",
+    "r54_15",
+    "r54_16",
+    "r54_17",
+    "r55_0",
+    "r55_1",
+    "r55_2",
+    "r55_3",
+    "r55_4",
+    "r55_5",
+    "r55_6",
+    "r55_7",
+    "r55_8",
+    "r55_9",
+    "r55_10",
+    "r55_11",
+    "r55_12",
+    "r55_13",
+    "r55_14",
+    "r55_15",
+    "r55_16",
+    "r55_17",
+    "r55_18",
+    "r55_19",
+    "r55_20",
+    "r55_21",
+    "r55_22",
+    "r55_23",
+    "r55_24",
+    "r55_25",
+    "r55_26"
+   ],
+   "description": "Jambes et paires de jambes seules (debout, en course, en vol avec semelles-propulseurs à point jaune ; r53_6..11 : tiges grises). Pièces de montage."
+  }
+ ],
+ "a_eviter": [
+  {
+   "image": "r4_16",
+   "raison": "Pose acrobatique ambiguë (plonge tête en avant, griffe levée) : peut passer pour une chute ou un perso à l'envers."
+  },
+  {
+   "image": "r4_17",
+   "raison": "Pose acrobatique ambiguë (corps tordu, jambe en l'air, bras pendant) : ressemble à une chute."
+  },
+  {
+   "image": "r32_5",
+   "raison": "Même pose acrobatique ambiguë que r4_16 (plonge en vrille, griffe levée)."
+  },
+  {
+   "image": "r9_21",
+   "raison": "Corps de face, tête tournée vers la GAUCHE, jambes écartées : pose de transition illisible et dans l'autre sens."
+  },
+  {
+   "image": "r9_22",
+   "raison": "Idem r9_21 (tête vers la gauche, corps tordu)."
+  },
+  {
+   "image": "r6_4",
+   "raison": "Ramassé en boule au sol, piquants et bras-canon mêlés : illisible."
+  },
+  {
+   "image": "r5_2",
+   "raison": "Saut groupé compact, illisible en plan large."
+  },
+  {
+   "image": "r5_18",
+   "raison": "Saut groupé compact (genoux sous le menton) : ressemble à une boule."
+  },
+  {
+   "image": "r3_10",
+   "raison": "Image de passage course -> sprint, seule elle ressemble à une glissade."
+  },
+  {
+   "image": "r16_0",
+   "raison": "Boule vue par la tranche : seule, ne ressemble pas à Metallix (fuseau bleu)."
+  },
+  {
+   "image": "r20_0",
+   "raison": "Exemple : toutes les images des lignes 20 à 27 sont des corps SANS TÊTE (voir effets/corps_sans_tete)."
+  },
+  {
+   "image": "r32_0",
+   "raison": "Corps sans tête dans la lame d'énergie : utiliser r12_0 (avec tête)."
+  },
+  {
+   "image": "r34_0",
+   "raison": "Corps sans tête aux sabres : utiliser r13_0 (avec tête)."
+  },
+  {
+   "image": "r41_0",
+   "raison": "Corps endommagé SANS TÊTE : utiliser r17_0."
+  }
+ ],
+ "manque": [
+  "coup reçu / encaisse un coup (aucune image de dégât : seulement l'état endommagé r17_0)",
+  "projeté en arrière, chute, au sol, se relève (aucune image)",
+  "KO / destruction / explosion : aucune image de chute ni d'explosion ; seulement la carcasse à étincelles r17_0 et les yeux qui s'éteignent de face (s_eteint_de_face, r7_18 -> r7_17)",
+  "scan : pas d'animation (utiliser portrait_buste r35_1 ou regard_bas + effet de balayage rouge fait par le moteur)",
+  "rayon laser / faisceau d'énergie (seulement le canon du bras qui s'allume r0_17, la mitrailleuse r4_9, les missiles r40_6..8)",
+  "projectile de canon simple (boule d'énergie, balle)",
+  "bouche qui parle (pas d'alternance bouche ouverte / fermée sur un même corps ; poses « crie_* » = bouche ouverte)",
+  "transformation / forme super (seulement la mise en boule à pointes)",
+  "garde qui bloque un coup, parade",
+  "chope / projection",
+  "émotions faibles : peur, tristesse, surprise, épuisement (à part endommage_etincelles), facepalm",
+  "atterrissage animé (seulement des poses fixes accroupies)",
+  "demi-tour (se retourner) propre"
+ ],
+ "meilleure_pose_dialogue": "r2_10",
+ "notes": "Échelle native : 1 pixel du sprite = 1 pixel de la planche (vérifié : aucune répétition de pixels par blocs 2x2). Hauteur debout 54 px (r2_10). Regarde vers la DROITE presque partout ; EXCEPTIONS : court (r3_0..9) et sprint (r3_11..13) regardent vers la GAUCHE, et les vues de face / de dos (lignes 7 à 9, r10_8..16, r32_7..11, r33_*) ont regarde='D' par convention (le miroir n'y change presque rien), SAUF quand la tête se tourne : r9_8, r9_12, r9_20 (dos, œil rouge à gauche) = 'G'. Poses « crie_* » (r1_8..r1_15, corps de trois quarts) : les têtes paires r1_8, r1_10, r1_12, r1_14 (et r1_9) regardent à GAUCHE, les impaires r1_11, r1_13, r1_15 à droite. Le portrait r35_1 regarde à GAUCHE. La planche est organisée en poses déclinées avec 3 orientations de tête (haute / droite / basse) : r2_0-2, r2_3-5, r2_6-8, r2_9-11, r1_2-4, r1_5-7, r1_17-19, r5_3-8, r5_9-14 ; ces triplets ne sont PAS des animations (ne pas les boucler). Les lignes 18 à 27 et 36 à 55 sont des pièces détachées (corps sans tête, têtes, bras, mains, jambes) : seulement dans 'effets'. Grand sprite isolé r14_0 = Metallix en pied haute définition (~3x), illustration de présentation ; r35_1 = portrait en buste. Découpe : work/metallix/postfix.py (boîtes de 3 images collées séparées, mains et sabres flottants des corps sans tête rattachés, r4_17 déplacée dans sheet_rgba.png). Les séquences coup_de_sabres et coup_de_pied_propulse_montant sont dans un ordre choisi par nous (dit dans leur description). Variantes « tête haute » (r2_9, r2_0, r2_3, r2_6, r1_2, r1_5, r1_17) : quelques pixels de différence avec la tête droite, peu lisibles ; seule la tête basse se voit nettement. Vue de face : r7_17 = yeux éteints, r7_18 = yeux allumés (seule différence). Les lignes 32-34 contiennent aussi des corps sans tête (r32_0..3, r34_0..4) ; r34_4 et r35_0 = bustes sans jambes (pièces)."
+}

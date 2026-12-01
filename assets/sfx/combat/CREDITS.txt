@@ -1,0 +1,581 @@
+CRÉDITS DES BRUITAGES — assets/sfx/combat/
+========================================================================
+Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
+Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
+383 fichiers, 93 sources.
+
+À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
+  - « Punch, slap, n' kick » par CGEffex (enregistrement, freesound #98341), adapté par congusbongus — CC-BY 3.0 — https://opengameart.org/content/punch-slap-n-kick
+  - « Soundimage.org – SFX Combat (Metal Clanks) » par Eric Matyas (www.soundimage.org) — Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org ») — https://soundimage.org/sfx-combat/
+  - « Cloth swing sounds » par Vinrax — CC-BY 3.0 — https://opengameart.org/content/cloth-swing-sounds
+  - « Bone, Fall, Ledge Climbing, Impact (Yo Frankie!) » par Yo Frankie! (Blender Foundation), publié par Lamoot — CC-BY 3.0 — https://opengameart.org/content/bone-fall-ledge-climbing-impact-yo-frankie
+  - « Body Hitting Ground » par dklon — CC-BY 3.0 — https://opengameart.org/content/body-hitting-ground
+  - « Super Foley Pack » par dklon — CC-BY 3.0 — https://opengameart.org/content/super-foley-pack
+  - « Falling Rock » par spookymodem — CC-BY 3.0 — https://opengameart.org/content/falling-rock
+  - « Mining Pick » par spookymodem — CC-BY 3.0 — https://opengameart.org/content/mining-pick
+  - « Thud Underfoot » par spookymodem — CC-BY 3.0 — https://opengameart.org/content/thud-underfoot
+  Les sources CC0 (BigSoundBank / Joseph Sardin, etc.) ne demandent rien, mais on les remercie aussi.
+
+DÉTAIL PAR SOURCE
+------------------------------------------------------------------------
+Pack    : Body Hitting Ground
+Auteur  : dklon
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/body-hitting-ground
+Fichiers (4) : chute_corps_sourde_01.wav, chute_corps_sourde_02.wav, chute_corps_sourde_03.wav, chute_corps_sourde_04.wav
+
+Pack    : Bone, Fall, Ledge Climbing, Impact (Yo Frankie!)
+Auteur  : Yo Frankie! (Blender Foundation), publié par Lamoot
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/bone-fall-ledge-climbing-impact-yo-frankie
+Fichiers (1) : chute_legere_01.wav
+
+Pack    : Cloth swing sounds
+Auteur  : Vinrax
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/cloth-swing-sounds
+Fichiers (5) : whoosh_vetement_01.wav, whoosh_vetement_02.wav, whoosh_vetement_03.wav, whoosh_vetement_04.wav, whoosh_vetement_05.wav
+
+Pack    : Falling Rock
+Auteur  : spookymodem
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/falling-rock
+Fichiers (1) : eboulement_01.wav
+
+Pack    : Mining Pick
+Auteur  : spookymodem
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/mining-pick
+Fichiers (4) : impact_pierre_01.wav, impact_pierre_02.wav, impact_pierre_03.wav, impact_pierre_04.wav
+
+Pack    : Punch, slap, n' kick
+Auteur  : CGEffex (enregistrement, freesound #98341), adapté par congusbongus
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/punch-slap-n-kick
+Fichiers (6) : coup_tres_lourd_kungfu_01.wav, coup_tres_lourd_kungfu_02.wav, coup_tres_lourd_kungfu_03.wav, coup_tres_lourd_kungfu_04.wav, coup_tres_lourd_kungfu_05.wav, coup_tres_lourd_kungfu_06.wav
+
+Pack    : Soundimage.org – SFX Combat (Metal Clanks)
+Auteur  : Eric Matyas (www.soundimage.org)
+Licence : Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)
+URL     : https://soundimage.org/sfx-combat/
+Fichiers (10) : metal_clank_01.wav, metal_clank_02.wav, metal_clank_03.wav, metal_clank_04.wav, metal_clank_05.wav, metal_clank_06.wav, metal_clank_07.wav, metal_clank_08.wav, metal_clank_09.wav, metal_clank_10.wav
+
+Pack    : Super Foley Pack
+Auteur  : dklon
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/super-foley-pack
+Fichiers (21) : chute_corps_sol_01.wav, chute_corps_sol_02.wav, chute_corps_sol_03.wav, chute_corps_sol_04.wav, chute_corps_sol_05.wav, claque_poignet_01.wav, claque_poignet_02.wav, claque_poignet_03.wav, coup_lourd_cuir_01.wav, coup_lourd_cuir_02.wav, coup_lourd_cuir_03.wav, coup_lourd_cuir_04.wav, coup_ventre_01.wav, coup_ventre_02.wav, coup_ventre_03.wav, coup_ventre_04.wav, coup_ventre_05.wav, pieds_traines_01.wav, pieds_traines_02.wav, pieds_traines_03.wav, pieds_traines_04.wav
+
+Pack    : Thud Underfoot
+Auteur  : spookymodem
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/thud-underfoot
+Fichiers (1) : reception_tres_lourde_01.wav
+
+Pack    : 10 Impact/Shield Blocks
+Auteur  : StarNinjas
+Licence : CC0
+URL     : https://opengameart.org/content/10-impactshield-blocks
+Fichiers (6) : parade_garde_01.wav, parade_garde_02.wav, parade_garde_03.wav, parade_garde_04.wav, parade_garde_05.wav, parade_garde_06.wav
+
+Pack    : 100 CC0 metal and wood SFX
+Auteur  : rubberduck
+Licence : CC0
+URL     : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+Fichiers (16) : craquement_sec_01.wav, craquement_sec_02.wav, craquement_sec_03.wav, craquement_sec_04.wav, fracas_bois_01.wav, fracas_bois_02.wav, impact_mur_01.wav, impact_mur_02.wav, impact_mur_03.wav, impact_mur_04.wav, impact_mur_metal_01.wav, metal_coup_01.wav, metal_coup_02.wav, metal_coup_03.wav, metal_coup_04.wav, metal_coup_05.wav
+
+Pack    : 12 wet towel hitting/falling/punching floor sounds
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0
+URL     : https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds
+Fichiers (8) : impact_sol_lourd_01.wav, impact_sol_lourd_02.wav, impact_sol_lourd_03.wav, impact_sol_lourd_04.wav, impact_sol_lourd_05.wav, impact_sol_lourd_06.wav, impact_sol_lourd_07.wav, impact_sol_lourd_08.wav
+
+Pack    : 27 Metal Audio Samples (SFX)
+Auteur  : blacklodgegames
+Licence : CC0
+URL     : https://opengameart.org/content/27-metal-audio-samples-sfx
+Fichiers (6) : metal_sourd_01.wav, metal_sourd_02.wav, metal_sourd_03.wav, metal_sourd_04.wav, metal_sourd_05.wav, metal_sourd_06.wav
+
+Pack    : 33 metal clang sounds from cast iron pans
+Auteur  : bart (Bart Kelsey)
+Licence : CC0
+URL     : https://opengameart.org/content/33-metal-clang-sounds-cast-iron-pans
+Fichiers (10) : metal_clang_fonte_01.wav, metal_clang_fonte_02.wav, metal_clang_fonte_03.wav, metal_clang_fonte_04.wav, metal_clang_fonte_05.wav, metal_clang_fonte_06.wav, metal_clang_fonte_07.wav, metal_clang_fonte_08.wav, metal_clang_fonte_09.wav, metal_clang_fonte_10.wav
+
+Pack    : 40 wet towel club/pound/hit/attack sounds
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0
+URL     : https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds
+Fichiers (12) : coup_leger_fouette_01.wav, coup_leger_fouette_02.wav, coup_leger_fouette_03.wav, coup_leger_fouette_04.wav, coup_leger_fouette_05.wav, coup_leger_fouette_06.wav, coup_leger_fouette_07.wav, coup_leger_fouette_08.wav, coup_leger_fouette_09.wav, coup_leger_fouette_10.wav, coup_leger_fouette_11.wav, coup_leger_fouette_12.wav
+
+Pack    : 75 CC0 breaking / falling / hit sfx
+Auteur  : rubberduck
+Licence : CC0
+URL     : https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+Fichiers (14) : debris_rocher_01.wav, debris_rocher_02.wav, debris_rocher_03.wav, debris_rocher_04.wav, debris_rocher_05.wav, debris_rocher_06.wav, debris_rocher_07.wav, debris_rocher_08.wav, debris_rocher_09.wav, parade_sourde_01.wav, parade_sourde_02.wav, parade_sourde_03.wav, parade_sourde_04.wav, parade_sourde_05.wav
+
+Pack    : BigSoundBank : « Aluminum frying pan edge 26cm » (#0383)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/bord-poele-en-aluminium-26cm-sample-s0383.html
+Fichiers (1) : metal_resonant_02.wav
+
+Pack    : BigSoundBank : « Aluminum pan bottom 26cm » (#0382)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fond-poele-en-aluminium-26cm-sample-s0382.html
+Fichiers (1) : metal_resonant_01.wav
+
+Pack    : BigSoundBank : « Ax on axe wedge » (#0706)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/ax-on-axe-wedge-s0706.html
+Fichiers (5) : metal_choc_01.wav, metal_choc_02.wav, metal_choc_03.wav, metal_choc_04.wav, metal_choc_05.wav
+
+Pack    : BigSoundBank : « Body Fall #1 » (#2452)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/body-fall-1-s2452.html
+Fichiers (1) : chute_corps_carrelage_01.wav
+
+Pack    : BigSoundBank : « Body Fall #2 » (#2453)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/body-fall-2-s2453.html
+Fichiers (1) : chute_corps_carrelage_02.wav
+
+Pack    : BigSoundBank : « Body fall #3 » (#2454)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/body-fall-3-s2454.html
+Fichiers (1) : chute_corps_carrelage_03.wav
+
+Pack    : BigSoundBank : « Body fall #4 » (#2455)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/body-fall-4-s2455.html
+Fichiers (1) : chute_corps_carrelage_04.wav
+
+Pack    : BigSoundBank : « Body fall #5 » (#2456)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/body-fall-5-s2456.html
+Fichiers (1) : chute_corps_carrelage_05.wav
+
+Pack    : BigSoundBank : « Canvas bag on floor » (#0576)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/canvas-bag-on-floor-s0576.html
+Fichiers (4) : chute_sac_01.wav, chute_sac_02.wav, chute_sac_03.wav, chute_sac_04.wav
+
+Pack    : BigSoundBank : « Copper cooker bottom 10cm (Sample) » (#0386)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/copper-cooker-bottom-10cm-sample-s0386.html
+Fichiers (1) : metal_resonant_03.wav
+
+Pack    : BigSoundBank : « Dig With a Shovel » (#1305)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/dig-with-a-shovel-s1305.html
+Fichiers (7) : glissade_terre_01.wav, glissade_terre_02.wav, glissade_terre_03.wav, glissade_terre_04.wav, glissade_terre_05.wav, glissade_terre_06.wav, glissade_terre_07.wav
+
+Pack    : BigSoundBank : « Fall 2 sheet steel bars #1 » (#1776)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fall-2-sheet-steel-bars-1-s1776.html
+Fichiers (1) : metal_chute_03.wav
+
+Pack    : BigSoundBank : « Fall 2 sheet steel bars #3 » (#1778)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fall-2-sheet-steel-bars-3-s1778.html
+Fichiers (1) : metal_chute_04.wav
+
+Pack    : BigSoundBank : « Fall of Stone » (#1022)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fall-of-stone-s1022.html
+Fichiers (10) : debris_pierres_01.wav, debris_pierres_02.wav, debris_pierres_03.wav, debris_pierres_04.wav, debris_pierres_05.wav, debris_pierres_06.wav, debris_pierres_07.wav, debris_pierres_08.wav, debris_pierres_09.wav, debris_pierres_10.wav
+
+Pack    : BigSoundBank : « Falling sheet steel bar #2 » (#1772)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/falling-sheet-steel-bar-2-s1772.html
+Fichiers (1) : metal_chute_01.wav
+
+Pack    : BigSoundBank : « Falling sheet steel bar #4 » (#1774)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/falling-sheet-steel-bar-4-s1774.html
+Fichiers (1) : metal_chute_02.wav
+
+Pack    : BigSoundBank : « Flag #1 » (#1787)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/flag-1-s1787.html
+Fichiers (1) : whoosh_tissu_01.wav
+
+Pack    : BigSoundBank : « Flag #2 » (#1788)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/flag-2-s1788.html
+Fichiers (1) : whoosh_tissu_02.wav
+
+Pack    : BigSoundBank : « Flag #3 » (#1789)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/flag-3-s1789.html
+Fichiers (1) : whoosh_tissu_03.wav
+
+Pack    : BigSoundBank : « Footsteps on gravels #1 » (#0510)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/steps-on-gravels-s0510.html
+Fichiers (3) : pas_gravier_01.wav, pas_gravier_02.wav, pas_gravier_03.wav
+
+Pack    : BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html
+Fichiers (7) : course_beton_01.wav, course_beton_02.wav, course_beton_03.wav, course_beton_04.wav, course_beton_05.wav, course_beton_06.wav, course_beton_07.wav
+
+Pack    : BigSoundBank : « Jumping on Concrete #2 » (#1836)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-concrete-2-s1836.html
+Fichiers (1) : atterrissage_beton_02.wav
+
+Pack    : BigSoundBank : « Jumping on Grass #1 » (#1839)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-grass-1-s1839.html
+Fichiers (1) : atterrissage_herbe_01.wav
+
+Pack    : BigSoundBank : « Jumping on concrete #1 » (#1835)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-concrete-1-s1835.html
+Fichiers (2) : atterrissage_beton_01.wav, saut_complet_beton_01.wav
+
+Pack    : BigSoundBank : « Jumping on dirt road #1 » (#1837)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-dirt-road-1-s1837.html
+Fichiers (1) : atterrissage_terre_01.wav
+
+Pack    : BigSoundBank : « Jumping on dirt road #2 » (#1838)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-dirt-road-2-s1838.html
+Fichiers (2) : atterrissage_terre_02.wav, saut_complet_terre_01.wav
+
+Pack    : BigSoundBank : « Jumping on grass #2 » (#1840)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-grass-2-s1840.html
+Fichiers (2) : atterrissage_herbe_02.wav, saut_complet_herbe_01.wav
+
+Pack    : BigSoundBank : « Jumping on wooden pontoon #1 » (#1841)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-wooden-pontoon-1-s1841.html
+Fichiers (1) : atterrissage_bois_01.wav
+
+Pack    : BigSoundBank : « Jumping on wooden pontoon #2 » (#1842)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-wooden-pontoon-2-s1842.html
+Fichiers (1) : atterrissage_bois_02.wav
+
+Pack    : BigSoundBank : « Metal Barrier: Closure #2 » (#2359)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/grinding-metal-barrier-closure-2-s2359.html
+Fichiers (1) : metal_tres_lourd_02.wav
+
+Pack    : BigSoundBank : « Metal barrier: Closure #1 » (#2358)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/grinding-metal-barrier-closure-1-s2358.html
+Fichiers (1) : metal_tres_lourd_01.wav
+
+Pack    : BigSoundBank : « Metal barrier: Closure #3 » (#2360)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/grinding-metal-barrier-closure-3-s2360.html
+Fichiers (1) : metal_tres_lourd_03.wav
+
+Pack    : BigSoundBank : « Punch #1 » (#0105)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-s0105.html
+Fichiers (1) : coup_poing_lourd_11.wav
+
+Pack    : BigSoundBank : « Punch #10 » (#2465)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-10-s2465.html
+Fichiers (1) : coup_poing_moyen_06.wav
+
+Pack    : BigSoundBank : « Punch #11 » (#2466)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-11-s2466.html
+Fichiers (1) : coup_poing_moyen_07.wav
+
+Pack    : BigSoundBank : « Punch #12 » (#2467)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-12-s2467.html
+Fichiers (1) : coup_poing_moyen_08.wav
+
+Pack    : BigSoundBank : « Punch #13 » (#2468)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-13-s2468.html
+Fichiers (1) : coup_poing_moyen_09.wav
+
+Pack    : BigSoundBank : « Punch #2 » (#0444)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punches-s0444.html
+Fichiers (9) : coup_poing_lourd_02.wav, coup_poing_lourd_03.wav, coup_poing_lourd_04.wav, coup_poing_lourd_05.wav, coup_poing_lourd_06.wav, coup_poing_lourd_07.wav, coup_poing_lourd_08.wav, coup_poing_lourd_09.wav, coup_poing_lourd_10.wav
+
+Pack    : BigSoundBank : « Punch #3 » (#0806)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punches-3-s0806.html
+Fichiers (6) : coup_sec_leger_01.wav, coup_sec_leger_02.wav, coup_sec_leger_03.wav, coup_sec_leger_04.wav, coup_sec_leger_05.wav, coup_sec_leger_06.wav
+
+Pack    : BigSoundBank : « Punch #4 » (#2459)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-4-s2459.html
+Fichiers (1) : coup_poing_moyen_01.wav
+
+Pack    : BigSoundBank : « Punch #5 » (#2460)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-5-s2460.html
+Fichiers (1) : coup_poing_moyen_02.wav
+
+Pack    : BigSoundBank : « Punch #6 » (#2461)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-6-s2461.html
+Fichiers (1) : coup_poing_moyen_03.wav
+
+Pack    : BigSoundBank : « Punch #7 » (#2462)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-7-s2462.html
+Fichiers (1) : coup_poing_moyen_04.wav
+
+Pack    : BigSoundBank : « Punch #8 » (#2463)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-8-s2463.html
+Fichiers (1) : coup_poing_lourd_01.wav
+
+Pack    : BigSoundBank : « Punch #9 » (#2464)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-9-s2464.html
+Fichiers (1) : coup_poing_moyen_05.wav
+
+Pack    : BigSoundBank : « Shot of shovel » (#1084)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/shot-shovel-s1084.html
+Fichiers (5) : metal_pelle_01.wav, metal_pelle_02.wav, metal_pelle_03.wav, metal_pelle_04.wav, metal_pelle_05.wav
+
+Pack    : BigSoundBank : « Slaps » (#0597)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/slaps-s0597.html
+Fichiers (8) : claque_01.wav, claque_02.wav, claque_03.wav, claque_04.wav, claque_05.wav, claque_06.wav, claque_07.wav, claque_08.wav
+
+Pack    : BigSoundBank : « Spanking » (#1152)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/spanking-s1152.html
+Fichiers (4) : claque_legere_01.wav, claque_legere_02.wav, claque_legere_03.wav, claque_legere_04.wav
+
+Pack    : BigSoundBank : « Step, Shoe on Stone Staircase » (#0606)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/step-shoe-on-stone-staircase-s0606.html
+Fichiers (4) : pas_escalier_pierre_01.wav, pas_escalier_pierre_02.wav, pas_escalier_pierre_03.wav, pas_escalier_pierre_04.wav
+
+Pack    : BigSoundBank : « Steps in the grass, quick » (#1254)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html
+Fichiers (4) : pas_herbe_rapide_01.wav, pas_herbe_rapide_02.wav, pas_herbe_rapide_03.wav, pas_herbe_rapide_04.wav
+
+Pack    : BigSoundBank : « Sword Through the Air » (#0128)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/sword-through-the-air-s0128.html
+Fichiers (1) : whoosh_rapide_12.wav
+
+Pack    : BigSoundBank : « Whoosh #1 » (#0572)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/whoosh-1-s0572.html
+Fichiers (6) : whoosh_rapide_01.wav, whoosh_rapide_02.wav, whoosh_rapide_03.wav, whoosh_rapide_04.wav, whoosh_rapide_05.wav, whoosh_rapide_06.wav
+
+Pack    : BigSoundBank : « Whoosh #10 » (#1798)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/whoosh-10-s1798.html
+Fichiers (1) : whoosh_moyen_13.wav
+
+Pack    : BigSoundBank : « Whoosh #2 » (#0573)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/whoosh-2-s0573.html
+Fichiers (5) : whoosh_rapide_07.wav, whoosh_rapide_08.wav, whoosh_rapide_09.wav, whoosh_rapide_10.wav, whoosh_rapide_11.wav
+
+Pack    : BigSoundBank : « Whoosh #3 » (#1795)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/whoosh-3-s1795.html
+Fichiers (1) : whoosh_lourd_01.wav
+
+Pack    : BigSoundBank : « Whoosh #4 » (#1796)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/whoosh-4-s1796.html
+Fichiers (1) : whoosh_lourd_02.wav
+
+Pack    : BigSoundBank : « Whoosh #5 » (#1797)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/whoosh-5-s1797.html
+Fichiers (1) : whoosh_moyen_12.wav
+
+Pack    : BigSoundBank : « Whoosh #6 » (#1799)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/whoosh-6-s1799.html
+Fichiers (1) : whoosh_moyen_14.wav
+
+Pack    : BigSoundBank : « Whoosh #7 » (#1800)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/whoosh-7-s1800.html
+Fichiers (1) : dash_rapide_01.wav
+
+Pack    : BigSoundBank : « Whoosh #8 » (#1801)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/whoosh-8-s1801.html
+Fichiers (1) : dash_rapide_02.wav
+
+Pack    : BigSoundBank : « Whoosh #9 » (#1802)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/whoosh-9-s1802.html
+Fichiers (1) : whoosh_moyen_15.wav
+
+Pack    : Cave In
+Auteur  : StarNinjas
+Licence : CC0
+URL     : https://opengameart.org/content/cave-in
+Fichiers (1) : eboulement_02.wav
+
+Pack    : Deep Bone Crack/Break SFX
+Auteur  : Zane Little Music
+Licence : CC0
+URL     : https://opengameart.org/content/deep-bone-crackbreak-sfx
+Fichiers (6) : sol_craque_01.wav, sol_craque_02.wav, sol_craque_03.wav, sol_craque_04.wav, sol_craque_05.wav, sol_craque_06.wav
+
+Pack    : Different steps on wood, stone, leaves, gravel and mud
+Auteur  : TinyWorlds
+Licence : CC0
+URL     : https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud
+Fichiers (3) : pas_boue_01.wav, pas_gravier_04.wav, pas_pierre_07.wav
+
+Pack    : Fantozzi's Footsteps (Grass/Sand & Stone)
+Auteur  : Fantozzi (freesound), découpé par qubodup
+Licence : CC0
+URL     : https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+Fichiers (10) : pas_herbe_01.wav, pas_herbe_02.wav, pas_herbe_03.wav, pas_herbe_04.wav, pas_pierre_01.wav, pas_pierre_02.wav, pas_pierre_03.wav, pas_pierre_04.wav, pas_pierre_05.wav, pas_pierre_06.wav
+
+Pack    : Impact
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0
+URL     : https://opengameart.org/content/impact
+Fichiers (3) : choc_sec_bois_01.wav, impact_pierre_05.wav, metal_impact_01.wav
+
+Pack    : Jump Landing Sound
+Auteur  : MentalSanityOff (freesound #148796), publié par qubodup
+Licence : CC0
+URL     : https://opengameart.org/content/jump-landing-sound
+Fichiers (1) : reception_lourde_01.wav
+
+Pack    : Medieval sound effects - Weapon Textures
+Auteur  : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm
+Licence : CC0
+URL     : https://opengameart.org/content/medieval-sound-effects-weapon-textures
+Fichiers (21) : dash_ultra_rapide_01.wav, dash_ultra_rapide_02.wav, dash_ultra_rapide_03.wav, dash_ultra_rapide_04.wav, dash_ultra_rapide_05.wav, dash_ultra_rapide_06.wav, whoosh_lourd_03.wav, whoosh_lourd_04.wav, whoosh_lourd_05.wav, whoosh_lourd_06.wav, whoosh_lourd_07.wav, whoosh_lourd_08.wav, whoosh_lourd_09.wav, whoosh_lourd_10.wav, whoosh_lourd_11.wav, whoosh_lourd_12.wav, whoosh_lourd_13.wav, whoosh_lourd_14.wav, whoosh_lourd_15.wav, whoosh_lourd_16.wav, whoosh_lourd_17.wav
+
+Pack    : Medieval sound effects - Weapon impacts
+Auteur  : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm
+Licence : CC0
+URL     : https://opengameart.org/content/medieval-sound-effects-weapon-impacts
+Fichiers (13) : choc_batons_01.wav, choc_batons_02.wav, choc_batons_03.wav, choc_batons_04.wav, choc_batons_05.wav, choc_batons_06.wav, metal_masse_01.wav, metal_masse_02.wav, metal_masse_03.wav, metal_masse_04.wav, parade_lourde_01.wav, parade_lourde_02.wav, parade_lourde_03.wav
+
+Pack    : Metal Impact Sounds
+Auteur  : BMacZero (Brian MacIntosh)
+Licence : CC0
+URL     : https://opengameart.org/content/metal-impact-sounds
+Fichiers (5) : metal_leger_01.wav, metal_leger_02.wav, metal_leger_03.wav, metal_sourd_07.wav, metal_sourd_08.wav
+
+Pack    : Metal clang sounds
+Auteur  : bart (Bart Kelsey)
+Licence : CC0
+URL     : https://opengameart.org/content/metal-clang-sounds
+Fichiers (3) : metal_grave_01.wav, metal_grave_02.wav, metal_grave_03.wav
+
+Pack    : Punch
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0
+URL     : https://opengameart.org/content/punch
+Fichiers (5) : coup_poing_tres_lourd_01.wav, coup_poing_tres_lourd_02.wav, coup_poing_tres_lourd_03.wav, coup_poing_tres_lourd_04.wav, coup_poing_tres_lourd_05.wav
+
+Pack    : Scrapes
+Auteur  : Jordan Irwin (AntumDeluge)
+Licence : CC0
+URL     : https://opengameart.org/content/scrapes
+Fichiers (8) : glissade_pierre_01.wav, glissade_pierre_02.wav, glissade_pierre_03.wav, glissade_pierre_04.wav, glissade_pierre_05.wav, glissade_pierre_06.wav, glissade_pierre_07.wav, glissade_pierre_08.wav
+
+Pack    : Sound Effects Pack
+Auteur  : OwlishMedia
+Licence : CC0
+URL     : https://opengameart.org/content/sound-effects-pack
+Fichiers (20) : claque_09.wav, coup_ventre_sourd_01.wav, coup_ventre_sourd_02.wav, coup_ventre_sourd_03.wav, course_01.wav, course_02.wav, course_03.wav, course_04.wav, course_05.wav, course_06.wav, glissade_legere_01.wav, glissade_legere_02.wav, pas_baskets_01.wav, pas_baskets_02.wav, pas_baskets_03.wav, pas_baskets_04.wav, pas_dur_01.wav, pas_dur_02.wav, pas_dur_03.wav, pas_dur_04.wav
+
+Pack    : Swish - bamboo stick weapon swhoshes
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0
+URL     : https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes
+Fichiers (18) : whoosh_moyen_01.wav, whoosh_moyen_02.wav, whoosh_moyen_03.wav, whoosh_moyen_04.wav, whoosh_moyen_05.wav, whoosh_moyen_06.wav, whoosh_moyen_07.wav, whoosh_moyen_08.wav, whoosh_moyen_09.wav, whoosh_moyen_10.wav, whoosh_moyen_11.wav, whoosh_tres_court_01.wav, whoosh_tres_court_02.wav, whoosh_tres_court_03.wav, whoosh_tres_court_04.wav, whoosh_tres_court_05.wav, whoosh_tres_court_06.wav, whoosh_tres_court_07.wav
+
+Pack    : Thwack Sounds
+Auteur  : Jordan Irwin (AntumDeluge)
+Licence : CC0
+URL     : https://opengameart.org/content/thwack-sounds
+Fichiers (2) : coup_sec_leger_07.wav, coup_sec_leger_08.wav
+
+Pack    : Wood and Metal Sound Effects: Volume 2
+Auteur  : Ogrebane (artisticdude)
+Licence : CC0
+URL     : https://opengameart.org/content/wood-and-metal-sound-effects-volume-2
+Fichiers (3) : metal_cliquetis_01.wav, metal_cliquetis_02.wav, metal_cliquetis_03.wav
+
+Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/
+           CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/
+           Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)

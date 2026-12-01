@@ -181,8 +181,8 @@
    "ancre": "pieds",
    "fps_conseille": 6,
    "description": "Debout, baisse les yeux, tourne la tête vers l'arrière et passe la main derrière la tête (se gratte l'arrière du crâne, tête basse).",
-   "usage": "gêné, embarrassé, « euh… oups » ; tenir r2_0 pour une réplique gênée.",
-   "interdit": "pas un salut, pas un coup."
+   "usage": "gêné, embarrassé, « euh… oups » ; tenir r2_0 pour une réplique gênée (en plan moyen).",
+   "interdit": "pas un salut, pas un coup ; r1_21-r2_1 : le visage est caché par les piquants (tête baissée), donc pas de gros plan sur ces images."
   },
   {
    "nom": "agite_l_index",
@@ -199,7 +199,7 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 8,
-   "description": "Se tourne de trois-quarts vers nous, lève la main, pointe du doigt (r2_4) puis lève l'index et l'agite (r2_5 / r2_6 : « non, non »). Pour prolonger le geste, alterner r2_5 et r2_6.",
+   "description": "Se tourne de trois-quarts vers nous, lève la main, pointe du doigt (r2_4, main en « pistolet » : index vers la gauche, pouce levé) puis relève l'index qui s'agite (r2_5 / r2_6, pouce toujours levé ; à cette taille la main peut aussi se lire comme un V). Pour prolonger le geste, alterner r2_5 et r2_6.",
    "usage": "faire la leçon, taquiner, refuser avec assurance (« tss tss, trop lent »).",
    "interdit": "ne pas utiliser pour un coup de poing."
   },
@@ -566,7 +566,7 @@
    "interdit": "ne pas faire pivoter l'image pour simuler la rotation."
   },
   {
-   "nom": "pirouette_en_l_air",
+   "nom": "demi_tour_en_l_air",
    "categorie": "saut",
    "images": [
     "r21_9",
@@ -580,12 +580,12 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 12,
-   "description": "En l'air, fait un tour complet sur lui-même à l'horizontale (profil → dos → profil), bras et jambes écartés ; jamais tête en bas.",
-   "usage": "figure acrobatique en sautant (esquive aérienne frimeuse).",
-   "interdit": "pas pour un perso touché."
+   "description": "En l'air, bras et jambes écartés, fait un DEMI-tour sur lui-même autour de l'axe vertical : trois-quarts gauche (r21_9) → profil gauche (r21_10) → de dos (r21_11) → profil DROIT (r21_12) → trois-quarts droit (r21_13). Il commence tourné à gauche et FINIT TOURNÉ À DROITE (r21_12-13 sont les miroirs de r21_10 et r21_9). Jamais tête en bas.",
+   "usage": "se retourner en plein saut (frime, changer de direction en l'air). Ensuite, enchaîner avec des images tournées à droite (ou le miroir des images G).",
+   "interdit": "ce n'est PAS un tour complet : ne pas enchaîner directement avec une image tournée à gauche sans miroir ; pas pour un perso touché."
   },
   {
-   "nom": "salto_avant",
+   "nom": "salto_arriere",
    "categorie": "saut",
    "images": [
     "r17_2",
@@ -602,37 +602,12 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 16,
-   "description": "Salto avant complet en l'air : se penche, passe tête en bas (r17_4 à r17_8) et se rétablit.",
-   "usage": "esquive acrobatique, saut par-dessus un ennemi.",
-   "interdit": "jouer en entier et vite ; jamais une image isolée (tête en bas)."
+   "description": "Salto ARRIÈRE complet en l'air (vérifié image par image) : debout (r17_2), se renverse en arrière visage vers le ciel, pieds lancés devant lui (r17_3-4), passe tête en bas (r17_5 à r17_8, la tête passe derrière lui puis dessous) et se rétablit (r17_9). (Le catalogue précédent l'appelait à tort « salto_avant » : ce sont les pieds qui partent vers l'avant, la tête vers l'arrière.)",
+   "usage": "esquive acrobatique vers l'arrière, prendre du recul en sautant (le déplacement doit aller vers la DROITE quand il regarde à gauche).",
+   "interdit": "jouer en entier et vite (16 i/s) ; jamais une image isolée (tête en bas) ; pas pour un perso touché ; pas un salto avant (il n'y en a pas de lisible sur la planche)."
   },
   {
-   "nom": "salto_arriere",
-   "categorie": "saut",
-   "images": [
-    "r17_20",
-    "r17_21",
-    "r17_22",
-    "r17_23",
-    "r17_24",
-    "r18_0",
-    "r18_1",
-    "r18_2",
-    "r18_3",
-    "r18_4",
-    "r18_5"
-   ],
-   "regarde": "G",
-   "boucle": "non",
-   "impact": null,
-   "ancre": "centre",
-   "fps_conseille": 16,
-   "description": "Salto arrière complet : se renverse visage vers le ciel, passe tête en bas, se rétablit (r18_5 debout en l'air).",
-   "usage": "esquive acrobatique vers l'arrière.",
-   "interdit": "jouer en entier ; jamais une image isolée (tête en bas) ; pas pour un perso touché."
-  },
-  {
-   "nom": "suspendu_une_main",
+   "nom": "suspendu_de_profil",
    "categorie": "special",
    "images": [
     "r13_0",
@@ -647,25 +622,25 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 6,
-   "description": "Suspendu par une main levée (à une barre / un rebord hors image), corps qui pend, jambes qui balancent un peu.",
-   "usage": "accroché à un rebord, une poignée, un vaisseau (la main doit toucher l'objet).",
-   "interdit": "pas debout au sol."
+   "description": "De profil, suspendu par les DEUX mains levées (la main du fond, grise, dépasse derrière la tête ; la main de devant, blanche, au-dessus), corps qui pend, jambes qui balancent un peu.",
+   "usage": "accroché à un rebord, une barre, un vaisseau (les mains doivent toucher l'objet, au-dessus de la tête).",
+   "interdit": "pas debout au sol ; ce n'est pas « une seule main »."
   },
   {
-   "nom": "suspendu_deux_mains",
+   "nom": "suspendu_de_face_change_de_prise",
    "categorie": "special",
    "images": [
     "r13_6",
     "r13_7"
    ],
    "regarde": "G",
-   "boucle": "propre",
+   "boucle": "non",
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 4,
-   "description": "Vu de face, suspendu à deux mains au-dessus de la tête, jambes pendantes.",
-   "usage": "accroché à deux mains (barre, rebord).",
-   "interdit": "pas debout."
+   "description": "Vu de face, suspendu à deux mains au-dessus de la tête, jambes pendantes. Les deux images sont TRÈS différentes (chaque main change de prise, la tête bouge) : c'est un mouvement de prise / d'escalade, pas une attente.",
+   "usage": "s'agripper ou grimper d'une prise à l'autre (une alternance par prise). Suspendu immobile : image fixe r13_7 (pose suspendu_de_face).",
+   "interdit": "pas debout ; ne pas faire boucler les 2 images pendant une attente (effet GIF qui tremble)."
   },
   {
    "nom": "homing_attack",
@@ -685,9 +660,27 @@
    "impact": 3,
    "ancre": "centre",
    "fps_conseille": 16,
-   "description": "Plonge vers l'avant (r7_15), se roule en vrille (r7_16), part en boule avec une flamme jaune à l'avant (r7_17), devient un éclair blanc-jaune (r7_18 = contact, Sonic caché dans la flamme), traînée comète (r7_19), boule allongée (r7_20) puis se déroule (r7_21-22). Tout part vers la GAUCHE (flamme devant, pointes derrière).",
-   "usage": "homing attack d'Evan (son attaque signature, à lui seul) : la boule doit toucher l'ennemi sur r7_18.",
-   "interdit": "réservé à Evan ; jamais en boucle ; jouer une seule fois par coup ; miroir obligatoire si on va à droite."
+   "description": "Plonge vers l'avant (r7_15), se roule en vrille (r7_16), part en boule avec une flamme jaune à l'avant (r7_17), devient un éclair blanc-jaune (r7_18 = contact, Sonic caché dans la flamme), traînée comète (r7_19), boule allongée (r7_20) puis se déroule (r7_21-22). Tout part vers la GAUCHE (flamme devant, pointes derrière). Même logique que la version verticale r11_28 / r12_0-2 (homing_vers_le_haut), où la flamme est en haut.",
+   "usage": "homing attack d'Evan (son attaque signature, à lui seul) : la boule doit toucher l'ennemi sur r7_18. Après le contact, la comète r7_19 et la boule r7_20 continuent DANS LE MÊME SENS : les placer au-delà de l'ennemi (Evan le traverse), jamais avant. L'animation finit en l'air (r7_22, il se déroule) : enchaîner avec tombe / atterrit.",
+   "interdit": "réservé à Evan ; jamais en boucle ; jouer une seule fois par coup ; miroir obligatoire si on va à droite ; r7_21 (tête en bas) jamais seule."
+  },
+  {
+   "nom": "homing_vers_le_haut",
+   "categorie": "attaque",
+   "images": [
+    "r11_28",
+    "r12_0",
+    "r12_1",
+    "r12_2"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Version VERTICALE de la homing attack : boule avec la flamme jaune en HAUT (r11_28), éclair blanc-jaune dont la masse blanche est en haut (r12_0 = contact), traînée comète tête en haut (r12_1), puis boule ovale verticale (r12_2). Tout part vers le HAUT.",
+   "usage": "homing attack sur un ennemi placé au-dessus d'Evan (robot ou drone en l'air, adversaire sur un toit) : la flamme / l'éclair doivent toucher l'ennemi sur r12_0 ; enchaîner ensuite avec tombe.",
+   "interdit": "réservé à Evan ; jamais retourner verticalement (l'attaque ne part pas vers le bas) ; c'est un bond en boule, pas un vol : pas de maintien en l'air ; une seule fois par coup."
   },
   {
    "nom": "vrille_sur_place",
@@ -789,9 +782,9 @@
    "impact": 3,
    "ancre": "pieds",
    "fps_conseille": 12,
-   "description": "Glisse sur les fesses, jambes tendues devant (pieds vers la gauche), puis un gros nuage de poussière se forme derrière lui (r9_17 à r10_2).",
-   "usage": "glissade-tacle pour faucher l'adversaire aux jambes, ou freinage en catastrophe.",
-   "interdit": "doit avancer vers la gauche (poussière derrière) ; pas une chute."
+   "description": "Glisse sur les fesses, jambes tendues devant (pieds vers la gauche), puis un gros nuage jaune-blanc jaillit À SES PIEDS, devant lui (côté gauche), et recouvre ses jambes (r9_17 à r10_2) : c'est le nuage d'impact du tacle, pas une traînée de poussière derrière lui. Contact = r9_17 (apparition du nuage).",
+   "usage": "glissade-tacle pour faucher l'adversaire aux jambes : les pieds (et le nuage) doivent arriver sur les jambes de l'ennemi à r9_17.",
+   "interdit": "doit avancer vers la gauche, pieds devant ; ne pas placer le nuage derrière lui ; pas une chute."
   },
   {
    "nom": "coup_de_marteau_gag",
@@ -1144,9 +1137,27 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Main posée sur le dessus de la tête (r34_0), puis la redescend devant lui et revient debout.",
-   "usage": "gêné ou en train de réfléchir (« hmm… »).",
-   "interdit": "pas un salut."
+   "description": "Vu de trois-quarts arrière, tête baissée vers la gauche, la main du fond levée DERRIÈRE la tête (r34_0 : il se gratte l'arrière du crâne ; la main n'est pas sur le dessus de la tête), puis il la redescend devant lui (r34_1-4, gros gant au premier plan) et revient debout de profil (r34_5).",
+   "usage": "gêné ou perplexe (« hmm… », « euh… ») en plan moyen.",
+   "interdit": "pas un salut ; visage peu visible sur r34_0-4 (vu un peu de dos) : pas de gros plan de dialogue dessus."
+  },
+  {
+   "nom": "assis_en_tailleur_tourne_la_tete",
+   "categorie": "idle",
+   "images": [
+    "r13_13",
+    "r13_14",
+    "r13_15",
+    "r13_16"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Assis par terre en tailleur, de face, mains posées au sol : regarde à gauche (r13_13), puis face caméra (r13_14-15), puis tourne la tête vers la DROITE (r13_16).",
+   "usage": "assis pendant une conversation (camp, pause), tourner la tête d'un interlocuteur à l'autre ; tenir r13_13 pour écouter quelqu'un à gauche, r13_14 pour parler au groupe, r13_16 pour quelqu'un à droite.",
+   "interdit": "pas un KO (il est assis volontairement, l'air calme) ; ne pas boucler."
   },
   {
    "nom": "poing_leve_puis_pouce",
@@ -1331,23 +1342,23 @@
    "image": "r2_0",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "Tête tournée vers l'arrière et baissée, main derrière la tête.",
-   "usage": "émotion : gêné, « oups », s'excuse."
+   "description": "Tête tournée vers l'arrière et baissée, main derrière la tête ; le visage est caché par les piquants.",
+   "usage": "émotion : gêné, « oups », s'excuse — en plan moyen seulement (pas de gros plan : on ne voit pas son visage)."
   },
   {
    "nom": "se_gratte_la_tete",
    "image": "r34_0",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "Main sur le dessus de la tête, regard en avant.",
-   "usage": "émotion : réflexion, perplexe, « hmm »."
+   "description": "Vu de trois-quarts arrière, tête baissée, main levée derrière la tête (pas sur le dessus).",
+   "usage": "émotion : perplexe, gêné, « hmm » — en plan moyen (visage peu visible)."
   },
   {
    "nom": "pointe_du_doigt",
    "image": "r2_4",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "De trois-quarts, bras tendu, index pointé vers la gauche.",
+   "description": "De trois-quarts, bras tendu, index pointé vers la gauche (pouce levé).",
    "usage": "dialogue : accuse, désigne, « toi ! », « là-bas ! »."
   },
   {
@@ -1355,15 +1366,55 @@
    "image": "r2_5",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "Index levé, main à hauteur d'épaule (« non, non »).",
-   "usage": "dialogue : taquin, fait la leçon, refuse."
+   "description": "Main levée à hauteur d'épaule, index relevé et pouce levé (à cette taille, peut se lire comme un V).",
+   "usage": "dialogue : taquin, crâneur, « trop facile », « tss tss »."
+  },
+  {
+   "nom": "pouce_leve_profil",
+   "image": "r13_17",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De profil, yeux mi-clos, petit sourire, pouce levé devant son visage.",
+   "usage": "dialogue de profil : « ok ! », « compte sur moi », sûr de lui (le seul pouce levé de profil de la planche)."
+  },
+  {
+   "nom": "sur_de_lui_yeux_mi_clos",
+   "image": "r13_18",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "De profil, debout bien droit, yeux mi-clos, menton levé, bras dans le dos (on ne voit pas ses mains).",
+   "usage": "dialogue : fier, hautain, « pff, facile », écoute d'un air supérieur."
+  },
+  {
+   "nom": "suspendu_de_face",
+   "image": "r13_7",
+   "regarde": "G",
+   "ancre": "centre",
+   "description": "Vu de face, suspendu à deux mains au-dessus de la tête, jambes pendantes.",
+   "usage": "accroché immobile à une barre / un rebord (les mains doivent toucher l'objet)."
+  },
+  {
+   "nom": "assis_en_tailleur_regarde_a_gauche",
+   "image": "r13_13",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Assis par terre en tailleur, de face, tête tournée vers la gauche.",
+   "usage": "dialogue posé : écoute quelqu'un placé à sa gauche."
+  },
+  {
+   "nom": "assis_en_tailleur_regarde_a_droite",
+   "image": "r13_16",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Assis par terre en tailleur, de face, tête tournée vers la DROITE.",
+   "usage": "dialogue posé : écoute quelqu'un placé à sa droite."
   },
   {
    "nom": "pointe_du_doigt_defi_de_face",
    "image": "r14_12",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "De face, bras tendu, index pointé vers la gauche.",
+   "description": "De trois-quarts gauche (fin de pose_defi_de_face), bras tendu, index pointé vers la gauche.",
    "usage": "dialogue : défi, « à ton tour ! »."
   },
   {
@@ -1483,7 +1534,7 @@
    "image": "r13_14",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "Assis par terre face caméra, genoux relevés, mains sur les genoux.",
+   "description": "Assis par terre en tailleur, face caméra, mains posées devant lui.",
    "usage": "dialogue posé : se repose, écoute une histoire, attend."
   },
   {
@@ -1603,8 +1654,8 @@
    "image": "r13_3",
    "regarde": "G",
    "ancre": "centre",
-   "description": "Suspendu d'une main.",
-   "usage": "accroché à un rebord."
+   "description": "De profil, suspendu par les deux mains levées (main du fond derrière la tête).",
+   "usage": "accroché à un rebord (les mains doivent toucher l'objet)."
   },
   {
    "nom": "tete_seule_face",
@@ -1644,7 +1695,7 @@
     "r12_0",
     "r12_1"
    ],
-   "description": "Gerbe blanche/jaune verticale puis traînée fine : jaillissement vers le HAUT (pointe en haut, base large en bas pour r12_0)."
+   "description": "Gerbe blanche/jaune verticale puis traînée fine : jaillissement vers le HAUT (r12_0 : masse blanche arrondie en haut = l'avant, rayons qui s'évasent vers le bas = l'arrière ; r12_1 : tête de comète en haut, queue effilée en bas). Ce sont aussi les images de l'animation homing_vers_le_haut."
   },
   {
    "nom": "souffle_d_eau",
@@ -2056,6 +2107,50 @@
    "raison": "rotation sur lui-même (profil droit → dos → profil gauche) : on ne sait pas où il regarde"
   },
   {
+   "image": "r17_20",
+   "raison": "ancien « salto_arriere » : il reste tête en bas, visage toujours tourné à gauche, pendant 4 images (r17_23 à r18_1) au lieu de tourner : ça se lit comme un sprite retourné à l'envers, pas comme un salto"
+  },
+  {
+   "image": "r17_21",
+   "raison": "ancien « salto_arriere » : il reste tête en bas, visage toujours tourné à gauche, pendant 4 images (r17_23 à r18_1) au lieu de tourner : ça se lit comme un sprite retourné à l'envers, pas comme un salto"
+  },
+  {
+   "image": "r17_22",
+   "raison": "ancien « salto_arriere » : il reste tête en bas, visage toujours tourné à gauche, pendant 4 images (r17_23 à r18_1) au lieu de tourner : ça se lit comme un sprite retourné à l'envers, pas comme un salto"
+  },
+  {
+   "image": "r17_23",
+   "raison": "ancien « salto_arriere » : il reste tête en bas, visage toujours tourné à gauche, pendant 4 images (r17_23 à r18_1) au lieu de tourner : ça se lit comme un sprite retourné à l'envers, pas comme un salto"
+  },
+  {
+   "image": "r17_24",
+   "raison": "ancien « salto_arriere » : il reste tête en bas, visage toujours tourné à gauche, pendant 4 images (r17_23 à r18_1) au lieu de tourner : ça se lit comme un sprite retourné à l'envers, pas comme un salto"
+  },
+  {
+   "image": "r18_0",
+   "raison": "ancien « salto_arriere » : il reste tête en bas, visage toujours tourné à gauche, pendant 4 images (r17_23 à r18_1) au lieu de tourner : ça se lit comme un sprite retourné à l'envers, pas comme un salto"
+  },
+  {
+   "image": "r18_1",
+   "raison": "ancien « salto_arriere » : il reste tête en bas, visage toujours tourné à gauche, pendant 4 images (r17_23 à r18_1) au lieu de tourner : ça se lit comme un sprite retourné à l'envers, pas comme un salto"
+  },
+  {
+   "image": "r18_2",
+   "raison": "ancien « salto_arriere » : il reste tête en bas, visage toujours tourné à gauche, pendant 4 images (r17_23 à r18_1) au lieu de tourner : ça se lit comme un sprite retourné à l'envers, pas comme un salto"
+  },
+  {
+   "image": "r18_3",
+   "raison": "ancien « salto_arriere » : il reste tête en bas, visage toujours tourné à gauche, pendant 4 images (r17_23 à r18_1) au lieu de tourner : ça se lit comme un sprite retourné à l'envers, pas comme un salto"
+  },
+  {
+   "image": "r18_4",
+   "raison": "ancien « salto_arriere » : il reste tête en bas, visage toujours tourné à gauche, pendant 4 images (r17_23 à r18_1) au lieu de tourner : ça se lit comme un sprite retourné à l'envers, pas comme un salto"
+  },
+  {
+   "image": "r18_5",
+   "raison": "ancien « salto_arriere » : il reste tête en bas, visage toujours tourné à gauche, pendant 4 images (r17_23 à r18_1) au lieu de tourner : ça se lit comme un sprite retourné à l'envers, pas comme un salto"
+  },
+  {
    "image": "r5_21",
    "raison": "accroupi en l'air bras tendu en arrière : ambigu (lancé par un partenaire dans le jeu)"
   },
@@ -2228,8 +2323,10 @@
   "forme Super (dorée) — absente des deux planches",
   "gros plans / portraits grand format (seulement des petites têtes r26_4-11 à l'échelle du jeu)",
   "se faire attraper / soulever / étrangler par un ennemi",
-  "coup reçu simple sans chute (recul léger debout)"
+  "coup reçu simple sans chute (recul léger debout)",
+  "salto AVANT lisible (seul le salto arrière r17_2-9 tourne correctement) et tour complet sur soi en l'air (seulement un demi-tour, r21_9-13)",
+  "dérapage / freinage net avec poussière (rien de clair ; r6_14 a une traînée rouge au pied mais reste ambigu)"
  ],
  "meilleure_pose_dialogue": "r0_0",
- "notes": "Échelle native : 1 pixel du sprite = 1 pixel de la planche (vérifié : aucun bloc 2×2/3×3, un pixel sur deux est aussi souvent identique à son voisin quelle que soit la parité). Evan debout = 33 px (r0_0), 23 px de large. Style : sprites GBA Sonic Advance 3, contour noir (16,16,16), bleu (0,64,232)/(0,32,152)/(0,0,96), gants (248,248,248). Sens par défaut : regarde à GAUCHE ; exceptions tournées à DROITE : r29_11-26, r30_0-18, r34_11-22, r5_10-12, r5_19 (voir 'regarde' de chaque entrée). Découpe : slice_sheet --bg 255,255,255 --exclude 0,1810,1032,133 (cadre de crédits exclu) puis work/evan/merge_fragments.py qui recolle 10 petits morceaux détachés dans leur image (r10_15→r10_16, r10_17→r10_18, r11_12→r11_11, r13_10→r13_9, r24_14→r24_13, r24_16/17→r24_15, r28_22→r28_21, r29_7→r29_6, r34_10→r34_11) ; --gap 2 aurait fusionné des images voisines. À relancer après toute nouvelle découpe. Le blanc pur 255 n'apparaît que dans le cadre de crédits : gants/yeux (248) intacts. Quelques étincelles de moins de 12 px (min-area) restent hors boîtes, sans importance. Doublons exacts sur la planche : r25_11-20 = r0_0-9 ; r32_14-21 = r2_23-r3_3 ; r23_21-r24_5 = r8_17-r9_0 ; r10_19-21/r11_0-4 = boules r5_3-6 ; r6_1/r6_2 = r5_24/r5_23 ; r7_16 = r6_11 ; r18_9/10 = r12_10/11 ; r34_11 = r29_11. Beaucoup d'images viennent d'actions propres au jeu (partenaires, stage spécial, figures) : seules celles dont le sens est clair sont cataloguées ; le reste des acrobaties tête en bas est dans a_eviter. Pas de bouche qui parle de profil : pour les dialogues, utiliser une pose fixe + sous-titre (les poses bouche ouverte r34_19/r34_23/r34_24 servent aux cris/protestations). Compléments utiles (garde, coups de poing, bras croisés, oui/non de la tête, expressions) : voir catalogue/evan_alt.json."
+ "notes": "Échelle native : 1 pixel du sprite = 1 pixel de la planche (vérifié : aucun bloc 2×2/3×3, un pixel sur deux est aussi souvent identique à son voisin quelle que soit la parité). Evan debout = 33 px (r0_0), 23 px de large. Style : sprites GBA Sonic Advance 3, contour noir (16,16,16), bleu (0,64,232)/(0,32,152)/(0,0,96), gants (248,248,248). Sens par défaut : regarde à GAUCHE ; exceptions tournées à DROITE : r29_11-26, r30_0-18, r34_11-22, r5_10-12, r5_19, r13_16 (tête), r21_12-13 (fin du demi-tour en l'air) (voir 'regarde' et la description de chaque entrée). Relecture adverse (2026-12) : salto_avant renommé salto_arriere (c'était un salto arrière), ancien salto_arriere mis dans a_eviter (reste à l'envers), pirouette_en_l_air renommée demi_tour_en_l_air (finit tournée à droite), nuage de glissade_tacle = à ses pieds (devant), suspendu_* renommés (deux mains), boucle du suspendu de face supprimée, ajouts homing_vers_le_haut, assis_en_tailleur_tourne_la_tete, pouce_leve_profil, sur_de_lui_yeux_mi_clos, suspendu_de_face, assis_en_tailleur_regarde_a_gauche/droite. Découpe : slice_sheet --bg 255,255,255 --exclude 0,1810,1032,133 (cadre de crédits exclu) puis work/evan/merge_fragments.py qui recolle 10 petits morceaux détachés dans leur image (r10_15→r10_16, r10_17→r10_18, r11_12→r11_11, r13_10→r13_9, r24_14→r24_13, r24_16/17→r24_15, r28_22→r28_21, r29_7→r29_6, r34_10→r34_11) ; --gap 2 aurait fusionné des images voisines. À relancer après toute nouvelle découpe. Le blanc pur 255 n'apparaît que dans le cadre de crédits : gants/yeux (248) intacts. Quelques étincelles de moins de 12 px (min-area) restent hors boîtes, sans importance. Doublons exacts sur la planche : r25_11-20 = r0_0-9 ; r32_14-21 = r2_23-r3_3 ; r23_21-r24_5 = r8_17-r9_0 ; r10_19-21/r11_0-4 = boules r5_3-6 ; r6_1/r6_2 = r5_24/r5_23 ; r7_16 = r6_11 ; r18_9/10 = r12_10/11 ; r34_11 = r29_11. Beaucoup d'images viennent d'actions propres au jeu (partenaires, stage spécial, figures) : seules celles dont le sens est clair sont cataloguées ; le reste des acrobaties tête en bas est dans a_eviter. Pas de bouche qui parle de profil : pour les dialogues, utiliser une pose fixe + sous-titre (les poses bouche ouverte r34_19/r34_23/r34_24 servent aux cris/protestations). Compléments utiles (garde, coups de poing, bras croisés, oui/non de la tête, expressions) : voir catalogue/evan_alt.json."
 }

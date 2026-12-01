@@ -1,0 +1,484 @@
+[
+ {
+  "fichier": "puissance/teleportation/teleport_whoosh_01.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "whoosh",
+   "claquement",
+   "apparition",
+   "rapide"
+  ],
+  "description": "Fouet complet : whoosh rapide terminé par un claquement sec (apparition éclair).",
+  "duree_s": 0.971,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/complete-whip-1-s2961.html",
+  "pack": "BigSoundBank : « Complete whip #1 » (#2961)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/teleport_whoosh_02.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "whoosh",
+   "claquement",
+   "apparition",
+   "rapide"
+  ],
+  "description": "Fouet complet : whoosh rapide terminé par un claquement sec (apparition éclair).",
+  "duree_s": 0.801,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/complete-whip-2-s2962.html",
+  "pack": "BigSoundBank : « Complete whip #2 » (#2962)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/teleport_envol_01.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "envol",
+   "froissement",
+   "whoosh"
+  ],
+  "description": "Envol d’oiseau bruité (battements d’ailes) : froissement d’air rapide qui s’éloigne (disparition, départ éclair).",
+  "duree_s": 1.916,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/flight-bird-1-s2891.html",
+  "pack": "BigSoundBank : « Flight Bird #1 » (#2891)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/teleport_envol_02.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "envol",
+   "froissement",
+   "whoosh"
+  ],
+  "description": "Envol d’oiseau bruité (battements d’ailes) : froissement d’air rapide qui s’éloigne (disparition, départ éclair).",
+  "duree_s": 1.306,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/flight-bird-2-s2892.html",
+  "pack": "BigSoundBank : « Flight bird #2 » (#2892)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/teleport_envol_03.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "envol",
+   "froissement",
+   "whoosh"
+  ],
+  "description": "Envol d’oiseau bruité (battements d’ailes) : froissement d’air rapide qui s’éloigne (disparition, départ éclair).",
+  "duree_s": 1.206,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/flight-bird-3-s2893.html",
+  "pack": "BigSoundBank : « Flight bird #3 » (#2893)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/teleport_envol_04.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "envol",
+   "froissement",
+   "whoosh"
+  ],
+  "description": "Envol d’oiseau bruité (battements d’ailes) : froissement d’air rapide qui s’éloigne (disparition, départ éclair).",
+  "duree_s": 1.422,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/flight-bird-4-s2894.html",
+  "pack": "BigSoundBank : « Flight bird #4 » (#2894)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/teleport_envol_05.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "envol",
+   "ailes"
+  ],
+  "description": "Pigeon qui s’envole d’une branche : battements d’ailes rapides (départ soudain).",
+  "duree_s": 1.769,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/flight-of-a-pigeon-s0840.html",
+  "pack": "BigSoundBank : « Flight of a Pigeon » (#0840)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/apparition_claque_01.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "apparition",
+   "claquement",
+   "sec"
+  ],
+  "description": "Claquement de fouet : « clac » sec et supersonique (apparition instantanée).",
+  "duree_s": 0.576,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/whip-crack-1-s2949.html",
+  "pack": "BigSoundBank : « Whip crack #1 » (#2949)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/apparition_claque_02.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "apparition",
+   "claquement",
+   "sec"
+  ],
+  "description": "Claquement de fouet : « clac » sec et supersonique (apparition instantanée).",
+  "duree_s": 0.543,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/whip-crack-2-s2950.html",
+  "pack": "BigSoundBank : « Whip crack #2 » (#2950)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/disparition_pop_01.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "pop",
+   "comique"
+  ],
+  "description": "Ballon qui éclate : « pop » sec (disparition comique).",
+  "duree_s": 0.179,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/balloon-burst-s0551.html",
+  "pack": "BigSoundBank : « Balloon: burst » (#0551)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/disparition_pop_02.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "pop",
+   "comique"
+  ],
+  "description": "Ballon qui éclate : « pop » sec (disparition comique).",
+  "duree_s": 0.263,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/balloon-burst-s0551.html",
+  "pack": "BigSoundBank : « Balloon: burst » (#0551)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/disparition_pop_03.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "pop",
+   "souffle"
+  ],
+  "description": "Bouchon de champagne qui saute : « pop » et petit souffle de gaz.",
+  "duree_s": 0.283,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/champagne-cork-2-s0648.html",
+  "pack": "BigSoundBank : « Champagne cork #2 » (#0648)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/disparition_pop_04.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "pop",
+   "plop"
+  ],
+  "description": "Ventouse qu’on décolle d’une vitre : « plop » d’air.",
+  "duree_s": 0.302,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/suction-cup-on-window-s1262.html",
+  "pack": "BigSoundBank : « Suction cup on window » (#1262)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/disparition_pop_05.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "teleportation",
+   "disparition",
+   "pop",
+   "plop"
+  ],
+  "description": "Ventouse qu’on décolle d’une vitre : « plop » d’air.",
+  "duree_s": 0.278,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/suction-cup-on-window-s1262.html",
+  "pack": "BigSoundBank : « Suction cup on window » (#1262)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_scintille_01.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "scintillement",
+   "carillon",
+   "cristallin",
+   "apparition"
+  ],
+  "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
+  "duree_s": 2.059,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/chimes-dream-1-s2079.html",
+  "pack": "BigSoundBank : « Chimes \"Dream\" #1 » (#2079)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_scintille_02.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "scintillement",
+   "carillon",
+   "cristallin",
+   "apparition"
+  ],
+  "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
+  "duree_s": 1.267,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/chimes-dream-2-s2080.html",
+  "pack": "BigSoundBank : « Chimes \"dream\" #2 » (#2080)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_scintille_03.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "scintillement",
+   "carillon",
+   "cristallin",
+   "apparition"
+  ],
+  "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
+  "duree_s": 1.007,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/chimes-dream-3-s2081.html",
+  "pack": "BigSoundBank : « Chimes \"dream\" #3 » (#2081)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_scintille_04.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "scintillement",
+   "carillon",
+   "cristallin",
+   "apparition"
+  ],
+  "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
+  "duree_s": 1.923,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/chimes-butterfly-1-s2087.html",
+  "pack": "BigSoundBank : « Chimes \"butterfly\" #1 » (#2087)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_scintille_05.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "scintillement",
+   "carillon",
+   "cristallin",
+   "apparition"
+  ],
+  "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
+  "duree_s": 1.957,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/chimes-butterfly-2-s2088.html",
+  "pack": "BigSoundBank : « Chimes \"butterfly\" #2 » (#2088)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_scintille_06.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "scintillement",
+   "carillon",
+   "cristallin",
+   "apparition"
+  ],
+  "description": "Carillon de petites tiges métalliques : scintillement cristallin (magie, apparition, étoiles).",
+  "duree_s": 1.967,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/chimes-butterfly-3-s2089.html",
+  "pack": "BigSoundBank : « Chimes \"butterfly\" #3 » (#2089)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_scintille_07.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "scintillement",
+   "carillon",
+   "cascade"
+  ],
+  "description": "Carillon d’attrape-rêves : cascade de tintements (sort magique).",
+  "duree_s": 6.373,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/dreamcatcher-s0040.html",
+  "pack": "BigSoundBank : « Dreamcatcher » (#0040)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_scintille_08.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "cliquetis",
+   "etrange",
+   "doux"
+  ],
+  "description": "Sculpture de petits coquillages qui s’entrechoquent : cliquetis doux et étrange.",
+  "duree_s": 4.765,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/shells-sculpture-s0038.html",
+  "pack": "BigSoundBank : « Shells sculpture » (#0038)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_etincelles_01.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "etincelles",
+   "petillement",
+   "continu"
+  ],
+  "description": "Bougie magique (cierge merveilleux) qui crépite : pétillement d’étincelles.",
+  "duree_s": 8.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/sparkling-candle-1-s1278.html",
+  "pack": "BigSoundBank : « Sparkling Candle #1 » (#1278)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_etincelles_02.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "etincelles",
+   "petillement",
+   "continu"
+  ],
+  "description": "Cierge merveilleux qui brûle : pétillement vif d’étincelles.",
+  "duree_s": 8.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/sparkling-candle-2-s1279.html",
+  "pack": "BigSoundBank : « Sparkling Candle #2 » (#1279)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_resonance_01.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "resonance",
+   "mystique",
+   "bol",
+   "aura"
+  ],
+  "description": "Bol tibétain frappé : tintement grave qui résonne longtemps (sceau magique, énergie mystique).",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/tibetan-bowl-struck-s1110.html",
+  "pack": "BigSoundBank : « Tibetan Bowl Struck #1 » (#1110)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/teleportation/magie_resonance_02.wav",
+  "categorie": "puissance/teleportation",
+  "tags": [
+   "magie",
+   "resonance",
+   "mystique",
+   "bol",
+   "aura"
+  ],
+  "description": "Bol tibétain frappé : tintement grave qui résonne longtemps (sceau magique, énergie mystique).",
+  "duree_s": 12.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/tibetan-bowl-struck-2-s2553.html",
+  "pack": "BigSoundBank : « Tibetan bowl struck #2 » (#2553)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ }
+]

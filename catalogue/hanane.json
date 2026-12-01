@@ -1,0 +1,829 @@
+{
+ "perso": "Hanane",
+ "key": "hanane",
+ "planche": "pack/references/sprites/Hanane_Surge.png",
+ "dossier_sprites": "assets/sprites/hanane",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 49,
+ "style": "Planche custom « Surge, S3&K Style » (ManiaMadnez), style Sonic 3 & Knuckles (Mega Drive), pixels 1:1, contour noir ; cheveux verts, combinaison jaune, gants blancs",
+ "animations": [
+  {
+   "nom": "idle",
+   "categorie": "idle",
+   "images": [
+    "r0_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Debout de profil vers la droite, poings posés sur les hanches, yeux ouverts, bouche fermée. Image fixe.",
+   "usage": "Perso immobile au sol (plan large ou moyen) ; base de toutes les scènes calmes et de la plupart des dialogues.",
+   "interdit": "Ne pas l'enchaîner en boucle avec d'autres images (perso immobile = image fixe)."
+  },
+  {
+   "nom": "cligne_des_yeux",
+   "categorie": "idle",
+   "images": [
+    "r0_0",
+    "r0_1",
+    "r0_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Poings sur les hanches : yeux ouverts, yeux fermés, yeux ouverts (un clignement). À l'image 1 (r0_1) le gant arrière et le museau bougent d'un pixel ou deux (c'est l'amorce de l'attente du jeu) : garder ce clignement court (1 image).",
+   "usage": "À glisser de temps en temps (toutes les 3-5 s) dans un plan fixe pour qu'elle ait l'air vivante.",
+   "interdit": "Ne pas répéter en continu (effet GIF)."
+  },
+  {
+   "nom": "regarde_la_camera",
+   "categorie": "emotion",
+   "images": [
+    "r0_1",
+    "r0_2",
+    "r0_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Ferme les yeux en tournant un peu la tête vers nous, le gant arrière se replace (0), rouvre les yeux écarquillés, pupille grise qui glisse (1), puis regarde droit vers le spectateur, yeux grands ouverts, pupille noire au centre, bouche neutre (2). Il n'y a AUCUNE paupière mi-close : ce n'est pas un air blasé.",
+   "usage": "Regard caméra (gag) : après une bêtise ou une vantardise d'un autre, elle se tourne vers le spectateur sans rien dire ; ou elle attend une réponse. Tenir ensuite la pose 'regard_camera', ou enchaîner 'tape_du_pied'.",
+   "interdit": "Ne pas l'utiliser pour un air blasé, ensommeillé ou fatigué (les yeux restent grands ouverts), ni pour une grosse surprise."
+  },
+  {
+   "nom": "tape_du_pied",
+   "categorie": "emotion",
+   "images": [
+    "r0_3",
+    "r0_4"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Poings sur les hanches, regarde vers nous (yeux grands ouverts), la pointe du pied avant se lève (1) et retombe (0).",
+   "usage": "Impatience (« bon, on y va ? »). 2 à 4 battements puis revenir à une image fixe.",
+   "interdit": "Ne pas laisser tourner pendant toute une réplique (effet GIF) ; pas pour marcher ni pour piétiner un ennemi."
+  },
+  {
+   "nom": "passe_la_main_dans_les_cheveux",
+   "categorie": "emotion",
+   "images": [
+    "r0_5",
+    "r0_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Lève le poing contre la joue, à hauteur du menton (0), puis remonte la main ouverte contre la joue et la mèche, doigts vers le haut (1). Elle regarde vers nous pendant le geste.",
+   "usage": "Geste nonchalant ou gêné (« euh… », « bah… », se recoiffe avec assurance). Tenir la dernière image.",
+   "interdit": "Ne pas utiliser comme parade ou charge d'attaque (la main est contre la tête, rien n'en sort)."
+  },
+  {
+   "nom": "ecarte_les_bras_puis_pointe",
+   "categorie": "emotion",
+   "images": [
+    "r0_7",
+    "r0_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 5,
+   "description": "Bras écartés le long du corps, paumes ouvertes (0), puis tend le bras et pointe l'index droit devant elle (1).",
+   "usage": "Dialogue : « Et alors ?… C'est TOI ! », accusation, ordre, désigner quelqu'un ou quelque chose. Tenir l'image 1.",
+   "interdit": "Ne pas utiliser pour un coup de poing (le bras pointe, il ne frappe pas)."
+  },
+  {
+   "nom": "eclair_du_doigt",
+   "categorie": "attaque",
+   "images": [
+    "r0_7",
+    "r0_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Les mêmes images qu'ecarte_les_bras_puis_pointe : préparation bras ouverts (0), index tendu vers l'avant (1). L'ÉCLAIR N'EXISTE PAS SUR LA PLANCHE.",
+   "usage": "Petit tir électrique depuis le bout du doigt : le moteur dessine l'éclair à partir du bout de l'index (x=35, y=27 dans la boîte de r0_8, côté droit) vers l'avant, à l'image 1 (impact).",
+   "interdit": "Ne pas l'utiliser sans dessiner l'éclair (sinon elle pointe juste du doigt) ; l'éclair part toujours du côté où elle regarde."
+  },
+  {
+   "nom": "attente_complete",
+   "categorie": "idle",
+   "images": [
+    "r0_1",
+    "r0_2",
+    "r0_3",
+    "r0_4",
+    "r0_3",
+    "r0_4",
+    "r0_3",
+    "r0_4",
+    "r0_5",
+    "r0_6",
+    "r0_7",
+    "r0_8",
+    "r0_9",
+    "r0_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Animation d'attente du jeu : ferme les yeux (0), les rouvre écarquillés (1), regarde vers nous (2), tape du pied 3 fois (pied levé en 3, 5, 7), poing contre la joue puis main dans les cheveux (8-9), bras écartés (10), pointe du doigt (11), bras écartés (12 = même image que 10), retour poings sur les hanches (13 = idle).",
+   "usage": "Quand Hanane attend en arrière-plan pendant que d'autres parlent ou traînent ; jouer une fois puis revenir à idle.",
+   "interdit": "Ne pas la jouer en boucle ni pendant qu'elle parle elle-même (trop de gestes qui volent la réplique)."
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r1_0",
+    "r1_1",
+    "r1_2",
+    "r1_3",
+    "r1_4",
+    "r1_5",
+    "r1_6",
+    "r1_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Cycle de marche de profil vers la droite, 8 images (bras et jambes alternés, buste un peu penché en avant).",
+   "usage": "Se déplacer au sol à vitesse normale.",
+   "interdit": "Ne pas l'utiliser sur place (glissement) ni pour courir vite (prendre 'court')."
+  },
+  {
+   "nom": "court",
+   "categorie": "deplacement",
+   "images": [
+    "r2_0",
+    "r2_1",
+    "r2_2",
+    "r2_3"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 16,
+   "description": "Course rapide à la Sonic : jambes en roue (« 8 » flou de jambes et de chaussures), buste penché en avant, bras en arrière.",
+   "usage": "Sprint / course à grande vitesse vers l'avant.",
+   "interdit": "Ne pas l'utiliser pour une marche ou sur place ; jamais en reculant (elle doit avancer vers où elle regarde)."
+  },
+  {
+   "nom": "pousse",
+   "categorie": "deplacement",
+   "images": [
+    "r2_4",
+    "r2_5",
+    "r2_6",
+    "r2_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Pousse un obstacle placé à DROITE : bras tendus vers la droite, jambe arrière tendue, tête baissée et tournée vers le spectateur (le visage regarde vers la gauche/vers nous à cause de l'effort).",
+   "usage": "Pousser une porte, un bloc, un mur, retenir quelque chose qui avance vers elle (obstacle collé côté mains).",
+   "interdit": "Ne pas utiliser sans obstacle ni pour marcher/reculer : le visage tourné en arrière la ferait paraître « à l'envers »."
+  },
+  {
+   "nom": "touche",
+   "categorie": "degat",
+   "images": [
+    "r3_0",
+    "r3_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "Touchée : en l'air, tournée vers la droite, bouche grande ouverte, bras levés, une jambe lancée en avant ; projetée vers l'arrière (vers la gauche sur la planche).",
+   "usage": "Réaction à un coup reçu de face ; à faire reculer (vers l'arrière) pendant 0,3-0,5 s puis 'ko_au_sol' ou retour au sol.",
+   "interdit": "Ne pas utiliser pour la surprise, la joie, un saut ou une charge (c'est une projection après un coup)."
+  },
+  {
+   "nom": "leve_les_yeux",
+   "categorie": "transition",
+   "images": [
+    "r3_2",
+    "r3_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Lève la tête vers le haut-droite, main tendue devant (0), puis tête renversée vers le ciel et main en visière au-dessus des yeux (1).",
+   "usage": "Quelque chose arrive d'en haut (vaisseau, Metallix, éclair), regarde au loin, scrute l'horizon ; tenir l'image 1.",
+   "interdit": "Ne pas utiliser pour un uppercut ou un salut (la main est en visière, pas un coup)."
+  },
+  {
+   "nom": "s_accroupit",
+   "categorie": "transition",
+   "images": [
+    "r3_4",
+    "r3_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Fléchit les genoux (0) puis s'accroupit, ramassée sur elle-même, regard devant (1).",
+   "usage": "Se baisser pour esquiver un tir haut, se cacher, examiner le sol, ou se préparer au spin dash.",
+   "interdit": "Ne pas utiliser pour une chute ou un KO (elle reste éveillée et regarde devant)."
+  },
+  {
+   "nom": "mort",
+   "categorie": "mort",
+   "images": [
+    "r3_6"
+   ],
+   "regarde": "F",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 1,
+   "description": "De face, bras levés mains ouvertes, jambes écartées, bouche ouverte, yeux grands ouverts (pose de mort des jeux Sonic).",
+   "usage": "Uniquement mort / KO fatal à la Sonic : petit bond vers le haut puis chute hors du cadre.",
+   "interdit": "Ne pas utiliser pour la surprise, la joie, la victoire ou une décharge de puissance (les bras levés tromperaient)."
+  },
+  {
+   "nom": "boule",
+   "categorie": "saut",
+   "images": [
+    "r4_0",
+    "r4_1",
+    "r4_0",
+    "r4_2",
+    "r4_0",
+    "r4_3",
+    "r4_0",
+    "r4_4"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 24,
+   "description": "Saut en boule : boule verte pleine (images paires) alternée avec le corps enroulé qui tourne dans le sens des aiguilles d'une montre (tête en haut, à droite, en bas, à gauche) = roule vers la droite.",
+   "usage": "Saut normal, roulade, boule qui traverse l'écran ; en miroir pour aller vers la gauche.",
+   "interdit": "Ne pas arrêter l'animation sur r4_2, r4_3 ou r4_4 (tête en bas ou de côté) ; pas d'attaque à tête chercheuse (homing = Evan seulement)."
+  },
+  {
+   "nom": "spin_dash_charge",
+   "categorie": "special",
+   "images": [
+    "r4_5",
+    "r4_6",
+    "r4_7",
+    "r4_8",
+    "r4_9",
+    "r4_10"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 20,
+   "description": "Spin dash en charge : boule verte allongée posée au sol, inclinée vers l'avant-droite, reflets qui tournent (6 images).",
+   "usage": "Charge sur place avant de partir en boule ; possible de lui ajouter des étincelles électriques (moteur) pour sa montée en puissance.",
+   "interdit": "Ne pas la déplacer pendant la charge (elle tourne sur place) ; jamais pour un saut."
+  },
+  {
+   "nom": "attaque_en_boule",
+   "categorie": "attaque",
+   "images": [
+    "r4_0",
+    "r4_1",
+    "r4_0",
+    "r4_2",
+    "r4_0",
+    "r4_3",
+    "r4_0",
+    "r4_4",
+    "r4_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 4,
+   "ancre": "centre",
+   "fps_conseille": 24,
+   "description": "Mêmes images que 'boule', la boule qui roule ou saute vers la droite, et elle finit sur la boule pleine (jamais figée de côté). Le contact se fait sur une boule pleine (index 4 = r4_0).",
+   "usage": "Percuter un ennemi en boule après un saut ou un spin dash lâché (enchaîner spin_dash_charge -> attaque_en_boule en avançant vite).",
+   "interdit": "Pas de trajectoire à tête chercheuse (réservé à Evan) ; ne pas figer sur une image tête en bas."
+  },
+  {
+   "nom": "retournement_face_vers_dos",
+   "categorie": "transition",
+   "images": [
+    "r5_0",
+    "r5_1",
+    "r5_2",
+    "r5_3",
+    "r5_4",
+    "r5_5",
+    "r5_6"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout, pivote sur place : de face (0), trois-quarts gauche (1-2), profil gauche (3), trois-quarts dos (4-5), de dos (6). Bras le long du corps, poings près des hanches.",
+   "usage": "Se retourner pour partir / tourner le dos à quelqu'un (à l'endroit), ou à l'envers (6 -> 0) pour se tourner vers la caméra.",
+   "interdit": "Ne pas mélanger avec 'idle' r0_0 sans transition (dessin différent) ; pas pour un coup tournoyant."
+  },
+  {
+   "nom": "demi_tour_en_courant",
+   "categorie": "transition",
+   "images": [
+    "r6_0",
+    "r6_1",
+    "r6_2",
+    "r6_3",
+    "r6_4",
+    "r6_5",
+    "r6_6"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Une image de course par angle : de face (0), trois-quarts gauche (1-2), profil gauche (3), trois-quarts dos (4-5), de dos (6).",
+   "usage": "Courir vers la caméra puis tourner pour repartir au fond (ou l'inverse, 6 -> 0) ; très court (moins d'1 s).",
+   "interdit": "Ne pas tenir une seule de ces images pendant une course (jambes figées = glissade)."
+  },
+  {
+   "nom": "suspendue_a_une_poignee",
+   "categorie": "deplacement",
+   "images": [
+    "r7_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 1,
+   "description": "Suspendue à une poignée de tyrolienne : un bras levé en haut à droite (la poignée n'est PAS dessinée), corps penché en arrière, jambes pendantes.",
+   "usage": "Descendre une tyrolienne / un câble ; le moteur doit dessiner la poignée dans le gant levé.",
+   "interdit": "Ne pas utiliser sans poignée ni câble : on croirait une chute en arrière."
+  },
+  {
+   "nom": "saut_ressort",
+   "categorie": "saut",
+   "images": [
+    "r7_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 1,
+   "description": "Propulsée vers le haut : corps vertical, bras le long du corps, pointes de pieds vers le bas, regard vers le haut-droite.",
+   "usage": "Bond vertical (ressort, super saut, s'élance vers un étage supérieur).",
+   "interdit": "Ne pas utiliser pour retomber (elle monte) ni pour voler longtemps (Hanane ne vole pas)."
+  },
+  {
+   "nom": "transformation_puissance",
+   "categorie": "special",
+   "images": [
+    "r7_2",
+    "r7_3",
+    "r7_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "centre",
+   "fps_conseille": 6,
+   "description": "Montée en puissance (« Use Emeralds ») : se recroqueville en l'air, poings serrés, regard vers nous (0), flash blanc de sa silhouette aux cheveux dressés (1), puis jaillit bras écartés poings serrés en criant (2).",
+   "usage": "La force cachée de Hanane se réveille / elle libère sa puissance électrique ; à l'image 2 le moteur peut lancer l'onde de choc, les éclairs autour d'elle et un tremblement.",
+   "interdit": "Ne pas utiliser pour une simple colère de dialogue ni pour une chute ; une seule fois (pas en boucle)."
+  },
+  {
+   "nom": "suspendue_a_une_barre",
+   "categorie": "deplacement",
+   "images": [
+    "r7_5",
+    "r7_6",
+    "r7_7",
+    "r7_8"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 6,
+   "description": "Accrochée des deux mains à une barre au-dessus de sa tête (la barre n'est pas dessinée), les jambes se balancent : verticales (0), en avant (1), plus haut (2), en avant (3 = même image que 1).",
+   "usage": "Suspendue à un rebord, une barre, une branche au-dessus du vide ; le moteur place la barre dans les mains.",
+   "interdit": "Ne pas utiliser sans barre ou rebord visible ; pas pour un saut ni une chute."
+  },
+  {
+   "nom": "victoire",
+   "categorie": "emotion",
+   "images": [
+    "r8_0",
+    "r8_1",
+    "r8_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 5,
+   "description": "Poings sur les hanches (0 = même image qu'idle), yeux fermés bras écartés (1), puis se tourne vers nous avec un grand sourire et fait les cornes du diable des deux mains (2).",
+   "usage": "Victoire, fin de combat gagné, frime ; tenir la dernière image.",
+   "interdit": "Ne pas la rejouer en boucle ; pas pour une scène triste ou sérieuse."
+  },
+  {
+   "nom": "ko_au_sol",
+   "categorie": "ko",
+   "images": [
+    "r8_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Allongée à plat ventre, tête à droite : on voit l'arrière de sa tête et ses mèches, pas son visage ; mains près de la poitrine, jambes à gauche. Sur la planche c'est l'écran « Continue? ».",
+   "usage": "KO, assommée, épuisée au sol, ou qui dort ; image fixe.",
+   "interdit": "Ne pas l'utiliser debout ou en l'air ; pas pour 'se cacher au sol' (elle a l'air inconsciente)."
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre_poings_sur_hanches",
+   "image": "r0_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, poings sur les hanches, yeux ouverts, bouche fermée.",
+   "usage": "dialogue neutre, sûre d'elle, déterminée, écoute (pose de base)"
+  },
+  {
+   "nom": "yeux_fermes",
+   "image": "r0_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, poings sur les hanches, yeux fermés, tête un peu tournée vers nous.",
+   "usage": "« hmph », fierté, soupir, réfléchit, ignore quelqu'un, garde son calme"
+  },
+  {
+   "nom": "regard_en_coin",
+   "image": "r0_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, poings sur les hanches, œil écarquillé, pupille grise qui glisse vers nous (image de passage entre yeux fermés et regard caméra).",
+   "usage": "méfiance, scepticisme, « sérieusement ? », léger étonnement, regard appuyé"
+  },
+  {
+   "nom": "regard_camera",
+   "image": "r0_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, poings sur les hanches coudes écartés, yeux grands ouverts, pupille noire au centre de l'œil : elle regarde le spectateur. Bouche neutre.",
+   "usage": "regard caméra (« vous avez vu ça ? »), attend une réponse, regard appuyé, impatience muette ; PAS pour « blasée » (aucune paupière tombante)"
+  },
+  {
+   "nom": "pied_leve_impatiente",
+   "image": "r0_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, poings sur les hanches, regarde vers nous, pointe du pied avant levée.",
+   "usage": "impatience, « dépêche-toi », « bon, on y va ? »"
+  },
+  {
+   "nom": "main_levee_pres_du_visage",
+   "image": "r0_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, poing levé contre la joue à hauteur du menton, regard vers nous.",
+   "usage": "« attends… », hésite, réfléchit (poing contre la joue), s'apprête à expliquer, prend la parole"
+  },
+  {
+   "nom": "main_dans_les_cheveux",
+   "image": "r0_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, main ouverte levée contre la joue et la mèche, doigts vers le haut, regard vers nous.",
+   "usage": "gêne, embarras, nonchalance (« bah… »), se recoiffe avec assurance"
+  },
+  {
+   "nom": "bras_ecartes_paumes_ouvertes",
+   "image": "r0_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, bras écartés le long du corps, paumes ouvertes vers l'extérieur.",
+   "usage": "haussement d'épaules, « et alors ? », « c'est évident », explique, incrédule"
+  },
+  {
+   "nom": "pointe_du_doigt",
+   "image": "r0_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, bras tendu, index pointé droit devant, l'autre main contre le buste.",
+   "usage": "accuse, donne un ordre, désigne (« toi ! », « là-bas ! »), défi"
+  },
+  {
+   "nom": "crie_bras_tendu",
+   "image": "r1_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "En fente, en pleine foulée, bras tendu vers l'avant-haut main ouverte, bouche grande ouverte. Sur la planche c'est « Inhaling » (elle gobe une bulle d'air sous l'eau), mais ça se lit comme un cri.",
+   "usage": "appel ou alerte (« attention ! », « attends ! »), tend la main vers quelqu'un qui part ; aussi le geste de lancer un éclair depuis la paume (éclair à dessiner, main à x=40,y=18 dans la boîte). Courte durée : les jambes sont en pleine foulée, tenue longtemps elle a l'air figée en marchant."
+  },
+  {
+   "nom": "leve_la_tete",
+   "image": "r3_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, regarde vers le haut-droite, main tendue devant la poitrine.",
+   "usage": "entend quelque chose au-dessus, intriguée, inquiète"
+  },
+  {
+   "nom": "main_en_visiere",
+   "image": "r3_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tête renversée vers le ciel, main en visière au-dessus des yeux.",
+   "usage": "scrute le ciel ou l'horizon, appréhension, émerveillement, « c'est quoi ça ? »"
+  },
+  {
+   "nom": "genoux_flechis",
+   "image": "r3_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, genoux fléchis, poings près des hanches, regard devant.",
+   "usage": "se tient prête, sur ses gardes avant de bondir, se met à couvert"
+  },
+  {
+   "nom": "accroupie",
+   "image": "r3_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Accroupie, ramassée, regard devant.",
+   "usage": "se cache, esquive basse, examine le sol, se fait discrète"
+  },
+  {
+   "nom": "de_face_poings_sur_hanches",
+   "image": "r5_0",
+   "regarde": "F",
+   "ancre": "pieds",
+   "description": "De face, poings sur les hanches, regard vers nous.",
+   "usage": "s'adresse à la caméra ou à tout le groupe, assurance, annonce, écoute de face"
+  },
+  {
+   "nom": "trois_quarts_face_gauche",
+   "image": "r5_1",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Trois-quarts face tournée vers la gauche, bras le long du corps.",
+   "usage": "conversation de trois-quarts (champ-contrechamp), neutre attentive"
+  },
+  {
+   "nom": "trois_quarts_profil_gauche",
+   "image": "r5_2",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Presque de profil vers la gauche, bras le long du corps.",
+   "usage": "conversation, regarde quelqu'un à sa gauche, neutre"
+  },
+  {
+   "nom": "profil_gauche_bras_le_long",
+   "image": "r5_3",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Profil gauche, bras le long du corps.",
+   "usage": "neutre, attentive, attend ; variante d'idle vers la gauche sans miroir"
+  },
+  {
+   "nom": "trois_quarts_dos",
+   "image": "r5_4",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Trois-quarts dos, tournée vers le fond-gauche, visage caché.",
+   "usage": "se détourne, vexée, part, regarde au loin"
+  },
+  {
+   "nom": "de_dos_trois_quarts",
+   "image": "r5_5",
+   "regarde": "dos",
+   "ancre": "pieds",
+   "description": "Presque de dos, visage caché.",
+   "usage": "tourne le dos, regarde le décor/l'ennemi au fond"
+  },
+  {
+   "nom": "de_dos",
+   "image": "r5_6",
+   "regarde": "dos",
+   "ancre": "pieds",
+   "description": "De dos, poings près des hanches.",
+   "usage": "contemple les dégâts ou l'horizon, tristesse pudique, tourne le dos à quelqu'un, s'en va"
+  },
+  {
+   "nom": "recroquevillee",
+   "image": "r7_2",
+   "regarde": "F",
+   "ancre": "pieds",
+   "description": "Recroquevillée, genoux remontés, poings serrés près du visage, regard vers nous.",
+   "usage": "se concentre avant de libérer sa force, ou peur / se protège"
+  },
+  {
+   "nom": "cri_de_puissance",
+   "image": "r7_4",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, bras écartés poings serrés, bouche grande ouverte (cri), jambes écartées.",
+   "usage": "rage, libère sa force cachée (« ASSEZ ! »), colère explosive"
+  },
+  {
+   "nom": "fiere_yeux_fermes_bras_ecartes",
+   "image": "r8_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, yeux fermés, bras écartés mains ouvertes.",
+   "usage": "fierté, « trop facile », « ta-da », suffisance"
+  },
+  {
+   "nom": "victoire_cornes_du_diable",
+   "image": "r8_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tournée vers nous, grand sourire, cornes du diable/doigts pointés des deux mains.",
+   "usage": "victoire, joie, frime, rire, provocation joyeuse, « on les a eus ! »"
+  },
+  {
+   "nom": "ko_face_contre_terre",
+   "image": "r8_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Allongée à plat ventre, tête à droite, visage caché (écran « Continue? » de la planche).",
+   "usage": "KO, épuisée, assommée, dort"
+  },
+  {
+   "nom": "touchee",
+   "image": "r3_0",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, projetée en arrière, bouche ouverte, bras levés.",
+   "usage": "image d'impact quand elle reçoit un coup (arrêt sur image), douleur"
+  },
+  {
+   "nom": "mort_bras_en_l_air",
+   "image": "r3_6",
+   "regarde": "F",
+   "ancre": "centre",
+   "description": "De face, bras levés, jambes écartées, bouche ouverte.",
+   "usage": "mort / KO fatal à la Sonic uniquement"
+  },
+  {
+   "nom": "propulsee_vers_le_haut",
+   "image": "r7_1",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Corps vertical, bras le long du corps, regard vers le haut.",
+   "usage": "bond vertical, s'élance"
+  },
+  {
+   "nom": "suspendue_barre",
+   "image": "r7_5",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Suspendue à deux mains au-dessus de la tête, jambes verticales.",
+   "usage": "accrochée au-dessus du vide (danger), en attente d'aide"
+  }
+ ],
+ "effets": [
+  {
+   "nom": "flash_blanc_transformation",
+   "images": [
+    "r7_3"
+   ],
+   "description": "Silhouette blanche/gris-bleu de Hanane, cheveux dressés en piques, bras écartés : flash de la transformation (image 1 de 'transformation_puissance'). Ce n'est pas une pose."
+  }
+ ],
+ "a_eviter": [
+  {
+   "image": "r4_2",
+   "raison": "corps enroulé de côté (tête à droite, jambes à gauche) : seulement à l'intérieur de 'boule'"
+  },
+  {
+   "image": "r4_3",
+   "raison": "corps enroulé tête en bas : seulement à l'intérieur de 'boule'"
+  },
+  {
+   "image": "r4_4",
+   "raison": "corps enroulé de côté (tête à gauche) : seulement à l'intérieur de 'boule'"
+  },
+  {
+   "image": "r3_7",
+   "raison": "pose de mort entièrement grise/blanche, marquée « UNUSED » sur la planche ; au mieux 1-2 images de flash (électrocution) sur 'mort'"
+  },
+  {
+   "image": "r3_8",
+   "raison": "pose de mort tête renversée en arrière : on ne voit qu'un rond chair avec la bouche rouge au milieu (ressemble à un monstre à un œil), illisible (c'est la pose de noyade des jeux, tête renversée vers le ciel)"
+  },
+  {
+   "image": "r7_3",
+   "raison": "silhouette blanche de flash : seulement comme image 1 de 'transformation_puissance'"
+  },
+  {
+   "image": "r7_0",
+   "raison": "tyrolienne sans la poignée dessinée : ressemble à une chute en arrière"
+  },
+  {
+   "image": "r2_4",
+   "raison": "poussée : visage tourné vers l'arrière/vers nous ; en image fixe hors poussée elle paraît regarder du mauvais côté"
+  },
+  {
+   "image": "r2_5",
+   "raison": "idem r2_4 (poussée)"
+  },
+  {
+   "image": "r2_6",
+   "raison": "idem r2_4 (poussée)"
+  },
+  {
+   "image": "r2_7",
+   "raison": "idem r2_4 (poussée)"
+  },
+  {
+   "image": "r9_3",
+   "raison": "idle en palette alternative (cheveux vert clair, peau beige) : couleurs différentes du reste, ne pas mélanger (sauf flash de palette voulu)"
+  },
+  {
+   "image": "r9_4",
+   "raison": "variante d'idle redessinée avec ombres rouges (bras, pantalon) : style différent du reste de la planche"
+  }
+ ],
+ "manque": [
+  "aucune attaque au corps à corps : ni coup de poing, ni coup de pied, ni combo, ni uppercut, ni chope/projection",
+  "aucune attaque électrique dessinée (lancer d'éclair, décharge, mains chargées) et AUCUN effet d'électricité (éclairs, arcs, étincelles, boule d'énergie) : à dessiner par le moteur sur 'eclair_du_doigt', 'crie_bras_tendu', 'spin_dash_charge', 'transformation_puissance'",
+  "forme « super » / chargée (palette électrique) : seulement la pose de transformation ; recolorer par le moteur si besoin",
+  "garde / blocage d'un coup",
+  "saut normal hors boule (montée/descente en pied) et atterrissage",
+  "chute au sol (transition debout -> à terre) et se relever",
+  "KO sur le dos / mort au sol (seulement à plat ventre 'ko_au_sol' et la pose de mort de face)",
+  "animation de parole (bouche qui bouge) : parler = poses fixes + gestes (r0_5..r0_8)",
+  "bras croisés",
+  "air blasé / paupières mi-closes (r0_3 n'est PAS blasée : elle regarde la caméra, yeux grands ouverts)",
+  "colère au visage (sourcils froncés) au sol : seulement le cri en l'air 'cri_de_puissance' et 'pointe_du_doigt'",
+  "tristesse, pleurs, peur nette, surprise nette debout (pas de visage triste ou effrayé)",
+  "réflexion (main au menton ; à la rigueur poing contre la joue 'main_levee_pres_du_visage' r0_5), facepalm, rire franc en pied (seulement le sourire de 'victoire_cornes_du_diable' et le portrait langue tirée)",
+  "épuisée / essoufflée debout, blessée debout (se tient le bras, boite)",
+  "dérapage / freinage",
+  "marche et course de face ou de dos en cycle (une seule image par angle dans 'demi_tour_en_courant')",
+  "assise, à genoux"
+ ],
+ "portraits": [
+  {
+   "nom": "portrait_langue_tiree_cornes",
+   "image": "r9_0",
+   "regarde": "F",
+   "fond": "violet opaque (72,0,252), cadre 79x56",
+   "description": "Gros plan illustré (menu) : tête de trois-quarts, sourire carnassier, langue tirée rouge, main qui fait les cornes du diable avec bracelet clouté.",
+   "usage": "encart de dialogue moqueur/provocant (« trop facile ! »), présentation insolente ; à utiliser comme image encadrée, pas comme sprite de corps"
+  },
+  {
+   "nom": "portrait_sourire_dents",
+   "image": "r9_1",
+   "regarde": "F",
+   "fond": "bleu nuit opaque (0,0,144), cadre 79x56",
+   "description": "Gros plan illustré (menu) : tête de trois-quarts, grand sourire plein de dents, regard vers la droite, bras avec bracelet clouté en bas à gauche.",
+   "usage": "encart de dialogue sûr d'elle / complice / menaçant joyeux ; image encadrée"
+  },
+  {
+   "nom": "carte_presentation_pointe",
+   "image": "r9_2",
+   "regarde": "F",
+   "fond": "cadre gris arrondi, fond orange, 49x33",
+   "description": "Petite carte-titre : tête souriante + main qui pointe vers le haut-droite.",
+   "usage": "carton de présentation du perso (« Hanane, la créatrice du serveur »), écran de titre de scène"
+  }
+ ],
+ "meilleure_pose_dialogue": "r0_0",
+ "notes": "ÉCHELLE NATIVE x1 : planche NON pré-agrandie (pas de blocs 2x2/3x3 : testé sur les deux alignements, mêmes résultats ; détails d'1 pixel partout). Hauteur debout = 49 px (idle r0_0, du bas des chaussures à la pointe des cheveux ; la tête+mèches font ~25 px). STYLE : planche custom « Surge, S3&K Style » de ManiaMadnez (crédits à afficher : ManiaMadnez, guerreroend, SEGA, IDW — « Give credits if used »), sprites type Sonic 3 & Knuckles (Mega Drive), contour noir (33,36,33), 12 couleurs : cheveux verts (0,108,0)/(0,180,0)/(108,216,0), combinaison jaune, gants/chaussures blanc-gris lavande. REGARDE : D = vers la droite de la planche (presque tout), G = vers la gauche (rotations r5_1..r5_4 et r6_x), F = de face (r3_6, r5_0, r7_2, portraits), dos = de dos (r5_5, r5_6). Le moteur retourne en miroir pour l'autre sens (pas de détail asymétrique gênant sauf la mèche). DÉCOUPE : work/hanane/slice.py -> tools/slice_sheet.py --bg 147,187,236 38,123,218 27,89,153 84,165,75 58,111,51 --tol 0 --keep-enclosed 0 --gap 1 (fond général bleu clair, cases bleues, cases surlignées bleu foncé, bandes vertes de sol/plafond ; AUCUNE de ces couleurs n'est dans le perso : yeux blancs/gris, donc tous les petits trous bleus fermés entre bras et corps ou entre les jambes sont du fond -> transparents). Exclusions : toutes les étiquettes (Idle, Waiting, Walking…), flèches « x8 », « ×UNUSED », « Menu Stuff », logos SURGE SUPER POWER, icônes de vie, crédits, « ALT. » et sa palette. Gardés : 2 grands portraits du menu et la carte-titre (fond opaque, clé 'portraits' ci-dessus, pas dans poses_fixes car ce ne sont pas des corps), et les 2 idles alternatifs du bas (r9_3, r9_4, à éviter). DOUBLONS pixel pour pixel : r0_9 = r0_7, r7_8 = r7_6, r8_0 = r0_0 (cases plus foncées sur la planche). ORDRE DE LA PLANCHE : r0 Idle + Waiting ; r1 Walking + Inhaling (r1_8) ; r2 Running + Pushing ; r3 Hurt, Look Up, Crouching, Dying ; r4 Jump/Roll + Spin Dash ; r5 Rotation ; r6 Rotation Running ; r7 Pulley, Spring, Use Emeralds, Hanging ; r8 Winning + Continue? ; r9 portraits + idles alternatifs. POUR L'ÉLECTRICITÉ (rien n'est dessiné) : bout de l'index de r0_8 = (35,27) dans sa boîte ; main ouverte de r1_8 = (40,18) ; poings de r7_4 = (31,35) et (5,38) ; mains de r8_2 = (37,28) et (0,28). Le spin dash et la boule peuvent recevoir des étincelles. FORCE CACHÉE : 'transformation_puissance' (recroquevillée -> flash blanc -> jaillit en criant) est LA séquence pour révéler sa puissance. RELECTURE ADVERSE : r0_3 regarde la caméra, yeux grands ouverts (et non « paupières mi-closes ») : animation 'regarde_la_camera' (ex-'devient_blasee') et pose 'regard_camera' (ex-'blasee_paupieres_mi_closes'). Les noms d'animation et de pose sont tous distincts, car le moteur résout d'abord les animations : pose 'pied_leve_impatiente' (ex-pose 'tape_du_pied'), animation 'passe_la_main_dans_les_cheveux' (ex-animation 'main_dans_les_cheveux'). 'attaque_en_boule' finit sur la boule pleine. r1_8 = « Inhaling » sur la planche, r8_3 = « Continue? », r3_8 = pose de noyade (tête renversée)."
+}

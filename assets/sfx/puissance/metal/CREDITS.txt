@@ -1,0 +1,75 @@
+CRÉDITS — bruitages puissance/metal
+
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
+téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
+Aucun son n’a été synthétisé.
+
+Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
+InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
+BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+
+- BigSoundBank : « Can that are crushed » (#0118)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/can-that-are-crushed-s0118.html
+  fichiers : metal_ecrase_01.wav, metal_ecrase_02.wav
+
+- BigSoundBank : « Creaking metallic door » (#0616)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/creaking-metallic-door-s0616.html
+  fichiers : metal_tordu_01.wav, metal_tordu_02.wav, metal_tordu_03.wav
+
+- BigSoundBank : « Fall 2 sheet steel bars #2 » (#1777)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fall-2-sheet-steel-bars-2-s1777.html
+  fichiers : metal_fracas_04.wav
+
+- BigSoundBank : « Falling sheet steel bar #1 » (#1771)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html
+  fichiers : metal_fracas_01.wav
+
+- BigSoundBank : « Falling sheet steel bar #3 » (#1773)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/falling-sheet-steel-bar-3-s1773.html
+  fichiers : metal_fracas_02.wav
+
+- BigSoundBank : « Falling sheet steel bar #5 » (#1775)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/falling-sheet-steel-bar-5-s1775.html
+  fichiers : metal_fracas_03.wav
+
+- BigSoundBank : « Grinder: Cutting » (#1118)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/grinder-cutting-s1118.html
+  fichiers : metal_decoupe_01.wav, metal_decoupe_02.wav
+
+- BigSoundBank : « Grinding Metal Gate #1 » (#0303)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/grinding-metal-gate-1-s0303.html
+  fichiers : metal_tordu_04.wav
+
+- 68 Workshop Sounds
+  auteur : bart (Bart Kelsey)
+  licence : CC0
+  source : https://opengameart.org/content/68-workshop-sounds
+  fichiers : metal_fracas_10.wav, metal_racle_01.wav, metal_racle_02.wav
+
+- 100 CC0 metal and wood SFX
+  auteur : rubberduck
+  licence : CC0
+  source : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+  fichiers : tole_01.wav, tole_02.wav, tole_03.wav
+
+- 75 CC0 breaking / falling / hit sfx
+  auteur : rubberduck
+  licence : CC0
+  source : https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  fichiers : metal_fracas_05.wav, metal_fracas_06.wav, metal_fracas_07.wav, metal_fracas_08.wav, metal_fracas_09.wav

@@ -1,0 +1,141 @@
+CRÉDITS DES BRUITAGES — assets/sfx/combat/metal/
+========================================================================
+Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
+Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
+67 fichiers, 21 sources.
+
+À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
+  - « Soundimage.org – SFX Combat (Metal Clanks) » par Eric Matyas (www.soundimage.org) — Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org ») — https://soundimage.org/sfx-combat/
+  Les sources CC0 (BigSoundBank / Joseph Sardin, etc.) ne demandent rien, mais on les remercie aussi.
+
+DÉTAIL PAR SOURCE
+------------------------------------------------------------------------
+Pack    : Soundimage.org – SFX Combat (Metal Clanks)
+Auteur  : Eric Matyas (www.soundimage.org)
+Licence : Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)
+URL     : https://soundimage.org/sfx-combat/
+Fichiers (10) : metal_clank_01.wav, metal_clank_02.wav, metal_clank_03.wav, metal_clank_04.wav, metal_clank_05.wav, metal_clank_06.wav, metal_clank_07.wav, metal_clank_08.wav, metal_clank_09.wav, metal_clank_10.wav
+
+Pack    : 100 CC0 metal and wood SFX
+Auteur  : rubberduck
+Licence : CC0
+URL     : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+Fichiers (5) : metal_coup_01.wav, metal_coup_02.wav, metal_coup_03.wav, metal_coup_04.wav, metal_coup_05.wav
+
+Pack    : 27 Metal Audio Samples (SFX)
+Auteur  : blacklodgegames
+Licence : CC0
+URL     : https://opengameart.org/content/27-metal-audio-samples-sfx
+Fichiers (6) : metal_sourd_01.wav, metal_sourd_02.wav, metal_sourd_03.wav, metal_sourd_04.wav, metal_sourd_05.wav, metal_sourd_06.wav
+
+Pack    : 33 metal clang sounds from cast iron pans
+Auteur  : bart (Bart Kelsey)
+Licence : CC0
+URL     : https://opengameart.org/content/33-metal-clang-sounds-cast-iron-pans
+Fichiers (10) : metal_clang_fonte_01.wav, metal_clang_fonte_02.wav, metal_clang_fonte_03.wav, metal_clang_fonte_04.wav, metal_clang_fonte_05.wav, metal_clang_fonte_06.wav, metal_clang_fonte_07.wav, metal_clang_fonte_08.wav, metal_clang_fonte_09.wav, metal_clang_fonte_10.wav
+
+Pack    : BigSoundBank : « Aluminum frying pan edge 26cm » (#0383)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/bord-poele-en-aluminium-26cm-sample-s0383.html
+Fichiers (1) : metal_resonant_02.wav
+
+Pack    : BigSoundBank : « Aluminum pan bottom 26cm » (#0382)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fond-poele-en-aluminium-26cm-sample-s0382.html
+Fichiers (1) : metal_resonant_01.wav
+
+Pack    : BigSoundBank : « Ax on axe wedge » (#0706)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/ax-on-axe-wedge-s0706.html
+Fichiers (5) : metal_choc_01.wav, metal_choc_02.wav, metal_choc_03.wav, metal_choc_04.wav, metal_choc_05.wav
+
+Pack    : BigSoundBank : « Copper cooker bottom 10cm (Sample) » (#0386)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/copper-cooker-bottom-10cm-sample-s0386.html
+Fichiers (1) : metal_resonant_03.wav
+
+Pack    : BigSoundBank : « Fall 2 sheet steel bars #1 » (#1776)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fall-2-sheet-steel-bars-1-s1776.html
+Fichiers (1) : metal_chute_03.wav
+
+Pack    : BigSoundBank : « Fall 2 sheet steel bars #3 » (#1778)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fall-2-sheet-steel-bars-3-s1778.html
+Fichiers (1) : metal_chute_04.wav
+
+Pack    : BigSoundBank : « Falling sheet steel bar #2 » (#1772)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/falling-sheet-steel-bar-2-s1772.html
+Fichiers (1) : metal_chute_01.wav
+
+Pack    : BigSoundBank : « Falling sheet steel bar #4 » (#1774)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/falling-sheet-steel-bar-4-s1774.html
+Fichiers (1) : metal_chute_02.wav
+
+Pack    : BigSoundBank : « Metal Barrier: Closure #2 » (#2359)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/grinding-metal-barrier-closure-2-s2359.html
+Fichiers (1) : metal_tres_lourd_02.wav
+
+Pack    : BigSoundBank : « Metal barrier: Closure #1 » (#2358)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/grinding-metal-barrier-closure-1-s2358.html
+Fichiers (1) : metal_tres_lourd_01.wav
+
+Pack    : BigSoundBank : « Metal barrier: Closure #3 » (#2360)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/grinding-metal-barrier-closure-3-s2360.html
+Fichiers (1) : metal_tres_lourd_03.wav
+
+Pack    : BigSoundBank : « Shot of shovel » (#1084)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/shot-shovel-s1084.html
+Fichiers (5) : metal_pelle_01.wav, metal_pelle_02.wav, metal_pelle_03.wav, metal_pelle_04.wav, metal_pelle_05.wav
+
+Pack    : Impact
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0
+URL     : https://opengameart.org/content/impact
+Fichiers (1) : metal_impact_01.wav
+
+Pack    : Medieval sound effects - Weapon impacts
+Auteur  : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm
+Licence : CC0
+URL     : https://opengameart.org/content/medieval-sound-effects-weapon-impacts
+Fichiers (4) : metal_masse_01.wav, metal_masse_02.wav, metal_masse_03.wav, metal_masse_04.wav
+
+Pack    : Metal Impact Sounds
+Auteur  : BMacZero (Brian MacIntosh)
+Licence : CC0
+URL     : https://opengameart.org/content/metal-impact-sounds
+Fichiers (5) : metal_leger_01.wav, metal_leger_02.wav, metal_leger_03.wav, metal_sourd_07.wav, metal_sourd_08.wav
+
+Pack    : Metal clang sounds
+Auteur  : bart (Bart Kelsey)
+Licence : CC0
+URL     : https://opengameart.org/content/metal-clang-sounds
+Fichiers (3) : metal_grave_01.wav, metal_grave_02.wav, metal_grave_03.wav
+
+Pack    : Wood and Metal Sound Effects: Volume 2
+Auteur  : Ogrebane (artisticdude)
+Licence : CC0
+URL     : https://opengameart.org/content/wood-and-metal-sound-effects-volume-2
+Fichiers (3) : metal_cliquetis_01.wav, metal_cliquetis_02.wav, metal_cliquetis_03.wav
+
+Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/
+           CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/
+           Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)

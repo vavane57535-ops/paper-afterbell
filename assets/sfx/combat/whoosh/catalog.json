@@ -15,7 +15,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.029
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_02.wav",
@@ -33,7 +34,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.041
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_03.wav",
@@ -51,7 +53,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.033
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_04.wav",
@@ -69,7 +72,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.027
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_05.wav",
@@ -87,7 +91,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.028
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_06.wav",
@@ -105,7 +110,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.043
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_07.wav",
@@ -123,7 +129,8 @@
   "pack": "BigSoundBank : « Whoosh #2 » (#0573)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.028
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_08.wav",
@@ -141,7 +148,8 @@
   "pack": "BigSoundBank : « Whoosh #2 » (#0573)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_09.wav",
@@ -159,7 +167,8 @@
   "pack": "BigSoundBank : « Whoosh #2 » (#0573)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.029
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_10.wav",
@@ -177,7 +186,8 @@
   "pack": "BigSoundBank : « Whoosh #2 » (#0573)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.023
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_11.wav",
@@ -195,7 +205,8 @@
   "pack": "BigSoundBank : « Whoosh #2 » (#0573)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.032
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_12.wav",
@@ -212,7 +223,8 @@
   "pack": "BigSoundBank : « Sword Through the Air » (#0128)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.09
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_01.wav",
@@ -231,7 +243,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.038
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_02.wav",
@@ -250,7 +263,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.034
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_03.wav",
@@ -269,7 +283,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.032
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_04.wav",
@@ -288,7 +303,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.046
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_05.wav",
@@ -307,7 +323,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.033
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_06.wav",
@@ -326,7 +343,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.069
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_07.wav",
@@ -345,7 +363,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.051
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_01.wav",
@@ -363,7 +382,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.045
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_02.wav",
@@ -381,7 +401,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.089
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_03.wav",
@@ -399,7 +420,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.08
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_04.wav",
@@ -417,7 +439,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.051
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_05.wav",
@@ -435,7 +458,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.056
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_06.wav",
@@ -453,7 +477,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.034
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_07.wav",
@@ -471,7 +496,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.311
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_08.wav",
@@ -489,7 +515,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.047
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_09.wav",
@@ -507,7 +534,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.535
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_10.wav",
@@ -525,7 +553,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.087
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_11.wav",
@@ -543,7 +572,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.084
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_12.wav",
@@ -560,7 +590,8 @@
   "pack": "BigSoundBank : « Whoosh #5 » (#1797)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.06
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_13.wav",
@@ -577,7 +608,8 @@
   "pack": "BigSoundBank : « Whoosh #10 » (#1798)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.082
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_14.wav",
@@ -594,7 +626,8 @@
   "pack": "BigSoundBank : « Whoosh #6 » (#1799)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.064
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_15.wav",
@@ -611,7 +644,8 @@
   "pack": "BigSoundBank : « Whoosh #9 » (#1802)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.067
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_01.wav",
@@ -629,7 +663,8 @@
   "pack": "BigSoundBank : « Whoosh #3 » (#1795)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.212
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_02.wav",
@@ -647,7 +682,8 @@
   "pack": "BigSoundBank : « Whoosh #4 » (#1796)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.173
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_03.wav",
@@ -666,7 +702,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.124
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_04.wav",
@@ -685,7 +722,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.194
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_05.wav",
@@ -704,7 +742,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.331
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_06.wav",
@@ -723,7 +762,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.204
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_07.wav",
@@ -742,7 +782,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.307
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_08.wav",
@@ -761,7 +802,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.14
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_09.wav",
@@ -780,7 +822,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.077
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_10.wav",
@@ -799,7 +842,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.076
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_11.wav",
@@ -818,7 +862,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.092
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_12.wav",
@@ -837,7 +882,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.057
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_13.wav",
@@ -856,7 +902,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.079
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_14.wav",
@@ -875,7 +922,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.067
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_15.wav",
@@ -894,7 +942,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.185
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_16.wav",
@@ -913,7 +962,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.085
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_17.wav",
@@ -932,7 +982,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.054
  },
  {
   "fichier": "combat/whoosh/dash_rapide_01.wav",
@@ -950,7 +1001,8 @@
   "pack": "BigSoundBank : « Whoosh #7 » (#1800)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.163
  },
  {
   "fichier": "combat/whoosh/dash_rapide_02.wav",
@@ -968,7 +1020,8 @@
   "pack": "BigSoundBank : « Whoosh #8 » (#1801)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.148
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_01.wav",
@@ -987,7 +1040,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_02.wav",
@@ -1006,7 +1060,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_03.wav",
@@ -1025,7 +1080,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_04.wav",
@@ -1043,7 +1099,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.244
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_05.wav",
@@ -1061,7 +1118,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.238
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_06.wav",
@@ -1079,7 +1137,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.241
  },
  {
   "fichier": "combat/whoosh/whoosh_vetement_01.wav",
@@ -1098,7 +1157,8 @@
   "pack": "Cloth swing sounds",
   "auteur": "Vinrax",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.467
  },
  {
   "fichier": "combat/whoosh/whoosh_vetement_02.wav",
@@ -1117,7 +1177,8 @@
   "pack": "Cloth swing sounds",
   "auteur": "Vinrax",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.129
  },
  {
   "fichier": "combat/whoosh/whoosh_vetement_03.wav",
@@ -1136,7 +1197,8 @@
   "pack": "Cloth swing sounds",
   "auteur": "Vinrax",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.111
  },
  {
   "fichier": "combat/whoosh/whoosh_vetement_04.wav",
@@ -1155,7 +1217,8 @@
   "pack": "Cloth swing sounds",
   "auteur": "Vinrax",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.071
  },
  {
   "fichier": "combat/whoosh/whoosh_vetement_05.wav",
@@ -1174,7 +1237,8 @@
   "pack": "Cloth swing sounds",
   "auteur": "Vinrax",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.07
  },
  {
   "fichier": "combat/whoosh/whoosh_tissu_01.wav",
@@ -1192,7 +1256,8 @@
   "pack": "BigSoundBank : « Flag #1 » (#1787)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.508
  },
  {
   "fichier": "combat/whoosh/whoosh_tissu_02.wav",
@@ -1210,7 +1275,8 @@
   "pack": "BigSoundBank : « Flag #2 » (#1788)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.128
  },
  {
   "fichier": "combat/whoosh/whoosh_tissu_03.wav",
@@ -1228,6 +1294,7 @@
   "pack": "BigSoundBank : « Flag #3 » (#1789)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.25
  }
 ]

@@ -1,0 +1,170 @@
+[
+ {
+  "fichier": "puissance/grondements/grondement_sol_01.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "grondement",
+   "seisme",
+   "tremblement",
+   "vibration",
+   "grave"
+  ],
+  "description": "Camion enregistré par un micro de contact (Geofón) sur un lampadaire : grondement grave qui monte et vibre, idéal tremblement de terre.",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/trafic-at-the-geofon-2-s2753.html",
+  "pack": "BigSoundBank : « Trafic at the Geofón #2 » (#2753)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/grondements/grondement_sol_02.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "grondement",
+   "seisme",
+   "vibration",
+   "grave",
+   "sourd"
+  ],
+  "description": "Circulation captée par micro de contact (Geofón) sur un panneau : grondement sourd et vibrant du sol.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/trafic-at-the-geofon-s2752.html",
+  "pack": "BigSoundBank : « Trafic at the Geofón » (#2752)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/grondements/grondement_sol_03.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "grondement",
+   "seisme",
+   "vibration",
+   "enfle"
+  ],
+  "description": "Micro de contact (Geofón) : passage d’un poids lourd transmis par le sol, grondement qui enfle puis s’apaise.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/trafic-at-the-geofon-s2752.html",
+  "pack": "BigSoundBank : « Trafic at the Geofón » (#2752)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/grondements/grondement_fond_01.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "grondement",
+   "continu",
+   "grave",
+   "fond",
+   "machine"
+  ],
+  "description": "Grondement de fond d’un train en marche (enregistré à bord) : roulement grave et continu.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/background-rumble-noise",
+  "pack": "Background Rumble Noise",
+  "auteur": "gryc",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "note": "source en 11 kHz : peu d’aigus, réservé aux graves"
+ },
+ {
+  "fichier": "puissance/grondements/passage_puissant_01.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "onde_de_choc",
+   "passage",
+   "souffle",
+   "grondement",
+   "vitesse"
+  ],
+  "description": "Passage d’un TGV à pleine vitesse : souffle grave qui enfle, déferle et s’éloigne (onde de choc qui passe).",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/high-speed-train-passage-1-s0120.html",
+  "pack": "BigSoundBank : « High-speed Train (passage) #1 » (#0120)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/grondements/passage_puissant_02.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "onde_de_choc",
+   "passage",
+   "souffle",
+   "grondement"
+  ],
+  "description": "Passage d’un TGV : grondement et souffle énormes qui balaient tout, puis décroissent.",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/high-speed-train-passage-2-s0121.html",
+  "pack": "BigSoundBank : « High-speed train (passage) #2 » (#0121)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/grondements/passage_puissant_03.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "passage",
+   "grondement",
+   "rafale",
+   "souffle"
+  ],
+  "description": "Poids lourd à 90 km/h qui passe tout près : grondement et rafale de vent (souffle de passage).",
+  "duree_s": 21.248,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/truck-passage-2-s1256.html",
+  "pack": "BigSoundBank : « Truck, passage 90km/h #2 » (#1256)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/grondements/passage_rapide_01.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "passage",
+   "vitesse",
+   "doppler",
+   "vrombissement"
+  ],
+  "description": "Scooter qui passe à toute vitesse : vrombissement bref avec effet Doppler.",
+  "duree_s": 4.7,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/scooter-passage-s0533.html",
+  "pack": "BigSoundBank : « Scooter Passage » (#0533)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/grondements/tremblement_01.wav",
+  "categorie": "puissance/grondements",
+  "tags": [
+   "tremblement",
+   "seisme",
+   "grondement",
+   "chaos",
+   "continu"
+  ],
+  "description": "Fin du « terremoto » de la Mascletà : le grondement continu des détonations fait trembler le sol (séisme, cataclysme).",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ }
+]

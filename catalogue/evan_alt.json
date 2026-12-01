@@ -153,23 +153,40 @@
    "nom": "hoche_la_tete_oui",
    "categorie": "parole",
    "images": [
-    "r60_0",
-    "r60_1",
-    "r60_2",
     "r60_3",
-    "r60_4"
+    "r60_4",
+    "r60_3",
+    "r60_4",
+    "r60_3"
    ],
    "regarde": "D",
    "boucle": "non",
    "impact": null,
    "ancre": "pieds",
-   "fps_conseille": 8,
-   "description": "Tourné à droite, debout : baisse la tête (r60_1 à r60_3, yeux qui se ferment) puis la relève : « oui ».",
-   "usage": "acquiescer, être d'accord (jouer 1 ou 2 fois).",
-   "interdit": "pas en boucle infinie."
+   "fps_conseille": 6,
+   "description": "Tourné à droite, bras le long du corps : tête relevée (r60_3) puis baissée, regard vers le bas (r60_4), deux fois : « oui ». (Avant la relecture, l'animation prenait r60_0-4 : les bras sautaient d'une position à l'autre entre r60_2 et r60_3, et r60_0-2 ne font que fermer les yeux, sans hocher la tête.)",
+   "usage": "acquiescer, être d'accord (jouer une fois).",
+   "interdit": "pas en boucle infinie ; ne pas enchaîner avec r60_0-2 (bras dans une autre position)."
   },
   {
-   "nom": "secoue_la_tete_non",
+   "nom": "ferme_les_yeux",
+   "categorie": "emotion",
+   "images": [
+    "r60_0",
+    "r60_1",
+    "r60_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Tourné à droite, une main sur la poitrine : ferme lentement les yeux (r60_0 ouverts, r60_1 mi-clos, r60_2 fermés), sans bouger la tête.",
+   "usage": "soupir, « bon… », se concentrer, encaisser une mauvaise nouvelle calmement ; tenir r60_2.",
+   "interdit": "ce n'est pas un hochement de tête ; pas un KO."
+  },
+  {
+   "nom": "detourne_la_tete_hautain",
    "categorie": "parole",
    "images": [
     "r61_0",
@@ -192,9 +209,9 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 10,
-   "description": "Tourné à droite : tourne la tête vers l'arrière (on voit ses piquants, r61_3 à r61_7) puis la ramène vers la droite (r61_8 à r61_13) : « non » / refus dédaigneux.",
-   "usage": "refuser, désapprouver, « non non non ».",
-   "interdit": "pas pour se retourner en entier (le corps ne bouge pas)."
+   "description": "Tourné à droite (trois-quarts) : ferme les yeux et baisse la tête (r61_1-3), tourne le museau de profil, yeux fermés, menton levé (r61_4 à r61_8 : il détourne la tête d'un air hautain), puis revient de trois-quarts et rouvre les yeux (r61_9 à r61_13). Un seul mouvement lent, pas de va-et-vient. (Ancien nom : secoue_la_tete_non.)",
+   "usage": "refus hautain, dédain, « hmph », « même pas en rêve » ; bouder.",
+   "interdit": "ce n'est PAS un « non » rapide de la tête (pas de va-et-vient) ; pas pour se retourner en entier (le corps ne bouge pas)."
   },
   {
    "nom": "se_met_en_garde",
@@ -368,12 +385,12 @@
     "r66_5",
     "r66_6"
    ],
-   "regarde": "D",
+   "regarde": "G",
    "boucle": "non",
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 8,
-   "description": "Croise les bras devant lui puis écarte les poings serrés le long du corps, fléchi, piquants hérissés : il se concentre et charge sa puissance (tenir r66_6).",
+   "description": "Presque de face, légèrement tourné vers la GAUCHE (piquants qui partent vers la droite, yeux à gauche du visage) : croise les bras devant lui puis écarte les poings serrés le long du corps, fléchi, piquants hérissés : il se concentre et charge sa puissance (tenir r66_6). Attention, au contraire du reste de cette planche, il regarde à gauche.",
    "usage": "se concentrer avant le coup final, montée de puissance (ajouter une aura en effet).",
    "interdit": "pas de vol, pas de kamehameha : seulement la charge."
   },
@@ -413,7 +430,7 @@
   },
   {
    "nom": "blesse_se_tient_le_bras",
-   "categorie": "degat",
+   "categorie": "emotion",
    "images": [
     "r47_38",
     "r47_39",
@@ -431,19 +448,19 @@
   },
   {
    "nom": "epuise_essouffle",
-   "categorie": "degat",
+   "categorie": "emotion",
    "images": [
     "r47_42",
     "r47_43"
    ],
-   "regarde": "D",
-   "boucle": "propre",
+   "regarde": "G",
+   "boucle": "non",
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 4,
-   "description": "Voûté, bras ballants poings serrés, tête penchée : essoufflé (léger mouvement de respiration).",
-   "usage": "épuisé après un long combat, reprend son souffle.",
-   "interdit": "pas un coup reçu."
+   "description": "Voûté, bras ballants poings serrés : tête baissée de face (r47_42), puis relève un peu la tête, regard en bas à GAUCHE (r47_43). Les deux têtes sont très différentes : ce n'est pas un cycle de respiration.",
+   "usage": "épuisé après un long combat : jouer une fois r47_42 → r47_43, ou garder r47_42 en image fixe.",
+   "interdit": "pas en boucle (la tête sauterait d'une position à l'autre, effet GIF) ; pas un coup reçu."
   },
   {
    "nom": "projete_sur_le_dos",
@@ -601,9 +618,9 @@
   {
    "nom": "essouffle",
    "image": "r47_42",
-   "regarde": "D",
+   "regarde": "G",
    "ancre": "pieds",
-   "description": "Voûté, bras ballants, essoufflé.",
+   "description": "Voûté, presque de face, tête baissée, bras ballants poings serrés.",
    "usage": "état : épuisé."
   },
   {
@@ -641,9 +658,9 @@
   {
    "nom": "charge_d_energie",
    "image": "r66_6",
-   "regarde": "D",
+   "regarde": "G",
    "ancre": "pieds",
-   "description": "Fléchi, poings serrés écartés, piquants hérissés, regard concentré.",
+   "description": "Presque de face (léger trois-quarts GAUCHE), fléchi, poings serrés écartés, piquants hérissés, regard concentré.",
    "usage": "émotion : détermination absolue avant l'assaut final."
   },
   {
@@ -1033,5 +1050,5 @@
   "mort"
  ],
  "meilleure_pose_dialogue": "r62_13",
- "notes": "Complément de catalogue/evan.json (planche principale) : on n'a gardé que ce qui manque à la planche principale et dont le sens est clair (parler, bras croisés, rire, abattu, colère, oui/non de la tête, garde, coups de poing, combo, charge d'énergie, blessé, KO au sol, se relever). Échelle native 1:1 comme la planche principale (Evan debout r0_0 = 23×33 px, identique au r0_0 principal) ; quelques images style Sonic Battle sont plus grandes (r62_27-31 ≈ 40 px, r66_12-14 ≈ 42 px). Sens par défaut : regarde à DROITE (l'inverse de la planche principale) ; exceptions notées dans 'regarde'. Découpe : slice_sheet --bg 186,238,166 --keep-enclosed 0 --gap 0 --exclude <titres de sections, logo, cadres de crédits> (liste dans work/evan/alt_excludes.txt) ; --keep-enclosed 0 car le fond est une couleur unie (sinon les trous entre bras et corps restaient verts) ; --gap 0 car les sprites se touchent presque (gap 1 fusionnait ~150 paires). Planche très hétérogène (4648 images, ~70 auteurs) : seules les entrées ci-dessus ont été vérifiées image par image ; le reste n'est PAS validé. COULEURS : la planche d'origine utilise une palette Sonic Battle « teintée » (bleu nuit 10,0,184). work/evan/recolor_alt.py la convertit vers la palette Sonic Advance 3 ; assets/sprites/evan_alt/sheet_rgba.png est la version recolorée (l'originale est sheet_rgba_original.png ; les pages contact_pNN montrent encore les couleurs d'origine). Après toute re-découpe, relancer : python3 -I work/evan/recolor_alt.py assets/sprites/evan_alt/sheet_rgba.png assets/sprites/evan_alt/sheet_rgba.png."
+ "notes": "Complément de catalogue/evan.json (planche principale) : on n'a gardé que ce qui manque à la planche principale et dont le sens est clair (parler, bras croisés, rire, abattu, colère, oui de la tête, refus hautain, garde, coups de poing, combo, charge d'énergie, blessé, KO au sol, se relever). Échelle native 1:1 comme la planche principale (Evan debout r0_0 = 23×33 px, identique au r0_0 principal) ; quelques images style Sonic Battle sont plus grandes (r62_27-31 ≈ 40 px, r66_12-14 ≈ 42 px). Sens par défaut : regarde à DROITE (l'inverse de la planche principale) ; exceptions notées dans 'regarde' (à gauche : abattu, proteste_de_face, cri_de_puissance_de_face, charge_d_energie r66_0-6, epuise_essouffle r47_42-43, victoire_v_accroupi). Relecture adverse (2026-12) : charge_d_energie et epuise_essouffle regardent à GAUCHE (et non à droite) ; epuise_essouffle n'est plus une boucle (deux têtes très différentes) ; hoche_la_tete_oui ne garde que r60_3/r60_4 (les bras sautaient entre r60_2 et r60_3) et r60_0-2 deviennent ferme_les_yeux ; secoue_la_tete_non renommé detourne_la_tete_hautain (un seul mouvement lent, yeux fermés) ; blessé et essoufflé passent en catégorie emotion (états, pas des coups reçus). Découpe : slice_sheet --bg 186,238,166 --keep-enclosed 0 --gap 0 --exclude <titres de sections, logo, cadres de crédits> (liste dans work/evan/alt_excludes.txt) ; --keep-enclosed 0 car le fond est une couleur unie (sinon les trous entre bras et corps restaient verts) ; --gap 0 car les sprites se touchent presque (gap 1 fusionnait ~150 paires). Planche très hétérogène (4648 images, ~70 auteurs) : seules les entrées ci-dessus ont été vérifiées image par image ; le reste n'est PAS validé. COULEURS : la planche d'origine utilise une palette Sonic Battle « teintée » (bleu nuit 10,0,184). work/evan/recolor_alt.py la convertit vers la palette Sonic Advance 3 ; assets/sprites/evan_alt/sheet_rgba.png est la version recolorée (l'originale est sheet_rgba_original.png ; les pages contact_pNN montrent encore les couleurs d'origine). Après toute re-découpe, relancer : python3 -I work/evan/recolor_alt.py assets/sprites/evan_alt/sheet_rgba.png assets/sprites/evan_alt/sheet_rgba.png."
 }

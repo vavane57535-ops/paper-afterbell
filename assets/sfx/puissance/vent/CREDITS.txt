@@ -1,0 +1,159 @@
+CRÉDITS — bruitages puissance/vent
+
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
+téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
+Aucun son n’a été synthétisé.
+
+Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
+InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
+BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+
+- Wind Loop
+  auteur : InspectorJ (enregistrement), mis en boucle par AntumDeluge (Jordan Irwin)
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/wind-loop
+  fichiers : vent_continu_06.wav
+
+- BigSoundBank : « Air leak » (#1486)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/air-leak-s1486.html
+  fichiers : aspiration_03.wav
+
+- BigSoundBank : « Air » (#0138)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/air-s0138.html
+  fichiers : souffle_bref_01.wav, souffle_bref_02.wav, souffle_bref_03.wav, souffle_puissant_01.wav, souffle_puissant_02.wav
+
+- BigSoundBank : « Blow on hand » (#0747)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/blow-on-hand-s0747.html
+  fichiers : souffle_puissant_03.wav, souffle_puissant_04.wav
+
+- BigSoundBank : « Blow on piece » (#0748)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/blow-on-piece-s0748.html
+  fichiers : souffle_puissant_05.wav, souffle_puissant_06.wav
+
+- BigSoundBank : « Hair dryer - maximum speed » (#0662)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/hair-dryer-maximum-speed-s0662.html
+  fichiers : souffle_continu_01.wav
+
+- BigSoundBank : « Hiss of Steam Train #2 » (#0228)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/hiss-of-steam-train-2-s0228.html
+  fichiers : jet_vapeur_02.wav
+
+- BigSoundBank : « Hiss of steam train #1 » (#0227)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/hiss-of-steam-train-1-s0227.html
+  fichiers : jet_vapeur_01.wav
+
+- BigSoundBank : « Masts whistling #1 » (#2443)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/masts-whistling-1-s2443.html
+  fichiers : sifflement_vent_02.wav
+
+- BigSoundBank : « Pressure cooker » (#0805)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/pressure-cooker-s0805.html
+  fichiers : jet_vapeur_03.wav
+
+- BigSoundBank : « Strong Wind #1 » (#0146)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-1-s0146.html
+  fichiers : rafale_01.wav, rafale_02.wav, rafale_03.wav, rafale_04.wav
+
+- BigSoundBank : « Strong Wind in a Village » (#0625)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-in-a-village-s0625.html
+  fichiers : vent_continu_07.wav
+
+- BigSoundBank : « Strong wind #2 » (#0152)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-2-s0152.html
+  fichiers : rafale_07.wav
+
+- BigSoundBank : « Strong wind #4 » (#0154)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-4-s0154.html
+  fichiers : vent_continu_08.wav
+
+- BigSoundBank : « Strong wind and trees #1 » (#1450)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-and-trees-1-s1450.html
+  fichiers : vent_continu_01.wav
+
+- BigSoundBank : « Strong wind and trees #2 » (#1451)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-and-trees-2-s1451.html
+  fichiers : rafale_06.wav
+
+- BigSoundBank : « Strong wind and trees #3 » (#1452)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-and-trees-3-s1452.html
+  fichiers : rafale_05.wav
+
+- BigSoundBank : « Vacuum - on and off » (#0721)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/vacuum-on-and-off-s0721.html
+  fichiers : aspiration_01.wav
+
+- BigSoundBank : « Whistling of the Wind #1 » (#0147)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/whistling-of-the-wind-1-s0147.html
+  fichiers : sifflement_vent_03.wav
+
+- BigSoundBank : « Whistling of the Wind #2 » (#0155)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/whistling-of-the-wind-2-s0155.html
+  fichiers : sifflement_vent_01.wav
+
+- BigSoundBank : « Wind from Inside #3 » (#1716)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wind-from-inside-3-s1716.html
+  fichiers : vent_continu_03.wav
+
+- BigSoundBank : « Wind from inside #1 » (#1714)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wind-from-inside-1-s1714.html
+  fichiers : vent_continu_02.wav
+
+- BigSoundBank : « Wind » (#0595)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wind-s0595.html
+  fichiers : vent_continu_04.wav
+
+- Storm Arwen 2022
+  auteur : Tsorthan Grove
+  licence : CC0
+  source : https://opengameart.org/content/storm-arwen-2022
+  fichiers : vent_continu_05.wav
+
+- Vacuum/Pressure Seal Opening
+  auteur : dklon
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/vacuumpressure-seal-opening
+  fichiers : aspiration_02.wav

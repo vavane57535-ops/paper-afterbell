@@ -1,0 +1,64 @@
+CRÉDITS DES BRUITAGES — assets/sfx/combat/sol/
+========================================================================
+Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
+Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
+38 fichiers, 8 sources.
+
+À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
+  - « Falling Rock » par spookymodem — CC-BY 3.0 — https://opengameart.org/content/falling-rock
+  - « Mining Pick » par spookymodem — CC-BY 3.0 — https://opengameart.org/content/mining-pick
+  Les sources CC0 (BigSoundBank / Joseph Sardin, etc.) ne demandent rien, mais on les remercie aussi.
+
+DÉTAIL PAR SOURCE
+------------------------------------------------------------------------
+Pack    : Falling Rock
+Auteur  : spookymodem
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/falling-rock
+Fichiers (1) : eboulement_01.wav
+
+Pack    : Mining Pick
+Auteur  : spookymodem
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/mining-pick
+Fichiers (4) : impact_pierre_01.wav, impact_pierre_02.wav, impact_pierre_03.wav, impact_pierre_04.wav
+
+Pack    : 100 CC0 metal and wood SFX
+Auteur  : rubberduck
+Licence : CC0
+URL     : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+Fichiers (6) : craquement_sec_01.wav, craquement_sec_02.wav, craquement_sec_03.wav, craquement_sec_04.wav, fracas_bois_01.wav, fracas_bois_02.wav
+
+Pack    : 75 CC0 breaking / falling / hit sfx
+Auteur  : rubberduck
+Licence : CC0
+URL     : https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+Fichiers (9) : debris_rocher_01.wav, debris_rocher_02.wav, debris_rocher_03.wav, debris_rocher_04.wav, debris_rocher_05.wav, debris_rocher_06.wav, debris_rocher_07.wav, debris_rocher_08.wav, debris_rocher_09.wav
+
+Pack    : BigSoundBank : « Fall of Stone » (#1022)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/fall-of-stone-s1022.html
+Fichiers (10) : debris_pierres_01.wav, debris_pierres_02.wav, debris_pierres_03.wav, debris_pierres_04.wav, debris_pierres_05.wav, debris_pierres_06.wav, debris_pierres_07.wav, debris_pierres_08.wav, debris_pierres_09.wav, debris_pierres_10.wav
+
+Pack    : Cave In
+Auteur  : StarNinjas
+Licence : CC0
+URL     : https://opengameart.org/content/cave-in
+Fichiers (1) : eboulement_02.wav
+
+Pack    : Deep Bone Crack/Break SFX
+Auteur  : Zane Little Music
+Licence : CC0
+URL     : https://opengameart.org/content/deep-bone-crackbreak-sfx
+Fichiers (6) : sol_craque_01.wav, sol_craque_02.wav, sol_craque_03.wav, sol_craque_04.wav, sol_craque_05.wav, sol_craque_06.wav
+
+Pack    : Impact
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0
+URL     : https://opengameart.org/content/impact
+Fichiers (1) : impact_pierre_05.wav
+
+Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/
+           CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/
+           Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)

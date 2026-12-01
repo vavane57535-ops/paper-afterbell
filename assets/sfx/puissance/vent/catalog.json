@@ -1,0 +1,617 @@
+[
+ {
+  "fichier": "puissance/vent/rafale_01.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "rafale",
+   "souffle",
+   "arbre"
+  ],
+  "description": "Rafale de vent forte dans un pin : le vent monte, souffle dans les aiguilles puis retombe.",
+  "duree_s": 6.9,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/strong-wind-1-s0146.html",
+  "pack": "BigSoundBank : « Strong Wind #1 » (#0146)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/rafale_02.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "rafale",
+   "souffle",
+   "arbre"
+  ],
+  "description": "Rafale de vent forte dans un pin : le vent monte, souffle dans les aiguilles puis retombe.",
+  "duree_s": 3.7,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/strong-wind-1-s0146.html",
+  "pack": "BigSoundBank : « Strong Wind #1 » (#0146)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/rafale_03.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "rafale",
+   "souffle",
+   "arbre"
+  ],
+  "description": "Rafale de vent forte dans un pin : le vent monte, souffle dans les aiguilles puis retombe.",
+  "duree_s": 4.7,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/strong-wind-1-s0146.html",
+  "pack": "BigSoundBank : « Strong Wind #1 » (#0146)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/rafale_04.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "rafale",
+   "souffle",
+   "arbre"
+  ],
+  "description": "Rafale de vent forte dans un pin : le vent monte, souffle dans les aiguilles puis retombe.",
+  "duree_s": 6.7,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/strong-wind-1-s0146.html",
+  "pack": "BigSoundBank : « Strong Wind #1 » (#0146)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/rafale_05.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "rafale",
+   "tempete",
+   "forte",
+   "arbres"
+  ],
+  "description": "Tempête « Miguel » : très forte rafale qui secoue les arbres, rugissement du vent.",
+  "duree_s": 9.5,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/strong-wind-and-trees-3-s1452.html",
+  "pack": "BigSoundBank : « Strong wind and trees #3 » (#1452)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/rafale_06.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "rafale",
+   "tempete",
+   "arbres"
+  ],
+  "description": "Tempête « Miguel » : rafale puissante dans les arbres.",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/strong-wind-and-trees-2-s1451.html",
+  "pack": "BigSoundBank : « Strong wind and trees #2 » (#1451)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/rafale_07.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "rafale",
+   "interieur",
+   "craquements"
+  ],
+  "description": "Vent fort entendu de l’intérieur d’une maison : rafale qui fait craquer la maison.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/strong-wind-2-s0152.html",
+  "pack": "BigSoundBank : « Strong wind #2 » (#0152)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/vent_continu_01.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "continu",
+   "tempete",
+   "arbres",
+   "ambiance"
+  ],
+  "description": "Tempête « Miguel » : vent fort et continu dans les arbres.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/strong-wind-and-trees-1-s1450.html",
+  "pack": "BigSoundBank : « Strong wind and trees #1 » (#1450)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/vent_continu_02.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "continu",
+   "tempete",
+   "interieur",
+   "sourd"
+  ],
+  "description": "Tempête « Ciara » entendue de l’intérieur d’une maison : vent sourd et puissant.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/wind-from-inside-1-s1714.html",
+  "pack": "BigSoundBank : « Wind from inside #1 » (#1714)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/vent_continu_03.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "continu",
+   "tempete",
+   "hurle"
+  ],
+  "description": "Tempête « Ciara » depuis une dépendance : vent qui hurle et fait vibrer les murs.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/wind-from-inside-3-s1716.html",
+  "pack": "BigSoundBank : « Wind from Inside #3 » (#1716)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/vent_continu_04.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "continu",
+   "neutre",
+   "bruitage"
+  ],
+  "description": "Vent bruité (technique de bruitage cinéma) : souffle de vent régulier, sans décor.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/wind-s0595.html",
+  "pack": "BigSoundBank : « Wind » (#0595)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/vent_continu_05.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "continu",
+   "tempete",
+   "violent",
+   "sifflement"
+  ],
+  "description": "Tempête Arwen (Royaume-Uni) : vent violent qui siffle et souffle en continu (se boucle).",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/storm-arwen-2022",
+  "pack": "Storm Arwen 2022",
+  "auteur": "Tsorthan Grove",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/vent_continu_06.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "continu",
+   "exterieur",
+   "boucle"
+  ],
+  "description": "Vent continu en extérieur, régulier.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/wind-loop",
+  "pack": "Wind Loop",
+  "auteur": "InspectorJ (enregistrement), mis en boucle par AntumDeluge (Jordan Irwin)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/vent_continu_07.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "continu",
+   "village",
+   "ambiance"
+  ],
+  "description": "Vent fort dans un village : souffle, objets qui bougent.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/strong-wind-in-a-village-s0625.html",
+  "pack": "BigSoundBank : « Strong Wind in a Village » (#0625)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/vent_continu_08.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "continu",
+   "feuilles"
+  ],
+  "description": "Vent fort dehors : souffle, feuilles et petits chocs.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/strong-wind-4-s0154.html",
+  "pack": "BigSoundBank : « Strong wind #4 » (#0154)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/sifflement_vent_01.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "sifflement",
+   "cheminee",
+   "inquietant"
+  ],
+  "description": "Vent qui siffle dans une cheminée éteinte : sifflement lugubre.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/whistling-of-the-wind-2-s0155.html",
+  "pack": "BigSoundBank : « Whistling of the Wind #2 » (#0155)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/sifflement_vent_02.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "sifflement",
+   "aigu",
+   "mats"
+  ],
+  "description": "Vent qui siffle dans les mâts des bateaux : sifflement aigu et changeant.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/masts-whistling-1-s2443.html",
+  "pack": "BigSoundBank : « Masts whistling #1 » (#2443)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/sifflement_vent_03.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vent",
+   "sifflement",
+   "interieur"
+  ],
+  "description": "Vent qui siffle par une fenêtre mal fermée.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/whistling-of-the-wind-1-s0147.html",
+  "pack": "BigSoundBank : « Whistling of the Wind #1 » (#0147)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_bref_01.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "air",
+   "bref",
+   "jet"
+  ],
+  "description": "Jet d’air comprimé bref : « pfff » puissant et court (souffle, dash d’énergie).",
+  "duree_s": 0.524,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/air-s0138.html",
+  "pack": "BigSoundBank : « Air » (#0138)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_bref_02.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "air",
+   "bref",
+   "jet"
+  ],
+  "description": "Jet d’air comprimé bref : « pfff » puissant et court (souffle, dash d’énergie).",
+  "duree_s": 0.519,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/air-s0138.html",
+  "pack": "BigSoundBank : « Air » (#0138)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_bref_03.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "air",
+   "bref",
+   "jet"
+  ],
+  "description": "Jet d’air comprimé bref : « pfff » puissant et court (souffle, dash d’énergie).",
+  "duree_s": 0.64,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/air-s0138.html",
+  "pack": "BigSoundBank : « Air » (#0138)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_puissant_01.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "air",
+   "puissant",
+   "jet"
+  ],
+  "description": "Jet d’air comprimé prolongé : souffle puissant d’une seconde.",
+  "duree_s": 1.075,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/air-s0138.html",
+  "pack": "BigSoundBank : « Air » (#0138)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_puissant_02.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "air",
+   "puissant",
+   "jet"
+  ],
+  "description": "Jet d’air comprimé prolongé : souffle puissant d’une seconde.",
+  "duree_s": 1.022,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/air-s0138.html",
+  "pack": "BigSoundBank : « Air » (#0138)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_puissant_03.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "air",
+   "puissant",
+   "sifflant"
+  ],
+  "description": "Soufflette d’air comprimé : souffle violent et sifflant.",
+  "duree_s": 0.946,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
+  "pack": "BigSoundBank : « Blow on hand » (#0747)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_puissant_04.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "air",
+   "puissant",
+   "sifflant"
+  ],
+  "description": "Soufflette d’air comprimé : souffle violent et sifflant.",
+  "duree_s": 1.174,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/blow-on-hand-s0747.html",
+  "pack": "BigSoundBank : « Blow on hand » (#0747)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_puissant_05.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "air",
+   "puissant",
+   "metallique"
+  ],
+  "description": "Air comprimé soufflé sur une pièce d’aluminium : souffle dur et métallique.",
+  "duree_s": 1.893,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/blow-on-piece-s0748.html",
+  "pack": "BigSoundBank : « Blow on piece » (#0748)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_puissant_06.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "air",
+   "puissant",
+   "metallique"
+  ],
+  "description": "Air comprimé soufflé sur une pièce d’aluminium : souffle dur et métallique.",
+  "duree_s": 1.522,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/blow-on-piece-s0748.html",
+  "pack": "BigSoundBank : « Blow on piece » (#0748)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/jet_vapeur_01.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vapeur",
+   "souffle",
+   "puissant",
+   "pression",
+   "locomotive"
+  ],
+  "description": "Échappement de vapeur d’une locomotive : énorme « pschhh » puissant.",
+  "duree_s": 4.232,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/hiss-of-steam-train-1-s0227.html",
+  "pack": "BigSoundBank : « Hiss of steam train #1 » (#0227)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/jet_vapeur_02.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vapeur",
+   "souffle",
+   "pression",
+   "long"
+  ],
+  "description": "Échappement de vapeur de locomotive prolongé : souffle de pression qui dure.",
+  "duree_s": 7.744,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/hiss-of-steam-train-2-s0228.html",
+  "pack": "BigSoundBank : « Hiss of Steam Train #2 » (#0228)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/jet_vapeur_03.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "vapeur",
+   "pression",
+   "sifflement",
+   "continu"
+  ],
+  "description": "Vapeur d’une cocotte-minute : sifflement de pression continu.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/pressure-cooker-s0805.html",
+  "pack": "BigSoundBank : « Pressure cooker » (#0805)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/souffle_continu_01.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "souffle",
+   "continu",
+   "puissant",
+   "air"
+  ],
+  "description": "Sèche-cheveux à pleine puissance avec mouvements : souffle chaud continu et puissant.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/hair-dryer-maximum-speed-s0662.html",
+  "pack": "BigSoundBank : « Hair dryer - maximum speed » (#0662)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/aspiration_01.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "aspiration",
+   "continu",
+   "puissant",
+   "moteur"
+  ],
+  "description": "Aspirateur à pleine puissance : aspiration continue et rugissante.",
+  "duree_s": 5.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/vacuum-on-and-off-s0721.html",
+  "pack": "BigSoundBank : « Vacuum - on and off » (#0721)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/aspiration_02.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "aspiration",
+   "appel_d_air",
+   "pop",
+   "vide"
+  ],
+  "description": "Ouverture d’un joint sous vide : appel d’air brutal, « pop » puis sifflement d’air aspiré.",
+  "duree_s": 1.446,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/vacuumpressure-seal-opening",
+  "pack": "Vacuum/Pressure Seal Opening",
+  "auteur": "dklon",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/vent/aspiration_03.wav",
+  "categorie": "puissance/vent",
+  "tags": [
+   "air",
+   "fuite",
+   "sifflement",
+   "continu"
+  ],
+  "description": "Fuite d’air (pneu crevé) : sifflement d’air continu et puissant.",
+  "duree_s": 8.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/air-leak-s1486.html",
+  "pack": "BigSoundBank : « Air leak » (#1486)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ }
+]

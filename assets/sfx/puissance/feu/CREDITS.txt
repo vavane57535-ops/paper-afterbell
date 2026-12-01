@@ -1,0 +1,171 @@
+CRÉDITS — bruitages puissance/feu
+
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
+téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
+Aucun son n’a été synthétisé.
+
+Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
+InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
+BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+
+- Fire Crackling
+  auteur : AntumDeluge (Jordan Irwin)
+  licence : CC0
+  source : https://opengameart.org/content/fire-crackling
+  fichiers : crepitement_04.wav
+
+- Free Cinematic Sound Effects (série « Designed Fire »)
+  auteur : Gregor Quendel
+  licence : CC-BY 4.0
+  source : https://opengameart.org/content/free-cinematic-sound-effects
+  fichiers : boule_de_feu_04.wav, boule_de_feu_05.wav, tornade_feu_01.wav, tornade_feu_02.wav
+
+- BigSoundBank : « Big Branching Fire #1 » (#0987)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/big-branching-fire-1-s0987.html
+  fichiers : brasier_01.wav
+
+- BigSoundBank : « Big branching fire #2 » (#0988)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/big-branching-fire-2-s0988.html
+  fichiers : brasier_02.wav
+
+- BigSoundBank : « Big branching fire #3 » (#0989)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/big-branching-fire-3-s0989.html
+  fichiers : brasier_03.wav
+
+- BigSoundBank : « Blowtorch » (#0930)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/blowtorch-s0930.html
+  fichiers : allumage_chalumeau_01.wav, souffle_flamme_06.wav
+
+- BigSoundBank : « Cigarette, Ignition » (#2131)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/cigarette-ignition-s2131.html
+  fichiers : allumage_briquet_03.wav
+
+- BigSoundBank : « Fire, Foley » (#3322)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fire-foley-s3322.html
+  fichiers : crepitement_03.wav
+
+- BigSoundBank : « Fireplace #1 » (#0030)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fireplace-1-s0030.html
+  fichiers : crepitement_01.wav
+
+- BigSoundBank : « Fireplace #3 » (#2855)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fireplace-3-s2855.html
+  fichiers : crepitement_02.wav
+
+- BigSoundBank : « Gasoline Fire #2 » (#1341)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/gasoline-fire-2-s1341.html
+  fichiers : boule_de_feu_02.wav
+
+- BigSoundBank : « Gasoline fire #1 » (#1340)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/gasoline-fire-1-s1340.html
+  fichiers : boule_de_feu_01.wav
+
+- BigSoundBank : « Gasoline fire #3 » (#1342)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/gasoline-fire-3-s1342.html
+  fichiers : boule_de_feu_03.wav, tornade_feu_03.wav
+
+- BigSoundBank : « Gasoline fire #4 » (#1343)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/gasoline-fire-4-s1343.html
+  fichiers : propagation_feu_01.wav
+
+- BigSoundBank : « Gasoline fire #5 » (#1344)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/gasoline-fire-5-s1344.html
+  fichiers : propagation_feu_02.wav
+
+- BigSoundBank : « Lighter » (#0049)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/lighter-s0049.html
+  fichiers : allumage_briquet_01.wav, allumage_briquet_02.wav
+
+- BigSoundBank : « Match #1 » (#0004)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/match-s0004.html
+  fichiers : allumage_allumette_01.wav, allumage_allumette_02.wav
+
+- BigSoundBank : « Match #2 » (#1271)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/match-2-s1271.html
+  fichiers : allumage_allumette_03.wav
+
+- BigSoundBank : « Quenching, cooling #1 » (#1694)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/quenching-cooling-1-s1694.html
+  fichiers : gresillement_extinction_01.wav
+
+- BigSoundBank : « Quenching, cooling #2 » (#1695)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/quenching-cooling-2-s1695.html
+  fichiers : gresillement_extinction_02.wav
+
+- BigSoundBank : « Quenching, cooling #3 » (#1696)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/quenching-cooling-3-s1696.html
+  fichiers : gresillement_extinction_03.wav
+
+- BigSoundBank : « Water that burns » (#0202)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/water-that-burns-s0202.html
+  fichiers : gresillement_extinction_04.wav
+
+- BigSoundBank : « Welding oxyacetylene » (#0932)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/welding-oxyacetylene-s0932.html
+  fichiers : allumage_chalumeau_02.wav, souffle_flamme_07.wav
+
+- BigSoundBank : « Wood stove "devil" » (#0217)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wood-stove-devil-s0217.html
+  fichiers : tornade_feu_04.wav
+
+- Fire Loop
+  auteur : qubodup (Iwan Gabovitch)
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/fire-loop
+  fichiers : crepitement_05.wav
+
+- Flare ignition
+  auteur : qubodup (Iwan Gabovitch)
+  licence : CC0
+  source : https://opengameart.org/content/flare-ignition
+  fichiers : allumage_fusee_01.wav
+
+- Torch Fire Spell
+  auteur : spookymodem
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/torch-fire-spell
+  fichiers : souffle_flamme_01.wav, souffle_flamme_02.wav, souffle_flamme_03.wav, souffle_flamme_04.wav, souffle_flamme_05.wav

@@ -1,0 +1,99 @@
+CRÉDITS — bruitages puissance/explosions
+
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
+téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
+Aucun son n’a été synthétisé.
+
+Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
+InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
+BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+
+- BigSoundBank : « Exploding bang-snaps » (#0550)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/bang-snaps-s0550.html
+  fichiers : petard_claque_01.wav, petard_claque_02.wav
+
+- BigSoundBank : « Explosion #1 » (#1807)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/explosion-1-s1807.html
+  fichiers : explosion_lointaine_03.wav
+
+- BigSoundBank : « Explosion #2 » (#1808)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/explosion-2-s1808.html
+  fichiers : explosion_seche_proche_01.wav
+
+- BigSoundBank : « Explosion far Away #1 » (#1023)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/explosion-far-away-s1023.html
+  fichiers : explosion_lointaine_01.wav
+
+- BigSoundBank : « Explosion far away #2 » (#1806)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/explosion-far-away-2-s1806.html
+  fichiers : explosion_lointaine_02.wav
+
+- BigSoundBank : « Firecracker with wick #1 » (#1137)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/firecracker-with-wick-1-s1137.html
+  fichiers : petard_01.wav
+
+- BigSoundBank : « Firecracker with wick #2 » (#1138)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/firecracker-with-wick-2-s1138.html
+  fichiers : petard_02.wav
+
+- BigSoundBank : « Firecracker with wick #3 » (#1139)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/firecracker-with-wick-3-s1139.html
+  fichiers : petard_03.wav
+
+- BigSoundBank : « Firecracker with wick #4 » (#1140)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/firecracker-with-wick-4-s1140.html
+  fichiers : petard_04.wav
+
+- BigSoundBank : « Firecrackers » (#0919)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/firecrackers-s0919.html
+  fichiers : petard_leger_01.wav, petard_leger_02.wav, petard_leger_03.wav
+
+- BigSoundBank : « Fireworks #1 » (#0831)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fireworks-s0831.html
+  fichiers : explosion_enorme_05.wav, explosion_enorme_06.wav, explosions_en_chaine_02.wav
+
+- BigSoundBank : « Fireworks #2 » (#2672)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fireworks-2-s2672.html
+  fichiers : explosion_lointaine_04.wav, explosions_en_chaine_03.wav
+
+- BigSoundBank : « Mascletà Valencia, Spain » (#0826)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/mascleta-valencia-spain-s0826.html
+  fichiers : explosion_enorme_02.wav, explosion_enorme_03.wav, explosion_enorme_04.wav, explosion_moyenne_11.wav, explosion_moyenne_12.wav, explosion_moyenne_13.wav, explosion_moyenne_14.wav, explosions_en_chaine_01.wav
+
+- 3 Background Crash Explosion Bang Sounds
+  auteur : qubodup (Iwan Gabovitch)
+  licence : CC-BY 3.0 (page multi-licence CC-BY 3.0 / GPL : on utilise CC-BY 3.0)
+  source : https://opengameart.org/content/3-background-crash-explosion-bang-sounds
+  fichiers : explosion_enorme_01.wav, explosion_moyenne_10.wav, explosion_petite_06.wav
+
+- 25 CC0 bang / firework SFX
+  auteur : rubberduck
+  licence : CC0
+  source : https://opengameart.org/content/25-cc0-bang-firework-sfx
+  fichiers : crepitement_etincelles_01.wav, explosion_enorme_07.wav, explosion_moyenne_01.wav, explosion_moyenne_02.wav, explosion_moyenne_03.wav, explosion_moyenne_04.wav, explosion_moyenne_05.wav, explosion_moyenne_06.wav, explosion_moyenne_07.wav, explosion_moyenne_08.wav, explosion_moyenne_09.wav, explosion_petite_01.wav, explosion_petite_02.wav, explosion_petite_03.wav, explosion_petite_04.wav, explosion_petite_05.wav

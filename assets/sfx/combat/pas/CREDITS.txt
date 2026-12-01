@@ -1,0 +1,124 @@
+CRÉDITS DES BRUITAGES — assets/sfx/combat/pas/
+========================================================================
+Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
+Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
+62 fichiers, 18 sources.
+
+À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
+  - « Super Foley Pack » par dklon — CC-BY 3.0 — https://opengameart.org/content/super-foley-pack
+  - « Thud Underfoot » par spookymodem — CC-BY 3.0 — https://opengameart.org/content/thud-underfoot
+  Les sources CC0 (BigSoundBank / Joseph Sardin, etc.) ne demandent rien, mais on les remercie aussi.
+
+DÉTAIL PAR SOURCE
+------------------------------------------------------------------------
+Pack    : Super Foley Pack
+Auteur  : dklon
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/super-foley-pack
+Fichiers (4) : pieds_traines_01.wav, pieds_traines_02.wav, pieds_traines_03.wav, pieds_traines_04.wav
+
+Pack    : Thud Underfoot
+Auteur  : spookymodem
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/thud-underfoot
+Fichiers (1) : reception_tres_lourde_01.wav
+
+Pack    : BigSoundBank : « Footsteps on gravels #1 » (#0510)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/steps-on-gravels-s0510.html
+Fichiers (3) : pas_gravier_01.wav, pas_gravier_02.wav, pas_gravier_03.wav
+
+Pack    : BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html
+Fichiers (7) : course_beton_01.wav, course_beton_02.wav, course_beton_03.wav, course_beton_04.wav, course_beton_05.wav, course_beton_06.wav, course_beton_07.wav
+
+Pack    : BigSoundBank : « Jumping on Concrete #2 » (#1836)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-concrete-2-s1836.html
+Fichiers (1) : atterrissage_beton_02.wav
+
+Pack    : BigSoundBank : « Jumping on Grass #1 » (#1839)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-grass-1-s1839.html
+Fichiers (1) : atterrissage_herbe_01.wav
+
+Pack    : BigSoundBank : « Jumping on concrete #1 » (#1835)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-concrete-1-s1835.html
+Fichiers (2) : atterrissage_beton_01.wav, saut_complet_beton_01.wav
+
+Pack    : BigSoundBank : « Jumping on dirt road #1 » (#1837)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-dirt-road-1-s1837.html
+Fichiers (1) : atterrissage_terre_01.wav
+
+Pack    : BigSoundBank : « Jumping on dirt road #2 » (#1838)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-dirt-road-2-s1838.html
+Fichiers (2) : atterrissage_terre_02.wav, saut_complet_terre_01.wav
+
+Pack    : BigSoundBank : « Jumping on grass #2 » (#1840)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-grass-2-s1840.html
+Fichiers (2) : atterrissage_herbe_02.wav, saut_complet_herbe_01.wav
+
+Pack    : BigSoundBank : « Jumping on wooden pontoon #1 » (#1841)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-wooden-pontoon-1-s1841.html
+Fichiers (1) : atterrissage_bois_01.wav
+
+Pack    : BigSoundBank : « Jumping on wooden pontoon #2 » (#1842)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/jumping-on-wooden-pontoon-2-s1842.html
+Fichiers (1) : atterrissage_bois_02.wav
+
+Pack    : BigSoundBank : « Step, Shoe on Stone Staircase » (#0606)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/step-shoe-on-stone-staircase-s0606.html
+Fichiers (4) : pas_escalier_pierre_01.wav, pas_escalier_pierre_02.wav, pas_escalier_pierre_03.wav, pas_escalier_pierre_04.wav
+
+Pack    : BigSoundBank : « Steps in the grass, quick » (#1254)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html
+Fichiers (4) : pas_herbe_rapide_01.wav, pas_herbe_rapide_02.wav, pas_herbe_rapide_03.wav, pas_herbe_rapide_04.wav
+
+Pack    : Different steps on wood, stone, leaves, gravel and mud
+Auteur  : TinyWorlds
+Licence : CC0
+URL     : https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud
+Fichiers (3) : pas_boue_01.wav, pas_gravier_04.wav, pas_pierre_07.wav
+
+Pack    : Fantozzi's Footsteps (Grass/Sand & Stone)
+Auteur  : Fantozzi (freesound), découpé par qubodup
+Licence : CC0
+URL     : https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+Fichiers (10) : pas_herbe_01.wav, pas_herbe_02.wav, pas_herbe_03.wav, pas_herbe_04.wav, pas_pierre_01.wav, pas_pierre_02.wav, pas_pierre_03.wav, pas_pierre_04.wav, pas_pierre_05.wav, pas_pierre_06.wav
+
+Pack    : Jump Landing Sound
+Auteur  : MentalSanityOff (freesound #148796), publié par qubodup
+Licence : CC0
+URL     : https://opengameart.org/content/jump-landing-sound
+Fichiers (1) : reception_lourde_01.wav
+
+Pack    : Sound Effects Pack
+Auteur  : OwlishMedia
+Licence : CC0
+URL     : https://opengameart.org/content/sound-effects-pack
+Fichiers (14) : course_01.wav, course_02.wav, course_03.wav, course_04.wav, course_05.wav, course_06.wav, pas_baskets_01.wav, pas_baskets_02.wav, pas_baskets_03.wav, pas_baskets_04.wav, pas_dur_01.wav, pas_dur_02.wav, pas_dur_03.wav, pas_dur_04.wav
+
+Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/
+           CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/
+           Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)

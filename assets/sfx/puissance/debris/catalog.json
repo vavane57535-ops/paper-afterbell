@@ -1,0 +1,380 @@
+[
+ {
+  "fichier": "puissance/debris/retombee_pierres_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "debris",
+   "pierre",
+   "retombee",
+   "chute"
+  ],
+  "description": "Morceaux de pierre qui retombent et rebondissent au sol (retombées après une explosion).",
+  "duree_s": 0.387,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/retombee_pierres_02.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "debris",
+   "pierre",
+   "retombee",
+   "chute"
+  ],
+  "description": "Morceaux de pierre qui retombent et rebondissent au sol (retombées après une explosion).",
+  "duree_s": 0.202,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/retombee_pierres_03.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "debris",
+   "pierre",
+   "retombee",
+   "chute"
+  ],
+  "description": "Morceaux de pierre qui retombent et rebondissent au sol (retombées après une explosion).",
+  "duree_s": 0.195,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/retombee_pierres_04.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "debris",
+   "pierre",
+   "retombee",
+   "chute"
+  ],
+  "description": "Morceaux de pierre qui retombent et rebondissent au sol (retombées après une explosion).",
+  "duree_s": 0.324,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/retombee_debris_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "debris",
+   "retombee",
+   "chute",
+   "divers"
+  ],
+  "description": "Objets durs qui tombent et s’éparpillent : débris divers qui retombent.",
+  "duree_s": 0.843,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/retombee_debris_02.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "debris",
+   "retombee",
+   "chute",
+   "divers"
+  ],
+  "description": "Objets durs qui tombent et s’éparpillent : débris divers qui retombent.",
+  "duree_s": 0.77,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/retombee_debris_03.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "debris",
+   "retombee",
+   "chute",
+   "divers"
+  ],
+  "description": "Objets durs qui tombent et s’éparpillent : débris divers qui retombent.",
+  "duree_s": 1.018,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/retombee_debris_04.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "debris",
+   "retombee",
+   "chute",
+   "divers"
+  ],
+  "description": "Objets durs qui tombent et s’éparpillent : débris divers qui retombent.",
+  "duree_s": 0.605,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/retombee_debris_05.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "debris",
+   "retombee",
+   "chute",
+   "divers"
+  ],
+  "description": "Objets durs qui tombent et s’éparpillent : débris divers qui retombent.",
+  "duree_s": 0.873,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/cassure_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "cassure",
+   "craquement",
+   "debris"
+  ],
+  "description": "Objet dur qui se brise net : craquement de cassure.",
+  "duree_s": 0.887,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/cassure_02.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "cassure",
+   "craquement",
+   "debris"
+  ],
+  "description": "Objet dur qui se brise net : craquement de cassure.",
+  "duree_s": 0.408,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/cassure_03.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "cassure",
+   "craquement",
+   "debris"
+  ],
+  "description": "Objet dur qui se brise net : craquement de cassure.",
+  "duree_s": 0.347,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/eboulis_gravats_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "gravats",
+   "eboulis",
+   "effondrement",
+   "beton",
+   "pierre"
+  ],
+  "description": "Brouette de gravier calcaire renversée : gravats qui se déversent d’un coup et roulent (effondrement de béton, éboulis).",
+  "duree_s": 3.23,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/wheelbarrow-of-limestone-reversed-s1634.html",
+  "pack": "BigSoundBank : « Wheelbarrow of limestone, reversed » (#1634)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/eboulis_gravats_02.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "gravats",
+   "eboulis",
+   "glissement",
+   "pierre"
+  ],
+  "description": "Brouette de gravier qui arrive et commence à basculer : premiers gravats qui glissent et tombent.",
+  "duree_s": 3.05,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/wheelbarrow-of-limestone-reversed-s1634.html",
+  "pack": "BigSoundBank : « Wheelbarrow of limestone, reversed » (#1634)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/eclats_ceramique_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "eclats",
+   "ceramique",
+   "cassure",
+   "debris"
+  ],
+  "description": "Assiette qui tombe sur du béton et éclate en morceaux : éclats durs et cliquetants.",
+  "duree_s": 1.228,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/broken-plate-1-s1643.html",
+  "pack": "BigSoundBank : « Broken Plate #1 » (#1643)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/eclats_ceramique_02.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "eclats",
+   "ceramique",
+   "cassure",
+   "debris"
+  ],
+  "description": "Assiette qui tombe sur du béton et éclate en morceaux : éclats durs et cliquetants.",
+  "duree_s": 0.98,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/broken-plate-2-s1644.html",
+  "pack": "BigSoundBank : « Broken plate #2 » (#1644)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/eclats_ceramique_03.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "eclats",
+   "ceramique",
+   "cassure",
+   "debris"
+  ],
+  "description": "Assiette qui tombe sur du béton et éclate en morceaux : éclats durs et cliquetants.",
+  "duree_s": 1.246,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/broken-plate-3-s1645.html",
+  "pack": "BigSoundBank : « Broken plate #3 » (#1645)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/debris_bois_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "debris",
+   "bois",
+   "decombres",
+   "remue"
+  ],
+  "description": "Débris de bois remués et déplacés : planches et morceaux qui s’entrechoquent (décombres).",
+  "duree_s": 2.88,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/wooden-debris",
+  "pack": "Wooden Debris",
+  "auteur": "spookymodem",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/effondrement_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "fracas",
+   "enorme",
+   "bois",
+   "ecroulement"
+  ],
+  "description": "Camion qui déverse 10 stères de bûches : énorme fracas de bois qui s’écroule et roule (effondrement massif).",
+  "duree_s": 8.6,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/unloading-logs-s1441.html",
+  "pack": "BigSoundBank : « Unloading logs » (#1441)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/effondrement_02.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "fracas",
+   "bois",
+   "long"
+  ],
+  "description": "Suite du déchargement de bûches : nouvel écroulement massif qui dure, débris qui roulent.",
+  "duree_s": 10.7,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/unloading-logs-s1441.html",
+  "pack": "BigSoundBank : « Unloading logs » (#1441)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/debris/chute_arbre_01.wav",
+  "categorie": "puissance/debris",
+  "tags": [
+   "effondrement",
+   "impact",
+   "enorme",
+   "craquement",
+   "arbre"
+  ],
+  "description": "Arbre qui s’abat au sol après la tronçonneuse : craquements puis gros impact sourd et branches qui fouettent.",
+  "duree_s": 7.5,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/chainsaw-and-falling-tree-s2750.html",
+  "pack": "BigSoundBank : « Chainsaw and falling tree » (#2750)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ }
+]

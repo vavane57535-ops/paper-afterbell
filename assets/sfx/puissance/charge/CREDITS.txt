@@ -1,0 +1,81 @@
+CRÉDITS — bruitages puissance/charge
+
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
+téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
+Aucun son n’a été synthétisé.
+
+Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
+InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
+BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+
+- BigSoundBank : «  » (#0032)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/ventilation-1-s0032.html
+  fichiers : aura_04.wav
+
+- BigSoundBank : «  » (#1032)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/air-extractor-s1032.html
+  fichiers : aura_06.wav
+
+- BigSoundBank : «  » (#3598)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/ventilation-5-s3598.html
+  fichiers : aura_05.wav
+
+- BigSoundBank : « Air compressor » (#1487)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/air-compressor-s1487.html
+  fichiers : charge_longue_01.wav
+
+- BigSoundBank : « Grinder (230mm) » (#0853)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/grinder-230mm-s0853.html
+  fichiers : descente_puissance_04.wav, descente_puissance_05.wav, descente_puissance_06.wav, montee_puissance_04.wav, montee_puissance_05.wav, montee_puissance_06.wav
+
+- BigSoundBank : « Hair-dryer » (#2680)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/hair-dryer-s2680.html
+  fichiers : montee_puissance_11.wav
+
+- BigSoundBank : « Small air compressor » (#0856)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/small-air-compressor-s0856.html
+  fichiers : charge_longue_02.wav
+
+- BigSoundBank : « Tibetan bowl singing » (#1109)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/tibetan-bowl-singing-s1109.html
+  fichiers : aura_01.wav
+
+- BigSoundBank : « Vacuum - on and off » (#0721)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/vacuum-on-and-off-s0721.html
+  fichiers : descente_puissance_01.wav, descente_puissance_02.wav, descente_puissance_03.wav, montee_puissance_01.wav, montee_puissance_02.wav, montee_puissance_03.wav
+
+- BigSoundBank : « Wind turbine #5 » (#3226)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wind-turbine-5-s3226.html
+  fichiers : aura_02.wav
+
+- BigSoundBank : « Wind turbine, contact #1 » (#3224)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wind-turbine-contact-1-s3224.html
+  fichiers : aura_03.wav
+
+- 68 Workshop Sounds
+  auteur : bart (Bart Kelsey)
+  licence : CC0
+  source : https://opengameart.org/content/68-workshop-sounds
+  fichiers : montee_puissance_07.wav, montee_puissance_08.wav, montee_puissance_09.wav, montee_puissance_10.wav

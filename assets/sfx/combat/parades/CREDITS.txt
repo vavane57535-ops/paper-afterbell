@@ -1,0 +1,39 @@
+CRÉDITS DES BRUITAGES — assets/sfx/combat/parades/
+========================================================================
+Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
+Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
+21 fichiers, 4 sources.
+
+À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
+  (aucune : toutes les sources de ce dossier sont en CC0 / domaine public)
+  Les sources CC0 (BigSoundBank / Joseph Sardin, etc.) ne demandent rien, mais on les remercie aussi.
+
+DÉTAIL PAR SOURCE
+------------------------------------------------------------------------
+Pack    : 10 Impact/Shield Blocks
+Auteur  : StarNinjas
+Licence : CC0
+URL     : https://opengameart.org/content/10-impactshield-blocks
+Fichiers (6) : parade_garde_01.wav, parade_garde_02.wav, parade_garde_03.wav, parade_garde_04.wav, parade_garde_05.wav, parade_garde_06.wav
+
+Pack    : 75 CC0 breaking / falling / hit sfx
+Auteur  : rubberduck
+Licence : CC0
+URL     : https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+Fichiers (5) : parade_sourde_01.wav, parade_sourde_02.wav, parade_sourde_03.wav, parade_sourde_04.wav, parade_sourde_05.wav
+
+Pack    : Impact
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0
+URL     : https://opengameart.org/content/impact
+Fichiers (1) : choc_sec_bois_01.wav
+
+Pack    : Medieval sound effects - Weapon impacts
+Auteur  : Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm
+Licence : CC0
+URL     : https://opengameart.org/content/medieval-sound-effects-weapon-impacts
+Fichiers (9) : choc_batons_01.wav, choc_batons_02.wav, choc_batons_03.wav, choc_batons_04.wav, choc_batons_05.wav, choc_batons_06.wav, parade_lourde_01.wav, parade_lourde_02.wav, parade_lourde_03.wav
+
+Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/
+           CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/
+           Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)

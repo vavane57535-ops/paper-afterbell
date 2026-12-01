@@ -1,0 +1,717 @@
+[
+ {
+  "fichier": "puissance/feu/allumage_allumette_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "allumage",
+   "allumette",
+   "petit"
+  ],
+  "description": "Allumette qu’on gratte : frottement, « fffshh » de l’embrasement.",
+  "duree_s": 1.439,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/match-s0004.html",
+  "pack": "BigSoundBank : « Match #1 » (#0004)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/allumage_allumette_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "allumage",
+   "allumette",
+   "petit"
+  ],
+  "description": "Allumette qu’on gratte : frottement, « fffshh » de l’embrasement.",
+  "duree_s": 0.673,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/match-s0004.html",
+  "pack": "BigSoundBank : « Match #1 » (#0004)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/allumage_allumette_03.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "allumage",
+   "allumette"
+  ],
+  "description": "Allumette craquée qui s’enflamme : grattement puis flamme qui prend.",
+  "duree_s": 3.2,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/match-2-s1271.html",
+  "pack": "BigSoundBank : « Match #2 » (#1271)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/allumage_briquet_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "allumage",
+   "briquet",
+   "petit"
+  ],
+  "description": "Briquet : molette qui frotte et petite flamme.",
+  "duree_s": 0.552,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/lighter-s0049.html",
+  "pack": "BigSoundBank : « Lighter » (#0049)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/allumage_briquet_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "allumage",
+   "briquet",
+   "petit"
+  ],
+  "description": "Briquet : molette qui frotte et petite flamme.",
+  "duree_s": 0.336,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/lighter-s0049.html",
+  "pack": "BigSoundBank : « Lighter » (#0049)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/allumage_chalumeau_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "allumage",
+   "chalumeau",
+   "rugissement"
+  ],
+  "description": "Chalumeau : clic du piézo puis flamme qui s’allume et se met à rugir.",
+  "duree_s": 3.4,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blowtorch-s0930.html",
+  "pack": "BigSoundBank : « Blowtorch » (#0930)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/allumage_chalumeau_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "allumage",
+   "chalumeau",
+   "pop"
+  ],
+  "description": "Chalumeau oxyacétylénique : « pop » d’allumage puis souffle de flamme.",
+  "duree_s": 3.2,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/welding-oxyacetylene-s0932.html",
+  "pack": "BigSoundBank : « Welding oxyacetylene » (#0932)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/allumage_fusee_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "allumage",
+   "rapide",
+   "fusee"
+  ],
+  "description": "Allumage de fusée éclairante (allumette accélérée) : « fshhh » rapide et vif.",
+  "duree_s": 0.925,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/flare-ignition",
+  "pack": "Flare ignition",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/allumage_briquet_03.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "allumage",
+   "briquet"
+  ],
+  "description": "Cigarette allumée au briquet : molette, flamme, petite aspiration.",
+  "duree_s": 2.544,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/cigarette-ignition-s2131.html",
+  "pack": "BigSoundBank : « Cigarette, Ignition » (#2131)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "flamme",
+   "whoosh",
+   "torche"
+  ],
+  "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
+  "duree_s": 0.55,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/torch-fire-spell",
+  "pack": "Torch Fire Spell",
+  "auteur": "spookymodem",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "flamme",
+   "whoosh",
+   "torche"
+  ],
+  "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
+  "duree_s": 0.65,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/torch-fire-spell",
+  "pack": "Torch Fire Spell",
+  "auteur": "spookymodem",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_03.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "flamme",
+   "whoosh",
+   "torche"
+  ],
+  "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
+  "duree_s": 0.8,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/torch-fire-spell",
+  "pack": "Torch Fire Spell",
+  "auteur": "spookymodem",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_04.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "flamme",
+   "whoosh",
+   "torche"
+  ],
+  "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
+  "duree_s": 0.75,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/torch-fire-spell",
+  "pack": "Torch Fire Spell",
+  "auteur": "spookymodem",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_05.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "souffle",
+   "flamme",
+   "whoosh",
+   "torche"
+  ],
+  "description": "Torche enflammée balancée devant le micro : « vwoosh » de flamme qui fend l’air.",
+  "duree_s": 0.896,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/torch-fire-spell",
+  "pack": "Torch Fire Spell",
+  "auteur": "spookymodem",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_06.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "flamme",
+   "continu",
+   "chalumeau",
+   "pression"
+  ],
+  "description": "Chalumeau qui rugit en continu : flamme sous pression, souffle constant.",
+  "duree_s": 8.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/blowtorch-s0930.html",
+  "pack": "BigSoundBank : « Blowtorch » (#0930)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/souffle_flamme_07.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "flamme",
+   "continu",
+   "sifflant"
+  ],
+  "description": "Chalumeau oxyacétylénique en marche : souffle de flamme puissant et sifflant.",
+  "duree_s": 8.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/welding-oxyacetylene-s0932.html",
+  "pack": "BigSoundBank : « Welding oxyacetylene » (#0932)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/boule_de_feu_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "boule_de_feu",
+   "embrasement",
+   "woumf",
+   "essence"
+  ],
+  "description": "350 ml d’essence qui s’embrasent : « WOUMF » de boule de feu puis flammes.",
+  "duree_s": 3.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/gasoline-fire-1-s1340.html",
+  "pack": "BigSoundBank : « Gasoline fire #1 » (#1340)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/boule_de_feu_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "boule_de_feu",
+   "embrasement",
+   "essence"
+  ],
+  "description": "700 ml d’essence qui s’embrasent : grosse boule de feu soudaine et souffle.",
+  "duree_s": 3.5,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/gasoline-fire-2-s1341.html",
+  "pack": "BigSoundBank : « Gasoline Fire #2 » (#1341)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/boule_de_feu_03.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "boule_de_feu",
+   "embrasement",
+   "enorme",
+   "essence"
+  ],
+  "description": "1 litre d’essence qui s’embrase : énorme « WOUMF » et rugissement des flammes.",
+  "duree_s": 4.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/gasoline-fire-3-s1342.html",
+  "pack": "BigSoundBank : « Gasoline fire #3 » (#1342)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/boule_de_feu_04.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "boule_de_feu",
+   "impact",
+   "design"
+  ],
+  "description": "Impact de feu : explosion de flammes lourde et grondante.",
+  "duree_s": 2.757,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Fire », textures de feu retravaillées) ; spectrogramme vérifié : texture de bruit organique, sans raie tonale ni balayage d’oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/boule_de_feu_05.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "boule_de_feu",
+   "whoosh",
+   "gresillement",
+   "design"
+  ],
+  "description": "Jet de flamme qui part en souffle puis grésille : boule de feu lancée.",
+  "duree_s": 2.031,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Fire », textures de feu retravaillées) ; spectrogramme vérifié : texture de bruit organique, sans raie tonale ni balayage d’oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/tornade_feu_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "tornade",
+   "souffle",
+   "tourbillon",
+   "design"
+  ],
+  "description": "Souffle de feu qui gonfle et évolue : tourbillon de flammes.",
+  "duree_s": 5.559,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Fire », textures de feu retravaillées) ; spectrogramme vérifié : texture de bruit organique, sans raie tonale ni balayage d’oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/tornade_feu_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "tornade",
+   "vent",
+   "souffle",
+   "design"
+  ],
+  "description": "Vent de feu : grand souffle de flammes qui tourne et s’éteint.",
+  "duree_s": 10.412,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "pack": "Free Cinematic Sound Effects (série « Designed Fire »)",
+  "auteur": "Gregor Quendel",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "note": "design sonore de Gregor Quendel (série « Designed Fire », textures de feu retravaillées) ; spectrogramme vérifié : texture de bruit organique, sans raie tonale ni balayage d’oscillateur"
+ },
+ {
+  "fichier": "puissance/feu/tornade_feu_03.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "tornade",
+   "rugissement",
+   "continu",
+   "essence"
+  ],
+  "description": "Grand feu d’essence qui ronfle : flammes qui rugissent et tourbillonnent.",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/gasoline-fire-3-s1342.html",
+  "pack": "BigSoundBank : « Gasoline fire #3 » (#1342)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/tornade_feu_04.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "ronflement",
+   "tirage",
+   "grondement"
+  ],
+  "description": "Poêle à bois « diable » qui ronfle : tirage puissant, grondement de flammes aspirées.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/wood-stove-devil-s0217.html",
+  "pack": "BigSoundBank : « Wood stove \"devil\" » (#0217)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/propagation_feu_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "propagation",
+   "flammes",
+   "cercle"
+  ],
+  "description": "Cercle d’essence qui s’enflamme et se propage autour : flammes qui courent.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/gasoline-fire-4-s1343.html",
+  "pack": "BigSoundBank : « Gasoline fire #4 » (#1343)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/propagation_feu_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "propagation",
+   "flammes",
+   "ronflement"
+  ],
+  "description": "Cercle d’essence de 1,5 m : le feu part d’un côté et se propage, ça ronfle.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/gasoline-fire-5-s1344.html",
+  "pack": "BigSoundBank : « Gasoline fire #5 » (#1344)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/brasier_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "brasier",
+   "crepitement",
+   "fort"
+  ],
+  "description": "Gros feu de branchages : brasier qui crépite fort.",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/big-branching-fire-1-s0987.html",
+  "pack": "BigSoundBank : « Big Branching Fire #1 » (#0987)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/brasier_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "brasier",
+   "crepitement"
+  ],
+  "description": "Gros feu de branchages : craquements et flammes hautes.",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/big-branching-fire-2-s0988.html",
+  "pack": "BigSoundBank : « Big branching fire #2 » (#0988)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/brasier_03.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "brasier",
+   "crepitement",
+   "eclats"
+  ],
+  "description": "Gros feu de branchages : brasier intense, branches qui éclatent.",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/big-branching-fire-3-s0989.html",
+  "pack": "BigSoundBank : « Big branching fire #3 » (#0989)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/crepitement_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "crepitement",
+   "calme",
+   "cheminee"
+  ],
+  "description": "Feu de cheminée (foyer fermé) : crépitement calme.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/fireplace-1-s0030.html",
+  "pack": "BigSoundBank : « Fireplace #1 » (#0030)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/crepitement_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "crepitement",
+   "cheminee"
+  ],
+  "description": "Feu de cheminée : crépitements et petites braises qui claquent.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/fireplace-3-s2855.html",
+  "pack": "BigSoundBank : « Fireplace #3 » (#2855)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/crepitement_03.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "crepitement",
+   "bruitage",
+   "boucle"
+  ],
+  "description": "Feu bruité (balai, tissu, papier bulle, parapluie) : crépitement de feu net, se boucle.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/fire-foley-s3322.html",
+  "pack": "BigSoundBank : « Fire, Foley » (#3322)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/crepitement_04.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "crepitement",
+   "court"
+  ],
+  "description": "Feu qui crépite et pétille.",
+  "duree_s": 2.871,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/fire-crackling",
+  "pack": "Fire Crackling",
+  "auteur": "AntumDeluge (Jordan Irwin)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/crepitement_05.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "crepitement",
+   "boucle"
+  ],
+  "description": "Feu qui brûle (boucle) : flammes et crépitements.",
+  "duree_s": 5.019,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/fire-loop",
+  "pack": "Fire Loop",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/gresillement_extinction_01.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "gresillement",
+   "vapeur",
+   "extinction",
+   "tsss"
+  ],
+  "description": "Métal brûlant plongé dans l’eau : « tsssh » de vapeur qui grésille (extinction).",
+  "duree_s": 1.056,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/quenching-cooling-1-s1694.html",
+  "pack": "BigSoundBank : « Quenching, cooling #1 » (#1694)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/gresillement_extinction_02.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "gresillement",
+   "vapeur",
+   "extinction",
+   "tsss"
+  ],
+  "description": "Métal brûlant plongé dans l’eau : « tsssh » de vapeur qui grésille (extinction).",
+  "duree_s": 1.829,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/quenching-cooling-2-s1695.html",
+  "pack": "BigSoundBank : « Quenching, cooling #2 » (#1695)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/gresillement_extinction_03.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "gresillement",
+   "vapeur",
+   "extinction",
+   "tsss"
+  ],
+  "description": "Métal brûlant plongé dans l’eau : « tsssh » de vapeur qui grésille (extinction).",
+  "duree_s": 1.044,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/quenching-cooling-3-s1696.html",
+  "pack": "BigSoundBank : « Quenching, cooling #3 » (#1696)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/feu/gresillement_extinction_04.wav",
+  "categorie": "puissance/feu",
+  "tags": [
+   "feu",
+   "gresillement",
+   "vapeur",
+   "chaud"
+  ],
+  "description": "Gouttes d’eau sur une plaque brûlante : grésillements et vaporisation.",
+  "duree_s": 5.9,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/water-that-burns-s0202.html",
+  "pack": "BigSoundBank : « Water that burns » (#0202)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ }
+]

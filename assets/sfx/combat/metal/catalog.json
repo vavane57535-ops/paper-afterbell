@@ -16,7 +16,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_clank_02.wav",
@@ -35,7 +36,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_03.wav",
@@ -54,7 +56,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_04.wav",
@@ -73,7 +76,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_05.wav",
@@ -92,7 +96,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_06.wav",
@@ -111,7 +116,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_07.wav",
@@ -130,7 +136,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_08.wav",
@@ -149,7 +156,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_09.wav",
@@ -168,7 +176,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_10.wav",
@@ -187,7 +196,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_01.wav",
@@ -207,7 +217,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_02.wav",
@@ -227,7 +238,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_03.wav",
@@ -241,13 +253,14 @@
    "resonance"
   ],
   "description": "Clang de fonte (poêle / cocotte en fonte frappée) : choc métallique lourd qui résonne.",
-  "duree_s": 0.477,
+  "duree_s": 0.472,
   "intensite": "forte",
   "source": "https://opengameart.org/content/33-metal-clang-sounds-cast-iron-pans",
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_04.wav",
@@ -267,7 +280,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_05.wav",
@@ -287,7 +301,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.004
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_06.wav",
@@ -307,7 +322,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_07.wav",
@@ -327,7 +343,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_08.wav",
@@ -347,7 +364,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_09.wav",
@@ -367,7 +385,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_10.wav",
@@ -387,7 +406,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/metal/metal_sourd_01.wav",
@@ -406,7 +426,8 @@
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.015
  },
  {
   "fichier": "combat/metal/metal_sourd_02.wav",
@@ -425,7 +446,8 @@
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.017
  },
  {
   "fichier": "combat/metal/metal_sourd_03.wav",
@@ -444,7 +466,8 @@
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.023
  },
  {
   "fichier": "combat/metal/metal_sourd_04.wav",
@@ -457,13 +480,14 @@
    "impact"
   ],
   "description": "Collision métallique sourde (tôle épaisse cognée) : impact mat sur une carcasse de robot.",
-  "duree_s": 0.652,
+  "duree_s": 0.649,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/27-metal-audio-samples-sfx",
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.04
  },
  {
   "fichier": "combat/metal/metal_sourd_05.wav",
@@ -482,7 +506,8 @@
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/metal/metal_sourd_06.wav",
@@ -495,13 +520,14 @@
    "impact"
   ],
   "description": "Collision métallique sourde (tôle épaisse cognée) : impact mat sur une carcasse de robot.",
-  "duree_s": 0.728,
+  "duree_s": 0.713,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/27-metal-audio-samples-sfx",
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_sourd_07.wav",
@@ -513,13 +539,14 @@
    "robot"
   ],
   "description": "Coup sourd sur du métal (bruit mat, peu de résonance).",
-  "duree_s": 0.487,
+  "duree_s": 0.477,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/metal-impact-sounds",
   "pack": "Metal Impact Sounds",
   "auteur": "BMacZero (Brian MacIntosh)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.016
  },
  {
   "fichier": "combat/metal/metal_sourd_08.wav",
@@ -537,24 +564,103 @@
   "pack": "Metal Impact Sounds",
   "auteur": "BMacZero (Brian MacIntosh)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
-  "fichier": "combat/metal/metal_sourd_09.wav",
+  "fichier": "combat/metal/metal_coup_01.wav",
   "categorie": "combat/metal",
   "tags": [
    "metal",
-   "sourd",
-   "thunk"
+   "coup",
+   "robot",
+   "impact"
   ],
-  "description": "« Thunk » métallique simple et court.",
-  "duree_s": 0.397,
+  "description": "Petit coup sec sur une pièce de métal : « tink » bref, coup léger sur un robot.",
+  "duree_s": 0.208,
   "intensite": "moyenne",
-  "source": "https://opengameart.org/content/metal-hit-0",
-  "pack": "Metal hit",
-  "auteur": "ycake",
-  "licence": "CC-BY 4.0",
-  "enregistrement_reel": true
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.013
+ },
+ {
+  "fichier": "combat/metal/metal_coup_02.wav",
+  "categorie": "combat/metal",
+  "tags": [
+   "metal",
+   "coup",
+   "robot",
+   "impact"
+  ],
+  "description": "Coup sur du métal fin : tintement aigu et vibrant (plaque d’armure qui vibre).",
+  "duree_s": 0.325,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.008
+ },
+ {
+  "fichier": "combat/metal/metal_coup_03.wav",
+  "categorie": "combat/metal",
+  "tags": [
+   "metal",
+   "coup",
+   "robot",
+   "impact"
+  ],
+  "description": "Coup sur une pièce de métal épaisse : impact mat avec un peu de résonance grave.",
+  "duree_s": 0.349,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.014
+ },
+ {
+  "fichier": "combat/metal/metal_coup_04.wav",
+  "categorie": "combat/metal",
+  "tags": [
+   "metal",
+   "coup",
+   "robot",
+   "impact"
+  ],
+  "description": "Coup sur du métal creux : « bong » court qui sonne (carcasse de robot).",
+  "duree_s": 0.284,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.01
+ },
+ {
+  "fichier": "combat/metal/metal_coup_05.wav",
+  "categorie": "combat/metal",
+  "tags": [
+   "metal",
+   "coup",
+   "robot",
+   "impact"
+  ],
+  "description": "Coup sec sur du métal : impact net, résonance brève.",
+  "duree_s": 0.25,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_pelle_01.wav",
@@ -574,7 +680,8 @@
   "pack": "BigSoundBank : « Shot of shovel » (#1084)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_pelle_02.wav",
@@ -594,7 +701,8 @@
   "pack": "BigSoundBank : « Shot of shovel » (#1084)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/metal/metal_pelle_03.wav",
@@ -614,7 +722,8 @@
   "pack": "BigSoundBank : « Shot of shovel » (#1084)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_pelle_04.wav",
@@ -634,7 +743,8 @@
   "pack": "BigSoundBank : « Shot of shovel » (#1084)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_pelle_05.wav",
@@ -654,7 +764,8 @@
   "pack": "BigSoundBank : « Shot of shovel » (#1084)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_choc_01.wav",
@@ -672,7 +783,8 @@
   "pack": "BigSoundBank : « Ax on axe wedge » (#0706)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_choc_02.wav",
@@ -690,7 +802,8 @@
   "pack": "BigSoundBank : « Ax on axe wedge » (#0706)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_choc_03.wav",
@@ -708,7 +821,8 @@
   "pack": "BigSoundBank : « Ax on axe wedge » (#0706)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_choc_04.wav",
@@ -726,7 +840,8 @@
   "pack": "BigSoundBank : « Ax on axe wedge » (#0706)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_choc_05.wav",
@@ -744,7 +859,8 @@
   "pack": "BigSoundBank : « Ax on axe wedge » (#0706)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_tres_lourd_01.wav",
@@ -763,7 +879,8 @@
   "pack": "BigSoundBank : « Metal barrier: Closure #1 » (#2358)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.496
  },
  {
   "fichier": "combat/metal/metal_tres_lourd_02.wav",
@@ -781,7 +898,8 @@
   "pack": "BigSoundBank : « Metal Barrier: Closure #2 » (#2359)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.622
  },
  {
   "fichier": "combat/metal/metal_tres_lourd_03.wav",
@@ -798,7 +916,8 @@
   "pack": "BigSoundBank : « Metal barrier: Closure #3 » (#2360)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.02
  },
  {
   "fichier": "combat/metal/metal_resonant_01.wav",
@@ -816,7 +935,8 @@
   "pack": "BigSoundBank : « Aluminum pan bottom 26cm » (#0382)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/metal/metal_resonant_02.wav",
@@ -834,7 +954,8 @@
   "pack": "BigSoundBank : « Aluminum frying pan edge 26cm » (#0383)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/metal/metal_resonant_03.wav",
@@ -852,7 +973,8 @@
   "pack": "BigSoundBank : « Copper cooker bottom 10cm (Sample) » (#0386)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/metal/metal_leger_01.wav",
@@ -869,7 +991,8 @@
   "pack": "Metal Impact Sounds",
   "auteur": "BMacZero (Brian MacIntosh)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_leger_02.wav",
@@ -880,13 +1003,14 @@
    "leger"
   ],
   "description": "Petit choc métallique clair (clink) : touche légère sur le métal.",
-  "duree_s": 0.192,
+  "duree_s": 0.169,
   "intensite": "faible",
   "source": "https://opengameart.org/content/metal-impact-sounds",
   "pack": "Metal Impact Sounds",
   "auteur": "BMacZero (Brian MacIntosh)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_leger_03.wav",
@@ -897,13 +1021,14 @@
    "leger"
   ],
   "description": "Petit choc métallique clair (clink) : touche légère sur le métal.",
-  "duree_s": 0.251,
+  "duree_s": 0.237,
   "intensite": "faible",
   "source": "https://opengameart.org/content/metal-impact-sounds",
   "pack": "Metal Impact Sounds",
   "auteur": "BMacZero (Brian MacIntosh)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_impact_01.wav",
@@ -920,7 +1045,8 @@
   "pack": "Impact",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/metal/metal_cliquetis_01.wav",
@@ -938,7 +1064,8 @@
   "pack": "Wood and Metal Sound Effects: Volume 2",
   "auteur": "Ogrebane (artisticdude)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/metal/metal_cliquetis_02.wav",
@@ -956,7 +1083,8 @@
   "pack": "Wood and Metal Sound Effects: Volume 2",
   "auteur": "Ogrebane (artisticdude)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/metal/metal_cliquetis_03.wav",
@@ -974,7 +1102,8 @@
   "pack": "Wood and Metal Sound Effects: Volume 2",
   "auteur": "Ogrebane (artisticdude)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_grave_01.wav",
@@ -993,7 +1122,8 @@
   "pack": "Metal clang sounds",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/metal/metal_grave_02.wav",
@@ -1012,7 +1142,8 @@
   "pack": "Metal clang sounds",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/metal/metal_grave_03.wav",
@@ -1031,7 +1162,8 @@
   "pack": "Metal clang sounds",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_chute_01.wav",
@@ -1050,7 +1182,8 @@
   "pack": "BigSoundBank : « Falling sheet steel bar #2 » (#1772)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.032
  },
  {
   "fichier": "combat/metal/metal_chute_02.wav",
@@ -1069,7 +1202,8 @@
   "pack": "BigSoundBank : « Falling sheet steel bar #4 » (#1774)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/metal/metal_chute_03.wav",
@@ -1088,7 +1222,8 @@
   "pack": "BigSoundBank : « Fall 2 sheet steel bars #1 » (#1776)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_chute_04.wav",
@@ -1107,7 +1242,8 @@
   "pack": "BigSoundBank : « Fall 2 sheet steel bars #3 » (#1778)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.017
  },
  {
   "fichier": "combat/metal/metal_masse_01.wav",
@@ -1126,7 +1262,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_masse_02.wav",
@@ -1145,7 +1282,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_masse_03.wav",
@@ -1164,7 +1302,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_masse_04.wav",
@@ -1183,6 +1322,7 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  }
 ]

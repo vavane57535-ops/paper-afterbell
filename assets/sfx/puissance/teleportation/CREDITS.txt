@@ -1,0 +1,153 @@
+CRÉDITS — bruitages puissance/teleportation
+
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
+téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
+Aucun son n’a été synthétisé.
+
+Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
+InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
+BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+
+- BigSoundBank : « Balloon: burst » (#0551)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/balloon-burst-s0551.html
+  fichiers : disparition_pop_01.wav, disparition_pop_02.wav
+
+- BigSoundBank : « Champagne cork #2 » (#0648)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/champagne-cork-2-s0648.html
+  fichiers : disparition_pop_03.wav
+
+- BigSoundBank : « Chimes "Dream" #1 » (#2079)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-dream-1-s2079.html
+  fichiers : magie_scintille_01.wav
+
+- BigSoundBank : « Chimes "butterfly" #1 » (#2087)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-butterfly-1-s2087.html
+  fichiers : magie_scintille_04.wav
+
+- BigSoundBank : « Chimes "butterfly" #2 » (#2088)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-butterfly-2-s2088.html
+  fichiers : magie_scintille_05.wav
+
+- BigSoundBank : « Chimes "butterfly" #3 » (#2089)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-butterfly-3-s2089.html
+  fichiers : magie_scintille_06.wav
+
+- BigSoundBank : « Chimes "dream" #2 » (#2080)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-dream-2-s2080.html
+  fichiers : magie_scintille_02.wav
+
+- BigSoundBank : « Chimes "dream" #3 » (#2081)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-dream-3-s2081.html
+  fichiers : magie_scintille_03.wav
+
+- BigSoundBank : « Complete whip #1 » (#2961)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/complete-whip-1-s2961.html
+  fichiers : teleport_whoosh_01.wav
+
+- BigSoundBank : « Complete whip #2 » (#2962)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/complete-whip-2-s2962.html
+  fichiers : teleport_whoosh_02.wav
+
+- BigSoundBank : « Dreamcatcher » (#0040)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/dreamcatcher-s0040.html
+  fichiers : magie_scintille_07.wav
+
+- BigSoundBank : « Flight Bird #1 » (#2891)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flight-bird-1-s2891.html
+  fichiers : teleport_envol_01.wav
+
+- BigSoundBank : « Flight bird #2 » (#2892)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flight-bird-2-s2892.html
+  fichiers : teleport_envol_02.wav
+
+- BigSoundBank : « Flight bird #3 » (#2893)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flight-bird-3-s2893.html
+  fichiers : teleport_envol_03.wav
+
+- BigSoundBank : « Flight bird #4 » (#2894)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flight-bird-4-s2894.html
+  fichiers : teleport_envol_04.wav
+
+- BigSoundBank : « Flight of a Pigeon » (#0840)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flight-of-a-pigeon-s0840.html
+  fichiers : teleport_envol_05.wav
+
+- BigSoundBank : « Shells sculpture » (#0038)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/shells-sculpture-s0038.html
+  fichiers : magie_scintille_08.wav
+
+- BigSoundBank : « Sparkling Candle #1 » (#1278)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/sparkling-candle-1-s1278.html
+  fichiers : magie_etincelles_01.wav
+
+- BigSoundBank : « Sparkling Candle #2 » (#1279)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/sparkling-candle-2-s1279.html
+  fichiers : magie_etincelles_02.wav
+
+- BigSoundBank : « Suction cup on window » (#1262)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/suction-cup-on-window-s1262.html
+  fichiers : disparition_pop_04.wav, disparition_pop_05.wav
+
+- BigSoundBank : « Tibetan Bowl Struck #1 » (#1110)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/tibetan-bowl-struck-s1110.html
+  fichiers : magie_resonance_01.wav
+
+- BigSoundBank : « Tibetan bowl struck #2 » (#2553)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/tibetan-bowl-struck-2-s2553.html
+  fichiers : magie_resonance_02.wav
+
+- BigSoundBank : « Whip crack #1 » (#2949)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/whip-crack-1-s2949.html
+  fichiers : apparition_claque_01.wav
+
+- BigSoundBank : « Whip crack #2 » (#2950)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/whip-crack-2-s2950.html
+  fichiers : apparition_claque_02.wav

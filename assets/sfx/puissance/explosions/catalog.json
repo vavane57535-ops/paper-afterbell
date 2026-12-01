@@ -1,0 +1,847 @@
+[
+ {
+  "fichier": "puissance/explosions/petard_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petard",
+   "detonation",
+   "petite",
+   "claquement"
+  ],
+  "description": "Pétard à mèche qui explose en plein air : détonation sèche et claquante, petit écho.",
+  "duree_s": 0.658,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/firecracker-with-wick-1-s1137.html",
+  "pack": "BigSoundBank : « Firecracker with wick #1 » (#1137)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/petard_02.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petard",
+   "detonation",
+   "petite",
+   "claquement"
+  ],
+  "description": "Pétard à mèche qui explose en plein air : détonation sèche et claquante, petit écho.",
+  "duree_s": 0.533,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/firecracker-with-wick-2-s1138.html",
+  "pack": "BigSoundBank : « Firecracker with wick #2 » (#1138)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/petard_03.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petard",
+   "detonation",
+   "petite",
+   "claquement"
+  ],
+  "description": "Pétard à mèche qui explose en plein air : détonation sèche et claquante, petit écho.",
+  "duree_s": 0.652,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/firecracker-with-wick-3-s1139.html",
+  "pack": "BigSoundBank : « Firecracker with wick #3 » (#1139)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/petard_04.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petard",
+   "detonation",
+   "petite",
+   "claquement"
+  ],
+  "description": "Pétard à mèche qui explose en plein air : détonation sèche et claquante, petit écho.",
+  "duree_s": 0.699,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/firecracker-with-wick-4-s1140.html",
+  "pack": "BigSoundBank : « Firecracker with wick #4 » (#1140)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/petard_leger_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petard",
+   "petite",
+   "pop",
+   "comique"
+  ],
+  "description": "Petit pétard de Noël (à tirer à la main) : « pan » léger et sec.",
+  "duree_s": 0.242,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/firecrackers-s0919.html",
+  "pack": "BigSoundBank : « Firecrackers » (#0919)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/petard_leger_02.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petard",
+   "petite",
+   "pop",
+   "comique"
+  ],
+  "description": "Petit pétard de Noël (à tirer à la main) : « pan » léger et sec.",
+  "duree_s": 0.241,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/firecrackers-s0919.html",
+  "pack": "BigSoundBank : « Firecrackers » (#0919)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/petard_leger_03.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petard",
+   "petite",
+   "pop",
+   "comique"
+  ],
+  "description": "Petit pétard de Noël (à tirer à la main) : « pan » léger et sec.",
+  "duree_s": 0.238,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/firecrackers-s0919.html",
+  "pack": "BigSoundBank : « Firecrackers » (#0919)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/petard_claque_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "claque",
+   "tres_petite",
+   "pop",
+   "etincelle"
+  ],
+  "description": "Pétard claque-doigts jeté au sol : minuscule détonation qui claque.",
+  "duree_s": 0.164,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/bang-snaps-s0550.html",
+  "pack": "BigSoundBank : « Exploding bang-snaps » (#0550)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/petard_claque_02.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "claque",
+   "tres_petite",
+   "pop",
+   "etincelle"
+  ],
+  "description": "Pétard claque-doigts jeté au sol : minuscule détonation qui claque.",
+  "duree_s": 0.15,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/bang-snaps-s0550.html",
+  "pack": "BigSoundBank : « Exploding bang-snaps » (#0550)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_petite_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petite",
+   "detonation",
+   "bang",
+   "echo"
+  ],
+  "description": "Détonation de pétard / feu d’artifice enregistrée en extérieur : petite explosion franche avec écho.",
+  "duree_s": 0.776,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_petite_02.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petite",
+   "detonation",
+   "bang",
+   "echo"
+  ],
+  "description": "Détonation de pétard / feu d’artifice enregistrée en extérieur : petite explosion franche avec écho.",
+  "duree_s": 0.979,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_petite_03.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petite",
+   "detonation",
+   "bang",
+   "echo"
+  ],
+  "description": "Détonation de pétard / feu d’artifice enregistrée en extérieur : petite explosion franche avec écho.",
+  "duree_s": 0.913,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_petite_04.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petite",
+   "detonation",
+   "bang",
+   "echo"
+  ],
+  "description": "Détonation de pétard / feu d’artifice enregistrée en extérieur : petite explosion franche avec écho.",
+  "duree_s": 0.817,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_petite_05.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petite",
+   "detonation",
+   "bang",
+   "echo"
+  ],
+  "description": "Détonation de pétard / feu d’artifice enregistrée en extérieur : petite explosion franche avec écho.",
+  "duree_s": 0.862,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_petite_06.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "petite",
+   "courte",
+   "craquement"
+  ],
+  "description": "Explosion courte mixée à partir de vrais pétards du Nouvel An : boum bref avec craquement.",
+  "duree_s": 1.052,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/3-background-crash-explosion-bang-sounds",
+  "pack": "3 Background Crash Explosion Bang Sounds",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC-BY 3.0 (page multi-licence CC-BY 3.0 / GPL : on utilise CC-BY 3.0)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "grave",
+   "canon",
+   "boum"
+  ],
+  "description": "Gros pétard « canon » enregistré en extérieur : explosion grave et ronde, avec réverbération naturelle.",
+  "duree_s": 0.974,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_02.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "grave",
+   "canon",
+   "boum"
+  ],
+  "description": "Gros pétard « canon » enregistré en extérieur : explosion grave et ronde, avec réverbération naturelle.",
+  "duree_s": 1.356,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_03.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "grave",
+   "canon",
+   "boum"
+  ],
+  "description": "Gros pétard « canon » enregistré en extérieur : explosion grave et ronde, avec réverbération naturelle.",
+  "duree_s": 0.709,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_04.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "grave",
+   "canon",
+   "boum"
+  ],
+  "description": "Gros pétard « canon » enregistré en extérieur : explosion grave et ronde, avec réverbération naturelle.",
+  "duree_s": 0.785,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_05.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "grave",
+   "canon",
+   "boum"
+  ],
+  "description": "Gros pétard « canon » enregistré en extérieur : explosion grave et ronde, avec réverbération naturelle.",
+  "duree_s": 0.747,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_06.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "feu_artifice",
+   "crepitement",
+   "eclat"
+  ],
+  "description": "Bombe de feu d’artifice qui éclate : détonation puissante suivie de crépitements d’étincelles.",
+  "duree_s": 1.033,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_07.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "feu_artifice",
+   "crepitement",
+   "eclat"
+  ],
+  "description": "Bombe de feu d’artifice qui éclate : détonation puissante suivie de crépitements d’étincelles.",
+  "duree_s": 1.031,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_08.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "feu_artifice",
+   "crepitement",
+   "eclat"
+  ],
+  "description": "Bombe de feu d’artifice qui éclate : détonation puissante suivie de crépitements d’étincelles.",
+  "duree_s": 0.96,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_09.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "feu_artifice",
+   "crepitement",
+   "eclat"
+  ],
+  "description": "Bombe de feu d’artifice qui éclate : détonation puissante suivie de crépitements d’étincelles.",
+  "duree_s": 1.154,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_10.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "fracas"
+  ],
+  "description": "Explosion moyenne mixée à partir de vrais pétards du Nouvel An : boum et fracas.",
+  "duree_s": 1.421,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/3-background-crash-explosion-bang-sounds",
+  "pack": "3 Background Crash Explosion Bang Sounds",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC-BY 3.0 (page multi-licence CC-BY 3.0 / GPL : on utilise CC-BY 3.0)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_seche_proche_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "detonation",
+   "seche",
+   "proche",
+   "coup_de_feu"
+  ],
+  "description": "Canon effaroucheur agricole (au gaz) à 10 m : détonation très sèche et puissante, sans queue.",
+  "duree_s": 0.208,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/explosion-2-s1808.html",
+  "pack": "BigSoundBank : « Explosion #2 » (#1808)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_11.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "puissante",
+   "echo",
+   "ville"
+  ],
+  "description": "Mascletà de Valence (pyrotechnie de jour, extrêmement puissante) : une détonation isolée qui résonne entre les immeubles.",
+  "duree_s": 1.2,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_12.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "puissante",
+   "echo",
+   "ville"
+  ],
+  "description": "Mascletà de Valence (pyrotechnie de jour, extrêmement puissante) : une détonation isolée qui résonne entre les immeubles.",
+  "duree_s": 1.2,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_13.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "puissante",
+   "echo",
+   "ville"
+  ],
+  "description": "Mascletà de Valence (pyrotechnie de jour, extrêmement puissante) : une détonation isolée qui résonne entre les immeubles.",
+  "duree_s": 1.2,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_moyenne_14.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "moyenne",
+   "puissante",
+   "echo",
+   "ville"
+  ],
+  "description": "Mascletà de Valence (pyrotechnie de jour, extrêmement puissante) : une détonation isolée qui résonne entre les immeubles.",
+  "duree_s": 1.2,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_enorme_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "enorme",
+   "fracas",
+   "grave",
+   "longue"
+  ],
+  "description": "Grosse explosion mixée à partir de vrais pétards du Nouvel An : fracas long, boum grave et débris.",
+  "duree_s": 1.983,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/3-background-crash-explosion-bang-sounds",
+  "pack": "3 Background Crash Explosion Bang Sounds",
+  "auteur": "qubodup (Iwan Gabovitch)",
+  "licence": "CC-BY 3.0 (page multi-licence CC-BY 3.0 / GPL : on utilise CC-BY 3.0)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_enorme_02.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "enorme",
+   "onde_de_choc",
+   "resonance",
+   "final"
+  ],
+  "description": "Mascletà de Valence, salve finale : énorme détonation qui fait trembler l’air, longue résonance.",
+  "duree_s": 3.05,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_enorme_03.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "enorme",
+   "grave",
+   "resonance"
+  ],
+  "description": "Mascletà de Valence, avant-dernier coup : explosion massive et grave avec queue qui roule.",
+  "duree_s": 1.93,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_enorme_04.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "enorme",
+   "onde_de_choc",
+   "echo",
+   "final"
+  ],
+  "description": "Mascletà de Valence, dernier coup (le plus fort) : détonation énorme puis l’écho qui roule sur la ville.",
+  "duree_s": 3.64,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_enorme_05.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "enorme",
+   "feu_artifice",
+   "resonance"
+  ],
+  "description": "Feu d’artifice en ville (Espagne) : la plus grosse bombe du bouquet, explosion énorme et longue résonance.",
+  "duree_s": 4.5,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fireworks-s0831.html",
+  "pack": "BigSoundBank : « Fireworks #1 » (#0831)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_enorme_06.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "enorme",
+   "feu_artifice",
+   "echo"
+  ],
+  "description": "Feu d’artifice en ville : grosse bombe qui éclate, détonation profonde et écho.",
+  "duree_s": 2.95,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fireworks-s0831.html",
+  "pack": "BigSoundBank : « Fireworks #1 » (#0831)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_enorme_07.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "enorme",
+   "crepitement"
+  ],
+  "description": "Grosse bombe de feu d’artifice : détonation lourde puis pluie de crépitements.",
+  "duree_s": 2.08,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosions_en_chaine_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "en_chaine",
+   "barrage",
+   "tremblement",
+   "continu",
+   "chaos"
+  ],
+  "description": "Mascletà, « terremoto » final : déluge continu de détonations, le sol et l’air vibrent (barrage d’explosions).",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/mascleta-valencia-spain-s0826.html",
+  "pack": "BigSoundBank : « Mascletà Valencia, Spain » (#0826)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosions_en_chaine_02.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "en_chaine",
+   "barrage",
+   "feu_artifice"
+  ],
+  "description": "Bouquet final de feu d’artifice : explosions rapprochées qui s’enchaînent pendant une dizaine de secondes.",
+  "duree_s": 10.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fireworks-s0831.html",
+  "pack": "BigSoundBank : « Fireworks #1 » (#0831)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosions_en_chaine_03.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "en_chaine",
+   "barrage",
+   "echo",
+   "vallee"
+  ],
+  "description": "Bouquet final de feu d’artifice à Cauterets (montagne) : rafale de détonations qui résonnent dans la vallée.",
+  "duree_s": 6.7,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fireworks-2-s2672.html",
+  "pack": "BigSoundBank : « Fireworks #2 » (#2672)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/crepitement_etincelles_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "crepitement",
+   "etincelles",
+   "continu",
+   "boucle"
+  ],
+  "description": "Crépitements de feu d’artifice en continu (pétillement de centaines de petites explosions) — se boucle.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "pack": "25 CC0 bang / firework SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_lointaine_01.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "lointaine",
+   "sourde",
+   "echo",
+   "distance"
+  ],
+  "description": "Canon effaroucheur entendu de loin : boum sourd qui roule dans la campagne (écho de plusieurs secondes).",
+  "duree_s": 2.146,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/explosion-far-away-s1023.html",
+  "pack": "BigSoundBank : « Explosion far Away #1 » (#1023)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_lointaine_02.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "lointaine",
+   "seche",
+   "distance"
+  ],
+  "description": "Canon effaroucheur à 250 m : détonation lointaine, sèche et brève.",
+  "duree_s": 0.438,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/explosion-far-away-2-s1806.html",
+  "pack": "BigSoundBank : « Explosion far away #2 » (#1806)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_lointaine_03.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "lointaine",
+   "seche",
+   "distance"
+  ],
+  "description": "Canon effaroucheur à 150 m : détonation moyennement lointaine, sèche.",
+  "duree_s": 0.195,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/explosion-1-s1807.html",
+  "pack": "BigSoundBank : « Explosion #1 » (#1807)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/explosions/explosion_lointaine_04.wav",
+  "categorie": "puissance/explosions",
+  "tags": [
+   "explosion",
+   "lointaine",
+   "echo",
+   "vallee",
+   "etouffee"
+  ],
+  "description": "Feu d’artifice entendu à distance dans une vallée : petite détonation étouffée et son écho.",
+  "duree_s": 2.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/fireworks-2-s2672.html",
+  "pack": "BigSoundBank : « Fireworks #2 » (#2672)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ }
+]

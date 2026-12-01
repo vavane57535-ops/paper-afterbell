@@ -1,0 +1,142 @@
+CRÉDITS DES BRUITAGES — assets/sfx/combat/coups/
+========================================================================
+Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
+Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
+79 fichiers, 21 sources.
+
+À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
+  - « Punch, slap, n' kick » par CGEffex (enregistrement, freesound #98341), adapté par congusbongus — CC-BY 3.0 — https://opengameart.org/content/punch-slap-n-kick
+  - « Super Foley Pack » par dklon — CC-BY 3.0 — https://opengameart.org/content/super-foley-pack
+  Les sources CC0 (BigSoundBank / Joseph Sardin, etc.) ne demandent rien, mais on les remercie aussi.
+
+DÉTAIL PAR SOURCE
+------------------------------------------------------------------------
+Pack    : Punch, slap, n' kick
+Auteur  : CGEffex (enregistrement, freesound #98341), adapté par congusbongus
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/punch-slap-n-kick
+Fichiers (6) : coup_tres_lourd_kungfu_01.wav, coup_tres_lourd_kungfu_02.wav, coup_tres_lourd_kungfu_03.wav, coup_tres_lourd_kungfu_04.wav, coup_tres_lourd_kungfu_05.wav, coup_tres_lourd_kungfu_06.wav
+
+Pack    : Super Foley Pack
+Auteur  : dklon
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/super-foley-pack
+Fichiers (12) : claque_poignet_01.wav, claque_poignet_02.wav, claque_poignet_03.wav, coup_lourd_cuir_01.wav, coup_lourd_cuir_02.wav, coup_lourd_cuir_03.wav, coup_lourd_cuir_04.wav, coup_ventre_01.wav, coup_ventre_02.wav, coup_ventre_03.wav, coup_ventre_04.wav, coup_ventre_05.wav
+
+Pack    : 40 wet towel club/pound/hit/attack sounds
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0
+URL     : https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds
+Fichiers (12) : coup_leger_fouette_01.wav, coup_leger_fouette_02.wav, coup_leger_fouette_03.wav, coup_leger_fouette_04.wav, coup_leger_fouette_05.wav, coup_leger_fouette_06.wav, coup_leger_fouette_07.wav, coup_leger_fouette_08.wav, coup_leger_fouette_09.wav, coup_leger_fouette_10.wav, coup_leger_fouette_11.wav, coup_leger_fouette_12.wav
+
+Pack    : BigSoundBank : « Punch #1 » (#0105)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-s0105.html
+Fichiers (1) : coup_poing_lourd_11.wav
+
+Pack    : BigSoundBank : « Punch #10 » (#2465)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-10-s2465.html
+Fichiers (1) : coup_poing_moyen_06.wav
+
+Pack    : BigSoundBank : « Punch #11 » (#2466)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-11-s2466.html
+Fichiers (1) : coup_poing_moyen_07.wav
+
+Pack    : BigSoundBank : « Punch #12 » (#2467)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-12-s2467.html
+Fichiers (1) : coup_poing_moyen_08.wav
+
+Pack    : BigSoundBank : « Punch #13 » (#2468)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-13-s2468.html
+Fichiers (1) : coup_poing_moyen_09.wav
+
+Pack    : BigSoundBank : « Punch #2 » (#0444)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punches-s0444.html
+Fichiers (9) : coup_poing_lourd_02.wav, coup_poing_lourd_03.wav, coup_poing_lourd_04.wav, coup_poing_lourd_05.wav, coup_poing_lourd_06.wav, coup_poing_lourd_07.wav, coup_poing_lourd_08.wav, coup_poing_lourd_09.wav, coup_poing_lourd_10.wav
+
+Pack    : BigSoundBank : « Punch #3 » (#0806)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punches-3-s0806.html
+Fichiers (6) : coup_sec_leger_01.wav, coup_sec_leger_02.wav, coup_sec_leger_03.wav, coup_sec_leger_04.wav, coup_sec_leger_05.wav, coup_sec_leger_06.wav
+
+Pack    : BigSoundBank : « Punch #4 » (#2459)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-4-s2459.html
+Fichiers (1) : coup_poing_moyen_01.wav
+
+Pack    : BigSoundBank : « Punch #5 » (#2460)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-5-s2460.html
+Fichiers (1) : coup_poing_moyen_02.wav
+
+Pack    : BigSoundBank : « Punch #6 » (#2461)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-6-s2461.html
+Fichiers (1) : coup_poing_moyen_03.wav
+
+Pack    : BigSoundBank : « Punch #7 » (#2462)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-7-s2462.html
+Fichiers (1) : coup_poing_moyen_04.wav
+
+Pack    : BigSoundBank : « Punch #8 » (#2463)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-8-s2463.html
+Fichiers (1) : coup_poing_lourd_01.wav
+
+Pack    : BigSoundBank : « Punch #9 » (#2464)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/punch-9-s2464.html
+Fichiers (1) : coup_poing_moyen_05.wav
+
+Pack    : BigSoundBank : « Slaps » (#0597)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/slaps-s0597.html
+Fichiers (8) : claque_01.wav, claque_02.wav, claque_03.wav, claque_04.wav, claque_05.wav, claque_06.wav, claque_07.wav, claque_08.wav
+
+Pack    : BigSoundBank : « Spanking » (#1152)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/spanking-s1152.html
+Fichiers (4) : claque_legere_01.wav, claque_legere_02.wav, claque_legere_03.wav, claque_legere_04.wav
+
+Pack    : Punch
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0
+URL     : https://opengameart.org/content/punch
+Fichiers (5) : coup_poing_tres_lourd_01.wav, coup_poing_tres_lourd_02.wav, coup_poing_tres_lourd_03.wav, coup_poing_tres_lourd_04.wav, coup_poing_tres_lourd_05.wav
+
+Pack    : Sound Effects Pack
+Auteur  : OwlishMedia
+Licence : CC0
+URL     : https://opengameart.org/content/sound-effects-pack
+Fichiers (4) : claque_09.wav, coup_ventre_sourd_01.wav, coup_ventre_sourd_02.wav, coup_ventre_sourd_03.wav
+
+Pack    : Thwack Sounds
+Auteur  : Jordan Irwin (AntumDeluge)
+Licence : CC0
+URL     : https://opengameart.org/content/thwack-sounds
+Fichiers (2) : coup_sec_leger_07.wav, coup_sec_leger_08.wav
+
+Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/
+           CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/
+           Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)

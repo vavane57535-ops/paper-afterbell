@@ -103,7 +103,7 @@
    "ancre": "pieds",
    "fps_conseille": 6,
    "description": "Vue 3/4 tournée vers la caméra, poing avant tendu, bras arrière en travers du torse ; puis il renverse la tête en arrière, yeux fermés, bouche entrouverte (r0_25-r0_27). Sens exact non garanti (bâillement ou grand rire silencieux).",
-   "usage": "Grand rire moqueur, soupir exaspéré ou bâillement d'ennui (vérifier au montage avec le son).",
+   "usage": "Soupir exaspéré, bâillement d'ennui, ou rire silencieux tête renversée (vérifier au montage avec le son). Pour un rire franc, préférer rire_main_devant_la_bouche de catalogue/erzo_alt.json.",
    "interdit": "Pas une douleur, pas un KO, pas une charge de puissance."
   },
   {
@@ -715,14 +715,14 @@
     "r7_14",
     "r7_15"
    ],
-   "regarde": "G",
+   "regarde": "D",
    "boucle": "non",
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 10,
-   "description": "De face, poing levé, jambes écartées (r7_12), décolle (r7_13), monte bras écartés, cheveux tirés vers le bas (r7_14-r7_15).",
+   "description": "Tourné 3/4 vers la DROITE sur les 4 images (museau à droite, dreadlocks qui partent vers la gauche) : poing levé côté droit, jambes écartées (r7_12), décolle (r7_13), monte bras écartés, cheveux tirés vers le bas (r7_14-r7_15).",
    "usage": "Sauter sans se mettre en boule.",
-   "interdit": "Pas une chute."
+   "interdit": "Pas une chute. Regarde à DROITE (contrairement au reste de la planche) : laisser le moteur le retourner selon 'regarde', ne pas l'enchaîner tel quel derrière une pose tournée à gauche."
   },
   {
    "nom": "plongeon_poing_en_avant",
@@ -755,12 +755,12 @@
    ],
    "regarde": "G",
    "boucle": "non",
-   "impact": 2,
+   "impact": 3,
    "ancre": "centre",
    "fps_conseille": 12,
-   "description": "S'accroupit (r8_0), jaillit vers le haut poing levé (r8_1-r8_2) en tournant sur lui-même (de dos, poing en l'air r8_3, bras sorti r8_4).",
-   "usage": "Uppercut qui envoie l'adversaire en l'air.",
-   "interdit": "Ne pas boucler. Pas une chute."
+   "description": "Accroupi tourné à gauche (r8_0), jaillit en pivotant : r8_1-r8_2 tourné 3/4 vers la DROITE, poing qui monte côté droit ; r8_3 vu de dos, poing tendu tout en haut côté gauche (contact) ; r8_4 de dos, bras tendu à l'horizontale vers la gauche.",
+   "usage": "Uppercut sauté en vrille qui envoie en l'air un adversaire placé AU-DESSUS / devant-gauche. Contact sur r8_3 (index 3).",
+   "interdit": "Ne pas boucler. Pas une chute. Ne pas mettre le contact sur r8_1-r8_2 : à ces images il tourne le dos à sa cible et le poing est du mauvais côté."
   },
   {
    "nom": "charge_enflammee",
@@ -797,9 +797,9 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 10,
-   "description": "À l'envers, appuyé sur les poings, pieds en l'air (r8_13-r8_14), puis se remet en boule (r8_15).",
-   "usage": "Fin d'un plongeon/charge : rebondit sur ses poings.",
-   "interdit": "Tête en bas voulue ici : ne pas l'utiliser comme pose normale ; pas une mort."
+   "description": "À l'envers, appuyé sur un poing (gant assombri au sol), pieds en l'air (r8_13), jambes en V (r8_14), puis roulé en boule (r8_15). r8_15 est la MÊME image que r16_5 (culbute de projete_roule_sonne).",
+   "usage": "Rebond/recul en arrière juste après l'impact de charge_enflammee (contrecoup).",
+   "interdit": "Tête en bas voulue : jamais comme pose seule. Comme r8_15 = image de culbute subie, la séquence se lit comme 'il se fait renvoyer' : ne pas l'utiliser pour une acrobatie volontaire joyeuse. Pas une mort."
   },
   {
    "nom": "pousse",
@@ -1348,7 +1348,7 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 8,
-   "description": "De face, bras levés, yeux écarquillés, bouche grande ouverte (r16_10-r16_11 : la pose de mort classique des jeux Sonic), puis s'affaisse jambes écartées en hurlant, tête renversée (r16_12-r16_14).",
+   "description": "De face, bras levés en V : grimace, sourcils froncés, bouche fermée (r16_10), puis yeux écarquillés et bouche grande ouverte (r16_11 : la pose de mort classique des jeux Sonic), puis s'affaisse jambes écartées en hurlant, tête renversée (r16_12-r16_14).",
    "usage": "UNIQUEMENT une mort / défaite définitive (ou fausse mort comique voulue par le script).",
    "interdit": "JAMAIS pour un cri de rage, une charge de puissance, une victoire 'bras levés' ou une surprise."
   },
@@ -1687,7 +1687,7 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 10,
-   "description": "De face, bras levés, bouche ouverte (r21_22, variante de la pose de mort), s'écrase/rétrécit (r21_23-r21_24), vu de dessus puis de dos jambes en l'air (r21_25-r22_3), revient de face bras levés (r22_4-r22_5) : il tombe 'dans l'écran'.",
+   "description": "De face, bras levés, bouche ouverte (r21_22, variante de la pose de mort), s'écrase/rétrécit (r21_23-r21_24), vu de dessus puis de dos jambes en l'air (r21_25-r22_3), de dos bras écartés (r22_4), revient de face bras levés, sourcils froncés, bouche fermée (r22_5) : il tombe 'dans l'écran'.",
    "usage": "Chute dans un gouffre vue de face (disparaît vers le fond).",
    "interdit": "JAMAIS pour une victoire bras levés ni un cri de rage."
   },
@@ -1884,7 +1884,7 @@
   },
   {
    "nom": "garde_3_4_face",
-   "categorie": "idle",
+   "categorie": "transition",
    "images": [
     "r24_2",
     "r24_3",
@@ -1892,13 +1892,13 @@
     "r24_5"
    ],
    "regarde": "G",
-   "boucle": "propre",
+   "boucle": "non",
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Garde basse en vue 3/4, poings levés, regarde la caméra, sourcils légèrement froncés.",
-   "usage": "Face à face avant le combat, plan rapproché. Plan fixe : r24_3.",
-   "interdit": "Ne pas boucler vite."
+   "description": "Suite de bondit_vers_la_camera : se pose en vue 3/4 (r24_2), garde basse jambes très écartées, poings levés, regard caméra (r24_3 ≈ r24_4, quasi identiques), puis se ramasse plus bas, poing avant (r24_5).",
+   "usage": "Réception en garde face caméra (entrée en scène). Pour tenir la garde : image fixe r24_3 (pose garde_3_4_regard_camera).",
+   "interdit": "Pas une boucle d'attente : r24_5 -> r24_2 saute (hauteur 34 -> 32 px, posture différente). Ne pas faire tourner en boucle."
   },
   {
    "nom": "coup_de_poing_vers_la_camera",
@@ -1970,9 +1970,9 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Garde 3/4 tournée vers la caméra, petites étincelles blanches autour.",
-   "usage": "Juste après avoir obtenu l'objet.",
-   "interdit": "Ne pas boucler vite."
+   "description": "Tient encore l'éclat vert près du museau (r24_22), puis garde basse 3/4 tournée vers la caméra avec une petite étincelle blanche (r24_23-r24_25).",
+   "usage": "Juste après brandit_fragment_vert (il range l'objet et se remet en garde).",
+   "interdit": "Pas sans l'objet : r24_22 montre l'éclat vert dans sa main. Ne pas boucler vite."
   },
   {
    "nom": "brandit_l_emeraude",
@@ -1990,8 +1990,8 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 8,
-   "description": "Tient une émeraude verte contre lui (r25_1), la montre, yeux fermés, souriant (r25_5), la lève au-dessus de la tête d'un grand geste (traînée blanche r25_9), tête baissée, éclat scintillant (r25_10-r25_12). Les ids r25_0/2/3/4/6/7/8 entre ces images sont les 7 émeraudes seules (effets).",
-   "usage": "Triomphe, brandit un trophée/la récompense.",
+   "description": "Tient une émeraude verte contre lui (r25_1), la montre, yeux fermés, petit sourire (r25_5), la lève au-dessus de la tête d'un grand geste (traînée blanche r25_9), bras tendu, tête baissée, yeux dans l'ombre, éclat scintillant (r25_10-r25_12). Les ids r25_0/2/3/4/6/7/8 entre ces images sont les 7 émeraudes seules (effets).",
+   "usage": "Brandit un trophée / un objet précieux, geste solennel (serment, 'je la protégerai').",
    "interdit": "Seulement s'il a un objet à brandir."
   },
   {
@@ -2011,7 +2011,7 @@
    "interdit": "Pas une mort."
   },
   {
-   "nom": "parle_puis_croise_les_bras",
+   "nom": "parle_puis_main_au_menton",
    "categorie": "parole",
    "images": [
     "r25_15",
@@ -2028,9 +2028,9 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Garde de profil (r25_15), parle bouche ouverte (r25_16), se tourne 3/4 et écarte les bras (r25_17, explique), gestes de la main (r25_18-r25_20, gant flou = mouvement), puis croise les bras (r25_21-r25_22).",
-   "usage": "Réplique énergique qui se termine bras croisés.",
-   "interdit": "Pas une attaque."
+   "description": "Garde de profil (r25_15), parle bouche ouverte, tête un peu relevée (r25_16), se tourne 3/4 et écarte les bras (r25_17, explique), gestes de la main (r25_18-r25_20, gant flou = mouvement), puis porte un gant à la joue/au menton, l'autre bras pendant le long du corps (r25_21-r25_22). Ce ne sont PAS des bras croisés.",
+   "usage": "Réplique énergique qui se termine en 'hmm…' dubitatif, main au menton.",
+   "interdit": "Pas une attaque. Ne pas l'annoncer comme 'croise les bras' (aucun bras croisés sur la planche)."
   },
   {
    "nom": "geste_du_bras_et_montre",
@@ -2166,7 +2166,7 @@
    "interdit": "Pas une douleur."
   },
   {
-   "nom": "colere_bondit_en_garde",
+   "nom": "colere_avance_en_garde",
    "categorie": "emotion",
    "images": [
     "r27_15",
@@ -2183,9 +2183,9 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 10,
-   "description": "De face, sourcils froncés : accroupi furieux (r27_15), bondit poings en avant (r27_16-r27_17), retombe (r27_18), garde rageuse (r27_19), s'avance d'un pas décidé (r27_20-r27_22).",
-   "usage": "Explose de colère et se met en garde face caméra.",
-   "interdit": "Pas un coup porté (aucun contact)."
+   "description": "De face, sourcils froncés : garde rageuse (r27_15, presque identique à r27_19), fait un grand pas en avant jambe levée, poings écartés (r27_16-r27_17), se repose (r27_18), garde rageuse (r27_19), avance d'un pas décidé (r27_20-r27_22).",
+   "usage": "Explose de colère et avance en garde vers l'adversaire / la caméra.",
+   "interdit": "Pas un coup porté (aucun contact), pas un saut."
   },
   {
    "nom": "leve_le_poing_en_courant",
@@ -2281,8 +2281,8 @@
    "image": "r26_6",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "Vue 3/4, poing le long du corps, regard vers la gauche.",
-   "usage": "Neutre calme en gros plan, répond posément (meilleure pose de dialogue)."
+   "description": "Vue 3/4 gauche, regard vers la gauche, bras avant tendu devant lui main ouverte à hauteur de poitrine (geste posé), l'autre gant sur le ventre.",
+   "usage": "Neutre calme en gros plan, répond posément, explique sans s'énerver. Pour un neutre sans geste : neutre_3_4_bras_le_long (r26_17)."
   },
   {
    "nom": "de_face_determine",
@@ -2325,12 +2325,12 @@
    "usage": "Explique, s'indigne : 'quoi ?!', 'qu'est-ce que tu racontes ?'."
   },
   {
-   "nom": "bras_croises",
+   "nom": "main_a_la_joue_dubitatif",
    "image": "r25_22",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "Vue 3/4 gauche, bras croisés sur la poitrine, gros gant devant.",
-   "usage": "Agacé, sûr de lui, boude, attend."
+   "description": "Vue 3/4 gauche, un gant porté à la joue/au menton devant le museau, l'autre bras qui pend le long du corps. Ce ne sont PAS des bras croisés.",
+   "usage": "Dubitatif, sceptique, réfléchit : 'hmm…', 'mouais…'."
   },
   {
    "nom": "tete_baissee_triste",
@@ -2357,19 +2357,19 @@
    "usage": "Réflexion, doute, cherche une idée."
   },
   {
-   "nom": "sourire_en_coin_poing_menton",
+   "nom": "pensif_yeux_fermes_poing_menton",
    "image": "r2_12",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "De face, poing sous le menton, tête basse, yeux fermés.",
-   "usage": "Pensif, sourire en coin : 'hmm… intéressant'."
+   "description": "Vue 3/4 gauche, tête baissée, yeux fermés, poing sous le menton (la bouche est cachée par le poing : aucun sourire visible).",
+   "usage": "Pensif, se concentre, 'hmm…' avant de répondre."
   },
   {
    "nom": "ouvre_un_oeil",
    "image": "r2_14",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "De face, poing au menton, un œil ouvert qui regarde de côté.",
+   "description": "Vue 3/4 gauche, tête baissée, poing au menton, un seul œil ouvert qui regarde vers le haut-droite.",
    "usage": "Méfiant, jette un coup d'œil."
   },
   {
@@ -2395,14 +2395,6 @@
    "ancre": "pieds",
    "description": "De face, sourcils froncés, poings serrés en garde.",
    "usage": "Colère, rage contenue, menace."
-  },
-  {
-   "nom": "colere_accroupi",
-   "image": "r27_15",
-   "regarde": "G",
-   "ancre": "pieds",
-   "description": "De face, accroupi, sourcils froncés, poings prêts.",
-   "usage": "Furieux, sur le point de bondir."
   },
   {
    "nom": "menace_poing_camera",
@@ -2473,16 +2465,16 @@
    "image": "r25_11",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "Lève l'émeraude verte au-dessus de sa tête, éclat scintillant.",
-   "usage": "Triomphe, trophée."
+   "description": "Lève l'émeraude verte au-dessus de sa tête, bras tendu, tête baissée, yeux dans l'ombre, éclat scintillant.",
+   "usage": "Trophée brandi, geste solennel — UNIQUEMENT s'il a une émeraude/un objet dans l'histoire (dessinée dans sa main). Pas un sourire de victoire : pour la joie, victoire_poing_leve."
   },
   {
    "nom": "content_yeux_fermes",
    "image": "r25_5",
    "regarde": "G",
    "ancre": "pieds",
-   "description": "Tient l'émeraude, yeux fermés, sourire.",
-   "usage": "Content, fier, soulagé."
+   "description": "De face, tient l'émeraude verte près de l'épaule, yeux fermés, petit sourire.",
+   "usage": "Content, fier, soulagé — UNIQUEMENT s'il tient une émeraude/un objet dans l'histoire (l'émeraude est dessinée dans sa main)."
   },
   {
    "nom": "choque_assis",
@@ -2570,7 +2562,7 @@
    "regarde": "G",
    "ancre": "pieds",
    "description": "Vue 3/4, tête renversée, yeux fermés, bouche entrouverte.",
-   "usage": "Grand rire / soupir (ambigu : vérifier au montage)."
+   "usage": "Soupir / bâillement / rire silencieux (ambigu : vérifier au montage). Pour un rire franc : pose 'rire' de catalogue/erzo_alt.json."
   },
   {
    "nom": "douleur_encaisse",
@@ -2579,6 +2571,38 @@
    "ancre": "centre",
    "description": "Yeux plissés, grimace, rejeté en arrière (en l'air).",
    "usage": "Instant où il encaisse un coup (pas une pose de dialogue)."
+  },
+  {
+   "nom": "neutre_3_4_bras_le_long",
+   "image": "r26_17",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Vue 3/4 gauche, debout droit, les deux bras le long du corps, yeux ouverts levés vers la gauche.",
+   "usage": "Neutre en gros plan, écoute, répond sans geste (bonne pose de dialogue de base)."
+  },
+  {
+   "nom": "serieux_3_4",
+   "image": "r26_16",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Vue 3/4 gauche, bras le long du corps, sourcils froncés, regard fixe vers la gauche.",
+   "usage": "Sérieux, grave, déterminé : 'écoute-moi bien', 'c'est pas un jeu'."
+  },
+  {
+   "nom": "main_au_menton_3_4",
+   "image": "r26_18",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Vue 3/4 gauche, une main sous le menton, l'autre poing sur le côté, yeux ouverts tournés vers la gauche.",
+   "usage": "Réfléchit en regardant son interlocuteur, doute : 'attends…'."
+  },
+  {
+   "nom": "pensif_profil_poing_menton",
+   "image": "r2_15",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Profil gauche, poing sous le menton, œil ouvert qui regarde devant lui.",
+   "usage": "Réfléchit, jauge l'autre ; pose de dialogue de profil."
   }
  ],
  "effets": [
@@ -2758,6 +2782,7 @@
  ],
  "manque": [
   "Vraie boule qui roule / spin dash (seulement des transitions r6_0-r6_2, r11_17-r11_20 ; la planche alt a une boule, palette différente)",
+  "Bras croisés : aucun sur les deux planches (r25_21-r25_22 = main à la joue, l'autre bras pendant ; r26_25-r27_1 = mains devant le visage)",
   "Garde / parade qui bloque un coup (bras croisés devant)",
   "Chope / saisie et projection de l'adversaire",
   "KO allongé au sol (sur le dos ou le ventre) — la planche n'a que 'assis sonné' et la mort de face",
@@ -2775,5 +2800,5 @@
   "Prise de puissance / aura qui monte sur place (pas de 'charge' immobile avec énergie)"
  ],
  "meilleure_pose_dialogue": "r26_6",
- "notes": "Échelle native 1:1 (pixels GBA non agrandis : vérifié, pas de blocs 2x2/3x3, 58 % des pixels voisins diffèrent). Hauteur : idle en garde (r0_0) 34 px (médiane du cycle 33) ; debout bien droit dans les poses de cinématique (r24_6, r26_8, r25_16) 36-37 px. Knuckles regarde à GAUCHE sur presque toute la planche ; exceptions signalées par regarde='D' (fin de se_retourne_par_le_dos, planer_demi_tour, se_retourne_de_dos_vers_face, demi_tour_par_le_dos_b, geste_du_bras_et_montre, vacille_bras_ecartes_a). Les vues de face/de dos sont notées 'G' (le miroir ne gêne pas). Images de garde isolées servant de liaison : r2_8, r5_12, r7_21, r8_16 (r2_8 aussi en pose fixe). Découpe vérifiée : alpha identique à la transparence d'origine (0 pixel d'écart), gants/yeux (248,248,248) intacts, textes de crédits exclus ; --gap 2+ fusionne des sprites voisins, donc gap 1 conservé. Doublons exacts sur la planche : r21_13-r21_21 = r0_0-r0_8 (idle), r27_23-r28_2 = r3_3-r3_10 (court, ordre décalé), r19_18-r20_1 = r9_9-r9_14 (coup de pied), r16_5 = r8_15. Ligne 25 : les 7 émeraudes (petits ids) sont intercalées entre les images du perso (r25_1, r25_5, r25_9…). Rappels du brief : pas de vol pour Erzo (planer = descente courte seulement), homing attack réservée à Evan, coups joués une fois. Pour 'charger son poing' utiliser arme_le_poing (r1_13) / accroupi_pret_a_bondir / poings_entrechoques, JAMAIS chute, chute_bras_ecartes, mort_face_camera ni touche."
+ "notes": "Échelle native 1:1 (pixels GBA non agrandis : vérifié, pas de blocs 2x2/3x3, 58 % des pixels voisins diffèrent). Hauteur : idle en garde (r0_0) 34 px (médiane du cycle 33) ; debout bien droit dans les poses de cinématique (r24_6, r26_8, r25_16) 36-37 px. Knuckles regarde à GAUCHE sur presque toute la planche ; exceptions signalées par regarde='D' (fin de se_retourne_par_le_dos, planer_demi_tour, se_retourne_de_dos_vers_face, demi_tour_par_le_dos_b, geste_du_bras_et_montre, vacille_bras_ecartes_a, s_elance_vers_le_haut). Les vues de face/de dos sont notées 'G' (le miroir ne gêne pas). Images de garde isolées servant de liaison : r2_8, r5_12, r7_21, r8_16 (r2_8 aussi en pose fixe). Découpe vérifiée : alpha identique à la transparence d'origine (0 pixel d'écart), gants/yeux (248,248,248) intacts, textes de crédits exclus ; --gap 2+ fusionne des sprites voisins, donc gap 1 conservé. Doublons exacts sur la planche : r21_13-r21_21 = r0_0-r0_8 (idle), r27_23-r28_2 = r3_3-r3_10 (court, ordre décalé), r19_18-r20_1 = r9_9-r9_14 (coup de pied), r16_5 = r8_15. Ligne 25 : les 7 émeraudes (petits ids) sont intercalées entre les images du perso (r25_1, r25_5, r25_9…). Rappels du brief : pas de vol pour Erzo (planer = descente courte seulement), homing attack réservée à Evan, coups joués une fois. Pour 'charger son poing' utiliser arme_le_poing (r1_13) / accroupi_pret_a_bondir / poings_entrechoques, JAMAIS chute, chute_bras_ecartes, mort_face_camera ni touche. RELECTURE ADVERSE (work/erzo_verif/fix_catalog.py, à relancer après build_catalog.py) : s_elance_vers_le_haut regarde D ; uppercut_tournoyant contact r8_3 (pivote, r8_1-r8_2 tournées à droite) ; garde_3_4_face n'est pas une boucle ; r25_22 n'est pas 'bras croisés' (main à la joue) ; r27_15 n'est pas accroupi (pose supprimée, doublon de r27_19) ; r2_12 sans sourire visible ; r8_15 = r16_5 (culbute subie) ; poses à émeraude réservées aux scènes où il en a une."
 }

@@ -1,0 +1,141 @@
+CRÉDITS — bruitages puissance/electricite
+
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
+téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
+Aucun son n’a été synthétisé.
+
+Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
+InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
+BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+
+- Electricity Sound Effects
+  auteur : BMacZero (Brian MacIntosh)
+  licence : CC0
+  source : https://opengameart.org/content/electricity-sound-effects-0
+  fichiers : decharge_tesla_01.wav, decharge_tesla_02.wav
+
+- BigSoundBank : « Amplifier, connection problem #1 » (#2008)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-1-s2008.html
+  fichiers : court_circuit_06.wav
+
+- BigSoundBank : « Amplifier, connection problem #2 » (#2009)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-2-s2009.html
+  fichiers : court_circuit_07.wav
+
+- BigSoundBank : « Amplifier, connection problem #3 » (#2010)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-3-s2010.html
+  fichiers : court_circuit_05.wav
+
+- BigSoundBank : « Amplifier, connection problem #4 » (#2011)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-4-s2011.html
+  fichiers : court_circuit_01.wav
+
+- BigSoundBank : « Amplifier, connection problem #5 » (#2012)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-5-s2012.html
+  fichiers : court_circuit_08.wav
+
+- BigSoundBank : « Amplifier, connection problem #7 » (#2014)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-7-s2014.html
+  fichiers : court_circuit_02.wav
+
+- BigSoundBank : « Amplifier, connection problem #8 » (#2015)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-8-s2015.html
+  fichiers : court_circuit_03.wav
+
+- BigSoundBank : « Amplifier, connection problem #9 » (#2020)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-9-s2020.html
+  fichiers : court_circuit_04.wav
+
+- BigSoundBank : « Electric circuit breaker » (#1092)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electric-circuit-breaker-s1092.html
+  fichiers : disjoncteur_01.wav, disjoncteur_02.wav, disjoncteur_03.wav
+
+- BigSoundBank : « Electric meter » (#1091)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electric-meter-s1091.html
+  fichiers : bourdonnement_ht_03.wav
+
+- BigSoundBank : « Electric shock » (#0134)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electric-shock-s0134.html
+  fichiers : gresillement_01.wav, gresillement_02.wav
+
+- BigSoundBank : « Electric transformer #1 » (#0064)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electric-transformer-1-s0064.html
+  fichiers : bourdonnement_ht_01.wav
+
+- BigSoundBank : « Electric transformer #4 » (#2437)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electric-transformer-4-s2437.html
+  fichiers : bourdonnement_ht_02.wav
+
+- BigSoundBank : « Electrical fence » (#1252)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electrical-fence-s1252.html
+  fichiers : decharge_cloture_01.wav
+
+- BigSoundBank : « Flashing Light Bulb #4 » (#2146)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flashing-light-bulb-4-s2146.html
+  fichiers : ampoule_gresille_02.wav
+
+- BigSoundBank : « Flashing light bulb #2 » (#2144)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flashing-light-bulb-2-s2144.html
+  fichiers : ampoule_gresille_01.wav
+
+- BigSoundBank : « Long Welding #1 » (#0950)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/long-welding-1-s0950.html
+  fichiers : arc_continu_01.wav
+
+- BigSoundBank : « Long welding #2 » (#0951)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/long-welding-2-s0951.html
+  fichiers : arc_continu_02.wav
+
+- BigSoundBank : « Neon or transformer #1 » (#2118)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/neon-or-transformer-1-s2118.html
+  fichiers : bourdonnement_neon_01.wav
+
+- BigSoundBank : « Neon or transformer #2 » (#2119)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/neon-or-transformer-2-s2119.html
+  fichiers : bourdonnement_neon_02.wav
+
+- BigSoundBank : « Short welds » (#0952)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/short-welds-s0952.html
+  fichiers : arc_electrique_01.wav, arc_electrique_02.wav, arc_electrique_03.wav, arc_electrique_04.wav

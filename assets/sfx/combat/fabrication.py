@@ -39,12 +39,13 @@ PACKS = {
                     licence='CC-BY 3.0', source=OGA + 'punch-slap-n-kick'),
     'rubberduck': dict(pack='75 CC0 breaking / falling / hit sfx', auteur='rubberduck', licence='CC0',
                        source=OGA + '75-cc0-breaking-falling-hit-sfx'),
+    'rubberduck100': dict(pack='100 CC0 metal and wood SFX', auteur='rubberduck', licence='CC0',
+                          source=OGA + '100-cc0-metal-and-wood-sfx'),
     'castiron': dict(pack='33 metal clang sounds from cast iron pans', auteur='bart (Bart Kelsey)', licence='CC0',
                      source=OGA + '33-metal-clang-sounds-cast-iron-pans'),
     'bartclang': dict(pack='Metal clang sounds', auteur='bart (Bart Kelsey)', licence='CC0', source=OGA + 'metal-clang-sounds'),
     'bmaczero': dict(pack='Metal Impact Sounds', auteur='BMacZero (Brian MacIntosh)', licence='CC0',
                      source=OGA + 'metal-impact-sounds'),
-    'ycake': dict(pack='Metal hit', auteur='ycake', licence='CC-BY 4.0', source=OGA + 'metal-hit-0'),
     'ogrebane2': dict(pack='Wood and Metal Sound Effects: Volume 2', auteur='Ogrebane (artisticdude)', licence='CC0',
                       source=OGA + 'wood-and-metal-sound-effects-volume-2'),
     'blacklodge': dict(pack='27 Metal Audio Samples (SFX)', auteur='blacklodgegames', licence='CC0',
@@ -172,13 +173,21 @@ def extract(y, sr, ev_index=None, t0=None, t1=None):
     return y[:, a:b]
 
 
-def trim(y, sr, head_db=45, tail_db=55):
+def trim(y, sr, head_db=45, tail_db=55, tight=False, continu=False):
     env = envelope(y.mean(axis=0), sr)
     pk, floor = env.max(), floor_of(env)
+    if continu:  # son continu (raclement, éboulement) : on garde jusqu'à l'extinction naturelle
+        floor = pk - 70
     on = np.nonzero(env > max(pk - head_db, floor + 8))[0]
+    if tight:
+        # sons d'impact : le bruit de fond / le petit frottement avant le coup est enlevé, le fichier commence
+        # 8 ms avant l'attaque (premier passage à pic - 20 dB) pour que le coup tombe pile sur l'image d'impact
+        env2 = envelope(y.mean(axis=0), sr, win=0.002)
+        att = int(np.argmax(env2 > env2.max() - 20)) - int(0.008 * sr)
+        on = on[on >= att] if (on >= att).any() else on
     # fin : enveloppe lissée sur 50 ms (les fluctuations du bruit de fond ne prolongent pas la queue)
     env50 = envelope(y.mean(axis=0), sr, win=0.05)
-    pk50, floor50 = env50.max(), floor_of(env50)
+    pk50, floor50 = env50.max(), (env50.max() - 70 if continu else floor_of(env50))
     off = np.nonzero(env50 > max(pk50 - tail_db, floor50 + 6))[0]
     a = max(0, on[0] - int(0.005 * sr))
     b = min(y.shape[1], off[-1] + int(0.02 * sr))
@@ -227,13 +236,21 @@ ITEMS = []
 _counters = {}
 
 
+# Début « serré » (le fichier commence 8 ms avant l'attaque) pour les impacts ; les sons qui montent
+# progressivement (whoosh, glissades, éboulements, chute complète d'un corps, saut complet…) gardent leur début.
+LOOSE_PREFIXES = ('coup_tres_lourd_kungfu', 'metal_tres_lourd', 'metal_chute', 'chute_corps_carrelage', 'glissade',
+                  'saut_complet', 'pieds_traines', 'eboulement', 'debris_rocher', 'sol_craque')
+
+
 def add(sub, prefix, src, pack, desc, tags, intensite, ev=None, t0=None, t1=None, bsb=None, reel=True,
-        head_db=45, tail_db=55, note=None):
+        head_db=45, tail_db=55, note=None, tight=None, continu=False):
     key = (sub, prefix)
     _counters[key] = _counters.get(key, 0) + 1
     name = f"{prefix}_{_counters[key]:02d}.wav"
+    if tight is None:
+        tight = sub != 'whoosh' and not prefix.startswith(LOOSE_PREFIXES)
     ITEMS.append(dict(sub=sub, name=name, src=src, pack=pack, desc=desc, tags=tags, intensite=intensite, ev=ev,
-                      t0=t0, t1=t1, bsb=bsb, reel=reel, head_db=head_db, tail_db=tail_db, note=note))
+                      t0=t0, t1=t1, bsb=bsb, reel=reel, head_db=head_db, tail_db=tail_db, note=note, tight=tight, continu=continu))
 
 
 R = RAW
@@ -318,8 +335,14 @@ for k in ['01', '04', '06', '08', '11', '14']:
 for f in ['thud2', 'thud3']:
     add('metal', 'metal_sourd', R + f'/oga_metal-impact-sounds/{f}.wav', 'bmaczero',
         'Coup sourd sur du métal (bruit mat, peu de résonance).', ['metal', 'sourd', 'thud', 'robot'], 'moyenne')
-add('metal', 'metal_sourd', R + '/oga_metal-hit-0/metalthunk.mp3', 'ycake',
-    '« Thunk » métallique simple et court.', ['metal', 'sourd', 'thunk'], 'moyenne')
+# (« metalthunk » de ycake retiré au contrôle : bruit de fond fort et grosse dérive basse fréquence)
+for f, d in [('01', 'Petit coup sec sur une pièce de métal : « tink » bref, coup léger sur un robot.'),
+             ('02', 'Coup sur du métal fin : tintement aigu et vibrant (plaque d’armure qui vibre).'),
+             ('03', 'Coup sur une pièce de métal épaisse : impact mat avec un peu de résonance grave.'),
+             ('04', 'Coup sur du métal creux : « bong » court qui sonne (carcasse de robot).'),
+             ('05', 'Coup sec sur du métal : impact net, résonance brève.')]:
+    add('metal', 'metal_coup', R + f'/oga_100-cc0-metal-and-wood-sfx/x_100-CC0-wood-metal-SFX/metal_hit_{f}.ogg', 'rubberduck100',
+        d, ['metal', 'coup', 'robot', 'impact'], 'moyenne')
 for k in [5, 7, 3, 4, 1]:
     add('metal', 'metal_pelle', B + '1084.flac', 'bsb',
         'Coup de pelle métallique sur un objet dur : « bong » métallique violent (coup sur la tête d’un robot).',
@@ -402,7 +425,14 @@ for k in [0, 1, 3, 4]:
 for f in ['01', '03', '04', '05', '07', '09', '10', '12']:
     add('chutes', 'impact_sol_lourd', R + f'/oga_12-wet-towel-hittingfallingpunching-floor-sounds/x_wet_towel_on_floor/wet_towel_on_floor/wet_towel_on_floor-{f}.flac',
         'wet_floor', 'Serviette mouillée projetée sur un sol en pierre : gros « flop » de corps qui s’écrase (sol ou mur).',
-        ['chute', 'impact', 'corps', 'projete', 'mur', 'lourd'], 'forte')
+        ['chute', 'impact', 'corps', 'projete', 'mur', 'lourd', 'reception_lourde'], 'forte')
+for f in ['01', '02', '03', '04']:
+    add('chutes', 'impact_mur', R + f'/oga_100-cc0-metal-and-wood-sfx/x_100-CC0-wood-metal-SFX/wood_slam_{f}.ogg', 'rubberduck100',
+        'Panneau de bois claqué violemment : gros choc sourd contre une paroi — perso projeté contre un mur / une porte.',
+        ['projete', 'mur', 'impact', 'bois', 'lourd', 'porte'], 'forte')
+add('chutes', 'impact_mur_metal', R + '/oga_100-cc0-metal-and-wood-sfx/x_100-CC0-wood-metal-SFX/metal_slam_01.ogg', 'rubberduck100',
+    'Paroi métallique claquée : choc lourd avec vibration de tôle — perso projeté contre une paroi en métal (base, robot).',
+    ['projete', 'mur', 'metal', 'impact', 'lourd'], 'forte')
 for k in [5, 3, 4, 0]:
     add('chutes', 'chute_sac', B + '0576.wav', 'bsb', 'Sac en toile jeté par terre : chute molle et mate (corps qui s’affale).',
         ['chute', 'sac', 'mou', 'sol', 'affale'], 'moyenne', ev=k, bsb='0576')
@@ -412,7 +442,7 @@ add('chutes', 'chute_legere', R + '/oga_bone-fall-ledge-climbing-impact-yo-frank
 for k in [3, 4, 5, 7, 8, 6, 1, 2]:
     add('chutes', 'glissade_pierre', R + f'/oga_scrapes/x_scrapes/scrape-{k}.wav', 'scrapes',
         'Objet traîné sur un parpaing : frottement râpeux sur la pierre, glissade / dérapage sur sol dur.',
-        ['glissade', 'derapage', 'pierre', 'frottement', 'trainer'], 'moyenne')
+        ['glissade', 'derapage', 'pierre', 'frottement', 'trainer'], 'moyenne', continu=True)
 for k in [86, 36, 85, 21, 1, 26, 32]:
     add('chutes', 'glissade_terre', B + '1305.flac', 'bsb',
         'Pelle qui racle la terre : raclement terreux, glissade / dérapage dans la terre.',
@@ -438,7 +468,8 @@ add('pas', 'reception_lourde', R + '/oga_jump-landing-sound/jumpland.wav', 'jump
 add('pas', 'reception_tres_lourde', R + '/oga_thud-underfoot/Thud Underfoot.wav', 'spooky_thud',
     'Porte en bois qui tombe à plat sur un sol de terre : gros « boum » sourd, réception très lourde / atterrissage en force.',
     ['atterrissage', 'reception', 'tres_lourd', 'terre', 'sourd'], 'forte', tail_db=50)
-for f in ['SandL1', 'SandR1', 'SandL2', 'SandR2', 'SandL3']:
+# (SandL3 retiré : le début du pas suivant traîne à la fin du fichier source)
+for f in ['SandL1', 'SandR1', 'SandL2', 'SandR2']:
     add('pas', 'pas_herbe', R + f'/oga_fantozzis-footsteps-grasssand-stone/x_Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-{f}.flac',
         'fantozzi', 'Pas sur sable / herbe (un seul pas).', ['pas', 'herbe', 'sable', 'marche'], 'faible')
 for f in ['StoneL1', 'StoneR1', 'StoneL2', 'StoneR2', 'StoneL3', 'StoneR3']:
@@ -486,8 +517,16 @@ add('sol', 'eboulement', R + '/oga_falling-rock/Falling Rock.wav', 'spooky_rock'
     ev=1)
 add('sol', 'eboulement', R + '/oga_cave-in/cave_in_-_starninjas_0.ogg', 'cavein',
     'Grondement d’éboulement (lentilles versées dans une marmite, enregistrement ralenti et égalisé) : sol qui s’effondre.',
-    ['eboulement', 'grondement', 'sol', 'effondrement'], 'forte',
+    ['eboulement', 'grondement', 'sol', 'effondrement'], 'forte', t0=0.0, continu=True,
     note='enregistrement réel retravaillé (ralenti + égalisation) par l’auteur')
+for f in ['01', '02', '03', '04']:
+    add('sol', 'craquement_sec', R + f'/oga_100-cc0-metal-and-wood-sfx/x_100-CC0-wood-metal-SFX/wood_cracking_{f}.ogg', 'rubberduck100',
+        'Bois qui craque d’un coup : craquement sec et court — le sol qui commence à se fendre sous l’impact.',
+        ['craquement', 'fissure', 'sol', 'sec', 'bois'], 'moyenne')
+for f in ['01', '02']:
+    add('sol', 'fracas_bois', R + f'/oga_100-cc0-metal-and-wood-sfx/x_100-CC0-wood-metal-SFX/wood_breaking_{f}.ogg', 'rubberduck100',
+        'Bois qui se brise avec éclats : fracas + petits débris (plancher, caisse ou décor qui cède).',
+        ['cassure', 'debris', 'bois', 'fracas', 'decor'], 'forte')
 for k in range(4):
     add('sol', 'impact_pierre', R + '/oga_mining-pick/Pick Hitting Rock.wav', 'spooky_pick',
         'Pioche qui frappe la roche : impact dur et minéral sur la pierre.', ['pierre', 'impact', 'roche', 'dur'], 'forte', ev=k)
@@ -561,7 +600,7 @@ def process(it):
         sr = SR
     seg = extract(y, sr, it['ev'], it['t0'], it['t1'])
     src_plateau = plateau_ratio(seg)
-    seg = trim(seg, sr, it['head_db'], it['tail_db'])
+    seg = trim(seg, sr, it['head_db'], it['tail_db'], it['tight'], it['continu'])
     ch = seg.shape[0]
     if ch == 2:
         d = np.sqrt(np.mean((seg[0] - seg[1]) ** 2)) / (np.sqrt(np.mean(seg ** 2)) + 1e-12)
@@ -584,8 +623,10 @@ def process(it):
     rms_db = 20 * np.log10(np.sqrt(np.mean(zm ** 2)) + 1e-12)
     flat = float(np.median(librosa.feature.spectral_flatness(y=zm.astype(np.float32) + 1e-9, n_fft=1024, hop_length=256)))
     ton = tonal_ratio(zm.astype(np.float32))
+    env2 = envelope(zm, zsr, win=0.002)
+    impact_s = float(np.argmax(env2 >= env2.max() - 6)) / zsr  # instant où le son devient fort (pic - 6 dB)
     return dict(dur=round(dur, 3), peak_db=round(peak_db, 2), rms_db=round(rms_db, 1), ch=z.shape[1], flat=round(flat, 4),
-                tonal=round(ton, 3), plateau_src=round(src_plateau, 5))
+                tonal=round(ton, 3), plateau_src=round(src_plateau, 5), impact_s=round(impact_s, 3))
 
 
 def main():
@@ -611,7 +652,7 @@ def main():
                 P['auteur'] = 'Joseph Sardin (avec Kellian F. et Yoann B.)'
         e = dict(fichier=f"combat/{it['sub']}/{it['name']}", categorie=f"combat/{it['sub']}", tags=it['tags'],
                  description=it['desc'], duree_s=q['dur'], intensite=it['intensite'], source=P['source'], pack=P['pack'],
-                 auteur=P['auteur'], licence=P['licence'], enregistrement_reel=it['reel'])
+                 auteur=P['auteur'], licence=P['licence'], enregistrement_reel=it['reel'], impact_s=q['impact_s'])
         if it['note']:
             e['note'] = it['note']
         catalog.append(e)
@@ -623,7 +664,39 @@ def main():
         json.dump([c for c in catalog if c['categorie'] == f'combat/{sub}'],
                   open(os.path.join(OUT, sub, 'catalog.json'), 'w'), ensure_ascii=False, indent=1)
     json.dump(report, open(os.path.join(RAW, 'combat_controle.json'), 'w'), indent=0)
+    write_credits(catalog, os.path.join(OUT, 'CREDITS.txt'), 'combat')
+    for sub in sorted({it['sub'] for it in ITEMS}):
+        write_credits([c for c in catalog if c['categorie'] == f'combat/{sub}'], os.path.join(OUT, sub, 'CREDITS.txt'),
+                      f'combat/{sub}')
     print(len(catalog), 'fichiers')
+
+
+def write_credits(entries, path, titre):
+    """CREDITS.txt : une fiche par source (page web), avec auteur, pack, URL, licence et la liste des fichiers."""
+    groups = {}
+    for e in entries:
+        groups.setdefault((e['source'], e['pack'], e['auteur'], e['licence']), []).append(e['fichier'].split('/')[-1])
+    attrib = sorted({(a, pk, src, lic) for (src, pk, a, lic) in groups if not lic.startswith('CC0')})
+    L = [f'CRÉDITS DES BRUITAGES — assets/sfx/{titre}/',
+         '=' * 72,
+         'Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).',
+         'Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.',
+         f'{len(entries)} fichiers, {len(groups)} sources.', '',
+         'À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :']
+    if attrib:
+        for a, pk, src, lic in attrib:
+            L.append(f'  - « {pk} » par {a} — {lic} — {src}')
+    else:
+        L.append('  (aucune : toutes les sources de ce dossier sont en CC0 / domaine public)')
+    L += ['  Les sources CC0 (BigSoundBank / Joseph Sardin, etc.) ne demandent rien, mais on les remercie aussi.', '',
+          'DÉTAIL PAR SOURCE', '-' * 72]
+    for (src, pk, a, lic), files in sorted(groups.items(), key=lambda kv: (kv[0][3].startswith('CC0'), kv[0][1])):
+        L += [f'Pack    : {pk}', f'Auteur  : {a}', f'Licence : {lic}', f'URL     : {src}',
+              f'Fichiers ({len(files)}) : ' + ', '.join(sorted(files)), '']
+    L += ['Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/',
+          '           CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/',
+          '           Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)']
+    open(path, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 
 if __name__ == '__main__':

@@ -15,7 +15,8 @@
   "pack": "BigSoundBank : « Jumping on concrete #1 » (#1835)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/pas/atterrissage_beton_02.wav",
@@ -27,13 +28,14 @@
    "beton"
   ],
   "description": "Réception d’un saut pieds joints sur béton (enregistrement réel).",
-  "duree_s": 0.476,
+  "duree_s": 0.437,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/jumping-on-concrete-2-s1836.html",
   "pack": "BigSoundBank : « Jumping on Concrete #2 » (#1836)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/pas/atterrissage_terre_01.wav",
@@ -51,7 +53,8 @@
   "pack": "BigSoundBank : « Jumping on dirt road #1 » (#1837)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.006
  },
  {
   "fichier": "combat/pas/atterrissage_terre_02.wav",
@@ -69,7 +72,8 @@
   "pack": "BigSoundBank : « Jumping on dirt road #2 » (#1838)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.012
  },
  {
   "fichier": "combat/pas/atterrissage_herbe_01.wav",
@@ -87,7 +91,8 @@
   "pack": "BigSoundBank : « Jumping on Grass #1 » (#1839)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.02
  },
  {
   "fichier": "combat/pas/atterrissage_herbe_02.wav",
@@ -99,13 +104,14 @@
    "herbe"
   ],
   "description": "Réception d’un saut pieds joints sur herbe (enregistrement réel).",
-  "duree_s": 0.323,
+  "duree_s": 0.32,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/jumping-on-grass-2-s1840.html",
   "pack": "BigSoundBank : « Jumping on grass #2 » (#1840)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.015
  },
  {
   "fichier": "combat/pas/atterrissage_bois_01.wav",
@@ -123,7 +129,8 @@
   "pack": "BigSoundBank : « Jumping on wooden pontoon #1 » (#1841)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/pas/atterrissage_bois_02.wav",
@@ -141,7 +148,8 @@
   "pack": "BigSoundBank : « Jumping on wooden pontoon #2 » (#1842)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/pas/saut_complet_beton_01.wav",
@@ -159,7 +167,8 @@
   "pack": "BigSoundBank : « Jumping on concrete #1 » (#1835)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.418
  },
  {
   "fichier": "combat/pas/saut_complet_terre_01.wav",
@@ -177,7 +186,8 @@
   "pack": "BigSoundBank : « Jumping on dirt road #2 » (#1838)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.409
  },
  {
   "fichier": "combat/pas/saut_complet_herbe_01.wav",
@@ -195,7 +205,8 @@
   "pack": "BigSoundBank : « Jumping on grass #2 » (#1840)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.447
  },
  {
   "fichier": "combat/pas/reception_lourde_01.wav",
@@ -206,13 +217,14 @@
    "lourd"
   ],
   "description": "Réception d’un saut, appuyée (corps + pieds).",
-  "duree_s": 0.291,
+  "duree_s": 0.23,
   "intensite": "forte",
   "source": "https://opengameart.org/content/jump-landing-sound",
   "pack": "Jump Landing Sound",
   "auteur": "MentalSanityOff (freesound #148796), publié par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.016
  },
  {
   "fichier": "combat/pas/reception_tres_lourde_01.wav",
@@ -225,13 +237,14 @@
    "sourd"
   ],
   "description": "Porte en bois qui tombe à plat sur un sol de terre : gros « boum » sourd, réception très lourde / atterrissage en force.",
-  "duree_s": 1.854,
+  "duree_s": 1.829,
   "intensite": "forte",
   "source": "https://opengameart.org/content/thud-underfoot",
   "pack": "Thud Underfoot",
   "auteur": "spookymodem",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.026
  },
  {
   "fichier": "combat/pas/pas_herbe_01.wav",
@@ -243,13 +256,14 @@
    "marche"
   ],
   "description": "Pas sur sable / herbe (un seul pas).",
-  "duree_s": 0.283,
+  "duree_s": 0.28,
   "intensite": "faible",
   "source": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/pas/pas_herbe_02.wav",
@@ -267,7 +281,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.056
  },
  {
   "fichier": "combat/pas/pas_herbe_03.wav",
@@ -285,7 +300,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/pas/pas_herbe_04.wav",
@@ -297,31 +313,14 @@
    "marche"
   ],
   "description": "Pas sur sable / herbe (un seul pas).",
-  "duree_s": 0.2,
+  "duree_s": 0.19,
   "intensite": "faible",
   "source": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "combat/pas/pas_herbe_05.wav",
-  "categorie": "combat/pas",
-  "tags": [
-   "pas",
-   "herbe",
-   "sable",
-   "marche"
-  ],
-  "description": "Pas sur sable / herbe (un seul pas).",
-  "duree_s": 0.295,
-  "intensite": "faible",
-  "source": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
-  "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
-  "auteur": "Fantozzi (freesound), découpé par qubodup",
-  "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.032
  },
  {
   "fichier": "combat/pas/pas_pierre_01.wav",
@@ -339,7 +338,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/pas/pas_pierre_02.wav",
@@ -357,7 +357,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.004
  },
  {
   "fichier": "combat/pas/pas_pierre_03.wav",
@@ -375,7 +376,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/pas/pas_pierre_04.wav",
@@ -393,7 +395,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/pas/pas_pierre_05.wav",
@@ -411,7 +414,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.077
  },
  {
   "fichier": "combat/pas/pas_pierre_06.wav",
@@ -429,7 +433,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/pas/pas_dur_01.wav",
@@ -440,13 +445,14 @@
    "chaussure"
   ],
   "description": "Pas appuyé de chaussure sur sol dur.",
-  "duree_s": 0.457,
+  "duree_s": 0.444,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.064
  },
  {
   "fichier": "combat/pas/pas_dur_02.wav",
@@ -457,13 +463,14 @@
    "chaussure"
   ],
   "description": "Pas appuyé de chaussure sur sol dur.",
-  "duree_s": 0.42,
+  "duree_s": 0.355,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/pas_dur_03.wav",
@@ -474,13 +481,14 @@
    "chaussure"
   ],
   "description": "Pas appuyé de chaussure sur sol dur.",
-  "duree_s": 0.493,
+  "duree_s": 0.438,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/pas_dur_04.wav",
@@ -491,13 +499,14 @@
    "chaussure"
   ],
   "description": "Pas appuyé de chaussure sur sol dur.",
-  "duree_s": 0.451,
+  "duree_s": 0.427,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.082
  },
  {
   "fichier": "combat/pas/pas_baskets_01.wav",
@@ -508,13 +517,14 @@
    "sol_dur"
   ],
   "description": "Pas en baskets sur sol dur.",
-  "duree_s": 0.354,
+  "duree_s": 0.278,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/pas_baskets_02.wav",
@@ -525,33 +535,17 @@
    "sol_dur"
   ],
   "description": "Pas en baskets sur sol dur.",
-  "duree_s": 0.324,
+  "duree_s": 0.26,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/pas_baskets_03.wav",
-  "categorie": "combat/pas",
-  "tags": [
-   "pas",
-   "baskets",
-   "sol_dur"
-  ],
-  "description": "Pas en baskets sur sol dur.",
-  "duree_s": 0.317,
-  "intensite": "faible",
-  "source": "https://opengameart.org/content/sound-effects-pack",
-  "pack": "Sound Effects Pack",
-  "auteur": "OwlishMedia",
-  "licence": "CC0",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "combat/pas/pas_baskets_04.wav",
   "categorie": "combat/pas",
   "tags": [
    "pas",
@@ -565,7 +559,26 @@
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
+ },
+ {
+  "fichier": "combat/pas/pas_baskets_04.wav",
+  "categorie": "combat/pas",
+  "tags": [
+   "pas",
+   "baskets",
+   "sol_dur"
+  ],
+  "description": "Pas en baskets sur sol dur.",
+  "duree_s": 0.247,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "Sound Effects Pack",
+  "auteur": "OwlishMedia",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/course_01.wav",
@@ -582,7 +595,8 @@
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.061
  },
  {
   "fichier": "combat/pas/course_02.wav",
@@ -593,13 +607,14 @@
    "rapide"
   ],
   "description": "Foulée de course en chaussures (un pas).",
-  "duree_s": 0.307,
+  "duree_s": 0.264,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/course_03.wav",
@@ -610,13 +625,14 @@
    "rapide"
   ],
   "description": "Foulée de course en chaussures (un pas).",
-  "duree_s": 0.693,
+  "duree_s": 0.634,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/course_04.wav",
@@ -627,13 +643,14 @@
    "rapide"
   ],
   "description": "Foulée de course en chaussures (un pas).",
-  "duree_s": 0.464,
+  "duree_s": 0.421,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/course_05.wav",
@@ -644,13 +661,14 @@
    "rapide"
   ],
   "description": "Foulée de course en chaussures (un pas).",
-  "duree_s": 0.303,
+  "duree_s": 0.287,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.082
  },
  {
   "fichier": "combat/pas/course_06.wav",
@@ -661,13 +679,14 @@
    "rapide"
   ],
   "description": "Foulée de course en chaussures (un pas).",
-  "duree_s": 0.311,
+  "duree_s": 0.224,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/pas/course_beton_01.wav",
@@ -679,13 +698,14 @@
    "rapide"
   ],
   "description": "Foulée de course en baskets sur béton (un pas).",
-  "duree_s": 0.349,
+  "duree_s": 0.342,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.037
  },
  {
   "fichier": "combat/pas/course_beton_02.wav",
@@ -697,13 +717,14 @@
    "rapide"
   ],
   "description": "Foulée de course en baskets sur béton (un pas).",
-  "duree_s": 0.231,
+  "duree_s": 0.206,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.034
  },
  {
   "fichier": "combat/pas/course_beton_03.wav",
@@ -715,13 +736,14 @@
    "rapide"
   ],
   "description": "Foulée de course en baskets sur béton (un pas).",
-  "duree_s": 0.243,
+  "duree_s": 0.216,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.042
  },
  {
   "fichier": "combat/pas/course_beton_04.wav",
@@ -733,13 +755,14 @@
    "rapide"
   ],
   "description": "Foulée de course en baskets sur béton (un pas).",
-  "duree_s": 0.231,
+  "duree_s": 0.206,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.038
  },
  {
   "fichier": "combat/pas/course_beton_05.wav",
@@ -757,7 +780,8 @@
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.031
  },
  {
   "fichier": "combat/pas/course_beton_06.wav",
@@ -775,7 +799,8 @@
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.037
  },
  {
   "fichier": "combat/pas/course_beton_07.wav",
@@ -787,13 +812,14 @@
    "rapide"
   ],
   "description": "Foulée de course en baskets sur béton (un pas).",
-  "duree_s": 0.341,
+  "duree_s": 0.316,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.031
  },
  {
   "fichier": "combat/pas/pas_herbe_rapide_01.wav",
@@ -810,7 +836,8 @@
   "pack": "BigSoundBank : « Steps in the grass, quick » (#1254)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.068
  },
  {
   "fichier": "combat/pas/pas_herbe_rapide_02.wav",
@@ -827,7 +854,8 @@
   "pack": "BigSoundBank : « Steps in the grass, quick » (#1254)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.182
  },
  {
   "fichier": "combat/pas/pas_herbe_rapide_03.wav",
@@ -838,13 +866,14 @@
    "rapide"
   ],
   "description": "Pas rapide dans l’herbe (un pas).",
-  "duree_s": 0.4,
+  "duree_s": 0.38,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html",
   "pack": "BigSoundBank : « Steps in the grass, quick » (#1254)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.079
  },
  {
   "fichier": "combat/pas/pas_herbe_rapide_04.wav",
@@ -861,44 +890,11 @@
   "pack": "BigSoundBank : « Steps in the grass, quick » (#1254)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/pas/pas_gravier_01.wav",
-  "categorie": "combat/pas",
-  "tags": [
-   "pas",
-   "gravier",
-   "terre"
-  ],
-  "description": "Pas sur du gravier (crissement).",
-  "duree_s": 0.737,
-  "intensite": "faible",
-  "source": "https://bigsoundbank.com/steps-on-gravels-s0510.html",
-  "pack": "BigSoundBank : « Footsteps on gravels #1 » (#0510)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "combat/pas/pas_gravier_02.wav",
-  "categorie": "combat/pas",
-  "tags": [
-   "pas",
-   "gravier",
-   "terre"
-  ],
-  "description": "Pas sur du gravier (crissement).",
-  "duree_s": 0.658,
-  "intensite": "faible",
-  "source": "https://bigsoundbank.com/steps-on-gravels-s0510.html",
-  "pack": "BigSoundBank : « Footsteps on gravels #1 » (#0510)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "combat/pas/pas_gravier_03.wav",
   "categorie": "combat/pas",
   "tags": [
    "pas",
@@ -912,7 +908,44 @@
   "pack": "BigSoundBank : « Footsteps on gravels #1 » (#0510)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.154
+ },
+ {
+  "fichier": "combat/pas/pas_gravier_02.wav",
+  "categorie": "combat/pas",
+  "tags": [
+   "pas",
+   "gravier",
+   "terre"
+  ],
+  "description": "Pas sur du gravier (crissement).",
+  "duree_s": 0.552,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/steps-on-gravels-s0510.html",
+  "pack": "BigSoundBank : « Footsteps on gravels #1 » (#0510)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "impact_s": 0.04
+ },
+ {
+  "fichier": "combat/pas/pas_gravier_03.wav",
+  "categorie": "combat/pas",
+  "tags": [
+   "pas",
+   "gravier",
+   "terre"
+  ],
+  "description": "Pas sur du gravier (crissement).",
+  "duree_s": 0.723,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/steps-on-gravels-s0510.html",
+  "pack": "BigSoundBank : « Footsteps on gravels #1 » (#0510)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "impact_s": 0.296
  },
  {
   "fichier": "combat/pas/pas_gravier_04.wav",
@@ -922,13 +955,14 @@
    "gravier"
   ],
   "description": "Pas sur du gravier.",
-  "duree_s": 0.625,
+  "duree_s": 0.62,
   "intensite": "faible",
   "source": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
   "pack": "Different steps on wood, stone, leaves, gravel and mud",
   "auteur": "TinyWorlds",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.077
  },
  {
   "fichier": "combat/pas/pas_escalier_pierre_01.wav",
@@ -939,13 +973,14 @@
    "escalier"
   ],
   "description": "Pas de chaussure sur une marche en pierre (un pas).",
-  "duree_s": 0.445,
+  "duree_s": 0.316,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/step-shoe-on-stone-staircase-s0606.html",
   "pack": "BigSoundBank : « Step, Shoe on Stone Staircase » (#0606)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/pas/pas_escalier_pierre_02.wav",
@@ -956,13 +991,14 @@
    "escalier"
   ],
   "description": "Pas de chaussure sur une marche en pierre (un pas).",
-  "duree_s": 0.318,
+  "duree_s": 0.291,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/step-shoe-on-stone-staircase-s0606.html",
   "pack": "BigSoundBank : « Step, Shoe on Stone Staircase » (#0606)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.084
  },
  {
   "fichier": "combat/pas/pas_escalier_pierre_03.wav",
@@ -979,7 +1015,8 @@
   "pack": "BigSoundBank : « Step, Shoe on Stone Staircase » (#0606)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.005
  },
  {
   "fichier": "combat/pas/pas_escalier_pierre_04.wav",
@@ -996,7 +1033,8 @@
   "pack": "BigSoundBank : « Step, Shoe on Stone Staircase » (#0606)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/pas/pas_pierre_07.wav",
@@ -1012,7 +1050,8 @@
   "pack": "Different steps on wood, stone, leaves, gravel and mud",
   "auteur": "TinyWorlds",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/pas/pas_boue_01.wav",
@@ -1029,7 +1068,8 @@
   "pack": "Different steps on wood, stone, leaves, gravel and mud",
   "auteur": "TinyWorlds",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.02
  },
  {
   "fichier": "combat/pas/pieds_traines_01.wav",
@@ -1047,7 +1087,8 @@
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.16
  },
  {
   "fichier": "combat/pas/pieds_traines_02.wav",
@@ -1065,7 +1106,8 @@
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.081
  },
  {
   "fichier": "combat/pas/pieds_traines_03.wav",
@@ -1083,7 +1125,8 @@
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.088
  },
  {
   "fichier": "combat/pas/pieds_traines_04.wav",
@@ -1101,6 +1144,7 @@
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.122
  }
 ]

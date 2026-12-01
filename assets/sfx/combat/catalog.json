@@ -16,7 +16,8 @@
   "pack": "BigSoundBank : « Punch #4 » (#2459)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_02.wav",
@@ -35,7 +36,8 @@
   "pack": "BigSoundBank : « Punch #5 » (#2460)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_03.wav",
@@ -54,7 +56,8 @@
   "pack": "BigSoundBank : « Punch #6 » (#2461)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_04.wav",
@@ -73,7 +76,8 @@
   "pack": "BigSoundBank : « Punch #7 » (#2462)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_05.wav",
@@ -86,13 +90,14 @@
    "bruitage"
   ],
   "description": "Coup de poing bruité en studio (frappe sèche et claquante, petite queue) : coup moyen net.",
-  "duree_s": 0.588,
+  "duree_s": 0.585,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/punch-9-s2464.html",
   "pack": "BigSoundBank : « Punch #9 » (#2464)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_06.wav",
@@ -105,13 +110,14 @@
    "bruitage"
   ],
   "description": "Coup de poing bruité en studio (frappe sèche et claquante, petite queue) : coup moyen net.",
-  "duree_s": 0.499,
+  "duree_s": 0.455,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/punch-10-s2465.html",
   "pack": "BigSoundBank : « Punch #10 » (#2465)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_07.wav",
@@ -124,13 +130,14 @@
    "bruitage"
   ],
   "description": "Coup de poing bruité en studio (frappe sèche et claquante, petite queue) : coup moyen net.",
-  "duree_s": 0.53,
+  "duree_s": 0.495,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/punch-11-s2466.html",
   "pack": "BigSoundBank : « Punch #11 » (#2466)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_08.wav",
@@ -149,7 +156,8 @@
   "pack": "BigSoundBank : « Punch #12 » (#2467)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_09.wav",
@@ -162,13 +170,14 @@
    "bruitage"
   ],
   "description": "Coup de poing bruité en studio (frappe sèche et claquante, petite queue) : coup moyen net.",
-  "duree_s": 0.478,
+  "duree_s": 0.443,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/punch-13-s2468.html",
   "pack": "BigSoundBank : « Punch #13 » (#2468)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_01.wav",
@@ -186,7 +195,8 @@
   "pack": "BigSoundBank : « Punch #8 » (#2463)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_02.wav",
@@ -205,7 +215,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_03.wav",
@@ -224,7 +235,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_04.wav",
@@ -243,7 +255,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_05.wav",
@@ -262,7 +275,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_06.wav",
@@ -281,7 +295,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_07.wav",
@@ -300,7 +315,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_08.wav",
@@ -319,7 +335,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_09.wav",
@@ -338,7 +355,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_10.wav",
@@ -357,7 +375,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_11.wav",
@@ -369,13 +388,14 @@
    "lourd"
   ],
   "description": "Gros coup de poing (seulement l’impact : la voix « tiens » qui suit est coupée).",
-  "duree_s": 0.184,
+  "duree_s": 0.142,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/punch-s0105.html",
   "pack": "BigSoundBank : « Punch #1 » (#0105)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_poing_tres_lourd_01.wav",
@@ -394,7 +414,8 @@
   "pack": "Punch",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/coups/coup_poing_tres_lourd_02.wav",
@@ -413,7 +434,8 @@
   "pack": "Punch",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.006
  },
  {
   "fichier": "combat/coups/coup_poing_tres_lourd_03.wav",
@@ -432,7 +454,8 @@
   "pack": "Punch",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/coups/coup_poing_tres_lourd_04.wav",
@@ -451,7 +474,8 @@
   "pack": "Punch",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.004
  },
  {
   "fichier": "combat/coups/coup_poing_tres_lourd_05.wav",
@@ -470,7 +494,8 @@
   "pack": "Punch",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/coups/coup_sec_leger_01.wav",
@@ -490,7 +515,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_sec_leger_02.wav",
@@ -510,7 +536,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_sec_leger_03.wav",
@@ -530,7 +557,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_sec_leger_04.wav",
@@ -550,7 +578,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_sec_leger_05.wav",
@@ -570,7 +599,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_sec_leger_06.wav",
@@ -590,7 +620,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/coups/coup_sec_leger_07.wav",
@@ -608,7 +639,8 @@
   "pack": "Thwack Sounds",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.006
  },
  {
   "fichier": "combat/coups/coup_sec_leger_08.wav",
@@ -626,7 +658,8 @@
   "pack": "Thwack Sounds",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_01.wav",
@@ -646,7 +679,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_02.wav",
@@ -666,7 +700,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_03.wav",
@@ -686,7 +721,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_04.wav",
@@ -700,13 +736,14 @@
    "leger"
   ],
   "description": "Serviette mouillée claquée sur un dos humain : coup rapide et charnu, idéal pour les enchaînements.",
-  "duree_s": 0.486,
+  "duree_s": 0.454,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds",
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.107
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_05.wav",
@@ -726,7 +763,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_06.wav",
@@ -746,7 +784,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.006
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_07.wav",
@@ -760,13 +799,14 @@
    "leger"
   ],
   "description": "Serviette mouillée claquée sur un dos humain : coup rapide et charnu, idéal pour les enchaînements.",
-  "duree_s": 0.315,
+  "duree_s": 0.313,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds",
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.018
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_08.wav",
@@ -780,13 +820,14 @@
    "leger"
   ],
   "description": "Serviette mouillée claquée sur un dos humain : coup rapide et charnu, idéal pour les enchaînements.",
-  "duree_s": 0.542,
+  "duree_s": 0.538,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds",
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.057
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_09.wav",
@@ -806,7 +847,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_10.wav",
@@ -826,7 +868,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.023
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_11.wav",
@@ -846,7 +889,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_12.wav",
@@ -866,7 +910,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.006
  },
  {
   "fichier": "combat/coups/claque_01.wav",
@@ -884,7 +929,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_02.wav",
@@ -902,7 +948,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/coups/claque_03.wav",
@@ -920,7 +967,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_04.wav",
@@ -938,7 +986,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/coups/claque_05.wav",
@@ -956,7 +1005,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_06.wav",
@@ -974,7 +1024,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_07.wav",
@@ -992,7 +1043,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_08.wav",
@@ -1010,7 +1062,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_09.wav",
@@ -1021,13 +1074,14 @@
    "peau"
   ],
   "description": "Claque franche et brillante (gifle), peau contre peau.",
-  "duree_s": 0.418,
+  "duree_s": 0.38,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/claque_poignet_01.wav",
@@ -1039,13 +1093,14 @@
    "tape"
   ],
   "description": "Claque sur le poignet / l’avant-bras (bruitage de film) : tape sèche, utile pour une main qui écarte un coup.",
-  "duree_s": 0.39,
+  "duree_s": 0.358,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.037
  },
  {
   "fichier": "combat/coups/claque_poignet_02.wav",
@@ -1057,13 +1112,14 @@
    "tape"
   ],
   "description": "Claque sur le poignet / l’avant-bras (bruitage de film) : tape sèche, utile pour une main qui écarte un coup.",
-  "duree_s": 0.273,
+  "duree_s": 0.223,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.02
  },
  {
   "fichier": "combat/coups/claque_poignet_03.wav",
@@ -1075,13 +1131,14 @@
    "tape"
   ],
   "description": "Claque sur le poignet / l’avant-bras (bruitage de film) : tape sèche, utile pour une main qui écarte un coup.",
-  "duree_s": 0.269,
+  "duree_s": 0.213,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.025
  },
  {
   "fichier": "combat/coups/claque_legere_01.wav",
@@ -1099,7 +1156,8 @@
   "pack": "BigSoundBank : « Spanking » (#1152)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_legere_02.wav",
@@ -1117,7 +1175,8 @@
   "pack": "BigSoundBank : « Spanking » (#1152)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_legere_03.wav",
@@ -1135,7 +1194,8 @@
   "pack": "BigSoundBank : « Spanking » (#1152)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_legere_04.wav",
@@ -1153,7 +1213,8 @@
   "pack": "BigSoundBank : « Spanking » (#1152)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/coups/coup_ventre_01.wav",
@@ -1166,13 +1227,14 @@
    "coup"
   ],
   "description": "Coup porté sur la poitrine / le ventre (bruitage de film) : impact sourd et étouffé dans le corps.",
-  "duree_s": 0.203,
+  "duree_s": 0.126,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_ventre_02.wav",
@@ -1185,13 +1247,14 @@
    "coup"
   ],
   "description": "Coup porté sur la poitrine / le ventre (bruitage de film) : impact sourd et étouffé dans le corps.",
-  "duree_s": 0.199,
+  "duree_s": 0.117,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_ventre_03.wav",
@@ -1204,13 +1267,14 @@
    "coup"
   ],
   "description": "Coup porté sur la poitrine / le ventre (bruitage de film) : impact sourd et étouffé dans le corps.",
-  "duree_s": 0.169,
+  "duree_s": 0.129,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/coups/coup_ventre_04.wav",
@@ -1223,13 +1287,14 @@
    "coup"
   ],
   "description": "Coup porté sur la poitrine / le ventre (bruitage de film) : impact sourd et étouffé dans le corps.",
-  "duree_s": 0.241,
+  "duree_s": 0.191,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.081
  },
  {
   "fichier": "combat/coups/coup_ventre_05.wav",
@@ -1242,13 +1307,14 @@
    "coup"
   ],
   "description": "Coup porté sur la poitrine / le ventre (bruitage de film) : impact sourd et étouffé dans le corps.",
-  "duree_s": 0.233,
+  "duree_s": 0.194,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.086
  },
  {
   "fichier": "combat/coups/coup_ventre_sourd_01.wav",
@@ -1267,7 +1333,8 @@
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/coups/coup_ventre_sourd_02.wav",
@@ -1286,7 +1353,8 @@
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_ventre_sourd_03.wav",
@@ -1299,13 +1367,14 @@
    "corps"
   ],
   "description": "Frappe à main nue sur la peau d’un djembé : « boum » sourd et rond, à utiliser comme coup dans le ventre.",
-  "duree_s": 0.222,
+  "duree_s": 0.219,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_lourd_cuir_01.wav",
@@ -1318,13 +1387,14 @@
    "pied"
   ],
   "description": "Coup lourd sur du cuir (veste / gant), bruitage de film : impact claquant avec froissement de cuir.",
-  "duree_s": 0.33,
+  "duree_s": 0.267,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/coup_lourd_cuir_02.wav",
@@ -1337,13 +1407,14 @@
    "pied"
   ],
   "description": "Coup lourd sur du cuir (veste / gant), bruitage de film : impact claquant avec froissement de cuir.",
-  "duree_s": 0.551,
+  "duree_s": 0.367,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_lourd_cuir_03.wav",
@@ -1356,13 +1427,14 @@
    "pied"
   ],
   "description": "Coup lourd sur du cuir (veste / gant), bruitage de film : impact claquant avec froissement de cuir.",
-  "duree_s": 0.332,
+  "duree_s": 0.271,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_lourd_cuir_04.wav",
@@ -1375,13 +1447,14 @@
    "pied"
   ],
   "description": "Coup lourd sur du cuir (veste / gant), bruitage de film : impact claquant avec froissement de cuir.",
-  "duree_s": 0.339,
+  "duree_s": 0.27,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/coup_tres_lourd_kungfu_01.wav",
@@ -1401,6 +1474,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.036,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  },
  {
@@ -1421,6 +1495,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.082,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  },
  {
@@ -1441,6 +1516,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.108,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  },
  {
@@ -1461,6 +1537,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.048,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  },
  {
@@ -1481,6 +1558,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.044,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  },
  {
@@ -1501,6 +1579,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.049,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  },
  {
@@ -1520,7 +1599,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_clank_02.wav",
@@ -1539,7 +1619,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_03.wav",
@@ -1558,7 +1639,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_04.wav",
@@ -1577,7 +1659,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_05.wav",
@@ -1596,7 +1679,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_06.wav",
@@ -1615,7 +1699,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_07.wav",
@@ -1634,7 +1719,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_08.wav",
@@ -1653,7 +1739,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_09.wav",
@@ -1672,7 +1759,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/metal/metal_clank_10.wav",
@@ -1691,7 +1779,8 @@
   "pack": "Soundimage.org – SFX Combat (Metal Clanks)",
   "auteur": "Eric Matyas (www.soundimage.org)",
   "licence": "Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_01.wav",
@@ -1711,7 +1800,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_02.wav",
@@ -1731,7 +1821,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_03.wav",
@@ -1745,13 +1836,14 @@
    "resonance"
   ],
   "description": "Clang de fonte (poêle / cocotte en fonte frappée) : choc métallique lourd qui résonne.",
-  "duree_s": 0.477,
+  "duree_s": 0.472,
   "intensite": "forte",
   "source": "https://opengameart.org/content/33-metal-clang-sounds-cast-iron-pans",
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_04.wav",
@@ -1771,7 +1863,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_05.wav",
@@ -1791,7 +1884,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.004
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_06.wav",
@@ -1811,7 +1905,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_07.wav",
@@ -1831,7 +1926,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_08.wav",
@@ -1851,7 +1947,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_09.wav",
@@ -1871,7 +1968,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_clang_fonte_10.wav",
@@ -1891,7 +1989,8 @@
   "pack": "33 metal clang sounds from cast iron pans",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/metal/metal_sourd_01.wav",
@@ -1910,7 +2009,8 @@
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.015
  },
  {
   "fichier": "combat/metal/metal_sourd_02.wav",
@@ -1929,7 +2029,8 @@
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.017
  },
  {
   "fichier": "combat/metal/metal_sourd_03.wav",
@@ -1948,7 +2049,8 @@
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.023
  },
  {
   "fichier": "combat/metal/metal_sourd_04.wav",
@@ -1961,13 +2063,14 @@
    "impact"
   ],
   "description": "Collision métallique sourde (tôle épaisse cognée) : impact mat sur une carcasse de robot.",
-  "duree_s": 0.652,
+  "duree_s": 0.649,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/27-metal-audio-samples-sfx",
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.04
  },
  {
   "fichier": "combat/metal/metal_sourd_05.wav",
@@ -1986,7 +2089,8 @@
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/metal/metal_sourd_06.wav",
@@ -1999,13 +2103,14 @@
    "impact"
   ],
   "description": "Collision métallique sourde (tôle épaisse cognée) : impact mat sur une carcasse de robot.",
-  "duree_s": 0.728,
+  "duree_s": 0.713,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/27-metal-audio-samples-sfx",
   "pack": "27 Metal Audio Samples (SFX)",
   "auteur": "blacklodgegames",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_sourd_07.wav",
@@ -2017,13 +2122,14 @@
    "robot"
   ],
   "description": "Coup sourd sur du métal (bruit mat, peu de résonance).",
-  "duree_s": 0.487,
+  "duree_s": 0.477,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/metal-impact-sounds",
   "pack": "Metal Impact Sounds",
   "auteur": "BMacZero (Brian MacIntosh)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.016
  },
  {
   "fichier": "combat/metal/metal_sourd_08.wav",
@@ -2041,24 +2147,103 @@
   "pack": "Metal Impact Sounds",
   "auteur": "BMacZero (Brian MacIntosh)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
-  "fichier": "combat/metal/metal_sourd_09.wav",
+  "fichier": "combat/metal/metal_coup_01.wav",
   "categorie": "combat/metal",
   "tags": [
    "metal",
-   "sourd",
-   "thunk"
+   "coup",
+   "robot",
+   "impact"
   ],
-  "description": "« Thunk » métallique simple et court.",
-  "duree_s": 0.397,
+  "description": "Petit coup sec sur une pièce de métal : « tink » bref, coup léger sur un robot.",
+  "duree_s": 0.208,
   "intensite": "moyenne",
-  "source": "https://opengameart.org/content/metal-hit-0",
-  "pack": "Metal hit",
-  "auteur": "ycake",
-  "licence": "CC-BY 4.0",
-  "enregistrement_reel": true
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.013
+ },
+ {
+  "fichier": "combat/metal/metal_coup_02.wav",
+  "categorie": "combat/metal",
+  "tags": [
+   "metal",
+   "coup",
+   "robot",
+   "impact"
+  ],
+  "description": "Coup sur du métal fin : tintement aigu et vibrant (plaque d’armure qui vibre).",
+  "duree_s": 0.325,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.008
+ },
+ {
+  "fichier": "combat/metal/metal_coup_03.wav",
+  "categorie": "combat/metal",
+  "tags": [
+   "metal",
+   "coup",
+   "robot",
+   "impact"
+  ],
+  "description": "Coup sur une pièce de métal épaisse : impact mat avec un peu de résonance grave.",
+  "duree_s": 0.349,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.014
+ },
+ {
+  "fichier": "combat/metal/metal_coup_04.wav",
+  "categorie": "combat/metal",
+  "tags": [
+   "metal",
+   "coup",
+   "robot",
+   "impact"
+  ],
+  "description": "Coup sur du métal creux : « bong » court qui sonne (carcasse de robot).",
+  "duree_s": 0.284,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.01
+ },
+ {
+  "fichier": "combat/metal/metal_coup_05.wav",
+  "categorie": "combat/metal",
+  "tags": [
+   "metal",
+   "coup",
+   "robot",
+   "impact"
+  ],
+  "description": "Coup sec sur du métal : impact net, résonance brève.",
+  "duree_s": 0.25,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_pelle_01.wav",
@@ -2078,7 +2263,8 @@
   "pack": "BigSoundBank : « Shot of shovel » (#1084)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_pelle_02.wav",
@@ -2098,7 +2284,8 @@
   "pack": "BigSoundBank : « Shot of shovel » (#1084)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/metal/metal_pelle_03.wav",
@@ -2118,7 +2305,8 @@
   "pack": "BigSoundBank : « Shot of shovel » (#1084)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_pelle_04.wav",
@@ -2138,7 +2326,8 @@
   "pack": "BigSoundBank : « Shot of shovel » (#1084)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_pelle_05.wav",
@@ -2158,7 +2347,8 @@
   "pack": "BigSoundBank : « Shot of shovel » (#1084)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_choc_01.wav",
@@ -2176,7 +2366,8 @@
   "pack": "BigSoundBank : « Ax on axe wedge » (#0706)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_choc_02.wav",
@@ -2194,7 +2385,8 @@
   "pack": "BigSoundBank : « Ax on axe wedge » (#0706)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_choc_03.wav",
@@ -2212,7 +2404,8 @@
   "pack": "BigSoundBank : « Ax on axe wedge » (#0706)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_choc_04.wav",
@@ -2230,7 +2423,8 @@
   "pack": "BigSoundBank : « Ax on axe wedge » (#0706)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_choc_05.wav",
@@ -2248,7 +2442,8 @@
   "pack": "BigSoundBank : « Ax on axe wedge » (#0706)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_tres_lourd_01.wav",
@@ -2267,7 +2462,8 @@
   "pack": "BigSoundBank : « Metal barrier: Closure #1 » (#2358)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.496
  },
  {
   "fichier": "combat/metal/metal_tres_lourd_02.wav",
@@ -2285,7 +2481,8 @@
   "pack": "BigSoundBank : « Metal Barrier: Closure #2 » (#2359)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.622
  },
  {
   "fichier": "combat/metal/metal_tres_lourd_03.wav",
@@ -2302,7 +2499,8 @@
   "pack": "BigSoundBank : « Metal barrier: Closure #3 » (#2360)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.02
  },
  {
   "fichier": "combat/metal/metal_resonant_01.wav",
@@ -2320,7 +2518,8 @@
   "pack": "BigSoundBank : « Aluminum pan bottom 26cm » (#0382)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/metal/metal_resonant_02.wav",
@@ -2338,7 +2537,8 @@
   "pack": "BigSoundBank : « Aluminum frying pan edge 26cm » (#0383)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/metal/metal_resonant_03.wav",
@@ -2356,7 +2556,8 @@
   "pack": "BigSoundBank : « Copper cooker bottom 10cm (Sample) » (#0386)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/metal/metal_leger_01.wav",
@@ -2373,7 +2574,8 @@
   "pack": "Metal Impact Sounds",
   "auteur": "BMacZero (Brian MacIntosh)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_leger_02.wav",
@@ -2384,13 +2586,14 @@
    "leger"
   ],
   "description": "Petit choc métallique clair (clink) : touche légère sur le métal.",
-  "duree_s": 0.192,
+  "duree_s": 0.169,
   "intensite": "faible",
   "source": "https://opengameart.org/content/metal-impact-sounds",
   "pack": "Metal Impact Sounds",
   "auteur": "BMacZero (Brian MacIntosh)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_leger_03.wav",
@@ -2401,13 +2604,14 @@
    "leger"
   ],
   "description": "Petit choc métallique clair (clink) : touche légère sur le métal.",
-  "duree_s": 0.251,
+  "duree_s": 0.237,
   "intensite": "faible",
   "source": "https://opengameart.org/content/metal-impact-sounds",
   "pack": "Metal Impact Sounds",
   "auteur": "BMacZero (Brian MacIntosh)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/metal/metal_impact_01.wav",
@@ -2424,7 +2628,8 @@
   "pack": "Impact",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/metal/metal_cliquetis_01.wav",
@@ -2442,7 +2647,8 @@
   "pack": "Wood and Metal Sound Effects: Volume 2",
   "auteur": "Ogrebane (artisticdude)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/metal/metal_cliquetis_02.wav",
@@ -2460,7 +2666,8 @@
   "pack": "Wood and Metal Sound Effects: Volume 2",
   "auteur": "Ogrebane (artisticdude)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/metal/metal_cliquetis_03.wav",
@@ -2478,7 +2685,8 @@
   "pack": "Wood and Metal Sound Effects: Volume 2",
   "auteur": "Ogrebane (artisticdude)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_grave_01.wav",
@@ -2497,7 +2705,8 @@
   "pack": "Metal clang sounds",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/metal/metal_grave_02.wav",
@@ -2516,7 +2725,8 @@
   "pack": "Metal clang sounds",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/metal/metal_grave_03.wav",
@@ -2535,7 +2745,8 @@
   "pack": "Metal clang sounds",
   "auteur": "bart (Bart Kelsey)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_chute_01.wav",
@@ -2554,7 +2765,8 @@
   "pack": "BigSoundBank : « Falling sheet steel bar #2 » (#1772)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.032
  },
  {
   "fichier": "combat/metal/metal_chute_02.wav",
@@ -2573,7 +2785,8 @@
   "pack": "BigSoundBank : « Falling sheet steel bar #4 » (#1774)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/metal/metal_chute_03.wav",
@@ -2592,7 +2805,8 @@
   "pack": "BigSoundBank : « Fall 2 sheet steel bars #1 » (#1776)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_chute_04.wav",
@@ -2611,7 +2825,8 @@
   "pack": "BigSoundBank : « Fall 2 sheet steel bars #3 » (#1778)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.017
  },
  {
   "fichier": "combat/metal/metal_masse_01.wav",
@@ -2630,7 +2845,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_masse_02.wav",
@@ -2649,7 +2865,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/metal/metal_masse_03.wav",
@@ -2668,7 +2885,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/metal/metal_masse_04.wav",
@@ -2687,7 +2905,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/parades/parade_garde_01.wav",
@@ -2700,13 +2919,14 @@
    "sourd"
   ],
   "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
-  "duree_s": 0.714,
+  "duree_s": 0.601,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/10-impactshield-blocks",
   "pack": "10 Impact/Shield Blocks",
   "auteur": "StarNinjas",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/parades/parade_garde_02.wav",
@@ -2719,13 +2939,14 @@
    "sourd"
   ],
   "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
-  "duree_s": 0.192,
+  "duree_s": 0.153,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/10-impactshield-blocks",
   "pack": "10 Impact/Shield Blocks",
   "auteur": "StarNinjas",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.029
  },
  {
   "fichier": "combat/parades/parade_garde_03.wav",
@@ -2738,13 +2959,14 @@
    "sourd"
   ],
   "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
-  "duree_s": 0.648,
+  "duree_s": 0.644,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/10-impactshield-blocks",
   "pack": "10 Impact/Shield Blocks",
   "auteur": "StarNinjas",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.015
  },
  {
   "fichier": "combat/parades/parade_garde_04.wav",
@@ -2757,13 +2979,14 @@
    "sourd"
   ],
   "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
-  "duree_s": 0.459,
+  "duree_s": 0.439,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/10-impactshield-blocks",
   "pack": "10 Impact/Shield Blocks",
   "auteur": "StarNinjas",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/parades/parade_garde_05.wav",
@@ -2776,13 +2999,14 @@
    "sourd"
   ],
   "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
-  "duree_s": 0.311,
+  "duree_s": 0.303,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/10-impactshield-blocks",
   "pack": "10 Impact/Shield Blocks",
   "auteur": "StarNinjas",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.015
  },
  {
   "fichier": "combat/parades/parade_garde_06.wav",
@@ -2795,13 +3019,14 @@
    "sourd"
   ],
   "description": "Frappe sur un carton épais : blocage mat, garde ou avant-bras qui encaisse.",
-  "duree_s": 0.324,
+  "duree_s": 0.271,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/10-impactshield-blocks",
   "pack": "10 Impact/Shield Blocks",
   "auteur": "StarNinjas",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.016
  },
  {
   "fichier": "combat/parades/choc_batons_01.wav",
@@ -2814,13 +3039,14 @@
    "sec"
   ],
   "description": "Deux manches en bois qui s’entrechoquent : choc sec, comme deux coups qui se rencontrent.",
-  "duree_s": 0.314,
+  "duree_s": 0.307,
   "intensite": "forte",
   "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/parades/choc_batons_02.wav",
@@ -2839,7 +3065,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/parades/choc_batons_03.wav",
@@ -2858,7 +3085,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/parades/choc_batons_04.wav",
@@ -2870,13 +3098,14 @@
    "bois"
   ],
   "description": "Deux hampes de lance en bois qui se heurtent : choc net de deux frappes qui se rencontrent.",
-  "duree_s": 0.465,
+  "duree_s": 0.441,
   "intensite": "forte",
   "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/parades/choc_batons_05.wav",
@@ -2894,7 +3123,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/parades/choc_batons_06.wav",
@@ -2906,13 +3136,14 @@
    "bois"
   ],
   "description": "Deux hampes de lance en bois qui se heurtent : choc net de deux frappes qui se rencontrent.",
-  "duree_s": 0.369,
+  "duree_s": 0.348,
   "intensite": "forte",
   "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/parades/parade_lourde_01.wav",
@@ -2930,7 +3161,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/parades/parade_lourde_02.wav",
@@ -2942,13 +3174,14 @@
    "bois"
   ],
   "description": "Masse qui frappe un manche en bois tenu en garde : blocage lourd et sec.",
-  "duree_s": 0.363,
+  "duree_s": 0.357,
   "intensite": "forte",
   "source": "https://opengameart.org/content/medieval-sound-effects-weapon-impacts",
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/parades/parade_lourde_03.wav",
@@ -2966,7 +3199,8 @@
   "pack": "Medieval sound effects - Weapon impacts",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/parades/parade_sourde_01.wav",
@@ -2984,7 +3218,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/parades/parade_sourde_02.wav",
@@ -3002,7 +3237,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.028
  },
  {
   "fichier": "combat/parades/parade_sourde_03.wav",
@@ -3020,7 +3256,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.006
  },
  {
   "fichier": "combat/parades/parade_sourde_04.wav",
@@ -3038,7 +3275,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/parades/parade_sourde_05.wav",
@@ -3056,7 +3294,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.015
  },
  {
   "fichier": "combat/parades/choc_sec_bois_01.wav",
@@ -3074,7 +3313,8 @@
   "pack": "Impact",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/chutes/chute_corps_carrelage_01.wav",
@@ -3093,7 +3333,8 @@
   "pack": "BigSoundBank : « Body Fall #1 » (#2452)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.198
  },
  {
   "fichier": "combat/chutes/chute_corps_carrelage_02.wav",
@@ -3112,7 +3353,8 @@
   "pack": "BigSoundBank : « Body Fall #2 » (#2453)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.147
  },
  {
   "fichier": "combat/chutes/chute_corps_carrelage_03.wav",
@@ -3131,7 +3373,8 @@
   "pack": "BigSoundBank : « Body fall #3 » (#2454)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.283
  },
  {
   "fichier": "combat/chutes/chute_corps_carrelage_04.wav",
@@ -3150,7 +3393,8 @@
   "pack": "BigSoundBank : « Body fall #4 » (#2455)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.055
  },
  {
   "fichier": "combat/chutes/chute_corps_carrelage_05.wav",
@@ -3169,7 +3413,8 @@
   "pack": "BigSoundBank : « Body fall #5 » (#2456)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.71
  },
  {
   "fichier": "combat/chutes/chute_corps_sol_01.wav",
@@ -3182,13 +3427,14 @@
    "projete"
   ],
   "description": "Corps qui heurte le sol (bruitage de film) : impact lourd et étouffé.",
-  "duree_s": 0.655,
+  "duree_s": 0.646,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.03
  },
  {
   "fichier": "combat/chutes/chute_corps_sol_02.wav",
@@ -3201,13 +3447,14 @@
    "projete"
   ],
   "description": "Corps qui heurte le sol (bruitage de film) : impact lourd et étouffé.",
-  "duree_s": 0.426,
+  "duree_s": 0.422,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/chutes/chute_corps_sol_03.wav",
@@ -3220,13 +3467,14 @@
    "projete"
   ],
   "description": "Corps qui heurte le sol (bruitage de film) : impact lourd et étouffé.",
-  "duree_s": 0.356,
+  "duree_s": 0.339,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.025
  },
  {
   "fichier": "combat/chutes/chute_corps_sol_04.wav",
@@ -3239,13 +3487,14 @@
    "projete"
   ],
   "description": "Corps qui heurte le sol (bruitage de film) : impact lourd et étouffé.",
-  "duree_s": 0.559,
+  "duree_s": 0.551,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.017
  },
  {
   "fichier": "combat/chutes/chute_corps_sol_05.wav",
@@ -3258,13 +3507,14 @@
    "projete"
   ],
   "description": "Corps qui heurte le sol (bruitage de film) : impact lourd et étouffé.",
-  "duree_s": 0.328,
+  "duree_s": 0.318,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.018
  },
  {
   "fichier": "combat/chutes/chute_corps_sourde_01.wav",
@@ -3276,13 +3526,14 @@
    "sol"
   ],
   "description": "Gros livre enveloppé dans une serviette jeté au sol : chute de corps sourde.",
-  "duree_s": 0.655,
+  "duree_s": 0.646,
   "intensite": "forte",
   "source": "https://opengameart.org/content/body-hitting-ground",
   "pack": "Body Hitting Ground",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.03
  },
  {
   "fichier": "combat/chutes/chute_corps_sourde_02.wav",
@@ -3294,13 +3545,14 @@
    "sol"
   ],
   "description": "Gros livre enveloppé dans une serviette jeté au sol : chute de corps sourde.",
-  "duree_s": 0.444,
+  "duree_s": 0.439,
   "intensite": "forte",
   "source": "https://opengameart.org/content/body-hitting-ground",
   "pack": "Body Hitting Ground",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/chutes/chute_corps_sourde_03.wav",
@@ -3312,13 +3564,14 @@
    "sol"
   ],
   "description": "Gros livre enveloppé dans une serviette jeté au sol : chute de corps sourde.",
-  "duree_s": 0.523,
+  "duree_s": 0.514,
   "intensite": "forte",
   "source": "https://opengameart.org/content/body-hitting-ground",
   "pack": "Body Hitting Ground",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.017
  },
  {
   "fichier": "combat/chutes/chute_corps_sourde_04.wav",
@@ -3330,13 +3583,14 @@
    "sol"
   ],
   "description": "Gros livre enveloppé dans une serviette jeté au sol : chute de corps sourde.",
-  "duree_s": 0.299,
+  "duree_s": 0.289,
   "intensite": "forte",
   "source": "https://opengameart.org/content/body-hitting-ground",
   "pack": "Body Hitting Ground",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.018
  },
  {
   "fichier": "combat/chutes/impact_sol_lourd_01.wav",
@@ -3347,7 +3601,8 @@
    "corps",
    "projete",
    "mur",
-   "lourd"
+   "lourd",
+   "reception_lourde"
   ],
   "description": "Serviette mouillée projetée sur un sol en pierre : gros « flop » de corps qui s’écrase (sol ou mur).",
   "duree_s": 0.458,
@@ -3356,7 +3611,8 @@
   "pack": "12 wet towel hitting/falling/punching floor sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/chutes/impact_sol_lourd_02.wav",
@@ -3367,7 +3623,8 @@
    "corps",
    "projete",
    "mur",
-   "lourd"
+   "lourd",
+   "reception_lourde"
   ],
   "description": "Serviette mouillée projetée sur un sol en pierre : gros « flop » de corps qui s’écrase (sol ou mur).",
   "duree_s": 0.485,
@@ -3376,7 +3633,8 @@
   "pack": "12 wet towel hitting/falling/punching floor sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/chutes/impact_sol_lourd_03.wav",
@@ -3387,7 +3645,8 @@
    "corps",
    "projete",
    "mur",
-   "lourd"
+   "lourd",
+   "reception_lourde"
   ],
   "description": "Serviette mouillée projetée sur un sol en pierre : gros « flop » de corps qui s’écrase (sol ou mur).",
   "duree_s": 0.448,
@@ -3396,7 +3655,8 @@
   "pack": "12 wet towel hitting/falling/punching floor sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.032
  },
  {
   "fichier": "combat/chutes/impact_sol_lourd_04.wav",
@@ -3407,7 +3667,8 @@
    "corps",
    "projete",
    "mur",
-   "lourd"
+   "lourd",
+   "reception_lourde"
   ],
   "description": "Serviette mouillée projetée sur un sol en pierre : gros « flop » de corps qui s’écrase (sol ou mur).",
   "duree_s": 0.355,
@@ -3416,7 +3677,8 @@
   "pack": "12 wet towel hitting/falling/punching floor sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/chutes/impact_sol_lourd_05.wav",
@@ -3427,7 +3689,8 @@
    "corps",
    "projete",
    "mur",
-   "lourd"
+   "lourd",
+   "reception_lourde"
   ],
   "description": "Serviette mouillée projetée sur un sol en pierre : gros « flop » de corps qui s’écrase (sol ou mur).",
   "duree_s": 0.549,
@@ -3436,7 +3699,8 @@
   "pack": "12 wet towel hitting/falling/punching floor sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/chutes/impact_sol_lourd_06.wav",
@@ -3447,7 +3711,8 @@
    "corps",
    "projete",
    "mur",
-   "lourd"
+   "lourd",
+   "reception_lourde"
   ],
   "description": "Serviette mouillée projetée sur un sol en pierre : gros « flop » de corps qui s’écrase (sol ou mur).",
   "duree_s": 0.503,
@@ -3456,7 +3721,8 @@
   "pack": "12 wet towel hitting/falling/punching floor sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.029
  },
  {
   "fichier": "combat/chutes/impact_sol_lourd_07.wav",
@@ -3467,7 +3733,8 @@
    "corps",
    "projete",
    "mur",
-   "lourd"
+   "lourd",
+   "reception_lourde"
   ],
   "description": "Serviette mouillée projetée sur un sol en pierre : gros « flop » de corps qui s’écrase (sol ou mur).",
   "duree_s": 0.655,
@@ -3476,7 +3743,8 @@
   "pack": "12 wet towel hitting/falling/punching floor sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/chutes/impact_sol_lourd_08.wav",
@@ -3487,16 +3755,122 @@
    "corps",
    "projete",
    "mur",
-   "lourd"
+   "lourd",
+   "reception_lourde"
   ],
   "description": "Serviette mouillée projetée sur un sol en pierre : gros « flop » de corps qui s’écrase (sol ou mur).",
-  "duree_s": 0.681,
+  "duree_s": 0.541,
   "intensite": "forte",
   "source": "https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds",
   "pack": "12 wet towel hitting/falling/punching floor sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.04
+ },
+ {
+  "fichier": "combat/chutes/impact_mur_01.wav",
+  "categorie": "combat/chutes",
+  "tags": [
+   "projete",
+   "mur",
+   "impact",
+   "bois",
+   "lourd",
+   "porte"
+  ],
+  "description": "Panneau de bois claqué violemment : gros choc sourd contre une paroi — perso projeté contre un mur / une porte.",
+  "duree_s": 0.232,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.013
+ },
+ {
+  "fichier": "combat/chutes/impact_mur_02.wav",
+  "categorie": "combat/chutes",
+  "tags": [
+   "projete",
+   "mur",
+   "impact",
+   "bois",
+   "lourd",
+   "porte"
+  ],
+  "description": "Panneau de bois claqué violemment : gros choc sourd contre une paroi — perso projeté contre un mur / une porte.",
+  "duree_s": 0.417,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.006
+ },
+ {
+  "fichier": "combat/chutes/impact_mur_03.wav",
+  "categorie": "combat/chutes",
+  "tags": [
+   "projete",
+   "mur",
+   "impact",
+   "bois",
+   "lourd",
+   "porte"
+  ],
+  "description": "Panneau de bois claqué violemment : gros choc sourd contre une paroi — perso projeté contre un mur / une porte.",
+  "duree_s": 0.363,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.106
+ },
+ {
+  "fichier": "combat/chutes/impact_mur_04.wav",
+  "categorie": "combat/chutes",
+  "tags": [
+   "projete",
+   "mur",
+   "impact",
+   "bois",
+   "lourd",
+   "porte"
+  ],
+  "description": "Panneau de bois claqué violemment : gros choc sourd contre une paroi — perso projeté contre un mur / une porte.",
+  "duree_s": 0.288,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.032
+ },
+ {
+  "fichier": "combat/chutes/impact_mur_metal_01.wav",
+  "categorie": "combat/chutes",
+  "tags": [
+   "projete",
+   "mur",
+   "metal",
+   "impact",
+   "lourd"
+  ],
+  "description": "Paroi métallique claquée : choc lourd avec vibration de tôle — perso projeté contre une paroi en métal (base, robot).",
+  "duree_s": 0.406,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.03
  },
  {
   "fichier": "combat/chutes/chute_sac_01.wav",
@@ -3509,13 +3883,14 @@
    "affale"
   ],
   "description": "Sac en toile jeté par terre : chute molle et mate (corps qui s’affale).",
-  "duree_s": 0.326,
+  "duree_s": 0.321,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/canvas-bag-on-floor-s0576.html",
   "pack": "BigSoundBank : « Canvas bag on floor » (#0576)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.042
  },
  {
   "fichier": "combat/chutes/chute_sac_02.wav",
@@ -3534,7 +3909,8 @@
   "pack": "BigSoundBank : « Canvas bag on floor » (#0576)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.025
  },
  {
   "fichier": "combat/chutes/chute_sac_03.wav",
@@ -3553,7 +3929,8 @@
   "pack": "BigSoundBank : « Canvas bag on floor » (#0576)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.019
  },
  {
   "fichier": "combat/chutes/chute_sac_04.wav",
@@ -3572,7 +3949,8 @@
   "pack": "BigSoundBank : « Canvas bag on floor » (#0576)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.012
  },
  {
   "fichier": "combat/chutes/chute_legere_01.wav",
@@ -3589,7 +3967,8 @@
   "pack": "Bone, Fall, Ledge Climbing, Impact (Yo Frankie!)",
   "auteur": "Yo Frankie! (Blender Foundation), publié par Lamoot",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.022
  },
  {
   "fichier": "combat/chutes/glissade_pierre_01.wav",
@@ -3602,13 +3981,14 @@
    "trainer"
   ],
   "description": "Objet traîné sur un parpaing : frottement râpeux sur la pierre, glissade / dérapage sur sol dur.",
-  "duree_s": 1.2,
+  "duree_s": 1.405,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/scrapes",
   "pack": "Scrapes",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.679
  },
  {
   "fichier": "combat/chutes/glissade_pierre_02.wav",
@@ -3621,13 +4001,14 @@
    "trainer"
   ],
   "description": "Objet traîné sur un parpaing : frottement râpeux sur la pierre, glissade / dérapage sur sol dur.",
-  "duree_s": 1.21,
+  "duree_s": 1.4,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/scrapes",
   "pack": "Scrapes",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.46
  },
  {
   "fichier": "combat/chutes/glissade_pierre_03.wav",
@@ -3640,13 +4021,14 @@
    "trainer"
   ],
   "description": "Objet traîné sur un parpaing : frottement râpeux sur la pierre, glissade / dérapage sur sol dur.",
-  "duree_s": 1.356,
+  "duree_s": 1.574,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/scrapes",
   "pack": "Scrapes",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.517
  },
  {
   "fichier": "combat/chutes/glissade_pierre_04.wav",
@@ -3659,13 +4041,14 @@
    "trainer"
   ],
   "description": "Objet traîné sur un parpaing : frottement râpeux sur la pierre, glissade / dérapage sur sol dur.",
-  "duree_s": 1.213,
+  "duree_s": 1.33,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/scrapes",
   "pack": "Scrapes",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.019
  },
  {
   "fichier": "combat/chutes/glissade_pierre_05.wav",
@@ -3678,13 +4061,14 @@
    "trainer"
   ],
   "description": "Objet traîné sur un parpaing : frottement râpeux sur la pierre, glissade / dérapage sur sol dur.",
-  "duree_s": 1.358,
+  "duree_s": 1.491,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/scrapes",
   "pack": "Scrapes",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.021
  },
  {
   "fichier": "combat/chutes/glissade_pierre_06.wav",
@@ -3697,13 +4081,14 @@
    "trainer"
   ],
   "description": "Objet traîné sur un parpaing : frottement râpeux sur la pierre, glissade / dérapage sur sol dur.",
-  "duree_s": 1.193,
+  "duree_s": 1.3,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/scrapes",
   "pack": "Scrapes",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.03
  },
  {
   "fichier": "combat/chutes/glissade_pierre_07.wav",
@@ -3716,13 +4101,14 @@
    "trainer"
   ],
   "description": "Objet traîné sur un parpaing : frottement râpeux sur la pierre, glissade / dérapage sur sol dur.",
-  "duree_s": 0.89,
+  "duree_s": 1.026,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/scrapes",
   "pack": "Scrapes",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.049
  },
  {
   "fichier": "combat/chutes/glissade_pierre_08.wav",
@@ -3735,13 +4121,14 @@
    "trainer"
   ],
   "description": "Objet traîné sur un parpaing : frottement râpeux sur la pierre, glissade / dérapage sur sol dur.",
-  "duree_s": 1.047,
+  "duree_s": 1.212,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/scrapes",
   "pack": "Scrapes",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.114
  },
  {
   "fichier": "combat/chutes/glissade_terre_01.wav",
@@ -3759,7 +4146,8 @@
   "pack": "BigSoundBank : « Dig With a Shovel » (#1305)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.056
  },
  {
   "fichier": "combat/chutes/glissade_terre_02.wav",
@@ -3777,7 +4165,8 @@
   "pack": "BigSoundBank : « Dig With a Shovel » (#1305)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.103
  },
  {
   "fichier": "combat/chutes/glissade_terre_03.wav",
@@ -3795,7 +4184,8 @@
   "pack": "BigSoundBank : « Dig With a Shovel » (#1305)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.099
  },
  {
   "fichier": "combat/chutes/glissade_terre_04.wav",
@@ -3813,7 +4203,8 @@
   "pack": "BigSoundBank : « Dig With a Shovel » (#1305)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.086
  },
  {
   "fichier": "combat/chutes/glissade_terre_05.wav",
@@ -3831,7 +4222,8 @@
   "pack": "BigSoundBank : « Dig With a Shovel » (#1305)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.105
  },
  {
   "fichier": "combat/chutes/glissade_terre_06.wav",
@@ -3849,7 +4241,8 @@
   "pack": "BigSoundBank : « Dig With a Shovel » (#1305)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.086
  },
  {
   "fichier": "combat/chutes/glissade_terre_07.wav",
@@ -3867,7 +4260,8 @@
   "pack": "BigSoundBank : « Dig With a Shovel » (#1305)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.081
  },
  {
   "fichier": "combat/chutes/glissade_legere_01.wav",
@@ -3884,7 +4278,8 @@
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.108
  },
  {
   "fichier": "combat/chutes/glissade_legere_02.wav",
@@ -3901,7 +4296,8 @@
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.224
  },
  {
   "fichier": "combat/pas/atterrissage_beton_01.wav",
@@ -3919,7 +4315,8 @@
   "pack": "BigSoundBank : « Jumping on concrete #1 » (#1835)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/pas/atterrissage_beton_02.wav",
@@ -3931,13 +4328,14 @@
    "beton"
   ],
   "description": "Réception d’un saut pieds joints sur béton (enregistrement réel).",
-  "duree_s": 0.476,
+  "duree_s": 0.437,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/jumping-on-concrete-2-s1836.html",
   "pack": "BigSoundBank : « Jumping on Concrete #2 » (#1836)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/pas/atterrissage_terre_01.wav",
@@ -3955,7 +4353,8 @@
   "pack": "BigSoundBank : « Jumping on dirt road #1 » (#1837)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.006
  },
  {
   "fichier": "combat/pas/atterrissage_terre_02.wav",
@@ -3973,7 +4372,8 @@
   "pack": "BigSoundBank : « Jumping on dirt road #2 » (#1838)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.012
  },
  {
   "fichier": "combat/pas/atterrissage_herbe_01.wav",
@@ -3991,7 +4391,8 @@
   "pack": "BigSoundBank : « Jumping on Grass #1 » (#1839)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.02
  },
  {
   "fichier": "combat/pas/atterrissage_herbe_02.wav",
@@ -4003,13 +4404,14 @@
    "herbe"
   ],
   "description": "Réception d’un saut pieds joints sur herbe (enregistrement réel).",
-  "duree_s": 0.323,
+  "duree_s": 0.32,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/jumping-on-grass-2-s1840.html",
   "pack": "BigSoundBank : « Jumping on grass #2 » (#1840)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.015
  },
  {
   "fichier": "combat/pas/atterrissage_bois_01.wav",
@@ -4027,7 +4429,8 @@
   "pack": "BigSoundBank : « Jumping on wooden pontoon #1 » (#1841)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/pas/atterrissage_bois_02.wav",
@@ -4045,7 +4448,8 @@
   "pack": "BigSoundBank : « Jumping on wooden pontoon #2 » (#1842)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/pas/saut_complet_beton_01.wav",
@@ -4063,7 +4467,8 @@
   "pack": "BigSoundBank : « Jumping on concrete #1 » (#1835)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.418
  },
  {
   "fichier": "combat/pas/saut_complet_terre_01.wav",
@@ -4081,7 +4486,8 @@
   "pack": "BigSoundBank : « Jumping on dirt road #2 » (#1838)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.409
  },
  {
   "fichier": "combat/pas/saut_complet_herbe_01.wav",
@@ -4099,7 +4505,8 @@
   "pack": "BigSoundBank : « Jumping on grass #2 » (#1840)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.447
  },
  {
   "fichier": "combat/pas/reception_lourde_01.wav",
@@ -4110,13 +4517,14 @@
    "lourd"
   ],
   "description": "Réception d’un saut, appuyée (corps + pieds).",
-  "duree_s": 0.291,
+  "duree_s": 0.23,
   "intensite": "forte",
   "source": "https://opengameart.org/content/jump-landing-sound",
   "pack": "Jump Landing Sound",
   "auteur": "MentalSanityOff (freesound #148796), publié par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.016
  },
  {
   "fichier": "combat/pas/reception_tres_lourde_01.wav",
@@ -4129,13 +4537,14 @@
    "sourd"
   ],
   "description": "Porte en bois qui tombe à plat sur un sol de terre : gros « boum » sourd, réception très lourde / atterrissage en force.",
-  "duree_s": 1.854,
+  "duree_s": 1.829,
   "intensite": "forte",
   "source": "https://opengameart.org/content/thud-underfoot",
   "pack": "Thud Underfoot",
   "auteur": "spookymodem",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.026
  },
  {
   "fichier": "combat/pas/pas_herbe_01.wav",
@@ -4147,13 +4556,14 @@
    "marche"
   ],
   "description": "Pas sur sable / herbe (un seul pas).",
-  "duree_s": 0.283,
+  "duree_s": 0.28,
   "intensite": "faible",
   "source": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/pas/pas_herbe_02.wav",
@@ -4171,7 +4581,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.056
  },
  {
   "fichier": "combat/pas/pas_herbe_03.wav",
@@ -4189,7 +4600,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/pas/pas_herbe_04.wav",
@@ -4201,31 +4613,14 @@
    "marche"
   ],
   "description": "Pas sur sable / herbe (un seul pas).",
-  "duree_s": 0.2,
+  "duree_s": 0.19,
   "intensite": "faible",
   "source": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "combat/pas/pas_herbe_05.wav",
-  "categorie": "combat/pas",
-  "tags": [
-   "pas",
-   "herbe",
-   "sable",
-   "marche"
-  ],
-  "description": "Pas sur sable / herbe (un seul pas).",
-  "duree_s": 0.295,
-  "intensite": "faible",
-  "source": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
-  "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
-  "auteur": "Fantozzi (freesound), découpé par qubodup",
-  "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.032
  },
  {
   "fichier": "combat/pas/pas_pierre_01.wav",
@@ -4243,7 +4638,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/pas/pas_pierre_02.wav",
@@ -4261,7 +4657,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.004
  },
  {
   "fichier": "combat/pas/pas_pierre_03.wav",
@@ -4279,7 +4676,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/pas/pas_pierre_04.wav",
@@ -4297,7 +4695,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/pas/pas_pierre_05.wav",
@@ -4315,7 +4714,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.077
  },
  {
   "fichier": "combat/pas/pas_pierre_06.wav",
@@ -4333,7 +4733,8 @@
   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
   "auteur": "Fantozzi (freesound), découpé par qubodup",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/pas/pas_dur_01.wav",
@@ -4344,13 +4745,14 @@
    "chaussure"
   ],
   "description": "Pas appuyé de chaussure sur sol dur.",
-  "duree_s": 0.457,
+  "duree_s": 0.444,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.064
  },
  {
   "fichier": "combat/pas/pas_dur_02.wav",
@@ -4361,13 +4763,14 @@
    "chaussure"
   ],
   "description": "Pas appuyé de chaussure sur sol dur.",
-  "duree_s": 0.42,
+  "duree_s": 0.355,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/pas_dur_03.wav",
@@ -4378,13 +4781,14 @@
    "chaussure"
   ],
   "description": "Pas appuyé de chaussure sur sol dur.",
-  "duree_s": 0.493,
+  "duree_s": 0.438,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/pas_dur_04.wav",
@@ -4395,13 +4799,14 @@
    "chaussure"
   ],
   "description": "Pas appuyé de chaussure sur sol dur.",
-  "duree_s": 0.451,
+  "duree_s": 0.427,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.082
  },
  {
   "fichier": "combat/pas/pas_baskets_01.wav",
@@ -4412,13 +4817,14 @@
    "sol_dur"
   ],
   "description": "Pas en baskets sur sol dur.",
-  "duree_s": 0.354,
+  "duree_s": 0.278,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/pas_baskets_02.wav",
@@ -4429,33 +4835,17 @@
    "sol_dur"
   ],
   "description": "Pas en baskets sur sol dur.",
-  "duree_s": 0.324,
+  "duree_s": 0.26,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/pas_baskets_03.wav",
-  "categorie": "combat/pas",
-  "tags": [
-   "pas",
-   "baskets",
-   "sol_dur"
-  ],
-  "description": "Pas en baskets sur sol dur.",
-  "duree_s": 0.317,
-  "intensite": "faible",
-  "source": "https://opengameart.org/content/sound-effects-pack",
-  "pack": "Sound Effects Pack",
-  "auteur": "OwlishMedia",
-  "licence": "CC0",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "combat/pas/pas_baskets_04.wav",
   "categorie": "combat/pas",
   "tags": [
    "pas",
@@ -4469,7 +4859,26 @@
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
+ },
+ {
+  "fichier": "combat/pas/pas_baskets_04.wav",
+  "categorie": "combat/pas",
+  "tags": [
+   "pas",
+   "baskets",
+   "sol_dur"
+  ],
+  "description": "Pas en baskets sur sol dur.",
+  "duree_s": 0.247,
+  "intensite": "faible",
+  "source": "https://opengameart.org/content/sound-effects-pack",
+  "pack": "Sound Effects Pack",
+  "auteur": "OwlishMedia",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/course_01.wav",
@@ -4486,7 +4895,8 @@
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.061
  },
  {
   "fichier": "combat/pas/course_02.wav",
@@ -4497,13 +4907,14 @@
    "rapide"
   ],
   "description": "Foulée de course en chaussures (un pas).",
-  "duree_s": 0.307,
+  "duree_s": 0.264,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/course_03.wav",
@@ -4514,13 +4925,14 @@
    "rapide"
   ],
   "description": "Foulée de course en chaussures (un pas).",
-  "duree_s": 0.693,
+  "duree_s": 0.634,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/course_04.wav",
@@ -4531,13 +4943,14 @@
    "rapide"
   ],
   "description": "Foulée de course en chaussures (un pas).",
-  "duree_s": 0.464,
+  "duree_s": 0.421,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/pas/course_05.wav",
@@ -4548,13 +4961,14 @@
    "rapide"
   ],
   "description": "Foulée de course en chaussures (un pas).",
-  "duree_s": 0.303,
+  "duree_s": 0.287,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.082
  },
  {
   "fichier": "combat/pas/course_06.wav",
@@ -4565,13 +4979,14 @@
    "rapide"
   ],
   "description": "Foulée de course en chaussures (un pas).",
-  "duree_s": 0.311,
+  "duree_s": 0.224,
   "intensite": "faible",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/pas/course_beton_01.wav",
@@ -4583,13 +4998,14 @@
    "rapide"
   ],
   "description": "Foulée de course en baskets sur béton (un pas).",
-  "duree_s": 0.349,
+  "duree_s": 0.342,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.037
  },
  {
   "fichier": "combat/pas/course_beton_02.wav",
@@ -4601,13 +5017,14 @@
    "rapide"
   ],
   "description": "Foulée de course en baskets sur béton (un pas).",
-  "duree_s": 0.231,
+  "duree_s": 0.206,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.034
  },
  {
   "fichier": "combat/pas/course_beton_03.wav",
@@ -4619,13 +5036,14 @@
    "rapide"
   ],
   "description": "Foulée de course en baskets sur béton (un pas).",
-  "duree_s": 0.243,
+  "duree_s": 0.216,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.042
  },
  {
   "fichier": "combat/pas/course_beton_04.wav",
@@ -4637,13 +5055,14 @@
    "rapide"
   ],
   "description": "Foulée de course en baskets sur béton (un pas).",
-  "duree_s": 0.231,
+  "duree_s": 0.206,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.038
  },
  {
   "fichier": "combat/pas/course_beton_05.wav",
@@ -4661,7 +5080,8 @@
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.031
  },
  {
   "fichier": "combat/pas/course_beton_06.wav",
@@ -4679,7 +5099,8 @@
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.037
  },
  {
   "fichier": "combat/pas/course_beton_07.wav",
@@ -4691,13 +5112,14 @@
    "rapide"
   ],
   "description": "Foulée de course en baskets sur béton (un pas).",
-  "duree_s": 0.341,
+  "duree_s": 0.316,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
   "pack": "BigSoundBank : « Footsteps, Shoe on Concrete » (#0514)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.031
  },
  {
   "fichier": "combat/pas/pas_herbe_rapide_01.wav",
@@ -4714,7 +5136,8 @@
   "pack": "BigSoundBank : « Steps in the grass, quick » (#1254)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.068
  },
  {
   "fichier": "combat/pas/pas_herbe_rapide_02.wav",
@@ -4731,7 +5154,8 @@
   "pack": "BigSoundBank : « Steps in the grass, quick » (#1254)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.182
  },
  {
   "fichier": "combat/pas/pas_herbe_rapide_03.wav",
@@ -4742,13 +5166,14 @@
    "rapide"
   ],
   "description": "Pas rapide dans l’herbe (un pas).",
-  "duree_s": 0.4,
+  "duree_s": 0.38,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html",
   "pack": "BigSoundBank : « Steps in the grass, quick » (#1254)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.079
  },
  {
   "fichier": "combat/pas/pas_herbe_rapide_04.wav",
@@ -4765,44 +5190,11 @@
   "pack": "BigSoundBank : « Steps in the grass, quick » (#1254)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/pas/pas_gravier_01.wav",
-  "categorie": "combat/pas",
-  "tags": [
-   "pas",
-   "gravier",
-   "terre"
-  ],
-  "description": "Pas sur du gravier (crissement).",
-  "duree_s": 0.737,
-  "intensite": "faible",
-  "source": "https://bigsoundbank.com/steps-on-gravels-s0510.html",
-  "pack": "BigSoundBank : « Footsteps on gravels #1 » (#0510)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "combat/pas/pas_gravier_02.wav",
-  "categorie": "combat/pas",
-  "tags": [
-   "pas",
-   "gravier",
-   "terre"
-  ],
-  "description": "Pas sur du gravier (crissement).",
-  "duree_s": 0.658,
-  "intensite": "faible",
-  "source": "https://bigsoundbank.com/steps-on-gravels-s0510.html",
-  "pack": "BigSoundBank : « Footsteps on gravels #1 » (#0510)",
-  "auteur": "Joseph Sardin",
-  "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
- },
- {
-  "fichier": "combat/pas/pas_gravier_03.wav",
   "categorie": "combat/pas",
   "tags": [
    "pas",
@@ -4816,7 +5208,44 @@
   "pack": "BigSoundBank : « Footsteps on gravels #1 » (#0510)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.154
+ },
+ {
+  "fichier": "combat/pas/pas_gravier_02.wav",
+  "categorie": "combat/pas",
+  "tags": [
+   "pas",
+   "gravier",
+   "terre"
+  ],
+  "description": "Pas sur du gravier (crissement).",
+  "duree_s": 0.552,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/steps-on-gravels-s0510.html",
+  "pack": "BigSoundBank : « Footsteps on gravels #1 » (#0510)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "impact_s": 0.04
+ },
+ {
+  "fichier": "combat/pas/pas_gravier_03.wav",
+  "categorie": "combat/pas",
+  "tags": [
+   "pas",
+   "gravier",
+   "terre"
+  ],
+  "description": "Pas sur du gravier (crissement).",
+  "duree_s": 0.723,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/steps-on-gravels-s0510.html",
+  "pack": "BigSoundBank : « Footsteps on gravels #1 » (#0510)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "impact_s": 0.296
  },
  {
   "fichier": "combat/pas/pas_gravier_04.wav",
@@ -4826,13 +5255,14 @@
    "gravier"
   ],
   "description": "Pas sur du gravier.",
-  "duree_s": 0.625,
+  "duree_s": 0.62,
   "intensite": "faible",
   "source": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
   "pack": "Different steps on wood, stone, leaves, gravel and mud",
   "auteur": "TinyWorlds",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.077
  },
  {
   "fichier": "combat/pas/pas_escalier_pierre_01.wav",
@@ -4843,13 +5273,14 @@
    "escalier"
   ],
   "description": "Pas de chaussure sur une marche en pierre (un pas).",
-  "duree_s": 0.445,
+  "duree_s": 0.316,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/step-shoe-on-stone-staircase-s0606.html",
   "pack": "BigSoundBank : « Step, Shoe on Stone Staircase » (#0606)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/pas/pas_escalier_pierre_02.wav",
@@ -4860,13 +5291,14 @@
    "escalier"
   ],
   "description": "Pas de chaussure sur une marche en pierre (un pas).",
-  "duree_s": 0.318,
+  "duree_s": 0.291,
   "intensite": "faible",
   "source": "https://bigsoundbank.com/step-shoe-on-stone-staircase-s0606.html",
   "pack": "BigSoundBank : « Step, Shoe on Stone Staircase » (#0606)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.084
  },
  {
   "fichier": "combat/pas/pas_escalier_pierre_03.wav",
@@ -4883,7 +5315,8 @@
   "pack": "BigSoundBank : « Step, Shoe on Stone Staircase » (#0606)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.005
  },
  {
   "fichier": "combat/pas/pas_escalier_pierre_04.wav",
@@ -4900,7 +5333,8 @@
   "pack": "BigSoundBank : « Step, Shoe on Stone Staircase » (#0606)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/pas/pas_pierre_07.wav",
@@ -4916,7 +5350,8 @@
   "pack": "Different steps on wood, stone, leaves, gravel and mud",
   "auteur": "TinyWorlds",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/pas/pas_boue_01.wav",
@@ -4933,7 +5368,8 @@
   "pack": "Different steps on wood, stone, leaves, gravel and mud",
   "auteur": "TinyWorlds",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.02
  },
  {
   "fichier": "combat/pas/pieds_traines_01.wav",
@@ -4951,7 +5387,8 @@
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.16
  },
  {
   "fichier": "combat/pas/pieds_traines_02.wav",
@@ -4969,7 +5406,8 @@
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.081
  },
  {
   "fichier": "combat/pas/pieds_traines_03.wav",
@@ -4987,7 +5425,8 @@
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.088
  },
  {
   "fichier": "combat/pas/pieds_traines_04.wav",
@@ -5005,7 +5444,8 @@
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.122
  },
  {
   "fichier": "combat/sol/debris_pierres_01.wav",
@@ -5023,7 +5463,8 @@
   "pack": "BigSoundBank : « Fall of Stone » (#1022)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/sol/debris_pierres_02.wav",
@@ -5041,7 +5482,8 @@
   "pack": "BigSoundBank : « Fall of Stone » (#1022)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/sol/debris_pierres_03.wav",
@@ -5059,7 +5501,8 @@
   "pack": "BigSoundBank : « Fall of Stone » (#1022)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/sol/debris_pierres_04.wav",
@@ -5077,7 +5520,8 @@
   "pack": "BigSoundBank : « Fall of Stone » (#1022)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/sol/debris_pierres_05.wav",
@@ -5095,7 +5539,8 @@
   "pack": "BigSoundBank : « Fall of Stone » (#1022)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.015
  },
  {
   "fichier": "combat/sol/debris_pierres_06.wav",
@@ -5113,7 +5558,8 @@
   "pack": "BigSoundBank : « Fall of Stone » (#1022)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/sol/debris_pierres_07.wav",
@@ -5131,7 +5577,8 @@
   "pack": "BigSoundBank : « Fall of Stone » (#1022)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/sol/debris_pierres_08.wav",
@@ -5149,7 +5596,8 @@
   "pack": "BigSoundBank : « Fall of Stone » (#1022)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.021
  },
  {
   "fichier": "combat/sol/debris_pierres_09.wav",
@@ -5167,7 +5615,8 @@
   "pack": "BigSoundBank : « Fall of Stone » (#1022)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.027
  },
  {
   "fichier": "combat/sol/debris_pierres_10.wav",
@@ -5185,7 +5634,8 @@
   "pack": "BigSoundBank : « Fall of Stone » (#1022)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.031
  },
  {
   "fichier": "combat/sol/eboulement_01.wav",
@@ -5203,7 +5653,8 @@
   "pack": "Falling Rock",
   "auteur": "spookymodem",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.124
  },
  {
   "fichier": "combat/sol/eboulement_02.wav",
@@ -5215,14 +5666,135 @@
    "effondrement"
   ],
   "description": "Grondement d’éboulement (lentilles versées dans une marmite, enregistrement ralenti et égalisé) : sol qui s’effondre.",
-  "duree_s": 3.595,
+  "duree_s": 3.969,
   "intensite": "forte",
   "source": "https://opengameart.org/content/cave-in",
   "pack": "Cave In",
   "auteur": "StarNinjas",
   "licence": "CC0",
   "enregistrement_reel": true,
+  "impact_s": 0.183,
   "note": "enregistrement réel retravaillé (ralenti + égalisation) par l’auteur"
+ },
+ {
+  "fichier": "combat/sol/craquement_sec_01.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "craquement",
+   "fissure",
+   "sol",
+   "sec",
+   "bois"
+  ],
+  "description": "Bois qui craque d’un coup : craquement sec et court — le sol qui commence à se fendre sous l’impact.",
+  "duree_s": 0.163,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.009
+ },
+ {
+  "fichier": "combat/sol/craquement_sec_02.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "craquement",
+   "fissure",
+   "sol",
+   "sec",
+   "bois"
+  ],
+  "description": "Bois qui craque d’un coup : craquement sec et court — le sol qui commence à se fendre sous l’impact.",
+  "duree_s": 0.215,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.023
+ },
+ {
+  "fichier": "combat/sol/craquement_sec_03.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "craquement",
+   "fissure",
+   "sol",
+   "sec",
+   "bois"
+  ],
+  "description": "Bois qui craque d’un coup : craquement sec et court — le sol qui commence à se fendre sous l’impact.",
+  "duree_s": 0.205,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.012
+ },
+ {
+  "fichier": "combat/sol/craquement_sec_04.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "craquement",
+   "fissure",
+   "sol",
+   "sec",
+   "bois"
+  ],
+  "description": "Bois qui craque d’un coup : craquement sec et court — le sol qui commence à se fendre sous l’impact.",
+  "duree_s": 0.218,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.008
+ },
+ {
+  "fichier": "combat/sol/fracas_bois_01.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "cassure",
+   "debris",
+   "bois",
+   "fracas",
+   "decor"
+  ],
+  "description": "Bois qui se brise avec éclats : fracas + petits débris (plancher, caisse ou décor qui cède).",
+  "duree_s": 0.442,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.014
+ },
+ {
+  "fichier": "combat/sol/fracas_bois_02.wav",
+  "categorie": "combat/sol",
+  "tags": [
+   "cassure",
+   "debris",
+   "bois",
+   "fracas",
+   "decor"
+  ],
+  "description": "Bois qui se brise avec éclats : fracas + petits débris (plancher, caisse ou décor qui cède).",
+  "duree_s": 0.451,
+  "intensite": "forte",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true,
+  "impact_s": 0.002
  },
  {
   "fichier": "combat/sol/impact_pierre_01.wav",
@@ -5240,7 +5812,8 @@
   "pack": "Mining Pick",
   "auteur": "spookymodem",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/sol/impact_pierre_02.wav",
@@ -5258,7 +5831,8 @@
   "pack": "Mining Pick",
   "auteur": "spookymodem",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/sol/impact_pierre_03.wav",
@@ -5276,7 +5850,8 @@
   "pack": "Mining Pick",
   "auteur": "spookymodem",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/sol/impact_pierre_04.wav",
@@ -5294,7 +5869,8 @@
   "pack": "Mining Pick",
   "auteur": "spookymodem",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/sol/impact_pierre_05.wav",
@@ -5310,7 +5886,8 @@
   "pack": "Impact",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/sol/debris_rocher_01.wav",
@@ -5328,7 +5905,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/sol/debris_rocher_02.wav",
@@ -5346,7 +5924,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.016
  },
  {
   "fichier": "combat/sol/debris_rocher_03.wav",
@@ -5364,7 +5943,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.016
  },
  {
   "fichier": "combat/sol/debris_rocher_04.wav",
@@ -5382,7 +5962,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.214
  },
  {
   "fichier": "combat/sol/debris_rocher_05.wav",
@@ -5400,7 +5981,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.253
  },
  {
   "fichier": "combat/sol/debris_rocher_06.wav",
@@ -5418,7 +6000,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/sol/debris_rocher_07.wav",
@@ -5436,7 +6019,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.052
  },
  {
   "fichier": "combat/sol/debris_rocher_08.wav",
@@ -5454,7 +6038,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/sol/debris_rocher_09.wav",
@@ -5472,7 +6057,8 @@
   "pack": "75 CC0 breaking / falling / hit sfx",
   "auteur": "rubberduck",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.016
  },
  {
   "fichier": "combat/sol/sol_craque_01.wav",
@@ -5490,7 +6076,8 @@
   "pack": "Deep Bone Crack/Break SFX",
   "auteur": "Zane Little Music",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.066
  },
  {
   "fichier": "combat/sol/sol_craque_02.wav",
@@ -5508,7 +6095,8 @@
   "pack": "Deep Bone Crack/Break SFX",
   "auteur": "Zane Little Music",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.07
  },
  {
   "fichier": "combat/sol/sol_craque_03.wav",
@@ -5526,7 +6114,8 @@
   "pack": "Deep Bone Crack/Break SFX",
   "auteur": "Zane Little Music",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.122
  },
  {
   "fichier": "combat/sol/sol_craque_04.wav",
@@ -5544,7 +6133,8 @@
   "pack": "Deep Bone Crack/Break SFX",
   "auteur": "Zane Little Music",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.097
  },
  {
   "fichier": "combat/sol/sol_craque_05.wav",
@@ -5562,7 +6152,8 @@
   "pack": "Deep Bone Crack/Break SFX",
   "auteur": "Zane Little Music",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.247
  },
  {
   "fichier": "combat/sol/sol_craque_06.wav",
@@ -5580,7 +6171,8 @@
   "pack": "Deep Bone Crack/Break SFX",
   "auteur": "Zane Little Music",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.128
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_01.wav",
@@ -5598,7 +6190,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.029
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_02.wav",
@@ -5616,7 +6209,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.041
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_03.wav",
@@ -5634,7 +6228,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.033
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_04.wav",
@@ -5652,7 +6247,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.027
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_05.wav",
@@ -5670,7 +6266,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.028
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_06.wav",
@@ -5688,7 +6285,8 @@
   "pack": "BigSoundBank : « Whoosh #1 » (#0572)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.043
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_07.wav",
@@ -5706,7 +6304,8 @@
   "pack": "BigSoundBank : « Whoosh #2 » (#0573)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.028
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_08.wav",
@@ -5724,7 +6323,8 @@
   "pack": "BigSoundBank : « Whoosh #2 » (#0573)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_09.wav",
@@ -5742,7 +6342,8 @@
   "pack": "BigSoundBank : « Whoosh #2 » (#0573)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.029
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_10.wav",
@@ -5760,7 +6361,8 @@
   "pack": "BigSoundBank : « Whoosh #2 » (#0573)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.023
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_11.wav",
@@ -5778,7 +6380,8 @@
   "pack": "BigSoundBank : « Whoosh #2 » (#0573)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.032
  },
  {
   "fichier": "combat/whoosh/whoosh_rapide_12.wav",
@@ -5795,7 +6398,8 @@
   "pack": "BigSoundBank : « Sword Through the Air » (#0128)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.09
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_01.wav",
@@ -5814,7 +6418,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.038
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_02.wav",
@@ -5833,7 +6438,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.034
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_03.wav",
@@ -5852,7 +6458,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.032
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_04.wav",
@@ -5871,7 +6478,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.046
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_05.wav",
@@ -5890,7 +6498,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.033
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_06.wav",
@@ -5909,7 +6518,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.069
  },
  {
   "fichier": "combat/whoosh/whoosh_tres_court_07.wav",
@@ -5928,7 +6538,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.051
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_01.wav",
@@ -5946,7 +6557,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.045
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_02.wav",
@@ -5964,7 +6576,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.089
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_03.wav",
@@ -5982,7 +6595,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.08
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_04.wav",
@@ -6000,7 +6614,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.051
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_05.wav",
@@ -6018,7 +6633,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.056
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_06.wav",
@@ -6036,7 +6652,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.034
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_07.wav",
@@ -6054,7 +6671,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.311
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_08.wav",
@@ -6072,7 +6690,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.047
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_09.wav",
@@ -6090,7 +6709,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.535
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_10.wav",
@@ -6108,7 +6728,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.087
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_11.wav",
@@ -6126,7 +6747,8 @@
   "pack": "Swish - bamboo stick weapon swhoshes",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.084
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_12.wav",
@@ -6143,7 +6765,8 @@
   "pack": "BigSoundBank : « Whoosh #5 » (#1797)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.06
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_13.wav",
@@ -6160,7 +6783,8 @@
   "pack": "BigSoundBank : « Whoosh #10 » (#1798)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.082
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_14.wav",
@@ -6177,7 +6801,8 @@
   "pack": "BigSoundBank : « Whoosh #6 » (#1799)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.064
  },
  {
   "fichier": "combat/whoosh/whoosh_moyen_15.wav",
@@ -6194,7 +6819,8 @@
   "pack": "BigSoundBank : « Whoosh #9 » (#1802)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.067
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_01.wav",
@@ -6212,7 +6838,8 @@
   "pack": "BigSoundBank : « Whoosh #3 » (#1795)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.212
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_02.wav",
@@ -6230,7 +6857,8 @@
   "pack": "BigSoundBank : « Whoosh #4 » (#1796)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.173
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_03.wav",
@@ -6249,7 +6877,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.124
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_04.wav",
@@ -6268,7 +6897,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.194
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_05.wav",
@@ -6287,7 +6917,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.331
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_06.wav",
@@ -6306,7 +6937,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.204
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_07.wav",
@@ -6325,7 +6957,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.307
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_08.wav",
@@ -6344,7 +6977,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.14
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_09.wav",
@@ -6363,7 +6997,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.077
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_10.wav",
@@ -6382,7 +7017,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.076
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_11.wav",
@@ -6401,7 +7037,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.092
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_12.wav",
@@ -6420,7 +7057,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.057
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_13.wav",
@@ -6439,7 +7077,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.079
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_14.wav",
@@ -6458,7 +7097,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.067
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_15.wav",
@@ -6477,7 +7117,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.185
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_16.wav",
@@ -6496,7 +7137,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.085
  },
  {
   "fichier": "combat/whoosh/whoosh_lourd_17.wav",
@@ -6515,7 +7157,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.054
  },
  {
   "fichier": "combat/whoosh/dash_rapide_01.wav",
@@ -6533,7 +7176,8 @@
   "pack": "BigSoundBank : « Whoosh #7 » (#1800)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.163
  },
  {
   "fichier": "combat/whoosh/dash_rapide_02.wav",
@@ -6551,7 +7195,8 @@
   "pack": "BigSoundBank : « Whoosh #8 » (#1801)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.148
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_01.wav",
@@ -6570,7 +7215,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_02.wav",
@@ -6589,7 +7235,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_03.wav",
@@ -6608,7 +7255,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_04.wav",
@@ -6626,7 +7274,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.244
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_05.wav",
@@ -6644,7 +7293,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.238
  },
  {
   "fichier": "combat/whoosh/dash_ultra_rapide_06.wav",
@@ -6662,7 +7312,8 @@
   "pack": "Medieval sound effects - Weapon Textures",
   "auteur": "Still North Media (Ben Jaszczak et Brian Nelson), publié par MedicineStorm",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.241
  },
  {
   "fichier": "combat/whoosh/whoosh_vetement_01.wav",
@@ -6681,7 +7332,8 @@
   "pack": "Cloth swing sounds",
   "auteur": "Vinrax",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.467
  },
  {
   "fichier": "combat/whoosh/whoosh_vetement_02.wav",
@@ -6700,7 +7352,8 @@
   "pack": "Cloth swing sounds",
   "auteur": "Vinrax",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.129
  },
  {
   "fichier": "combat/whoosh/whoosh_vetement_03.wav",
@@ -6719,7 +7372,8 @@
   "pack": "Cloth swing sounds",
   "auteur": "Vinrax",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.111
  },
  {
   "fichier": "combat/whoosh/whoosh_vetement_04.wav",
@@ -6738,7 +7392,8 @@
   "pack": "Cloth swing sounds",
   "auteur": "Vinrax",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.071
  },
  {
   "fichier": "combat/whoosh/whoosh_vetement_05.wav",
@@ -6757,7 +7412,8 @@
   "pack": "Cloth swing sounds",
   "auteur": "Vinrax",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.07
  },
  {
   "fichier": "combat/whoosh/whoosh_tissu_01.wav",
@@ -6775,7 +7431,8 @@
   "pack": "BigSoundBank : « Flag #1 » (#1787)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.508
  },
  {
   "fichier": "combat/whoosh/whoosh_tissu_02.wav",
@@ -6793,7 +7450,8 @@
   "pack": "BigSoundBank : « Flag #2 » (#1788)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.128
  },
  {
   "fichier": "combat/whoosh/whoosh_tissu_03.wav",
@@ -6811,6 +7469,7 @@
   "pack": "BigSoundBank : « Flag #3 » (#1789)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.25
  }
 ]

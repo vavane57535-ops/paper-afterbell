@@ -1,0 +1,535 @@
+[
+ {
+  "fichier": "puissance/electricite/arc_electrique_01.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "arc",
+   "gresillement",
+   "court"
+  ],
+  "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
+  "duree_s": 0.749,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/short-welds-s0952.html",
+  "pack": "BigSoundBank : « Short welds » (#0952)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/arc_electrique_02.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "arc",
+   "gresillement",
+   "court"
+  ],
+  "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
+  "duree_s": 0.992,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/short-welds-s0952.html",
+  "pack": "BigSoundBank : « Short welds » (#0952)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/arc_electrique_03.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "arc",
+   "gresillement",
+   "court"
+  ],
+  "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
+  "duree_s": 0.686,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/short-welds-s0952.html",
+  "pack": "BigSoundBank : « Short welds » (#0952)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/arc_electrique_04.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "arc",
+   "gresillement",
+   "court"
+  ],
+  "description": "Soudure à l’arc (MIG-MAG), coup court : arc électrique qui crépite et grésille.",
+  "duree_s": 1.042,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/short-welds-s0952.html",
+  "pack": "BigSoundBank : « Short welds » (#0952)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/arc_continu_01.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "arc",
+   "continu",
+   "crepitement"
+  ],
+  "description": "Soudure à l’arc longue : crépitement électrique dense et continu.",
+  "duree_s": 6.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/long-welding-1-s0950.html",
+  "pack": "BigSoundBank : « Long Welding #1 » (#0950)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/arc_continu_02.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "arc",
+   "continu",
+   "gresillement"
+  ],
+  "description": "Soudure à l’arc longue : grésillement électrique continu, irrégulier.",
+  "duree_s": 6.0,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/long-welding-2-s0951.html",
+  "pack": "BigSoundBank : « Long welding #2 » (#0951)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/decharge_tesla_01.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "decharge",
+   "tesla",
+   "etincelle"
+  ],
+  "description": "Étincelle d’un petit générateur Tesla : décharge électrique sèche.",
+  "duree_s": 0.301,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/electricity-sound-effects-0",
+  "pack": "Electricity Sound Effects",
+  "auteur": "BMacZero (Brian MacIntosh)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/decharge_tesla_02.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "decharge",
+   "tesla",
+   "crepitement"
+  ],
+  "description": "Générateur Tesla : crépitement d’étincelles en rafale très brève.",
+  "duree_s": 0.218,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/electricity-sound-effects-0",
+  "pack": "Electricity Sound Effects",
+  "auteur": "BMacZero (Brian MacIntosh)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/decharge_cloture_01.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "decharge",
+   "cloture",
+   "repete"
+  ],
+  "description": "Clôture électrique : décharges sèches régulières (tic… tic…).",
+  "duree_s": 7.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electrical-fence-s1252.html",
+  "pack": "BigSoundBank : « Electrical fence » (#1252)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/gresillement_01.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "gresillement",
+   "crepitement",
+   "court_circuit"
+  ],
+  "description": "Choc électrique dans une enceinte : crépitements et claquements électriques irréguliers.",
+  "duree_s": 3.8,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-shock-s0134.html",
+  "pack": "BigSoundBank : « Electric shock » (#0134)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/gresillement_02.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "gresillement",
+   "claquements"
+  ],
+  "description": "Choc électrique dans une enceinte : série de claquements électriques rapprochés.",
+  "duree_s": 5.6,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-shock-s0134.html",
+  "pack": "BigSoundBank : « Electric shock » (#0134)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/court_circuit_01.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "court_circuit",
+   "craquement",
+   "bourdonnement",
+   "panne"
+  ],
+  "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
+  "duree_s": 2.317,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/amplifier-connection-problem-4-s2011.html",
+  "pack": "BigSoundBank : « Amplifier, connection problem #4 » (#2011)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/court_circuit_02.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "court_circuit",
+   "craquement",
+   "bourdonnement",
+   "panne"
+  ],
+  "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
+  "duree_s": 1.656,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/amplifier-connection-problem-7-s2014.html",
+  "pack": "BigSoundBank : « Amplifier, connection problem #7 » (#2014)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/court_circuit_03.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "court_circuit",
+   "craquement",
+   "bourdonnement",
+   "panne"
+  ],
+  "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
+  "duree_s": 2.168,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/amplifier-connection-problem-8-s2015.html",
+  "pack": "BigSoundBank : « Amplifier, connection problem #8 » (#2015)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/court_circuit_04.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "court_circuit",
+   "craquement",
+   "bourdonnement",
+   "panne"
+  ],
+  "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
+  "duree_s": 2.205,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/amplifier-connection-problem-9-s2020.html",
+  "pack": "BigSoundBank : « Amplifier, connection problem #9 » (#2020)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/court_circuit_05.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "court_circuit",
+   "craquement",
+   "bourdonnement",
+   "panne"
+  ],
+  "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
+  "duree_s": 1.352,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/amplifier-connection-problem-3-s2010.html",
+  "pack": "BigSoundBank : « Amplifier, connection problem #3 » (#2010)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/court_circuit_06.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "court_circuit",
+   "craquement",
+   "bourdonnement",
+   "panne"
+  ],
+  "description": "Ampli avec un faux contact : craquements électriques secs sur un bourdonnement du secteur (court-circuit, appareil qui grille).",
+  "duree_s": 1.921,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/amplifier-connection-problem-1-s2008.html",
+  "pack": "BigSoundBank : « Amplifier, connection problem #1 » (#2008)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/court_circuit_07.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "court_circuit",
+   "craquement",
+   "ronflement"
+  ],
+  "description": "Ampli qui crache : grosse décharge de craquements et ronflement électrique.",
+  "duree_s": 0.858,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/amplifier-connection-problem-2-s2009.html",
+  "pack": "BigSoundBank : « Amplifier, connection problem #2 » (#2009)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/court_circuit_08.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "court_circuit",
+   "craquement",
+   "ronflement"
+  ],
+  "description": "Ampli qui crache : grosse décharge de craquements et ronflement électrique.",
+  "duree_s": 2.838,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/amplifier-connection-problem-5-s2012.html",
+  "pack": "BigSoundBank : « Amplifier, connection problem #5 » (#2012)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/disjoncteur_01.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "disjoncteur",
+   "clac",
+   "coupure"
+  ],
+  "description": "Disjoncteur qui saute / se réarme : claquement électromécanique sec.",
+  "duree_s": 0.213,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
+  "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/disjoncteur_02.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "disjoncteur",
+   "clac",
+   "coupure"
+  ],
+  "description": "Disjoncteur qui saute / se réarme : claquement électromécanique sec.",
+  "duree_s": 0.222,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
+  "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/disjoncteur_03.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "disjoncteur",
+   "clac",
+   "coupure"
+  ],
+  "description": "Disjoncteur qui saute / se réarme : claquement électromécanique sec.",
+  "duree_s": 0.308,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
+  "pack": "BigSoundBank : « Electric circuit breaker » (#1092)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/ampoule_gresille_01.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "ampoule",
+   "gresillement",
+   "aigu",
+   "petit"
+  ],
+  "description": "Ampoule défectueuse qui clignote : petits « tsit » électriques aigus.",
+  "duree_s": 0.508,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/flashing-light-bulb-2-s2144.html",
+  "pack": "BigSoundBank : « Flashing light bulb #2 » (#2144)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/ampoule_gresille_02.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "ampoule",
+   "gresillement",
+   "aigu",
+   "petit"
+  ],
+  "description": "Ampoule défectueuse qui clignote : petits « tsit » électriques aigus.",
+  "duree_s": 1.142,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/flashing-light-bulb-4-s2146.html",
+  "pack": "BigSoundBank : « Flashing Light Bulb #4 » (#2146)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/bourdonnement_ht_01.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "bourdonnement",
+   "haute_tension",
+   "continu",
+   "aura"
+  ],
+  "description": "Transformateur haute tension : bourdonnement électrique grave et constant.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electric-transformer-1-s0064.html",
+  "pack": "BigSoundBank : « Electric transformer #1 » (#0064)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/bourdonnement_ht_02.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "bourdonnement",
+   "haute_tension",
+   "continu",
+   "aura"
+  ],
+  "description": "Transformateur haute tension : ronflement électrique puissant avec harmoniques.",
+  "duree_s": 10.0,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/electric-transformer-4-s2437.html",
+  "pack": "BigSoundBank : « Electric transformer #4 » (#2437)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/bourdonnement_neon_01.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "bourdonnement",
+   "neon",
+   "gresillement",
+   "continu"
+  ],
+  "description": "Néon / transformateur : bourdonnement électrique qui grésille.",
+  "duree_s": 9.6,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/neon-or-transformer-1-s2118.html",
+  "pack": "BigSoundBank : « Neon or transformer #1 » (#2118)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/bourdonnement_neon_02.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "bourdonnement",
+   "neon",
+   "gresillement",
+   "continu"
+  ],
+  "description": "Néon / transformateur : bourdonnement électrique qui grésille.",
+  "duree_s": 9.6,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/neon-or-transformer-2-s2119.html",
+  "pack": "BigSoundBank : « Neon or transformer #2 » (#2119)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/electricite/bourdonnement_ht_03.wav",
+  "categorie": "puissance/electricite",
+  "tags": [
+   "electricite",
+   "bourdonnement",
+   "continu",
+   "grave"
+  ],
+  "description": "Compteur électrique : bourdonnement de transformateur, grave et régulier.",
+  "duree_s": 10.0,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/electric-meter-s1091.html",
+  "pack": "BigSoundBank : « Electric meter » (#1091)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ }
+]

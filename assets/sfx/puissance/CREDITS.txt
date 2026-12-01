@@ -1,0 +1,1059 @@
+CRÉDITS — bruitages puissance (toutes sous-catégories)
+
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
+téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
+Aucun son n’a été synthétisé.
+
+Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
+InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
+BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+
+- Fire Crackling
+  auteur : AntumDeluge (Jordan Irwin)
+  licence : CC0
+  source : https://opengameart.org/content/fire-crackling
+  fichiers : crepitement_04.wav
+
+- Electricity Sound Effects
+  auteur : BMacZero (Brian MacIntosh)
+  licence : CC0
+  source : https://opengameart.org/content/electricity-sound-effects-0
+  fichiers : decharge_tesla_01.wav, decharge_tesla_02.wav
+
+- Soundimage.org – SFX Weather (Thunder_6-13-22)
+  auteur : Eric Matyas (www.soundimage.org)
+  licence : Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)
+  source : https://soundimage.org/sfx-weather/
+  fichiers : tonnerre_vent_01.wav
+
+- Free Cinematic Sound Effects (série « Designed Fire »)
+  auteur : Gregor Quendel
+  licence : CC-BY 4.0
+  source : https://opengameart.org/content/free-cinematic-sound-effects
+  fichiers : boule_de_feu_04.wav, boule_de_feu_05.wav, tornade_feu_01.wav, tornade_feu_02.wav
+
+- Thunder, Very Close, Rain, 01
+  auteur : InspectorJ
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/thunder-very-close-rain-01
+  fichiers : tonnerre_proche_01.wav
+
+- Wind Loop
+  auteur : InspectorJ (enregistrement), mis en boucle par AntumDeluge (Jordan Irwin)
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/wind-loop
+  fichiers : vent_continu_06.wav
+
+- BigSoundBank : «  » (#0032)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/ventilation-1-s0032.html
+  fichiers : aura_04.wav
+
+- BigSoundBank : «  » (#1032)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/air-extractor-s1032.html
+  fichiers : aura_06.wav
+
+- BigSoundBank : «  » (#3598)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/ventilation-5-s3598.html
+  fichiers : aura_05.wav
+
+- BigSoundBank : « A Mirror Explodes » (#0387)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/mirror-explodes-s0387.html
+  fichiers : verre_brise_02.wav
+
+- BigSoundBank : « Air compressor » (#1487)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/air-compressor-s1487.html
+  fichiers : charge_longue_01.wav
+
+- BigSoundBank : « Air leak » (#1486)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/air-leak-s1486.html
+  fichiers : aspiration_03.wav
+
+- BigSoundBank : « Air » (#0138)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/air-s0138.html
+  fichiers : souffle_bref_01.wav, souffle_bref_02.wav, souffle_bref_03.wav, souffle_puissant_01.wav, souffle_puissant_02.wav
+
+- BigSoundBank : « Amplifier, connection problem #1 » (#2008)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-1-s2008.html
+  fichiers : court_circuit_06.wav
+
+- BigSoundBank : « Amplifier, connection problem #2 » (#2009)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-2-s2009.html
+  fichiers : court_circuit_07.wav
+
+- BigSoundBank : « Amplifier, connection problem #3 » (#2010)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-3-s2010.html
+  fichiers : court_circuit_05.wav
+
+- BigSoundBank : « Amplifier, connection problem #4 » (#2011)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-4-s2011.html
+  fichiers : court_circuit_01.wav
+
+- BigSoundBank : « Amplifier, connection problem #5 » (#2012)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-5-s2012.html
+  fichiers : court_circuit_08.wav
+
+- BigSoundBank : « Amplifier, connection problem #7 » (#2014)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-7-s2014.html
+  fichiers : court_circuit_02.wav
+
+- BigSoundBank : « Amplifier, connection problem #8 » (#2015)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-8-s2015.html
+  fichiers : court_circuit_03.wav
+
+- BigSoundBank : « Amplifier, connection problem #9 » (#2020)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/amplifier-connection-problem-9-s2020.html
+  fichiers : court_circuit_04.wav
+
+- BigSoundBank : « Balloon: burst » (#0551)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/balloon-burst-s0551.html
+  fichiers : disparition_pop_01.wav, disparition_pop_02.wav
+
+- BigSoundBank : « Big Branching Fire #1 » (#0987)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/big-branching-fire-1-s0987.html
+  fichiers : brasier_01.wav
+
+- BigSoundBank : « Big branching fire #2 » (#0988)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/big-branching-fire-2-s0988.html
+  fichiers : brasier_02.wav
+
+- BigSoundBank : « Big branching fire #3 » (#0989)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/big-branching-fire-3-s0989.html
+  fichiers : brasier_03.wav
+
+- BigSoundBank : « Blow on hand » (#0747)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/blow-on-hand-s0747.html
+  fichiers : souffle_puissant_03.wav, souffle_puissant_04.wav
+
+- BigSoundBank : « Blow on piece » (#0748)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/blow-on-piece-s0748.html
+  fichiers : souffle_puissant_05.wav, souffle_puissant_06.wav
+
+- BigSoundBank : « Blowtorch » (#0930)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/blowtorch-s0930.html
+  fichiers : allumage_chalumeau_01.wav, souffle_flamme_06.wav
+
+- BigSoundBank : « Broken Christmas Ball #1 » (#1121)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/broken-christmas-ball-1-s1121.html
+  fichiers : verre_brise_04.wav
+
+- BigSoundBank : « Broken Glass of Champagne » (#1591)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/broken-glass-of-champagne-s1591.html
+  fichiers : verre_brise_03.wav
+
+- BigSoundBank : « Broken Plate #1 » (#1643)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/broken-plate-1-s1643.html
+  fichiers : eclats_ceramique_01.wav
+
+- BigSoundBank : « Broken christmas ball #2 » (#1122)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/broken-christmas-ball-2-s1122.html
+  fichiers : verre_brise_05.wav
+
+- BigSoundBank : « Broken christmas ball #3 » (#1123)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/broken-christmas-ball-3-s1123.html
+  fichiers : verre_brise_06.wav
+
+- BigSoundBank : « Broken glass » (#0771)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/broken-glass-s0771.html
+  fichiers : verre_brise_07.wav, verre_brise_08.wav, verre_brise_09.wav, verre_brise_10.wav
+
+- BigSoundBank : « Broken plate #2 » (#1644)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/broken-plate-2-s1644.html
+  fichiers : eclats_ceramique_02.wav
+
+- BigSoundBank : « Broken plate #3 » (#1645)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/broken-plate-3-s1645.html
+  fichiers : eclats_ceramique_03.wav
+
+- BigSoundBank : « Bulb bursting #2 » (#2040)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/bulb-bursting-2-s2040.html
+  fichiers : ampoule_eclate_01.wav
+
+- BigSoundBank : « Bulb bursting #4 » (#2042)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/bulb-bursting-4-s2042.html
+  fichiers : ampoule_eclate_02.wav
+
+- BigSoundBank : « Bulb bursting #5 » (#2043)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/bulb-bursting-5-s2043.html
+  fichiers : ampoule_eclate_03.wav
+
+- BigSoundBank : « Bulb bursting #6 » (#2044)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/bulb-bursting-6-s2044.html
+  fichiers : ampoule_eclate_04.wav
+
+- BigSoundBank : « Can that are crushed » (#0118)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/can-that-are-crushed-s0118.html
+  fichiers : metal_ecrase_01.wav, metal_ecrase_02.wav
+
+- BigSoundBank : « Chainsaw and falling tree » (#2750)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chainsaw-and-falling-tree-s2750.html
+  fichiers : chute_arbre_01.wav
+
+- BigSoundBank : « Champagne cork #2 » (#0648)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/champagne-cork-2-s0648.html
+  fichiers : disparition_pop_03.wav
+
+- BigSoundBank : « Chimes "Dream" #1 » (#2079)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-dream-1-s2079.html
+  fichiers : magie_scintille_01.wav
+
+- BigSoundBank : « Chimes "butterfly" #1 » (#2087)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-butterfly-1-s2087.html
+  fichiers : magie_scintille_04.wav
+
+- BigSoundBank : « Chimes "butterfly" #2 » (#2088)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-butterfly-2-s2088.html
+  fichiers : magie_scintille_05.wav
+
+- BigSoundBank : « Chimes "butterfly" #3 » (#2089)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-butterfly-3-s2089.html
+  fichiers : magie_scintille_06.wav
+
+- BigSoundBank : « Chimes "dream" #2 » (#2080)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-dream-2-s2080.html
+  fichiers : magie_scintille_02.wav
+
+- BigSoundBank : « Chimes "dream" #3 » (#2081)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chimes-dream-3-s2081.html
+  fichiers : magie_scintille_03.wav
+
+- BigSoundBank : « Cigarette, Ignition » (#2131)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/cigarette-ignition-s2131.html
+  fichiers : allumage_briquet_03.wav
+
+- BigSoundBank : « Complete whip #1 » (#2961)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/complete-whip-1-s2961.html
+  fichiers : teleport_whoosh_01.wav
+
+- BigSoundBank : « Complete whip #2 » (#2962)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/complete-whip-2-s2962.html
+  fichiers : teleport_whoosh_02.wav
+
+- BigSoundBank : « Creaking metallic door » (#0616)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/creaking-metallic-door-s0616.html
+  fichiers : metal_tordu_01.wav, metal_tordu_02.wav, metal_tordu_03.wav
+
+- BigSoundBank : « Dreamcatcher » (#0040)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/dreamcatcher-s0040.html
+  fichiers : magie_scintille_07.wav
+
+- BigSoundBank : « Electric circuit breaker » (#1092)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electric-circuit-breaker-s1092.html
+  fichiers : disjoncteur_01.wav, disjoncteur_02.wav, disjoncteur_03.wav
+
+- BigSoundBank : « Electric meter » (#1091)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electric-meter-s1091.html
+  fichiers : bourdonnement_ht_03.wav
+
+- BigSoundBank : « Electric shock » (#0134)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electric-shock-s0134.html
+  fichiers : gresillement_01.wav, gresillement_02.wav
+
+- BigSoundBank : « Electric transformer #1 » (#0064)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electric-transformer-1-s0064.html
+  fichiers : bourdonnement_ht_01.wav
+
+- BigSoundBank : « Electric transformer #4 » (#2437)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electric-transformer-4-s2437.html
+  fichiers : bourdonnement_ht_02.wav
+
+- BigSoundBank : « Electrical fence » (#1252)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/electrical-fence-s1252.html
+  fichiers : decharge_cloture_01.wav
+
+- BigSoundBank : « Exploding bang-snaps » (#0550)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/bang-snaps-s0550.html
+  fichiers : petard_claque_01.wav, petard_claque_02.wav
+
+- BigSoundBank : « Explosion #1 » (#1807)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/explosion-1-s1807.html
+  fichiers : explosion_lointaine_03.wav
+
+- BigSoundBank : « Explosion #2 » (#1808)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/explosion-2-s1808.html
+  fichiers : explosion_seche_proche_01.wav
+
+- BigSoundBank : « Explosion far Away #1 » (#1023)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/explosion-far-away-s1023.html
+  fichiers : explosion_lointaine_01.wav
+
+- BigSoundBank : « Explosion far away #2 » (#1806)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/explosion-far-away-2-s1806.html
+  fichiers : explosion_lointaine_02.wav
+
+- BigSoundBank : « Fall 2 sheet steel bars #2 » (#1777)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fall-2-sheet-steel-bars-2-s1777.html
+  fichiers : metal_fracas_04.wav
+
+- BigSoundBank : « Falling sheet steel bar #1 » (#1771)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html
+  fichiers : metal_fracas_01.wav
+
+- BigSoundBank : « Falling sheet steel bar #3 » (#1773)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/falling-sheet-steel-bar-3-s1773.html
+  fichiers : metal_fracas_02.wav
+
+- BigSoundBank : « Falling sheet steel bar #5 » (#1775)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/falling-sheet-steel-bar-5-s1775.html
+  fichiers : metal_fracas_03.wav
+
+- BigSoundBank : « Fire, Foley » (#3322)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fire-foley-s3322.html
+  fichiers : crepitement_03.wav
+
+- BigSoundBank : « Firecracker with wick #1 » (#1137)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/firecracker-with-wick-1-s1137.html
+  fichiers : petard_01.wav
+
+- BigSoundBank : « Firecracker with wick #2 » (#1138)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/firecracker-with-wick-2-s1138.html
+  fichiers : petard_02.wav
+
+- BigSoundBank : « Firecracker with wick #3 » (#1139)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/firecracker-with-wick-3-s1139.html
+  fichiers : petard_03.wav
+
+- BigSoundBank : « Firecracker with wick #4 » (#1140)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/firecracker-with-wick-4-s1140.html
+  fichiers : petard_04.wav
+
+- BigSoundBank : « Firecrackers » (#0919)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/firecrackers-s0919.html
+  fichiers : petard_leger_01.wav, petard_leger_02.wav, petard_leger_03.wav
+
+- BigSoundBank : « Fireplace #1 » (#0030)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fireplace-1-s0030.html
+  fichiers : crepitement_01.wav
+
+- BigSoundBank : « Fireplace #3 » (#2855)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fireplace-3-s2855.html
+  fichiers : crepitement_02.wav
+
+- BigSoundBank : « Fireworks #1 » (#0831)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fireworks-s0831.html
+  fichiers : explosion_enorme_05.wav, explosion_enorme_06.wav, explosions_en_chaine_02.wav
+
+- BigSoundBank : « Fireworks #2 » (#2672)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/fireworks-2-s2672.html
+  fichiers : explosion_lointaine_04.wav, explosions_en_chaine_03.wav
+
+- BigSoundBank : « Flashing Light Bulb #4 » (#2146)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flashing-light-bulb-4-s2146.html
+  fichiers : ampoule_gresille_02.wav
+
+- BigSoundBank : « Flashing light bulb #2 » (#2144)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flashing-light-bulb-2-s2144.html
+  fichiers : ampoule_gresille_01.wav
+
+- BigSoundBank : « Flight Bird #1 » (#2891)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flight-bird-1-s2891.html
+  fichiers : teleport_envol_01.wav
+
+- BigSoundBank : « Flight bird #2 » (#2892)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flight-bird-2-s2892.html
+  fichiers : teleport_envol_02.wav
+
+- BigSoundBank : « Flight bird #3 » (#2893)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flight-bird-3-s2893.html
+  fichiers : teleport_envol_03.wav
+
+- BigSoundBank : « Flight bird #4 » (#2894)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flight-bird-4-s2894.html
+  fichiers : teleport_envol_04.wav
+
+- BigSoundBank : « Flight of a Pigeon » (#0840)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/flight-of-a-pigeon-s0840.html
+  fichiers : teleport_envol_05.wav
+
+- BigSoundBank : « Gasoline Fire #2 » (#1341)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/gasoline-fire-2-s1341.html
+  fichiers : boule_de_feu_02.wav
+
+- BigSoundBank : « Gasoline fire #1 » (#1340)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/gasoline-fire-1-s1340.html
+  fichiers : boule_de_feu_01.wav
+
+- BigSoundBank : « Gasoline fire #3 » (#1342)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/gasoline-fire-3-s1342.html
+  fichiers : boule_de_feu_03.wav, tornade_feu_03.wav
+
+- BigSoundBank : « Gasoline fire #4 » (#1343)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/gasoline-fire-4-s1343.html
+  fichiers : propagation_feu_01.wav
+
+- BigSoundBank : « Gasoline fire #5 » (#1344)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/gasoline-fire-5-s1344.html
+  fichiers : propagation_feu_02.wav
+
+- BigSoundBank : « Glass Burst » (#0148)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/glass-burst-s0148.html
+  fichiers : verre_brise_01.wav
+
+- BigSoundBank : « Grinder (230mm) » (#0853)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/grinder-230mm-s0853.html
+  fichiers : descente_puissance_04.wav, descente_puissance_05.wav, descente_puissance_06.wav, montee_puissance_04.wav, montee_puissance_05.wav, montee_puissance_06.wav
+
+- BigSoundBank : « Grinder: Cutting » (#1118)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/grinder-cutting-s1118.html
+  fichiers : metal_decoupe_01.wav, metal_decoupe_02.wav
+
+- BigSoundBank : « Grinding Metal Gate #1 » (#0303)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/grinding-metal-gate-1-s0303.html
+  fichiers : metal_tordu_04.wav
+
+- BigSoundBank : « Hair dryer - maximum speed » (#0662)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/hair-dryer-maximum-speed-s0662.html
+  fichiers : souffle_continu_01.wav
+
+- BigSoundBank : « Hair-dryer » (#2680)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/hair-dryer-s2680.html
+  fichiers : montee_puissance_11.wav
+
+- BigSoundBank : « High-speed Train (passage) #1 » (#0120)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/high-speed-train-passage-1-s0120.html
+  fichiers : passage_puissant_01.wav
+
+- BigSoundBank : « High-speed train (passage) #2 » (#0121)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/high-speed-train-passage-2-s0121.html
+  fichiers : passage_puissant_02.wav
+
+- BigSoundBank : « Hiss of Steam Train #2 » (#0228)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/hiss-of-steam-train-2-s0228.html
+  fichiers : jet_vapeur_02.wav
+
+- BigSoundBank : « Hiss of steam train #1 » (#0227)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/hiss-of-steam-train-1-s0227.html
+  fichiers : jet_vapeur_01.wav
+
+- BigSoundBank : « Lighter » (#0049)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/lighter-s0049.html
+  fichiers : allumage_briquet_01.wav, allumage_briquet_02.wav
+
+- BigSoundBank : « Long Welding #1 » (#0950)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/long-welding-1-s0950.html
+  fichiers : arc_continu_01.wav
+
+- BigSoundBank : « Long welding #2 » (#0951)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/long-welding-2-s0951.html
+  fichiers : arc_continu_02.wav
+
+- BigSoundBank : « Mascletà Valencia, Spain » (#0826)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/mascleta-valencia-spain-s0826.html
+  fichiers : explosion_enorme_02.wav, explosion_enorme_03.wav, explosion_enorme_04.wav, explosion_moyenne_11.wav, explosion_moyenne_12.wav, explosion_moyenne_13.wav, explosion_moyenne_14.wav, explosions_en_chaine_01.wav, tremblement_01.wav
+
+- BigSoundBank : « Masts whistling #1 » (#2443)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/masts-whistling-1-s2443.html
+  fichiers : sifflement_vent_02.wav
+
+- BigSoundBank : « Match #1 » (#0004)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/match-s0004.html
+  fichiers : allumage_allumette_01.wav, allumage_allumette_02.wav
+
+- BigSoundBank : « Match #2 » (#1271)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/match-2-s1271.html
+  fichiers : allumage_allumette_03.wav
+
+- BigSoundBank : « Neon or transformer #1 » (#2118)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/neon-or-transformer-1-s2118.html
+  fichiers : bourdonnement_neon_01.wav
+
+- BigSoundBank : « Neon or transformer #2 » (#2119)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/neon-or-transformer-2-s2119.html
+  fichiers : bourdonnement_neon_02.wav
+
+- BigSoundBank : « Pressure cooker » (#0805)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/pressure-cooker-s0805.html
+  fichiers : jet_vapeur_03.wav
+
+- BigSoundBank : « Quenching, cooling #1 » (#1694)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/quenching-cooling-1-s1694.html
+  fichiers : gresillement_extinction_01.wav
+
+- BigSoundBank : « Quenching, cooling #2 » (#1695)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/quenching-cooling-2-s1695.html
+  fichiers : gresillement_extinction_02.wav
+
+- BigSoundBank : « Quenching, cooling #3 » (#1696)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/quenching-cooling-3-s1696.html
+  fichiers : gresillement_extinction_03.wav
+
+- BigSoundBank : « Recycling bin glass #1 » (#0649)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/recycling-bin-glass-s0649.html
+  fichiers : verre_fracas_01.wav, verre_fracas_02.wav, verre_fracas_03.wav
+
+- BigSoundBank : « Scooter Passage » (#0533)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/scooter-passage-s0533.html
+  fichiers : passage_rapide_01.wav
+
+- BigSoundBank : « Shells sculpture » (#0038)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/shells-sculpture-s0038.html
+  fichiers : magie_scintille_08.wav
+
+- BigSoundBank : « Short welds » (#0952)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/short-welds-s0952.html
+  fichiers : arc_electrique_01.wav, arc_electrique_02.wav, arc_electrique_03.wav, arc_electrique_04.wav
+
+- BigSoundBank : « Small air compressor » (#0856)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/small-air-compressor-s0856.html
+  fichiers : charge_longue_02.wav
+
+- BigSoundBank : « Sparkling Candle #1 » (#1278)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/sparkling-candle-1-s1278.html
+  fichiers : magie_etincelles_01.wav
+
+- BigSoundBank : « Sparkling Candle #2 » (#1279)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/sparkling-candle-2-s1279.html
+  fichiers : magie_etincelles_02.wav
+
+- BigSoundBank : « Strong Wind #1 » (#0146)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-1-s0146.html
+  fichiers : rafale_01.wav, rafale_02.wav, rafale_03.wav, rafale_04.wav
+
+- BigSoundBank : « Strong Wind in a Village » (#0625)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-in-a-village-s0625.html
+  fichiers : vent_continu_07.wav
+
+- BigSoundBank : « Strong wind #2 » (#0152)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-2-s0152.html
+  fichiers : rafale_07.wav
+
+- BigSoundBank : « Strong wind #4 » (#0154)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-4-s0154.html
+  fichiers : vent_continu_08.wav
+
+- BigSoundBank : « Strong wind and trees #1 » (#1450)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-and-trees-1-s1450.html
+  fichiers : vent_continu_01.wav
+
+- BigSoundBank : « Strong wind and trees #2 » (#1451)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-and-trees-2-s1451.html
+  fichiers : rafale_06.wav
+
+- BigSoundBank : « Strong wind and trees #3 » (#1452)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/strong-wind-and-trees-3-s1452.html
+  fichiers : rafale_05.wav
+
+- BigSoundBank : « Suction cup on window » (#1262)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/suction-cup-on-window-s1262.html
+  fichiers : disparition_pop_04.wav, disparition_pop_05.wav
+
+- BigSoundBank : « Thunder #1 » (#2718)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-s2718.html
+  fichiers : tonnerre_long_01.wav
+
+- BigSoundBank : « Thunder #10 » (#3183)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-10-s3183.html
+  fichiers : tonnerre_long_05.wav
+
+- BigSoundBank : « Thunder #11 » (#3184)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-11-s3184.html
+  fichiers : tonnerre_long_06.wav
+
+- BigSoundBank : « Thunder #2 » (#3113)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-2-s3113.html
+  fichiers : tonnerre_court_01.wav
+
+- BigSoundBank : « Thunder #3 » (#3114)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-3-s3114.html
+  fichiers : tonnerre_01.wav
+
+- BigSoundBank : « Thunder #4 » (#3115)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-4-s3115.html
+  fichiers : tonnerre_02.wav
+
+- BigSoundBank : « Thunder #5 » (#3116)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-5-s3116.html
+  fichiers : tonnerre_long_02.wav
+
+- BigSoundBank : « Thunder #6 » (#3179)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-6-s3179.html
+  fichiers : tonnerre_03.wav
+
+- BigSoundBank : « Thunder #7 » (#3180)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-7-s3180.html
+  fichiers : tonnerre_04.wav
+
+- BigSoundBank : « Thunder #8 » (#3181)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-8-s3181.html
+  fichiers : tonnerre_long_03.wav
+
+- BigSoundBank : « Thunder #9 » (#3182)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-9-s3182.html
+  fichiers : tonnerre_long_04.wav
+
+- BigSoundBank : « Tibetan Bowl Struck #1 » (#1110)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/tibetan-bowl-struck-s1110.html
+  fichiers : magie_resonance_01.wav
+
+- BigSoundBank : « Tibetan bowl singing » (#1109)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/tibetan-bowl-singing-s1109.html
+  fichiers : aura_01.wav
+
+- BigSoundBank : « Tibetan bowl struck #2 » (#2553)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/tibetan-bowl-struck-2-s2553.html
+  fichiers : magie_resonance_02.wav
+
+- BigSoundBank : « Trafic at the Geofón #2 » (#2753)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/trafic-at-the-geofon-2-s2753.html
+  fichiers : grondement_sol_01.wav
+
+- BigSoundBank : « Trafic at the Geofón » (#2752)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/trafic-at-the-geofon-s2752.html
+  fichiers : grondement_sol_02.wav, grondement_sol_03.wav
+
+- BigSoundBank : « Truck, passage 90km/h #2 » (#1256)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/truck-passage-2-s1256.html
+  fichiers : passage_puissant_03.wav
+
+- BigSoundBank : « Unloading logs » (#1441)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/unloading-logs-s1441.html
+  fichiers : effondrement_01.wav, effondrement_02.wav
+
+- BigSoundBank : « Vacuum - on and off » (#0721)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/vacuum-on-and-off-s0721.html
+  fichiers : aspiration_01.wav, descente_puissance_01.wav, descente_puissance_02.wav, descente_puissance_03.wav, montee_puissance_01.wav, montee_puissance_02.wav, montee_puissance_03.wav
+
+- BigSoundBank : « Water that burns » (#0202)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/water-that-burns-s0202.html
+  fichiers : gresillement_extinction_04.wav
+
+- BigSoundBank : « Welding oxyacetylene » (#0932)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/welding-oxyacetylene-s0932.html
+  fichiers : allumage_chalumeau_02.wav, souffle_flamme_07.wav
+
+- BigSoundBank : « Wheelbarrow of limestone, reversed » (#1634)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wheelbarrow-of-limestone-reversed-s1634.html
+  fichiers : eboulis_gravats_01.wav, eboulis_gravats_02.wav
+
+- BigSoundBank : « Whip crack #1 » (#2949)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/whip-crack-1-s2949.html
+  fichiers : apparition_claque_01.wav
+
+- BigSoundBank : « Whip crack #2 » (#2950)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/whip-crack-2-s2950.html
+  fichiers : apparition_claque_02.wav
+
+- BigSoundBank : « Whistling of the Wind #1 » (#0147)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/whistling-of-the-wind-1-s0147.html
+  fichiers : sifflement_vent_03.wav
+
+- BigSoundBank : « Whistling of the Wind #2 » (#0155)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/whistling-of-the-wind-2-s0155.html
+  fichiers : sifflement_vent_01.wav
+
+- BigSoundBank : « Wind from Inside #3 » (#1716)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wind-from-inside-3-s1716.html
+  fichiers : vent_continu_03.wav
+
+- BigSoundBank : « Wind from inside #1 » (#1714)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wind-from-inside-1-s1714.html
+  fichiers : vent_continu_02.wav
+
+- BigSoundBank : « Wind turbine #5 » (#3226)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wind-turbine-5-s3226.html
+  fichiers : aura_02.wav
+
+- BigSoundBank : « Wind turbine, contact #1 » (#3224)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wind-turbine-contact-1-s3224.html
+  fichiers : aura_03.wav
+
+- BigSoundBank : « Wind » (#0595)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wind-s0595.html
+  fichiers : vent_continu_04.wav
+
+- BigSoundBank : « Wood stove "devil" » (#0217)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wood-stove-devil-s0217.html
+  fichiers : tornade_feu_04.wav
+
+- Storm Arwen 2022
+  auteur : Tsorthan Grove
+  licence : CC0
+  source : https://opengameart.org/content/storm-arwen-2022
+  fichiers : vent_continu_05.wav
+
+- Rain + Long Thunder
+  auteur : WuxiaScrub
+  licence : CC0
+  source : https://opengameart.org/content/rain-long-thunder
+  fichiers : tonnerre_pluie_01.wav
+
+- 68 Workshop Sounds
+  auteur : bart (Bart Kelsey)
+  licence : CC0
+  source : https://opengameart.org/content/68-workshop-sounds
+  fichiers : metal_fracas_10.wav, metal_racle_01.wav, metal_racle_02.wav, montee_puissance_07.wav, montee_puissance_08.wav, montee_puissance_09.wav, montee_puissance_10.wav
+
+- Vacuum/Pressure Seal Opening
+  auteur : dklon
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/vacuumpressure-seal-opening
+  fichiers : aspiration_02.wav
+
+- Background Rumble Noise
+  auteur : gryc
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/background-rumble-noise
+  fichiers : grondement_fond_01.wav
+
+- 3 Background Crash Explosion Bang Sounds
+  auteur : qubodup (Iwan Gabovitch)
+  licence : CC-BY 3.0 (page multi-licence CC-BY 3.0 / GPL : on utilise CC-BY 3.0)
+  source : https://opengameart.org/content/3-background-crash-explosion-bang-sounds
+  fichiers : explosion_enorme_01.wav, explosion_moyenne_10.wav, explosion_petite_06.wav
+
+- Fire Loop
+  auteur : qubodup (Iwan Gabovitch)
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/fire-loop
+  fichiers : crepitement_05.wav
+
+- Flare ignition
+  auteur : qubodup (Iwan Gabovitch)
+  licence : CC0
+  source : https://opengameart.org/content/flare-ignition
+  fichiers : allumage_fusee_01.wav
+
+- 100 CC0 metal and wood SFX
+  auteur : rubberduck
+  licence : CC0
+  source : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+  fichiers : tole_01.wav, tole_02.wav, tole_03.wav
+
+- 25 CC0 bang / firework SFX
+  auteur : rubberduck
+  licence : CC0
+  source : https://opengameart.org/content/25-cc0-bang-firework-sfx
+  fichiers : crepitement_etincelles_01.wav, explosion_enorme_07.wav, explosion_moyenne_01.wav, explosion_moyenne_02.wav, explosion_moyenne_03.wav, explosion_moyenne_04.wav, explosion_moyenne_05.wav, explosion_moyenne_06.wav, explosion_moyenne_07.wav, explosion_moyenne_08.wav, explosion_moyenne_09.wav, explosion_petite_01.wav, explosion_petite_02.wav, explosion_petite_03.wav, explosion_petite_04.wav, explosion_petite_05.wav
+
+- 75 CC0 breaking / falling / hit sfx
+  auteur : rubberduck
+  licence : CC0
+  source : https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  fichiers : cassure_01.wav, cassure_02.wav, cassure_03.wav, eclats_retombent_01.wav, eclats_retombent_02.wav, eclats_retombent_03.wav, eclats_retombent_04.wav, metal_fracas_05.wav, metal_fracas_06.wav, metal_fracas_07.wav, metal_fracas_08.wav, metal_fracas_09.wav, retombee_debris_01.wav, retombee_debris_02.wav, retombee_debris_03.wav, retombee_debris_04.wav, retombee_debris_05.wav, retombee_pierres_01.wav, retombee_pierres_02.wav, retombee_pierres_03.wav, retombee_pierres_04.wav, verre_brise_11.wav, verre_brise_12.wav, verre_brise_13.wav, verre_brise_14.wav
+
+- Breaking Bottle
+  auteur : spookymodem
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/breaking-bottle
+  fichiers : verre_brise_15.wav
+
+- Torch Fire Spell
+  auteur : spookymodem
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/torch-fire-spell
+  fichiers : souffle_flamme_01.wav, souffle_flamme_02.wav, souffle_flamme_03.wav, souffle_flamme_04.wav, souffle_flamme_05.wav
+
+- Wooden Debris
+  auteur : spookymodem
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/wooden-debris
+  fichiers : debris_bois_01.wav

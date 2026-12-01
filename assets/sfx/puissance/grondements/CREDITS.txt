@@ -1,0 +1,57 @@
+CRÉDITS — bruitages puissance/grondements
+
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
+téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
+Aucun son n’a été synthétisé.
+
+Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
+InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
+BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+
+- BigSoundBank : « High-speed Train (passage) #1 » (#0120)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/high-speed-train-passage-1-s0120.html
+  fichiers : passage_puissant_01.wav
+
+- BigSoundBank : « High-speed train (passage) #2 » (#0121)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/high-speed-train-passage-2-s0121.html
+  fichiers : passage_puissant_02.wav
+
+- BigSoundBank : « Mascletà Valencia, Spain » (#0826)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/mascleta-valencia-spain-s0826.html
+  fichiers : tremblement_01.wav
+
+- BigSoundBank : « Scooter Passage » (#0533)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/scooter-passage-s0533.html
+  fichiers : passage_rapide_01.wav
+
+- BigSoundBank : « Trafic at the Geofón #2 » (#2753)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/trafic-at-the-geofon-2-s2753.html
+  fichiers : grondement_sol_01.wav
+
+- BigSoundBank : « Trafic at the Geofón » (#2752)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/trafic-at-the-geofon-s2752.html
+  fichiers : grondement_sol_02.wav, grondement_sol_03.wav
+
+- BigSoundBank : « Truck, passage 90km/h #2 » (#1256)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/truck-passage-2-s1256.html
+  fichiers : passage_puissant_03.wav
+
+- Background Rumble Noise
+  auteur : gryc
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/background-rumble-noise
+  fichiers : grondement_fond_01.wav

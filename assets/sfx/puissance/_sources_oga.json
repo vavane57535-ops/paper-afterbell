@@ -1,0 +1,505 @@
+{
+ "25-cc0-bang-firework-sfx": {
+  "url": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+  "title": "25 CC0 bang / firework SFX",
+  "author": "rubberduck",
+  "licences": [
+   "CC0"
+  ],
+  "description": "I recorded 25 bang / firework / cannon / explosions from fireworks. One sfx is loopable and a few are using some effects to sound a bit sci-fi like. Also included are a few short bangs usable for gun shots",
+  "fichiers": [
+   "25-CC0-bang-sfx.zip"
+  ]
+ },
+ "3-background-crash-explosion-bang-sounds": {
+  "url": "https://opengameart.org/content/3-background-crash-explosion-bang-sounds",
+  "title": "3 Background Crash Explosion Bang Sounds",
+  "author": "qubodup",
+  "licences": [
+   "CC-BY 3.0",
+   "GPL 3.0",
+   "GPL 2.0"
+  ],
+  "description": "Explosive crashes, mixed from own recording of new year's fire cracker explosions. Three 96kHz, 16-bit FLAC and 44.1kHz, 16-bit OGG Vorbis files in a .7z archive.",
+  "fichiers": [
+   "qubodup-Bangs.7z"
+  ]
+ },
+ "2-high-quality-explosions": {
+  "url": "https://opengameart.org/content/2-high-quality-explosions",
+  "title": "2 High Quality Explosions",
+  "author": "Michel Baradari",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "Boom. Published here .",
+  "fichiers": [
+   "explosions.7z"
+  ]
+ },
+ "rumbleexplosion": {
+  "url": "https://opengameart.org/content/rumbleexplosion",
+  "title": "Rumble/explosion",
+  "author": "Michel Baradari",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "Published <a href=\" http://www.cubeengine.com/forum.php4?action=display_thread&thread_id=2164 \">here</a>.",
+  "fichiers": [
+   "rumble.flac"
+  ]
+ },
+ "boom-pack-1": {
+  "url": "https://opengameart.org/content/boom-pack-1",
+  "title": "Boom Pack 1",
+  "author": "dklon",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "A collection of various boom-y explosion sounds of different types. 9 sounds included.",
+  "fichiers": [
+   "boom_pack.zip"
+  ]
+ },
+ "boom-pack-2": {
+  "url": "https://opengameart.org/content/boom-pack-2",
+  "title": "Boom Pack 2",
+  "author": "dklon",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "More various boom-y explosion sounds of different types. 7 sounds included.",
+  "fichiers": [
+   "explosions_2.zip"
+  ]
+ },
+ "big-explosion-0": {
+  "url": "https://opengameart.org/content/big-explosion-0",
+  "title": "Big Explosion",
+  "author": "dklon",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "A single big explosion sound.",
+  "fichiers": [
+   "big_explosion.zip"
+  ]
+ },
+ "shbooms": {
+  "url": "https://opengameart.org/content/shbooms",
+  "title": "Shbooms",
+  "author": "dklon",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "They're like booms, but with some ssssh at the beginning.",
+  "fichiers": [
+   "shbooms.zip"
+  ]
+ },
+ "battle-at-sea": {
+  "url": "https://opengameart.org/content/battle-at-sea",
+  "title": "Battle at sea",
+  "author": "Thimras",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Sounds of naval battle between sailing ships. Cannons firing, misses splashing into the sea, hits bursting decks and exploding powder reserves. Attacking a fortified structure has hits crumbling stone/mortar and possibly drop into the sea. A collision between the ships with flapping sails has wood creaking and breaking, with one version having sailors cry out in anticipation. The destruction of ships comes in versions of two different lengths, both with several explosions and the sea claiming the burning remains of the vessel. This sound set was created as part of the OpenGameArt Winter Jam 20",
+  "fichiers": [
+   "cannon_fire_1.ogg",
+   "cannon_hit_1.ogg",
+   "cannon_hit_cannon_1.ogg",
+   "cannon_hit_ship_short.ogg",
+   "cannon_hit_wall_1.ogg",
+   "cannon_hit_wall_no_splash.ogg",
+   "cannon_miss_1.ogg",
+   "ship_destroyed_1.ogg",
+   "ship_destroyed_short.ogg",
+   "ship_ram_ship_1.ogg",
+   "ship_ram_ship_shortened.ogg"
+  ]
+ },
+ "cannon-hit-wall": {
+  "url": "https://opengameart.org/content/cannon-hit-wall",
+  "title": "Cannon hit wall",
+  "author": "Thimras",
+  "licences": [
+   "CC0"
+  ],
+  "description": "A cannon ball smashes into a castle/fort/cliff wall, slides off and splashes into the sea.",
+  "fichiers": [
+   "cannon_hit_wall_0.ogg"
+  ]
+ },
+ "big-explosion": {
+  "url": "https://opengameart.org/content/big-explosion",
+  "title": "Big Explosion",
+  "author": "Blender Foundation",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "Death flash sound from Yo Frankie! game.",
+  "fichiers": [
+   "DeathFlash.flac"
+  ]
+ },
+ "thunder-lightning-ambience-field-recording": {
+  "url": "https://opengameart.org/content/thunder-lightning-ambience-field-recording",
+  "title": "Thunder / Lightning Ambience - Field Recording",
+  "author": "Gregor Quendel",
+  "licences": [
+   "CC-BY 4.0"
+  ],
+  "description": "A spring thunder / lightning ambience recording.",
+  "fichiers": [
+   "gregor_quendel_-_free_thunder_ambience_-_mp3_0.mp3"
+  ]
+ },
+ "rain-long-thunder": {
+  "url": "https://opengameart.org/content/rain-long-thunder",
+  "title": "Rain + Long Thunder",
+  "author": "WuxiaScrub",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Natural rain sound with loud/long thunder at 20 second mark",
+  "fichiers": [
+   "rain-thunder.ogg"
+  ]
+ },
+ "thunder-very-close-rain-01": {
+  "url": "https://opengameart.org/content/thunder-very-close-rain-01",
+  "title": "Thunder, Very Close, Rain, 01",
+  "author": "InspectorJ",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "A single close thunder strike with rain in the background. Recorded with a Zoom H1 on 15th September 2016, England.",
+  "fichiers": [
+   "Thunder, Very Close, Rain, 01.wav"
+  ]
+ },
+ "storm-arwen-2022": {
+  "url": "https://opengameart.org/content/storm-arwen-2022",
+  "title": "Storm Arwen 2022",
+  "author": "Tsorthan Grove",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Near the end of last year the United Kingdom saw some record wind speeds from Storm Arwen. I saw it as an opportunity to grab some SFX despite at times the risk of loosing my window and recording device. I painstakingly cut the original recordings up and then using my DAW managed to piece them together as a complete looping scene. This is the result of nearly 5 months work.",
+  "fichiers": [
+   "storm_arwen_2022.flac"
+  ]
+ },
+ "wind-loop": {
+  "url": "https://opengameart.org/content/wind-loop",
+  "title": "Wind Loop",
+  "author": "AntumDeluge",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "Description: This wind audio was originally created by InspectorJ . I modified it into a loop. Formats: 96k 44100Hz stereo OGG/Vorbis lossless 44100Hz stereo FLAC Licensing: Creative Commons Attribution (CC BY) version 3.0 Canonical link: https://opengameart.org/node/101110",
+  "fichiers": [
+   "wind-01_0.ogg",
+   "wind-01_0.flac"
+  ]
+ },
+ "strong-wind-blowing": {
+  "url": "https://opengameart.org/content/strong-wind-blowing",
+  "title": "Strong Wind Blowing",
+  "author": "Flixberry Entertainment",
+  "licences": [
+   "CC-BY 3.0",
+   "CC-BY 4.0"
+  ],
+  "description": ":D You can use the sound effect commercially You can modify or edit the sound as you like",
+  "fichiers": [
+   "strong wind blowing_0.mp3"
+  ]
+ },
+ "wind": {
+  "url": "https://opengameart.org/content/wind",
+  "title": "Wind",
+  "author": "IgnasD",
+  "licences": [
+   "CC0"
+  ],
+  "description": "--- Brightening the video games industry. 🙏☀️ www.crystalgames.space",
+  "fichiers": [
+   "wind.zip"
+  ]
+ },
+ "short-wind-sound": {
+  "url": "https://opengameart.org/content/short-wind-sound",
+  "title": "Short wind sound",
+  "author": "remaxim",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Short wind sound, for fading or similar I put it under CC0, but still am happy if I get to notice that it is used",
+  "fichiers": [
+   "short wind sound.wav"
+  ]
+ },
+ "steam-release-sounds": {
+  "url": "https://opengameart.org/content/steam-release-sounds",
+  "title": "Steam release sounds",
+  "author": "bart",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Attribution appreciated :)",
+  "fichiers": [
+   "steam_hisses.zip"
+  ]
+ },
+ "vacuumpressure-seal-opening": {
+  "url": "https://opengameart.org/content/vacuumpressure-seal-opening",
+  "title": "Vacuum/Pressure Seal Opening",
+  "author": "dklon",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "Nice sound of a vacuum seal being opened.",
+  "fichiers": [
+   "vacuum_seal_opening.wav"
+  ]
+ },
+ "fire-crackling": {
+  "url": "https://opengameart.org/content/fire-crackling",
+  "title": "Fire Crackling",
+  "author": "AntumDeluge",
+  "licences": [
+   "CC0"
+  ],
+  "description": "A popping and crackling fireplace. Details: Format: Vorbis Container: OGG Bit rate: 46k Sample rate: 44100Hz Channels: 1 Format: PCM/WAV (uncompressed) Licensing: Creative Commons Zero (CC0) Permanent link: https://opengameart.org/node/16327",
+  "fichiers": [
+   "fire-1_0.ogg",
+   "fire-1.wav"
+  ]
+ },
+ "catching-fire": {
+  "url": "https://opengameart.org/content/catching-fire",
+  "title": "Catching fire",
+  "author": "themightyglider",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Little soundeffect that can be used if something catches fire. This SFX is a derivate of: https://freesound.org/people/qubodup/sounds/159725/",
+  "fichiers": [
+   "flame_0.ogg"
+  ]
+ },
+ "fire-loop": {
+  "url": "https://opengameart.org/content/fire-loop",
+  "title": "Fire Loop",
+  "author": "qubodup",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "Based on http://freesound.org/people/qubodup/sounds/176724/ , made for http://lipsofsuna.org/wiki/audio-tasks of Lips of Suna.",
+  "fichiers": [
+   "qubodupFireLoop.ogg",
+   "qubodupFireLoop.flac"
+  ]
+ },
+ "flare-ignition": {
+  "url": "https://opengameart.org/content/flare-ignition",
+  "title": "Flare ignition",
+  "author": "qubodup",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Supposedly the sound of lighting a flare . Made by speeding up and normalizing a matchstick ignition sound recording I made.",
+  "fichiers": [
+   "ignition.flac"
+  ]
+ },
+ "torch-fire-spell": {
+  "url": "https://opengameart.org/content/torch-fire-spell",
+  "title": "Torch Fire Spell",
+  "author": "spookymodem",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "Waving a torch at your enemies or using a fire spell.",
+  "fichiers": [
+   "Waving Torch.wav"
+  ]
+ },
+ "spell-4-fire": {
+  "url": "https://opengameart.org/content/spell-4-fire",
+  "title": "Spell 4 (fire)",
+  "author": "Bart K.",
+  "licences": [
+   "CC-BY 3.0",
+   "CC-BY-SA 3.0",
+   "GPL 3.0",
+   "GPL 2.0",
+   "OGA-BY 3.0"
+  ],
+  "description": "A fire sound.",
+  "fichiers": [
+   "foom_0.wav"
+  ]
+ },
+ "fire-whip-hit-yo-frankie": {
+  "url": "https://opengameart.org/content/fire-whip-hit-yo-frankie",
+  "title": "Fire Whip Hit (Yo Frankie!)",
+  "author": "Blender Foundation",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "Tail whip sound from Yo Frankie! game.",
+  "fichiers": [
+   "TailWhip.flac"
+  ]
+ },
+ "free-cinematic-sound-effects": {
+  "url": "https://opengameart.org/content/free-cinematic-sound-effects",
+  "title": "Free Cinematic Sound Effects",
+  "author": "Gregor Quendel",
+  "licences": [
+   "CC-BY 4.0"
+  ],
+  "description": "A collection of 40+ free cinematic sound effects, featuring Sci-Fi, Fire, Ice, Mecha, Rocks, and Plastic sound effects, including ambiences, drones, textures, swooshes / wooshes, impacts, glitches, sequences, and more. Royalty-free. For more informations visit: www.gregorquendel.com",
+  "fichiers": [
+   "gregor_quendel_-_free_cinematic_sound_effects_-_mp3.zip"
+  ]
+ },
+ "background-rumble-noise": {
+  "url": "https://opengameart.org/content/background-rumble-noise",
+  "title": "Background Rumble Noise",
+  "author": "gryc",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "I recorded this on a recent train trip, and thought the background rumble and noise would be great for interiors of mechanical things. Trains, Spaceships, that sort of thing. If you loop from about 4 seconds to 25 seconds, it makes great background noise. Also has a constant wind whooshing noise in the background, but that could be explained away as air conditioning or somesuch.",
+  "fichiers": [
+   "background_ambience.ogg",
+   "background_ambience.mp3",
+   "background_ambience.wav"
+  ]
+ },
+ "electricity-sound-effects": {
+  "url": "https://opengameart.org/content/electricity-sound-effects",
+  "title": "Electricity Sound Effects",
+  "author": "digitl",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "This is a collection of electricity sound effects. These are all made from electronic equipment in the real world so naturally sound great. This is made up of 6 separate chunks of sound of varying length. I wanted to submit as flac, but uploader said 'no'. I can provide wav or flac if you ask me.",
+  "fichiers": [
+   "electricFX.mp3"
+  ]
+ },
+ "steampunk-electric-effects": {
+  "url": "https://opengameart.org/content/steampunk-electric-effects",
+  "title": "Steampunk electric effects",
+  "author": "digitl",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "This is over 11 minutes of analog sound effects from custom electronics I made. The sounds invoke a mad scientist's lab. Any demonic sounds you hear are strictly in your head.",
+  "fichiers": [
+   "rawelectric.mp3"
+  ]
+ },
+ "electricity-sound-effects-0": {
+  "url": "https://opengameart.org/content/electricity-sound-effects-0",
+  "title": "Electricity Sound Effects",
+  "author": "BMacZero",
+  "licences": [
+   "CC0"
+  ],
+  "description": "A couple of sound effects recorded from a small Tesla generator.",
+  "fichiers": [
+   "continuousspark.wav",
+   "spark.wav"
+  ]
+ },
+ "breaking-bottle": {
+  "url": "https://opengameart.org/content/breaking-bottle",
+  "title": "Breaking Bottle",
+  "author": "spookymodem",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "A glass bottle being shattered.",
+  "fichiers": [
+   "Bottle Break.wav"
+  ]
+ },
+ "ice-breakingshattering": {
+  "url": "https://opengameart.org/content/ice-breakingshattering",
+  "title": "Ice breaking/shattering",
+  "author": "IgnasD",
+  "licences": [
+   "CC0"
+  ],
+  "description": "--- Brightening the video games industry. 🙏☀️ www.crystalgames.space",
+  "fichiers": [
+   "IceShatters_0.zip"
+  ]
+ },
+ "glass-break": {
+  "url": "https://opengameart.org/content/glass-break",
+  "title": "Glass Break",
+  "author": "Till Behrend",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Glass Break Sound created for Duckstruction Includes the game ready sound file. You are a cute duckling destroying the city, because a rolling hamster killed your family. This art was uploaded with permission by the author Till Behrend .",
+  "fichiers": [
+   "glass_breaking.wav"
+  ]
+ },
+ "wooden-debris": {
+  "url": "https://opengameart.org/content/wooden-debris",
+  "title": "Wooden Debris",
+  "author": "spookymodem",
+  "licences": [
+   "CC-BY 3.0"
+  ],
+  "description": "Moving wooden debris around.",
+  "fichiers": [
+   "Moving Wood.wav"
+  ]
+ },
+ "68-workshop-sounds": {
+  "url": "https://opengameart.org/content/68-workshop-sounds",
+  "title": "68 Workshop Sounds",
+  "author": "bart",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Recorded in my garage with various tools. Credit appreciated. :)",
+  "fichiers": [
+   "workshop.7z"
+  ]
+ },
+ "chain-winch-sounds": {
+  "url": "https://opengameart.org/content/chain-winch-sounds",
+  "title": "Chain winch sounds",
+  "author": "bart",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Not perfect, but they work well enough as background sounds. Credit appreciated. :)",
+  "fichiers": [
+   "winch.zip"
+  ]
+ },
+ "crash-collision": {
+  "url": "https://opengameart.org/content/crash-collision",
+  "title": "Crash Collision",
+  "author": "qubodup",
+  "licences": [
+   "CC0"
+  ],
+  "description": "Stapler + Lock + Click = Collision for racing games? (Own recordings used only)",
+  "fichiers": [
+   "qubodup-crash.ogg"
+  ]
+ }
+}

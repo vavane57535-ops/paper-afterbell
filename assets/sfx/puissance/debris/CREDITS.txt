@@ -1,0 +1,57 @@
+CRÉDITS — bruitages puissance/debris
+
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
+téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
+Aucun son n’a été synthétisé.
+
+Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
+InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
+BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+
+- BigSoundBank : « Broken Plate #1 » (#1643)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/broken-plate-1-s1643.html
+  fichiers : eclats_ceramique_01.wav
+
+- BigSoundBank : « Broken plate #2 » (#1644)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/broken-plate-2-s1644.html
+  fichiers : eclats_ceramique_02.wav
+
+- BigSoundBank : « Broken plate #3 » (#1645)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/broken-plate-3-s1645.html
+  fichiers : eclats_ceramique_03.wav
+
+- BigSoundBank : « Chainsaw and falling tree » (#2750)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/chainsaw-and-falling-tree-s2750.html
+  fichiers : chute_arbre_01.wav
+
+- BigSoundBank : « Unloading logs » (#1441)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/unloading-logs-s1441.html
+  fichiers : effondrement_01.wav, effondrement_02.wav
+
+- BigSoundBank : « Wheelbarrow of limestone, reversed » (#1634)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/wheelbarrow-of-limestone-reversed-s1634.html
+  fichiers : eboulis_gravats_01.wav, eboulis_gravats_02.wav
+
+- 75 CC0 breaking / falling / hit sfx
+  auteur : rubberduck
+  licence : CC0
+  source : https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  fichiers : cassure_01.wav, cassure_02.wav, cassure_03.wav, retombee_debris_01.wav, retombee_debris_02.wav, retombee_debris_03.wav, retombee_debris_04.wav, retombee_debris_05.wav, retombee_pierres_01.wav, retombee_pierres_02.wav, retombee_pierres_03.wav, retombee_pierres_04.wav
+
+- Wooden Debris
+  auteur : spookymodem
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/wooden-debris
+  fichiers : debris_bois_01.wav

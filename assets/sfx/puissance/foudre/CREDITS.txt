@@ -1,0 +1,93 @@
+CRÉDITS — bruitages puissance/foudre
+
+Tous les fichiers sont de vrais enregistrements (ou du design sonore fait à partir d’enregistrements),
+téléchargés puis seulement découpés / convertis (48 kHz 16 bits) / normalisés (crête -1 dBFS) / fondus 5-10 ms.
+Aucun son n’a été synthétisé.
+
+Mention à afficher au générique : « Bruitages : Joseph Sardin (BigSoundBank.com, CC0) ; Eric Matyas (www.soundimage.org) ;
+InspectorJ, qubodup, spookymodem, dklon, gryc, Gregor Quendel, AntumDeluge (OpenGameArt.org, CC-BY) ; rubberduck, bart,
+BMacZero, WuxiaScrub, Tsorthan Grove (OpenGameArt.org, CC0) »  (ne garder que les auteurs réellement utilisés).
+
+- Soundimage.org – SFX Weather (Thunder_6-13-22)
+  auteur : Eric Matyas (www.soundimage.org)
+  licence : Soundimage : libre avec attribution obligatoire (« Sound effects: Eric Matyas, www.soundimage.org »)
+  source : https://soundimage.org/sfx-weather/
+  fichiers : tonnerre_vent_01.wav
+
+- Thunder, Very Close, Rain, 01
+  auteur : InspectorJ
+  licence : CC-BY 3.0
+  source : https://opengameart.org/content/thunder-very-close-rain-01
+  fichiers : tonnerre_proche_01.wav
+
+- BigSoundBank : « Thunder #1 » (#2718)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-s2718.html
+  fichiers : tonnerre_long_01.wav
+
+- BigSoundBank : « Thunder #10 » (#3183)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-10-s3183.html
+  fichiers : tonnerre_long_05.wav
+
+- BigSoundBank : « Thunder #11 » (#3184)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-11-s3184.html
+  fichiers : tonnerre_long_06.wav
+
+- BigSoundBank : « Thunder #2 » (#3113)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-2-s3113.html
+  fichiers : tonnerre_court_01.wav
+
+- BigSoundBank : « Thunder #3 » (#3114)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-3-s3114.html
+  fichiers : tonnerre_01.wav
+
+- BigSoundBank : « Thunder #4 » (#3115)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-4-s3115.html
+  fichiers : tonnerre_02.wav
+
+- BigSoundBank : « Thunder #5 » (#3116)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-5-s3116.html
+  fichiers : tonnerre_long_02.wav
+
+- BigSoundBank : « Thunder #6 » (#3179)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-6-s3179.html
+  fichiers : tonnerre_03.wav
+
+- BigSoundBank : « Thunder #7 » (#3180)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-7-s3180.html
+  fichiers : tonnerre_04.wav
+
+- BigSoundBank : « Thunder #8 » (#3181)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-8-s3181.html
+  fichiers : tonnerre_long_03.wav
+
+- BigSoundBank : « Thunder #9 » (#3182)
+  auteur : Joseph Sardin
+  licence : CC0 1.0 (domaine public)
+  source : https://bigsoundbank.com/thunder-9-s3182.html
+  fichiers : tonnerre_long_04.wav
+
+- Rain + Long Thunder
+  auteur : WuxiaScrub
+  licence : CC0
+  source : https://opengameart.org/content/rain-long-thunder
+  fichiers : tonnerre_pluie_01.wav

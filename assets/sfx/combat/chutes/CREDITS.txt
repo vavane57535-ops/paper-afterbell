@@ -1,0 +1,101 @@
+CRÉDITS DES BRUITAGES — assets/sfx/combat/chutes/
+========================================================================
+Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
+Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
+49 fichiers, 14 sources.
+
+À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
+  - « Bone, Fall, Ledge Climbing, Impact (Yo Frankie!) » par Yo Frankie! (Blender Foundation), publié par Lamoot — CC-BY 3.0 — https://opengameart.org/content/bone-fall-ledge-climbing-impact-yo-frankie
+  - « Body Hitting Ground » par dklon — CC-BY 3.0 — https://opengameart.org/content/body-hitting-ground
+  - « Super Foley Pack » par dklon — CC-BY 3.0 — https://opengameart.org/content/super-foley-pack
+  Les sources CC0 (BigSoundBank / Joseph Sardin, etc.) ne demandent rien, mais on les remercie aussi.
+
+DÉTAIL PAR SOURCE
+------------------------------------------------------------------------
+Pack    : Body Hitting Ground
+Auteur  : dklon
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/body-hitting-ground
+Fichiers (4) : chute_corps_sourde_01.wav, chute_corps_sourde_02.wav, chute_corps_sourde_03.wav, chute_corps_sourde_04.wav
+
+Pack    : Bone, Fall, Ledge Climbing, Impact (Yo Frankie!)
+Auteur  : Yo Frankie! (Blender Foundation), publié par Lamoot
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/bone-fall-ledge-climbing-impact-yo-frankie
+Fichiers (1) : chute_legere_01.wav
+
+Pack    : Super Foley Pack
+Auteur  : dklon
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/super-foley-pack
+Fichiers (5) : chute_corps_sol_01.wav, chute_corps_sol_02.wav, chute_corps_sol_03.wav, chute_corps_sol_04.wav, chute_corps_sol_05.wav
+
+Pack    : 100 CC0 metal and wood SFX
+Auteur  : rubberduck
+Licence : CC0
+URL     : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+Fichiers (5) : impact_mur_01.wav, impact_mur_02.wav, impact_mur_03.wav, impact_mur_04.wav, impact_mur_metal_01.wav
+
+Pack    : 12 wet towel hitting/falling/punching floor sounds
+Auteur  : qubodup (Iwan Gabovitch)
+Licence : CC0
+URL     : https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds
+Fichiers (8) : impact_sol_lourd_01.wav, impact_sol_lourd_02.wav, impact_sol_lourd_03.wav, impact_sol_lourd_04.wav, impact_sol_lourd_05.wav, impact_sol_lourd_06.wav, impact_sol_lourd_07.wav, impact_sol_lourd_08.wav
+
+Pack    : BigSoundBank : « Body Fall #1 » (#2452)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/body-fall-1-s2452.html
+Fichiers (1) : chute_corps_carrelage_01.wav
+
+Pack    : BigSoundBank : « Body Fall #2 » (#2453)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/body-fall-2-s2453.html
+Fichiers (1) : chute_corps_carrelage_02.wav
+
+Pack    : BigSoundBank : « Body fall #3 » (#2454)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/body-fall-3-s2454.html
+Fichiers (1) : chute_corps_carrelage_03.wav
+
+Pack    : BigSoundBank : « Body fall #4 » (#2455)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/body-fall-4-s2455.html
+Fichiers (1) : chute_corps_carrelage_04.wav
+
+Pack    : BigSoundBank : « Body fall #5 » (#2456)
+Auteur  : Joseph Sardin (avec Kellian F. et Yoann B.)
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/body-fall-5-s2456.html
+Fichiers (1) : chute_corps_carrelage_05.wav
+
+Pack    : BigSoundBank : « Canvas bag on floor » (#0576)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/canvas-bag-on-floor-s0576.html
+Fichiers (4) : chute_sac_01.wav, chute_sac_02.wav, chute_sac_03.wav, chute_sac_04.wav
+
+Pack    : BigSoundBank : « Dig With a Shovel » (#1305)
+Auteur  : Joseph Sardin
+Licence : CC0 1.0 (domaine public)
+URL     : https://bigsoundbank.com/dig-with-a-shovel-s1305.html
+Fichiers (7) : glissade_terre_01.wav, glissade_terre_02.wav, glissade_terre_03.wav, glissade_terre_04.wav, glissade_terre_05.wav, glissade_terre_06.wav, glissade_terre_07.wav
+
+Pack    : Scrapes
+Auteur  : Jordan Irwin (AntumDeluge)
+Licence : CC0
+URL     : https://opengameart.org/content/scrapes
+Fichiers (8) : glissade_pierre_01.wav, glissade_pierre_02.wav, glissade_pierre_03.wav, glissade_pierre_04.wav, glissade_pierre_05.wav, glissade_pierre_06.wav, glissade_pierre_07.wav, glissade_pierre_08.wav
+
+Pack    : Sound Effects Pack
+Auteur  : OwlishMedia
+Licence : CC0
+URL     : https://opengameart.org/content/sound-effects-pack
+Fichiers (2) : glissade_legere_01.wav, glissade_legere_02.wav
+
+Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/
+           CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/
+           Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)

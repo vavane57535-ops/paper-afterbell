@@ -16,7 +16,8 @@
   "pack": "BigSoundBank : « Punch #4 » (#2459)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_02.wav",
@@ -35,7 +36,8 @@
   "pack": "BigSoundBank : « Punch #5 » (#2460)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_03.wav",
@@ -54,7 +56,8 @@
   "pack": "BigSoundBank : « Punch #6 » (#2461)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_04.wav",
@@ -73,7 +76,8 @@
   "pack": "BigSoundBank : « Punch #7 » (#2462)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_05.wav",
@@ -86,13 +90,14 @@
    "bruitage"
   ],
   "description": "Coup de poing bruité en studio (frappe sèche et claquante, petite queue) : coup moyen net.",
-  "duree_s": 0.588,
+  "duree_s": 0.585,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/punch-9-s2464.html",
   "pack": "BigSoundBank : « Punch #9 » (#2464)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_06.wav",
@@ -105,13 +110,14 @@
    "bruitage"
   ],
   "description": "Coup de poing bruité en studio (frappe sèche et claquante, petite queue) : coup moyen net.",
-  "duree_s": 0.499,
+  "duree_s": 0.455,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/punch-10-s2465.html",
   "pack": "BigSoundBank : « Punch #10 » (#2465)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_07.wav",
@@ -124,13 +130,14 @@
    "bruitage"
   ],
   "description": "Coup de poing bruité en studio (frappe sèche et claquante, petite queue) : coup moyen net.",
-  "duree_s": 0.53,
+  "duree_s": 0.495,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/punch-11-s2466.html",
   "pack": "BigSoundBank : « Punch #11 » (#2466)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_08.wav",
@@ -149,7 +156,8 @@
   "pack": "BigSoundBank : « Punch #12 » (#2467)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_poing_moyen_09.wav",
@@ -162,13 +170,14 @@
    "bruitage"
   ],
   "description": "Coup de poing bruité en studio (frappe sèche et claquante, petite queue) : coup moyen net.",
-  "duree_s": 0.478,
+  "duree_s": 0.443,
   "intensite": "moyenne",
   "source": "https://bigsoundbank.com/punch-13-s2468.html",
   "pack": "BigSoundBank : « Punch #13 » (#2468)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_01.wav",
@@ -186,7 +195,8 @@
   "pack": "BigSoundBank : « Punch #8 » (#2463)",
   "auteur": "Joseph Sardin (avec Kellian F. et Yoann B.)",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_02.wav",
@@ -205,7 +215,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_03.wav",
@@ -224,7 +235,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_04.wav",
@@ -243,7 +255,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_05.wav",
@@ -262,7 +275,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_06.wav",
@@ -281,7 +295,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_07.wav",
@@ -300,7 +315,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_08.wav",
@@ -319,7 +335,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_09.wav",
@@ -338,7 +355,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_10.wav",
@@ -357,7 +375,8 @@
   "pack": "BigSoundBank : « Punch #2 » (#0444)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_poing_lourd_11.wav",
@@ -369,13 +388,14 @@
    "lourd"
   ],
   "description": "Gros coup de poing (seulement l’impact : la voix « tiens » qui suit est coupée).",
-  "duree_s": 0.184,
+  "duree_s": 0.142,
   "intensite": "forte",
   "source": "https://bigsoundbank.com/punch-s0105.html",
   "pack": "BigSoundBank : « Punch #1 » (#0105)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_poing_tres_lourd_01.wav",
@@ -394,7 +414,8 @@
   "pack": "Punch",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/coups/coup_poing_tres_lourd_02.wav",
@@ -413,7 +434,8 @@
   "pack": "Punch",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.006
  },
  {
   "fichier": "combat/coups/coup_poing_tres_lourd_03.wav",
@@ -432,7 +454,8 @@
   "pack": "Punch",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/coups/coup_poing_tres_lourd_04.wav",
@@ -451,7 +474,8 @@
   "pack": "Punch",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.004
  },
  {
   "fichier": "combat/coups/coup_poing_tres_lourd_05.wav",
@@ -470,7 +494,8 @@
   "pack": "Punch",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/coups/coup_sec_leger_01.wav",
@@ -490,7 +515,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_sec_leger_02.wav",
@@ -510,7 +536,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_sec_leger_03.wav",
@@ -530,7 +557,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_sec_leger_04.wav",
@@ -550,7 +578,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_sec_leger_05.wav",
@@ -570,7 +599,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_sec_leger_06.wav",
@@ -590,7 +620,8 @@
   "pack": "BigSoundBank : « Punch #3 » (#0806)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/coups/coup_sec_leger_07.wav",
@@ -608,7 +639,8 @@
   "pack": "Thwack Sounds",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.006
  },
  {
   "fichier": "combat/coups/coup_sec_leger_08.wav",
@@ -626,7 +658,8 @@
   "pack": "Thwack Sounds",
   "auteur": "Jordan Irwin (AntumDeluge)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_01.wav",
@@ -646,7 +679,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.009
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_02.wav",
@@ -666,7 +700,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_03.wav",
@@ -686,7 +721,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_04.wav",
@@ -700,13 +736,14 @@
    "leger"
   ],
   "description": "Serviette mouillée claquée sur un dos humain : coup rapide et charnu, idéal pour les enchaînements.",
-  "duree_s": 0.486,
+  "duree_s": 0.454,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds",
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.107
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_05.wav",
@@ -726,7 +763,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.003
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_06.wav",
@@ -746,7 +784,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.006
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_07.wav",
@@ -760,13 +799,14 @@
    "leger"
   ],
   "description": "Serviette mouillée claquée sur un dos humain : coup rapide et charnu, idéal pour les enchaînements.",
-  "duree_s": 0.315,
+  "duree_s": 0.313,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds",
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.018
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_08.wav",
@@ -780,13 +820,14 @@
    "leger"
   ],
   "description": "Serviette mouillée claquée sur un dos humain : coup rapide et charnu, idéal pour les enchaînements.",
-  "duree_s": 0.542,
+  "duree_s": 0.538,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds",
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.057
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_09.wav",
@@ -806,7 +847,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.01
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_10.wav",
@@ -826,7 +868,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.023
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_11.wav",
@@ -846,7 +889,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_leger_fouette_12.wav",
@@ -866,7 +910,8 @@
   "pack": "40 wet towel club/pound/hit/attack sounds",
   "auteur": "qubodup (Iwan Gabovitch)",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.006
  },
  {
   "fichier": "combat/coups/claque_01.wav",
@@ -884,7 +929,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_02.wav",
@@ -902,7 +948,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/coups/claque_03.wav",
@@ -920,7 +967,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_04.wav",
@@ -938,7 +986,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/coups/claque_05.wav",
@@ -956,7 +1005,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_06.wav",
@@ -974,7 +1024,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_07.wav",
@@ -992,7 +1043,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_08.wav",
@@ -1010,7 +1062,8 @@
   "pack": "BigSoundBank : « Slaps » (#0597)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_09.wav",
@@ -1021,13 +1074,14 @@
    "peau"
   ],
   "description": "Claque franche et brillante (gifle), peau contre peau.",
-  "duree_s": 0.418,
+  "duree_s": 0.38,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/claque_poignet_01.wav",
@@ -1039,13 +1093,14 @@
    "tape"
   ],
   "description": "Claque sur le poignet / l’avant-bras (bruitage de film) : tape sèche, utile pour une main qui écarte un coup.",
-  "duree_s": 0.39,
+  "duree_s": 0.358,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.037
  },
  {
   "fichier": "combat/coups/claque_poignet_02.wav",
@@ -1057,13 +1112,14 @@
    "tape"
   ],
   "description": "Claque sur le poignet / l’avant-bras (bruitage de film) : tape sèche, utile pour une main qui écarte un coup.",
-  "duree_s": 0.273,
+  "duree_s": 0.223,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.02
  },
  {
   "fichier": "combat/coups/claque_poignet_03.wav",
@@ -1075,13 +1131,14 @@
    "tape"
   ],
   "description": "Claque sur le poignet / l’avant-bras (bruitage de film) : tape sèche, utile pour une main qui écarte un coup.",
-  "duree_s": 0.269,
+  "duree_s": 0.213,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.025
  },
  {
   "fichier": "combat/coups/claque_legere_01.wav",
@@ -1099,7 +1156,8 @@
   "pack": "BigSoundBank : « Spanking » (#1152)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_legere_02.wav",
@@ -1117,7 +1175,8 @@
   "pack": "BigSoundBank : « Spanking » (#1152)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_legere_03.wav",
@@ -1135,7 +1194,8 @@
   "pack": "BigSoundBank : « Spanking » (#1152)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/claque_legere_04.wav",
@@ -1153,7 +1213,8 @@
   "pack": "BigSoundBank : « Spanking » (#1152)",
   "auteur": "Joseph Sardin",
   "licence": "CC0 1.0 (domaine public)",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.007
  },
  {
   "fichier": "combat/coups/coup_ventre_01.wav",
@@ -1166,13 +1227,14 @@
    "coup"
   ],
   "description": "Coup porté sur la poitrine / le ventre (bruitage de film) : impact sourd et étouffé dans le corps.",
-  "duree_s": 0.203,
+  "duree_s": 0.126,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_ventre_02.wav",
@@ -1185,13 +1247,14 @@
    "coup"
   ],
   "description": "Coup porté sur la poitrine / le ventre (bruitage de film) : impact sourd et étouffé dans le corps.",
-  "duree_s": 0.199,
+  "duree_s": 0.117,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_ventre_03.wav",
@@ -1204,13 +1267,14 @@
    "coup"
   ],
   "description": "Coup porté sur la poitrine / le ventre (bruitage de film) : impact sourd et étouffé dans le corps.",
-  "duree_s": 0.169,
+  "duree_s": 0.129,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.024
  },
  {
   "fichier": "combat/coups/coup_ventre_04.wav",
@@ -1223,13 +1287,14 @@
    "coup"
   ],
   "description": "Coup porté sur la poitrine / le ventre (bruitage de film) : impact sourd et étouffé dans le corps.",
-  "duree_s": 0.241,
+  "duree_s": 0.191,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.081
  },
  {
   "fichier": "combat/coups/coup_ventre_05.wav",
@@ -1242,13 +1307,14 @@
    "coup"
   ],
   "description": "Coup porté sur la poitrine / le ventre (bruitage de film) : impact sourd et étouffé dans le corps.",
-  "duree_s": 0.233,
+  "duree_s": 0.194,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.086
  },
  {
   "fichier": "combat/coups/coup_ventre_sourd_01.wav",
@@ -1267,7 +1333,8 @@
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.011
  },
  {
   "fichier": "combat/coups/coup_ventre_sourd_02.wav",
@@ -1286,7 +1353,8 @@
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.008
  },
  {
   "fichier": "combat/coups/coup_ventre_sourd_03.wav",
@@ -1299,13 +1367,14 @@
    "corps"
   ],
   "description": "Frappe à main nue sur la peau d’un djembé : « boum » sourd et rond, à utiliser comme coup dans le ventre.",
-  "duree_s": 0.222,
+  "duree_s": 0.219,
   "intensite": "moyenne",
   "source": "https://opengameart.org/content/sound-effects-pack",
   "pack": "Sound Effects Pack",
   "auteur": "OwlishMedia",
   "licence": "CC0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_lourd_cuir_01.wav",
@@ -1318,13 +1387,14 @@
    "pied"
   ],
   "description": "Coup lourd sur du cuir (veste / gant), bruitage de film : impact claquant avec froissement de cuir.",
-  "duree_s": 0.33,
+  "duree_s": 0.267,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/coup_lourd_cuir_02.wav",
@@ -1337,13 +1407,14 @@
    "pied"
   ],
   "description": "Coup lourd sur du cuir (veste / gant), bruitage de film : impact claquant avec froissement de cuir.",
-  "duree_s": 0.551,
+  "duree_s": 0.367,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_lourd_cuir_03.wav",
@@ -1356,13 +1427,14 @@
    "pied"
   ],
   "description": "Coup lourd sur du cuir (veste / gant), bruitage de film : impact claquant avec froissement de cuir.",
-  "duree_s": 0.332,
+  "duree_s": 0.271,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.014
  },
  {
   "fichier": "combat/coups/coup_lourd_cuir_04.wav",
@@ -1375,13 +1447,14 @@
    "pied"
   ],
   "description": "Coup lourd sur du cuir (veste / gant), bruitage de film : impact claquant avec froissement de cuir.",
-  "duree_s": 0.339,
+  "duree_s": 0.27,
   "intensite": "forte",
   "source": "https://opengameart.org/content/super-foley-pack",
   "pack": "Super Foley Pack",
   "auteur": "dklon",
   "licence": "CC-BY 3.0",
-  "enregistrement_reel": true
+  "enregistrement_reel": true,
+  "impact_s": 0.013
  },
  {
   "fichier": "combat/coups/coup_tres_lourd_kungfu_01.wav",
@@ -1401,6 +1474,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.036,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  },
  {
@@ -1421,6 +1495,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.082,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  },
  {
@@ -1441,6 +1516,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.108,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  },
  {
@@ -1461,6 +1537,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.048,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  },
  {
@@ -1481,6 +1558,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.044,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  },
  {
@@ -1501,6 +1579,7 @@
   "auteur": "CGEffex (enregistrement, freesound #98341), adapté par congusbongus",
   "licence": "CC-BY 3.0",
   "enregistrement_reel": true,
+  "impact_s": 0.049,
   "note": "source déjà très compressée (crête au-dessus de 0 dBFS dans le fichier OGG, sans plateau d’écrêtage)"
  }
 ]

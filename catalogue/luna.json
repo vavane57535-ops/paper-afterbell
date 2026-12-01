@@ -35,9 +35,9 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 8,
-   "description": "Bras croisés de profil : yeux ouverts, yeux fermés, yeux ouverts (un clignement).",
+   "description": "Bras croisés de profil : yeux ouverts (r13_0), yeux fermés (r13_10), yeux ouverts. ATTENTION : r13_10 vient de l'animation d'attente et ses bras croisés ne sont pas dessinés comme ceux de r13_0 (environ 95 pixels changent sur les lignes 25 à 35 de l'image, en plus des yeux) : joué tel quel, les bras sautent pendant le clignement. Clignement propre = copier seulement le haut de r13_10 (lignes 0 à 24 de l'image, la tête) sur r13_0 ; les deux images ont la même taille (26 x 46) et la même position, la tête ne diffère que par les yeux.",
    "usage": "À glisser de temps en temps (toutes les 3-5 s) pendant un plan fixe pour qu'elle ait l'air vivante.",
-   "interdit": "Ne pas répéter en continu (effet GIF)."
+   "interdit": "Ne pas répéter en continu (effet GIF) ; ne pas jouer en plan rapproché sans le collage de la tête seule (sinon les bras bougent)."
   },
   {
    "nom": "attente_impatiente",
@@ -105,8 +105,8 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 12,
-   "description": "Course de profil vers la droite, 8 images (2 foulées). La tête est de profil sur 0-4 et de 3/4 sur 5-7 : c'est dessiné ainsi, le changement revient à chaque foulée, donc la boucle reste régulière.",
-   "usage": "Courir à vitesse normale (avant le sprint).",
+   "description": "Course de profil vers la droite, 8 images = 2 foulées (0-3 et 4-7, mêmes largeurs d'images). La tête est de profil sur 0-4 et tournée de 3/4 vers la caméra sur 5-7 : c'est dessiné ainsi, la boucle est régulière, mais la tête tourne une fois par cycle (environ 1,5 fois par seconde à 12 i/s).",
+   "usage": "Courir à vitesse normale (avant le sprint), de préférence en plan large où la tête qui tourne ne se remarque pas.",
    "interdit": "Ne pas utiliser pour la marche lente ; ne pas jouer à l'envers."
   },
   {
@@ -286,6 +286,22 @@
    "categorie": "transition",
    "images": [
     "r15_0",
+    "r15_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Bras croisés, elle lève la tête vers le haut-droite (0) puis lève les yeux, yeux ouverts tournés vers le ciel (1). Les images suivantes de la planche (r15_2, r15_3) FERMENT les yeux : voir 'leve_le_nez_hmph'.",
+   "usage": "Regarder quelque chose qui arrive du ciel, un bâtiment, un personnage en hauteur ; garder r15_1 ensuite.",
+   "interdit": "Ne pas utiliser comme coup reçu au menton ; ne pas prolonger avec r15_2/r15_3 (elle fermerait les yeux)."
+  },
+  {
+   "nom": "leve_le_nez_hmph",
+   "categorie": "emotion",
+   "images": [
+    "r15_0",
     "r15_1",
     "r15_2",
     "r15_3"
@@ -294,10 +310,10 @@
    "boucle": "non",
    "impact": null,
    "ancre": "pieds",
-   "fps_conseille": 8,
-   "description": "Lève progressivement la tête vers le haut (droite), corps immobile.",
-   "usage": "Regarder quelque chose qui arrive du ciel, un bâtiment, un personnage en hauteur ; garder r15_3 ensuite.",
-   "interdit": "Ne pas utiliser comme coup reçu au menton."
+   "fps_conseille": 6,
+   "description": "Bras croisés de profil, elle lève la tête (0-1) puis ferme les yeux : paupières qui tombent (2), yeux fermés, nez en l'air (3). Pose classique de Blaze fière et vexée.",
+   "usage": "Dédain, fierté, vexée, « hmph ! », snober quelqu'un, refuser d'écouter ; garder r15_3 ensuite (pose 'nez_en_l_air_hmph').",
+   "interdit": "Ne pas utiliser pour regarder le ciel ou une menace en hauteur (elle finit les yeux fermés)."
   },
   {
    "nom": "se_met_en_boule",
@@ -354,17 +370,16 @@
    "images": [
     "r25_5",
     "r25_6",
-    "r25_7",
-    "r25_8"
+    "r25_7"
    ],
    "regarde": "D",
    "boucle": "non",
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 10,
-   "description": "De 3/4 dos, elle pivote vers la droite et se met en garde, mains en avant.",
-   "usage": "Se retourner vers un ennemi qui arrive dans son dos, prendre la pose de combat.",
-   "interdit": "Ne pas utiliser comme coup de poing (aucune image de frappe)."
+   "description": "De 3/4 dos (0), elle pivote vers la droite, une main en avant (1), et se met en garde, poings serrés devant la poitrine (2).",
+   "usage": "Se retourner vers un ennemi qui arrive dans son dos, prendre la pose de combat ; garder r25_7 (pose 'en_garde'). Enchaîne aussi après les combos de coups de pied qui finissent de dos.",
+   "interdit": "Ne pas utiliser comme coup de poing ni comme blocage (aucune image de frappe ni de parade)."
   },
   {
    "nom": "boule",
@@ -627,6 +642,7 @@
    "nom": "balayage_de_feu_circulaire",
    "categorie": "attaque",
    "images": [
+    "r25_8",
     "r25_9",
     "r25_10",
     "r25_11",
@@ -638,10 +654,10 @@
    ],
    "regarde": "D",
    "boucle": "non",
-   "impact": 4,
+   "impact": 5,
    "ancre": "pieds",
    "fps_conseille": 14,
-   "description": "En garde bras en arrière (0-1), pivote de dos (2), lance un fouet de feu (3), anneau de feu tout autour d'elle à la taille (4 = contact des deux côtés), le feu passe derrière elle et s'éteint (5-7).",
+   "description": "En garde, elle ramène le bras en arrière (0-2), pivote de dos avec une étincelle au bout des doigts (3), lance un fouet de feu vers la droite (4), anneau de feu tout autour d'elle à la taille (5 = contact des deux côtés), le feu passe derrière elle et s'éteint (6-8).",
    "usage": "Repousser des ennemis des deux côtés, attaque de zone au sol.",
    "interdit": "Ne pas boucler."
   },
@@ -864,7 +880,7 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Flash blanc (0), puis de face, crie, poings le long du corps, et sa fourrure passe du violet (1) au rose (2) puis au rouge (3).",
+   "description": "Flash blanc (0), puis de face, crie, poings le long du corps, et sa fourrure passe du violet (1) au rose (2) puis au rouge (3). Sur 1-3 les pieds sont en pointe et les jambes pendent : elle s'élève légèrement.",
    "usage": "Transformation en forme super / embrasement de colère (forme de feu rouge).",
    "interdit": "Ne pas utiliser pour une simple colère de dialogue (c'est un changement de forme)."
   },
@@ -895,7 +911,7 @@
    "impact": null,
    "ancre": "centre",
    "fps_conseille": 10,
-   "description": "Projetée en arrière (vers la gauche), jambes en l'air, bras qui battent, grimace.",
+   "description": "Projetée en arrière (vers la gauche de la planche), jambes en l'air vers la droite, bras qui battent, yeux écarquillés, affolée.",
    "usage": "Gros coup reçu qui l'envoie voler.",
    "interdit": "Ne pas utiliser comme saut volontaire ni comme pose de chute pour charger un coup."
   },
@@ -930,8 +946,28 @@
    "ancre": "pieds",
    "fps_conseille": 10,
    "description": "Tombe en culbute tête la première (0), à l'envers jambes en l'air (1), roule sur le dos (2), finit à plat ventre en tendant la main (3).",
-   "usage": "Chute après un coup / trébucher violemment.",
-   "interdit": "Ne pas utiliser pour un salto volontaire (prendre 'salto')."
+   "usage": "Chute EN AVANT (elle roule vers la droite de la planche) : coup reçu dans le dos, élan qui l'emporte ; c'est la fin de 'trebuche_et_tombe'.",
+   "interdit": "Ne pas utiliser pour un coup reçu de face (elle tomberait vers l'adversaire) ; ne pas utiliser pour un salto volontaire (prendre 'salto')."
+  },
+  {
+   "nom": "trebuche_et_tombe",
+   "categorie": "degat",
+   "images": [
+    "r22_12",
+    "r22_13",
+    "r22_14",
+    "r22_15",
+    "r22_16",
+    "r22_17"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Trébuche en avant : bascule, genou levé, tête qui part vers l'avant (0), tend le bras pour se rattraper (1), plonge tête la première (2), culbute à l'envers jambes en l'air (3), roule sur le dos (4), finit à plat ventre en tendant la main (5).",
+   "usage": "Trébucher sur un obstacle, se prendre les pieds, gag de chute en avant ; garder r22_17 ('au_sol_tend_la_main').",
+   "interdit": "Elle tombe EN AVANT (vers la droite de la planche) : ne pas utiliser pour un coup reçu de face (prendre 'touche' puis 'projetee_en_arriere') ; pas un salto volontaire."
   },
   {
    "nom": "a_plat_ventre",
@@ -1007,9 +1043,9 @@
    "impact": null,
    "ancre": "pieds",
    "fps_conseille": 6,
-   "description": "Assise par terre jambes tendues vers la droite : éveillée (0-1), ferme les yeux (2-3), pique du nez (4-5), relève la tête endormie (6-7), se réveille (8-10).",
-   "usage": "Somnoler pendant une longue attente, gag d'ennui.",
-   "interdit": "Ne pas utiliser comme KO."
+   "description": "Assise par terre jambes tendues vers la droite : éveillée (0-1), ferme les yeux (2-3), pique du nez (4-5), tête tombée vers l'avant, endormie (6-7), entrouvre les yeux (8), les paupières retombent (9) et elle se rendort (10). Elle FINIT ENDORMIE.",
+   "usage": "Somnoler pendant une longue attente, gag d'ennui. Pour un réveil, s'arrêter sur l'image 8 (r21_8, yeux ouverts) puis passer à 'assise_regard_devant'.",
+   "interdit": "Ne pas utiliser comme KO ; ne pas finir sur r21_10 si elle doit être réveillée (elle a les yeux fermés)."
   },
   {
    "nom": "parle_tete_profil",
@@ -1178,7 +1214,7 @@
    "image": "r15_15",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Profil droit, bras croisés, bouche entrouverte.",
+   "description": "Profil droit, bras croisés, bouche entrouverte. Les bras ne sont pas dessinés comme sur r13_0 (environ 100 pixels changent sous le menton) : ne pas l'alterner avec r13_0 pour faire parler.",
    "usage": "parle calmement, explique"
   },
   {
@@ -1199,11 +1235,19 @@
   },
   {
    "nom": "regarde_en_haut_fixe",
+   "image": "r15_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, bras croisés, tête levée, yeux ouverts tournés vers le haut.",
+   "usage": "regarde le ciel, une menace en hauteur, espoir"
+  },
+  {
+   "nom": "nez_en_l_air_hmph",
    "image": "r15_3",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Profil droit, tête levée vers le haut.",
-   "usage": "regarde le ciel, une menace en hauteur, espoir"
+   "description": "Profil droit, bras croisés, tête levée, yeux FERMÉS : nez en l'air.",
+   "usage": "dédain, fierté, vexée, « hmph ! », snobe quelqu'un (ne regarde rien : yeux fermés)"
   },
   {
    "nom": "regarde_le_ciel_tete_renversee",
@@ -1434,8 +1478,8 @@
    "image": "r21_4",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Assise, tête tombée en avant (s'endort).",
-   "usage": "épuisée, s'ennuie à mourir"
+   "description": "Assise, tête tombée en avant, yeux fermés (s'endort).",
+   "usage": "épuisée, abattue, s'ennuie à mourir (seule pose assise tête basse)"
   },
   {
    "nom": "assise_regarde_en_l_air",
@@ -1446,12 +1490,12 @@
    "usage": "rêvasse, regarde le ciel"
   },
   {
-   "nom": "assise_tete_basse",
+   "nom": "assise_nez_en_l_air",
    "image": "r21_15",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Assise jambes tendues, tête baissée, visage caché.",
-   "usage": "tristesse, abattue, épuisée après un combat"
+   "description": "Assise jambes tendues, tête LEVÉE, yeux fermés, nez en l'air (même mouvement que r15_3 debout). Ce n'est pas une tête baissée.",
+   "usage": "dédaigneuse assise (« hmph »), ou savoure le soleil / soupir d'aise"
   },
   {
    "nom": "accroupie_prete_a_bondir",
@@ -1462,36 +1506,44 @@
    "usage": "déterminée, aux aguets, va bondir"
   },
   {
-   "nom": "buste_regarde_droite",
+   "nom": "en_garde",
+   "image": "r25_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, en garde de combat, poings serrés devant la poitrine, regard décidé (fin de 'se_retourne_en_garde').",
+   "usage": "prête à se battre, face à l'ennemi, avant une attaque (c'est une garde, pas un blocage de coup)"
+  },
+  {
+   "nom": "tete_et_main_regarde_droite",
    "image": "r22_6",
    "regarde": "D",
    "ancre": "centre",
-   "description": "BUSTE SEUL (tête, col et une main gantée en bas, rien sous la taille), tête de 3/4 vers la droite.",
-   "usage": "plan rapproché de dialogue (bas du cadre sous la taille)"
+   "description": "TÊTE + COL + UNE MAIN gantée juste sous le menton : il n'y a NI torse NI épaules (ce n'est pas un buste). Tête de 3/4 vers la droite.",
+   "usage": "très gros plan coupé juste sous le col (main hors cadre), ou tête qui dépasse d'un obstacle (mur, rebord, caisse) avec la main posée dessus ; jamais en plan rapproché avec le bas visible (tête qui flotte)"
   },
   {
-   "nom": "buste_regarde_camera",
+   "nom": "tete_et_main_regarde_camera",
    "image": "r22_7",
    "regarde": "F",
    "ancre": "centre",
-   "description": "BUSTE SEUL, tête tournée vers la caméra (3/4 face, les deux yeux visibles).",
-   "usage": "plan rapproché, s'adresse au spectateur/à l'équipe"
+   "description": "TÊTE + COL + UNE MAIN gantée juste sous le menton : il n'y a NI torse NI épaules (ce n'est pas un buste). Tête tournée vers la caméra (3/4 face, les deux yeux visibles).",
+   "usage": "très gros plan coupé juste sous le col (main hors cadre), ou tête qui dépasse d'un obstacle (mur, rebord, caisse) avec la main posée dessus ; jamais en plan rapproché avec le bas visible (tête qui flotte)"
   },
   {
-   "nom": "buste_regard_baisse",
+   "nom": "tete_et_main_regard_baisse",
    "image": "r22_8",
    "regarde": "D",
    "ancre": "centre",
-   "description": "BUSTE SEUL, tête de profil droit.",
-   "usage": "plan rapproché, écoute, regarde son interlocuteur à droite"
+   "description": "TÊTE + COL + UNE MAIN gantée juste sous le menton : il n'y a NI torse NI épaules (ce n'est pas un buste). Tête de profil droit, regard baissé.",
+   "usage": "très gros plan coupé juste sous le col (main hors cadre), ou tête qui dépasse d'un obstacle (mur, rebord, caisse) avec la main posée dessus ; jamais en plan rapproché avec le bas visible (tête qui flotte)"
   },
   {
-   "nom": "buste_regard_detourne",
+   "nom": "tete_et_main_regard_detourne",
    "image": "r22_9",
    "regarde": "D",
    "ancre": "centre",
-   "description": "BUSTE SEUL, tête tournée vers le fond (3/4 dos), regard vers la droite.",
-   "usage": "plan rapproché, se détourne, regarde ailleurs (gênée, pensive)"
+   "description": "TÊTE + COL + UNE MAIN gantée juste sous le menton : il n'y a NI torse NI épaules (ce n'est pas un buste). Tête tournée vers le fond (3/4 dos), regard vers la droite.",
+   "usage": "très gros plan coupé juste sous le col (main hors cadre), ou tête qui dépasse d'un obstacle (mur, rebord, caisse) avec la main posée dessus ; jamais en plan rapproché avec le bas visible (tête qui flotte)"
   },
   {
    "nom": "au_sol_tend_la_main",
@@ -1506,8 +1558,8 @@
    "image": "r22_20",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Allongée sur le ventre, jambes repliées en l'air, fait coucou de la main.",
-   "usage": "détendue, taquine, 'salut !'"
+   "description": "Allongée par terre, tête et buste relevés à gauche de l'image, jambes tendues à plat vers la droite, visage tourné vers la caméra, fait coucou de la main levée.",
+   "usage": "détendue, taquine, « salut ! », ou tombée par terre qui fait signe que tout va bien"
   },
   {
    "nom": "regarde_le_ciel_de_face",
@@ -1654,20 +1706,20 @@
    "usage": "hésite, réfléchit, retient un rire"
   },
   {
-   "nom": "reveuse_mains_jointes",
+   "nom": "reveuse_en_l_air_mains_jointes",
    "image": "r29_11",
-   "regarde": "F",
-   "ancre": "pieds",
-   "description": "De face, tête levée, yeux fermés, mains jointes sur la poitrine.",
-   "usage": "soulagée, rêveuse, prie, touchée"
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "3/4 droite, tête de PROFIL levée vers le haut, yeux fermés, mains jointes sur la poitrine. EN L'AIR : jambes pendantes, pointes des pieds vers le bas, queue qui pend (mêmes jambes que 'chute_bras_ecartes').",
+   "usage": "en l'air uniquement : flotte de bonheur (gag), s'envole rêveuse, soulagée pendant une chute ; posée au sol elle serait sur la pointe des pieds"
   },
   {
-   "nom": "soupir_tete_levee",
+   "nom": "soupir_en_l_air",
    "image": "r29_12",
-   "regarde": "F",
-   "ancre": "pieds",
-   "description": "De face, tête levée, yeux fermés, bras le long du corps.",
-   "usage": "soupir de soulagement, profite du moment"
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "3/4 droite, tête de PROFIL levée, yeux fermés, bras le long du corps mains ouvertes. EN L'AIR : jambes pendantes, pointes des pieds vers le bas (comme 'chute_bras_ecartes').",
+   "usage": "en l'air uniquement : se laisse tomber/flotter, soupir de soulagement ; pas une pose debout au sol"
   },
   {
    "nom": "accroupie_de_face_reception",
@@ -1694,12 +1746,12 @@
    "usage": "menace, rancune, 'tu vas me le payer'"
   },
   {
-   "nom": "main_levee_face",
+   "nom": "presente_main_basse_face",
    "image": "r29_16",
    "regarde": "F",
    "ancre": "pieds",
-   "description": "De face, une main levée près de l'épaule, l'autre sur la hanche.",
-   "usage": "salut, prend la parole"
+   "description": "De face, une main ouverte tendue sur le côté à hauteur de la taille, l'autre bras le long du corps (début du geste de r29_17). La main n'est PAS levée.",
+   "usage": "explique, présente, « voilà » (enchaîner avec 'explique_main_ouverte_face')"
   },
   {
    "nom": "explique_main_ouverte_face",
@@ -1714,8 +1766,8 @@
    "image": "r29_18",
    "regarde": "D",
    "ancre": "pieds",
-   "description": "Profil droit, yeux fermés, bras tendus devant elle, une jambe levée derrière.",
-   "usage": "étreinte affectueuse d'un ami, réconfort (placer l'autre perso contre elle)"
+   "description": "Profil droit, yeux fermés, penchée en avant, bras tendus devant elle, une jambe levée derrière. C'est la pose de r29_19 où elle enlace Sonic : la jambe levée en fait une étreinte très affectueuse, presque romantique.",
+   "usage": "câlin très affectueux, retrouvailles émues (placer l'autre perso contre ses bras) ; pour un simple réconfort entre amis, préférer une pose plus neutre"
   },
   {
    "nom": "marche_furieuse_poing_en_feu",
@@ -1812,6 +1864,14 @@
    "ancre": "centre",
    "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). Profil, œil rond vide (style cartoon).",
    "usage": "très gros plan : stupéfaction comique"
+  },
+  {
+   "nom": "tete_profil_yeux_en_points",
+   "image": "r1_2",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). Profil, petits yeux en points noirs, regard vide (style cartoon).",
+   "usage": "très gros plan : gag, regard bête/vide, « … », perplexe"
   },
   {
    "nom": "tete_profil_heureuse",
@@ -2028,6 +2088,14 @@
    "ancre": "centre",
    "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). De face, yeux ronds vides.",
    "usage": "très gros plan : stupéfaction comique"
+  },
+  {
+   "nom": "tete_face_yeux_en_points",
+   "image": "r1_7",
+   "regarde": "F",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). De face, petits yeux en points noirs, regard vide (style cartoon).",
+   "usage": "très gros plan : gag, regard bête/vide, « … », perplexe"
   },
   {
    "nom": "tete_face_heureuse",
@@ -2391,14 +2459,6 @@
    "raison": "Luna enlacée avec Sonic (autre personnage collé dans la même image) : inutilisable telle quelle."
   },
   {
-   "image": "r22_12",
-   "raison": "De dos en mouvement, genou levé : on ne sait pas ce qu'elle fait (début de chute ? se retourne ?)."
-  },
-  {
-   "image": "r22_13",
-   "raison": "De dos, bras tendu vers la droite : sens ambigu (coup de poing de dos ? attrape ?)."
-  },
-  {
    "image": "r28_6",
    "raison": "Palette ternie/brunâtre : seulement juste après la silhouette carbonisée (explosion_de_rage)."
   },
@@ -2417,14 +2477,6 @@
   {
    "image": "r18_11",
    "raison": "Silhouette blanche (flash) : seulement en première image de 'transformation_burning'."
-  },
-  {
-   "image": "r1_2",
-   "raison": "Tête de profil sans yeux (pièce détachée)."
-  },
-  {
-   "image": "r1_7",
-   "raison": "Tête de face sans yeux (pièce détachée)."
   },
   {
    "image": "r10_3",
@@ -2548,7 +2600,7 @@
   }
  ],
  "manque": [
-  "garde / blocage d'un coup (bras devant pour parer)",
+  "blocage / parade d'un coup (bras devant pour parer) : il n'y a qu'une garde de combat (pose 'en_garde' r25_7)",
   "coup de poing simple au corps à corps (seulement des coups de pied et des tirs de feu)",
   "chope / projection d'un adversaire",
   "se relève du sol (transition sol -> debout)",
@@ -2558,11 +2610,12 @@
   "victoire de face (poing levé triomphant, pouce levé) : seulement 'crie_bras_leve' et 'de_dos_bras_leves'",
   "animation de bouche en pied pour parler (seulement têtes seules et 'parle_bras_croises_fachee', très discret)",
   "saut normal (montée/descente en pied) hors boule, ressort et chute bras écartés ; atterrissage dédié",
-  "réaction à un coup venant de dos ou de face (seulement 'touche' de profil)",
+  "réaction à un coup venant de face ou de dos en vue de face/de dos : seulement 'touche' de profil (coup de face) et la chute en avant 'culbute_et_finit_au_sol' (coup dans le dos)",
   "lancer du vortex de feu (le vortex apparaît au-dessus de sa main mais aucune image ne le lance)",
   "marche/course de face ou de dos",
-  "tristesse debout en plan large (seulement tête baissée de face r29_14 et assise tête basse r21_15)"
+  "tristesse debout ou assise en plan large : seulement 'tete_baissee_yeux_fermes' de face (r29_14) et 'assise_somnole' (tête tombée, r21_4) ; les larmes n'existent que sur les têtes seules",
+  "clignement propre sur l'idle r13_0 (r13_10 a les bras dessinés autrement : coller seulement la tête, voir 'cligne_des_yeux')"
  ],
  "meilleure_pose_dialogue": "r13_0",
- "notes": "ÉCHELLE NATIVE x1 : la planche n'est pas pré-agrandie (pas de blocs 2x2/3x3, 1 pixel planche = 1 pixel sprite). Hauteur debout = 46 px (idle r13_0) ; têtes seules = 25 px de haut ; buste r22_6..9 = 37 px. STYLE : planche custom de Gabriel Frag (crédits 2chao2, Fox Omega, Toadkarter, Zach 'Zin' Furr), sprites type Sonic Advance/Rush. REGARDE : D = vers la droite de la planche (presque tout), G = vers la gauche (seulement r14_9 et une partie des rotations), F = de face (pas de côté : le miroir est possible mais inverse ses détails asymétriques), dos = vue de dos. DÉCOUPE : tools/slice_sheet.py --bg 255,255,255 --tol 0 --keep-enclosed 0 (la palette de Blaze n'a AUCUN blanc pur : ses blancs sont des gris 224 ; tous les pixels 255 isolés dans les sprites sont des trous de fond -> transparents, vérifié sur la palette fournie sur la planche) + exclusions : logos/titre, 'made by', crédits, texte, capture d'écran, persos d'autres auteurs (Shadow-like, fille-Knuckles), le Blaze 'You think THAT is funny!?' (doublon pixel pour pixel de r29_20), l'étiquette 'loop', la barre 'SPARE PARTS', les pièces détachées (membres, têtes de rechange, jambes, queues), palettes, icônes, panneau. Puis work/luna/fix_boxes.py : sépare deux têtes collées à 2 px (r11_8 / r12_8), recolle les langues de flamme détachées des 4 grosses explosions (r28_1..4 et r33_11..14) et réunit deux traînées blanches coupées en deux (r30_2, r30_5). ORGANISATION : lignes r0..r12 = grille d'expressions (têtes seules : 5 de profil droit k0-4 puis 5 de face k5-9 par ligne, toutes de même taille et alignées -> on peut les échanger pour animer un visage) ; r13..r29 = le perso en pied ; r30..r33 = effets (feu, traînées). Têtes seules = uniquement en très gros plan (le cou n'existe pas). Toutes les têtes de la grille ne sont pas listées : les autres sont des variantes très proches (regard, paupières). Lignes r2 et r6 de la grille : variantes de direction du regard (utiles pour composer, pas des émotions nettes). Dans les descriptions d'animations, les numéros entre parenthèses sont des INDEX dans 'images' (0 = première image). Pas de vol (Luna ne vole pas : la tornade et la vrille sont des poussées courtes). La homing attack n'existe pas pour elle (réservée à Evan)."
+ "notes": "ÉCHELLE NATIVE x1 : la planche n'est pas pré-agrandie (pas de blocs 2x2/3x3, 1 pixel planche = 1 pixel sprite). Hauteur debout = 46 px (idle r13_0) ; têtes seules = 25 px de haut ; têtes + main r22_6..9 = 37 px (pas de torse). STYLE : planche custom de Gabriel Frag (crédits 2chao2, Fox Omega, Toadkarter, Zach 'Zin' Furr), sprites type Sonic Advance/Rush. REGARDE : D = vers la droite de la planche (presque tout), G = vers la gauche (seulement r14_9 et une partie des rotations), F = de face (pas de côté : le miroir est possible mais inverse ses détails asymétriques), dos = vue de dos. DÉCOUPE : tools/slice_sheet.py --bg 255,255,255 --tol 0 --keep-enclosed 0 (la palette de Blaze n'a AUCUN blanc pur : ses blancs sont des gris 224 ; tous les pixels 255 isolés dans les sprites sont des trous de fond -> transparents, vérifié sur la palette fournie sur la planche) + exclusions : logos/titre, 'made by', crédits, texte, capture d'écran, persos d'autres auteurs (Shadow-like, fille-Knuckles), le Blaze 'You think THAT is funny!?' (doublon pixel pour pixel de r29_20), l'étiquette 'loop', la barre 'SPARE PARTS', les pièces détachées (membres, têtes de rechange, jambes, queues), palettes, icônes, panneau. Puis work/luna/fix_boxes.py : sépare deux têtes collées à 2 px (r11_8 / r12_8), recolle les langues de flamme détachées des 4 grosses explosions (r28_1..4 et r33_11..14) et réunit deux traînées blanches coupées en deux (r30_2, r30_5). ORGANISATION : lignes r0..r12 = grille d'expressions (têtes seules : 5 de profil droit k0-4 puis 5 de face k5-9 par ligne, toutes de même taille et alignées -> on peut les échanger pour animer un visage) ; r13..r29 = le perso en pied ; r30..r33 = effets (feu, traînées). Têtes seules = uniquement en très gros plan (le cou n'existe pas). Toutes les têtes de la grille ne sont pas listées : les autres sont des variantes très proches (regard, paupières). Lignes r2 et r6 de la grille : variantes de direction du regard (utiles pour composer, pas des émotions nettes). Dans les descriptions d'animations, les numéros entre parenthèses sont des INDEX dans 'images' (0 = première image). Pas de vol (Luna ne vole pas : la tornade et la vrille sont des poussées courtes). La homing attack n'existe pas pour elle (réservée à Evan). RELECTURE ADVERSE (work/luna_verif/apply_fixes.py, à relancer après build_catalog.py) : r15_0..3 finit yeux fermés (= 'leve_le_nez_hmph', 'regarde_en_haut' réduit à r15_0..1) ; r21_15 = assise nez en l'air (pas tête basse) ; r29_11/12 sont de profil et en l'air ; r22_6..9 = tête + main sans torse ; r22_12..17 = 'trebuche_et_tombe' ; r25_8 = début du balayage de feu ; r1_2/r1_7 = têtes aux yeux en points (pas des pièces) ; r13_10 n'a pas les bras de r13_0 ; 's_endort_assise' finit endormie."
 }

@@ -1,0 +1,412 @@
+[
+ {
+  "fichier": "puissance/metal/metal_fracas_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "fracas",
+   "chute",
+   "resonance"
+  ],
+  "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
+  "duree_s": 0.617,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html",
+  "pack": "BigSoundBank : « Falling sheet steel bar #1 » (#1771)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_fracas_02.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "fracas",
+   "chute",
+   "resonance"
+  ],
+  "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
+  "duree_s": 0.764,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/falling-sheet-steel-bar-3-s1773.html",
+  "pack": "BigSoundBank : « Falling sheet steel bar #3 » (#1773)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_fracas_03.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "fracas",
+   "chute",
+   "resonance"
+  ],
+  "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
+  "duree_s": 1.532,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/falling-sheet-steel-bar-5-s1775.html",
+  "pack": "BigSoundBank : « Falling sheet steel bar #5 » (#1775)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_fracas_04.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "fracas",
+   "chute",
+   "resonance"
+  ],
+  "description": "Barre en tôle d’acier qui tombe au sol : fracas métallique qui résonne.",
+  "duree_s": 0.797,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/fall-2-sheet-steel-bars-2-s1777.html",
+  "pack": "BigSoundBank : « Fall 2 sheet steel bars #2 » (#1777)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_fracas_05.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "fracas",
+   "chute"
+  ],
+  "description": "Objet métallique qui tombe et rebondit : fracas de métal.",
+  "duree_s": 0.793,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_fracas_06.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "fracas",
+   "chute"
+  ],
+  "description": "Objet métallique qui tombe et rebondit : fracas de métal.",
+  "duree_s": 0.612,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_fracas_07.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "fracas",
+   "chute"
+  ],
+  "description": "Objet métallique qui tombe et rebondit : fracas de métal.",
+  "duree_s": 0.26,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_fracas_08.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "fracas",
+   "chute"
+  ],
+  "description": "Objet métallique qui tombe et rebondit : fracas de métal.",
+  "duree_s": 0.26,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_fracas_09.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "fracas",
+   "chute"
+  ],
+  "description": "Objet métallique qui tombe et rebondit : fracas de métal.",
+  "duree_s": 0.337,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "pack": "75 CC0 breaking / falling / hit sfx",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/tole_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "tole",
+   "ondulation",
+   "grondement"
+  ],
+  "description": "Tôle de métal secouée / frappée : grondement métallique qui ondule.",
+  "duree_s": 0.358,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/tole_02.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "tole",
+   "ondulation",
+   "grondement"
+  ],
+  "description": "Tôle de métal secouée / frappée : grondement métallique qui ondule.",
+  "duree_s": 0.511,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/tole_03.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "tole",
+   "ondulation",
+   "grondement"
+  ],
+  "description": "Tôle de métal secouée / frappée : grondement métallique qui ondule.",
+  "duree_s": 0.239,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+  "pack": "100 CC0 metal and wood SFX",
+  "auteur": "rubberduck",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_ecrase_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "ecrase",
+   "froisse",
+   "plie"
+  ],
+  "description": "Canette écrasée sous le pied : métal qui se froisse et se plie.",
+  "duree_s": 1.137,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/can-that-are-crushed-s0118.html",
+  "pack": "BigSoundBank : « Can that are crushed » (#0118)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_ecrase_02.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "ecrase",
+   "froisse",
+   "plie"
+  ],
+  "description": "Canette écrasée sous le pied : métal qui se froisse et se plie.",
+  "duree_s": 0.952,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/can-that-are-crushed-s0118.html",
+  "pack": "BigSoundBank : « Can that are crushed » (#0118)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_tordu_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "grincement",
+   "tordu",
+   "tension"
+  ],
+  "description": "Porte métallique qui grince fort : métal qui se tord et gémit sous l’effort.",
+  "duree_s": 2.3,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/creaking-metallic-door-s0616.html",
+  "pack": "BigSoundBank : « Creaking metallic door » (#0616)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_tordu_02.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "grincement",
+   "tordu",
+   "tension"
+  ],
+  "description": "Porte métallique qui grince fort : métal qui se tord et gémit sous l’effort.",
+  "duree_s": 2.4,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/creaking-metallic-door-s0616.html",
+  "pack": "BigSoundBank : « Creaking metallic door » (#0616)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_tordu_03.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "grincement",
+   "tordu",
+   "tension"
+  ],
+  "description": "Porte métallique qui grince fort : métal qui se tord et gémit sous l’effort.",
+  "duree_s": 3.3,
+  "intensite": "moyenne",
+  "source": "https://bigsoundbank.com/creaking-metallic-door-s0616.html",
+  "pack": "BigSoundBank : « Creaking metallic door » (#0616)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_tordu_04.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "grincement",
+   "court"
+  ],
+  "description": "Grille métallique qui grince : crissement de métal court.",
+  "duree_s": 0.415,
+  "intensite": "faible",
+  "source": "https://bigsoundbank.com/grinding-metal-gate-1-s0303.html",
+  "pack": "BigSoundBank : « Grinding Metal Gate #1 » (#0303)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_racle_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "raclement",
+   "dechire",
+   "crissement"
+  ],
+  "description": "Pièce de métal traînée sur le sol : raclement qui crisse (métal qui se déchire).",
+  "duree_s": 2.3,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/68-workshop-sounds",
+  "pack": "68 Workshop Sounds",
+  "auteur": "bart (Bart Kelsey)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_racle_02.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "raclement",
+   "dechire",
+   "crissement"
+  ],
+  "description": "Pièce de métal traînée sur le sol : raclement qui crisse (métal qui se déchire).",
+  "duree_s": 5.8,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/68-workshop-sounds",
+  "pack": "68 Workshop Sounds",
+  "auteur": "bart (Bart Kelsey)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_decoupe_01.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "decoupe",
+   "dechire",
+   "hurlement",
+   "etincelles"
+  ],
+  "description": "Disqueuse qui découpe une tôle d’acier de 8 mm : hurlement métallique et gerbes (métal déchiré).",
+  "duree_s": 3.5,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/grinder-cutting-s1118.html",
+  "pack": "BigSoundBank : « Grinder: Cutting » (#1118)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_decoupe_02.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "decoupe",
+   "dechire",
+   "hurlement",
+   "etincelles"
+  ],
+  "description": "Disqueuse qui découpe une tôle d’acier de 8 mm : hurlement métallique et gerbes (métal déchiré).",
+  "duree_s": 7.3,
+  "intensite": "forte",
+  "source": "https://bigsoundbank.com/grinder-cutting-s1118.html",
+  "pack": "BigSoundBank : « Grinder: Cutting » (#1118)",
+  "auteur": "Joseph Sardin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true
+ },
+ {
+  "fichier": "puissance/metal/metal_fracas_10.wav",
+  "categorie": "puissance/metal",
+  "tags": [
+   "metal",
+   "fracas",
+   "ferraille",
+   "chute"
+  ],
+  "description": "Outils métalliques qui dégringolent : fracas de ferraille.",
+  "duree_s": 1.293,
+  "intensite": "moyenne",
+  "source": "https://opengameart.org/content/68-workshop-sounds",
+  "pack": "68 Workshop Sounds",
+  "auteur": "bart (Bart Kelsey)",
+  "licence": "CC0",
+  "enregistrement_reel": true
+ }
+]
