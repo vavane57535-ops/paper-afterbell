@@ -60,6 +60,30 @@ DD = dict(sasaki=-10.0, ashura=36.0, luna=66.0, erzo=30.0, hanane=58.0)
 TXT = "Transférer la propriété à l'application Metallix (autorisée par Sasaki) ?"
 
 
+CREDIT = ('« Sad orchestral theme » par Gichco (obscure music), OpenGameArt.org, CC0 1.0 (domaine public), '
+          'https://opengameart.org/content/sad-orchestral-theme')
+WORK = os.path.join(ROOT, 'work', 's14')
+
+
+def musique_s14(f_entree, ofs, dur_s, fi=0.25):
+    """silence jusqu'à l'image f_entree, puis le morceau à partir de ofs s (fondu d'entrée fi s) ; work/s14/musique_<…>.wav"""
+    import soundfile as sf
+    out = os.path.join(WORK, f'musique_{int(f_entree)}_{ofs:.2f}_{dur_s:.1f}.wav')
+    if os.path.exists(out): return os.path.relpath(out, ROOT)
+    os.makedirs(WORK, exist_ok=True)
+    a, sr = sf.read(os.path.join(ROOT, kit._musique_48k(MUSIC)), dtype='float32')
+    n = int(round((dur_s + 2.0) * sr))
+    y = np.zeros((n, 2), np.float32)
+    i0 = int(round(f_entree / FPS * sr)); j0 = int(round(ofs * sr))
+    m = min(n - i0, len(a) - j0)
+    seg = a[j0:j0 + m].copy()
+    k = int(fi * sr)
+    seg[:k] *= np.linspace(0, 1, k, dtype=np.float32)[:, None]
+    y[i0:i0 + m] = seg
+    sf.write(out, y, sr, subtype='FLOAT')
+    return os.path.relpath(out, ROOT)
+
+
 def build(N=2400):
     D, S = kit.scene(images=N, vue=de.bg('tour', 'nuit'))
     D.bg['grade'] = dict(GRADE_NUIT)
@@ -338,7 +362,7 @@ def build(N=2400):
         AUR['a'] = EA
         EA.pose('ferme_les_yeux', k=0)
         gp(EA, label='M6 TGP Evan : Pardon, Hanane', duree=36, pousse=1.06, taille=1.5, tete=0.05)
-        n = kit.replique(D, 'evan', '…Pardon, Hanane.', geste='ferme_les_yeux', fps=4, dur=48)
+        n = kit.replique(D, 'evan', '…Pardon, Hanane.', acteur=EA, geste='ferme_les_yeux', fps=4, dur=48)
         EA.jit = 0.5
         yield until(R + 138)
         EA.jit = 0.0
@@ -515,9 +539,9 @@ def construire():
     # musique : première note (T_ATTAQUE) sur la fissure du ciel ; la montée (T_MONTEE) tombe sur la bannière si possible
     fc = D.kit.get('f_ciel', 1200); fb = D.kit.get('f_banniere', fc + 600)
     ofs = T_MONTEE - (fb - fc) / FPS
-    debut = ofs - fc / FPS
-    kit.musique(D, MUSIC, debut_s=debut, db=0.0, fondu_in=0.0, fondu_out=1.5,
-                cles=[(0, -60), (fc - 2, -60), (fc + 2, -3), (fb - 20, -3), (fb, 0)])
+    mus = musique_s14(fc, ofs, D.N / FPS)
+    kit.musique(D, mus, debut_s=0.0, db=0.0, fondu_in=0.0, fondu_out=1.5, cles=[(0, -3), (fb - 20, -3), (fb, 0)],
+                credit=CREDIT + f' (extrait depuis {ofs:.1f} s, entre à {fc / FPS:.1f} s de la scène)')
     D.kit['tl']['musique_cale'] = dict(f_ciel=fc, f_banniere=fb, extrait_s=round(ofs, 2), note='première note du passage sur la fissure '
                                        '(fondu court), montée du morceau sur la bannière')
     # mesures (pas de combat dans cette scène)
