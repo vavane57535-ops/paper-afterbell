@@ -180,7 +180,7 @@ def build(N=1500):
              3: dict(ant=3, hs=7, shake=60, kdec=0.7, star=1.2, recul=1.3, rdur=9)}
 
     def frappe(Att, anim, Vic, poids, yfrac=0.55, hurt=None, after=None, core=False, son=(), recul=None, voix=None, scheme='blue',
-               halo=False, coupe_x2=None, note=''):
+               halo=False, coupe_x2=None, note='', star=None, puff=None):
         """UN coup au contact du pixel, recette de son poids (analysis/ref_combat.md §2.3) : anticipation, image de contact,
         arrêt sur image (secousse qui décroît, étoile dans le sens du coup, teinte de la victime), recul / glissade.
         Générateur : rend la main à la fin de l'arrêt (le recul et la fin de l'animation continuent en tâche)."""
@@ -199,9 +199,9 @@ def build(N=1500):
         hv = kit.hauteur_debout(Vic)
         ang = 0 if Att.face > 0 else 180
         kit.impact(D, Att, Vic, poids + 1, note=note)
-        D.fx('hit', 6 + poids, x=x, y=y, r=rc['star'] * hv * 0.5, scheme=scheme, ang=ang, streaks=5 + 3 * poids)
+        D.fx('hit', 6 + poids, x=x, y=y, r=(star or rc['star']) * hv * 0.5, scheme=scheme, ang=ang, streaks=5 + 3 * poids)
         D.fx('sparks', 10 + 2 * poids, x=x, y=y, n=6 + 5 * poids, speed=4 + 2 * poids, scheme=scheme, ang=ang, spread=70 + 30 * poids)
-        if poids >= 2: D.fx('puff', 10, x=x, y=y, kind='white_m', scale=0.8 + 0.3 * poids)
+        if poids >= 2: D.fx('puff', 10, x=x, y=y, kind='white_m', scale=puff or (0.8 + 0.3 * poids))
         if poids >= 3:
             D.fx('lines_d', 9, 'screen', ang=ang, n=7, speed=60, len=420, thick=5, alpha=0.75, fadeout=4)
             D.fx('ring', 9, x=x, y=y, r0=5, r1=hv * 1.3, flat=1.0, width=3.0)
@@ -330,7 +330,8 @@ def build(N=1500):
         yield from frappe(VE, 'homing_attack', VM, 3, yfrac=0.5, hurt='recule_en_fente', core=True, halo=True, recul=0.0,
                           son=[('combat/coups/coup_poing_tres_lourd_02', 1.0, 4), ('combat/whoosh/whoosh_lourd_07', 0.6, None),
                                ('combat/metal/metal_clang_fonte_03', 0.6, None)],
-                          voix='voix/metallix/metallix_douleur_02', coupe_x2=x2, note='vidéo : homing attack (lourd), projection')
+                          voix='voix/metallix/metallix_douleur_02', coupe_x2=x2, note='vidéo : homing attack (lourd), projection',
+                          star=0.85, puff=0.7)          # plan serré : la victime reste lisible sous l'éclair
         # ralenti x0,25 : la glissade avance au quart de sa vitesse, le noyau reste allumé ; puis PAUSE
         lect['dur'] = D.f - lect['t0']
         n_slow = 14
@@ -356,12 +357,12 @@ def build(N=1500):
         sfx('ambiance/papier/papier_froisse_02', 0.35, dur=0.4, fo=0.1)
         yield kit.replique(D, 'darky', 'Son noyau.', acteur=DK, dur=40)
         # INSERT 3 : plus loin dans la vidéo, le viseur : une cible à la fois
-        VM.x, VM.face = 70.0, -1; VM.pose('index_leve'); S.core(VM, 0.15, dur=1)
-        VE.x, VE.face = -55.0, 1; VE.pose('neutre_profil')
-        VA.x, VL.x = -150.0, -205.0
+        VM.x, VM.face = 50.0, -1; VM.pose('index_leve'); S.core(VM, 0.15, dur=1)
+        VE.x, VE.face = -45.0, 1; VE.pose('neutre_profil')
+        VA.x, VL.x = -118.0, -160.0
         VA.pose('garde_prete'); VL.pose('en_garde')
-        z3 = 4.6
-        coupe('INSERT vidéo : le viseur (une cible)', -68.0, 22.0, z3, plan='insert', hc=30.0, pousse=1.04, duree=80)
+        z3 = 5.6                                     # persos >= 110 px (le plan dure 2,6 s)
+        coupe('INSERT vidéo : le viseur (une cible)', -56.0, 24.0, z3, plan='insert', hc=30.0, pousse=1.04, duree=80)
         n3 = 78
         D.ui('s10_lecteur', n3, vitesse='x1', prog=(0.61, 0.66), tc0=131.0)
         x0m, x1m, y0m, y1m = kit.bbox(VM)
@@ -395,7 +396,7 @@ def build(N=1500):
         tab = keep(di.tableau(D, N - D.f, txt, debut=8, duree=n_txt))
         HA.pose('eclair_du_doigt', 1); HA.face = -1
         AS.pose('explique_main_tendue')
-        zc1 = 3.5
+        zc1 = 4.3                                    # Ashura et Hanane >= 110 px, le tableau entier dans le cadre
         coupe('PM Ashura + Hanane au tableau', 112.0, 44.0, zc1, plan='deux', hc=40.0, pousse=1.04, duree=44, nom_vue='salle')
         e_cr = craie_eclair(n_txt + 12, txt, 8, n_txt, doigt(HA))
         e_cr['keep'] = True

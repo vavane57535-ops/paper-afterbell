@@ -496,7 +496,7 @@ def build():
         I.pose('poussee_psychique', k=0)
         D.fx('smear', 5, 'over', x=I.x + 8, y=I.y + 20, d=F_D, r=16.0, w=5.0, a0=-40, a1=70, scheme='cyan', face=1)
         sfx(pick('combat/whoosh/whoosh_lourd'), 0.7, at=I)
-        wall = (-118.0, 48.0)
+        wall = (30.0, 92.0)                       # haut dans la façade, à droite d'Ink : loin de la bande (à gauche)
         f1 = D.f
 
         def deflect():
@@ -514,12 +514,12 @@ def build():
                 yield 1
             ST['spear'] = None
         now(deflect(), 'fx')
-        cam.to(6, 'in', cx=-70.0)
+        cam.to(6, 'in', cx=6.0, cy=cam.cyg(5.4) + 34)
         yield 1
         I.pose('poussee_psychique', k=1)
         yield 5
         # A5 : l'explosion dans le mur (coup final de la lance : pas d'image blanche, trop tôt après A3 : flash orange)
-        cut('A5 PL explosion dans le mur', -60.0, cam.cyg(4.0) + 16, 4.0, hc=30)
+        cut('A5 PL explosion dans le mur', -50.0, cam.cyg(4.0) + 30, 4.0, hc=30)
         record('lance', 'mur', 4, 'la lance déviée explose dans la façade (rien n\'est copié)', kind='explosion')
         wx, wy = wall
         decal('facade', 'mur_cratere', wx, wy, 26.0)
@@ -527,8 +527,8 @@ def build():
         D.fx('puff', 16, 'over', x=wx, y=wy - 6, d=F_D, kind='fire_xl', scale=1.1)
         for i, (ox, oy, dl) in enumerate([(-16, 4, 2), (15, -2, 3), (2, 16, 4), (-8, -10, 5)]):
             D.fx('puff', 12, 'over', x=wx + ox, y=wy + oy, d=F_D, kind='fire_m', scale=1.2, delay=dl, flip=i % 2 == 0)
-        D.fx('hit', 8, 'over', x=wx, y=wy, d=F_D, r=26.0, scheme='fire', ang=160.0, streaks=16)
-        D.fx('debris', 40, 'over', x=wx, y=wy, d=F_D, n=26, speed=7.0, ang=-30.0, spread=150, pal='rock', size=1.1)
+        D.fx('hit', 8, 'over', x=wx, y=wy, d=F_D, r=26.0, scheme='fire', ang=60.0, streaks=16)
+        D.fx('debris', 40, 'over', x=wx, y=wy, d=F_D, n=26, speed=7.0, ang=-90.0, spread=150, pal='rock', size=1.1)
         D.fx('sparks', 20, 'over', x=wx, y=wy, d=F_D, n=30, speed=6.0, scheme='white', ang=-60, spread=170, g=0.25)
         D.fx('ring', 16, 'under', x=wx, y=wy, d=F_D, r0=6.0, r1=90.0, flat=1.0, width=3.0, alpha=0.7)
         D.fx('lines_r', 6, 'screen', delay=1, x=wx, y=wy, n=60, inner=0.3, alpha=0.6, fadeout=4)
@@ -541,9 +541,9 @@ def build():
         sfx(pick('puissance/debris/effondrement_beton'), 0.7)
         sfx(pick('puissance/verre/verre_brise'), 0.6, f=D.f + 2)
         sfx(pick('puissance/grondements/grondement_sol'), 0.5, dur=2.0, fo=0.8)
-        for k_ in range(7):                                                  # mur de poussière qui roule vers eux
-            D.fx('puff', 40, 'over', delay=2 + k_ * 2, x=wx + 30 - k_ * 22, y=6 + 10 * (k_ % 3), d=F_D - 2, kind='dust_xl', scale=1.4,
-                 vx=0.8 - 0.25 * k_, alpha=0.75, flip=k_ % 2 == 0)
+        for k_ in range(8):                                                  # mur de poussière qui retombe et roule sur eux (les cache)
+            D.fx('puff', 40, 'over', delay=2 + k_ * 2, x=wx + 10 - k_ * 30, y=6 + 10 * (k_ % 3), d=F_D - 2, kind='dust_xl', scale=1.4,
+                 vx=-0.3 - 0.12 * k_, alpha=0.75, flip=k_ % 2 == 0)
         smoke_to(S, 0.36, 16)
         yield 10
         I.pose('main_tendue_aura')
@@ -1507,11 +1507,11 @@ def build():
         ix_, _, id_ = to_axe(I.x, 0.0, 0.0); mx2, _, md2 = to_axe(M.x, 0.0, 0.0)
         M.x, M.d = mx2, md2; M.pose('neutre')
         cut('E10b à travers la vitre : il s\'efface', ix_ + 26.0, 38.0, 9.0, hc=36, view='couloir_axe', dmin=10.0)
-        di.premier_plan(D, 118, 'couloir_axe', 'lune', objets=[('porte_vitree', ix_ + 36.0, -8.0, False, -16.0)])
-        cam.to(118, 'lin', zmul=1.04)
+        di.premier_plan(D, 88, 'couloir_axe', 'lune', objets=[('porte_vitree', ix_ + 36.0, -8.0, False, -16.0)])
+        cam.to(88, 'lin', zmul=1.04)
         ST['diss']['desat'] = 0.6
-        mem = S.members(8, dur=118)
-        lst = D.ui('s07_liste', 118, t_gris=14, t_parti=52, t_msg=30)
+        mem = S.members(8, dur=88)
+        lst = D.ui('s07_liste', 88, t_gris=14, t_parti=52, t_msg=30)
         yield 16
         sfx(pick('tech/notifications/ding_instrument_grave'), 0.55)
         yield 14
@@ -1519,7 +1519,7 @@ def build():
         yield 22
         S.members_set(mem, 7)
         sfx(pick('puissance/teleportation/magie_scintille'), 0.4)
-        yield 66
+        yield 36
         # E11 : GP Evan derrière la vitre, le poing contre le verre (pas un mot)
         phrase('E11 le poing d\'Evan')
         show(EA)
