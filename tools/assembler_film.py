@@ -1,6 +1,11 @@
 """Assemble les scènes out/film/sNN.mp4 en un film livré en parties < 380 Mio.
 
-Usage : python3 -I tools/assembler_film.py [--parties N] [--max-mio 370] [--verifier]
+Usage : python3 -I tools/assembler_film.py --un-fichier [--haut 720|1080] [--crf 24] [--cible-mio 370]
+        python3 -I tools/assembler_film.py [--parties N] [--max-mio 370] [--verifier]
+
+--un-fichier : LE FILM ENTIER EN UNE SEULE VIDÉO (demande de l'utilisateur) sous la limite d'envoi :
+  chaque scène est réencodée en H.264 avec les mêmes réglages (cache dans work/assemblage), puis les
+  scènes sont collées sans réencodage ; si le total dépasse la cible, le CRF monte et on recommence.
 
 - Vidéo : copie sans réencodage (passage par du MPEG-TS Annex B, pour que chaque
   scène garde ses en-têtes H.264), coupes uniquement aux changements de scène.
@@ -202,8 +207,94 @@ def mesure(f):
     return (float(i[-1]) if i else None, float(p[-1]) if p else None)
 
 
+def encode_scene(s, haut, crf, preset='medium'):
+    """vidéo seule de la scène, réencodée avec des réglages identiques pour toutes les scènes (cache)"""
+    os.makedirs(TRAVAIL, exist_ok=True)
+    out = os.path.join(TRAVAIL, f'v{s["n"]:02d}_{haut}p_crf{crf}.mp4')
+    if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(s['fichier']):
+        return out
+    vf = 'null' if haut == 1080 else f'scale=-2:{haut}:flags=lanczos'
+    sh(['nice', '-n', '5', 'ffmpeg', '-v', 'error', '-y', '-i', s['fichier'], '-map', '0:v:0', '-vf', vf,
+        '-c:v', 'libx264', '-preset', preset, '-crf', str(crf), '-pix_fmt', 'yuv420p', '-profile:v', 'high',
+        '-g', '300', '-x264-params', 'repeat-headers=1', '-r', str(FPS), '-an', out + '.tmp.mp4'])
+    os.replace(out + '.tmp.mp4', out)
+    return out
+
+
+def audio_film(sc):
+    """son du film entier : PCM de chaque scène à la longueur exacte de sa vidéo, bout à bout"""
+    wavs = []
+    for s in sc:
+        wav = os.path.join(TRAVAIL, f's{s["n"]:02d}.wav')
+        nb = round(s['images'] * SR / FPS)
+        if not (os.path.exists(wav) and os.path.getmtime(wav) >= os.path.getmtime(s['fichier'])):
+            sh(['ffmpeg', '-v', 'error', '-y', '-i', s['fichier'], '-map', '0:a:0',
+                '-af', f'aresample={SR},apad=whole_len={nb},atrim=end_sample={nb}',
+                '-ac', '2', '-c:a', 'pcm_s16le', wav])
+        wavs.append(wav)
+    liste = os.path.join(TRAVAIL, 'film_audio.txt')
+    open(liste, 'w').write(''.join(f"file '{w}'\n" for w in wavs))
+    return liste
+
+
+def film_unique(sc, haut, crf, cible_mio, preset='medium', ab=160):
+    os.makedirs(SORTIE, exist_ok=True)
+    duree = sum(s['duree'] for s in sc)
+    budget = cible_mio * 2**20 - duree * ab * 1000 / 8 - 1.5e6          # octets pour la vidéo
+    while True:
+        vids = [encode_scene(s, haut, crf, preset) for s in sc]
+        total = sum(os.path.getsize(v) for v in vids)
+        print(f'  {haut}p crf {crf} : vidéo {total/2**20:.0f} Mio (budget {budget/2**20:.0f} Mio)', flush=True)
+        if total <= budget:
+            break
+        # +1 de CRF ≈ -11 % de débit
+        crf += max(1, math.ceil(math.log(total / budget) / math.log(1 / 0.89)))
+    lv = os.path.join(TRAVAIL, 'film_video.txt')
+    open(lv, 'w').write(''.join(f"file '{v}'\n" for v in vids))
+    la = audio_film(sc)
+    meta = os.path.join(TRAVAIL, 'film_chapitres.txt')
+    t = 0
+    with open(meta, 'w', encoding='utf-8') as fh:
+        fh.write(';FFMETADATA1\ntitle=Le Grand Raid\n')
+        for s in sc:
+            fh.write(f'[CHAPTER]\nTIMEBASE=1/{FPS}\nSTART={t}\nEND={t + s["images"]}\n'
+                     f'title=Scène {s["n"]} — {titres().get(s["n"], "")}\n')
+            t += s['images']
+    nom = os.path.join(SORTIE, 'Le_Grand_Raid.mp4')
+    sh(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lv,
+        '-f', 'concat', '-safe', '0', '-i', la, '-i', meta,
+        '-map', '0:v:0', '-map', '1:a:0', '-map_metadata', '2', '-map_chapters', '2',
+        '-c:v', 'copy', '-c:a', 'aac', '-b:a', f'{ab}k', '-ar', str(SR),
+        '-metadata', 'title=Le Grand Raid', '-metadata:s:a:0', 'language=fra',
+        '-movflags', '+faststart', nom])
+    taille = os.path.getsize(nom) / 2**20
+    images = sonde(nom)[0]
+    print(f'{nom} : {taille:.0f} Mio, {images} images ({images/FPS/60:.1f} min, attendu {t} images), {haut}p crf {crf}')
+    if taille >= 380:
+        raise SystemExit('trop lourd pour l\'envoi')
+    chap = [f'LE GRAND RAID — {os.path.basename(nom)} ({taille:.0f} Mio, {images/FPS/60:.1f} min)', '']
+    t = 0.0
+    for s in sc:
+        chap.append(f'  {int(t//60):02d}:{int(t%60):02d}  Scène {s["n"]} — {titres().get(s["n"], "")}')
+        t += s['duree']
+    open(os.path.join(SORTIE, 'chapitres.txt'), 'w', encoding='utf-8').write('\n'.join(chap) + '\n')
+    print('crédits :', credits_complets(sc))
+    return nom
+
+
 def main():
     args = sys.argv[1:]
+    if '--un-fichier' in args:
+        haut = int(args[args.index('--haut') + 1]) if '--haut' in args else 1080
+        crf = int(args[args.index('--crf') + 1]) if '--crf' in args else 26
+        cible = float(args[args.index('--cible-mio') + 1]) if '--cible-mio' in args else 370.0
+        preset = args[args.index('--preset') + 1] if '--preset' in args else 'medium'
+        sc = scenes()
+        manquent = sorted(set(range(1, 24)) - {s['n'] for s in sc})
+        if manquent:
+            print('ATTENTION, scènes absentes :', manquent)
+        film_unique(sc, haut, crf, cible, preset)
+        return
     max_mio = 370.0
     nparts = None
     if '--max-mio' in args:

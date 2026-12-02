@@ -158,9 +158,19 @@ def avertir(D, msg):
 
 
 # ------------------------------------------------------------------------------------------- répliques
+# Tempo des dialogues. Demande de l'utilisateur : « rapide pour les combats, PAS rapide pour les dialogues ».
+# Une scène l'active en tête de fichier :  kit.TEMPO_DIALOGUE = 1.3 ; kit.PAUSE_DIALOGUE = 15
+#   TEMPO_DIALOGUE : multiplie le temps d'affichage automatique de chaque réplique ;
+#   PAUSE_DIALOGUE : images de respiration ajoutées APRÈS chaque réplique dans ce que renvoie kit.replique
+#                    (`yield kit.replique(…)` attend donc la fin de la réplique + ce petit temps ; le sous-titre, lui,
+#                    disparaît à la fin de la réplique). 0 et 1.0 = comportement d'origine (scènes déjà rendues).
+TEMPO_DIALOGUE = 1.0
+PAUSE_DIALOGUE = 0
+
+
 def duree_lecture(texte):
-    """images d'affichage mesurées dans ses vidéos : 0,82 s + 0,041 s par caractère, au moins 1,3 s"""
-    return max(39, int(round(FPS * (0.82 + 0.041 * len(texte)))))
+    """images d'affichage mesurées dans ses vidéos : 0,82 s + 0,041 s par caractère, au moins 1,3 s (× TEMPO_DIALOGUE)"""
+    return max(int(round(39 * TEMPO_DIALOGUE)), int(round(FPS * (0.82 + 0.041 * len(texte)) * TEMPO_DIALOGUE)))
 
 
 def _lum(hx):
@@ -243,7 +253,7 @@ def replique(D, perso, texte, acteur=None, pose=None, geste=None, fps=None, apre
         maintenant(D, g())
     D.kit['tl']['repliques'].append(dict(image=t0, temps_s=round(t0 / FPS, 3), perso=perso, texte=texte, voix=voix, duree_images=d,
                                          fin_image=t0 + d, position=pos, plan=plan, coupe=len(D.kit['tl']['coupes'])))
-    return int(delay) + d
+    return int(delay) + d + int(PAUSE_DIALOGUE)
 
 
 # ------------------------------------------------------------------------------------------- cadrages de dialogue
