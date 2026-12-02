@@ -1,4 +1,5 @@
-"""SCÈNE 16 « Illisibles » (story/structure.md §4) — 45 s (20:05 -> 20:50), compte à rebours 07:55 -> 07:10.
+"""SCÈNE 16 « Illisibles » (story/structure.md §4) — fiche 45 s ; ~54 s depuis les dialogues posés (TEMPO 1,3 / pause 0,5 s),
+compte à rebours 07:55 -> 07:10 (fin pile à la dernière image).
 Les ruines de la cour (engine/decor_tour.py, vue « ruines », ciel violet fissuré lumineux, le cadran de la tour au fond qui
 décompte, calculé à partir du numéro d'image). Montée, frissons : la force cachée d'Erzo et d'Hanane (R3 : ce qui ne vient
 pas d'un rôle, Metallix ne le lit pas).
@@ -11,7 +12,7 @@ pas d'un rôle, Metallix ne le lit pas).
      poings (fissures orange, cailloux en lévitation, aura de force orange, vent) ; Hanane bondit, disparaît dans un flash
      blanc et réapparaît crépitante d'éclairs verts ; ILS SE LÈVENT ENSEMBLE (écran partagé) ; Erzo entrechoque ses poings :
      l'onde souffle tous les cailloux ; « …Vous êtes des monstres. » ; rire de victoire ; de dos face à la tour, ils partent.
-Musique : « Heroic Demise » (Matthew Pablo, CC-BY 3.0) de 161,8 s à 206,8 s du morceau ; le grand coup de timbale (198,12 s)
+Musique : « Heroic Demise » (Matthew Pablo, CC-BY 3.0), extrait calé pour que le grand coup de timbale (198,12 s)
 tombe sur les poings entrechoqués ; les percussions (séparées du reste par HPSS, enregistrement d'origine remixé) sont
 presque absentes pendant la concentration puis reviennent une à une (préparé dans work/s16/).
 
@@ -30,24 +31,38 @@ from engine.director import FPS
 from engine.gfx import W, H, hexc
 
 NOM = 's16'
-N = 1350                              # 45,0 s : 07:55 -> 07:10 (la scène 17 démarre à 07:10)
+# Tempo des dialogues (consigne : « rapide pour les combats, PAS rapide pour les dialogues, rallonge un peu »)
+kit.TEMPO_DIALOGUE = 1.3
+kit.PAUSE_DIALOGUE = 15
+P = kit.PAUSE_DIALOGUE                # respiration après chaque réplique (déjà dans ce que renvoie kit.replique)
+LECTURE = 1.1                         # les durées d'affichage données à la main (mesurées dans ses vidéos) × 1,1
+                                      # (avec la pause : ~+30 % sur le temps de dialogue ; l'action garde son rythme)
+
+
+def T(d):
+    """durée d'affichage d'une réplique (images) : mesure d'origine × LECTURE"""
+    return int(round(d * LECTURE))
+
+
 DEPART = 475                          # secondes au compte à rebours à l'image 0 (07:55)
+CR_S = 45                             # le compte à rebours descend de 45 s sur la scène : 07:55 -> 07:10 pile à la fin
 MUS = 'assets/music/libres/08_espoir_remontee/heroic_demise.mp3'
 ACCENT = 198.12                       # grand coup grave du morceau (s) -> image des poings entrechoqués
 CREDIT = ('« Heroic Demise [Updated Version] » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt — '
           'https://opengameart.org/content/heroic-demise-updated-version')
 WORK = os.path.join(ROOT, 'work', 's16')
 
-# images clés du réveil (tout le reste s'y cale)
-F_POS = 735          # plan large : Erzo et Hanane s'avancent au centre
-F_CONC = 765         # face à face, yeux fermés : les cailloux tremblent
-F_PUNCH = 970        # les deux poings d'Erzo dans le sol
-F_SAUT = 1016        # Hanane bondit
-F_FLASH = 1024       # flash blanc (2 images)
-F_REAPP = 1032       # elle réapparaît, crépitante ; écran partagé : ils se lèvent ensemble
-F_HERO = 1064        # plan héroïque
-F_CLASH = 1090       # poings entrechoqués (contact)
-F_BURST = 1097       # les cailloux sont soufflés
+# images clés du réveil (tout le reste s'y cale) ; les dialogues A-B durent F_POS images (vérifié au build)
+F_POS = 951          # plan large : Erzo et Hanane s'avancent au centre
+F_CONC = F_POS + 30  # face à face, yeux fermés : les cailloux tremblent
+F_PUNCH = F_CONC + 30 + (T(74) + P) + (T(79) + P) + 1 + 14 + 7    # les deux poings d'Erzo dans le sol
+F_SAUT = F_PUNCH + 46     # Hanane bondit
+F_FLASH = F_PUNCH + 54    # flash blanc (2 images)
+F_REAPP = F_PUNCH + 62    # elle réapparaît, crépitante ; écran partagé : ils se lèvent ensemble
+F_HERO = F_PUNCH + 94     # plan héroïque
+F_CLASH = F_PUNCH + 120   # poings entrechoqués (contact)
+F_BURST = F_PUNCH + 127   # les cailloux sont soufflés
+N = F_BURST + 195 + T(56) + P   # fin : souffle 25 + « monstres » + rire 38 + de dos 72 + cadran 59 (~54,3 s)
 
 # places (x monde) au début (raccord avec la fin de la scène 15)
 X = dict(hanane=-150.0, evan=-78.0, luna=-4.0, sasaki=58.0, ashura=122.0, erzo=160.0)
@@ -58,7 +73,9 @@ GRADE_BG = dict(kit.GRADE_BG); GRADE_BG['sat'] = 1.06; GRADE_BG['mul'] = (0.76, 
 
 
 def sec_a(f):
-    return max(0, int(math.ceil(DEPART - f / FPS - 1e-6)))
+    """secondes au compte à rebours à l'image f : 07:55 à l'image 0, 07:10 à l'image N (la scène 17 démarre à 07:10) ;
+    la scène dure un peu plus que 45 s depuis que les dialogues sont posés : l'horloge est étirée sur toute la scène"""
+    return max(0, int(math.ceil(DEPART - f * CR_S / N - 1e-6)))
 
 
 def musique_s16(ofs, dur_s, perc_keys, version=1):
@@ -206,106 +223,103 @@ def build():
 
     # ------------------------------------------------------------------ la scène
     def main():
-        sfx('ambiance/vent/vent_fort_village_01', 0.30, dur=N / FPS, fi=0.3, fo=1.0)
+        # vent continu sur toute la scène (fichiers de 25 s : relais en fondu croisé)
+        sfx('ambiance/vent/vent_fort_village_01', 0.30, dur=25.0, fi=0.3, fo=2.0)
+        sfx('ambiance/vent/vent_fort_arbres_01', 0.30, f=int(23.0 * FPS), dur=25.0, fi=2.0, fo=2.0)
+        sfx('ambiance/vent/vent_fort_village_01', 0.30, f=int(46.0 * FPS), start=4.0, dur=N / FPS - 46.0, fi=2.0, fo=1.0)
         sfx('puissance/grondements/grondement_sol_04', 0.15, dur=8.0, fi=0.5, fo=3.0)
 
         # ============================================================ A. « Attendez… »
         show(*GROUPE)
-        gp(SA, taille=1.2, duree=44)
-        yield kit.replique(D, 'sasaki', 'Attendez…', pose='idee_index_leve_parle', dur=40, voix=2)
-        yield 2
+        gp(SA, taille=1.2, duree=T(40) + P)
+        yield kit.replique(D, 'sasaki', 'Attendez…', pose='idee_index_leve_parle', dur=T(40), voix=2)
         # il se tourne vers Erzo et le montre
         SA.face = 1; SA.pose('pointe_du_doigt_parle')
         K.pose('main_au_menton_3_4')
         A.face = 1; A.pose('neutre')
-        kit.plan_groupe(D, SA, A, K, marge=0.10, pieds=0.88, duree=44, label='PG Sasaki montre Erzo')
-        n = kit.replique(D, 'sasaki', "Quand Erzo l'a frappé, son scanner a dit « aucune donnée ».", dur=98)
+        kit.plan_groupe(D, SA, A, K, marge=0.10, pieds=0.88, duree=54, label='PG Sasaki montre Erzo')
+        n = kit.replique(D, 'sasaki', "Quand Erzo l'a frappé, son scanner a dit « aucune donnée ».", dur=T(98))
         sfx('combat/pas/pieds_traines_03', 0.4, at=SA)
-        yield 42
+        yield 54
         K.pose('serieux_3_4')
         souvenir(K, 'AUCUNE DONNÉE', 36, msg_y=0.80)
         yield 36
         # retour au présent : Sasaki se tourne vers Hanane
         SA.face = -1; SA.pose('pointe_choc')
-        gp(SA, taille=1.15, duree=44)
+        gp(SA, taille=1.15, duree=n - 90 + 26)
         sfx('combat/pas/pieds_traines_02', 0.35, at=SA)
-        yield n - 78
-        n = kit.replique(D, 'sasaki', 'Et les cages ont pas marché sur vous deux !', dur=77)
-        yield 24
+        yield n - 90
+        n = kit.replique(D, 'sasaki', 'Et les cages ont pas marché sur vous deux !', dur=T(77))
+        yield 26
         HN.pose('neutre_poings_sur_hanches')
         souvenir(HN, 'CIBLE INTROUVABLE', 18, lock=False, size=86)
         yield 18
         souvenir(K, 'CIBLE INTROUVABLE', 18, lock=False, size=86)
         yield 18
-        HN.pose('regard_en_coin')
-        gp(HN, taille=1.15, duree=40)
-        yield n - 60
-        yield 2
+        HN.pose('regard_en_coin')                                     # elle ne dit rien : un regard en coin (réaction muette)
+        gp(HN, taille=1.15, duree=n - 62 + 14)
+        yield n - 62 + 14
         # Luna
         L.face = 1; L.pose('index_leve')
-        gp(L, taille=1.15, duree=42)
-        n = kit.replique(D, 'luna', '« Négligeable »… il vous a même pas regardés.', dur=80)
-        yield 40
+        gp(L, taille=1.15, duree=50)
+        n = kit.replique(D, 'luna', '« Négligeable »… il vous a même pas regardés.', dur=T(80))
+        yield 50
         K.pose('serieux_3_4')
-        tgp(K, taille=1.6, duree=42)
-        yield 20
+        tgp(K, taille=1.6, duree=n - 50)
+        yield 24
         K.pose('de_face_determine')                                   # il comprend : un demi-sourire
         sfx('combat/pas/pieds_traines_04', 0.35, at=K)
-        yield n - 60
-        yield 2
+        yield n - 74
 
         # ============================================================ B. le plan (Hanane le mène)
         HN.pose('pointe_du_doigt')
-        gp(HN, taille=1.15, duree=42, pousse=1.04)
-        n = kit.replique(D, 'hanane', "Erzo et moi, on monte sur le toit. On l'occupe.", dur=83)
-        yield 42
-        # le toit de la tour, là-haut (le cadran décompte)
-        cut('gros', 'INSERT le toit de la tour (cadran)', 0.0, cadran_cy(22.0, 520.0), 22.0, hc=520, duree=22, pousse=1.05, dof=0.6)
-        sfx('ambiance/interieur/horloge_tic_tac_01', 0.32, dur=0.8, fo=0.3)
-        yield 22
+        n = T(83) + P
+        gp(HN, taille=1.15, duree=n - 26, pousse=1.04)
+        kit.replique(D, 'hanane', "Erzo et moi, on monte sur le toit. On l'occupe.", dur=T(83))
+        yield n - 26
+        # le toit de la tour, là-haut (le cadran décompte) : la fin de la phrase et la respiration
         HN.pose('neutre_poings_sur_hanches')
-        tgp(HN, taille=1.55, duree=21, pousse=1.04)
-        yield n - 64
-        yield 2
+        cut('gros', 'INSERT le toit de la tour (cadran)', 0.0, cadran_cy(22.0, 520.0), 22.0, hc=520, duree=26, pousse=1.05, dof=0.6)
+        sfx('ambiance/interieur/horloge_tic_tac_01', 0.32, dur=0.9, fo=0.3)
+        yield 26
         # Ashura, Luna, Sasaki
         L.face = 1; L.pose('neutre_bras_croises')
         A.face = -1; A.pose('determine_face')
         SA.face = -1; SA.pose('gene_mains_jointes')
-        kit.plan_groupe(D, L, SA, A, marge=0.14, pieds=0.86, duree=42, pousse=1.025, label='PG Luna, Sasaki, Ashura')
-        n = kit.replique(D, 'hanane', 'Ashura, Luna : vous emmenez Sasaki dans la tour.', dur=84)
-        yield 42
-        tgp(SA, taille=1.55, duree=42)
-        yield 16
+        kit.plan_groupe(D, L, SA, A, marge=0.14, pieds=0.86, duree=54, pousse=1.025, label='PG Luna, Sasaki, Ashura')
+        n = kit.replique(D, 'hanane', 'Ashura, Luna : vous emmenez Sasaki dans la tour.', dur=T(84))
+        yield 54
+        tgp(SA, taille=1.55, duree=n - 54)
+        yield 18
         SA.pose('motive_poing_leve')                                  # il se donne du courage (accent de la musique)
         sfx('combat/whoosh/whoosh_vetement_02', 0.5, at=SA)
-        yield n - 58
-        yield 2
+        yield n - 72
         # Evan
         E.pose('quoi_de_face')
-        gp(E, taille=1.2, duree=40)
-        yield kit.replique(D, 'evan', 'Et moi ?', dur=40)
-        yield 2
+        gp(E, taille=1.2, duree=T(40) + P)
+        yield kit.replique(D, 'evan', 'Et moi ?', dur=T(40))
         E.pose('neutre_profil_droite')
-        kit.champ(D, HN, E, taille=0.95, duree=32, label='CH Hanane / Evan')
-        n = kit.replique(D, 'hanane', 'Toi, il te lit. Tu frappes pas.', dur=63)
-        yield 32
-        gp(HN, taille=1.3, duree=n - 32 + 2, pousse=1.04)               # « Tu frappes pas. » : on resserre
-        yield n - 32
-        yield 2
-        kit.contrechamp(D, E, HN, taille=0.95, duree=42, label='CCH Evan écoute')
-        n = kit.replique(D, 'hanane', "Tu cours, et tu l'empêches de regarder le puits.", dur=84)
-        yield 42
+        kit.champ(D, HN, E, taille=0.95, duree=38, label='CH Hanane / Evan')
+        n = kit.replique(D, 'hanane', 'Toi, il te lit. Tu frappes pas.', dur=T(63))
+        yield 38
+        gp(HN, taille=1.3, duree=n - 38, pousse=1.04)                   # « Tu frappes pas. » : on resserre
+        yield n - 38
+        kit.contrechamp(D, E, HN, taille=0.95, duree=50, label='CCH Evan écoute')
+        d = T(84)
+        kit.replique(D, 'hanane', "Tu cours, et tu l'empêches de regarder le puits.", dur=d)
+        yield 50
         E.pose('parle_bouche_fermee')
-        tgp(E, taille=1.6, duree=n - 42 + 8, pousse=1.05)
-        yield n - 42
-        sfx('ambiance/coeur/battement_coeur_unique_01', 0.55)          # court silence : il encaisse (≤ 0,3 s)
-        yield 8
-        kit.contrechamp(D, E, HN, taille=1.05, duree=28, label='CCH Evan accepte')
-        n = kit.replique(D, 'evan', '…Ok. Cette fois, je suis.', acteur=E, geste='hoche_la_tete_oui', fps=9, apres='neutre_profil_droite', dur=56)
-        yield 28
-        HN.pose('yeux_fermes')
-        gp(HN, taille=1.15, duree=28, pousse=1.03)
-        yield n - 28
+        tgp(E, taille=1.6, duree=d - 50 + P + 6, pousse=1.05)
+        yield d - 50
+        sfx('ambiance/coeur/battement_coeur_unique_01', 0.55)          # silence : il encaisse
+        yield P + 6
+        kit.contrechamp(D, E, HN, taille=1.05, duree=36, label='CCH Evan accepte')
+        n = kit.replique(D, 'evan', '…Ok. Cette fois, je suis.', acteur=E, geste='hoche_la_tete_oui', fps=9, apres='neutre_profil_droite', dur=T(56))
+        yield 36
+        HN.pose('yeux_fermes')                                        # elle ferme les yeux : la concentration commence
+        gp(HN, taille=1.15, duree=n - 36 + 6, pousse=1.03)
+        yield n - 36 + 6
+        if D.f != F_POS: kit.avertir(D, f's16 : fin des dialogues à l\'image {D.f}, F_POS = {F_POS} (à recaler)')
         yield until(F_POS)
 
         # ============================================================ C. le réveil
@@ -321,7 +335,7 @@ def build():
         kit.maintenant(D, D.move(HN, x=-30.0, dur=26, e='out')); kit.maintenant(D, D.move(K, x=30.0, dur=26, e='out'))
         for i in range(4):
             sfx('combat/pas/pas_gravier_0%d' % (i % 4 + 1), 0.42, at=HN if i % 2 else K, f=D.f + 2 + 6 * i, align=False)
-        sfx('puissance/vent/vent_continu_03', 0.30, dur=20.0, fi=3.0, fo=1.5)
+        sfx('puissance/vent/vent_continu_03', 0.30, dur=10.0, fi=3.0, fo=1.5)
         yield 26
         HN.pose('yeux_fermes'); K.pose('pensif_yeux_fermes_poing_menton')
         yield until(F_CONC)
@@ -335,29 +349,29 @@ def build():
         keep(D.fx('s16_cailloux', N - D.f, 'over', w=150.0, trou=62.0, n=9, seed=23, size=2.4, h=16.0, dv=10.0, v0=-14.0, stagger=40,
                   ombre=False, **base))
         sfx('puissance/grondements/grondement_sol_02', 0.35, dur=11.0, fi=2.5, fo=1.0)
-        sfx('ambiance/coeur/battement_coeur_lent_01', 0.40, dur=7.0, fi=1.0, fo=1.5)
+        sfx('ambiance/coeur/battement_coeur_lent_01', 0.40, dur=(F_PUNCH - F_CONC) / FPS, fi=1.0, fo=1.5)
         yield 30
 
         # « Ça fait longtemps… »
         K.pose('ouvre_un_oeil')
-        tgp(K, taille=1.6, duree=40, pousse=1.05)
+        tgp(K, taille=1.6, duree=48, pousse=1.05)
         keep(D.fx('s16_aura', N - D.f, 'under', attach=K, h=40.0, w=15.0, amt=0.22, fadein=30, seed=5))
-        n = kit.replique(D, 'erzo', "Ça fait longtemps que t'as pas fait ça ?", dur=74)
-        yield 40
-        kit.plan_a_deux(D, HN, K, remplir=0.64, duree=n - 40, pousse=1.04, label='P2 Erzo ouvre un œil')
-        yield n - 40
+        n = kit.replique(D, 'erzo', "Ça fait longtemps que t'as pas fait ça ?", dur=T(74))
+        yield 48
+        kit.plan_a_deux(D, HN, K, remplir=0.64, duree=n - 48, pousse=1.04, label='P2 Erzo ouvre un œil')
+        yield n - 48
         HN.pose('yeux_fermes')
-        tgp(HN, taille=1.6, duree=39, pousse=1.04)
-        crepite(HN, 79, k=0.7, every=6, wmax=7.0)
-        sfx('puissance/electricite/gresillement_01', 0.22, at=HN, dur=2.6, fi=0.3, fo=0.4)
-        n = kit.replique(D, 'hanane', "Ça fait longtemps que j'ai pas eu de raison.", dur=79)
-        yield 39
+        tgp(HN, taille=1.6, duree=50, pousse=1.04)
+        crepite(HN, T(79) + P, k=0.7, every=6, wmax=7.0)
+        sfx('puissance/electricite/gresillement_01', 0.22, at=HN, dur=(T(79) + P) / FPS, fi=0.3, fo=0.4)
+        n = kit.replique(D, 'hanane', "Ça fait longtemps que j'ai pas eu de raison.", dur=T(79))
+        yield 50
         # au ras du sol : les cailloux montent entre leurs pieds, le sol se fend
-        cut('gros', 'INSERT au ras du sol : cailloux en lévitation, fissures', 0.0, 7.0, 26.0, hc=2.0, duree=40, pousse=1.05)
+        cut('gros', 'INSERT au ras du sol : cailloux en lévitation, fissures', 0.0, 7.0, 26.0, hc=2.0, duree=n - 50, pousse=1.05)
         keep(D.fx('s16_fissures', N - D.f, 'under', x=0.0, n=8, L=46.0, grow=60, heat=0.45, seed=4, fadeout=20))
         sfx('combat/sol/sol_craque_02', 0.55, f=D.f + 6); sfx('combat/sol/sol_craque_05', 0.5, f=D.f + 24)
         sfx('puissance/debris/retombee_pierres_02', 0.4, f=D.f + 14)
-        yield n - 39
+        yield n - 50
         yield 1
         # ils ouvrent les yeux
         K.pose('serieux_3_4')
@@ -523,9 +537,8 @@ def build():
 
         # Evan, soufflé, qui sourit
         E.d = 0.0; E.pose('sourire_malicieux'); E.face = 1
-        gp(E, taille=1.2, duree=56, pousse=1.03)
-        yield kit.replique(D, 'evan', '…Vous êtes des monstres.', dur=56)
-        yield 2
+        gp(E, taille=1.2, duree=T(56) + P, pousse=1.03)
+        yield kit.replique(D, 'evan', '…Vous êtes des monstres.', dur=T(56))
         # le rire de victoire
         K.play('tete_renversee_yeux_fermes', fps=8, loop='once')
         HN.face = 1; HN.play('victoire', fps=5, loop='once')
@@ -591,7 +604,7 @@ def build():
                       (N, 0)],
                 credit=f'{CREDIT} (extrait depuis {ofs:.2f} s ; percussions remixées)')
     D.kit['tl']['compte_a_rebours'] = dict(depart='07:55', image0=DEPART, fin=f'{sec_a(N - 1) // 60:02d}:{sec_a(N - 1) % 60:02d}',
-                                          note='la scène 17 démarre à 07:10 (image N = 45,0 s)')
+                                          note=f'la scène 17 démarre à 07:10 (image N = {N / FPS:.1f} s ; 45 s de compte à rebours étirés sur la scène)')
     D.kit['tl']['musique_calage'] = dict(fichier=MUS, depuis_s=round(ofs, 3), accent_s=ACCENT, image_accent=f_clash, percussions=perc)
     D.kit['tl']['reveil'] = {k: v for k, v in M.items()}
     return D

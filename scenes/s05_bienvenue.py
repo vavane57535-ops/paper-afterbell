@@ -510,7 +510,7 @@ def build():
         cx, cy = cadre(DK, zc, sx=0.62, pieds=0.84)
         coupe('24 Darky charge', cx, cy, zc, plan='action')
         cam.follow(DK, z=zc, sp=0.35, offx=-40, offy=0)
-        n24 = kit.replique(D, 'darky', 'JE VAIS TE DÉMONTER, GRILLE-PAIN DE WISH !', pos='cri', dur=68)   # combat : tempo serré
+        n24 = kit.replique(D, 'darky', 'JE VAIS TE DÉMONTER, GRILLE-PAIN DE WISH !', pos='haut', dur=68)   # combat : tempo serré ; en haut : les persos sont en bas du cadre
         D.fx('lines_d', 40, 'screen', ang=180, n=26, speed=260, len=520, alpha=0.32, color=(240, 236, 230), fadein=3, fadeout=6)
         t_run = 36
         D.go(D.move(DK, x=x_hit, dur=t_run, e='in'))

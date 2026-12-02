@@ -101,6 +101,7 @@ def fx_cage(dst, cam, age, dur, seed, p):
     _rail(dst, cam, x - w / 2 - bw * 2, x + w / 2 + bw * 2, y + 0.6, max(0.7, h * 0.025), col, al)
     if not p.get('label', True): return
     sx, sy = cam.w2s(x, y + h + p.get('lab_dy', 4.0))
+    if not (0 <= cam.w2s(x, y)[0] <= W): return                      # cage hors champ : pas d'étiquette recalée au bord
     size = int(max(30, min(78, p.get('lab_k', 0.42) * h * cam.z / 2.4)))
     if p.get('lab_size'): size = int(p['lab_size'])
     n = int(p.get('n', 6))
@@ -181,8 +182,10 @@ def _draw_fenetre(dst, p, t, k, s, ox, oy):
     fill_poly(dst, R(x0, fy, x1, y1, 20), hexc('#2b2d31'), k)
     a, b = T(x0, fy), T(x1, fy + 24)
     fill_poly(dst, np.array([a, (b[0], a[1]), b, (a[0], b[1])], np.float32), hexc('#2b2d31'), k)
-    _ui.put_text(dst, p.get('titre', 'Transférer la propriété'), *T(x0 + pad, y0 + 40), 'montbold', int(48 * s), '#f2f3f5', alpha=k)
-    av = p.get('avatar')
+    txt_on = p.get('textes', True)
+    if txt_on:
+        _ui.put_text(dst, p.get('titre', 'Transférer la propriété'), *T(x0 + pad, y0 + 40), 'montbold', int(48 * s), '#f2f3f5', alpha=k)
+    av = p.get('avatar') if txt_on else None
     ty = y0 + 124
     if av:
         d = G['av']
@@ -192,10 +195,11 @@ def _draw_fenetre(dst, p, t, k, s, ox, oy):
         pm = _ui.avatar_pm(av, int(d * s), '#1e1f22')
         _ui.over_pm(dst, pm, int(cx_ - d * s / 2), int(cy_ - d * s / 2), k)
     yy = ty + (4 if len(G['lines']) > 1 else 22)
-    for ln in G['lines']:
+    for ln in (G['lines'] if txt_on else ()):
         _ui.put_text(dst, ln, *T(G['tx0'], yy), 'monts', int(40 * s), '#dbdee1', alpha=k)
         yy += 54
-    _ui.put_text(dst, p.get('avert', 'Cette action est irréversible.'), *T(G['tx0'], yy + 8), 'montbold', int(36 * s), '#f23f43', alpha=k)
+    if txt_on:
+        _ui.put_text(dst, p.get('avert', 'Cette action est irréversible.'), *T(G['tx0'], yy + 8), 'montbold', int(36 * s), '#f23f43', alpha=k)
     # boutons
     t_clic = p.get('t_clic', 10 ** 6)
     clic = 0 <= t - t_clic < 6

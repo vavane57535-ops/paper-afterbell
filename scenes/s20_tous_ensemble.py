@@ -76,6 +76,7 @@ def build(N=NB):
     HEROES = [E, EA, I, A, L, K, HN, SA, DM]
     ALL = HEROES + [M]
     M.z = 2
+    E.z = EA.z = 1        # Evan doré au centre : toujours dessiné devant les alliés (jamais caché derrière eux dans la mêlée)
     S.rim(M, '#ffe6c0', amt=0.7, light=(-0.6, 1.0), width=1, halo=0.3)
     for a_ in HEROES: S.rim(a_, **RIM)
     DM.shadow = dict(flat=0.25, amt=0.7)
@@ -1861,6 +1862,10 @@ def build(N=NB):
         yield 26
         cur['seq'] = 'F5'
         light(0.36)
+        # tout le monde revient dans la mêlée (F1-F4 ne montraient qu'Ashura et Luna) : Evan doré au centre
+        for a_, x_ in ((E, M.x - 46), (K, M.x - 104), (HN, 230), (I, -200), (SA, -250)):
+            standup(a_, x_, face=1 if x_ < M.x else -1)
+        show(*[a_ for a_ in ALL if a_ is not EA])
         yield from brawl(T(142.854), [K, A, L, HN, I, SA], 'F5',
                          heavies=[(T(133.178), hv_hero(K, 'grand_direct', T(133.178), 'F5 Erzo 133,18')),
                                   (T(136.278), hv_evan(T(136.278), 'F5 136,28')),

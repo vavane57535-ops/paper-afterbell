@@ -133,12 +133,35 @@ def build(N=2400):
         TL['plans'].append(dict(image=D.f, label=label, z=round(z, 2)))
         return r
 
-    def cadre(a, z, sx=0.5, sy=0.5, label=None, hc=24.0, plan='moyen', duree=None, pousse=1.03, ref='bbox'):
-        """le centre de l'image affichée de `a` (ou ses pieds : ref='pieds') à (sx, sy) de l'écran, zoom z"""
+    def cadre(a, z, sx=0.5, sy=0.5, label=None, hc=24.0, plan='moyen', duree=None, pousse=1.03, ref='bbox', triche=()):
+        """le centre de l'image affichée de `a` (ou ses pieds : ref='pieds') à (sx, sy) de l'écran, zoom z ; `triche` :
+        persos ramenés à la profondeur 0 le temps du plan (après la coupe, qui annule les triches précédentes)"""
         x0, x1, y0, y1 = kit.bbox(a)
         wy = (y0 + y1) / 2 if ref == 'bbox' else a.y
-        return cut(label or f'{plan} {a.char}', (x0 + x1) / 2 - (sx - 0.5) * W / z, wy - (0.5 - sy) * H / z, z, hc=hc,
-                   plan=plan, duree=duree, pousse=pousse)
+        r = cut(label or f'{plan} {a.char}', (x0 + x1) / 2 - (sx - 0.5) * W / z, wy - (0.5 - sy) * H / z, z, hc=hc,
+                plan=plan, duree=duree, pousse=pousse)
+        for b in triche: triche_d(b)
+        return r
+
+    def horloge(z, hc, y_ecran):
+        """cy (vue cour) qui met le centre du cadran de la tour à y_ecran px ; -> (cy, rayon px)"""
+        T = de.TOUR
+
+        def Y(cy):
+            P = de.Proj(dict(cx=0.0, cy=cy, z=z, roll=0.0, hc=hc), 'cour', 1.0, W, H, 0.0, 0.0)
+            return P.pt(0.0, T['hor_y'], T['d'])[1], T['hor_r'] * P.s(T['d'])
+        y0, r = Y(0.0); y1, _ = Y(100.0)
+        return (y_ecran - y0) * 100.0 / (y1 - y0), r
+
+    def hc_horloge(cx, cy, z, y_ecran):
+        """hauteur de caméra (vue cour) qui met le cadran à y_ecran px pour ce cadrage"""
+        T = de.TOUR
+        best = None
+        for hc in range(60, 1400, 5):
+            P = de.Proj(dict(cx=cx, cy=cy, z=z, roll=0.0, hc=float(hc)), 'cour', 1.0, W, H, 0.0, 0.0)
+            e = abs(P.pt(0.0, T['hor_y'], T['d'])[1] - y_ecran)
+            if best is None or e < best[0]: best = (e, float(hc))
+        return best[1]
 
     def gp(a, label=None, **kw):
         r = kit.gros_plan(D, a, label=label or f'GP {a.char}', **kw)
@@ -190,7 +213,7 @@ def build(N=2400):
     now(aura_task(), 'fx')
 
     # ------------------------------------------------------------------ les cages (compte piloté ici)
-    CG = dict(R=None, stop=None, tick_f=-100, n=6)
+    CG = dict(R=None, stop=None, tick_f=-100, n=6, lab=None, alpha=1.0)
     CAGES = []                                  # (acteur, effet)
 
     def cages():
@@ -216,6 +239,8 @@ def build(N=2400):
             for a, e in CAGES:
                 p = e['p']
                 p['hide'] = not a.visible
+                p['label'] = (a is SA) if CG['lab'] is None else (a is CG['lab'])
+                p['alpha'] = CG['alpha']
                 p['n'] = CG['n']; p['tick_f'] = CG['tick_f']
                 p['blink'] = CG['R'] is None or D.f < CG['R']
             yield 1
@@ -236,10 +261,16 @@ def build(N=2400):
     def until(f):
         return max(0, int(f) - D.f)
 
+    def poussiere(a, k):
+        """petit nuage de poussière aux pieds (atterrissage contrôlé, pas un impact)"""
+        for sd in (-1, 1):
+            D.fx('puff', 20, 'over', x=a.x + sd * 7.0, y=1.0, kind='smoke_m', scale=k, vy=0.15, alpha=0.4)
+
     # ==================================================================================== LA SCÈNE
     def main():
         sfx('ambiance/nuit/grillons_01', 0.16, dur=18.0, fi=1.5, fo=4.0)
-        sfx('ambiance/coeur/battement_coeur_lent_01', 0.62, dur=20.0, fi=0.4, fo=0.6)
+        sfx('ambiance/coeur/battement_coeur_lent_01', 0.62, dur=20.0, fi=0.4, fo=0.3)
+        sfx('ambiance/coeur/battement_coeur_02', 0.55, f=590, dur=1.4, fi=0.2, fo=0.3)
 
         # ---------------------------------------------------------------- A. il se pose ; Evan saute derrière lui
         show(M, E, *GANG)
@@ -251,14 +282,14 @@ def build(N=2400):
         D.go(D.move(M, y=0.0, dur=24, e='out3'))
         yield 24
         M.pose('neutre')                                          # se_pose : r2_1 -> r2_10 (pieds à plat)
-        S.land_fx(M, big=False, snd=False)
+        poussiere(M, 0.18)
         sfx('combat/pas/atterrissage_beton_01', 0.55, at=M)
         yield 8
         E.play('tombe', fps=12, loop='once')
         D.go(D.move(E, y=0.0, dur=11, e='in'))
         yield 11
         E.play('atterrit', fps=18, loop='once')
-        S.land_fx(E, big=False, snd=False)
+        poussiere(E, 0.24)
         sfx('combat/pas/atterrissage_beton_02', 0.6, at=E)
         yield 12
         E.pose('neutre_profil')
@@ -298,18 +329,20 @@ def build(N=2400):
         A.pose('poings_serres')
         gp(A, label='C1 GP Ashura (cage)', duree=74, pousse=1.035)
         triche_d(A)
+        CG['lab'] = A; CG['alpha'] = 0.6
         n = kit.replique(D, 'ashura', 'Evan. Non.')
         yield n + 4
         show(L)
         L.pose('au_sol_tend_la_main')
-        triche_d(L)
+        CG['lab'] = L
         x0, x1, y0, y1 = kit.bbox(L)
-        cadre(L, 0.5 * W / max(1.0, x1 - x0), sx=0.55, sy=0.42, label='C2 GP Luna à terre (cage)', plan='gros', duree=76,
-              pousse=1.035, hc=14.0)
+        cadre(L, 0.42 * W / max(1.0, x1 - x0), sx=0.52, sy=0.50, label='C2 GP Luna à terre (cage)', plan='gros', duree=76,
+              pousse=1.035, hc=14.0, triche=(L,))
         n = kit.replique(D, 'luna', 'Fais pas ça !')
         yield n + 4
         # C3 : le curseur file vers [Annuler]… et s'y pose
         show(M, E, *GANG)
+        CG['lab'] = None; CG['alpha'] = 1.0
         kit.plan_a_deux(D, E, M, duree=46, pousse=1.02, label='C3 la fenêtre : vers Annuler')
         fenetre(46, voile=0.58, path=[(0, 'entre'), (24, 'annuler')], trem=[(0, 0.0), (20, 0.0), (46, 2.0)])
         yield 46
@@ -327,18 +360,17 @@ def build(N=2400):
         CG['R'] = R
         D.kit['R'] = R
         ticks(R)
-        sfx('ambiance/coeur/battement_coeur_rapide_01', 0.6, f=R - 4, dur=(150 + 4) / FPS, fi=0.1, fo=0.1)
+        sfx('ambiance/coeur/battement_coeur_rapide_01', 0.6, f=R - 4, dur=(148 + 4) / FPS, fi=0.1, fo=0.05)
 
         # ---------------------------------------------------------------- montage du compte (5… 4… 3… 2… 1)
         # M1 : la cage de Sasaki : 6 -> 5
         show(SA, A, L)
-        triche_d(SA)
-        cadre(SA, 14.0, sx=0.5, sy=0.56, label='M1 cage Sasaki : 5', plan='moyen', duree=30, pousse=1.05, hc=22.0)
+        cadre(SA, 14.0, sx=0.5, sy=0.56, label='M1 cage Sasaki : 5', plan='moyen', duree=30, pousse=1.05, hc=22.0, triche=(SA,))
         yield until(R + 24)
         # M2 : Hanane à terre ne dit rien (elle connaît ce bouton)
         show(HN)
-        gp(HN, label='M2 GP Hanane (silence)', duree=30, pousse=1.07)
-        triche_d(HN)
+        cadre(HN, 30.0, sx=0.40, sy=0.52, label='M2 GP Hanane (silence)', plan='gros', duree=30, pousse=1.07, hc=16.0,
+              triche=(HN,))
         yield until(R + 54)
         # M3 : éclair sépia : le jour où elle a cliqué (la même fenêtre, pour Evan)
         cut('M3 souvenir sépia : Transférer la propriété à Evan', 0.0, 40.0, 3.4, hc=38, plan='insert', duree=12, douce=False)
@@ -349,34 +381,34 @@ def build(N=2400):
         # M4 : le curseur quitte [Annuler], glisse sur [Confirmer] et tremble
         show(M, E, *GANG)
         cut('M4 TGP curseur sur Confirmer', 0.0, 40.0, 3.4, hc=38, plan='insert', duree=20, douce=False)
-        fenetre(20, voile=0.62, zoom=[(0, 2.1), (20, 2.25)], focus='entre', path=[(0, 'annuler'), (12, 'confirmer')],
+        fenetre(20, voile=0.62, echelle=1.42, pos=(W / 2, H * 0.47), path=[(0, 'annuler'), (12, 'confirmer')],
                 trem=[(0, 0.0), (10, 0.0), (20, 6.0)], hover_conf=1.0)
         yield until(R + 86)
         # M5 : la cage de Sasaki : 3… 2…
         show(SA, A, L)
-        triche_d(SA)
-        cadre(SA, 18.0, sx=0.5, sy=0.62, label='M5 cage Sasaki : 3… 2…', plan='moyen', duree=18, pousse=1.06, hc=22.0)
-        yield until(R + 104)
+        cadre(SA, 18.0, sx=0.5, sy=0.62, label='M5 cage Sasaki : 3… 2…', plan='moyen', duree=18, pousse=1.06, hc=22.0,
+              triche=(SA,))
+        yield until(R + 102)
         # M6 : « …Pardon, Hanane. » (le compte passe à 1 hors champ)
         show(EA)
         AUR['a'] = EA
         EA.pose('ferme_les_yeux', k=0)
-        gp(EA, label='M6 TGP Evan : Pardon, Hanane', duree=36, pousse=1.06, taille=1.5, tete=0.05)
-        n = kit.replique(D, 'evan', '…Pardon, Hanane.', acteur=EA, geste='ferme_les_yeux', fps=4, dur=48)
+        gp(EA, label='M6 GP Evan : Pardon, Hanane', duree=36, pousse=1.06, taille=0.9, tete=0.10, cote=0.28)
+        n = kit.replique(D, 'evan', '…Pardon, Hanane.', acteur=EA, geste='ferme_les_yeux', fps=5, dur=44)
         EA.jit = 0.5
-        yield until(R + 138)
+        yield until(R + 146)
         EA.jit = 0.0
         # M7 : clic
         show(M, E, *GANG)
         cut('M7 TGP clic sur Confirmer', 0.0, 40.0, 3.4, hc=38, plan='insert', duree=14, douce=False)
-        fenetre(14, voile=0.62, zoom=[(0, 2.6), (14, 2.75)], focus='confirmer', path=[(0, 'confirmer')],
-                trem=[(0, 7.0), (5, 0.0)], t_clic=6, hover_conf=1.0)
-        sfx('tech/clavier/souris_clic_01', 0.9, f=D.f + 6)
-        D.kit['f_clic'] = D.f + 6
-        yield 6
+        fenetre(14, voile=0.62, zoom=[(0, 2.6), (14, 2.75)], focus='confirmer', path=[(0, 'confirmer')], textes=False,
+                trem=[(0, 7.0), (2, 0.0)], t_clic=2, hover_conf=1.0)
+        sfx('tech/clavier/souris_clic_01', 0.9, f=D.f + 2)
+        D.kit['f_clic'] = D.f + 2
+        yield 2
         CG['stop'] = D.f
-        TL['compte'].append(dict(image=D.f, n=CG['n'], note='clic : le compte s\'arrête'))
-        yield 8
+        TL['compte'].append(dict(image=D.f, n=CG['n'], note='clic : le compte s\'arrête (à 1, deux images avant 0)'))
+        yield 12
 
         # ---------------------------------------------------------------- D. le transfert
         # D1 : la couronne change de nom (liste des membres) ; message système
@@ -392,7 +424,7 @@ def build(N=2400):
         yield 92
         # D2 : les cages se défont
         show(SA, A, L, M, E)
-        cut('D2 les cages se défont', 206.0, 50.0, 6.2, hc=30, duree=52, pousse=1.03)
+        cut('D2 les cages se défont', 214.0, 36.0, 8.6, hc=28, duree=52, pousse=1.03)
         for i, (a, e) in enumerate(CAGES):
             e['p']['van'] = (D.f - e['t0']) + 6 + 3 * [SA, A, L].index(a)
         sfx('tech/glitch/champ_electromagnetique_01', 0.4, f=D.f + 6, dur=0.9, fo=0.4)
@@ -404,7 +436,8 @@ def build(N=2400):
         show(EA)
         AUR['a'] = EA
         EA.pose('essouffle')
-        gp(EA, label='D3 GP Evan : l\'aura meurt, à genou', duree=92, pousse=1.02, taille=1.05, tete=0.16)
+        cadre(EA, 19.0, sx=0.42, sy=0.84, ref='pieds', label='D3 PM Evan : l\'aura meurt, à genou', plan='moyen', duree=92,
+              pousse=1.04, hc=20.0)
         yield 8
         ramp(AUR, 'pw', 0.0, 6, 'in')
         D.fx('sparks', 14, 'over', x=EA.x, y=EA.y + EA.sh.stand_h * 0.6, n=10, speed=0.01, scheme='blue', ang=-90, spread=120,
@@ -418,11 +451,10 @@ def build(N=2400):
         EA.pose('un_genou_a_terre')
         D.fx('puff', 22, 'over', x=EA.x + 4, y=1.0, kind='smoke_m', scale=0.28, vy=0.3, alpha=0.4)
         sfx('combat/chutes/chute_legere_01', 0.55, at=EA)
-        cam.to(30, 'io', cy=cam.cy - 6)
         yield 46
         # D4 : le ciel se fend (violet, fissures rouges) ; la musique entre
         show(M, EA, *GANG)
-        cut('D4 le ciel se fend', 20.0, 175.0, 3.3, hc=24, duree=84, pousse=1.03)
+        cut('D4 le ciel se fend', 20.0, 222.0, 3.3, hc=24, duree=84, pousse=1.03)
         D.kit['f_ciel'] = D.f + 4
         sfx('puissance/foudre/tonnerre_lointain_01', 0.55, f=D.f + 2)
         sfx('puissance/verre/glace_craque_01', 0.6, f=D.f + 5)
@@ -485,9 +517,18 @@ def build(N=2400):
         yield 40
         # F2 : au sommet de la tour (vue cour) : la bannière, sur la montée de la musique
         set_decor(dt.bg('cour', 'violet'), GRADE_V)
-        M.x = 0.0; M.y = 470.0; M.face = -1; M.pose('vol_tete_basse')
         show(M)
-        cut('F2 PL la tour : SUPPRESSION 09:00', 0.0, 420.0, 4.6, hc=300, duree=104, pousse=1.04)
+
+        def au_dessus_du_cadran(cy, z, yc, r):
+            """Metallix en vol juste au-dessus du cadran (plan 0 triché devant la tour lointaine)"""
+            M.x = 0.0; M.face = -1
+            x0, x1, y0, y1 = kit.bbox(M)
+            M.y += cy + (H / 2 - (yc - r - 10)) / z - y0
+        z2, hc2 = 4.6, 300.0
+        cy2, r2 = horloge(z2, hc2, H * 0.55)
+        M.pose('vol_tete_basse'); M.y = 0.0
+        au_dessus_du_cadran(cy2, z2, H * 0.55, r2)
+        cut('F2 PL la tour : SUPPRESSION 09:00', 0.0, cy2, z2, hc=hc2, duree=104, pousse=1.03)
         S.thrusters(M, 104, power=0.6)
         sfx('puissance/vent/souffle_propulseur_02', 0.3, at=M, dur=3.4, fi=0.3, fo=1.0)
         yield 10
@@ -497,15 +538,22 @@ def build(N=2400):
         sfx('tech/bips/buzzer_continu_grave_01', 0.35, dur=1.6, fo=0.6)
         yield 94
         # F3 : « # règles » s'efface (la suppression avance salon par salon)
-        cut('F3 # règles supprimé', 30.0, 470.0, 7.0, hc=420, duree=82, pousse=1.03)
+        z3, hc3 = 7.0, 420.0
+        cy3, r3 = horloge(z3, hc3, H * 0.70)
+        M.y = 0.0
+        au_dessus_du_cadran(cy3, z3, H * 0.70, r3)
+        cut('F3 # règles supprimé', -40.0, cy3, z3, hc=hc3, duree=82, pousse=1.03)
         S.thrusters(M, 82, power=0.6)
         D.ui('s14_salons', 82, t_del=16, msg='# règles a été supprimé')
         sfx('tech/glitch/interference_gsm_01', 0.35, f=D.f + 8, dur=0.9, fo=0.3)
         sfx('tech/bips/erreur_instrument_01', 0.45, f=D.f + 28)
         yield 82
-        # F4 : il pose la main sur son torse : 09:00 s'allume dans son noyau
+        # F4 : il pose la main sur son torse : 09:00 s'allume dans son noyau (le cadran derrière lui)
         M.pose('vol')
-        gp(M, label='F4 GP Metallix : le noyau', duree=130, pousse=1.04, hc=470.0)
+        h_ = kit.hauteur_debout(M); z4 = 1.15 * H / h_
+        cx4 = M.x - (0.64 - 0.5) * W / z4; cy4 = M.y + h_ - (0.5 - 0.11) * H / z4
+        hc4 = hc_horloge(cx4, cy4, z4, H * 0.80)
+        gp(M, label='F4 GP Metallix : le noyau', duree=130, pousse=1.04, hc=hc4)
         S.thrusters(M, 130, power=0.5)
         n = kit.replique(D, 'metallix', "Et pour que personne l'annule… elle reste là.")
         yield 22
@@ -518,8 +566,12 @@ def build(N=2400):
         sfx('puissance/electricite/arc_electrique_01', 0.4, at=M)
         sfx('tech/lasers/bourdonnement_transfo_02', 0.3, dur=2.4, fo=0.8)
         yield max(20, n - 44)
-        # F5 : le cadran de la tour devient le compte à rebours
-        cut('F5 le cadran devient le compte à rebours', 0.0, 470.0, 4.0, hc=420, duree=104, pousse=1.05)
+        # F5 : le cadran de la tour devient le compte à rebours (Metallix au-dessus, les chiffres dans le torse)
+        z5, hc5 = 8.0, 420.0
+        cy5, r5 = horloge(z5, hc5, H * 0.60)
+        M.y = 0.0
+        au_dessus_du_cadran(cy5, z5, H * 0.60, r5)
+        cut('F5 le cadran devient le compte à rebours', 0.0, cy5, z5, hc=hc5, duree=104, pousse=1.10)
         D.fx('s14_cadran', 120, 'under', on=16, txt='09:00', vue='cour')
         S.thrusters(M, 104, power=0.5)
         sfx('tech/notifications/cloche_bronze_01', 0.55, f=D.f + 16)
