@@ -34,7 +34,7 @@ from engine.director import FPS
 from engine.gfx import W, H
 
 NOM = 's04'
-N_IMAGES = 1916
+N_IMAGES = 1924
 WORK = os.path.join(ROOT, 'work', 's04')
 MUSIQUE = 'assets/music/libres/03_tension_intrusion/security_breach.mp3'
 JINGLE_SRC = 'assets/music/libres/02_soiree_potes/deliciously_sour.mp3'
@@ -361,6 +361,7 @@ def build():
         D.go(D.move(E, dx=-9.0, dur=5, e='out'))
         yield 7
         E.pose('de_dos')
+        kit.replique(D, 'evan', 'HÉ ! REVENEZ !', pos='cri', dur=40)     # (la voix continue sur l'insert du fond)
         flot(1); membres('574')
         yield 9
 
@@ -381,6 +382,7 @@ def build():
         for k in ('ashura', 'luna', 'hanane'): A[k].visible = True
         LU.face = -1; LU.pose('surprise_de_face')
         gp(LU, duree=20, pousse=1.04, label='Luna, les notifications')
+        kit.replique(D, 'luna', 'Ils se font tous virer !', pose='surprise_de_face', dur=48)   # (continue sur la liste)
         flot(1); membres('270'); flick(2, 0.2)
         yield 7
         flot(1); membres('187')
@@ -396,13 +398,14 @@ def build():
         yield 26
         membres('87')
         yield 4
-        HA.face = -1; HA.pose('regard_en_coin')
-        gp(HA, duree=18, pousse=1.03, label='Hanane, regard en coin')
+        AS.face = -1; AS.pose('regard_baisse')
+        gp(AS, duree=24, pousse=1.03, label='Ashura : c\'est un raid')
+        kit.replique(D, 'ashura', "…C'est un raid.", pose='regard_baisse', dur=42)      # (continue sur le plan suivant)
         flot(2, 0.4); membres('61')
         st['noir_cible'] = 0.2
-        yield 9
+        yield 12
         flot(1, 0.4); membres('40'); flick(2, 0.25)
-        yield 9
+        yield 12
 
         # 8. Evan veut repartir : le sprint s'éteint, il vacille, son aura clignote
         E.face = 1; E.pose('neutre_profil')
@@ -522,8 +525,9 @@ def build():
         snd('tech/clavier/interrupteur_micro_01', 0.7, f=D.f + 10)
         snd('tech/notifications/ding_instrument_grave_01', 0.8, f=D.f + 14)
         snd('ambiance/portes/porte_claquement_02', 0.8, f=D.f + 25)
+        kit.replique(D, 'erzo', "Il t'a dit NON, là ?!", delay=15, dur=40)        # (voix off sur l'insert : la vanne nerveuse)
         st['noir_cible'] = 0.26
-        yield 48
+        yield 50
 
         # 21. Ink se retourne à moitié
         I.pose('de_dos')
