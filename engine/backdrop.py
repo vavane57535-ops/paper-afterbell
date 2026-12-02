@@ -367,3 +367,6 @@ def decal_tex(decals):
     _DEC[decals] = d
     return d
 from . import decor_ecole  # noqa: E402,F401  décor D2 « cour de l'école » : variantes 'ecole.<vue>.<lumière>' (voir decor_ecole.py)
+from . import decor_tour  # noqa: E402,F401  décors D6/D7 « la tour de l'horloge » + cour en ruines / toits : 'ecole.toit|escalier|puits|toits|ruines…' (voir decor_tour.py)
+from . import decor_cyber  # noqa: E402,F401  décors D1 « le cyberespace » / D8 « la corbeille » : 'cyber.large|ile|corbeille.<lumière>' (voir decor_cyber.py)
+from . import decor_interieurs  # noqa: E402,F401  décors D3-D5 (#général, couloir, #bienvenue) : variantes 'ecole.<vue>.<lumière>' (voir decor_interieurs.py)

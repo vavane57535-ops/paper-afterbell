@@ -758,3 +758,170 @@ Chaque couple (vue, lumière) est peint au premier usage (~7-11 s) puis lu dans 
 - Remarque sur le décor d'origine (`backdrop.py`, non modifié) : ses marques au sol sont estampées à 2 texels par px monde
   mais lues à 1 (`render_bg` : `du = u - u0` sans `* k`), elles apparaissent décalées et deux fois trop grandes. Les vues
   `ecole.*` dessinent leurs propres marques et ne sont pas concernées.
+
+---
+
+## Kit de scène (`engine/kit.py`)
+
+Le savoir-faire de `scenes/essai.py` (2 800 lignes, non modifié) rangé en outils génériques : une scène de dialogue tient en
+~80 lignes. Modèle complet : **`scenes/_modele_dialogue.py`** (15 s, Evan / Erzo / Darky dans la cour : plan de groupe,
+champ / contrechamp avec amorce floue, gros plan crié, plan à deux, gag de sortie). Tout l'état du kit est dans `D.kit`.
+
+```python
+from engine import kit
+def build():
+    D, S = kit.scene(15, vue='cour')                                   # Director + Stage + décor étalonné + timeline
+    E = kit.acteur(D, 'evan', -42, face=1, pose='neutre_profil')       # image fixe + contour chaud (crépuscule)
+    K = kit.acteur(D, 'erzo', 2, face=1)
+    kit.musique(D, 'assets/music/libres/02_soiree_potes/deliciously_sour.mp3', debut_s=2, db=-2, cles=[(0, 0), (240, -6)])
+    def main():
+        kit.plan_groupe(D, E, K, duree=90)                              # coupe + caméra douce (lente poussée)
+        yield kit.replique(D, 'evan', "Pas moi.", geste='haussement_d_epaules', fps=10)   # attend la fin de la réplique
+        kit.champ(D, K, E)                                              # champ sur Erzo par-dessus l'épaule d'Evan
+        yield kit.replique(D, 'erzo', "C'était un accident…", pose='gene_se_gratte_la_tete')
+        yield D.N
+    D.run(main()); return D
+if __name__ == '__main__': kit.run(build, 'sNN_nom', fondu=(8, 12))
+```
+`python3 -I scenes/sNN_nom.py` → `out/film/sNN_nom.mp4` + `_timeline.json` + `_credits.txt` + `_planche.jpg` ;
+`… build` (1 s : timeline + crédits) ; `… mix` (+ `_mix.wav`) ; `… png [f …]` (images pleine taille dans `_controle/` +
+planche-contact ; sans numéros : le milieu de chaque plan et la 12ᵉ image de chaque réplique).
+
+| Fonction | Rôle |
+|---|---|
+| `scene(duree_s=None, images=None, vue='cour', lumiere='crepuscule', etalonnage=True)` → `(D, S)` | Director + Stage, décor `decor_ecole` (ou un dict `D.bg`) avec l'étalonnage crépuscule de l'essai, timeline vide |
+| `decor(D, vue, lumiere='crepuscule', etalonnage=True)` | change de décor (à une coupe) |
+| `acteur(D, cle, x=0, face=1, d=0, pose=None, contour=None)` | perso immobile (image fixe), contour chaud au crépuscule |
+| `replique(D, perso, texte, acteur=None, pose=None, geste=None, fps=None, apres=None, pos=None, dur=None, voix=None, delay=0, x=None, maxw=None, voile='auto', vol=0.9)` → images | réplique non bloquante (voir ci-dessous) ; `yield kit.replique(…)` attend sa fin |
+| `duree_lecture(texte)` | 0,82 s + 0,041 s/caractère, au moins 1,3 s (mesuré chez lui) |
+| `voix_de(perso)` | petites voix d'un perso, dans l'ordre d'alternance (refuse `ink_1`, `darky_4`) |
+| `gros_plan(D, a, z=None, cote='auto', tete=0.11, taille=1.15, hc=None, duree=None, douce=True, pousse=1.03)` | visage + buste (~1,15 hauteur d'écran), perso au tiers côté opposé à son regard, haut de la tête à 11 % |
+| `plan_a_deux(D, a, b, z=None, yeux=0.30, remplir=0.80, …)` | les deux remplissent 80 % de la largeur, yeux au tiers haut |
+| `champ(D, parle, ecoute, z=None, taille=0.92, amorce=True, d_amorce=-30, tete=0.09, bord=0.72, …)` · `contrechamp` (= `champ` aux rôles inversés) | par-dessus l'épaule : `ecoute` en amorce au premier plan (profondeur -30 : plus grand, flou, bord intérieur à 72 % de la largeur) ; règle des 180° tenue toute seule ; ils se regardent ; triche de place annulée au cadrage suivant |
+| `plan_groupe(D, *acteurs, z=None, marge=0.12, pieds=0.86, hc=30, …)` | tous en pied, têtes sous les sous-titres « haut » ; garde-fou : chaque perso ≥ 110 px |
+| `plan_large(D, cx, z=4.5, pieds=0.80, …)` | décor (sous-titres « haut ») |
+| `sfx(D, nom, vol=1.0, at=None, f=None, pan=None, align=True, coup=None, tag=None, start=0, dur=None, fi=0, fo=0, rate=1)` | bruitage d'un `catalog.json` (refuse hors catalogue et « a_eviter ») ; `at` = acteur/x → panoramique selon l'écran ; `align` : le transitoire (`impact_s`) tombe sur l'image `f` ; `coup=2/3/4` = couche de coup |
+| `catalogue_sons()` | `{clé: entrée}` de tous les `assets/sfx/**/catalog.json` |
+| `musique(D, fichier, debut_s=0, db=0, fondu_in=1, fondu_out=1.5, cles=None, credit=None)` | extrait continu + automatisation `[(image, dB), …]` |
+| `impact(D, attaquant, cible, puissance=3, note='')` | note un coup dans la timeline (à l'image de contact) |
+| `maintenant(D, gen)` | tâche dont la 1ʳᵉ étape s'exécute à cette image (`D.go` démarre une image plus tard) |
+| `bbox(a)` · `hauteur_debout(a)` · `avertir(D, msg)` | boîte monde de l'image affichée · hauteur debout (unités monde) · avertissement (console + timeline) |
+| `mix_audio(D, out_wav, lufs=-15, ceil_db=-2)` → rapport | mixage générique (ci-dessous) |
+| `mix_et_multiplexe(D, video, wav, final)` · `mesure(mp4)` · `multiplexe(video, wav, out)` | mixe, multiplexe en AAC 256 k, **mesure après AAC** (ebur128) et corrige jusqu'à -15 ±0,3 LUFS et ≤ -1,1 dBTP |
+| `export_timeline(D, path)` · `ecrire_credits(D, path, titre)` | timeline (coupes, répliques + voix, impacts, sons, musique, mixage, mesures) · crédits (musique, petites voix, bruitages avec auteur/licence/source, sprites, polices, décor) |
+| `fondu_noir(D, debut, fin)` · `images_controle(D)` · `run(build_fn, nom, workers=1, fondu=(0, 0), titre=None)` | fondus au noir image + son · images de contrôle · construit, mixe, rend (`render_all`, `force=True`, 1 processus) |
+
+**`replique`** : sous-titre « Nom: texte » (`ui.subtitle`, recette mesurée de `analysis/ref_serveur.md` §2 : Montserrat
+Medium, couleur du perso de `ui.SUB`, gros contour, 1-2 lignes) qui **remplace** la réplique précédente à l'image même (quelle
+que soit sa place) ; **petite voix du perso lancée à la même image**, silence de tête sauté (`moves.voice_onset`), en
+alternance (`voix=` index ou fichier pour imposer) ; `pos` auto : `'bas'` après un gros plan / champ / plan à deux, `'haut'`
+après un plan de groupe / large, `'cri'` à demander ; en gros plan et en champ, le bloc se pose **du côté opposé au perso
+cadré** (au-dessus de l'amorce) s'il tient en 2 lignes à 92 % de la taille, sinon centré ; `voile='auto'` : dégradé lavande
+sur le **décor seul** (couche `'under'`, les sprites ne sont pas touchés) sous les textes foncés à contour noir (Evan, Erzo,
+Ashura, Hanane, Sasaki). Pendant la réplique l'acteur prend `pose` (image fixe) ou joue `geste` **une seule fois** (boucle
+ignorée) ; à la fin il **revient à l'image fixe** d'avant (ou `apres`), sauf si la scène a changé sa pose entre-temps.
+Un nom hors serveur est signalé.
+
+**`mix_audio`** (recette de l'essai sans ses réglages propres) : bus voix (une par réplique, repérées par `ev['voix']` ou
+`voix/…`), coups (sons `coup=` ou des catégories `combat/coups`, `combat/parades`, `puissance/explosions`, regroupés à
+3 images près), autres bruitages, musique. 1. coups **pré-mixés** (compresseur 2:1 dès -4 dB sous le plafond, relâchement
+8 ms, écrêteur doux au plafond) puis chacun mis à sa sonie 100 ms visée (p2 -14,5 / p3 -12,5 / p4 -10,5 LUFS) tant que le
+limiteur n'en retire pas plus de 2 dB ; 2. musique (passe-haut 35 Hz, fondus, `cles`) baissée de 12 dB **sous les petites
+voix seulement** (60 ms avant l'attaque réelle → 250 ms après la fin), bruitages hors coups -10 dB ; 3. voix : crête RMS
+50 ms à -18,5 dB (criées +2), ≥ musique + 8 dB et ≥ bruitages + 6 dB dans 300-3400 Hz ; 4. sonie intégrée → -15 LUFS,
+limiteur de crête réelle (×4) ; `run` multiplexe puis **mesure le .mp4 final** et reprend le mixage si besoin. Le rapport
+(`D.kit['mixage']`, dans la timeline) donne pour chaque petite voix son **décalage** (attaque réelle − image du sous-titre, en
+images) et sa marge sur la musique, pour chaque coup sa sonie 100 ms.
+
+**Limites** (à connaître avant d'écrire une scène) :
+- Cadrages calculés au moment de la coupe sur la pose affichée : un perso qui change beaucoup de silhouette ensuite (bras
+  levés, saut) peut frôler le bord ; `tete`, `taille`, `z`, `cote` se règlent. Le cadrage est fait pour la vue de profil
+  (`cour`, `tour`, `facade`) : pour la plongée, `decor_ecole.cam_plongee`.
+- L'amorce du champ est une triche de place (x, `d`) : si la scène déplace ce perso pendant le champ, elle déplace l'amorce.
+  Une scène qui déplace un perso de façon durable après un champ doit le faire **après** le cadrage suivant (la triche est
+  annulée au début de chaque cadrage du kit).
+- Pas de suivi caméra dans les cadrages (plans fixes + lente poussée) : pour l'action, `D.cam.follow` / `S.closeup` du moteur.
+- Les coups eux-mêmes (contact au pixel) restent `S.strike` / `S.define_move` (moteur) ; le kit ne fait que les noter
+  (`impact`) et les mixer. Les sons de `S.strike` passent par les groupes de `engine/audio.py` (pas par la vérification
+  de catalogue de `kit.sfx`).
+- Sonie : -15 LUFS intégrés comme la scène d'essai ; dans une scène de pur dialogue la musique porte presque toute la
+  sonie (les voix sont fixées à -18,5 dB RMS) : pour une scène calme, baisser la musique avec `cles` ne change pas le niveau
+  final de la musique (la normalisation le remonte), seulement l'équilibre avec les bruitages.
+- Musique trop courte pour la scène : complétée par du silence (avertissement). Pas de bouclage automatique.
+- Sasaki et Metallix n'ont pas de petite voix dans ses vidéos : `moves.voice_files` prend les vrais enregistrements de
+  `assets/sfx/voix/<perso>` marqués `petite_voix`.
+
+## Décors intérieurs (D3 #général, D4 le couloir, D5 #bienvenue)
+
+Module : `engine/decor_interieurs.py` (enregistré par **une** ligne à la fin de `backdrop.py`). Même style que la cour
+(école en papier et carton façon livre animé, traits de crayon, papier de cahier, soubassement en carton ondulé), même monde,
+même caméra, même loi de distance et même flou de profondeur : seul le plan des persos est net. Rien de Paper Afterbell.
+Images de contrôle (Evan + Metallix dans chaque vue/lumière, avec mesure L* perso / fond) :
+`python3 -I engine/exemples/decor_interieurs_controle.py [début_de_nom]` → `out/decor/interieurs/*.png` + `planche.jpg`.
+
+### Appel
+
+```python
+from engine import decor_interieurs as di
+D.bg = di.bg('general', 'soir')                  # = dict(kind='world', variant='ecole.general.soir')
+D.bg = di.bg('general', 'soir', mix=('noir', 0.5))   # même dessin dans toutes les lumières : fondu = « les lumières s'éteignent »
+mix_to(S, 'ecole.general.noir', 1.0, 50)         # fondu animé (moves.mix_to)
+D.bg = di.bg('tele', 'noir', dof=1.0)            # dof / dim / blur_x / grade comme les autres décors
+```
+Les variantes s'appellent `ecole.<vue>.<lumière>` (les vues intérieures sont des pièces de l'école) : `render.depth_cam`
+les reconnaît, donc **la profondeur des persos (`a.d`) et leur flou suivent le décor** (asseoir quelqu'un sur le canapé :
+`a.d = 44`, `y = 13`). Pas d'option `miroir` (textes sur les murs).
+
+### Vues et lumières
+
+| Vue | Contenu | Repères (monde) | Lumières |
+|---|---|---|---|
+| `general` | #général, axe principal : mur du fond (d 150) avec 2 fenêtres **découpées** sur la cour (x -480…-200 ; on voit la cour de `decor_ecole` dans la même lumière), tableau « BON ANNIV' LE SERVEUR ! » (x ±118), banderole JOYEUX ANNIVERSAIRE, fanions, guirlandes, lampions, dessins punaisés, horloge, **bouton rouge « APPUYER ICI »** + gyrophare (x 318, y 47), porte COULOIR (x 400-470), canapé moutarde face caméra (d 46), fauteuil rouge (x -220, d 74), table du **gâteau en papier** (x 228, d 70), lampadaire, suspensions, tapis rond, parquet, plafond, murs latéraux | `di.GEN_CANAPE` (assise y 13, d 46), `di.GEN_BOUTON`, `di.GEN_GATEAU`, `di.GEN_FENETRES`, `di.GEN_TABLEAU` | `soir` (lampes chaudes, ciel violet et or aux fenêtres), `noir` (lune bleue par les fenêtres : taches de lune au sol ; jamais illisible), `jour` (plein jour, soleil au sol) |
+| `tele` | #général, contrechamp : **la vieille télé** à antennes sur un meuble bas (d 108) avec cassettes, étagères (livres, trophées, plantes), affiche BEST-OF, porte COULOIR ; la lumière des fenêtres (derrière la caméra) tombe sur le sol et le bas du mur | `di.TELE_ECRAN` (x -27…19, y 37…73, d 107), `di.TELE` | `soir`, `noir`, `jour` |
+| `couloir` | D4 de profil : casiers en carton (rouge, moutarde, vert d'eau, numéros, autocollants) entre 7 **fenêtres découpées** sur la nuit (lune de la cour : elle passe dans la fenêtre vers x ≈ 0,94·cx − 82 en plan large), gyrophares, damier au sol, taches de lune | `di.COUL_FENETRES`, `di.ALARMES['couloir']` | `lune` |
+| `couloir_axe` | D4 dans l'axe : casiers des deux côtés en perspective, fenêtres peintes (lune) à gauche, gyrophares à droite, **porte vitrée au bout** (d 720) : on voit à travers ses vitres l'aile archivée, chaude | `di.COUL_PORTE` ; un perso au fond : `a.d` jusqu'à ~700 | `lune` |
+| `bienvenue` | D5, la première salle, archivée : tableau (x ±160, d 160) avec un vieux « bienvenue » effacé, pupitres avec chaises retournées (allée centrale libre), bureau du prof (globe, livres), fenêtres peintes avec stores, toiles d'araignée, poussière et papiers au sol, **lampe chaude** (x 0, d 70) et son **rayon de lumière** | `di.BV_TABLEAU`, `di.BV_LAMPE` | `lampe` ; `neuve` = flash-back (même salle, propre, chaises rangées, **sépia clair** + grain fixe, jamais sombre) |
+
+Éclairage : chaque carte est peinte une fois puis éclairée par lumière (ambiance, lampes ponctuelles, taches de lune / de
+soleil projetées par les fenêtres, éléments émissifs non éclairés : ciel des fenêtres, ampoules, bougies). Lisibilité mesurée
+(L* perso / fond autour, `decor_interieurs_controle.py`) : Evan 33-42 contre 40-72, Metallix 37-42 contre 32-72 ; le plus
+faible : Metallix devant les casiers du couloir (36 / 32) → `a.rim` (contour lumineux) conseillé pour lui dans le couloir
+et dans #général `noir`, comme dans la cour la nuit.
+
+### Effets (enregistrés dans `fx.FX`)
+
+```python
+di.ecran(D, n, 'bestof', vue='tele', titre='BEST-OF')     # écran de la télé : 'neige' | 'rouge' (Metallix) | 'bestof' | 'mire' | 'eteint'
+di.ecran(D, n, 'chemin/image_{i}.png')                     # ou une image / une suite d'images (une par image de l'effet)
+di.ecran(D, n, 'rouge', bombe=(10, 20, 0.35))              # sc. 5 : l'écran se bombe vers la caméra
+di.ecran(D, n, 'neige', vue='general')                     # vue 'general' : télé hors champ, seule sa lueur colorée éclaire la salle
+di.alarme(D, n, 'couloir', force=0.4, periode=40)          # pulsation douce : gyrophares + teinte (couche 'under' : décor seul)
+di.poussiere(D, n, 'bienvenue')                            # grains de poussière dans le rayon de la lampe
+di.tableau(D, n, 'bienvenue', vue='bienvenue', debut=10, duree=60)   # craie qui s'écrit (sc. 9 ; 'RÈGLE N° 1', '\n' = ligne)
+di.premier_plan(D, n, 'tele', 'jour', objets=[('canape_dos', 0, -14)])     # la bande assise de dos devant la télé (y 13, d 0)
+di.premier_plan(D, n, 'couloir', 'lune', objets=[('porte_vitree', 0, -40)]) # filmer À TRAVERS la vitre (sc. 7)
+di.grain(D, n, force=0.07)                                 # grain + scintillement de vieux film (flash-back) ; 'top' = toute l'image
+```
+Objets de `premier_plan` (monde : `(nom, x, d[, miroir[, y]])`, d < 0 = devant les persos, flou réglé sur le plan d = 0) :
+`canape_dos`, `porte_vitree`, `pupitre`, `chaise`, `pile`, `cartable`, `boule`. `di.x_ecran(D, 0.1, d)` donne le x d'un bord
+d'écran. Marques : `D.decal('scorch'|'crack'|'dirt'|'crater', x, d, r)` au sol (rayon glitché de la sc. 5),
+`D.decal('mur_cratere'|'mur_fissure'|'mur_impact', x, y, r)` sur le mur du fond (lance qui explose dans le mur, sc. 7).
+
+### Cache, vitesse
+
+Chaque couple (vue, lumière) est peint au premier usage (1-3 s) puis lu dans `work/engine/cache/int_<vue>_<lumière>_<empreinte>.npz`
+(l'extérieur vient du cache de la cour). **Changer la peinture → augmenter `VERSION`** (l'empreinte suit aussi les lumières).
+Rendu : décor seul 60-100 ms/image en 1920×1080.
+
+### Limites
+
+- Le décor est toujours dessiné derrière les persos : un perso posé loin (`a.d` grand) passe devant les meubles plus proches
+  (canapé d 46, pupitres d 52-110) → garder l'allée centrale de #bienvenue, ou mettre le meuble en `premier_plan`.
+- `porte_vitree` et `canape_dos` sont dessinés **devant tous les persos** (couche 'over') : pour le poing d'Evan contre la
+  vitre, filmer depuis le côté d'Ink (Evan derrière la vitre) ; un perso de notre côté de la vitre doit être hors champ.
+- Pas de perso assis dans les catalogues : asseoir = poser le perso à la hauteur de l'assise (pose debout/neutre en attendant).
+- Le pliage de la salle (sc. 10), les PNJ, la fenêtre « Autoriser », le reflet dans l'œil, les notifications : hors de ce module.
+- La pulsation d'alarme et la lueur de la télé ne teintent pas les persos (couche 'under') ; passer `layer='over'` sinon.
+- Les fenêtres de `couloir_axe` et `bienvenue` sont peintes (ciel émissif), pas découpées : pas de parallaxe à travers.
+- `tableau` écrit par défaut en Bangers (tout en majuscules) : `police='Montserrat-Bold.ttf'` pour des minuscules
+  (« bienvenue. y a du monde, cette fois. », sc. 22).
