@@ -157,10 +157,11 @@ def shots(D, S, A):
 def main():
     want = sys.argv[1] if len(sys.argv) > 1 else None
     os.makedirs(OUT, exist_ok=True)
-    D = Director(12)
+    D = Director(40)
     S = Stage(D)
     A = {k: S.add(k, x=0, face=1) for k in ('evan', 'metallix', 'erzo', 'hanane', 'sasaki', 'ashura', 'luna')}
     fns = shots(D, S, A)
+    D.N = len(fns) if not want else 40
     if want: fns = [f for f in fns if f.__name__.startswith(want) or want in f.__name__]
     names = []
 

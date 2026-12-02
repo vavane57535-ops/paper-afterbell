@@ -293,6 +293,7 @@ def fx_dissout(dst, cam, age, dur, seed, p):
             Ms = M.copy(); Ms[0, 2] += off
             gfx.warp_pm(dst, gfx.tint_sprite(c, alpha=0.25, mul=(0.2, 0.2, 1.4)), Ms)
     # les pixels détachés qui montent
+    if not p.get('parts', True): return
     life = p.get('life', 40.0)
     fd = _detach_frame(p['keys'], thr)
     ys, xs = np.nonzero((thr >= 0) & (fd <= f) & (f - fd < life))

@@ -254,7 +254,7 @@ def build(N=6000):
             hx, hy = contact(Att, Vic, mv, 1, 'white', ang=ang, note=note)
             TL['impacts'][-1]['type'] = 'parade'
             pick('combat/parades/parade_garde', 6, 0.8, at=Vic)
-            D.go(D.move(Vic, dx=-side * -1 * 0 - (Att.face) * -6 * -1, dur=4, e='out'))
+            D.go(D.move(Vic, dx=Att.face * 6, dur=4, e='out'))
             freeze(1); yield 1
             return hx, hy
         hx, hy = contact(Att, Vic, mv, power, scheme, ang=ang, note=note)
@@ -373,6 +373,45 @@ def build(N=6000):
     def clear_sents():
         for s in SENT: s.visible = False; s.bob = True; s.d = 0.0
 
+    def wave(beats, n0, sasaki=False):
+            for j, (h_, mv, sc_, ps) in enumerate(beats):
+                standup(h_, 40 * j, face=1 if j % 2 == 0 else -1, pose=ps)
+                lr_, lh_ = lead_h(h_, mv)
+                sd = -1 if j % 2 == 0 else 1
+                s_ = sents(n0 + j, [(h_.x - sd * 40, max(2.0, lh_ - 16))])[0]
+                s_.bob = False
+                z_ = (7.0, 9.0, 6.4, 8.0)[j % 4]
+                cut(f'E4.{j}', 'PM' if z_ < 8 else 'GP', (h_.x + s_.x) / 2, cam.cyg(z_) + 8, z_, hc=24, roll=(-4, 3, -2, 4)[j % 4])
+                D.go(D.move(s_, dx=sd * 10, dur=5, e='in'))
+                yield from strike(h_, mv, s_, power=3 if j in (3, 7) else 2, scheme=sc_, side=sd, approach=12)
+                yield 4
+                if j == 3 and sasaki:                                           # une boule touche Sasaki, Darky râle
+                    standup(SA, 200, face=-1, pose='garde_combat')
+                    s2 = sents(12, [(SA.x - 30, 10)])[0]; s2.bob = False
+                    cut('E4.s', 'PM', SA.x - 10, cam.cyg(8.0) + 8, 8.0, hc=24)
+                    D.go(D.move(s2, x=SA.x - 14, dur=5, e='in'))
+                    yield 5
+                    log_hit('sentinelle', 'sasaki', 2, 'charge', 'une boule percute Sasaki')
+                    hitfx(SA.x - 8, 18, 2, 'red', 0, SA); tint(SA, 'qWq'); hit_snd(2, True, at=SA)
+                    SA.play('touche_renverse_crie', fps=14, loop='once'); D.go(D.move(SA, dx=10, dur=6, e='out'))
+                    D.go(D.move(s2, dx=-16, dy=10, dur=6, e='out'))
+                    freeze(2)
+                    yield 8
+                    DM.x = SA.x - 70; DM.y = 50; DM.face = 1
+                    R2 = 40.0
+                    for i in range(12):
+                        ang = -70 + 140 * ease(i / 11, 'io')
+                        bx = DM.x + 10 + R2 * math.sin(math.radians(ang)); by = DM.y - 10 - R2 * math.cos(math.radians(ang))
+                        D.fx('s11_chain', 1, 'over', x0=DM.x + 10, y0=DM.y - 10, x1=bx, y1=by, rot=ang)
+                        if i == 6:
+                            s2.x, s2.y = bx - 4, by - 16
+                            log_hit('darky', s2.name, 3, 'boule', 'Darky couvre Sasaki à la boule de démolition')
+                            hitfx(bx, by, 3, 'gold', 0); kill(s2, big=True); pick('puissance/metal/metal_fracas', 10, 0.7)
+                            freeze(2)
+                        yield 1
+                    sub('darky', 'TOUCHE PAS AU GAMIN !!!', pos='cri', dur=40)
+                    yield 10
+
     # ================================================================== LE FILM
     def main():
         set_view('cour', 'nuit')
@@ -451,6 +490,56 @@ def build(N=6000):
         gp(DM, 13.0, sx=0.36, eye=0.42, label='A4', eye_k=0.8)
         sub('darky', "On touche PAS Metallix ! Les boules ! On passe !", pos='bas')
         yield 62
+        # A5 : la première vague plonge sur la bande : esquive, parade, contre
+        cur['seq'] = 'A premier choc'
+        show(E, K, HN, DM, L)
+        standup(E, -40, face=1, pose='en_garde_de_face'); standup(K, 30, face=1, pose='neutre_garde_profil')
+        standup(HN, -100, face=1, pose='neutre_poings_sur_hanches'); standup(L, -150, face=1, pose='en_garde')
+        DM.x = -210; DM.y = 46; DM.face = 1
+        dv = sents(0, [(60, 150), (10, 170), (110, 160), (-60, 150)], flash=False)
+        cut('A5', 'PM', 0, cam.cyg(4.6) + 26, 4.6, hc=26)
+        handheld(110, 5, seed=2)
+        for s_ in dv: s_.bob = False
+        D.go(D.move(dv[1], x=E.x + 2, y=8, dur=9, e='in'))
+        sfx('combat/whoosh/whoosh_moyen_02', 0.6)
+        yield 7
+        E.play('saute_monte', fps=14, loop='once', air=True); D.go(D.move(E, dx=-26, dy=18, dur=6, e='out'))   # esquive
+        E.trail_n = 3; E.trail_alpha = 0.4; E.trail_step = 1
+        yield 3
+        D.fx('puff', 16, 'over', x=dv[1].x, y=2, kind='dust_m', scale=0.7); pick('combat/sol/impact_pierre', 5, 0.6)
+        D.decal('crater', dv[1].x, 0, 12)
+        yield 3
+        E.play('tombe', fps=10, loop='once', air=True); D.go(D.move(E, y=0, dur=5, e='in'))
+        yield 5
+        E.pose('en_garde_de_face'); E.y = 0; E.trail_n = 0
+        lr_, lh_ = lead_h(E, 'coup_de_pied_haut')
+        dv[1].y = lh_ - 16; dv[1].by = dv[1].y
+        yield from strike(E, 'coup_de_pied_haut', dv[1], power=2, scheme='blue', side=-1, fps=18, approach=10)
+        cut('A5b', 'GP', K.x + 10, cam.cyg(9.0) + 10, 9.0, hc=22)
+        D.go(D.move(dv[0], x=K.x + 22, y=14, dur=8, e='in'))
+        yield 8
+        log_hit('sentinelle', 'erzo', 1, 'parade', 'Erzo prend la boule sur sa garde')
+        hitfx(K.x + 12, 30, 1, 'white', 180, K); pick('combat/parades/parade_lourde', 3, 0.8, at=K)
+        D.go(D.move(K, dx=-6, dur=4, e='out')); D.go(D.move(dv[0], dx=14, dy=6, dur=5, e='out'))
+        freeze(2)
+        yield 6
+        dv[0].by = dv[0].y
+        yield from strike(K, 'grand_direct_b', dv[0], power=3, scheme='white', side=-1, fps=18, approach=6)
+        yield 3
+        cut('A5c', 'PM', -150, cam.cyg(5.0) + 30, 5.0, hc=24)
+        D.go(D.move(dv[3], x=DM.x + 40, y=40, dur=8, e='in'))
+        D.go(D.move(DM, dx=34, dur=8, e='in'))
+        yield 8
+        log_hit('darky', dv[3].name, 3, 'percussion', 'la Darkymobile percute la boule')
+        hitfx(DM.x + 26, 54, 3, 'gold', 0); kill(dv[3], ang=0, big=True); pick('puissance/metal/metal_fracas', 10, 0.7, at=DM)
+        DM.jit = 1.5
+        freeze(3)
+        yield 3
+        HN.pose('eclair_du_doigt', 1)
+        D.fx('bolt', 5, 'over', x=HN.x + 16, y=34, x2=dv[2].x, y2=dv[2].y + 16, n=2, scheme='green', alpha=0.9)
+        log_hit('hanane', dv[2].name, 1, 'eclair', 'éclair du doigt'); hitfx(dv[2].x, dv[2].y + 16, 1, 'green', 30)
+        kill(dv[2], ang=30); pick('puissance/electricite/arc_electrique', 4, 0.5)
+        yield 12
         # -------------------------------------------------- B. Luna : deux coups enflammés, puis la tornade qui avale la vague
         cur['seq'] = 'B Luna'
         standup(L, -60, face=1, pose='en_garde')
@@ -527,16 +616,34 @@ def build(N=6000):
         L.pose('en_garde')
         sub('luna', 'Moi je trouve que ça se passe très bien !')
         yield 56
+        # B4 : elle fonce en comète de feu à travers trois boules
+        cur['seq'] = 'B comète'
+        trio = sents(0, [(L.x + 70, 14), (L.x + 110, 18), (L.x + 150, 12)])
+        for s_ in trio: s_.bob = False
+        cut('B4', 'PM', L.x + 80, cam.cyg(5.0) + 14, 5.0, hc=24)
+        cam.follow(L, z=5.0, sp=0.35, offx=40)
+        yield from strike(L, 'dash_enflamme', trio[0], power=2, scheme='fire', side=-1, fps=16, approach=30)
+        pick('puissance/feu/souffle_flamme', 7, 0.7, at=L)
+        L.trail_n = 4; L.trail_alpha = 0.5; L.trail_step = 1; L.trail_sil = (40, 120, 255)
+        for s_ in trio[1:]:
+            D.go(D.move(L, x=s_.x - 10, dur=4, e='lin'))
+            yield 4
+            log_hit('luna', s_.name, 2, 'comete', 'traversée par la comète de feu'); hitfx(s_.x, s_.y + 16, 2, 'fire', 0); kill(s_)
+            hit_snd(2, True, at=s_)
+        L.trail_n = 0
+        yield 10
+        L.pose('en_garde'); L.y = 0; L.air = False
+        yield 10
         # -------------------------------------------------- C. Ashura : de sentinelle en sentinelle, lances du chaos
         cur['seq'] = 'C Ashura'
         clear_sents()
         show(A, L, DM, E, K)
         A.x = 40; A.y = 50; A.face = 1; A.air = True
-        tgt = sents(0, [(90, 40), (150, 80), (100, 115), (190, 52), (240, 100), (300, 70)], flash=False)
+        tgt = sents(0, [(90, 40), (150, 80), (100, 115), (190, 52), (250, 96), (210, 130), (300, 60), (340, 100), (280, 130)], flash=False)
         cut('C1', 'PM', 130, 82, 5.0, hc=10)
         cam.follow(A, z=5.0, sp=0.35, offy=6)
         handheld(150, 4, seed=5)
-        for k, s in enumerate(tgt[:4]):
+        for k, s in enumerate(tgt[:6]):
             A.play('chaos_control_disparition_air', fps=20, loop='once', air=True)
             pick('puissance/teleportation/teleport_whoosh', 2, 0.35, at=A)
             yield 3
@@ -548,14 +655,14 @@ def build(N=6000):
             D.fx('ring', 6, 'under', x=A.x, y=A.y + 16, r0=3, r1=20, flat=1.0, color=(40, 40, 230), width=2.0, alpha=0.8)
             yield 4
             mv = 'vrille_coup_de_pied_aerien'
-            yield from strike(A, mv, s, power=3 if k == 3 else 2, scheme='red', side=side, fps=18, approach=8)
+            yield from strike(A, mv, s, power=3 if k == 5 else 2, scheme='red', side=side, fps=18, approach=8)
             yield 2
         # deux lances du chaos depuis le haut sur les deux dernières
-        A.y = 120; A.x = 200
+        A.y = 150; A.x = 250
         A.play('chaos_magic_air', fps=16, loop='once', air=True)
-        cut('C1b', 'PE', 240, 80, 4.2, hc=12)
+        cut('C1b', 'PE', 290, 100, 4.2, hc=10)
         yield 6
-        for j, s in enumerate(tgt[4:]):
+        for j, s in enumerate(tgt[6:]):
             sx_, sy_ = A.x + 8, A.y + 18
             def hit_s(s=s):
                 log_hit('ashura', s.name, 2, 'lance', 'lance du chaos')
@@ -740,10 +847,10 @@ def build(N=6000):
         yield 10
         cur['seq'] = 'E Sasaki'
         SA.x = -20; SA.y = 75; SA.face = 1; SA.play('vol_en_avant', fps=16, loop='loop')
-        low = sents(3, [(40 + 32 * i, 8 + (i % 2) * 10) for i in range(5)])
+        low = sents(3, [(40 + 30 * i, 8 + (i % 2) * 10) for i in range(7)])
         cut('E2', 'PM', 70, 52, 5.0, hc=20)
         cam.follow(SA, z=5.0, sp=0.25, offy=-30, offx=20)
-        D.go(D.move(SA, dx=170, dur=44, e='lin'))
+        D.go(D.move(SA, dx=230, dur=58, e='lin'))
         sub('sasaki', 'Cadeau !!!', dur=36)
         for j, s in enumerate(low):
             yield 7
@@ -785,12 +892,46 @@ def build(N=6000):
             D.fx('s11_chain', 1, 'over', x0=DM.x + 10, y0=DM.y - 10, x1=DM.x + 10 + R * math.sin(math.radians(80 - i * 8)),
                  y1=DM.y - 10 - R * math.cos(math.radians(80 - i * 8)))
             yield 1
+        # E4 : deuxième vague : chacun couvre l'autre (montage serré, un contact par plan)
+        cur['seq'] = 'E deuxième vague'
+        clear_sents()
+        show(E, K, A, L, HN, SA, DM)
+        beats = [(K, 'direct_gauche', 'white', 'neutre_garde_profil'), (L, 'coup_de_pied_croissant_enflamme', 'fire', 'en_garde'),
+                 (A, 'coup_de_pied_retourne', 'red', 'neutre'), (E, 'coup_de_pied_haut', 'blue', 'en_garde_de_face'),
+                 (K, 'uppercut_tournoyant', 'white', 'neutre_garde_profil'), (L, 'balayage_et_pied_tournoyant_enflamme', 'fire', 'en_garde'),
+                 (A, 'coup_tranchant', 'red', 'neutre'), (E, 'glissade_tacle', 'blue', 'en_garde_de_face')]
+        beats2 = [(E, 'coup_de_pied_nonchalant', 'blue', 'en_garde_de_face'), (K, 'grand_direct', 'white', 'neutre_garde_profil'),
+                  (L, 'coup_de_pied_croissant', 'fire', 'en_garde'), (A, 'coup_de_pied_haut', 'red', 'neutre'),
+                  (K, 'direct_rapide_b', 'white', 'neutre_garde_profil'), (E, 'coup_de_pied_haut', 'blue', 'en_garde_de_face')]
+        yield from wave(beats, 0, sasaki=True)
+        yield 4
+        yield from wave(beats2, 20)
+        # Evan en spin dash à travers une rangée
+        standup(E, -40, face=1, pose='en_garde_de_face')
+        row = sents(0, [(20 + 26 * i, 4 + (i % 2) * 3) for i in range(5)])
+        cut('E5', 'PM ras du sol', 40, cam.cyg(5.6) + 4, 5.6, hc=14)
+        E.play('spin_dash_boule_etiree', fps=20, loop='once', air=True); E.y = 0
+        pick('combat/whoosh/dash_ultra_rapide', 4, 0.7, at=E)
+        yield 6
+        E.play('boule_roule', fps=24, loop='once', air=True)
+        for s_ in row:
+            s_.bob = False
+            D.go(D.move(E, x=s_.x - 8, dur=3, e='lin'))
+            yield 3
+            log_hit('evan', s_.name, 2, 'boule', 'Evan en boule')
+            hitfx(s_.x - 6, s_.y + 16, 2, 'blue', 0); kill(s_, ang=40); hit_snd(2, True, at=s_)
+            E.play('boule_roule', fps=24, loop='once', air=True)
+        D.go(D.move(E, dx=30, dur=6, e='out'))
+        yield 6
+        E.pose('en_garde_de_face'); E.y = 0; E.air = False
+        dust(E.x, 0, 'skid', layer='under')
+        yield 6
         # -------------------------------------------------- F. Evan : la chaîne de homing attacks jusqu'au ciel
         cur['seq'] = 'F Evan'
         clear_sents()
         show(E, K, L)
         standup(E, 0, face=1, pose='en_garde_de_face')
-        ladder = sents(0, [(50, 40), (10, 78), (60, 112), (20, 146), (70, 180), (25, 214), (85, 250)])
+        ladder = sents(0, [(50, 40), (10, 74), (60, 104), (20, 134), (70, 162), (25, 190), (80, 216), (35, 240), (90, 262)])
         gp(E, 15.0, sx=0.4, eye=0.4, label='F1')
         sub('evan', 'Trop lents, les boules de Noël.', dur=44)
         S.homing_lock(ladder[0], dur=14)
@@ -804,12 +945,12 @@ def build(N=6000):
             E.y = s.y
             S.homing_lock(s, dur=6)
             pick('combat/whoosh/dash_ultra_rapide', 4, 0.5, at=E)
-            yield from strike(E, 'homing_attack', s, power=3 if k in (3, 6) else 2, scheme='blue', side=side, fps=26, approach=36,
+            yield from strike(E, 'homing_attack', s, power=3 if k in (4, 8) else 2, scheme='blue', side=side, fps=26, approach=36,
                               e='out')
             if k < len(ladder) - 1:
                 E.play('saute_monte', fps=14, loop='once', air=True)
                 D.go(D.move(E, dy=12, dur=4, e='out'))
-                yield 4
+                yield 5
         white(1)
         sfx('puissance/explosions/explosion_moyenne_03', 0.6)
         yield 4
@@ -826,6 +967,18 @@ def build(N=6000):
         # -------------------------------------------------- G. séparés ; Metallix les prend un par un (chaque coup copié)
         cur['seq'] = 'G séparés'
         show(E, K, A, L, HN, SA, DM, M)
+        # G0 : ils foncent vers la tour (elle grandit), plus que quelques mètres
+        show(E, K, L, HN, SA, DM, A)
+        for a_, x_, an in ((E, -60, 'court'), (K, -90, 'court'), (L, -120, 'court'), (HN, -150, 'court')):
+            a_.x = x_; a_.y = 0; a_.face = 1; a_.play(an, loop='loop')
+        SA.x = -180; SA.y = 24; SA.face = 1; SA.play('vol_en_avant', loop='loop'); A.x = -40; A.y = 0; A.pose('neutre')
+        DM.x = -200; DM.y = 50
+        for a_ in (E, K, L, HN, SA, DM): D.go(D.move(a_, dx=110, dur=56, e='lin'))
+        cut('G0', 'PL vers la tour', -40, cam.cyg(3.5) + 40, 3.5, hc=40)
+        cam.to(56, 'io', cx=60, zmul=1.12)
+        sub('evan', 'On y est presque ! Restez collés !', pos='haut', dur=50)
+        pick('combat/pas/course', 6, 0.35)
+        yield 56
         for a_, x_ in ((E, 40), (L, 150), (A, 190), (K, 260), (HN, 300), (SA, 330)):
             standup(a_, x_, face=1)
         SA.y = 0; SA.pose('garde_combat'); DM.x = 100; DM.y = 60
@@ -857,6 +1010,12 @@ def build(N=6000):
         cut('G2', 'PM', 30, cam.cyg(7.0) + 6, 7.0, hc=26)
         handheld(90, 5, seed=13)
         E.x = -20
+        yield from strike(E, 'coup_de_pied_haut', M, power=1, scheme='blue', side=-1, fps=18, approach=26, blocked='garde')
+        yield 3
+        yield from strike(M, 'direct_en_fente', E, power=1, scheme='red', side=1, fps=20, approach=10, blocked='en_garde_de_face')
+        yield 3
+        M.pose('neutre')
+        E.x -= 10
         yield from strike(E, 'coup_de_pied_haut', M, power=3, scheme='blue', side=-1, fps=16, approach=26)
         S.core(M, 1.0, 10); S.core_blip(M, dur=6)
         M.pose('recule_en_fente'); D.go(D.move(M, dx=8, dur=5, e='out'))
@@ -893,6 +1052,14 @@ def build(N=6000):
         standup(L, 0, face=1, pose='en_garde')
         M.x = 120; M.y = 0; M.face = -1; M.pose('garde')
         cut('G3', 'PM', 60, cam.cyg(5.2) + 14, 5.2, hc=28)
+        L.x = 60
+        yield from strike(L, 'coup_de_pied_croissant_enflamme', M, power=1, scheme='fire', side=-1, fps=18, approach=14, blocked='garde')
+        yield 3
+        yield from strike(M, 'second_direct', L, power=1, scheme='red', side=1, fps=18, approach=8, blocked='en_garde')
+        yield 2
+        D.go(D.move(L, x=0, dur=6, e='out')); L.play('saute_ressort', air=True)
+        yield 7
+        L.pose('en_garde'); L.y = 0; L.air = False
         L.play('lance_boule_de_feu', fps=16, loop='once')
         pick('puissance/feu/allumage_chalumeau', 2, 0.45, at=L)
         yield 9
@@ -930,6 +1097,11 @@ def build(N=6000):
         standup(A, -40, face=1, pose='neutre')
         M.x = 60; M.y = 0; M.face = -1; M.pose('garde')
         cut('G4', 'PM', 20, cam.cyg(6.2) + 8, 6.2, hc=26)
+        A.x = 20
+        yield from strike(A, 'coup_tranchant', M, power=1, scheme='red', side=-1, fps=18, approach=12, blocked='garde')
+        yield 2
+        M.play('direct_en_fente', fps=18, loop='once')
+        yield 2
         A.play('chaos_control_disparition_sol', fps=22, loop='once')
         pick('puissance/teleportation/teleport_whoosh', 2, 0.4, at=A)
         yield 6
@@ -959,6 +1131,12 @@ def build(N=6000):
         standup(K, -10, face=1, pose='neutre_garde_profil')
         M.x = 50; M.y = 0; M.face = -1; M.pose('neutre')
         cut('G5', 'PM', 20, cam.cyg(6.6) + 8, 6.6, hc=26)
+        yield from strike(K, 'direct_gauche', M, power=1, scheme='white', side=-1, fps=20, approach=16, blocked='garde')
+        yield 2
+        yield from strike(M, 'coup_de_pied_frontal', K, power=2, scheme='red', side=1, fps=18, approach=8, metal=False,
+                          react=lambda V, Att, p: (tint(V, 'qWq'), D.go(D.move(V, dx=-10, dur=5, e='out'))))
+        yield 6
+        K.pose('neutre_garde_profil')
         yield from strike(K, 'grand_direct', M, power=3, scheme='white', side=-1, fps=16, approach=22)
         S.scan(22, tint=0.0, msg=dict(text='ANALYSE', mode='analyse', then='DONNÉES INCOMPLÈTES — IGNORÉ', t_switch=8, stable_at=12),
                max_s=1.0)
@@ -1073,6 +1251,17 @@ def build(N=6000):
         pick('combat/chutes/chute_corps_sol', 5, 0.7, at=A)
         cam.shake(14, 6)
         yield 22
+        # respiration : la bande au sol, Metallix au-dessus, la fumée retombe
+        show(A, L, E, K, HN, M)
+        standup(K, -160, face=1, pose='assis_epuise'); standup(HN, -200, face=1, pose='genoux_flechis')
+        standup(E, -110, face=1, pose='en_garde_de_face')
+        A.pose('a_terre_sur_le_dos'); L.pose('a_plat_ventre', 0)
+        M.x = 120; M.y = 60; M.face = -1; M.pose('vol_bras_croises')
+        cut('H1b', 'PE', -40, cam.cyg(3.6) + 40, 3.6, hc=34)
+        cam.to(50, 'io', zmul=1.06, cx=-20)
+        D.fx('puff', 60, 'over', x=-60, y=4, kind='smoke_l', scale=0.9, vx=0.2, vy=0.15, alpha=0.5)
+        S.thrusters(M, 50, power=0.8)
+        yield 40
         # H2 : TGP la main de Luna : la flamme meurt
         standup(L, -10, face=1)
         L.play('flamme_dans_la_paume', fps=8, loop='once')
@@ -1108,6 +1297,19 @@ def build(N=6000):
         # -------------------------------------------------- I. Sasaki touche la porte de la tour : MENACE : CRITIQUE
         cur['seq'] = 'I la porte'
         clear_sents()
+        # I0 : personne ne fait attention à Sasaki (MENACE : AUCUNE) : il se faufile vers la tour
+        show(SA, M, A, L, K)
+        standup(SA, -60, face=1, pose='se_protege_peur')
+        standup(K, -160, face=1, pose='assis_epuise'); A.x = -40; A.pose('a_terre_sur_le_dos'); L.x = -10; L.pose('a_plat_ventre', 0)
+        M.x = 120; M.y = 60; M.face = -1; M.pose('vol_bras_croises')
+        cut('I0', 'PM', -30, cam.cyg(4.6) + 30, 4.6, hc=30)
+        yield 16
+        SA.play('se_reprend_secoue_la_tete', fps=12, loop='once')
+        yield 12
+        SA.face = 1; SA.play('court_vite', fps=16, loop='loop')
+        D.go(D.move(SA, dx=150, dur=30, e='in'))
+        cam.to(30, 'io', cx=60)
+        yield 30
         set_view('tour', 'nuit')
         show(SA, M)
         SA.x = -60; SA.y = 0; SA.face = 1; SA.play('court_vite', fps=16, loop='loop'); SA.d = 0
