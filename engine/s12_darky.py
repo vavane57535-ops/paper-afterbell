@@ -1,7 +1,7 @@
 """Effets propres à la SCÈNE 12 « Darky » (scenes/s12_darky.py) — ajoutés au moteur SANS modifier ses fichiers :
 ils s'enregistrent dans fx.FX et ui.UI à l'import (le rendu par morceaux part d'un fork : les processus les héritent).
 
-  fx 's12_mobile'   la Darkymobile (soucoupe r12_0 + dôme r10_1 de la planche de Darky, assemblés comme sur la planche),
+  fx 's12_mobile'   la Darkymobile (dôme r10_1 puis soucoupe r12_0 par-dessus : composition soucoupe_avec_darky du catalogue),
                     cabossée, chauffée par le rayon, vitre fêlée, Sasaki en REFLET dans la vitre du dôme, ou en épave
   fx 's12_dissout'  un perso qui se défait EN PIXELS (bannissement) : le corps perd ses pixels (bords d'abord) et chaque pixel
                     détaché monte en flottant avec sa couleur, pâlit vers le cyan et s'efface ; le seuil de chaque pixel est
@@ -61,28 +61,34 @@ def _matrix(cam, w, h, ax, ay, x, y, face, s, rot=0.0):
 _MOBILE = {}
 
 
+def _over(dst, src, x0, y0):
+    a = src[..., 3:4].astype(np.float32) / 255.0
+    reg = dst[y0:y0 + src.shape[0], x0:x0 + src.shape[1]]
+    reg[..., :3] = (src[..., :3] * a + reg[..., :3] * (1 - a)).astype(np.uint8)
+    reg[..., 3] = np.maximum(reg[..., 3], src[..., 3])
+
+
 def mobile_canvas(dome=True):
-    """canevas RGBA de la Darkymobile tournée vers la DROITE : dôme r10_1 posé sur la soucoupe r12_0 (décalages de la
-    planche, le bas du dôme mord de 4 px dans le haut de la soucoupe) ; renvoie (rgba, masque du dôme, ancre bas-centre)"""
+    """canevas RGBA de la Darkymobile tournée vers la DROITE, composée comme le dit le catalogue de Darky
+    (effet soucoupe_avec_darky) : le dôme r10_1 (vitre + tête de Darky) D'ABORD, coin haut-gauche à (+5, -11) du coin de la
+    soucoupe r12_0, puis la soucoupe PAR-DESSUS (le bas du dôme passe derrière le rebord) — même composition que la
+    scène 11 ; renvoie (rgba, masque de la partie visible du dôme, ancre bas-centre)"""
     k = bool(dome)
     v = _MOBILE.get(k)
     if v is not None: return v
-    sx, sy, sw, sh_ = box('darky', 'r12_0')
     s = crop('darky', 'r12_0')
+    sh_, sw = s.shape[:2]
     if dome:
-        dx, dy, dw, dh = box('darky', 'r10_1')
         d = crop('darky', 'r10_1')
-        top = dh - 4
-        cw, ch = sw, sh_ + top
+        dh, dw = d.shape[:2]
+        top, ox = 11, 5
+        cw, ch = max(sw, ox + dw), sh_ + top
         c = np.zeros((ch, cw, 4), np.uint8)
-        c[top:, :] = s
-        ox = dx - sx
-        reg = c[0:dh, ox:ox + dw]
-        a = d[..., 3:4].astype(np.float32) / 255.0
-        reg[...] = (d * a + reg * (1 - a)).astype(np.uint8)
-        reg[..., 3] = np.maximum(reg[..., 3], d[..., 3])
-        m = np.zeros((ch, cw), np.uint8)
-        m[0:dh - 3, ox:ox + dw] = (d[:dh - 3, :, 3] > 0).astype(np.uint8)
+        _over(c, d, ox, 0)
+        _over(c, s, 0, top)
+        dm = np.zeros((ch, cw), bool); dm[0:dh, ox:ox + dw] = d[..., 3] > 0
+        sm = np.zeros((ch, cw), bool); sm[top:top + sh_, 0:sw] = s[..., 3] > 0
+        m = (dm & ~sm).astype(np.uint8)
     else:
         c = s.copy(); m = np.zeros(c.shape[:2], np.uint8)
     v = (c, m, (c.shape[1] / 2.0, float(c.shape[0])))
@@ -94,7 +100,7 @@ def mobile_canvas(dome=True):
 def fx_mobile(dst, cam, age, dur, seed, p):
     """p: x, y (bas-centre, monde), face (+1 droite), rot (deg), dome (bool), dmg 0..1 (cabossée), heat 0..1 (+ heat_to, sur la
     durée : chauffe sous le rayon), cracks 0..1 (+ cracks_to), reflect = dict(gk, alpha) (Sasaki dans la vitre), jit (px
-    écran), wreck (épave noircie), alpha"""
+    écran), wreck (épave noircie), alpha, shadow (opacité de l'ombre au sol, y = ground)"""
     c, m, (ax, ay) = mobile_canvas(p.get('dome', True))
     c = c.copy()
     u = age / max(1.0, dur - 1.0)
@@ -131,7 +137,18 @@ def fx_mobile(dst, cam, age, dur, seed, p):
     else:
         mm = m; face_ = 1; ax_ = ax
     M = _matrix(cam, w, h, ax_, ay, x, y, face_, s, p.get('rot', 0.0))
+    if p.get('shadow') is not None:                # ombre au sol (y = 0) qui pâlit avec la hauteur
+        hgt = max(0.0, y - p.get('ground', 0.0))
+        sa = p['shadow'] * max(0.0, 1.0 - hgt / 90.0) * p.get('alpha', 1.0)
+        if sa > 0.01:
+            gx, gy = cam.w2s(x, p.get('ground', 0.0))
+            rx = w * s * cam.z * 0.42 * (1.0 - min(0.5, hgt / 180.0))
+            pts = cv2.ellipse2Poly((int(gx), int(gy)), (max(2, int(rx)), max(2, int(rx * 0.16))), 0, 0, 360, 10).astype(np.float32)
+            gfx.fill_poly(dst, pts, (10, 6, 12), sa, blur=rx * 0.15)
     gfx.warp_pm(dst, pm, M)
+    if heat > 0.05:                                # le métal chauffé rayonne (rouge, puis blanc)
+        cx_, cy_ = cam.w2s(x, y + h * s * 0.45)
+        gfx.glow(dst, cx_, cy_, w * s * cam.z * (0.7 + 0.6 * heat), color=(70, 90, 255), gain=0.55 * heat * p.get('alpha', 1.0))
     if mm.any() and (p.get('reflect') or cracks > 0):
         A = M[:2, :]
         ms = cv2.warpAffine(mm * 255, A.astype(np.float32), (W, H), flags=cv2.INTER_NEAREST, borderValue=0)
@@ -143,7 +160,7 @@ def fx_mobile(dst, cam, age, dur, seed, p):
             if rf:
                 _reflect(dst, msf, x0, x1, y0, y1, rf, age)
             if cracks > 0:
-                _cracks(dst, msf, x0, x1, y0, y1, cracks, seed)
+                _cracks(dst, msf, x0, x1, y0, y1, cracks, p.get('crack_seed', seed))
 
 
 def _reflect(dst, msf, x0, x1, y0, y1, rf, age):
@@ -168,12 +185,14 @@ def _reflect(dst, msf, x0, x1, y0, y1, rf, age):
         sel = (mapx >= x0) & (mapx <= x1) & (mapy >= y0) & (mapy <= y1)
         mx = np.where(sel, (x0 + x1) / 2 + (mapx - (x0 + x1) / 2) * k, mapx)
         my = np.where(sel, (y0 + y1) / 2 + (mapy - (y0 + y1) / 2) * k, mapy)
-        img = cv2.remap(img, mx, my, cv2.INTER_NEAREST, borderValue=(0, 0, 0, 0))
+        img = cv2.remap(img, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_NEAREST, borderValue=(0, 0, 0, 0))
     col = img[..., :3].astype(np.float32)
     lum = col.mean(2, keepdims=True)
-    col = col * 0.55 + lum * 0.45 + np.array([28, 10, 0], np.float32)          # pâli, un peu bleuté
+    pale = rf.get('pale', 0.45)
+    col = col * (1 - pale) + lum * pale + np.array([28, 10, 0], np.float32)    # pâli, un peu bleuté
     al = img[..., 3:4].astype(np.float32) / 255.0 * msf[..., None] * rf.get('alpha', 0.45)
-    np.copyto(dst, np.clip(dst.astype(np.float32) * (1 - al * 0.35) + col * al, 0, 255).astype(np.uint8))
+    dk = rf.get('dark', 0.35)                      # la vitre s'assombrit derrière le reflet (lisible sur un dôme clair)
+    np.copyto(dst, np.clip(dst.astype(np.float32) * (1 - al * dk) + col * al, 0, 255).astype(np.uint8))
 
 
 def _cracks(dst, msf, x0, x1, y0, y1, amt, seed):
@@ -338,9 +357,10 @@ def seed_px(key, gk):
 
 # ------------------------------------------------------------------------------------------- « … est en train d'écrire… »
 def ui_ecrit(dst, f, p):
-    """barre de message « Envoyer un message à @Sasaki » + « • • • Darky est en train d'écrire… » en bas à gauche du
+    """barre de message « Envoyer un message à @Darky » + « • • • Darky est en train d'écrire… » en bas à gauche du
     salon ; les trois points sautent (période 18 images) puis s'ARRÊTENT à p['stop'] (images depuis l'apparition) ;
-    apparition sèche. p: t, dur, who ('Darky'), to ('Sasaki'), stop"""
+    apparition sèche. p: t, dur, who ('Darky'), to ('Darky' : la boîte de message du MP vue par Sasaki), stop, banni (images
+    depuis l'apparition : la ligne devient « Darky a été banni du serveur. » avec la flèche rouge)"""
     t = p['t']
     stop = p.get('stop', 10 ** 9)
     al = 1.0
@@ -351,11 +371,23 @@ def ui_ecrit(dst, f, p):
     # bouton « + » rond
     _ui.cv2_disc(dst, x0 + 52, by0 + bh / 2, 24, gfx.hexc(_ui.KIT['muted']), al)
     _ui.put_text(dst, '+', x0 + 52, by0 + bh / 2 - 2, 'montbold', 40, _ui.KIT['card'], anchor='cm', alpha=al)
-    _ui.put_text(dst, f"Envoyer un message à @{p.get('to', 'Sasaki')}", x0 + 100, by0 + bh / 2, 'monts', 38, _ui.KIT['muted'],
+    _ui.put_text(dst, f"Envoyer un message à @{p.get('to', 'Darky')}", x0 + 100, by0 + bh / 2, 'monts', 38, _ui.KIT['muted'],
                  anchor='lm', alpha=al)
-    # indicateur de frappe
     ty = by0 + bh + 44
     dx0 = x0 + 18
+    ban = p.get('banni')
+    if ban is not None and t >= ban:              # message système : la flèche rouge + « Darky a été banni du serveur. »
+        who = p.get('who', 'Darky')
+        ax0 = dx0 + 6
+        pts = np.array([[ax0, ty - 3], [ax0 + 30, ty - 3], [ax0 + 30, ty - 13], [ax0 + 50, ty + 2], [ax0 + 30, ty + 17],
+                        [ax0 + 30, ty + 7], [ax0, ty + 7]], np.float32)
+        _ui.fill_poly(dst, pts, gfx.hexc('#f23f43'), al)
+        tx = ax0 + 66
+        _ui.put_text(dst, who, tx, ty, 'montbold', 40, '#ffffff', anchor='lm', alpha=al)
+        _ui.put_text(dst, ' a été banni du serveur.', tx + _ui.text_w(who, 'montbold', 40), ty, 'monts', 40, _ui.KIT['text'],
+                     anchor='lm', alpha=al)
+        return
+    # indicateur de frappe
     for i in range(3):
         if t < stop:
             ph = ((t * 1.0 / 18.0) - i * 0.18) % 1.0
