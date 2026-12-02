@@ -180,19 +180,28 @@ def build(N=1500):
              3: dict(ant=3, hs=7, shake=60, kdec=0.7, star=1.2, recul=1.3, rdur=9)}
 
     def frappe(Att, anim, Vic, poids, yfrac=0.55, hurt=None, after=None, core=False, son=(), recul=None, voix=None, scheme='blue',
-               halo=False, coupe_x2=None, note='', star=None, puff=None):
+               halo=False, coupe_x2=None, note='', star=None, puff=None, depuis=None, fin_anim=True):
         """UN coup au contact du pixel, recette de son poids (analysis/ref_combat.md §2.3) : anticipation, image de contact,
         arrêt sur image (secousse qui décroît, étoile dans le sens du coup, teinte de la victime), recul / glissade.
-        Générateur : rend la main à la fin de l'arrêt (le recul et la fin de l'animation continuent en tâche)."""
+        Générateur : rend la main à la fin de l'arrêt (le recul et la fin de l'animation continuent en tâche).
+        depuis = x de départ : l'attaquant fonce de là jusqu'au contact pendant l'anticipation (jamais à reculons) ;
+        fin_anim=False : la fin de l'animation est gérée par l'appelant (ex. la homing attack qui traverse la victime)."""
         imp = IMPACT[anim]
         side = -1 if Att.x < Vic.x else 1
         Att.face = -side
         rc = POIDS[poids]
-        Att.x = att_x(Att, (anim, imp), Vic, side)
+        xc = att_x(Att, (anim, imp), Vic, side)
+        x_dep = depuis if (depuis is not None and (depuis - xc) * side > 0) else xc
         nfr = Att.sh.anim(anim)['frames']
+        n_ant = imp - 1 + rc['ant']
+        k_t = 0
         for k_ in range(imp):
             Att.pose(anim, k_)
-            yield rc['ant'] if k_ == imp - 1 else 1
+            for j_ in range(rc['ant'] if k_ == imp - 1 else 1):
+                Att.x = x_dep + (xc - x_dep) * (k_t / n_ant) ** 1.4      # accélère jusqu'au contact
+                k_t += 1
+                yield 1
+        Att.x = xc
         Att.pose(anim, imp)
         if coupe_x2: coupe_x2()                      # coupe AVANT les effets (une coupe arrête les effets en cours)
         x, y = point_contact(Att, Vic, yfrac)
@@ -223,7 +232,7 @@ def build(N=1500):
                 Att.play(anim, fps=24, loop='once', start=imp + 1)
                 yield len(nfr) - imp - 1
             if after: Att.pose(after)
-        D.go(fin())
+        if fin_anim: D.go(fin())
 
     def ambiance_salle(n):
         """poussière dans le rayon de la lampe + grains en suspension (gardés à travers les coupes de la salle)"""
@@ -286,7 +295,8 @@ def build(N=1500):
         coupe('INSERT vidéo : la rafale (x1)', -45.0, 18.0, z0, plan='insert', nom_vue='cour', hc=28.0, duree=60, pousse=1.04)
         suivi = suivre(VE, VM, 44)
         n_ins = 46
-        lect = D.ui('s10_lecteur', n_ins, vitesse='x1', prog=(0.42, 0.46), tc0=96.0)
+        # le lecteur dure jusqu'au ralenti (raccourci après la homing attack) : jamais un trou dans l'habillage de la vidéo
+        lect = D.ui('s10_lecteur', n_ins + 40, vitesse='x1', prog=(0.42, 0.46 + 0.04 * 40 / n_ins), tc0=96.0)
         handheld(n_ins + 60, amp=5.0, seed=11)
         sfx('ambiance/vent/vent_parc_01', 0.3, dur=4.2, fi=0.1, fo=0.3)
         yield 3
@@ -307,45 +317,53 @@ def build(N=1500):
         # 2 : coup de pied nonchalant (léger)
         yield from frappe(VE, 'coup_de_pied_nonchalant', VM, 1, yfrac=0.6, hurt='recule_en_fente', core=True,
                           son=[('combat/coups/coup_sec_leger_02', 0.9, 2), ('combat/metal/metal_clank_05', 0.4, None)],
-                          note='vidéo : coup de pied nonchalant')
+                          note='vidéo : coup de pied nonchalant', depuis=VE.x)
         yield 3
         VM.pose('garde')
-        # 3 : glissade tacle (moyen) : il le fauche
+        # 3 : glissade tacle (moyen) : il le fauche ; le téléphone zoome d'un coup (recadrage dans le plan, comme un vrai film amateur)
+        cam.to(4, 'out', zmul=1.10)
         yield from frappe(VE, 'glissade_tacle', VM, 2, yfrac=0.18, hurt='recule_en_fente', core=True,
                           son=[('combat/coups/coup_poing_moyen_02', 1.0, 3), ('combat/chutes/glissade_terre_01', 0.5, None)],
-                          note='vidéo : glissade tacle')
+                          note='vidéo : glissade tacle', depuis=VE.x)
         yield 4
         VM.pose('garde')
-        # 4 : homing attack (LOURD) : blanc 1 image, coupe x1,8, arrêt, secousse, halo, projection en glissade
-        VE.play('homing_attack', fps=16, loop='once')
+        # 4 : homing attack (LOURD) : verrouillage, il plonge depuis le tacle, blanc 1 image, coupe x1,6, arrêt, secousse, halo,
+        #     puis il TRAVERSE Metallix (catalogue : la comète et la boule continuent au-delà de l'ennemi) et Metallix glisse
         D.fx('homing_lock', 6, x=VM.x, y=VM.y + 18, r=14)
         sfx('combat/whoosh/whoosh_lourd_03', 0.8, at=VE)
         yield 2
-        zc = 9.6                                  # coupe x1,6 sur le coup lourd
+        zc = 12.0                                 # coupe x1,75 sur le coup lourd (ref_combat §2.3 : coupe x2 + 1 image blanche)
 
         def x2():
             suivi.alive = False
-            coupe('INSERT vidéo : homing attack (coupe x1,6)', VM.x - 4, VM.y + 20, zc, plan='insert', hc=30.0, pousse=1.0, duree=8)
+            coupe('INSERT vidéo : homing attack (coupe x1,75)', VM.x - 4, VM.y + 20, zc, plan='insert', hc=30.0, pousse=1.0, duree=8)
             white(1)                                 # après la coupe (une coupe arrête les effets en cours)
         yield from frappe(VE, 'homing_attack', VM, 3, yfrac=0.5, hurt='recule_en_fente', core=True, halo=True, recul=0.0,
                           son=[('combat/coups/coup_poing_tres_lourd_02', 1.0, 4), ('combat/whoosh/whoosh_lourd_07', 0.6, None),
                                ('combat/metal/metal_clang_fonte_03', 0.6, None)],
                           voix='voix/metallix/metallix_douleur_02', coupe_x2=x2, note='vidéo : homing attack (lourd), projection',
-                          star=0.85, puff=0.7)          # plan serré : la victime reste lisible sous l'éclair
+                          star=0.85, puff=0.7, depuis=VE.x, fin_anim=False)   # plan serré : la victime reste lisible sous l'éclair
         # ralenti x0,25 : la glissade avance au quart de sa vitesse, le noyau reste allumé ; puis PAUSE
-        lect['dur'] = D.f - lect['t0']
+        t_l = D.f - lect['t0']
+        lect['dur'] = t_l
+        pr_l, tc_l = 0.42 + 0.04 * t_l / n_ins, 96.0 + t_l / FPS          # la lecture reprend là où elle était
         n_slow = 14
-        D.ui('s10_lecteur', n_slow, vitesse='x0,25', prog=(0.46, 0.462), tc0=97.6, tc_rate=0.25)
+        D.ui('s10_lecteur', n_slow, vitesse='x0,25', prog=(pr_l, pr_l + 0.002), tc0=tc_l, tc_rate=0.25)
         hv = kit.hauteur_debout(VM)
         D.go(D.move(VM, dx=1.3 * hv * 0.32, dur=n_slow, e='lin'))
         poussiere(VM, n_slow, 1, every=4)
-        VE.rate = 0.25
+        VE.x = VM.x + 1.0 * hv; VE.pose('homing_attack', 4)               # la comète, déjà de l'autre côté de Metallix
+        D.go(D.move(VE, dx=0.7 * hv, dur=n_slow, e='lin'))
+
+        def boule():
+            yield n_slow // 2
+            VE.pose('homing_attack', 5)                                    # la boule allongée (figée ensuite par la pause)
+        D.go(boule())
         cam.to(n_slow, 'lin', cx=VM.x + 8, zmul=1.03)
         sfx('puissance/charge/descente_puissance_02', 0.45, dur=0.6, fo=0.2)
         yield n_slow
-        VE.rate = 1.0
         # PAUSE + gros plan sur le noyau : le cercle rouge se dessine
-        D.ui('s10_lecteur', 44, vitesse='pause', prog=(0.462, 0.462), tc0=98.0, tc_rate=0.0)
+        D.ui('s10_lecteur', 44, vitesse='pause', prog=(pr_l + 0.002, pr_l + 0.002), tc0=tc_l + n_slow / FPS * 0.25, tc_rate=0.0)
         S.core(VM, 1.0, dur=1)
         cxc, cyc = VM.sh.core_point(VM.gk, VM.faces, VM.air)
         kx, ky = VM.x + VM.face * cxc, VM.y + cyc
@@ -531,7 +549,8 @@ def build(N=1500):
         yield 7
         kit.impact(D, K, 'vitre', 4, note='Erzo défonce la vitre (coup lourd sur le décor)')
         white(1)
-        trou = keep(D.fx('s10_trou', N - D.f, 'under', rect=FENETRE, dd=160.0, bg=dict(BG_SALLE)))
+        trou = keep(D.fx('s10_trou', N - D.f, 'under', rect=FENETRE, dd=160.0, bg=dict(BG_SALLE), fond_dx=520.0, fond_dy=70.0,
+                         fond_mul=0.95))
         sfx('combat/coups/coup_poing_tres_lourd_01', 1.0, coup=4)
         sfx('puissance/verre/verre_fracas_01', 1.0)
         sfx('puissance/verre/eclats_retombent_02', 0.7, f=D.f + 6)

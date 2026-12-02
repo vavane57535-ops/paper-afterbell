@@ -9,9 +9,10 @@ notifications d'expulsion en haut à droite, le compteur de membres chute (1 024
 qui regarde la télé, les PNJ partent en pixels ; Max est PROJETÉ contre la fenêtre et la traverse en pixels (recette
 « lourd » de analysis/ref_combat.md §2.3 appliquée au décor : anticipation qui grésille, vol rapide qui décélère avec images
 fantômes, caméra qui suit, arrêt sur image vivant, secousse ±48 px ×0,7/image) ; Evan fonce à la fenêtre en 5 images
-(traînées, lignes de vitesse)... et son sprint du retour s'éteint : il vacille, son aura bleue clignote (« Wesh… j'me sens
+(traînées, lignes de vitesse) : « HÉ ! REVENEZ ! » ; Luna : « Ils se font tous virer ! » ; Ashura : « …C'est un raid. »
+(répliques courtes et nerveuses sur la cascade : les huit parlent dans la scène)... et son sprint du retour s'éteint : il vacille, son aura bleue clignote (« Wesh… j'me sens
 lourd. ») ; les logs d'audit (Luna) ; tout le monde se tourne vers Sasaki ; les réflexes, tous bloqués à l'écran (/ban,
-paramètres, anti-raid) ; Ink se retourne à moitié et explique (la tour, vue par la fenêtre) ; la télé devient rouge ;
+paramètres, anti-raid — Erzo, voix off : « Il t'a dit NON, là ?! ») ; Ink se retourne à moitié et explique (la tour, vue par la fenêtre) ; la télé devient rouge ;
 « ON PEUT PAS REGARDER UN BEST OF TRANQUILLE !!! » ; « Metallix est en train d'écrire… » -> « Bienvenue. » ; clac : noir.
 
 Géographie (#général, vue 'general' : mur du fond, 2 fenêtres sur la cour à gauche, la télé derrière la caméra) : la bande
@@ -34,7 +35,7 @@ from engine.director import FPS
 from engine.gfx import W, H
 
 NOM = 's04'
-N_IMAGES = 1924
+N_IMAGES = 1934
 WORK = os.path.join(ROOT, 'work', 's04')
 MUSIQUE = 'assets/music/libres/03_tension_intrusion/security_breach.mp3'
 JINGLE_SRC = 'assets/music/libres/02_soiree_potes/deliciously_sour.mp3'
@@ -178,7 +179,10 @@ def build():
 
     def insert(label, n, **p):
         kit._coupe(D, 'insert', label, D.cam.cx, D.cam.cy, D.cam.z, 30.0, n, False, 1.0)
-        return D.ui('s04_discord', n, **p)
+        e = D.ui('s04_discord', n, **p)
+        for u in [u for u in D.uis if u['kind'] == 'subtitle']:     # une réplique commencée avant l'insert reste PAR-DESSUS
+            D.uis.remove(u); D.uis.append(u)
+        return e
 
     def alt(on, pose='rire'):
         if on:
@@ -361,7 +365,7 @@ def build():
         D.go(D.move(E, dx=-9.0, dur=5, e='out'))
         yield 7
         E.pose('de_dos')
-        kit.replique(D, 'evan', 'HÉ ! REVENEZ !', pos='cri', dur=40)     # (la voix continue sur l'insert du fond)
+        kit.replique(D, 'evan', 'HÉ ! REVENEZ !', pos='haut', dur=40, x=W * 0.40, maxw=1000)     # (la voix continue sur l'insert du fond)
         flot(1); membres('574')
         yield 9
 
@@ -399,13 +403,13 @@ def build():
         membres('87')
         yield 4
         AS.face = -1; AS.pose('regard_baisse')
-        gp(AS, duree=24, pousse=1.03, label='Ashura : c\'est un raid')
-        kit.replique(D, 'ashura', "…C'est un raid.", pose='regard_baisse', dur=42)      # (continue sur le plan suivant)
+        gp(AS, duree=34, pousse=1.03, label='Ashura : c\'est un raid')
+        kit.replique(D, 'ashura', "…C'est un raid.", pose='regard_baisse', dur=34)
         flot(2, 0.4); membres('61')
         st['noir_cible'] = 0.2
-        yield 12
+        yield 17
         flot(1, 0.4); membres('40'); flick(2, 0.25)
-        yield 12
+        yield 17
 
         # 8. Evan veut repartir : le sprint s'éteint, il vacille, son aura clignote
         E.face = 1; E.pose('neutre_profil')

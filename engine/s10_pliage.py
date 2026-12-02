@@ -339,7 +339,14 @@ def fx_trou(dst, cam, age, dur, seed, p):
     u = min(1.0, (age + 1) / 3.0)
     pts = [(cx + (x - cx) * u, cy + (y - cy) * u) for (x, y) in pts]
     sp = _depth_pts(cam, pts, d, p.get('bg'))
-    fond = _fond(cam, p)
+    fdx, fdy = p.get('fond_dx', 0.0), p.get('fond_dy', 0.0)
+    if fdx or fdy:                                       # derrière la vitre : le ciel de nuit et les toits (pas le dessous du préau)
+        class _C:
+            def as_dict(s_):
+                c = cam.as_dict(); c['cx'] += fdx; c['cy'] += fdy; return c
+        fond = _fond(_C(), p)
+    else:
+        fond = _fond(cam, p)
     m, mx, my = gfx.poly_mask(sp, pad=2)
     if m is None: return
     h, w = m.shape

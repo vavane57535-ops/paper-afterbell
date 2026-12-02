@@ -21,6 +21,7 @@ l'import (le rendu par morceaux part d'un fork : les processus les héritent). A
   ui 's01_fiche'     fiche rouge du serveur visé (1 024 MEMBRES — PROPRIÉTAIRE : EVAN — CE SOIR : ANNIVERSAIRE)
   ui 's01_titre'     LE GRAND RAID qui glitche puis se stabilise d'un coup sec
   ui 's01_neige'     neige de télé
+  ui 's01_liste'     barre des serveurs à gauche (façon Discord) : l'icône du serveur tué tremble, rougit, part en pixels
 Couleurs des paramètres : BGR sauf les '#rrggbb'."""
 import math
 import numpy as np
@@ -406,6 +407,11 @@ def fx_viseur(dst, cam, age, dur, seed, p):
         cd = dc._cam_dict(cam)
         P = dc.Proj(cd, 'large', 1.0, W, H, cd['shx'], cd['shy'])
         prj = lambda x, y, d: P.pt(x, y, d)
+    elif isinstance(p.get('vue'), (tuple, list)) and p['vue'][0] == 'ecole':     # décor de l'école : ('ecole', 'cour')
+        from . import decor_ecole as de
+        cd = de._cam_dict(cam)
+        P = de.Proj(cd, p['vue'][1], 1.0, W, H, cd['shx'], cd['shy'])
+        prj = lambda x, y, d: P.pt(x, y, d)
     else:
         prj = lambda x, y, d: cam.depth(x, y, d)[:2]
     for (a, x, y, d, lab) in stops:
@@ -437,11 +443,14 @@ def fx_viseur(dst, cam, age, dur, seed, p):
         if t < 3: glow(dst, X, Y, Rl * 1.6, color=(60, 60, 255), gain=0.9)
         if t >= 2 and ((t // 3) % 2 == 0 or t > 10):
             txt = p.get('lock_label', 'CIBLE VERROUILLÉE')
+            if not txt: return
             sz = 66
-            wt = _ui.text_w(txt, 'vt', sz)
+            wt = _ui.text_w(txt, 'vt', sz) + 4 * (len(txt) - 1)        # + l'espacement des lettres
             tx = min(max(X + Rl + 30, W * 0.06), W * 0.94 - wt - 30)
             ty = Y - sz * 0.6
             if tx < X < tx + wt + 30: tx = X - Rl - 30 - wt - 30
+            if p.get('label_pos') == 'bas':                 # sous la cible (quand la pile de notifications occupe la droite)
+                tx = min(max(X - wt / 2, W * 0.06), W * 0.94 - wt); ty = Y + Rl + 24
             _ui.fill_poly(dst, np.array([(tx - 16, ty - 10), (tx + wt + 16, ty - 10), (tx + wt + 16, ty + sz + 6), (tx - 16, ty + sz + 6)], np.float32), (4, 0, 70), 0.85)
             gfx.line_mask_draw(dst, [np.array([(tx - 16, ty - 10), (tx + wt + 16, ty - 10), (tx + wt + 16, ty + sz + 6), (tx - 16, ty + sz + 6), (tx - 16, ty - 10)], np.float32)],
                                (16, 26, 255), width=4.0, alpha=1.0, additive=False)
@@ -459,7 +468,7 @@ def fx_viseur(dst, cam, age, dur, seed, p):
     _ui.cv2_disc(dst, X, Y, 4.0, col, 1.0)
     if lab:
         sz = 52
-        wt = _ui.text_w(lab, 'vt', sz)
+        wt = _ui.text_w(lab, 'vt', sz) + 3 * (len(lab) - 1)
         tx = min(max(X + R * 1.2, W * 0.06), W * 0.94 - wt - 20)
         ty = Y + R * 0.5
         _ui.fill_poly(dst, np.array([(tx - 12, ty - 6), (tx + wt + 12, ty - 6), (tx + wt + 12, ty + sz + 2), (tx - 12, ty + sz + 2)], np.float32), (4, 0, 50), 0.8)
@@ -628,14 +637,14 @@ def _scanlines(dst, y0, y1, a=0.18):
 
 
 def ui_compteur(dst, f, p):
-    """compteur rouge de Metallix ; p: n0, n1, t_change, label, t ; rouge vif, police VT323, lignes de balayage"""
+    """compteur rouge de Metallix ; p: n0, n1, t_change, label, t, px, py, pw ; rouge vif, police VT323, lignes de balayage"""
     t = p['t']
     k = min(1.0, (t + 1) / 3.0)
     label = p.get('label', 'SERVEURS SUPPRIMÉS')
     tc = p.get('t_change', 10 ** 6)
-    cx, cy = W * 0.5, H * 0.52
+    cx, cy = W * p.get('px', 0.5), H * p.get('py', 0.52)          # px, py, pw : place et largeur de la plaque (fractions de l'image)
     # plaque sombre
-    pw, ph = W * 0.62, H * 0.40
+    pw, ph = W * p.get('pw', 0.62), H * 0.40
     _ui.fill_poly(dst, np.array([(cx - pw / 2, cy - ph / 2), (cx + pw / 2, cy - ph / 2), (cx + pw / 2, cy + ph / 2), (cx - pw / 2, cy + ph / 2)], np.float32), (2, 0, 26), 0.78 * k)
     gfx.line_mask_draw(dst, [np.array([(cx - pw / 2, cy - ph / 2), (cx + pw / 2, cy - ph / 2), (cx + pw / 2, cy + ph / 2), (cx - pw / 2, cy + ph / 2), (cx - pw / 2, cy - ph / 2)], np.float32)],
                        (30, 40, 255), width=5.0, alpha=k, additive=False)
@@ -733,9 +742,9 @@ def ui_fiche(dst, f, p):
     t = p['t'] - p.get('t0', 0)
     if t < 0: return
     k = _ease((t + 1) / 5.0, 'out3')
-    x0, y0 = W * 0.055, H * 0.20
+    x0, y0 = W * p.get('x', 0.055), H * 0.20          # x : bord gauche de la fiche (fraction de l'image ; 0,445 = moitié droite)
     w, hh = W * 0.50, H * 0.50
-    x0 -= (1 - k) * 80
+    x0 += (1 - k) * 80 * (1 if p.get('x', 0.055) > 0.3 else -1)
     _ui.fill_poly(dst, np.array([(x0, y0), (x0 + w, y0), (x0 + w, y0 + hh), (x0, y0 + hh)], np.float32), (4, 0, 60), 0.86 * k)
     gfx.line_mask_draw(dst, [np.array([(x0, y0), (x0 + w, y0), (x0 + w, y0 + hh), (x0, y0 + hh), (x0, y0)], np.float32)], (16, 26, 255), width=7.0, alpha=k, additive=False)
     titre = p.get('titre', 'CIBLE VERROUILLÉE')
@@ -797,6 +806,60 @@ def ui_neige(dst, f, p):
     _scanlines(dst, 0, H, 0.25)
 
 
+def ui_liste(dst, f, p):
+    """barre des serveurs à gauche (façon Discord, sans logo) : icônes rondes empilées ; l'icône `cible` tremble, vire au rouge
+    et part en pixels à t_suppr, les suivantes remontent ; p: icones=[(lettres, '#hex')], cible, t_suppr, nom (bulle de nom
+    de la cible, affichée tant qu'elle existe), t, dur"""
+    t = p['t']; dur = p.get('dur')
+    k = _ease((t + 1) / 6.0, 'out3')
+    if dur is not None: k *= min(1.0, max(0.0, (dur - t) / 5.0))
+    if k <= 0.01: return
+    icons = p['icones']; ci = p.get('cible', 2); ts = p.get('t_suppr', 10 ** 6)
+    sl = (1 - k) * 190
+    bw = 168
+    _ui.fill_poly(dst, np.array([(0, 0), (bw - sl, 0), (bw - sl, H), (0, H)], np.float32), hexc('#1e1f22'), 0.95 * min(1.0, k * 1.3))
+    gfx.line_mask_draw(dst, [np.array([(bw - sl, 0), (bw - sl, H)], np.float32)], (255, 255, 255), width=2.0, alpha=0.06, additive=True)
+    R = 52; gap = 22; y = 96
+    xc = bw / 2 - sl
+    u_up = _ease(min(1.0, max(0.0, (t - ts - 15) / 7.0)), 'out3')
+    for i, (lt, col) in enumerate(icons):
+        yy = y + i * (2 * R + gap) + R
+        if i > ci: yy -= u_up * (2 * R + gap)
+        if i == ci:
+            u = t - ts
+            if u >= 15: continue
+            X = xc + (math.sin(u * 2.3) * 7 * min(1.0, u / 3.0) if 0 <= u < 8 else 0.0)
+            red = min(1.0, max(0.0, u / 5.0)) if u >= 0 else 0.0
+            c0 = np.array(hexc(col), np.float32)
+            cc = tuple(float(v) for v in c0 * (1 - red) + np.array(RED, np.float32) * red)
+            if u < 7:
+                _ui.cv2_disc(dst, X, yy, R + 7, (255, 255, 255), 0.9 * k)                 # pastille blanche : serveur ouvert
+                _ui.cv2_disc(dst, X, yy, R, cc, k)
+                _ui.put_text(dst, lt, X, yy, 'montb', 40, '#ffffff', anchor='cm', alpha=k)
+                if u < 0:                                                              # nom du serveur (bulle à droite)
+                    nm = p.get('nom', '')
+                    if nm:
+                        wt = _ui.text_w(nm, 'montb', 34)
+                        bx = X + R + 30
+                        _ui.fill_poly(dst, _ui.rrect(bx, yy - 32, bx + wt + 40, yy + 32, 14), (12, 12, 14), 0.92 * k)
+                        _ui.fill_poly(dst, np.array([(bx - 10, yy), (bx + 2, yy - 10), (bx + 2, yy + 10)], np.float32), (12, 12, 14), 0.92 * k)
+                        _ui.put_text(dst, nm, bx + 20, yy, 'montb', 34, '#f2f3f5', anchor='lm', alpha=k)
+                    gfx.line_mask_draw(dst, [np.array([(0, yy - 26), (0, yy + 26)], np.float32)], (255, 255, 255), width=12.0, alpha=k, additive=False)
+            else:                                                                      # part en pixels (carrés rouges qui s'envolent)
+                r = gfx.rng(int(f) * 0 + 77)
+                v = (u - 7) / 8.0
+                for j in range(26):
+                    a0 = r.uniform(0, 2 * math.pi); sp = r.uniform(40, 150); s0 = r.uniform(9, 20)
+                    px = X + math.cos(a0) * sp * v + r.normal(0, 18); py = yy + math.sin(a0) * sp * v - 60 * v * v + r.normal(0, 18)
+                    s_ = s0 * (1 - v)
+                    if s_ < 1: continue
+                    cv2.rectangle(dst, (int(px - s_ / 2), int(py - s_ / 2)), (int(px + s_ / 2), int(py + s_ / 2)), RED if j % 3 else (230, 235, 255), -1)
+                glow(dst, X, yy, R * 2.2, color=(40, 40, 255), gain=0.8 * (1 - v))
+            continue
+        _ui.cv2_disc(dst, xc, yy, R, hexc(col), k)
+        _ui.put_text(dst, lt, xc, yy, 'montb', 40, '#ffffff', anchor='cm', alpha=k)
+
+
 _fx.FX['s01_pnj'] = fx_pnj
 _fx.FX['s01_rayon'] = fx_rayon
 _fx.FX['s01_onde'] = fx_onde
@@ -807,5 +870,5 @@ _fx.FX['s01_viseur'] = fx_viseur
 _fx.FX['s01_oeil'] = fx_oeil
 for _k, _f in (('s01_avert', ui_avert), ('s01_pile', ui_pile), ('s01_saisie', ui_saisie), ('s01_ecrit', ui_ecrit),
                ('s01_compteur', ui_compteur), ('s01_nitro', ui_nitro), ('s01_fiche', ui_fiche), ('s01_titre', ui_titre),
-               ('s01_neige', ui_neige)):
+               ('s01_neige', ui_neige), ('s01_liste', ui_liste)):
     _ui.UI[_k] = _f

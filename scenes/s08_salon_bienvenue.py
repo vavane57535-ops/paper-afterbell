@@ -49,7 +49,7 @@ EV_WALL = (-36.0, 142.0)             # Evan contre le mur du fond (x, d), dans l
 POS = {'evan': (-172.0, 0.0, 1), 'hanane': (-126.0, 0.0, -1), 'erzo': (-64.0, 16.0, -1), 'luna': (-14.0, 6.0, -1),
        'ashura': (36.0, 20.0, -1), 'sasaki': (92.0, 0.0, -1), 'darky': (140.0, 0.0, -1)}
 # étalonnage : lampe chaude, riche, ombres un peu froides (jamais violet saturé)
-GRADE_BG = dict(kit.GRADE_BG, mul=(0.76, 0.80, 0.88), sat=1.16, con=1.42, shadows=(12, 2, -4), highlights=(-14, 8, 18))
+GRADE_BG = dict(kit.GRADE_BG, mul=(0.80, 0.80, 0.84), sat=1.04, con=1.36, shadows=(14, 2, -2), highlights=(-10, 6, 12))
 GRADE_POST = dict(kit.GRADE_POST, mul=(1.12, 1.14, 1.16))
 # recettes par poids (1 léger, 2 moyen, 3 lourd) — analysis/ref_combat.md §2.3
 FREEZE = {1: 3, 2: 5, 3: 8}
@@ -80,7 +80,7 @@ def _build(N, f_piano=None):
     TL = D.kit['tl']
     TL.update(blancs=[], notes=[])
     cam = D.cam
-    st = dict(fin=None, f_piano=None)
+    st = dict(fin=None, f_piano=None, murs=())
     if f_piano is not None:
         kit.musique(D, musique_retardee(f_piano), debut_s=0.0, db=-1.0, fondu_in=0.0, fondu_out=0.0,
                     credit='« A Sad Goodbye » by Eric Matyas www.soundimage.org (Soundimage, crédit obligatoire dans la vidéo)')
@@ -142,10 +142,17 @@ def _build(N, f_piano=None):
     def reset_bg():
         b = dict(D.bg); b.pop('dof', None); b['dim'] = 0.0; D.bg = b
 
+    def maj_murs():
+        """les cratères / fissures du mur ne sont pas floutés par le moteur : on ne les montre que quand le mur est net
+        (plans larges, inserts) ; dans les gros plans le mur flou du fond n'en porte pas (sinon : araignée noire nette)"""
+        D.decals = st['murs'] if D.kit.get('plan') in ('large', 'insert') else ()
+
     def coupe(fn, *args, **kw):
         """cadrage du kit + décor remis à zéro (flou de profondeur normal, lampe allumée)"""
         reset_bg()
-        return fn(D, *args, **kw)
+        r = fn(D, *args, **kw)
+        maj_murs()
+        return r
 
     def gp(a, **kw):
         """gros plan sur un perso posé en profondeur : triche de place (d = 0) le temps du plan, annulée au cadrage suivant"""
@@ -158,7 +165,8 @@ def _build(N, f_piano=None):
 
     def tgp(a, **kw):
         """TRÈS gros plan (le face-à-face) : la tête et les épaules remplissent l'image"""
-        kw.setdefault('taille', 1.72); kw.setdefault('tete', 0.04); kw.setdefault('duree', 60); kw.setdefault('pousse', 1.035)
+        kw.setdefault('taille', 1.38 if a.char == 'darky' else 1.6); kw.setdefault('tete', 0.05); kw.setdefault('duree', 60)
+        kw.setdefault('pousse', 1.035)
         return gp(a, **kw)
 
     def ccut(label, cx, cy, z, hc=30.0, roll=0.0, val='action'):
@@ -185,6 +193,7 @@ def _build(N, f_piano=None):
             z *= z2 / c2.z
             cy = hc + (yc - hc) * c2.z / z
         kit._coupe(D, 'insert', label, x - (sx - 0.5) * W / z2, cy, z, hc, duree, True, pousse)
+        maj_murs()
         if dof is not None:
             b = dict(D.bg); b['dof'] = dof; D.bg = b
 
@@ -371,10 +380,13 @@ def _build(N, f_piano=None):
         sfx('combat/whoosh/dash_rapide_01', 0.7, at=e)
         courir(e, 'court_vers_le_fond', EV_WALL[0], 11, fps=22, d1=EV_WALL[1], e='out', ghosts=4)
         yield 12
-        # plan rapproché contre le mur : anticipation (garde), la caméra pousse
+        # plan rapproché contre le mur : anticipation (garde), la caméra pousse ; la bande, restée près de la porte, est
+        # derrière la caméra (sinon elle passerait au premier plan, énorme, devant le mur)
+        bande = [HN, K, LU, AS, SK, DK]
+        for a in bande: a.visible = False
         ea = ev(True); ea.face = 1; ea.x, ea.d = EV_WALL
         ea.pose('direct_appuye', 0)
-        cadre_prof('PR mur : anticipation', ea.x + 6, 19.0, EV_WALL[1], 19.0, sx=0.42, duree=8, pousse=1.0)
+        cadre_prof('PR mur : anticipation', ea.x + 4, 18.0, EV_WALL[1], 14.0, sx=0.44, duree=8, pousse=1.0)
         sfx('combat/whoosh/whoosh_lourd_03', 0.8, at=ea)
         cam.to(7, 'in', zmul=1.32)
         yield 3
@@ -383,7 +395,7 @@ def _build(N, f_piano=None):
         # CONTACT : coupe x2 sur le poing + 1 image blanche, arrêt sur image vivant
         ea.pose('direct_appuye', 2)
         xf, yf = poing(ea)
-        cadre_prof('PR contact (x2)', xf, yf + 2.0, EV_WALL[1], 38.0, sx=0.5, duree=14, pousse=1.05)
+        cadre_prof('PR contact (x2)', xf, yf + 1.0, EV_WALL[1], 27.0, sx=0.6, duree=14, pousse=1.05)
         white(1)
         kit.impact(D, 'evan', 'mur', 3, 'Evan frappe le mur du fond')
         freeze(FREEZE[3])
@@ -394,7 +406,7 @@ def _build(N, f_piano=None):
              size=0.9, d=EV_WALL[1])
         D.fx('debris', 18, 'over', x=xf, y=yf, n=8, speed=0.018 * U(), ang=160, spread=60, g=0.0016 * U(), pal='rock',
              size=0.7, d=EV_WALL[1])
-        D.fx('puff', 18, 'over', x=xf, y=yf, kind='dust_l', scale=0.9, vx=0.25, d=EV_WALL[1])
+        D.fx('puff', 18, 'over', x=xf + 2, y=yf, kind='dust_m', scale=0.45, vx=0.25, d=EV_WALL[1])
         D.fx('s08_platre', 40, 'over', x=xf, y=yf + 8, w=16, n=46, d=EV_WALL[1])
         sfx('combat/coups/coup_poing_lourd_01', 1.0, coup=3, at=ea)
         sfx('puissance/debris/impact_mur_pierre_01', 0.9, coup=3, at=ea)
@@ -404,15 +416,25 @@ def _build(N, f_piano=None):
         yield 3
         D.decal('mur_fissure', mx, my, 13.0)            # les fissures s'étendent
         yield 3
-        D.decal('mur_fissure', mx + 4, my + 3, 21.0)
+        D.decal('mur_fissure', mx + 4, my + 3, 17.0)
+        st['murs'] = D.decals
         lampe_vacille()
         yield FREEZE[3] - 6 + 4
         ea.pose('direct_appuye', 3)
         yield 3
+        ea.pose('direct_appuye', 4)                       # il retire le poing du cratère
+        D.fx('debris', 14, 'over', x=xf - 1, y=yf, n=5, speed=0.008 * U(), ang=200, spread=40, g=0.0018 * U(), pal='rock',
+             size=0.6, d=EV_WALL[1])
+        sfx('puissance/debris/retombee_debris_02', 0.4, at=ea)
+        yield 3
+        ea.pose('colere_poing')
+        tremble(ea, 8, 0.45)
+        yield 8
         # conséquence : toute la salle encaisse (la lampe vacille, le plâtre pleut, la bande sursaute)
         for a, pose in ((SK, 'se_protege_peur'), (LU, 'sursaut'), (DK, 'surprise_main_tendue'), (AS, 'surprise'),
                         (HN, 'regard_en_coin'), (K, 'serieux_3_4')):
             a.pose(pose)
+        for a in bande: a.visible = True
         coupe(kit.plan_large, -30.0, z=4.5, pieds=0.84, duree=22, pousse=1.02, label='PL la salle encaisse')
         D.fx('motes', 24, 'screen', n=40, kind='dust', wind=(0.3, 3.2), alpha=0.8, size=0.9, fadeout=10)
         cam.shake(18, 8)
@@ -431,11 +453,11 @@ def _build(N, f_piano=None):
         SK.pose('recule_effraye'); SK.face = -1
         D.fx('puff', 12, 'under', x=e.x + 4, y=0, kind='skid', scale=0.9, vx=0.4)
         sfx('combat/chutes/glissade_legere_02', 0.5, at=e)
-        kit.champ(D, e, SK, duree=40, label='champ Evan / Sasaki')
+        coupe(kit.champ, e, SK, duree=40, label='champ Evan / Sasaki')
         yield 1
         yield kit.replique(D, 'evan', "T'as cliqué.", acteur=e)
         # contrechamp : Sasaki se recroqueville ; la réplique d'Evan repart sur lui
-        kit.contrechamp(D, SK, e, duree=40, label='contrechamp Sasaki')
+        coupe(kit.contrechamp, SK, e, duree=40, label='contrechamp Sasaki')
         SK.play('se_recroqueville', fps=12, loop='once')
         sfx('voix/sasaki/sasaki_ah_01', 0.5, at=SK)
         yield 5
@@ -456,7 +478,10 @@ def _build(N, f_piano=None):
         now((lambda: (yield from D.move(SK, dx=12.0, dur=8, e='out')))())
         D.fx('puff', 10, 'under', x=SK.x + 6, y=0, kind='dust_s', scale=0.6, vx=0.4)
         sfx('combat/pas/pas_baskets_02', 0.45, at=e)
-        yield n_l
+        yield 40
+        K.pose('serieux_3_4'); K.face = 1                # Erzo, muet, la mâchoire serrée
+        gp(K, duree=30, label='GP Erzo muet')
+        yield n_l - 40
         SK.pose('gene_mains_jointes')
         gp(SK, duree=40, label='GP Sasaki')
         yield kit.replique(D, 'sasaki', "J'voulais juste offrir le ni—", dur=33)
@@ -542,21 +567,26 @@ def _build(N, f_piano=None):
         sfx('ambiance/coeur/battement_coeur_unique_02', 0.7)
         tremble(ea, 22, 0.4)
         yield 22
+        # le rire tendu : Darky craque le premier
+        tgp(DK, taille=1.2, tete=0.07, duree=80, label='GP Darky : rire tendu')
+        yield kit.replique(D, 'darky', "Heh… Ink se foutrait de nos gueules, là.", geste='rire', fps=8, apres='bras_ballants')
 
         # ---------------------------------------------------------- 6. Luna, Ashura
         LU.d = 0.0; LU.pose('explique_main_tendue')
-        kit.champ(D, LU, ea, duree=45, label='champ Luna / Evan')
+        coupe(kit.champ, LU, ea, duree=45, label='champ Luna / Evan')
         n_l = kit.replique(D, 'luna', 'Il voulait nous offrir un cadeau, Evan.')
         yield 42
         SK.pose('honteux_tete_basse')
         gp(SK, duree=40, label='GP Sasaki honteux')
         yield n_l - 42
         AS.pose('bras_croises'); AS.face = 1
+        AS.x, AS.d = ea.x - 36.0, 4.0                       # à côté d'Evan (placé à une coupe : il ne marche jamais)
+        LU.x = min(LU.x, AS.x - 32.0)
         gp(AS, duree=50, label='GP Ashura')
         yield kit.replique(D, 'ashura', 'On se bouffe entre nous.')
         for a in (K, HN): a.face = 1
         ea.face = -1 if ea.x > AS.x else 1
-        coupe(kit.plan_groupe, HN, K, LU, AS, ea, DK, SK, duree=70, marge=0.08, label='groupe : ce qu il veut')
+        coupe(kit.plan_groupe, LU, AS, ea, DK, SK, duree=70, marge=0.06, label='groupe : ce qu il veut')
         yield kit.replique(D, 'ashura', "C'est exactement ce qu'il veut.")
 
         # ---------------------------------------------------------- 7. Evan desserre le poing et s'éloigne (le piano)
@@ -565,9 +595,13 @@ def _build(N, f_piano=None):
         gp(ea, duree=40, pousse=1.04, label='GP Evan : le poing se desserre')
         yield 10
         e = ev(False); e.face = 1; e.pose('regarde_en_bas')
-        yield 18
+        yield 16
+        SK.pose('honteux_tete_basse'); SK.face = -1
+        gp(SK, duree=30, label='GP Sasaki : Evan le regarde')
+        yield 20
         e.face = -1; e.pose('neutre_profil')
-        yield 4
+        gp(e, duree=20, pousse=1.02, label='GP Evan se détourne')
+        yield 8
         for a in (HN, K, LU, AS, DK): a.face = -1
         SK.face = -1
         coupe(kit.plan_large, -110.0, z=4.6, pieds=0.84, duree=60, pousse=1.02, label='PL Evan s éloigne')
@@ -582,7 +616,7 @@ def _build(N, f_piano=None):
         # au fond, près des fenêtres : Hanane passe la main sur un pupitre
         HN.x = -258.0; HN.pose('profil_gauche_bras_le_long'); HN.face = -1
         coupe(kit.plan_a_deux, ea, HN, duree=80, remplir=0.6, yeux=0.33, label='plan à deux : le pupitre')
-        av = di.premier_plan(D, 80, 'bienvenue', 'lampe', objets=[('pupitre', HN.x + 2.0, -16.0)])
+        av = di.premier_plan(D, 80, 'bienvenue', 'lampe', objets=[('pupitre', HN.x - 16.0, 6.0)], layer='under')
         D.fx('puff', 26, 'over', x=HN.x - 8, y=19.0, kind='dust_m', scale=0.7, vx=-0.35, vy=0.15, alpha=0.8)
         sfx('ambiance/papier/papier_froisse_01', 0.25, at=HN)
         sfx('puissance/vent/souffle_bref_02', 0.3, at=HN)

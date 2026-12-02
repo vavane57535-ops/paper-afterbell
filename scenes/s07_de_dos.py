@@ -500,16 +500,17 @@ def build():
         f1 = D.f
 
         def deflect():
-            ang0 = ST['spear']['ang']
-            x0, y0 = tip_end
+            # la lance pivote autour de la paume (sa queue reste à hauteur de main, jamais sous le sol) puis file dans le mur
+            a_w = math.degrees(math.atan2(wall[1] - tip_end[1], wall[0] - tip_end[0]))
+            x0 = tip_end[0] + math.cos(math.radians(a_w)) * 26.0; y0 = tip_end[1] + math.sin(math.radians(a_w)) * 26.0
             for i in range(1, 7):
                 u = ease(i / 6, 'in')
-                ang = ang0 + (ang0 - 180 + 200) * 0 + (160.0 - ang0) * min(1.0, i / 2.0)
                 tx = x0 + (wall[0] - x0) * u; ty = y0 + (wall[1] - y0) * u
-                a_ = math.degrees(math.atan2(wall[1] - y0, wall[0] - x0)) if i > 1 else ang
+                a_ = math.degrees(math.atan2(wall[1] - y0, wall[0] - x0))
                 hx_ = tx - math.cos(math.radians(a_)) * 26.0; hy_ = ty - math.sin(math.radians(a_)) * 26.0
                 ST['spear'] = dict(x=hx_, y=hy_, ang=a_, len=26.0, w=1.9, px=M.sh.scale, form=1, scheme='chaos', glow=1.0, d=F_D)
-                D.fx('streak', 4, 'over', x=hx_, y=hy_, x2=hx_ + math.cos(math.radians(a_ + 180)) * 30, y2=hy_ + math.sin(math.radians(a_ + 180)) * 30,
+                ln_ = min(30.0, math.hypot(tx - x0, ty - y0) + 4.0)          # traînée = chemin parcouru (pas sous le sol)
+                D.fx('streak', 4, 'over', x=hx_, y=hy_, x2=hx_ + math.cos(math.radians(a_ + 180)) * ln_, y2=hy_ + math.sin(math.radians(a_ + 180)) * ln_,
                      d=F_D, w=3.0, scheme='red', alpha=0.7)
                 yield 1
             ST['spear'] = None
@@ -1084,7 +1085,7 @@ def build():
         hx, hy = M.x, 2.0
         cut('E2c PM : écrasé au sol', M.x + 4.0, cam.cyg(7.4) + 10, 7.4, hc=18, roll=4)
         record('ink', 'metallix', 3, 'écrasé au sol (conclut la phrase)')
-        hitfx(hx, hy + 10, 3, 'cyan', -90.0, hv=36.0, pal='dark', halo_at=(M.x, M.y + 14))
+        hitfx(hx, hy + 1, 3, 'cyan', -90.0, hv=20.0, pal='dark', halo_at=(M.x, M.y + 14))      # étoile au point de contact (sol) : il reste visible
         decal('couloir', 'crater', M.x, 6.0, 34.0)
         decal('couloir', 'crack', M.x + 14, 4.0, 40.0)
         D.fx('ring', 14, 'under', x=hx, y=0.0, r0=6.0, r1=70.0, flat=0.25, width=3.0, alpha=0.8)

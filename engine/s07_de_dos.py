@@ -304,7 +304,8 @@ def fx_dissout(dst, cam, age, dur, seed, p):
 
 
 # ------------------------------------------------------------------------------------------- liste des membres
-LISTE = [('PROPRIÉTAIRE', ['evan']), ('FONDATEUR', ['ink']), ('STAFF', ['ashura', 'luna']), ('MEMBRES', ['erzo', 'hanane', 'sasaki', 'darky'])]
+# rôle fondateur retiré juste avant le ban : Ink est rangé parmi les membres (nom gris de membre, plus orange)
+LISTE = [('PROPRIÉTAIRE', ['evan']), ('STAFF', ['ashura', 'luna']), ('MEMBRES', ['ink', 'erzo', 'hanane', 'sasaki', 'darky'])]
 
 
 def _grey_pm(pm, k):
@@ -337,7 +338,7 @@ def ui_liste(dst, f, p):
     for title, who in LISTE:
         n_vis = len(who) - (kp if 'ink' in who else 0.0)
         hh = head * (1 - kp) if (title == 'FONDATEUR') else head
-        rows.append(('h', title, y, hh, len(who), (1 - kp) if title == 'FONDATEUR' else 1.0))
+        rows.append(('h', title, y, hh, n_vis, (1 - kp) if title == 'FONDATEUR' else 1.0))
         y += hh
         for w_ in who:
             if w_ == 'ink':
@@ -353,10 +354,10 @@ def ui_liste(dst, f, p):
     for kind, a, yy, hh, n, k in rows:
         if hh < 3 or k <= 0.02: continue
         if kind == 'h':
-            nm = a + ' — ' + str(int(round(n - (kp if a == 'FONDATEUR' else 0))))
+            nm = a + ' — ' + str(int(math.floor(n + 0.5)))
             _ui.put_text(dst, nm, x0 + 30, yy + hh * 0.5, 'montbold', 30, _ui.KIT['muted'], anchor='lm', alpha=al * k)
             continue
-        role = _ui.MEMBER_ROLE.get(a, 'membre')
+        role = 'membre' if a == 'ink' else _ui.MEMBER_ROLE.get(a, 'membre')
         col = _ui.ROLES.get(role, ('', '#99aab5'))[1]
         if a == 'ink' and kg > 0:
             cg = np.array(gfx.hexc(col), np.float32) * (1 - kg) + np.array(gfx.hexc('#6d6f78'), np.float32) * kg
@@ -391,7 +392,7 @@ def ui_liste(dst, f, p):
         gfx.fill_poly(dst, np.array([[ax_ - 22, ay_ - 5], [ax_ + 4, ay_ - 5], [ax_ + 4, ay_ - 16], [ax_ + 24, ay_], [ax_ + 4, ay_ + 16],
                                      [ax_ + 4, ay_ + 5], [ax_ - 22, ay_ + 5]], np.float32), red, al * km)
         tx = bx0 + 100
-        _ui.put_text(dst, txt1, tx, ay_, 'mont', sz, '#e67e22' if kg < 0.5 else '#9a9ca4', anchor='lm', alpha=al * km)
+        _ui.put_text(dst, txt1, tx, ay_, 'mont', sz, _ui.ROLES.get('membre', ('', '#c9ccd3'))[1] if kg < 0.5 else '#9a9ca4', anchor='lm', alpha=al * km)
         _ui.put_text(dst, txt2, tx + _ui.text_w(txt1, 'mont', sz), ay_, 'montm', sz, _ui.KIT['text'], anchor='lm', alpha=al * km)
 
 
