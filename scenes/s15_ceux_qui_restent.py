@@ -1,4 +1,5 @@
-"""SCÈNE 15 « Ceux qui restent » (story/structure.md §4) — 65 s (19:00 -> 20:05), compte à rebours 09:00 -> 07:55.
+"""SCÈNE 15 « Ceux qui restent » (story/structure.md §4) — fiche 65 s, ~78 s depuis que les dialogues sont posés
+(consigne « rapide pour les combats, PAS rapide pour les dialogues ») ; compte à rebours 09:00 -> 07:55 étiré sur toute la scène.
 Les ruines de la cour (engine/decor_tour.py, vue « ruines », ciel violet fissuré lumineux) ; au fond, le cadran de la tour
 décompte en blanc (calculé à partir du numéro d'image). Tristesse -> espoir.
 
@@ -25,9 +26,12 @@ from engine import kit, decor_tour as dt, decor_ecole as de, s15_restent as R15
 from engine.director import FPS
 from engine.gfx import W, H, ease
 
+kit.TEMPO_DIALOGUE = 1.3 ; kit.PAUSE_DIALOGUE = 15     # dialogues posés : respiration de 0,5 s après chaque réplique
+
 NOM = 's15'
-N = 1950                              # 65,0 s : 09:00 -> 07:55 (la scène 16 démarre à 07:55)
+N = 2342                              # ~78 s (dialogues posés) ; le compte à rebours descend de 65 s : 09:00 -> 07:55
 DEPART = 540                          # secondes au compte à rebours à l'image 0 (09:00)
+CR_S = 65                             # secondes décomptées sur la scène (la scène 16 démarre à 07:55, image N)
 MUS_A = 'assets/music/libres/06_tristesse_perte/sad_orchestral_theme.flac'
 MUS_B = 'assets/music/libres/08_espoir_remontee/heroic_minority.mp3'
 CREDIT_A = '« Sad orchestral theme » par Gichco (obscure music, OpenGameArt, CC0) — https://opengameart.org/content/sad-orchestral-theme'
@@ -44,8 +48,9 @@ GRADE_BG = dict(kit.GRADE_BG); GRADE_BG['sat'] = 0.98; GRADE_BG['mul'] = (0.72, 
 
 
 def sec_a(f):
-    """secondes affichées par le compte à rebours à l'image f (09:00 à l'image 0)"""
-    return max(0, int(math.ceil(DEPART - f / FPS - 1e-6)))
+    """secondes affichées par le compte à rebours à l'image f : 09:00 à l'image 0, 07:55 à l'image N (horloge étirée sur la
+    scène depuis que les dialogues sont posés, comme la scène 16)"""
+    return max(0, int(math.ceil(DEPART - f * CR_S / N - 1e-6)))
 
 
 def musique_s15(t_fondu, ofs_b, dur_s, xf=3.0):
@@ -151,7 +156,7 @@ def build():
         if etat_cad.get('e') is not None:                 # le cadran net redessiné (le décor le floute trop)
             D.stop_fx(etat_cad['e']); etat_cad['e'] = None
         if dof is not None:
-            etat_cad['e'] = D.fx('s15_cadran', N + 10 - D.f, 'under', f0=D.f, depart=DEPART, dof=float(dof))
+            etat_cad['e'] = D.fx('s15_cadran', N + 10 - D.f, 'under', f0=D.f, depart=DEPART, dof=float(dof), pas=CR_S / N)
 
     def cut(plan, label, cx, cy, z, hc=30.0, duree=None, douce=True, pousse=1.03, dof=None):
         kit._annule_triche(D)
@@ -212,158 +217,159 @@ def build():
 
         # ============================================================ 1. ouverture
         show(*GROUPE)
-        cut('large', 'PL ruines, cadran 09:00', 10.0, 150.0, 3.0, hc=60, duree=40, pousse=1.04, dof=1.0)
+        cut('large', 'PL ruines, cadran 09:00', 10.0, 150.0, 3.0, hc=60, duree=44, pousse=1.04, dof=1.0)
         sfx('puissance/debris/retombee_pierres_01', 0.35, at=-260)
-        yield 22
+        yield 24
         sfx('ambiance/interieur/horloge_tic_tac_01', 0.30, dur=3.0, fo=0.6)
-        yield 18
-        cadran('INSERT cadran 08:59', z=16.0, duree=30)
-        yield 30
-        groupe(*GROUPE, marge=0.07, pieds=0.88, duree=46, pousse=1.025, label='PG le groupe dans les débris', dof=1.4)
+        yield 20
+        cadran('INSERT cadran 08:59', z=16.0, duree=34)
+        yield 34
+        groupe(*GROUPE, marge=0.07, pieds=0.88, duree=50, pousse=1.025, label='PG le groupe dans les débris', dof=1.4)
         sfx('puissance/debris/retombee_debris_04', 0.3, at=X['erzo'] + 60)
         yield 14
         notif()
-        yield 32
+        yield 36
 
         # ============================================================ 2. le deuil
-        pm(E, haut=0.64, duree=46, pousse=1.03)
-        n = kit.replique(D, 'evan', "J'avais promis que personne y toucherait.", dur=86)
-        yield 44
-        pm(E, haut=0.76, top=0.03, sx=0.66, label='PR evan_alt', duree=44, pousse=1.04)
-        yield n - 44
+        # (dialogues posés : chaque `n` compte la réplique + la respiration kit.PAUSE_DIALOGUE)
+        pm(E, haut=0.64, duree=50, pousse=1.03)
+        n = kit.replique(D, 'evan', "J'avais promis que personne y toucherait.", dur=90)
+        yield 50
+        pm(E, haut=0.76, top=0.03, sx=0.66, label='PR evan_alt', duree=58, pousse=1.04)
+        yield n - 50
         yield 3
         # Hanane l'écoute (elle connaît ce bouton), puis Sasaki baisse la tête
-        pm(HN, haut=0.66, top=0.18, duree=40)
-        n = kit.replique(D, 'evan', "Je l'ai donné en trente secondes.", dur=76)
-        yield 40
-        pm(SA, haut=0.66, top=0.12, duree=46, label='PM Sasaki baisse la tête')
-        yield n - 40
+        pm(HN, haut=0.66, top=0.18, duree=48)
+        n = kit.replique(D, 'evan', "Je l'ai donné en trente secondes.", dur=80)
+        yield 48
+        pm(SA, haut=0.66, top=0.12, duree=57, label='PM Sasaki baisse la tête')
+        yield n - 48
         yield 10                                                         # silence voulu
         # Luna : très gros plan, la tête seule, en larmes
-        tete_luna('tete_face_pleure', 1, label='TGP Luna en larmes', duree=52)
+        tete_luna('tete_face_pleure', 1, label='TGP Luna en larmes', duree=58)
         D.kit['cadre'] = LT; D.kit['sx_parle'] = 0.37
-        n = kit.replique(D, 'luna', 'Pour une fois… je trouve pas que c\'est très bien.', acteur=LT, dur=96)
-        yield 52
+        n = kit.replique(D, 'luna', 'Pour une fois… je trouve pas que c\'est très bien.', acteur=LT, dur=100)
+        yield 58
         show(*GROUPE)
         L.pose('assise_yeux_fermes')
-        pm(L, haut=0.66, top=0.24, sx=0.55, label='PM Luna assise', duree=46)
-        yield n - 52
+        pm(L, haut=0.66, top=0.24, sx=0.55, label='PM Luna assise', duree=61)
+        yield n - 58
         yield 4
         # Ashura : sa main, plus de chaos
         A.pose('neutre')
-        pm(A, haut=0.64, duree=36)
-        n = kit.replique(D, 'ashura', 'Je sens plus rien. Plus de chaos.', dur=72)
-        yield 34
+        pm(A, haut=0.64, duree=46)
+        n = kit.replique(D, 'ashura', 'Je sens plus rien. Plus de chaos.', dur=76)
+        yield 46
         # insert sur la paume : l'étincelle rouge et noire crépite et meurt
         fr = A.sh.frame(A.gk, A.faces, A.air)
         x0, x1, y0, y1 = kit.bbox(A)
         hx = (x0 + 0.16 * (x1 - x0)) if A.face < 0 else (x1 - 0.16 * (x1 - x0))
         hy = y1 - 0.47 * (y1 - y0)
-        cut('gros', 'INSERT paume d\'Ashura', hx - A.face * 5.0, hy + 4.0, 34.0, hc=hy, duree=40, pousse=1.04)
+        cut('gros', 'INSERT paume d\'Ashura', hx - A.face * 5.0, hy + 4.0, 34.0, hc=hy, duree=48, pousse=1.04)
         D.fx('s15_etincelle', 40, 'over', x=hx, y=hy + 2.0, bursts=(0, 10, 19))
         notif(snd=None)
         sfx('puissance/electricite/ampoule_gresille_01', 0.4, at=A)
-        yield n - 34
+        yield n - 46
         yield 3
         A.pose('regard_baisse')
         # Sasaki
-        pm(SA, haut=0.70, top=0.10, duree=52)
-        yield kit.replique(D, 'sasaki', "C'est de ma faute.", dur=52, voix=3)
+        pm(SA, haut=0.70, top=0.10, duree=73)
+        yield kit.replique(D, 'sasaki', "C'est de ma faute.", dur=56, voix=3)
         yield 2
         # silence : Luna (la tête seule) pleure toujours
-        tete_luna('tete_face_triste', 1, sx=0.5, z=50.0, label='TGP Luna silence', duree=30)
-        yield 30
+        tete_luna('tete_face_triste', 1, sx=0.5, z=50.0, label='TGP Luna silence', duree=36)
+        yield 36
         show(*GROUPE)
 
         # ============================================================ 3. Hanane se lève
         deux(HN, E, remplir=0.55, duree=44, pousse=1.02, label='P2 Hanane se lève')
         HN.pose('accroupie')
-        yield 8
+        yield 10
         HN.pose('genoux_flechis')
         sfx('combat/pas/pas_gravier_02', 0.55, at=HN)
         yield 8
         HN.pose('neutre_poings_sur_hanches')
         sfx('combat/pas/pieds_traines_02', 0.45, at=HN)
-        yield 22
+        yield 26
         # champ sur Hanane, par-dessus l'épaule d'Evan
-        champ(HN, E, taille=0.62, tete=0.10, duree=56, label='CH Hanane / Evan')
-        yield kit.replique(D, 'hanane', "Tu l'as pas donné.", dur=54)
+        champ(HN, E, taille=0.62, tete=0.10, duree=78, label='CH Hanane / Evan')
+        yield kit.replique(D, 'hanane', "Tu l'as pas donné.", dur=60)
         yield 3
         # contrechamp sur ceux pour qui il a cliqué : Luna, Sasaki, Ashura lèvent la tête
         poses((L, 'assise_regard_devant'), (SA, 'neutre_profil'), (A, 'neutre'))
-        groupe(L, SA, A, marge=0.16, pieds=0.86, duree=66, pousse=1.025, label='CCH Luna, Sasaki, Ashura')
-        yield kit.replique(D, 'hanane', "Tu l'as échangé contre eux.", dur=66, pos='haut')
+        groupe(L, SA, A, marge=0.16, pieds=0.86, duree=90, pousse=1.025, label='CCH Luna, Sasaki, Ashura')
+        yield kit.replique(D, 'hanane', "Tu l'as échangé contre eux.", dur=72, pos='haut')
         yield 3
         # Hanane plus près (la caméra avance sur elle à chaque retour)
-        pm(HN, haut=0.66, top=0.07, duree=74, pousse=1.05)
-        yield kit.replique(D, 'hanane', "Le jour où j'ai créé ce serveur…", dur=74)
+        pm(HN, haut=0.66, top=0.07, duree=95, pousse=1.05)
+        yield kit.replique(D, 'hanane', "Le jour où j'ai créé ce serveur…", dur=80)
         # Evan l'écoute
-        pm(E, haut=0.77, top=0.02, sx=0.62, label='PR Evan écoute', duree=66, pousse=1.04)
-        yield kit.replique(D, 'hanane', "…j'étais toute seule dedans.", dur=66)
+        pm(E, haut=0.77, top=0.02, sx=0.62, label='PR Evan écoute', duree=91, pousse=1.04)
+        yield kit.replique(D, 'hanane', "…j'étais toute seule dedans.", dur=74)
         yield 2
-        pm(HN, haut=0.70, top=0.02, label='PR Hanane', duree=52, pousse=1.06)
-        n = kit.replique(D, 'hanane', "Un serveur sans eux, c'est une salle vide.", pose='yeux_fermes', dur=90)
-        yield 50
+        pm(HN, haut=0.70, top=0.02, label='PR Hanane', duree=58, pousse=1.06)
+        n = kit.replique(D, 'hanane', "Un serveur sans eux, c'est une salle vide.", pose='yeux_fermes', dur=100)
+        yield 58
         # Luna l'écoute (la tête seule, triste)
-        tete_luna('tete_profil_triste', -1, sx=0.62, label='TGP Luna écoute', duree=40)
-        yield n - 50
+        tete_luna('tete_profil_triste', -1, sx=0.62, label='TGP Luna écoute', duree=60)
+        yield n - 58
         show(*GROUPE)
         yield 3
         # « Et si t'avais pas confirmé… » : plan à deux Hanane / Evan, puis Sasaki
         HN.pose('pointe_du_doigt')
-        deux(HN, E, remplir=0.62, duree=56, pousse=1.025, label='P2 Hanane pointe Sasaki')
-        n = kit.replique(D, 'hanane', "Et si t'avais pas confirmé, Sasaki serait dans la corbeille.", dur=106)
-        yield 54
+        deux(HN, E, remplir=0.62, duree=62, pousse=1.025, label='P2 Hanane pointe Sasaki')
+        n = kit.replique(D, 'hanane', "Et si t'avais pas confirmé, Sasaki serait dans la corbeille.", dur=114)
+        yield 62
         SA.pose('choque')
-        pm(SA, haut=0.48, top=0.03, label='PM Sasaki choqué', duree=52)
-        yield n - 54
+        pm(SA, haut=0.48, top=0.03, label='PM Sasaki choqué', duree=70)
+        yield n - 62
         HN.pose('neutre_poings_sur_hanches')
         yield 3
         SA.pose('hesite_main_a_la_bouche')
-        pm(SA, haut=0.62, top=0.08, sx=0.58, duree=66)
-        yield kit.replique(D, 'sasaki', "…Le serveur, il est à l'appli.", dur=66, voix=5)
+        pm(SA, haut=0.62, top=0.08, sx=0.58, duree=87)
+        yield kit.replique(D, 'sasaki', "…Le serveur, il est à l'appli.", dur=70, voix=5)
         yield 2
         SA.pose('de_face_tete_basse_poings')
-        pm(SA, haut=0.66, top=0.04, sx=0.5, label='PR Sasaki', duree=62, pousse=1.05)
-        yield kit.replique(D, 'sasaki', "Et l'appli tient par moi.", dur=62, voix=4)
+        pm(SA, haut=0.66, top=0.04, sx=0.5, label='PR Sasaki', duree=85, pousse=1.05)
+        yield kit.replique(D, 'sasaki', "Et l'appli tient par moi.", dur=66, voix=4)
         yield 4
 
         # ============================================================ 4. les notifications ; tout le monde regarde la tour
         # elles arrivaient une à une depuis le début : maintenant elles s'empilent (en haut à droite) ; les persos sont cadrés
         # à gauche et regardent vers elles
-        notif(dur=150, nmax=3.4, vol=0.42)
+        notif(dur=170, nmax=3.4, vol=0.42)
         L.pose('assise_regarde_en_l_air'); L.face = 1
-        pm(L, haut=0.70, top=0.24, sx=0.33, label='PM Luna lit', duree=50, pousse=1.04)
-        yield 12
-        notif(dur=150, nmax=3.4, vol=0.42, snd='tech/notifications/clic_instrument_01')
-        n = kit.replique(D, 'luna', 'Kévin… Inès… Ils essaient de revenir.', dur=80)
-        yield 36
+        pm(L, haut=0.70, top=0.24, sx=0.33, label='PM Luna lit', duree=58, pousse=1.04)
+        yield 14
+        notif(dur=170, nmax=3.4, vol=0.42, snd='tech/notifications/clic_instrument_01')
+        n = kit.replique(D, 'luna', 'Kévin… Inès… Ils essaient de revenir.', dur=84)
+        yield 44
         # Evan l'entend, toujours affaissé
         E.face = 1
-        pm(E, haut=0.74, top=0.06, sx=0.32, label='PR Evan entend', duree=46, pousse=1.04)
-        notif(dur=150, nmax=3.4, vol=0.42)
-        yield n - 36
+        pm(E, haut=0.74, top=0.06, sx=0.32, label='PR Evan entend', duree=58, pousse=1.04)
+        notif(dur=170, nmax=3.4, vol=0.42)
+        yield n - 44
         yield 3
         HN.pose('leve_la_tete')
-        pm(HN, haut=0.60, top=0.07, sx=0.30, duree=46, pousse=1.04)
-        notif(dur=150, nmax=3.4, vol=0.42, snd='tech/notifications/clic_instrument_01')
-        n = kit.replique(D, 'hanane', 'Ils ont jamais arrêté de frapper à la porte.', dur=86)
-        yield 46
+        pm(HN, haut=0.60, top=0.07, sx=0.30, duree=54, pousse=1.04)
+        notif(dur=170, nmax=3.4, vol=0.42, snd='tech/notifications/clic_instrument_01')
+        n = kit.replique(D, 'hanane', 'Ils ont jamais arrêté de frapper à la porte.', dur=92)
+        yield 54
         # chacun lève la tête vers la tour
         A.pose('neutre_tete_haute'); A.face = 1
-        pm(A, haut=0.64, top=0.08, sx=0.30, label='PM Ashura lève la tête', duree=40, pousse=1.04)
-        notif(dur=150, nmax=3.4, vol=0.42)
-        yield n - 46
+        pm(A, haut=0.64, top=0.08, sx=0.30, label='PM Ashura lève la tête', duree=56, pousse=1.04)
+        notif(dur=170, nmax=3.4, vol=0.42)
+        yield n - 54
         yield 3
         SA.pose('main_en_visiere'); SA.face = 1
-        pm(SA, haut=0.56, top=0.08, sx=0.30, label='PM Sasaki scrute', duree=28, pousse=1.04)
-        notif(dur=130, nmax=3.4, vol=0.42, snd='tech/notifications/clic_instrument_01')
-        yield 28
+        pm(SA, haut=0.56, top=0.08, sx=0.30, label='PM Sasaki scrute', duree=32, pousse=1.04)
+        notif(dur=140, nmax=3.4, vol=0.42, snd='tech/notifications/clic_instrument_01')
+        yield 32
         # Evan se relève
         E.pose('un_genou_a_terre'); E.face = 1
-        pm(E, haut=0.56, top=0.16, sx=0.32, label='PM Evan se relève', duree=58, pousse=1.03)
-        notif(dur=120, nmax=3.4, vol=0.42)
-        yield 10
+        pm(E, haut=0.56, top=0.16, sx=0.32, label='PM Evan se relève', duree=60, pousse=1.03)
+        notif(dur=130, nmax=3.4, vol=0.42)
+        yield 12
         E.play('se_releve', fps=7, loop='once')
         sfx('combat/pas/pieds_traines_04', 0.5, at=E)
         yield 48
@@ -379,12 +385,12 @@ def build():
             if e['t0'] + e['dur'] > D.f + 6: e['dur'] = D.f + 6 - e['t0']
         yield 8
         # plus près, toujours de dos : Hanane et Evan côte à côte face à la tour
-        cut('moyen', 'PM de dos Hanane et Evan', (HN.x + EB.x) / 2, cam.cyg(7.0) + 52, 7.0, hc=80, duree=48, pousse=1.04, dof=1.0)
-        yield 48
+        cut('moyen', 'PM de dos Hanane et Evan', (HN.x + EB.x) / 2, cam.cyg(7.0) + 52, 7.0, hc=80, duree=52, pousse=1.04, dof=1.0)
+        yield 52
         # le cadran
-        cadran('INSERT cadran', z=18.0, duree=44, pousse=1.06)
+        cadran('INSERT cadran', z=18.0, duree=46, pousse=1.06)
         sfx('ambiance/interieur/horloge_tic_tac_01', 0.36, dur=1.6, fo=0.4)
-        yield 44
+        yield 46
 
         # ============================================================ 5. la vanne (après l'espoir)
         show(*GROUPE)
@@ -392,7 +398,7 @@ def build():
         A.face = -1; SA.face = -1; L.face = 1
         E.pose('neutre_profil_droite'); E.face = 1
         K.x = A.x + 62; K.face = -1
-        deux(A, K, remplir=0.6, duree=80, pousse=1.02, label='P2 Erzo s\'assoit à côté d\'Ashura')
+        deux(A, K, remplir=0.6, duree=95, pousse=1.02, label='P2 Erzo s\'assoit à côté d\'Ashura')
         K.x = A.x + 62
         D.move(K, x=A.x + 30, dur=14, e='out')
         K.play('marche', fps=12)
@@ -403,12 +409,12 @@ def build():
         yield 8
         yield kit.replique(D, 'erzo', 'Bienvenue chez les membres.', dur=58)
         K.pose('assis_au_sol', k=2)
-        pm(K, haut=0.64, top=0.08, sx=0.55, duree=50)
+        pm(K, haut=0.64, top=0.08, sx=0.55, duree=65)
         yield kit.replique(D, 'erzo', "C'est nul, hein ?", dur=48)
         yield 2
         A.face = 1
         A.pose('regard_baisse')
-        pm(A, haut=0.64, top=0.06, sx=0.42, duree=58, pousse=1.03)
+        pm(A, haut=0.64, top=0.06, sx=0.42, duree=73, pousse=1.03)
         yield 12
         yield kit.replique(D, 'ashura', '…Ta gueule.', dur=46, pose='face_camera')
         A.pose('face_camera')
@@ -419,7 +425,7 @@ def build():
         # la fin : les six dans les ruines, la tour au fond qui décompte
         poses((HN, 'neutre_poings_sur_hanches'), (L, 'neutre_bras_croises'), (SA, 'neutre_profil'))
         groupe(HN, E, L, SA, A, K, marge=0.07, pieds=0.9, duree=until(N), pousse=1.035, label='PG fin, la tour au fond', dof=1.4)
-        yield 44
+        yield 46
         SA.pose('idee_index_leve')                                     # raccord avec la scène 16 (« Attendez… »)
         sfx('combat/pas/pieds_traines_03', 0.4, at=SA)
         yield until(N)
@@ -437,7 +443,7 @@ def build():
                 credit=f'{CREDIT_A} ; puis {CREDIT_B} (fondu enchaîné à {t_fondu:.1f} s ; B depuis {ofs_b:.1f} s)')
     D.kit['tl']['notifications'] = st['tl_notifs']
     D.kit['tl']['compte_a_rebours'] = dict(depart='09:00', image0=DEPART, fin=f'{sec_a(N - 1) // 60:02d}:{sec_a(N - 1) % 60:02d}',
-                                          note='la scène 16 démarre à 07:55 (image N = 65,0 s)')
+                                          note=f'la scène 16 démarre à 07:55 (image N = {N / FPS:.1f} s ; {CR_S} s décomptées, horloge étirée)')
     D.kit['tl']['musique_fondu'] = dict(t_fondu_s=round(t_fondu, 2), b_depuis_s=round(ofs_b, 2))
     return D
 

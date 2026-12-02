@@ -22,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import numpy as np
 from engine import kit
+kit.TEMPO_DIALOGUE = 1.3 ; kit.PAUSE_DIALOGUE = 15          # dialogues posés (« rapide pour les combats, pas pour les dialogues »)
 from engine import s12_darky as X                     # enregistre fx s12_mobile, s12_dissout et ui s12_ecrit
 from engine.director import FPS
 from engine.gfx import W, H
@@ -32,9 +33,10 @@ NOM = 's12'
 MUS = 'assets/music/libres/06_tristesse_perte/sad_orchestral_theme.flac'
 
 # étalonnage de nuit de la scène 11 (raccord) : un peu moins saturé que le crépuscule, pas de violet saturé
-GRADE_BG = dict(sat=1.08, con=1.5, mul=(0.76, 0.74, 0.72), curve=0.5, pivot=0.5, shadows=(16, -2, 0), highlights=(-12, 14, 22),
-                floor=(0.5, 0.72, (30, 8, 18)))
-GRADE_POST = dict(sat=1.0, mul=(1.16, 1.16, 1.16), curve=0.45, pivot=0.5)
+# (éclairci : l'image était jugée trop sombre -> nuit lisible)
+GRADE_BG = dict(sat=1.08, con=1.5, mul=(0.80, 0.78, 0.76), curve=0.5, pivot=0.5, shadows=(18, 0, 0), highlights=(-12, 14, 22),
+                floor=(0.5, 0.68, (30, 8, 18)))
+GRADE_POST = dict(sat=1.0, mul=(1.19, 1.19, 1.19), lift=(5, 5, 5), curve=0.45, pivot=0.5)
 RIM_LUNE = dict(color='#c8dcff', amt=0.55, light=(-0.6, 1.0), width=1, halo=0.14, keep_outline=True)
 SMOKE_PAL = ('#1b2030', '#4a5468', '#aab2c4')         # fumée froide, éclairée par les projecteurs
 
@@ -45,8 +47,8 @@ MOB_K = 2.0 / 3.0                                     # unités monde par pixel 
 
 def construire(N):
     D, S = kit.scene(images=N, vue='cour', lumiere='nuit')
-    D.bg['grade'] = dict(GRADE_BG); D.post['grade'] = dict(GRADE_POST); D.post['vignette'] = 0.6
-    D.post['smoke'] = dict(dens=0.16, pal=SMOKE_PAL, speed=0.7)
+    D.bg['grade'] = dict(GRADE_BG); D.post['grade'] = dict(GRADE_POST); D.post['vignette'] = 0.52
+    D.post['smoke'] = dict(dens=0.14, pal=SMOKE_PAL, speed=0.7)
     cam = D.cam
     TL = D.kit['tl']; TL['blancs'] = []; TL['ralenti'] = []
 
@@ -251,7 +253,7 @@ def construire(N):
         cut('gros', 'A3 GP Darkymobile', MOB.x - (0.40 - 0.5) * W / zA3, MOB.y + 24 - (0.5 - 0.42) * H / zA3, zA3, hc=MOB.y + 26,
             duree=24, pousse=1.06)
         yield 2
-        kit.replique(D, 'darky', 'PAS LE GAMIN !!!', pos='cri')
+        kit.replique(D, 'darky', 'PAS LE GAMIN !!!', pos='cri', dur=44)          # action : durée d'origine
         cam.shake(12, 8)
         D.go(D.tween(MOB, 'rot', -9.0, 10, 'out'))                     # il pique du nez : départ
         yield 12
@@ -526,48 +528,48 @@ def construire(N):
         sfx('puissance/teleportation/magie_resonance_01', 0.45, dur=9.0, fo=3.0)
         # B0 : plan large dans la fumée : l'épave brûle, des feuilles de cahier retombent
         show(SA, DK)
-        cut('large', 'B0 PL fumée', (SA.x + MOB.x) / 2 + 10, cam.cyg(3.2) + 22, 3.2, hc=40, duree=56, pousse=1.04)
+        cut('large', 'B0 PL fumée', (SA.x + MOB.x) / 2 + 10, cam.cyg(3.2) + 22, 3.2, hc=40, duree=62, pousse=1.04)
         de.feuilles(D, 70, DK.x + 20, 90, 30, n=12, souffle=0.6, vent=0.25, chute=0.35, lumiere='nuit', etendue=(140.0, 30.0, 80.0))
         D.fx('debris', 30, 'over', x=DK.x + 30, y=80, n=10, speed=1.2, ang=-90, spread=60, pal='metal', size=0.5, g=0.2)
         sfx('puissance/debris/retombee_debris_02', 0.6, at=DK)
         sfx('puissance/debris/retombee_debris_03', 0.45, at=MOB.x, f=D.f + 20)
         sfx('puissance/feu/brasier_02', 0.32, dur=9.0, fi=0.5, fo=2.0)
         smoke_to(S, 0.24, 50, pal=SMOKE_PAL)
-        handheld(56, 3.0, 7)
-        yield 54
+        handheld(62, 3.0, 7)
+        yield 60
         # B0b : l'épave de la Darkymobile brûle (gros plan, silence, le feu crépite)
         show()
-        cut('gros', 'B0b GP epave brule', MOB.x - 4, 20.0, 11.0, hc=14, duree=26, pousse=1.05)
-        D.fx('sparks', 26, 'over', x=MOB.x, y=14, n=10, speed=0.9, ang=90, spread=40, scheme='fire', g=-0.01)
-        sfx('puissance/feu/brasier_02', 0.35, dur=1.0, fi=0.1, fo=0.4)
-        yield 26
+        cut('gros', 'B0b GP epave brule', MOB.x - 4, 20.0, 11.0, hc=14, duree=42, pousse=1.05)
+        D.fx('sparks', 42, 'over', x=MOB.x, y=14, n=10, speed=0.9, ang=90, spread=40, scheme='fire', g=-0.01)
+        sfx('puissance/feu/brasier_02', 0.35, dur=1.5, fi=0.1, fo=0.5)
+        yield 42
         # B0c : Metallix, impassible, le canon qui fume encore
         show(M)
-        kit.gros_plan(D, M, taille=0.95, duree=26, pousse=1.04, label='B0c GP Metallix impassible')
+        kit.gros_plan(D, M, taille=0.95, duree=42, pousse=1.04, label='B0c GP Metallix impassible')
         D.kit['cadre'] = None
         lrM, lhM = M.sh.lead_point(M.gk, M.faces, M.air)
         for k_ in range(3):
             D.fx('puff', 30, 'over', x=M.x + lrM + 1.5, y=M.y + lhM + 1, kind='smoke_m', scale=0.16, vx=0.05, vy=0.25,
-                 alpha=0.5, delay=k_ * 8, flip=k_ % 2 == 0)
-        S.eyes(M, 0.7, 26, streak=0.2)
-        yield 26
+                 alpha=0.5, delay=k_ * 13, flip=k_ % 2 == 0)
+        S.eyes(M, 0.7, 42, streak=0.2)
+        yield 42
         # B1 : GP Sasaki à plat ventre : il relève la tête
         show(SA, DK)
         SA.face = 1; SA.pose('a_plat_ventre_pivote', 0)
-        gp(SA, 30.0, fxy=(0.72, 0.25), sx=0.40, sy=0.48, label='B1 GP Sasaki au sol', hc=14, duree=52, pousse=1.05)
-        DISS['keys'].extend([(D.f + 52, 0.0)])
-        sfx('voix/sasaki/sasaki_oh_02', 0.55, at=SA, f=D.f + 20)
-        yield 51
+        gp(SA, 30.0, fxy=(0.72, 0.25), sx=0.40, sy=0.48, label='B1 GP Sasaki au sol', hc=14, duree=60, pousse=1.05)
+        DISS['keys'].extend([(D.f + 60, 0.0)])
+        sfx('voix/sasaki/sasaki_oh_02', 0.55, at=SA, f=D.f + 24)
+        yield 59
         DISS['on'] = True           # la dissolution (qui dessine Darky) est émise dès l'image suivante, avant la coupe
         yield 1
         # B2 : GP Darky assis par terre : ses premiers pixels se détachent (bannissement)
         show(SA, DK)
-        gp(DK, 26.0, fxy=(0.40, 0.18), sx=0.58, sy=0.36, label='B2 GP Darky pixels', hc=18, duree=54, pousse=1.05)
+        gp(DK, 26.0, fxy=(0.40, 0.18), sx=0.58, sy=0.36, label='B2 GP Darky pixels', hc=18, duree=64, pousse=1.05)
         D.glitch(2, 0.5)
         sfx('puissance/teleportation/magie_scintille_02', 0.5, at=DK)
         sfx('puissance/electricite/gresillement_01', 0.35, at=DK, dur=1.3, fo=0.4)
-        sfx('voix/combat_hommes/douleur_homme_05', 0.45, at=DK, f=D.f + 10)
-        yield 54
+        sfx('voix/combat_hommes/douleur_homme_05', 0.45, at=DK, f=D.f + 14)
+        yield 64
         # B3 : il rampe jusqu'à lui (trois poussées, poussière sous les mains) ; Darky se défait à droite
         show(SA, DK)
         cut('moyen', 'B3 PM rampe', (SA.x + DK.x) / 2 + 4, cam.cyg(7.0) + 4, 7.0, hc=24, duree=38, pousse=1.02)
@@ -592,93 +594,93 @@ def construire(N):
         yield 6
         # B4 : réaction muette : Luna, à terre au loin, tend la main vers eux
         show(L)
-        gp(L, 22.0, fxy=(0.62, 0.30), sx=0.42, sy=0.42, label='B4 GP Luna tend la main', hc=12, duree=44, pousse=1.04, parle=False)
-        yield 44
+        gp(L, 22.0, fxy=(0.62, 0.30), sx=0.42, sy=0.42, label='B4 GP Luna tend la main', hc=12, duree=60, pousse=1.04, parle=False)
+        yield 60
         # B5 : plan à deux : Sasaki à genoux, la main tendue vers Darky
         show(SA, DK)
         SA.x = DK.x - 30; SA.face = 1; SA.pose('accroupi_main_levee')
-        kit.plan_a_deux(D, SA, DK, duree=60, label='B5 deux')
+        kit.plan_a_deux(D, SA, DK, duree=100, label='B5 deux')
         DISS['keys'].append((D.f, 0.06))
-        yield 12
+        yield 18
         yield kit.replique(D, 'sasaki', 'Darky… pardon… pardon…')
         # B6 : GP Darky
-        gp(DK, 26.0, fxy=(0.40, 0.18), sx=0.60, sy=0.36, label='B6 GP Darky', hc=18, duree=64)
-        yield 8
+        gp(DK, 26.0, fxy=(0.40, 0.18), sx=0.60, sy=0.36, label='B6 GP Darky', hc=18, duree=96)
+        yield 14
         yield kit.replique(D, 'darky', "C'est pas ta faute, gamin.", vol=0.75)
         # B7 : GP Sasaki, tête basse, yeux fermés (réaction muette)
         SA.pose('accroupi_main_levee')
-        gp(SA, 30.0, fxy=(0.5, 0.3), sx=0.40, sy=0.40, label='B7 GP Sasaki ferme les yeux', hc=14, duree=44, parle=False)
+        gp(SA, 30.0, fxy=(0.5, 0.3), sx=0.40, sy=0.40, label='B7 GP Sasaki ferme les yeux', hc=14, duree=60, parle=False)
         SA.play('accroupi_ferme_les_yeux', fps=5, loop='once')
-        sfx('voix/sasaki/sasaki_he_03', 0.35, at=SA, f=D.f + 8)
-        yield 44
+        sfx('voix/sasaki/sasaki_he_03', 0.35, at=SA, f=D.f + 12)
+        yield 60
         # B8 : TGP Darky : un temps… puis, tout doucement
         DISS['keys'].append((D.f, 0.16))
-        gp(DK, 34.0, fxy=(0.40, 0.18), sx=0.60, sy=0.40, label='B8 TGP Darky', hc=18, duree=70, pousse=1.06)
-        yield 22
+        gp(DK, 34.0, fxy=(0.40, 0.18), sx=0.60, sy=0.40, label='B8 TGP Darky', hc=18, duree=110, pousse=1.06)
+        yield 34
         yield kit.replique(D, 'darky', '…Bordel, Sasaki.', vol=0.55)
         # B9 : « Darky est en train d'écrire… » ; il part en pixels ; les points s'arrêtent avec le dernier pixel
         SA.pose('accroupi_main_levee')
-        kit.plan_a_deux(D, SA, DK, z=16.0, yeux=0.26, duree=54, pousse=1.03, label='B9a deux ecrit')
+        kit.plan_a_deux(D, SA, DK, z=16.0, yeux=0.26, duree=64, pousse=1.03, label='B9a deux ecrit')
         f_ecrit = D.f + 4
         DISS['keys'].append((f_ecrit, 0.22))
         mem = S.members(7)
         yield 4
         ecrit = D.ui('s12_ecrit', None, who='Darky', to='Darky')
-        sfx('tech/clavier/clavier_lent_01', 0.22, dur=2.6, fi=0.2, fo=0.6)
-        sfx('ambiance/coeur/battement_coeur_lent_01', 0.45, dur=6.0, fi=0.5, fo=1.0)
-        yield 50
+        sfx('tech/clavier/clavier_lent_01', 0.22, dur=3.0, fi=0.2, fo=0.6)
+        sfx('ambiance/coeur/battement_coeur_lent_01', 0.45, dur=7.5, fi=0.5, fo=1.2)
+        yield 60
         show(SA, DK)
-        gp(SA, 30.0, fxy=(0.64, 0.3), sx=0.40, sy=0.40, label='B9b GP Sasaki', hc=14, duree=30, pousse=1.05)
-        D.fx('motes', 30, 'over', n=26, kind='dust', size=1.4, alpha=0.6, wind=(-1.0, 1.5))
-        yield 30
+        gp(SA, 30.0, fxy=(0.64, 0.3), sx=0.40, sy=0.40, label='B9b GP Sasaki', hc=14, duree=48, pousse=1.05)
+        D.fx('motes', 48, 'over', n=26, kind='dust', size=1.4, alpha=0.6, wind=(-1.0, 1.5))
+        yield 48
         # B9d : TGP : le corps de Darky part en pixels
-        gp(DK, 30.0, fxy=(0.5, 0.5), sx=0.52, sy=0.42, label='B9d TGP Darky se defait', hc=10, duree=30, pousse=1.06, parle=False)
+        gp(DK, 30.0, fxy=(0.5, 0.5), sx=0.52, sy=0.42, label='B9d TGP Darky se defait', hc=10, duree=44, pousse=1.06, parle=False)
         DISS['keys'].append((D.f + 4, 0.34))
-        sfx('puissance/electricite/gresillement_01', 0.3, at=DK, dur=1.0, fo=0.4)
-        yield 30
-        cut('large', 'B9c PL pixels montent', DK.x - 8, 23.0, 5.6, hc=36, duree=62, pousse=1.03)
-        cam.to(62, 'io', cy=36.0)
-        f_stop = D.f + 30
+        sfx('puissance/electricite/gresillement_01', 0.3, at=DK, dur=1.4, fo=0.5)
+        yield 44
+        cut('large', 'B9c PL pixels montent', DK.x - 8, 23.0, 5.6, hc=36, duree=74, pousse=1.03)
+        cam.to(74, 'io', cy=36.0)
+        f_stop = D.f + 34
         DISS['keys'].extend([(D.f + 10, 0.55), (f_stop, 1.0)])
         ecrit['p']['stop'] = f_stop - ecrit['t0']
         sfx('puissance/teleportation/magie_scintille_01', 0.55, at=DK)
-        sfx('puissance/teleportation/magie_scintille_03', 0.45, at=DK, f=D.f + 18)
-        yield 30
+        sfx('puissance/teleportation/magie_scintille_03', 0.45, at=DK, f=D.f + 20)
+        yield 34
         DISS['glitch'] = 0.0
-        yield 32
+        yield 40
         # B10 : « Darky a été banni du serveur. » (compteur 7 -> 6) ; la main de Sasaki dans le vide
         show(SA, DK)
-        kit.plan_a_deux(D, SA, DK, z=16.0, yeux=0.26, duree=56, pousse=1.04, label='B10 banni')
+        kit.plan_a_deux(D, SA, DK, z=16.0, yeux=0.26, duree=68, pousse=1.04, label='B10 banni')
         ecrit['p']['banni'] = D.f - ecrit['t0']
         S.members_set(mem, 6)
         sfx('tech/notifications/ding_instrument_grave_01', 0.6)
-        yield 52
+        yield 64
         ecrit['dur'] = D.f - ecrit['t0']
         DISS['on'] = False; DISS['gone'] = True
         # B10b : la main de Sasaki, levée vers le vide où était Darky ; les derniers pixels montent
         show(SA)
-        gp(SA, 28.0, fxy=(0.62, 0.35), sx=0.34, sy=0.45, label='B10b main dans le vide', hc=14, duree=40, pousse=1.04,
+        gp(SA, 28.0, fxy=(0.62, 0.35), sx=0.34, sy=0.45, label='B10b main dans le vide', hc=14, duree=56, pousse=1.04,
            parle=False)
-        D.fx('motes', 40, 'over', n=18, kind='dust', size=1.2, alpha=0.5, wind=(0.2, 1.2))
-        yield 40
+        D.fx('motes', 56, 'over', n=18, kind='dust', size=1.2, alpha=0.5, wind=(0.2, 1.2))
+        yield 56
         # B10c : Erzo serre les dents (réaction muette)
         show(K)
-        kit.gros_plan(D, K, taille=0.95, duree=34, pousse=1.05, label='B10c GP Erzo')
+        kit.gros_plan(D, K, taille=0.95, duree=48, pousse=1.05, label='B10c GP Erzo')
         D.kit['cadre'] = None
-        handheld(34, 2.0, 12)
-        yield 34
+        handheld(48, 2.0, 12)
+        yield 48
         # B11 : TGP Luna, des larmes (réaction muette ; Luna porte les larmes)
         show(L)
         L.pose('tete_profil_pleure')
-        gp(L, 34.0, fxy=(0.5, 0.45), sx=0.40, sy=0.45, label='B11 TGP Luna pleure', hc=12, duree=46, pousse=1.04, parle=False)
-        yield 46
+        gp(L, 34.0, fxy=(0.5, 0.45), sx=0.40, sy=0.45, label='B11 TGP Luna pleure', hc=12, duree=62, pousse=1.04, parle=False)
+        yield 62
         # B12 : GP Sasaki : « …Darky ? »
         show(SA)
         SA.pose('accroupi_main_levee')
-        gp(SA, 30.0, fxy=(0.64, 0.3), sx=0.40, sy=0.40, label='B12 GP Sasaki', hc=14, duree=50)
-        yield 8
+        gp(SA, 30.0, fxy=(0.64, 0.3), sx=0.40, sy=0.40, label='B12 GP Sasaki', hc=14, duree=96)
+        yield 14
         yield kit.replique(D, 'sasaki', '…Darky ?', voix=vf('voix/sasaki/sasaki_oh_03'), vol=0.7)
-        yield 10
+        yield 4
         # B13 : il hurle : de face, la tête qui tombe puis le cri ; la caméra recule d'un coup jusqu'au plan large
         SA.face = 1; SA.play('baisse_la_tete_puis_crie', fps=8, loop='once')
         gp(SA, 38.0, fxy=(0.5, 0.24), sx=0.5, sy=0.40, label='B13 cri', hc=16, duree=1, douce=False)
@@ -691,19 +693,19 @@ def construire(N):
         show(SA, M, L, K)
         cam.to(56, 'out3', zmul=0.105)
         D.fx('ring', 24, 'over', x=SA.x, y=20, r0=6, r1=80, flat=1.0, color=(220, 230, 255), width=2, alpha=0.35)
-        yield 60
+        yield 66
         # B14 : Metallix rallume son canon : « Suivant. » (vers la scène 13)
         show(M)
         M.pose('vise_au_canon'); M.face = 1
         lrM, lhM = M.sh.lead_point(M.gk, M.faces, M.air)
         bx, by = M.x + lrM + 1.0, M.y + lhM
-        kit.gros_plan(D, M, duree=56, pousse=1.06, label='B14 GP Metallix')
-        D.fx('orb', 56, 'over', x=bx + 1.5, y=by, r=2.4, scheme='red', alpha=1.0, fadein=30)
-        S.eyes(M, 1.0, 56, streak=0.4)
-        sfx('puissance/charge/montee_puissance_01', 0.4, dur=1.6, fo=0.3)
-        yield 8
+        kit.gros_plan(D, M, duree=84, pousse=1.06, label='B14 GP Metallix')
+        D.fx('orb', 84, 'over', x=bx + 1.5, y=by, r=2.4, scheme='red', alpha=1.0, fadein=36)
+        S.eyes(M, 1.0, 84, streak=0.4)
+        sfx('puissance/charge/montee_puissance_01', 0.4, f=D.f + 6, dur=1.8, fo=0.3)
+        yield 16
         yield kit.replique(D, 'metallix', 'Suivant.')
-        yield 22
+        yield 14
         D.mark('fin')
         yield D.N
 

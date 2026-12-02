@@ -34,10 +34,16 @@ from engine import s04_expulses  # noqa: F401  (fx s04_pnj ; ui s04_compteur, s0
 from engine.director import FPS
 from engine.gfx import W, H
 
+# demande de l'utilisateur : « rapide pour les combats, PAS rapide pour les dialogues, rallonge un peu »
+kit.TEMPO_DIALOGUE = 1.3
+kit.PAUSE_DIALOGUE = 15
+
 NOM = 's04'
-N_IMAGES = 1934
+N_IMAGES = 2817
 WORK = os.path.join(ROOT, 'work', 's04')
-MUSIQUE = 'assets/music/libres/03_tension_intrusion/security_breach.mp3'
+MUSIQUE_SRC = 'assets/music/libres/03_tension_intrusion/security_breach.mp3'
+MUSIQUE = 'work/s04/security_breach_boucle.wav'
+BOUCLE = (30.418, 51.177)    # points de boucle calés sur les temps (librosa) : 51,18 s -> 30,42 s
 JINGLE_SRC = 'assets/music/libres/02_soiree_potes/deliciously_sour.mp3'
 JINGLE = 'work/s04/jingle_deforme.wav'
 JINGLE_T0 = 53.0          # la suite exacte du jingle de la sc. 3 (qui s'arrête à 53 s du fichier)
@@ -87,6 +93,31 @@ def jingle_deforme(dur_s, def_s):
     return out
 
 
+def musique_boucle(dur_s=110.0):
+    """« Security Breach » (60,8 s) est plus court que la scène rallongée : le vrai enregistrement est bouclé sur deux temps
+    forts (51,18 s -> 30,42 s, raccords de 60 ms à puissance constante), rien de synthétisé"""
+    out = os.path.join(ROOT, MUSIQUE)
+    cache = os.path.join(ROOT, 'work', 'kit', 'musique', 'security_breach_boucle_48k.wav')
+    if os.path.exists(out) and os.path.exists(cache): return out
+    import librosa, soundfile as sf
+    os.makedirs(WORK, exist_ok=True)
+    y, sr = librosa.load(os.path.join(ROOT, MUSIQUE_SRC), sr=48000, mono=False)
+    y = np.atleast_2d(y).T.astype(np.float32)
+    a, b = (int(round(t * sr)) for t in BOUCLE)
+    xf = int(0.06 * sr)
+    u = np.linspace(0, 1, xf, dtype=np.float32)[:, None]
+    fo, fi = np.cos(u * np.pi / 2), np.sin(u * np.pi / 2)
+    res = y[:b + xf].copy()
+    while len(res) < dur_s * sr:
+        seg = y[a:]
+        res[-xf:] = res[-xf:] * fo + seg[:xf] * fi
+        res = np.concatenate([res, seg[xf:b - a + xf]]) if len(res) + len(y) - a < dur_s * sr else np.concatenate([res, seg[xf:]])
+    sf.write(out, res, sr, subtype='FLOAT')
+    if os.path.exists(cache): os.remove(cache)
+    print(f'  [s04] musique bouclée : {len(res) / sr:.1f} s -> {MUSIQUE}')
+    return out
+
+
 def cartes_tele():
     """la carte de la télé à la fin de la sc. 3 (copiée depuis work/s03 si elle existe) ; sinon le titre BEST-OF"""
     src = os.path.join(ROOT, 'work', 's03', 'tele_evan.png')
@@ -98,6 +129,7 @@ def cartes_tele():
 
 def build():
     carte = cartes_tele()
+    musique_boucle()
     D, S = kit.scene(images=N_IMAGES, vue=di.bg('general', 'soir'), lumiere='crepuscule')
     D.bg['grade'] = dict(GRADE_SOIR)
     A = {k: kit.acteur(D, k, X[k], face=1, pose=POSE_TV[k]) for k in HEROS}
@@ -167,6 +199,7 @@ def build():
         return r
 
     def gp(a, **kw):
+        if st.get('dial') and kw.get('duree'): kw['duree'] = int(kw['duree'] * 1.5)   # plans de dialogue rallongés : la poussée aussi
         kit._annule_triche(D)
         d0 = a.d
         a.d = 0.0
@@ -294,14 +327,14 @@ def build():
         gp(E, duree=40, pousse=1.02)
         yield 8
         alt(False); E.pose('choque')
-        yield kit.replique(D, 'evan', '…Hein ?', dur=34)
+        yield kit.replique(D, 'evan', '…Hein ?', dur=40)
 
         # 4. plan large : la bande regarde la télé, derrière eux la salle se vide (le jingle commence à se déformer)
         st['f_def'] = D.f
         E.face = 1; E.pose(POSE_TV['evan'])
         large(-20.0, 3.4, pieds=0.88, duree=46, label='la salle se vide derrière eux')
         st['noir_cible'] = 0.08
-        kit.replique(D, 'ink', 'Beaucoup.', acteur=I)
+        kit.replique(D, 'ink', 'Beaucoup.', acteur=I, dur=39)
         yield 6
         part('Nina'); notif('Nina', fem=True); membres('1 007'); flick(2, 0.2)
         yield 12
@@ -404,12 +437,14 @@ def build():
         yield 4
         AS.face = -1; AS.pose('regard_baisse')
         gp(AS, duree=34, pousse=1.03, label='Ashura : c\'est un raid')
-        kit.replique(D, 'ashura', "…C'est un raid.", pose='regard_baisse', dur=34)
+        kit.replique(D, 'ashura', "…C'est un raid.", pose='regard_baisse', dur=44)
         flot(2, 0.4); membres('61')
         st['noir_cible'] = 0.2
-        yield 17
+        yield 18
         flot(1, 0.4); membres('40'); flick(2, 0.25)
-        yield 17
+        yield 18
+        flot(1, 0.35)
+        yield 12
 
         # 8. Evan veut repartir : le sprint s'éteint, il vacille, son aura clignote
         E.face = 1; E.pose('neutre_profil')
@@ -442,6 +477,7 @@ def build():
 
         # 9. GP Evan : « Wesh… j'me sens lourd. »
         E.pose('gene_sueur'); E.face = 1
+        st['dial'] = True
         gp(E, duree=60, pousse=1.04)
         yield kit.replique(D, 'evan', "Wesh… j'me sens lourd.", pose='gene_sueur')
         st['aura'] = None
@@ -449,14 +485,14 @@ def build():
             if e['t0'] + e['dur'] > D.f: e['dur'] = max(0, D.f - e['t0'])
 
         # 10. les logs d'audit (Luna)
-        insert("journal d'audit", 64, mode='audit', t_stop=24, key_y=470, zoom=1.0, pousse=0.0012, foc=(1100, 470))
+        insert("journal d'audit", 98, mode='audit', t_stop=24, key_y=470, zoom=1.0, pousse=0.0012, foc=(1100, 470))
         snd('tech/clavier/souris_molette_clic_01', 0.5)
         yield 6
-        yield kit.replique(D, 'luna', 'Metallix… ajouté par… Sasaki.', dur=58)
+        yield kit.replique(D, 'luna', 'Metallix… ajouté par… Sasaki.', dur=75)
         # 11. GP Luna : Administrateur.
         LU.face = -1; LU.pose('surprise_de_face')
         gp(LU, duree=44, pousse=1.03)
-        yield kit.replique(D, 'luna', 'Administrateur.', pose='surprise_de_face', dur=40)
+        yield kit.replique(D, 'luna', 'Administrateur.', pose='surprise_de_face', dur=52)
 
         # 12. tout le monde se tourne vers Sasaki
         for k in HEROS: A[k].visible = True
@@ -464,8 +500,8 @@ def build():
         K.face = 1; K.pose('neutre_3_4_calme'); DK.face = 1; DK.pose('neutre')
         AS.face = -1; AS.pose('neutre'); LU.face = -1; LU.pose('explique_main_tendue'); HA.face = -1; HA.pose('regard_en_coin')
         SK.face = 1; SK.pose('neutre_profil')
-        coupe(kit.plan_groupe, K, DK, SK, AS, LU, HA, marge=0.07, duree=34, label='tout le monde se tourne vers Sasaki')
-        yield 6
+        coupe(kit.plan_groupe, K, DK, SK, AS, LU, HA, marge=0.07, duree=64, label='tout le monde se tourne vers Sasaki')
+        yield 8
         snd('combat/whoosh/whoosh_vetement_02', 0.6)
         for (a, pose) in ((K, 'serieux_3_4'), (DK, 'de_profil'), (AS, 'bras_croises'), (LU, 'bras_croises_regard_noir'),
                           (HA, 'regard_en_coin')):
@@ -473,25 +509,27 @@ def build():
             yield 2
         SK.pose('gene_mains_jointes')
         snd('ambiance/coeur/battement_coeur_unique_01', 0.9)
-        yield 16
+        yield 32
         # 13. GP Sasaki (muet)
         SK.face = -1; SK.pose('honteux_tete_basse')
-        gp(SK, duree=22, pousse=1.04, taille=0.85, tete=0.14)
+        gp(SK, duree=30, pousse=1.04, taille=0.85, tete=0.14)
         snd('ambiance/coeur/battement_coeur_unique_02', 0.8)
         yield 20
+        snd('ambiance/coeur/battement_coeur_unique_01', 0.7)
+        yield 18
         # 14. GP Darky, très bas
         DK.face = 1; DK.pose('de_profil')
         gp(DK, taille=1.3, tete=0.06, duree=40, pousse=1.02)
-        yield kit.replique(D, 'darky', '…Sasaki.', vol=0.6, dur=40)
+        yield kit.replique(D, 'darky', '…Sasaki.', vol=0.6, dur=52)
 
         # 15. les réflexes : /ban Metallix -> ERREUR
-        insert('/ban Metallix', 54, mode='ban', t_type=3, t_send=20, t_err=25, zoom=1.0, pousse=0.0015, foc=(1180, 760),
+        insert('/ban Metallix', 66, mode='ban', t_type=3, t_send=20, t_err=25, zoom=1.0, pousse=0.0015, foc=(1180, 760),
                secousses=[(25, 34)])
         snd('tech/clavier/clavier_rapide_02', 0.6, dur=0.55, fi=0.02, fo=0.08, f=D.f + 3)
         snd('tech/clavier/bouton_interface_05', 0.6, f=D.f + 20)
         snd('tech/bips/acces_refuse_buzzer_03', 0.9, f=D.f + 25)
         snd('tech/bips/erreur_buzz_jeu_01', 0.45, f=D.f + 25)
-        yield 52
+        yield 64
         # 16. Evan : C'EST MON SERVEUR !
         E.face = 1; alt(True, 'crie_en_gesticulant')
         gp(EA, duree=48, pousse=1.0)
@@ -511,27 +549,27 @@ def build():
         # 19. Luna retire ses droits à Sasaki -> PARAMÈTRES : VERROUILLÉS
         LU.face = -1; LU.pose('pointe_du_doigt')
         gp(LU, duree=46, pousse=1.03)
-        yield kit.replique(D, 'luna', 'Je retire ses droits !', pose='pointe_du_doigt', dur=44)
-        insert('paramètres verrouillés', 46, mode='params', t_click=12, t_lock=17, zoom=1.0, pousse=0.0015, foc=(1180, 640),
+        yield kit.replique(D, 'luna', 'Je retire ses droits !', pose='pointe_du_doigt', dur=57)
+        insert('paramètres verrouillés', 56, mode='params', t_click=12, t_lock=17, zoom=1.0, pousse=0.0015, foc=(1180, 640),
                secousses=[(17, 30)])
         snd('tech/clavier/souris_clic_01', 0.8, f=D.f + 12)
         snd('ambiance/portes/porte_verrou_01', 0.9, f=D.f + 17)
         snd('tech/bips/acces_refuse_buzzer_01', 0.8, f=D.f + 17)
         flick(2, 0.2, son=False)
-        yield 44
+        yield 54
         # 20. Ink : anti-raid -> Metallix : non. / Invitations : désactivées
         I.pose('de_dos')
         gp(I, duree=36, pousse=1.04, taille=0.82, tete=0.14)
-        yield kit.replique(D, 'ink', 'Anti-raid.', dur=34)
-        insert('anti-raid : Metallix : non.', 50, mode='antiraid', t_click=9, t_non=14, t_inv=25, zoom=1.0, pousse=0.0015,
+        yield kit.replique(D, 'ink', 'Anti-raid.', dur=44)
+        insert('anti-raid : Metallix : non.', 84, mode='antiraid', t_click=9, t_non=14, t_inv=25, zoom=1.0, pousse=0.0015,
                foc=(1100, 560), secousses=[(14, 16), (25, 22)])
         snd('tech/clavier/souris_clic_02', 0.8, f=D.f + 9)
         snd('tech/clavier/interrupteur_micro_01', 0.7, f=D.f + 10)
         snd('tech/notifications/ding_instrument_grave_01', 0.8, f=D.f + 14)
         snd('ambiance/portes/porte_claquement_02', 0.8, f=D.f + 25)
-        kit.replique(D, 'erzo', "Il t'a dit NON, là ?!", delay=15, dur=40)        # (voix off sur l'insert : la vanne nerveuse)
+        r = kit.replique(D, 'erzo', "Il t'a dit NON, là ?!", delay=15, dur=52)        # (voix off sur l'insert : la vanne nerveuse)
         st['noir_cible'] = 0.26
-        yield 50
+        yield r
 
         # 21. Ink se retourne à moitié
         I.pose('de_dos')
@@ -548,13 +586,13 @@ def build():
         SK.face = -1; SK.pose('hesite_main_a_la_bouche')
         gp(SK, duree=76, pousse=1.03)
         r = kit.replique(D, 'ink', "Elle tient par l'autorisation de Sasaki.", acteur=I)
-        yield 40
+        yield 52
         SK.pose('honteux_tete_basse')
-        yield r - 40
+        yield r - 52
         # 23. Sasaki : Je la retire ! ... Je peux pas !
         SK.pose('motive_poing_leve')
         gp(SK, duree=40, pousse=1.02, tete=0.14)
-        yield kit.replique(D, 'sasaki', 'Je la retire !', pose='motive_poing_leve', dur=38)
+        yield kit.replique(D, 'sasaki', 'Je la retire !', pose='motive_poing_leve', dur=49)
         gp(SK, duree=86, pousse=1.04, taille=0.9, tete=0.16)       # large : il trébuche, l'anim descend
         D.cam.shake(10, 5)
         snd('tech/bips/acces_refuse_buzzer_04', 0.6)
@@ -563,11 +601,11 @@ def build():
         # 24. plan à deux Ink / Evan : la seule sortie
         E.x = EVAN_ARRET; E.face = -1; E.pose('gene_sueur'); E.visible = True; EA.visible = False
         I.raw('r1_10'); I.face = 1
-        coupe(kit.plan_a_deux, E, I, remplir=0.66, duree=56)
+        coupe(kit.plan_a_deux, E, I, remplir=0.66, duree=90)
         yield kit.replique(D, 'ink', "Alors y a qu'un endroit.", acteur=I)
         # 25. Ink montre la fenêtre (dehors, la tour) : il pivote, bras tendu vers la fenêtre de gauche
         I.raw('r1_10'); I.face = 1
-        large(-383.0, 6.0, pieds=0.86, duree=70, pousse=1.04, label='Ink montre la fenêtre : la tour')
+        large(-383.0, 6.0, pieds=0.86, duree=110, pousse=1.04, label='Ink montre la fenêtre : la tour')
         snd('ambiance/vent/vent_sifflement_interieur_01', 0.3, dur=2.2, fi=0.3, fo=0.6)
         yield 3
         snd('combat/whoosh/whoosh_tissu_01', 0.45, at=I)
@@ -578,16 +616,16 @@ def build():
         SK.face = -1; SK.pose('gene_mains_jointes')
         gp(SK, duree=78, pousse=1.03)
         r = kit.replique(D, 'ink', 'Celui qui a autorisé peut toujours retirer.', acteur=I)
-        yield 36
+        yield 47
         SK.pose('idee_index_leve')
-        yield r - 36
+        yield r - 47
         # 27. GP Ink : À la main.
         I.raw('r1_10')
         gp(I, duree=40, pousse=1.02)
-        yield kit.replique(D, 'ink', 'À la main.', dur=36)
+        yield kit.replique(D, 'ink', 'À la main.', dur=47)
         # 28. plan à deux : sauf supprimer le serveur
         E.face = -1; E.pose('neutre_profil')
-        coupe(kit.plan_a_deux, E, I, remplir=0.72, duree=50, pousse=1.04)
+        coupe(kit.plan_a_deux, E, I, remplir=0.72, duree=80, pousse=1.04)
         yield kit.replique(D, 'ink', 'Il peut tout faire.', acteur=I)
         gp(I, duree=50, pousse=1.03)
         yield kit.replique(D, 'ink', 'Sauf supprimer le serveur.')
@@ -616,7 +654,7 @@ def build():
         D.glitch(2, 0.9)
         st['noir_cible'] = 0.36
         flick(3, 0.25, son=False)
-        yield 24
+        yield 30
 
         # 31. GP Darky : ON PEUT PAS REGARDER UN BEST OF TRANQUILLE !!!
         vue('general'); place_tv()
@@ -634,21 +672,21 @@ def build():
         I.x, I.d, I.face = X['ink'], 0.0, 1; I.pose(POSE_TV['ink'])
         coupe(kit.plan_groupe, E, I, K, DK, SK, AS, LU, HA, marge=0.05, pieds=0.62, duree=60, pousse=1.03,
               label="Metallix est en train d'écrire")
-        ecrit = D.ui('s04_ecrit', N_IMAGES, msg=44)
+        ecrit = D.ui('s04_ecrit', N_IMAGES, msg=60)
         snd('ambiance/coeur/battement_coeur_lent_01', 0.7, dur=1.6, fo=0.4)
-        for i, dt in enumerate((0, 9, 16, 22, 27, 31, 34, 37)):          # les notifications de plus en plus vite... puis rien
+        for i, dt in enumerate((0, 12, 21, 29, 35, 40, 44, 48)):          # les notifications de plus en plus vite... puis rien
             snd('tech/notifications/clic_instrument_0%d' % (1 + i % 2), 0.3, f=D.f + dt)
         yield 8
         SK.pose('recule_effraye')
         yield 6
         LU.pose('surprise_de_face'); HA.pose('regard_en_coin'); HA.face = -1
-        yield 30
+        yield 46
         # « Bienvenue. » : insert plein écran, le message claque
-        kit._coupe(D, 'insert', '« Bienvenue. »', D.cam.cx, D.cam.cy, D.cam.z, 30.0, 26, False, 1.0)
+        kit._coupe(D, 'insert', '« Bienvenue. »', D.cam.cx, D.cam.cy, D.cam.z, 30.0, 32, False, 1.0)
         snd('tech/notifications/ding_instrument_grave_01', 1.0)
         snd('tech/glitch/champ_electromagnetique_03', 0.5, dur=0.6, fo=0.2)
         D.glitch(2, 0.7)
-        yield 26
+        yield 32
         # clac : les lumières s'éteignent (coupe sur le clac : la bande dans le noir, la lune et la lueur rouge de la télé,
         # le même éclairage que le début de la sc. 5)
         ecrit['dur'] = D.f - ecrit['t0']
@@ -695,6 +733,24 @@ def _build_et_mesure():
     return D
 
 
+def credit_musique():
+    """la musique est jouée depuis la boucle de travail (work/s04) : remet le crédit complet du catalogue (Soundimage)"""
+    p = os.path.join(ROOT, 'out', 'film', NOM + '_credits.txt')
+    if not os.path.exists(p): return
+    L = open(p, encoding='utf-8').read().split('\n')
+    c = kit._credit_musique(MUSIQUE_SRC)
+    if not c or 'MUSIQUE' not in L: return
+    i = L.index('MUSIQUE'); j = i + 1
+    while j < len(L) and L[j].strip(): j += 1
+    blk = ['MUSIQUE', f"  « {c['titre']} » — {c['auteur']} ({c.get('site', '')})", f"    Licence : {c['licence']} — {c.get('licence_url', '')}",
+           f"    Page : {c.get('url', '')}", f"    Crédit : {c.get('credit', '')}",
+           '    ATTENTION : licence Soundimage = crédit obligatoire DANS la vidéo (carton de fin).',
+           f'    Fichier : {MUSIQUE_SRC} — le vrai enregistrement bouclé sur deux temps forts ({BOUCLE[1]:.2f} s -> {BOUCLE[0]:.2f} s,',
+           f'    raccords de 60 ms ; rien de synthétisé : {MUSIQUE}) ; entre sur la projection de Max, coupée net sur la télé rouge',
+           '    (extrait, volume automatisé, baissé sous les petites voix, passe-haut 35 Hz).']
+    open(p, 'w', encoding='utf-8').write('\n'.join(L[:i] + blk + L[j:]))
+
+
 def credit_jingle():
     p = os.path.join(ROOT, 'out', 'film', NOM + '_credits.txt')
     if not os.path.exists(p): return
@@ -712,3 +768,4 @@ def credit_jingle():
 if __name__ == '__main__':
     kit.run(_build_et_mesure, NOM, fondu=(0, 0), titre='scène 4 — Expulsés')
     credit_jingle()
+    credit_musique()

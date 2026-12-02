@@ -123,9 +123,10 @@ _CAD = {}
 
 
 def fx_cadran(dst, cam, age, dur, seed, p):
-    """p: f0 (image absolue de départ), depart (secondes affichées à l'image 0), dof (sigma de base du plan)"""
+    """p: f0 (image absolue de départ), depart (secondes affichées à l'image 0), dof (sigma de base du plan),
+    pas (secondes décomptées par image ; 1/30 = temps réel)"""
     from . import decor_ecole as de, decor_tour as dt
-    sec = max(0, math.ceil(p.get('depart', 540) - (p.get('f0', 0) + age) / 30.0 - 1e-6))
+    sec = max(0, math.ceil(p.get('depart', 540) - (p.get('f0', 0) + age) * p.get('pas', 1 / 30.0) - 1e-6))
     cd = de._cam_dict(cam)
     if abs(cd.get('roll', 0.0)) > 0.01: return
     T = de.TOUR

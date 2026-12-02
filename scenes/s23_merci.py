@@ -295,7 +295,7 @@ def build():
         yield n - 40
         # 3e. Erzo, très loin : « NOOON !!! » (la caméra recule d'un coup dans le vide) ; noir
         kit._coupe(D, 'large', 'corbeille, le cri', 130.0, 70.0, 5.0, 34.0, 18, False, 1.0)
-        D.cam.to(18, 'out', z=2.4, cy=(0.80 - 0.5) * H / 2.4, cx=120.0)
+        D.cam.to(18, 'out', z=3.0, cy=(0.84 - 0.5) * H / 3.0, cx=120.0)      # pas plus loin : le haut du décor s'arrête là
         kit.sfx(D, SONS['souffle'], 0.4)
         nn = kit.replique(D, 'erzo', 'NOOON !!!', pos='cri', vol=0.8, voile=False)
         yield 30

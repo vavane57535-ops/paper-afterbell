@@ -1,4 +1,4 @@
-"""SCÈNE 8 « #bienvenue » (10:15 -> 11:15 dans la structure ; fiche story/structure.md §4 sc. 8 ; cible 60 s, ici plus nerveux)
+"""SCÈNE 8 « #bienvenue » (10:15 -> 11:15 dans la structure ; fiche story/structure.md §4 sc. 8 ; cible 60 s ; dialogues posés : TEMPO 1,3 + respiration, sauf l engueulade)
 Le tout premier salon, archivé : une classe poussiéreuse, une lampe chaude, la poussière dans le rayon. Drame entre potes.
 
   python3 -I scenes/s08_salon_bienvenue.py            construit, mixe, rend out/film/s08.mp4 (+ _timeline.json, _credits.txt, _planche.jpg)
@@ -32,6 +32,9 @@ sys.path.insert(0, ROOT)
 import numpy as np
 from engine import backdrop  # noqa: F401  (en premier : les décors intérieurs s'enregistrent après celui de la cour)
 from engine import kit, decor_interieurs as di
+# consigne de l'utilisateur : « rapide pour les combats, PAS rapide pour les dialogues » (l'engueulade garde ses répliques
+# qui se coupent : rv() ci-dessous retire la respiration ; la suite — Luna, Ashura, Hanane — respire)
+kit.TEMPO_DIALOGUE = 1.3 ; kit.PAUSE_DIALOGUE = 15
 from engine import s08_bienvenue  # noqa: F401  (fx 's08_halo', 's08_platre')
 from engine.director import FPS
 from engine.camera import Cam
@@ -129,6 +132,10 @@ def _build(N, f_piano=None):
 
     # ------------------------------------------------------------------ outils
     now = lambda gen, cat='act': kit.maintenant(D, gen, cat)
+
+    def rv(*a, **k):
+        """réplique de l'ENGUEULADE : lue au tempo posé, mais sans la respiration d'après (les répliques se coupent)"""
+        return kit.replique(D, *a, **k) - int(kit.PAUSE_DIALOGUE)
 
     def sfx(name, vol=1.0, **kw):
         return kit.sfx(D, name, vol, **kw)
@@ -367,12 +374,12 @@ def _build(N, f_piano=None):
         gp(HN, duree=60, label='GP Hanane')
         yield 2
         n_h = kit.replique(D, 'hanane', 'Il lit pas les salons archivés. Pas tout de suite.')
-        yield 44
+        yield 58
         ea = ev(True); ea.pose('colere_poing')
-        gp(ea, duree=50, pousse=1.06, label='GP Evan poing serré')
+        gp(ea, duree=n_h - 60, pousse=1.06, label='GP Evan poing serré')
         sfx('ambiance/coeur/battement_coeur_unique_01', 0.5)
-        tremble(ea, n_h - 48, 0.35)
-        yield n_h - 44 - 4
+        tremble(ea, n_h - 62, 0.35)
+        yield n_h - 58 - 4
 
         # ---------------------------------------------------------- 3. il fonce au mur du fond et le frappe
         e = ev(False)
@@ -455,13 +462,13 @@ def _build(N, f_piano=None):
         sfx('combat/chutes/glissade_legere_02', 0.5, at=e)
         coupe(kit.champ, e, SK, duree=40, label='champ Evan / Sasaki')
         yield 1
-        yield kit.replique(D, 'evan', "T'as cliqué.", acteur=e)
+        yield rv('evan', "T'as cliqué.", acteur=e)
         # contrechamp : Sasaki se recroqueville ; la réplique d'Evan repart sur lui
         coupe(kit.contrechamp, SK, e, duree=40, label='contrechamp Sasaki')
         SK.play('se_recroqueville', fps=12, loop='once')
         sfx('voix/sasaki/sasaki_ah_01', 0.5, at=SK)
         yield 5
-        n_l = kit.replique(D, 'evan', 'Ink est banni à cause de ton lien de merde !', acteur=e)
+        n_l = rv('evan', 'Ink est banni à cause de ton lien de merde !', acteur=e)
         yield 3
         SK.pose('se_recroqueville', 3)
         yield 22
@@ -472,7 +479,7 @@ def _build(N, f_piano=None):
         # il avance, Sasaki recule
         e = ev(False); e.pose('pointe_du_doigt_dynamique')
         coupe(kit.plan_a_deux, e, SK, duree=70, remplir=0.62, label='plan à deux : il avance')
-        n_l = kit.replique(D, 'evan', "T'appuies sur TOUT ! Tout le temps !", acteur=e)
+        n_l = rv('evan', "T'appuies sur TOUT ! Tout le temps !", acteur=e)
         now((lambda: (yield from D.move(e, dx=14.0, dur=7, e='out')))())
         SK.pose('recule_effraye')
         now((lambda: (yield from D.move(SK, dx=12.0, dur=8, e='out')))())
@@ -484,11 +491,11 @@ def _build(N, f_piano=None):
         yield n_l - 40
         SK.pose('gene_mains_jointes')
         gp(SK, duree=40, label='GP Sasaki')
-        yield kit.replique(D, 'sasaki', "J'voulais juste offrir le ni—", dur=33)
+        yield rv('sasaki', "J'voulais juste offrir le ni—", dur=33)
         # il le coupe
         ea = ev(True)
         tgp(ea, duree=40, label='TGP Evan : NITRO')
-        n_l = kit.replique(D, 'evan', "J'EN AI RIEN À FOUTRE DE TON NITRO !", acteur=ea, pos='cri', geste='gesticule_en_criant', fps=10,
+        n_l = rv('evan', "J'EN AI RIEN À FOUTRE DE TON NITRO !", acteur=ea, pos='cri', geste='gesticule_en_criant', fps=10,
                            apres='colere_poing')
         cam.shake(14, 8)
         lampe_vacille((0.3, 0.0, 0.18, 0.0))
@@ -536,13 +543,13 @@ def _build(N, f_piano=None):
         DK.pose('main_tendue')
         tgp(DK, label='TGP Darky : Ho')
         yield 1
-        yield kit.replique(D, 'darky', 'Ho.', dur=36)
+        yield rv('darky', 'Ho.', dur=36)
         ea = ev(True); ea.pose('colere_poing')
         tgp(ea, label='TGP Evan : Bouge')
-        yield kit.replique(D, 'evan', 'Bouge.', acteur=ea, dur=34)
+        yield rv('evan', 'Bouge.', acteur=ea, dur=34)
         DK.pose('crie_de_rage')
         tgp(DK, label='TGP Darky : MOI')
-        n_l = kit.replique(D, 'darky', "MOI j'ai le droit de lui crier dessus.")
+        n_l = rv('darky', "MOI j'ai le droit de lui crier dessus.")
         cam.shake(10, 6)
         yield 36
         DK.pose('poings_leves_dents_serrees')
@@ -552,56 +559,58 @@ def _build(N, f_piano=None):
         yield n_l - 36
         DK.pose('pointe_du_doigt')
         tgp(DK, label='TGP Darky : Toi non')
-        yield kit.replique(D, 'darky', 'Toi non.', dur=40)
+        yield rv('darky', 'Toi non.', dur=40)
         ea.pose('crie_en_gesticulant')
         tgp(ea, label='TGP Evan : Ink')
-        n_l = kit.replique(D, 'evan', 'Il a fait bannir Ink, Darky !', acteur=ea, pos='cri')
+        n_l = rv('evan', 'Il a fait bannir Ink, Darky !', acteur=ea, pos='cri')
         cam.shake(10, 6)
         yield n_l
         DK.pose('poings_leves_dents_serrees')
         tgp(DK, label='TGP Darky : tu crois que')
-        yield kit.replique(D, 'darky', 'Et tu crois que ça me fait rien ?!')
+        yield rv('darky', 'Et tu crois que ça me fait rien ?!')
         # le silence : nez à nez, le cœur
         ea.pose('colere_poing'); DK.pose('neutre')
-        coupe(kit.plan_a_deux, ea, DK, duree=30, remplir=0.62, yeux=0.32, pousse=1.04, label='silence nez à nez')
+        coupe(kit.plan_a_deux, ea, DK, duree=40, remplir=0.62, yeux=0.32, pousse=1.04, label='silence nez à nez')
         sfx('ambiance/coeur/battement_coeur_unique_02', 0.7)
-        tremble(ea, 22, 0.4)
-        yield 22
+        sfx('ambiance/coeur/battement_coeur_unique_01', 0.5, f=D.f + 20)
+        tremble(ea, 36, 0.4)
+        yield 38
         # le rire tendu : Darky craque le premier
-        tgp(DK, taille=1.2, tete=0.07, duree=80, label='GP Darky : rire tendu')
-        yield kit.replique(D, 'darky', "Heh… Ink se foutrait de nos gueules, là.", geste='rire', fps=8, apres='bras_ballants')
+        tgp(DK, taille=1.2, tete=0.07, duree=120, label='GP Darky : rire tendu')
+        yield rv('darky', "Heh… Ink se foutrait de nos gueules, là.", geste='rire', fps=8, apres='bras_ballants')
 
         # ---------------------------------------------------------- 6. Luna, Ashura
         LU.d = 0.0; LU.pose('explique_main_tendue')
-        coupe(kit.champ, LU, ea, duree=45, label='champ Luna / Evan')
+        coupe(kit.champ, LU, ea, duree=70, label='champ Luna / Evan')
+        yield int(kit.PAUSE_DIALOGUE)                    # la respiration après le rire : Luna regarde Evan, puis parle
         n_l = kit.replique(D, 'luna', 'Il voulait nous offrir un cadeau, Evan.')
-        yield 42
+        yield 56
         SK.pose('honteux_tete_basse')
-        gp(SK, duree=40, label='GP Sasaki honteux')
-        yield n_l - 42
+        gp(SK, duree=n_l - 54, label='GP Sasaki honteux')
+        yield n_l - 56
         AS.pose('bras_croises'); AS.face = 1
         AS.x, AS.d = ea.x - 36.0, 4.0                       # à côté d'Evan (placé à une coupe : il ne marche jamais)
         LU.x = min(LU.x, AS.x - 32.0)
-        gp(AS, duree=50, label='GP Ashura')
+        gp(AS, duree=100, label='GP Ashura')
         yield kit.replique(D, 'ashura', 'On se bouffe entre nous.')
         for a in (K, HN): a.face = 1
         ea.face = -1 if ea.x > AS.x else 1
-        coupe(kit.plan_groupe, LU, AS, ea, DK, SK, duree=70, marge=0.06, label='groupe : ce qu il veut')
+        coupe(kit.plan_groupe, LU, AS, ea, DK, SK, duree=110, marge=0.06, label='groupe : ce qu il veut')
         yield kit.replique(D, 'ashura', "C'est exactement ce qu'il veut.")
 
         # ---------------------------------------------------------- 7. Evan desserre le poing et s'éloigne (le piano)
         st['f_piano'] = D.f
         ea = ev(True); ea.face = 1; ea.pose('colere_poing')
-        gp(ea, duree=40, pousse=1.04, label='GP Evan : le poing se desserre')
-        yield 10
-        e = ev(False); e.face = 1; e.pose('regarde_en_bas')
+        gp(ea, duree=48, pousse=1.04, label='GP Evan : le poing se desserre')
         yield 16
+        e = ev(False); e.face = 1; e.pose('regarde_en_bas')
+        yield 24
         SK.pose('honteux_tete_basse'); SK.face = -1
-        gp(SK, duree=30, label='GP Sasaki : Evan le regarde')
-        yield 20
+        gp(SK, duree=40, label='GP Sasaki : Evan le regarde')
+        yield 30
         e.face = -1; e.pose('neutre_profil')
-        gp(e, duree=20, pousse=1.02, label='GP Evan se détourne')
-        yield 8
+        gp(e, duree=24, pousse=1.02, label='GP Evan se détourne')
+        yield 14
         for a in (HN, K, LU, AS, DK): a.face = -1
         SK.face = -1
         coupe(kit.plan_large, -110.0, z=4.6, pieds=0.84, duree=60, pousse=1.02, label='PL Evan s éloigne')
@@ -615,29 +624,32 @@ def _build(N, f_piano=None):
         yield 4
         # au fond, près des fenêtres : Hanane passe la main sur un pupitre
         HN.x = -258.0; HN.pose('profil_gauche_bras_le_long'); HN.face = -1
-        coupe(kit.plan_a_deux, ea, HN, duree=80, remplir=0.6, yeux=0.33, label='plan à deux : le pupitre')
-        av = di.premier_plan(D, 80, 'bienvenue', 'lampe', objets=[('pupitre', HN.x - 16.0, 6.0)], layer='under')
+        t_b = 'Les bannis attendent dans la corbeille.'
+        n_b = 10 + kit.duree_lecture(t_b)                # le plan dure la réplique (la respiration est sur Evan)
+        coupe(kit.plan_a_deux, ea, HN, duree=n_b, remplir=0.6, yeux=0.33, label='plan à deux : le pupitre')
+        av = di.premier_plan(D, n_b, 'bienvenue', 'lampe', objets=[('pupitre', HN.x - 16.0, 6.0)], layer='under')
         D.fx('puff', 26, 'over', x=HN.x - 8, y=19.0, kind='dust_m', scale=0.7, vx=-0.35, vy=0.15, alpha=0.8)
         sfx('ambiance/papier/papier_froisse_01', 0.25, at=HN)
         sfx('puissance/vent/souffle_bref_02', 0.3, at=HN)
         yield 10
-        yield kit.replique(D, 'hanane', 'Les bannis attendent dans la corbeille.')
-        gp(ea, duree=50, label='GP Evan relève la tête')
-        n_l = kit.replique(D, 'hanane', "Tant qu'il reste un serveur.")
+        yield rv('hanane', t_b)
+        gp(ea, duree=100, label='GP Evan relève la tête')
+        yield int(kit.PAUSE_DIALOGUE)                    # un regard muet avant la suite
+        n_l = rv('hanane', "Tant qu'il reste un serveur.")  # (la respiration d'après : le plan large « un temps »)
         yield 22
         e = ev(False); e.face = -1; e.pose('neutre_profil')
         yield n_l - 22
         # un temps : la salle, la lampe, la poussière
-        coupe(kit.plan_large, -150.0, z=4.4, pieds=0.84, duree=40, pousse=1.03, label='PL un temps')
-        yield 32
+        coupe(kit.plan_large, -150.0, z=4.4, pieds=0.84, duree=50, pousse=1.03, label='PL un temps')
+        yield 42
         HN.pose('leve_la_tete')
-        gp(HN, duree=40, label='GP Hanane lève la tête')
+        gp(HN, duree=50, label='GP Hanane lève la tête')
         n_l = kit.replique(D, 'hanane', "C'est ici que tout a commencé.")
-        yield 26
+        yield 40
         # le vieux « bienvenue » du tableau (la sc. 9 part de ce tableau)
         B = di.BV_TABLEAU
-        cadre_prof('le vieux tableau', -40.0, 108.0, B['d'], 6.4, sx=0.5, duree=n_l - 26 + 46, dof=None, pousse=1.12, hc=60.0)
-        yield n_l - 26 + 46
+        cadre_prof('le vieux tableau', -40.0, 108.0, B['d'], 6.4, sx=0.5, duree=n_l - 40 + 46, dof=None, pousse=1.12, hc=60.0)
+        yield n_l - 40 + 46
         st['fin'] = D.f
         yield max(1, D.N - D.f)
 
@@ -647,7 +659,7 @@ def _build(N, f_piano=None):
 
 
 def build():
-    D = _build(2400)
+    D = _build(3000)
     n, fp = D.kit['s08']['fin'], D.kit['s08']['f_piano']
     print(f'  [s08] fin à l image {n} ({n / FPS:.2f} s) ; piano à {fp}')
     D = _build(n, fp)
