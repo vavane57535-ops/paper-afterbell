@@ -1,4 +1,5 @@
-"""SCÈNE 18 « La tour et la corbeille » (story/structure.md §4, 22:25 -> 24:28, 123 s) — compte à rebours 05:35 -> 03:32.
+"""SCÈNE 18 « La tour et la corbeille » (story/structure.md §4, 22:25 -> 24:28, fiche 123 s ; rendue en ~136 s : dialogues posés,
+kit.TEMPO_DIALOGUE = 1.3 / PAUSE_DIALOGUE = 15, les combats restent serrés) — compte à rebours 05:35 -> 03:32.
 
   python3 -I scenes/s18_la_tour.py            construit, mixe, rend out/film/s18.mp4 (+ _timeline.json, _credits.txt, _planche.jpg)
   python3 -I scenes/s18_la_tour.py build      construction + timeline + crédits (+ mesures de rythme)
@@ -25,8 +26,9 @@ Déroulé (fiche §4 sc. 18), en montage alterné :
                             « …Y a marqué appuyer ici. » ; silence total ; le doigt descend (l'appui est la 1re image de la
                             scène 19, même position : main au bord gauche du bouton, x -134, pieds ~1790).
 
-Musique : « Dream Raid » (Matthew Pablo, CC-BY 3.0) REPRIS À 112,47 s (la fin de la scène 17) et joué d'un seul tenant jusqu'à
-sa fin (235,5 s = 123 s plus loin : la scène dure exactement le reste du morceau) ; son sommet (217,89 s) tombe sur le tir qui
+Musique : « Dream Raid » (Matthew Pablo, CC-BY 3.0) repris UNE MESURE avant la fin de la scène 17 (110,77 s : la mesure est
+rejouée au raccord) et joué jusqu'à sa fin, avec 6 mesures du passage calme rejouées dans la corbeille (voir SH, TM, FA) : les
+temps forts restent calés (les images citées ci-dessous sont celles de l'ancien montage de 123 s, SH les convertit) ; son sommet (217,89 s) tombe sur le tir qui
 touche Sasaki ; il s'éteint tout seul sur le doigt (silence total). Dans la corbeille, « Perpetual Tension » (Zander
 Noriega, CC-BY 3.0) très bas par-dessus, et « Dream Raid » baissé. Montage écrit dans work/s18/ (crédité).
 Compte à rebours : 335 s (05:35) à l'image 0, calculé à partir du numéro d'image.
@@ -43,16 +45,45 @@ from engine.director import FPS, ease
 from engine.camera import Cam
 from engine.gfx import W, H
 
+kit.TEMPO_DIALOGUE = 1.3                      # consigne : rapide pour les combats, PAS pour les dialogues (répliques plus longues
+kit.PAUSE_DIALOGUE = 15                       # à l'écran + 0,5 s de respiration après chaque réplique)
+
 NOM = 's18'
 WORK = os.path.join(ROOT, 'work', 's18')
 os.makedirs(WORK, exist_ok=True)
 MUSIC = 'assets/music/libres/05_bataille_epique/dream_raid_full.mp3'
 MUS2 = 'assets/music/libres/03_tension_intrusion/perpetual_tension.mp3'
-MO = 112.47                                   # « Dream Raid » : la scène 17 s'arrête là, on reprend au même endroit
+MO17 = 112.47                                 # « Dream Raid » : la scène 17 s'arrête là
 BEATS = np.load(os.path.join(ROOT, 'work', 's17', 'dream_beats.npy'))   # temps des battements du morceau (lecture seule)
 _BI = np.arange(len(BEATS), dtype=float)
+# Dialogues plus posés (consigne) : la scène gagne du temps à trois endroits, sans casser les calages sur le morceau
+#  1. au raccord avec la scène 17 : on reprend UNE MESURE (4 temps) plus tôt -> les deux répliques d'ouverture respirent ;
+#  2. dans la corbeille (Dream Raid à -7 dB sous Perpetual Tension) : 24 temps (6 mesures) du passage calme rejoués
+#     (reprise sur un temps, fondu de 60 ms) -> les répliques d'Ink et de Darky prennent leur temps ;
+#  3. à la fin : 1 s de plus avant le doigt (la musique est éteinte).
+_k17 = int(np.argmin(np.abs(BEATS - MO17)))
+MO = MO17 - float(BEATS[_k17] - BEATS[_k17 - 4])     # ~110,77 s
+K0 = int(round((MO17 - MO) * FPS))                   # ~51 images
+_js = int(np.argmin(np.abs(BEATS - 169.3)))
+T_S = float(BEATS[_js])                              # temps du morceau où l'on rejoue les 24 temps précédents
+L_S = float(BEATS[_js] - BEATS[_js - 24])            # ~10,0 s
+K_S = L_S * FPS
+KB = int(round(K_S))                                 # ~301 images
+KF = 30
+F_SPLICE = int(round((T_S - MO) * FPS))              # image de la reprise (dans la 1re réplique d'Ink)
 COMPTE0 = 335                                 # 05:35 au début de la scène
-N = 3690                                      # 123 s : 22:25 -> 24:28 (03:32 à la dernière image)
+N = 3690 + K0 + KB + KF                       # ~136 s (fiche : 123 s ; +11 % : dialogues posés) ; 03:32 à la dernière image
+FPS_COMPTE = 30.0 * (N - 1) / 3689.0          # le compte à rebours va de 05:35 à 03:32 sur la scène (raccord avec la 19)
+
+
+def SH(f):
+    """image de l'ancien montage (123 s) -> image du nouveau"""
+    return f + K0 + (KB if f >= 1700 else 0) + (KF if f >= 3600 else 0)
+
+
+def TM(f):
+    """image de la scène -> temps du morceau"""
+    return MO + f / FPS - (L_S if f >= F_SPLICE else 0.0)
 
 
 def B_T(b):
@@ -65,23 +96,23 @@ def B_OF(t):
 
 def F(b):
     """indice de temps du morceau -> image de la scène"""
-    return int(round((B_T(b) - MO) * FPS))
+    return FA(B_T(b))
 
 
 def FA(t):
-    return int(round((t - MO) * FPS))
+    return int(round((t - MO) * FPS + (K_S if t > T_S else 0.0)))
 
 
-ACC = [round(B_OF(MO + 6.7565 * k)) for k in range(6)]      # accents de phrase (temps du morceau) : images 0, 203, 405, 608, 811, 1014
+ACC = [round(B_OF(MO17 + 6.7565 * k)) for k in range(6)]      # accents de phrase (temps du morceau) : images 0, 203, 405, 608, 811, 1014
 F_ACC = [F(b) for b in ACC]
 F_DROP = FA(146.62)                           # le morceau retombe (fin de la grande partie)
 F_HIT = FA(217.89)                            # le sommet du morceau : le tir qui touche Sasaki
-F_A2 = 1068                                   # fin de la coda de l'escalier -> le puits
-F_B = 1420                                    # la corbeille
-F_C = 2400                                    # le puits : les intégrations
-F_E = 3268                                    # la corbeille (2)
-F_F = 3398                                    # le puits (fin)
-F_DOIGT = 3600                                # l'insert du doigt (silence total)
+F_A2 = SH(1068)                                   # fin de la coda de l'escalier -> le puits
+F_B = SH(1420)                                    # la corbeille
+F_C = SH(2400)                                    # le puits : les intégrations
+F_E = SH(3268)                                    # la corbeille (2)
+F_F = SH(3398)                                    # le puits (fin)
+F_DOIGT = SH(3600)                                # l'insert du doigt (silence total)
 
 GPK = 2.1                                     # facteur des gros plans (z ~ 20-30 : tête et buste)
 GRADE_ESC = dict(kit.GRADE_BG, sat=0.98, mul=(0.86, 0.85, 0.84))
@@ -97,7 +128,8 @@ B_ = dt.BOUTON                                # bouton « Retirer l'autorisation
 X_MAIN, Y_MAIN = B_['x'] - B_['w'] / 2 - 3.0, B_['y'] + B_['h'] / 2      # la main de Sasaki : bord haut gauche du bouton
 
 MUS_CREDIT = ("« Dream Raid (Cinematic Action Soundtrack) » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt "
-              "(https://opengameart.org/content/dream-raid-cinematic-action-soundtrack), repris à 112,47 s jusqu'à la fin ; "
+              "(https://opengameart.org/content/dream-raid-cinematic-action-soundtrack), repris à 110,77 s (une mesure rejouée au raccord "
+              "avec la scène 17, 6 mesures du passage calme rejouées dans la corbeille) jusqu'à la fin ; "
               "avec « Perpetual Tension » par Zander Noriega — CC-BY 3.0, OpenGameArt "
               "(https://opengameart.org/content/perpetual-tension), très bas dans la corbeille (montage : work/s18/)")
 
@@ -109,7 +141,9 @@ def build():
     TL = D.kit['tl']
     TL.update(scene=18, titre='La tour et la corbeille', plans=[], esquives=[], images_blanches=[], phrases=[], tirs=[], ralenti=[],
               compte_a_rebours=dict(debut='05:35', fin='03:32', debut_s=COMPTE0),
-              musique_suite=dict(fichier=MUSIC, reprise_s=MO, sommet_s=217.89, image_sommet=F_HIT))
+              musique_suite=dict(fichier=MUSIC, reprise_s=round(MO, 3), fin_scene_17_s=MO17, mesure_repetee_au_raccord=True,
+                                 reprise_corbeille=dict(temps_s=round(T_S, 3), duree_s=round(L_S, 3), image=F_SPLICE),
+                                 sommet_s=217.89, image_sommet=F_HIT))
     A = kit.acteur(D, 'ashura', 20.0, face=1, pose='garde_prete', contour=False)
     L = kit.acteur(D, 'luna', -20.0, face=-1, pose='en_garde', contour=False)
     SA = kit.acteur(D, 'sasaki', 0.0, face=1, contour=False)
@@ -143,6 +177,7 @@ def build():
     def til(f):
         n = int(f) - D.f
         if n > 0: yield n
+        elif n < 0: print(f'  ! til({int(f)}) dépassé de {-n} images (image {D.f})')
 
     dec = {'escalier': [], 'puits': [], 'corbeille': []}
 
@@ -520,7 +555,7 @@ def build():
         return out
 
     def record(Att, Vic, mv, p, r, n_px, note='', kind='coup'):
-        TL['impacts'].append(dict(image=D.f, temps_s=round(D.f / FPS, 3), temps_morceau_s=round(MO + D.f / FPS, 3), coup_n=len(TL['impacts']) + 1,
+        TL['impacts'].append(dict(image=D.f, temps_s=round(D.f / FPS, 3), temps_morceau_s=round(TM(D.f), 3), coup_n=len(TL['impacts']) + 1,
                                   attaquant=Att.char if hasattr(Att, 'char') else str(Att), cible=Vic.char, coup=mv, reaction=r,
                                   contact_px=int(n_px), puissance=p, coupe=len(TL['coupes']), type=kind, note=note, vue=VIEW[0]))
 
@@ -901,7 +936,7 @@ def build():
         z = 6.0
         cut('Luna débordée', 'PM', -30.0, cam.cyg(z) + 18, z, hc=26, auto_hc=True)
         cam.to(40, 'lin', zmul=1.05)
-        bb = B_OF((D.f + 10) / FPS + MO)
+        bb = B_OF(TM(D.f + 10))
         t = fight([
             R_(s7, 0.5, L, p=1, r='hurt', y=None, hk=0.86, frm=30, note='bonk sur la tête', vpose='touche', vafter='en_garde'),
             R_(s11, 1.5, L, p=1, r='hurt', hk=0.86, frm=30, note='re-bonk', vpose='touche', vafter='cri_choc_comique',
@@ -918,7 +953,7 @@ def build():
         n_l = line('luna', 'Moi je trouve que ça se passe très bien !', pose='rire_tete_renversee', apres='cri_choc_comique', x=760, maxw=1400)
         yield 40
         # pendant la réplique : encore un bonk (on reste sur elle)
-        bb = B_OF((D.f + 6) / FPS + MO)
+        bb = B_OF(TM(D.f + 6))
         t = fight([R_(s7, 0.0, L, p=1, r='hurt', hk=0.9, frm=24, note='bonk pendant la réplique', vpose='cri_choc_comique',
                       vafter='cri_choc_comique', stay=False,
                       cam=lambda: cut('re-bonk', 'PM', L.x - 8.0, 16.0, 12.0, hc=20, roll=2.0, auto_hc=True))], b0=bb)
@@ -1194,7 +1229,7 @@ def build():
     CIEL = []
 
     def ciel(n, alpha=1.0):
-        e = D.fx('s18_ciel', n, 'under', f0=D.f, x=-60.0, y=210.0, d=2400.0, size=26.0, alpha=alpha); return e
+        e = D.fx('s18_ciel', n, 'under', f0=D.f, x=-60.0, y=210.0, d=2400.0, size=26.0, alpha=alpha, fps=FPS_COMPTE); return e
 
     def logs(n, lignes, x, y, d=380.0, hi=-1, size=7.0, alpha=1.0):
         return D.fx('s18_logs', n, 'under', lignes=lignes, x=x, y=y, d=d, hi=hi, size=size, alpha=alpha, vy=0.05, pas=26.0)
@@ -1240,13 +1275,13 @@ def build():
         cam.to(50, 'lin', zmul=1.04)
         sfx(pick('puissance/debris/retombee_debris'), 0.35)
         sfx(pick('combat/sol/craquement_sec'), 0.35, f=D.f + 14)
-        yield from til(1618)
+        yield from til(SH(1618))
         show()
         cut('le ciel', 'insert', 0.0, 300.0, 3.0, hc=300, kind='insert')
         cam.to(48, 'lin', zmul=1.06)
-        e = D.fx('s18_ciel', 60, 'under', f0=D.f, x=0.0, y=300.0, d=2400.0, px=118, sx=0.5, sy=0.40, glitch=0.5)
+        e = D.fx('s18_ciel', 60, 'under', f0=D.f, x=0.0, y=300.0, d=2400.0, px=118, sx=0.5, sy=0.40, glitch=0.5, fps=FPS_COMPTE)
         sfx(pick('tech/glitch/interference_hf'), 0.3, dur=0.8, fo=0.3)
-        yield from til(1672)
+        yield from til(SH(1672))
         # 5. « Quand ça arrive à zéro, la corbeille part avec. Et nous avec. »
         show(I, DK)
         I.pose('trois_quarts_dos')
@@ -1601,7 +1636,7 @@ def build():
         D.fx('flash', 3, 'screen', delay=6, color=(40, 40, 230), alpha=0.25)
         sfx(pick('tech/lasers/blaster_ressort'), 0.25, f=D.f + 6)
         yield 12
-        bb = B_OF((D.f + 8) / FPS + MO)
+        bb = B_OF(TM(D.f + 8))
         t = fight([
             H_(A, 'coup_tranchant', 0.0, ss[0], p=2, cam=camf(A, ss[0], 10.0, label='2e vague a', roll=2)),
             H_(L, 'coup_de_pied_croissant', 0.5, ss[1], p=2, cam=camf(L, ss[1], 10.0, label='2e vague b', roll=-2)),
@@ -1813,7 +1848,7 @@ def build():
         yield 30
         SA.jit = 0.5
         gp(SA, 16.0, sx=0.77, push=1.03, dur=40, label='GP Sasaki lit', tete=0.12)
-        yield from til(3544)
+        yield from til(SH(3544))
         # « …Y a marqué appuyer ici. » (dans un souffle)
         ecr['dur'] = max(0, D.f - ecr['t0'])
         gp(SA, 17.0, sx=0.66, push=1.04, dur=56, label='GP « appuyer ici »', tete=0.12)
@@ -1853,11 +1888,11 @@ def build():
 
 
 # ------------------------------------------------------------------ musique
-FEN_CORB = [(F_B - 10, 2405), (F_E - 6, F_F + 4)]      # fenêtres « corbeille » (images) : Dream Raid baissé, Perpetual Tension très bas
+FEN_CORB = [(F_B - 10, SH(2405)), (F_E - 6, F_F + 4)]      # fenêtres « corbeille » (images) : Dream Raid baissé, Perpetual Tension très bas
 
 
 def music_bed():
-    sig = hashlib.md5(json.dumps([MO, N, FEN_CORB, 3]).encode()).hexdigest()[:8]
+    sig = hashlib.md5(json.dumps([MO, N, FEN_CORB, T_S, L_S, 4]).encode()).hexdigest()[:8]
     path = os.path.join(WORK, f'musique_s18_{sig}.wav')
     if os.path.exists(path) and os.path.exists(path + '.json'): return path
     import librosa, soundfile as sf
@@ -1869,7 +1904,16 @@ def music_bed():
     n = int(round(N / FPS * sr)) + sr // 2
     s1 = int(round(MO * sr))
     a = np.zeros((2, n), np.float32)
-    seg = y1[:, s1:s1 + n]; a[:, :seg.shape[1]] = seg
+    # lecture du morceau avec UNE reprise : à T_S on rejoue les L_S secondes précédentes (sur un temps, fondu de 60 ms)
+    p_ = int(round((T_S - MO) * sr)); Ls = int(round(L_S * sr)); h = int(0.03 * sr)
+    idx = s1 + np.arange(n); idx[p_:] -= Ls
+    ok = idx < y1.shape[1]
+    a[:, ok] = y1[:, idx[ok]]
+    ii = np.arange(p_ - h, p_ + h)
+    w = (ii - (p_ - h)) / (2.0 * h)
+    a_cont = y1[:, np.clip(s1 + ii, 0, y1.shape[1] - 1)]
+    a_jump = y1[:, np.clip(s1 + ii - Ls, 0, y1.shape[1] - 1)]
+    a[:, p_ - h:p_ + h] = a_cont * np.sqrt(1 - w) + a_jump * np.sqrt(w)
     t = np.arange(n) / sr
     g1 = np.ones(n, np.float32); g2 = np.zeros(n, np.float32)
     xf = 0.8
@@ -1889,7 +1933,8 @@ def music_bed():
     kb = rms_a / rms_b * 10 ** (-5.0 / 20)                    # « très bas » : 5 dB sous la partie calme de Dream Raid
     out = a * g1 + b * g2 * kb
     sf.write(path, out.T, sr)
-    info = dict(morceau_1=MUSIC, debut_1_s=MO, fin_1_s=round(MO + n / sr, 2), morceau_2=MUS2, debut_2_s=10.0,
+    info = dict(morceau_1=MUSIC, debut_1_s=round(MO, 3), fin_1_s=round(MO + n / sr - L_S, 2), morceau_2=MUS2, debut_2_s=10.0,
+                reprise_s=round(T_S, 3), reprise_duree_s=round(L_S, 3), reprise_image=F_SPLICE,
                 fenetres_corbeille_images=FEN_CORB, gain_2_db=round(20 * math.log10(kb), 1), dream_raid_dans_la_corbeille_db=-7.0,
                 sommet_217_89_image=F_HIT)
     json.dump(info, open(path + '.json', 'w'), ensure_ascii=False, indent=1)
@@ -1925,7 +1970,7 @@ def rythme(D):
                         plan_median_s=round(float(np.median(gaps)) / FPS, 2), plus_long_plan_s=round(max(gaps) / FPS, 2),
                         repliques=len(reps), temps_de_parole_s=round(talk, 1), esquives=len(tl['esquives']),
                         images_blanches=len(tl['images_blanches']), tirs_sur_panneaux=len(tl.get('tirs', [])),
-                        fin_compte_a_rebours=T.compte(D.N - 1, COMPTE0))
+                        fin_compte_a_rebours=T.compte(D.N - 1, COMPTE0, FPS_COMPTE))
     print('  RYTHME', tl['rythme'])
     long_ = [(c, g) for c, g in zip([0] + cuts, gaps) if g > 2.2 * FPS]
     if long_: print('  plans > 2,2 s :', [(c, round(g / FPS, 2)) for c, g in long_])

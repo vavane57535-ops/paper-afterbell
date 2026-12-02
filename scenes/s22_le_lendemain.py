@@ -32,13 +32,22 @@ from engine import s03_bestof as sb      # noqa: F401  (insert 's03_tel' : le t�
 from engine.gfx import W, H
 from engine.director import FPS
 
+# consigne : « rapide pour les combats, PAS rapide pour les dialogues » -> chaque réplique reste plus longtemps, puis respire 0,5 s
+kit.TEMPO_DIALOGUE = 1.3
+kit.PAUSE_DIALOGUE = 15
+
+
+def dd(texte, extra=0):
+    """durée d'un plan qui porte la réplique `texte` (affichage + respiration + extra) : la caméra pousse jusqu'au bout"""
+    return kit.duree_lecture(texte) + kit.PAUSE_DIALOGUE + int(extra)
+
 NOM = 's22'
 WORK = os.path.join(ROOT, 'work', 's22')
 MUS_A = 'assets/music/libres/09_epilogue_joyeux/careless_summer.mp3'
 MUS_B = 'assets/music/libres/02_soiree_potes/chillin_with_my_friends.mp3'
 JINGLE_SRC = 'assets/music/libres/02_soiree_potes/deliciously_sour.mp3'
 JINGLE = 'work/s22/deliciously_sour_48k.wav'
-N_MAX = 2100                               # durée réelle = fin du dernier plan (calculée)
+N_MAX = 2800                               # durée réelle = fin du dernier plan (calculée)
 GRADE = dict(kit.GRADE_BG, mul=(0.80, 0.78, 0.80), con=1.36, sat=1.06)      # plein jour : riche, pas brûlé, pas violet
 CYAN = (255, 236, 90)                      # BGR : psychokinésie d'Ink
 BLEU_STAFF = (255, 160, 58)                # BGR '#3aa0ff'
@@ -50,6 +59,7 @@ PA = dict(ashura='bras_croises', luna='neutre_bras_croises', hanane='neutre_poin
           evan='neutre_profil', sasaki='neutre_profil', darky='bras_ballants', ink='de_dos')
 # C-E. le canapé : vue 'tele' = depuis derrière le canapé (de dos, y 13) ; vue 'general' = contrechamp depuis la télé (x opposé)
 XT = dict(luna=-72.0, hanane=-48.0, darky=-24.0, sasaki=0.0, erzo=24.0, evan=48.0, ink=72.0)
+Y_INK = 22.0                               # Ink à genoux sur l'assise, tourné vers la bande (sa tête dépasse du dossier)
 DOS = dict(luna='de_dos', hanane='de_dos', darky='de_dos', sasaki='de_dos_debout', erzo='de_dos', evan='de_dos', ink='de_dos')
 FACE_G = dict(luna='bras_croises_face_neutre', hanane='de_face_poings_sur_hanches', darky='neutre_face_camera',
               sasaki='de_face_neutre', erzo='de_face_determine', evan='neutre_de_face', ink='de_dos')
@@ -152,6 +162,7 @@ def build():
         for k, x in XT.items():
             a = A[k]; a.x = -x; a.y = 13.0; a.d = 0.0; a.face = 1; a.pose(FACE_G[k])
         I.pose('de_dos' if st['ink_face'] else 'face_camera')
+        if st['ink_face']: I.y = Y_INK
         AS.x = -104.0; AS.y = 0.0; AS.d = 0.0; AS.face = 1; AS.pose('face_camera')
         montre(AS, L, HN, K, E, SK, DK, I)
 
@@ -161,7 +172,7 @@ def build():
         D.decals = ()
         for k, x in XT.items():
             a = A[k]; a.x = x; a.y = 13.0; a.d = 0.0; a.face = 1; a.pose(DOS[k])
-        if st['ink_face']: I.pose('face_camera')
+        if st['ink_face']: I.pose('face_camera'); I.y = Y_INK       # à genoux sur l'assise, à l'envers : face à tout le monde
         AS.x = 106.0; AS.y = 0.0; AS.d = 6.0; AS.face = 1; AS.pose('dos_tourne')
         montre(AS, L, HN, K, E, SK, DK, I)
 
@@ -169,6 +180,11 @@ def build():
         r = kit._coupe(D, 'large', label, cx, cy, z, 30.0, duree, True, pousse)
         habille()
         return r
+
+    def tele_plein(n, label):
+        """insert plein cadre sur l'écran de la télé (lisible : le minuteur d'Erzo), même programme que la télé du décor"""
+        insert(label, n)
+        D.ui('s22_tele_plein', n, f0=D.f, prog=st['prog'], pousse=0.0011)
 
     def alt(base, alt_a, on, pose=None):
         if on:
@@ -198,7 +214,7 @@ def build():
         n = kit.replique(D, 'darky', '#best-of… il a été supprimé.', pose='bras_ballants')
         yield 41
         # A3. Darky, gros plan, abattu
-        coupe(kit.gros_plan, DK, duree=40, label='A3 Darky abattu')
+        coupe(kit.gros_plan, DK, duree=max(30, n - 41), label='A3 Darky abattu')
         yield n - 41
 
         # ============ A4. silence (un grillon), la bande tête basse
@@ -213,7 +229,7 @@ def build():
 
         # ============ A5. Ink se retourne : la sauvegarde
         I.face = -1
-        coupe(kit.gros_plan, I, taille=1.0, duree=64, label='A5 Ink : la sauvegarde')
+        coupe(kit.gros_plan, I, taille=1.0, duree=dd("J'avais fait une sauvegarde."), label='A5 Ink : la sauvegarde')
         n = kit.replique(D, 'ink', "J'avais fait une sauvegarde.", geste='se_retourne_depuis_le_dos', fps=12)
         yield 13
         I.pose('main_tendue_psychokinese')
@@ -227,7 +243,7 @@ def build():
 
         # ============ A6. Darky : …Ink, je t'aime.
         DK.face = 1
-        coupe(kit.gros_plan, DK, duree=50, label='A6 Darky ému')
+        coupe(kit.gros_plan, DK, duree=dd("…Ink, je t'aime.", 2), label='A6 Darky ému')
         yield 2
         yield kit.replique(D, 'darky', "…Ink, je t'aime.", pose='surprise_main_tendue', apres='bras_ouverts_exaspere')
 
@@ -235,7 +251,7 @@ def build():
         DK.pose('bras_ouverts_exaspere')
         x0, x1, _, _ = kit.bbox(DK); ix0, ix1, _, _ = kit.bbox(I)
         cible = DK.x + (ix0 - 9.0) - x1                    # ses mains s'arrêtent à 9 unités de la paume d'Ink
-        coupe(kit.plan_a_deux, DK, I, remplir=0.66, duree=60, label='A7 Darky court, Ink le fige')
+        coupe(kit.plan_a_deux, DK, I, remplir=0.66, duree=dd('Me touche pas.', 14), label='A7 Darky court, Ink le fige')
         DK.play('court', fps=16, loop='loop')
         snd('combat/pas/course_02', 0.45, at=DK, dur=0.5, fo=0.15)
         snd('combat/whoosh/whoosh_rapide_02', 0.4, at=DK)
@@ -292,7 +308,7 @@ def build():
 
         # ============ A8. Evan : /role Erzo Staff
         E.face = -1; E.pose('neutre_profil'); SK.pose('neutre_profil'); K.pose('neutre_3_4_calme')
-        coupe(kit.gros_plan, E, duree=50, label='A8 Evan : /role Erzo Staff')
+        coupe(kit.gros_plan, E, duree=dd('/role Erzo Staff'), label='A8 Evan : /role Erzo Staff')
         D.ui('s22_saisie', 58, cmd='/role Erzo Staff', who='evan', t_type=0, t_send=16, reponse='Erzo a reçu le rôle Staff.', t_rep=3)
         snd('tech/clavier/clavier_rapide_01', 0.45, dur=0.55, fo=0.1)
         n = kit.replique(D, 'evan', '/role Erzo Staff', pose='index_pointe_cool')
@@ -318,7 +334,7 @@ def build():
         S.rim(K, None)
 
         # ============ A10. …C'est pour combien de secondes ?
-        coupe(kit.gros_plan, K, duree=70, pousse=1.02, label='A10 Erzo : combien de secondes')
+        coupe(kit.gros_plan, K, duree=dd("…C'est pour combien de secondes ?"), pousse=1.02, label='A10 Erzo : combien de secondes')
         yield kit.replique(D, 'erzo', "…C'est pour combien de secondes ?", pose='main_a_la_joue_dubitatif')
 
         # ============ A11. Evan, sourire en coin (muet)
@@ -362,7 +378,7 @@ def build():
         # C2. la télé : Erzo, 00:00…
         f_erzo = D.f
         tv(cartes['erzo'])
-        plan_tele(z=9.0, cx=-4.0, cy=55.0, duree=40, pousse=1.03, label='C2 télé : Erzo, le minuteur')
+        tele_plein(38, 'C2 insert télé : Erzo, le minuteur')
         snd('tech/notifications/pop_instrument_01', 0.35)
         yield 38
         # C3. contrechamp : Erzo, fier, face à la télé
@@ -372,31 +388,37 @@ def build():
         yield 36
         # C4. la télé : 00:03… 00:04… neige… Evan
         vue_tele()
-        plan_tele(z=9.6, cx=-4.0, cy=55.0, duree=60, pousse=1.04, label='C4 télé : 00:04, au suivant')
         tv('neige', f_erzo + 120); tv(cartes['evan'], f_erzo + 124)
+        tele_plein(max(1, f_erzo + 136 - D.f), 'C4 insert télé : 00:04, au suivant')
         snd('tech/glitch/interference_hf_01', 0.3, f=f_erzo + 120, dur=0.25)
-        yield max(1, f_erzo + 132 - D.f)
+        yield max(1, f_erzo + 136 - D.f)
         mus(D.f - 2, -14.0); mus(D.f + 6, 0.0)
 
         # ============ C5. Erzo debout : QUATRE SECONDES ?!
         vue_canape_general()
         K.face = -1
         alt(K, KA, True, 'crie_et_pointe')
-        coupe(kit.gros_plan, KA, duree=48, pousse=1.0, label='C5 Erzo : QUATRE SECONDES')
+        coupe(kit.gros_plan, KA, duree=dd('QUATRE SECONDES ?!'), pousse=1.0, label='C5 Erzo : QUATRE SECONDES')
         D.cam.shake(12, 6)
         yield kit.replique(D, 'erzo', 'QUATRE SECONDES ?!', acteur=KA, pos='cri', geste='crie_en_pointant', fps=10, apres='crie_et_pointe')
         # C6. plus serré : J'AI SAUVÉ LE SERVEUR !!!
-        coupe(kit.gros_plan, KA, taille=1.65, tete=0.05, duree=56, pousse=1.0, label='C6 Erzo : J AI SAUVÉ LE SERVEUR')
+        coupe(kit.gros_plan, KA, taille=1.65, tete=0.05, duree=dd("J'AI SAUVÉ LE SERVEUR !!!"), pousse=1.0, label='C6 Erzo : J AI SAUVÉ LE SERVEUR')
         D.cam.shake(16, 8)
         yield kit.replique(D, 'erzo', "J'AI SAUVÉ LE SERVEUR !!!", acteur=KA, pos='cri')
         # C7. Hanane : Tout ça pour ça.
         HN.face = -1
-        coupe(kit.gros_plan, HN, duree=44, label='C7 Hanane : tout ça pour ça')
+        coupe(kit.gros_plan, HN, duree=dd('Tout ça pour ça.'), label='C7 Hanane : tout ça pour ça')
         yield kit.replique(D, 'hanane', 'Tout ça pour ça.', pose='regard_en_coin')
         # C8. Luna : très bien
-        coupe(kit.gros_plan, L, duree=80, label='C8 Luna : la vidéo était très bien')
+        coupe(kit.gros_plan, L, duree=dd('Moi je trouve que la vidéo était très bien.'), label='C8 Luna : la vidéo était très bien')
         yield kit.replique(D, 'luna', 'Moi je trouve que la vidéo était très bien.', pose='bras_croises_face_yeux_fermes')
         alt(K, KA, False)
+        # C9. réaction muette : Erzo, blasé, se rassoit (la vanne retombe)
+        K.pose('blase_yeux_mi_clos')
+        coupe(kit.gros_plan, K, duree=42, pousse=1.02, label='C9 Erzo blasé (muet)')
+        snd('ambiance/rires/gloussements_groupe_01', 0.35, f=D.f + 8, dur=1.0, fo=0.4)
+        rires(30, 8)
+        yield 40
 
         # ============ D0. de dos : Ink, lui, est assis face à tout le monde
         vue_tele()
@@ -405,11 +427,16 @@ def build():
         yield 24
         # D1. Evan se tourne vers lui
         E.pose('neutre_profil'); E.face = 1
-        coupe(kit.plan_a_deux, E, I, remplir=0.60, duree=72, label='D1 Evan : de face ?')
+        coupe(kit._coupe, 'deux', 'D1 Evan : de face ?', 60.0, 46.0, 17.0, 30.0, dd('…Tu regardes la télé, toi ? De face ?'), True, 1.03)
         yield kit.replique(D, 'evan', '…Tu regardes la télé, toi ? De face ?', pose='neutre_profil')
         # D2. Ink, de face, la télé derrière lui
-        coupe(kit.gros_plan, I, duree=52, label='D2 Ink : les logs sont calmes')
+        coupe(kit._coupe, 'gros', 'D2 Ink : les logs sont calmes', 72.0, 50.0, 26.0, 30.0, dd('Les logs sont calmes.'), True, 1.03)
         yield kit.replique(D, 'ink', 'Les logs sont calmes.', pose='face_camera')
+        # D2b. réaction muette : Evan hausse les épaules (bon… d'accord)
+        vue_canape_general()
+        E.pose('haussement_d_epaules')
+        coupe(kit.gros_plan, E, duree=38, pousse=1.02, label='D2b Evan hausse les épaules (muet)')
+        yield 36
 
         # ============ D3. Sasaki : le lien nitro (insert du téléphone de la sc. 3)
         vue_canape_general()
@@ -426,13 +453,13 @@ def build():
                      (DK, 'bras_au_ciel'), (HN, 'crie_bras_tendu'), (AS, 'colere_explose'), (I, 'crie'), (SK, 'sursaut')):
             a.pose(p)
         HN.face = -1; I.face = 1; AS.face = 1; DK.face = -1
-        coupe(kit.plan_groupe, AS, I, E, K, SK, DK, HN, L, marge=0.06, pieds=1.02, duree=44, pousse=1.0, label='D4 TOUS : SASAKI NON')
+        coupe(kit.plan_groupe, AS, I, E, K, SK, DK, HN, L, marge=0.06, pieds=1.02, duree=dd('SASAKI NON !!!'), pousse=1.0, label='D4 TOUS : SASAKI NON')
         for a in (AS, I, E, K, DK, HN, L):
             D.go(D.move(a, dy=9.0, dur=4, e='out'))
         D.go(D.move(SK, dy=14.0, dur=5, e='out'))
         D.cam.shake(22, 8)
         sauts(20)
-        n = kit.replique(D, 'darky', 'SASAKI NON !!!', pos='cri', name='Tous', fill='#ffffff', stroke_fill='#1a1a1a', voix=1)
+        n = kit.replique(D, 'darky', 'SASAKI NON !!!', pos='haut', name='Tous', fill='#ffffff', stroke_fill='#1a1a1a', voix=1)
         for p_, v_ in (('evan', 'voix/evan_1'), ('luna', 'voix/luna_2'), ('erzo', 'voix/erzo_1'), ('ashura', 'voix/ashura_1')):
             ev = D.sfx(v_, 0.45, start=kit.voice_onset(v_) if hasattr(kit, 'voice_onset') else 0.0)
             ev['voix'] = p_; ev['cri'] = True
@@ -446,17 +473,18 @@ def build():
         # ============ D5. Sasaki : …Je l'ai signalé.
         for k in XT: A[k].y = 13.0
         AS.y = 0.0
+        if st['ink_face']: I.y = Y_INK
         SK.face = -1
-        coupe(kit.gros_plan, SK, duree=50, label='D5 Sasaki : je l ai signalé')
+        coupe(kit.gros_plan, SK, duree=dd("…Je l'ai signalé."), label='D5 Sasaki : je l ai signalé')
         yield kit.replique(D, 'sasaki', "…Je l'ai signalé.", pose='pouce_leve')
         # D6. Darky : BORDEL SAS…
         DK.face = -1
-        coupe(kit.gros_plan, DK, duree=40, pousse=1.0, label='D6 Darky : BORDEL SAS')
+        coupe(kit.gros_plan, DK, duree=dd('BORDEL SAS…'), pousse=1.0, label='D6 Darky : BORDEL SAS')
         D.cam.shake(12, 6)
         yield kit.replique(D, 'darky', 'BORDEL SAS…', pos='cri', geste='crie_poings_leves', fps=8, apres='poings_leves_dents_serrees')
         # D7. plan à deux : …Bien joué, gamin.
         DK.pose('main_tendue'); SK.pose('de_face_joie')
-        coupe(kit.plan_a_deux, SK, DK, remplir=0.62, duree=52, label='D7 Darky : bien joué, gamin')
+        coupe(kit._coupe, 'deux', 'D7 Darky : bien joué, gamin', 12.0, 38.0, 16.0, 30.0, dd('…Bien joué, gamin.'), True, 1.03)
         yield kit.replique(D, 'darky', '…Bien joué, gamin.', pose='main_tendue')
 
         # ============ E1. dernier plan : la bande au complet, de dos, devant la télé
@@ -464,14 +492,14 @@ def build():
         vue_tele()
         st['f_e1'] = D.f
         tv('bestof')
-        plan_tele(z=4.7, cx=-2.0, cy=44.0, duree=60, pousse=0.95, label='E1 la bande au complet, de dos')
+        plan_tele(z=4.7, cx=-2.0, cy=44.0, duree=dd('Enfin. Tranquille.', 6), pousse=0.95, label='E1 la bande au complet, de dos')
         jingle(6.2, 9.0, vol=0.22, fi=0.3, fo=0.5)
         yield 6
         yield kit.replique(D, 'darky', 'Enfin. Tranquille.')
         # E2. la télé : Erzo… 00:00
         f_erzo2 = D.f
         tv(cartes['erzo'])
-        plan_tele(z=9.0, cx=-4.0, cy=55.0, duree=46, pousse=1.03, label='E2 télé : Erzo, encore')
+        tele_plein(44, 'E2 insert télé : Erzo, encore')
         snd('tech/notifications/pop_instrument_01', 0.3)
         yield 44
         # E3. Erzo, de dos, se penche vers la télé
@@ -479,13 +507,13 @@ def build():
         K.play('de_dos_debout', fps=4, loop='once')
         yield 38
         # E4. la télé : 00:04, au suivant
-        plan_tele(z=9.6, cx=-4.0, cy=55.0, duree=60, pousse=1.05, label='E4 télé : toujours quatre secondes')
         tv('neige', f_erzo2 + 120); tv(cartes['evan'], f_erzo2 + 124)
+        tele_plein(max(1, f_erzo2 + 136 - D.f), 'E4 insert télé : toujours quatre secondes')
         snd('tech/glitch/interference_hf_02', 0.3, f=f_erzo2 + 120, dur=0.25)
-        yield max(1, f_erzo2 + 132 - D.f)
+        yield max(1, f_erzo2 + 136 - D.f)
         # E5. Erzo bondit sur le canapé, le bras tendu vers la télé
         K.face = -1; K.pose('designe_au_loin_de_dos')
-        plan_tele(z=5.0, cx=6.0, cy=44.0, duree=70, pousse=1.02, label='E5 Erzo : TOUJOURS QUATRE')
+        plan_tele(z=5.0, cx=6.0, cy=44.0, duree=dd('TOUJOURS QUATRE ?!', 14), pousse=1.02, label='E5 Erzo : TOUJOURS QUATRE')
         D.go(D.move(K, y=22.0, dur=4, e='out'))
         D.cam.shake(14, 6)
         snd('combat/pas/atterrissage_bois_01', 0.6, at=K, f=D.f + 4)

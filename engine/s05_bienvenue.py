@@ -10,6 +10,9 @@
   s05_nb     ('top')   image réduite à 2 tons (noir / blanc cassé) : l'image d'après le blanc (recette MunkyBoi §2).
   s05_lueur  ('under') lueur douce posée dans le monde (propulseurs sous la fumée, braises du tableau).
                        p : x, y, d, vue, r (monde), color (BGR), gain, pulse
+  s05_zone   ('screen') ROUGE DU SCANNER LIMITÉ AU CADRE : la cible (boîte monde) passe en rouge monochrome du scanner
+                       dans un cadre à bords doux ; le reste de l'image garde ses couleurs (un peu assombri).
+                       p : box=(x0, x1, y0, y1) monde, marge (fraction de la hauteur de la boîte), feather (px), dim
 
 Ne modifie aucun fichier existant du moteur : les fonctions sont seulement ajoutées au registre fx.FX.
 """
@@ -181,8 +184,33 @@ def fx_lueur(dst, cam, age, dur, seed, p):
     glow(dst, X, Y, r * p.get('sx', 1.0), r * p.get('sy', 1.0), color=tuple(p.get('color', (60, 140, 255))), gain=float(p.get('gain', 0.8)) * k)
 
 
+def fx_zone(dst, cam, age, dur, seed, p):
+    x0, x1, y0, y1 = p['box']
+    ax, ay = cam.w2s(x0, y0); bx, by = cam.w2s(x1, y1)
+    X0, X1 = min(ax, bx), max(ax, bx); Y0, Y1 = min(ay, by), max(ay, by)
+    m_ = (Y1 - Y0) * float(p.get('marge', 0.25))
+    X0, X1, Y0, Y1 = X0 - m_, X1 + m_, Y0 - m_, Y1 + m_ * 0.6
+    fin = int(p.get('fadein', 2)); k = min(1.0, (age + 1) / max(1, fin))
+    q = 8                                                           # masque calculé à 1/8 puis agrandi (bords doux)
+    m = np.zeros((H // q, W // q), np.float32)
+    fe = max(1, int(p.get('feather', 40) / q)) | 1
+    ins = fe * 0.7                                                  # le flou reste à l'intérieur du liseré
+    cv2.rectangle(m, (int(X0 / q + ins), int(Y0 / q + ins)), (int(X1 / q - ins), int(Y1 / q - ins)), 1.0, -1)
+    m = cv2.GaussianBlur(m, (fe * 2 + 1, fe * 2 + 1), 0)
+    m = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)[..., None] * k
+    g = ui._scan_gray(dst)
+    red = cv2.LUT(cv2.merge([g, g, g]), ui._scan_lut(p.get('contrast', 1.0))).astype(np.float32)
+    red[0::6] *= 0.90; red[1::6] *= 0.94
+    dim = float(p.get('dim', 0.85))
+    out = dst.astype(np.float32) * (dim + (1 - dim) * m) * (1 - m) + red * m
+    dst[:] = np.clip(out, 0, 255).astype(np.uint8)
+    col = (40, 40, 220)                                             # liseré du cadre (BGR)
+    cv2.rectangle(dst, (int(X0), int(Y0)), (int(X1), int(Y1)), col, 2, cv2.LINE_AA)
+
+
 _fx.FX['s05_rayon'] = fx_rayon
 _fx.FX['s05_fiche'] = fx_fiche
 _fx.FX['s05_vitres'] = fx_vitres
 _fx.FX['s05_nb'] = fx_nb
 _fx.FX['s05_lueur'] = fx_lueur
+_fx.FX['s05_zone'] = fx_zone

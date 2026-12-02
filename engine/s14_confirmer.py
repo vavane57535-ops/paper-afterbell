@@ -78,6 +78,7 @@ def _cage_vanish(dst, cam, t, seed, p, part):
 
 @_fx.fx('s14_cage')
 def fx_cage(dst, cam, age, dur, seed, p):
+    if p.get('hide'): return                                            # perso caché dans ce plan : sa cage aussi
     x, y = p['x'], p['y']; w, h = p.get('w', 30.0), p.get('h', 40.0)
     part = p.get('part', 'front')
     van = p.get('van')
@@ -434,6 +435,16 @@ def ui_salons(dst, f, p):
             continue
         _ui.put_text(dst, '#', x0 + 30, cy, 'mont', 42, '#80848e', anchor='lm', alpha=al)
         _ui.put_text(dst, s, x0 + 72, cy, 'monts', 40, '#949ba4', anchor='lm', alpha=al)
+    if p.get('msg') and t >= td + 12:                                  # « # règles a été supprimé » sous la liste
+        km = min(1.0, (t - td - 11) / 5.0) * al
+        txt = p['msg']; sz = 40
+        tw = _ui.text_w(txt, 'montbold', sz)
+        mx0 = x0; mx1 = max(x1, x0 + tw + 60); my0 = y1 + 22; my1 = my0 + 74
+        fill_poly(dst, _ui.rrect(mx0 + 6, my0 + 8, mx1 + 6, my1 + 8, 16), (0, 0, 0), 0.35 * km)
+        fill_poly(dst, _ui.rrect(mx0, my0, mx1, my1, 16), hexc('#3a0a10'), 0.94 * km)
+        rr = _ui.rrect(mx0, my0, mx1, my1, 16)
+        gfx.line_mask_draw(dst, [np.vstack([rr, rr[:1]])], hexc('#ff2a1a'), width=3, alpha=km, additive=False)
+        _ui.put_text(dst, txt, mx0 + 30, (my0 + my1) / 2, 'montbold', sz, '#ff6a5a', anchor='lm', alpha=km)
 
 
 # ------------------------------------------------------------------------------------------- chiffres dans le noyau

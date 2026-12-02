@@ -2855,6 +2855,20 @@ def main():
         D = build_kit()
         planches(D)
         return
+    if a and a[0] == 'reprise':       # comme kit.run, mais garde les morceaux déjà rendus (supprimer ceux à refaire)
+        from engine import render_all
+        D = build_kit()
+        base = os.path.join(OUT, 's20')
+        D.save(base + '.pk')
+        for w in TL['avertissements'] + list(D.warnings): print('  !', w)
+        video = base + '_video.mp4'
+        render_all.render_film(base + '.pk', video, workers=1, chunk=150, crf=19, force=False)
+        kit.mix_et_multiplexe(D, video, base + '_mix.wav', base + '.mp4')
+        kit.export_timeline(D, base + '_timeline.json')
+        kit.ecrire_credits(D, base + '_credits.txt', 'Scène 20 « Tous ensemble »')
+        rtool.sheet(D.frames, kit.images_controle(D), base + '_planche.jpg', cols=4, tw=480, th=270)
+        print('->', os.path.relpath(base + '.mp4', ROOT))
+        return
     kit.run(build_kit, 's20', workers=1, fondu=(0, 0), titre='Scène 20 « Tous ensemble »')
 
 

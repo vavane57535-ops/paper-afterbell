@@ -582,3 +582,89 @@ def cartes_tele():
     out['erzo'] = os.path.join(WORK, 'tele_erzo_{i}.png')
     out['erzo_n'] = n_img
     return out
+
+
+# ------------------------------------------------------------------------------------------- insert : la télé plein cadre
+_TP = {}
+
+
+def _tp_statique():
+    """le meuble de la télé autour de l'écran (bois, cadre sombre, boutons, haut-parleur) + masques de l'écran"""
+    if 'fond' in _TP: return _TP
+    sw, sh = 1180, 922                                       # écran (rapport des cartes 512 x 400)
+    x0, y0 = int(W * 0.43 - sw / 2), int(H / 2 - sh / 2)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    bois = np.empty((H, W, 3), np.float32)
+    bois[:] = (38, 78, 128)                                  # BGR : bois brun chaud
+    veine = 0.5 + 0.5 * np.sin(yy * 0.045 + 3.0 * np.sin(xx * 0.004 + yy * 0.01))
+    bois *= (0.82 + 0.18 * veine)[..., None]
+    bois *= (1.05 - 0.35 * ((xx / W - 0.45) ** 2 + (yy / H - 0.5) ** 2))[..., None]
+    fond = np.clip(bois, 0, 255).astype(np.uint8)
+    cv2.rectangle(fond, (x0 - 46, y0 - 46), (x0 + sw + 46, y0 + sh + 46), (26, 30, 36), -1, cv2.LINE_AA)
+    cv2.rectangle(fond, (x0 - 46, y0 - 46), (x0 + sw + 46, y0 + sh + 46), (70, 96, 120), 6, cv2.LINE_AA)
+    px = x0 + sw + 120                                       # panneau : deux boutons, une grille de haut-parleur
+    for k, cy in enumerate((y0 + 170, y0 + 400)):
+        cv2.circle(fond, (px + 90, cy), 70, (22, 26, 30), -1, cv2.LINE_AA)
+        cv2.circle(fond, (px + 90, cy), 58, (90, 110, 128), -1, cv2.LINE_AA)
+        a = math.radians(-60 + 110 * k)
+        cv2.line(fond, (px + 90, cy), (int(px + 90 + 50 * math.cos(a)), int(cy + 50 * math.sin(a))), (24, 28, 32), 8, cv2.LINE_AA)
+    for k in range(9):
+        yk = y0 + 560 + k * 34
+        cv2.line(fond, (px + 20, yk), (px + 160, yk), (24, 46, 78), 10, cv2.LINE_AA)
+    u = (xx[y0:y0 + sh, x0:x0 + sw] - x0) / sw * 2 - 1
+    v = (yy[y0:y0 + sh, x0:x0 + sw] - y0) / sh * 2 - 1
+    rr = np.maximum(np.abs(u) - 0.93, 0) ** 2 + np.maximum(np.abs(v) - 0.91, 0) ** 2
+    alpha = np.clip(1.0 - rr / 0.0049, 0, 1)                 # coins arrondis du tube
+    vig = 1 - 0.38 * (u * u + v * v) ** 1.5
+    lig = 0.88 + 0.12 * (np.mod(np.arange(sh, dtype=np.float32), 4) < 2)[:, None]
+    reflet = np.exp(-((u + 0.45) ** 2 / 0.10 + (v + 0.62) ** 2 / 0.05)) * 46.0
+    _TP.update(fond=fond, box=(x0, y0, sw, sh), alpha=alpha[..., None], mul=(vig * lig)[..., None], reflet=reflet[..., None])
+    return _TP
+
+
+def _tp_image(cur, age):
+    sw, sh = _TP['box'][2], _TP['box'][3]
+    if cur in ('neige', 'bestof', 'mire', 'eteint', 'rouge'):
+        img = _di.contenu_ecran(cur, age, 7)
+        if img is None: return np.zeros((sh, sw, 3), np.float32)
+        return cv2.resize(img.astype(np.float32), (sw, sh), interpolation=cv2.INTER_NEAREST if cur == 'neige' else cv2.INTER_LINEAR)
+    path = cur
+    if '{i}' in cur:
+        i = age
+        while i > 0 and not os.path.exists(cur.format(i=i)): i -= 1
+        path = cur.format(i=i)
+    if path not in _TP:
+        if len([k for k in _TP if isinstance(k, str) and k.endswith('.png')]) > 40:
+            for k in [k for k in _TP if isinstance(k, str) and k.endswith('.png')]: del _TP[k]
+        im = cv2.imread(path, cv2.IMREAD_COLOR)
+        _TP[path] = cv2.resize(im, (sw, sh), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    return _TP[path]
+
+
+def ui_tele_plein(dst, f, p):
+    """INSERT plein cadre sur l'écran de la vieille télé (le meuble en bois autour) : lisible (minuteur d'Erzo).
+    p: f0 (image absolue du début), prog=[(f_debut, contenu)] (même programme que 's22_tele'), pousse (par image), t"""
+    st = _tp_statique()
+    t = p['t']
+    fa = p.get('f0', 0) + t
+    cur, f_s = p['prog'][0][1], p['prog'][0][0]
+    for (fs, c) in p['prog']:
+        if fs <= fa: cur, f_s = c, fs
+    age = max(0, fa - f_s)
+    x0, y0, sw, sh = st['box']
+    img = _tp_image(cur, age)
+    fl = 0.95 + 0.05 * math.sin(fa * 0.9 + 1.3) * math.sin(fa * 0.37)
+    scr = (img * st['mul'] * fl + st['reflet'])
+    cv = st['fond'].copy()
+    zone = cv[y0:y0 + sh, x0:x0 + sw].astype(np.float32)
+    cv[y0:y0 + sh, x0:x0 + sw] = np.clip(zone * (1 - st['alpha']) + scr * st['alpha'], 0, 255).astype(np.uint8)
+    sc = 1.0 + p.get('pousse', 0.0) * t
+    fx_, fy_ = x0 + sw / 2, y0 + sh / 2
+    if abs(sc - 1.0) < 1e-4:
+        dst[:] = cv
+        return
+    M = np.array([[sc, 0, (1 - sc) * fx_], [0, sc, (1 - sc) * fy_]], np.float32)
+    dst[:] = cv2.warpAffine(cv, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
+_ui.UI['s22_tele_plein'] = ui_tele_plein

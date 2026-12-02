@@ -25,8 +25,10 @@ Déroulé (fiche §4 sc. 13) :
 
 Rythme (analysis/ref_combat.md §2.3, §3) : moteur de rafale de scenes/s06_frappez_moi.py (recette par poids : anticipation,
 arrêt sur image, secousse, étoile, nuage, halo, traits dans le sens du coup, recul / projection suivie, son proportionnel).
-Musique : « Vilified », Matthew Pablo, CC-BY 3.0 (152 BPM), passage calme de 195,45 s sous la relève, la relance (206,45 s)
-tombe sur le premier coup ; coupée net sur la première cage.
+Musique : « Vilified », Matthew Pablo, CC-BY 3.0 (152 BPM), le passage calme (194,45 s) entre sur le cri de rage, la relance
+(206,45 s) tombe sur le premier coup ; coupée net sur la première cage.
+Dialogues posés (consigne : « rapide pour les combats, pas rapide pour les dialogues ») : kit.TEMPO_DIALOGUE = 1.3,
+kit.PAUSE_DIALOGUE = 15 ; la relève et l'ultimatum attendent la fin de chaque réplique + une respiration.
 """
 import os, sys, math
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,12 +42,26 @@ from engine.camera import Cam
 from engine.gfx import W, H
 
 NOM = 's13'
+# consigne de l'utilisateur : « rapide pour les combats, PAS rapide pour les dialogues » -> répliques posées
+kit.TEMPO_DIALOGUE = 1.3
+kit.PAUSE_DIALOGUE = 15
+
+
+def LD(texte, delay=0):
+    """images qu'attend `yield kit.replique(…)` : délai + affichage (tempo dialogue) + respiration"""
+    return int(delay) + kit.duree_lecture(texte) + int(kit.PAUSE_DIALOGUE)
+
+
+# la relève : A1-A3 (141 images) puis quatre répliques posées (le regard de Luna avant sa réplique : 12 images)
+REP_A = (('evan', 'Restez derrière. Il est à moi.', 0), ('luna', 'Evan, il te copie !', 12),
+         ('metallix', "Ta vitesse m'appartient.", 0), ('evan', 'Alors rattrape-moi, fdp.', 0))
 MUSIC = 'assets/music/libres/05_bataille_epique/vilified.mp3'
 T_RELANCE = 206.45                  # la relance du morceau (s)
 PER = 0.3947                        # période du temps (152 BPM, mesurée)
 PB = PER * FPS                      # 11,84 images par temps
-F_DROP = 360                        # image du premier coup = la relance
-MO = T_RELANCE - F_DROP / FPS       # début du passage utilisé (194,45 s)
+F_DROP = 141 + sum(LD(t, d) for _, t, d in REP_A) + 9     # image du premier coup = la relance (504)
+MO = T_RELANCE - F_DROP / FPS       # début de l'extrait (189,65 s) ; muet jusqu'au passage calme (194,45 s, sur le cri)
+F_MUS = F_DROP - 360                # image où le passage calme commence (le cri de rage, A3)
 
 GRADE_NUIT = dict(sat=1.08, con=1.5, mul=(0.76, 0.74, 0.72), curve=0.5, pivot=0.5, shadows=(16, -2, 0), highlights=(-12, 14, 22),
                   floor=(0.5, 0.72, (30, 8, 18)))          # étalonnage de nuit des scènes 11-12 (raccord, pas de violet saturé)
@@ -767,8 +783,8 @@ def build(N=2700):
         M.x = X_M0; M.face = 1; M.pose('vise_au_canon')
         S.eyes(M, 1.0, 4, streak=0.3)
         S.members(6, dur=F_DROP - 6)
-        sfx('ambiance/vent/vent_fort_arbres', 0.35, dur=11.0, fi=0.5, fo=1.0, align=False)
-        sfx('puissance/feu/crepitement', 0.3, dur=10.0, fi=0.3, fo=1.0, align=False)
+        sfx('ambiance/vent/vent_fort_arbres', 0.35, dur=F_DROP / FPS - 0.7, fi=0.5, fo=1.0, align=False)
+        sfx('puissance/feu/crepitement', 0.3, dur=F_DROP / FPS - 1.7, fi=0.3, fo=1.0, align=False)
         # A1 plan large : Evan à genou entre le canon et Sasaki, l'aura qui crachote
         z = 3.5
         cut('A1 PL', 'PL', 330.0, cam.cyg(z) + 14, z, hc=34, kind='large')
@@ -820,30 +836,28 @@ def build(N=2700):
         yield 44
         # A4 « Restez derrière. Il est à moi. »
         EA.pose('colere_poing'); EA.face = -1
-        gp(EA, 30.0, push=1.04, dur=58, label='A4 GP Evan')
+        (_, t4, _), (_, t5, d5), (_, t6, _), (_, t7, _) = REP_A
+        gp(EA, 30.0, push=1.05, dur=LD(t4), label='A4 GP Evan')
         AUR['pw'] = 0.85
-        line('evan', 'Restez derrière. Il est à moi.')
-        yield 58
-        # A5 Luna à terre : « Evan, il te copie ! »
+        yield line('evan', t4)
+        # A5 Luna à terre : elle relève les yeux vers lui (regard muet), puis « Evan, il te copie ! »
         show(EA, M, SA, L, K, A_, HN)
         L.face = 1; L.pose('au_sol_tend_la_main')
-        gp(L, 30.0, push=1.04, dur=48, label='A5 GP Luna', tete=0.30, taille=0.9)
-        line('luna', 'Evan, il te copie !')
-        yield 48
+        gp(L, 30.0, sx=0.44, push=1.04, dur=LD(t5, d5), label='A5 GP Luna', tete=-0.06, taille=0.9)   # couchée : tout le corps dans l'image
+        yield line('luna', t5, delay=d5)
         # A6 Metallix : « Ta vitesse m'appartient. »
         M.pose('menace_griffes_regard_noir'); M.face = 1
-        gp(M, 26.0, push=1.05, dur=50, label='A6 GP Metallix')
+        gp(M, 26.0, push=1.05, dur=LD(t6), label='A6 GP Metallix')
         S.core(M, 0.8, 8); S.eyes(M, 1.0, 6, streak=0.5)
         sfx('tech/servos/servo_moyen_45deg', 0.35, at=M)
-        line('metallix', "Ta vitesse m'appartient.")
-        yield 50
+        yield line('metallix', t6)
         S.core(M, 0.15, 6)
-        # A7 Evan : « Alors rattrape-moi, fdp. » puis il disparaît d'un coup
+        # A7 Evan : « Alors rattrape-moi, fdp. » (petit temps) puis il disparaît d'un coup
         show(E, M, SA, L, K, A_, HN)
         AUR['a'] = E
         E.x = X_E0; E.face = -1; E.pose('pointe_du_doigt_dynamique'); E.y = 0.0; E.air = False
-        gp(E, 30.0, push=1.05, dur=24, label='A7 GP Evan', poses=['pointe_du_doigt_dynamique'])
-        line('evan', 'Alors rattrape-moi, fdp.')
+        gp(E, 30.0, push=1.05, dur=LD(t7), label='A7 GP Evan', poses=['pointe_du_doigt_dynamique'])
+        line('evan', t7)
         yield from til(F_DROP - 9)
 
     # ================================================================== B. LA COUR : rafales de rage
@@ -924,9 +938,9 @@ def build(N=2700):
         # respiration : « T'as toujours un coup de retard. »
         show(E, M, L, K, HN)
         E.pose('pointe_du_doigt'); E.face = 1 if M.x > E.x else -1
-        gp(E, 30.0, push=1.05, dur=40, label='B2r GP Evan', poses=['pointe_du_doigt'])
+        gp(E, 30.0, push=1.05, dur=54, label='B2r GP Evan', poses=['pointe_du_doigt'])
         line('evan', "T'as toujours un coup de retard.")
-        yield 40
+        yield 54                    # la vanne a son temps (le sous-titre reste sur le plan suivant)
         # ================== B2b : il recopie (le noyau s'allume à chaque coup) et frappe là où Evan ÉTAIT
         phrase('B2b : il recopie, un coup trop tard')
         show(E, M, SA, L, K, A_, HN)
@@ -1167,9 +1181,9 @@ def build(N=2700):
         # respiration : « Copie ça, grille-pain ! »
         show(E, M)
         E.pose('pointe_du_doigt_dynamique'); E.face = 1 if M.x > E.x else -1
-        gp(E, 30.0, push=1.05, dur=42, label='Cr GP Evan', poses=['pointe_du_doigt_dynamique'])
+        gp(E, 30.0, push=1.05, dur=56, label='Cr GP Evan', poses=['pointe_du_doigt_dynamique'])
         line('evan', 'Copie ça, grille-pain !')
-        yield 42
+        yield 56
         # ================== C3b : il reprend le dessus une seconde (la copie le rattrape), puis il reprend du retard
         phrase('C3b : la copie le rattrape une seconde')
         show(E, M)
@@ -1189,7 +1203,7 @@ def build(N=2700):
             H_(E, 'coup_de_pied_haut', 4.0, M, p=1, side=1, blink=True, blink_sch='blue', cam=camf(E, M, 13.0, label='C3b b', roll=4)),
             H_(E, 'homing_attack', 4.75, M, p=3, y=12.0, side=1, note='homing : retour au retard'),
         ], b0)
-        line_at(F(b0 + 1.0) + 22, 'evan', 'Ferme ta gueule, boîte de conserve !')
+        line_at(F(b0 + 1.0) + 14, 'evan', 'Ta gueule, boîte de conserve !')
         yield from D.join(t)
         # ================== C4 : la grande lame violette ; spin dash ; LA LAME SE BRISE
         phrase('C4 : la lame se brise')
@@ -1201,7 +1215,7 @@ def build(N=2700):
         cam.to(26, 'in', zmul=1.10)
         S.thrusters(M, 52, power=0.8, size=0.3)
         D.fx('orb', 26, 'under', x=M.x - 10, y=M.y, r=26, scheme='purple', alpha=0.45)
-        line('metallix', 'Assez joué.')
+        line('metallix', 'Assez joué.', delay=6)       # la vanne d'Evan a eu le temps d'être lue
         yield 12
         sfx('puissance/charge/montee_puissance', 0.5, dur=0.6, fo=0.2)
         sfx('puissance/electricite/bourdonnement_ht', 0.4, at=M, dur=0.9, fo=0.2)
@@ -1373,10 +1387,10 @@ def build(N=2700):
         show(EA, M)
         AUR['a'] = EA; AUR['pw'] = 1.0
         EA.x = 330.0; EA.face = 1; EA.pose('colere_poing'); EA.y = 0.0; EA.d = 0.0
-        gp(EA, 30.0, push=1.05, dur=46, label='C6 GP Evan')
-        line('evan', "C'est pour Darky.")
+        tC6 = "C'est pour Darky."
+        gp(EA, 30.0, push=1.05, dur=LD(tC6), label='C6 GP Evan')
         sfx('puissance/charge/aura', 0.5, at=EA)
-        yield 46
+        yield line('evan', tC6)
 
     # ================================================================== D. LES CAGES
     def sec_D():
@@ -1459,11 +1473,11 @@ def build(N=2700):
         set_view('toits')
         show(M, E)
         M.pose('leve_la_main', k=1); M.face = -1
-        gp(M, 26.0, push=1.04, dur=42, label='D6 GP Metallix')
-        sparks_core(42, every=6, k=0.6)
-        line('metallix', 'Négligeables.')
+        tD6 = 'Négligeables.'
+        gp(M, 26.0, push=1.04, dur=LD(tD6), label='D6 GP Metallix')
+        sparks_core(LD(tD6), every=6, k=0.6)
         sfx('tech/lasers/bourdonnement_transfo', 0.2, dur=1.4, fo=0.4)
-        yield 42
+        yield line('metallix', tD6)
         # D7 : Evan s'arrête net
         phrase('D7 : il s\'arrête net')
         show(E, M)
@@ -1477,48 +1491,51 @@ def build(N=2700):
         sfx(pick('combat/chutes/glissade_pierre'), 0.55, at=E, dur=0.5, fo=0.2)
         f_pause = D.f + 4
         D.kit['f_pause'] = f_pause
-        yield 26
+        TL['etat']['compte_fige'] = 10 - max(0, f_pause - CAGE_T0['ashura'] - 3) // 30
+        yield 30
         # D8 : « Un proprio, ça se bannit pas. » / insert sur les cages (compte figé) : « Ça se convainc. »
         show(M, E)
         M.pose('leve_la_main', k=1)
-        gp(M, 26.0, push=1.05, dur=52, label='D8 GP Metallix')
-        line('metallix', 'Un proprio, ça se bannit pas.')
-        sfx('ambiance/coeur/battement_coeur_lent', 0.5, f=D.f + 10, dur=5.0, fo=1.0)
-        yield 52
+        tD8 = 'Un proprio, ça se bannit pas.'
+        gp(M, 26.0, push=1.05, dur=LD(tD8), label='D8 GP Metallix')
+        sfx('ambiance/coeur/battement_coeur_lent', 0.5, f=D.f + 10, dur=6.5, fo=1.0)
+        yield line('metallix', tD8)
         set_view('cour')
         show(*GANG)
         L.pose('accroupie_tete_rentree', k=2)
         zg = 11.0
         cut('D8 insert cages', 'PM', 566.0, cam.cyg(zg) + 16, zg, hc=30)
-        cam.to(44, 'lin', zmul=1.04)
+        tD8b = 'Ça se convainc.'
+        cam.to(LD(tD8b), 'lin', zmul=1.04)
         cages_on(pause=f_pause)
         TL['cages'].append(dict(image=D.f, qui='tous', texte='compte figé (il clignote)'))
-        line('metallix', 'Ça se convainc.')
-        yield 44
+        yield line('metallix', tD8b)
         cages_off()
         # D9 : « Tu peux me frapper. »
         set_view('toits')
         show(M, E)
         M.pose('main_tendue_tete_basse'); M.face = -1
-        gp(M, 26.0, push=1.05, dur=48, label='D9 GP Metallix')
-        line('metallix', 'Tu peux me frapper.')
-        yield 48
+        tD9 = 'Tu peux me frapper.'
+        gp(M, 26.0, push=1.05, dur=LD(tD9), label='D9 GP Metallix')
+        yield line('metallix', tD9)
         # D10 : très gros plan Evan, le poing qui tremble, l'aura qui retombe : « Ou les garder. Pas les deux. »
         show(EA, M)
         AUR['a'] = EA
         EA.x = E.x; EA.face = 1; EA.pose('colere_poing'); EA.y = 0.0; EA.d = 0.0
-        gp(EA, 44.0, push=1.04, dur=84, label='D10 TGP Evan', tete=0.06, taille=1.6)
-        line('metallix', 'Ou les garder. Pas les deux.')
+        tD10 = 'Ou les garder. Pas les deux.'
+        n10 = LD(tD10) + 18                     # la réplique, puis le silence : il ne bouge plus
+        gp(EA, 44.0, push=1.04, dur=n10, label='D10 TGP Evan', tete=0.06, taille=1.6)
+        line('metallix', tD10)
         EA.jit = 0.8
 
         def fall():
-            for i in range(84):
-                AUR['pw'] = 0.9 - 0.6 * ease(i / 83.0, 'io')
+            for i in range(n10):
+                AUR['pw'] = 0.9 - 0.6 * ease(i / (n10 - 1.0), 'io')
                 EA.jit = 0.7
                 yield 1
         now(fall(), 'fx')
-        sfx('ambiance/coeur/battement_coeur_unique', 0.7, f=D.f + 62)
-        yield 84
+        sfx('ambiance/coeur/battement_coeur_unique', 0.7, f=D.f + n10 - 22)
+        yield n10
         D.mark('fin')
         yield D.N
 
@@ -1539,7 +1556,8 @@ def construire():
     D = build(fin)
     fc = D.kit.get('f_cage', D.N - 300)
     kit.musique(D, MUSIC, debut_s=MO, db=0.0, fondu_in=0.6, fondu_out=0.04,
-                cles=[(0, -7.0), (F_DROP - 40, -7.0), (F_DROP - 2, -3.0), (F_DROP, 0.0), (fc + 2, 0.0), (fc + 3, -60.0)],   # coupée net au claquement
+                cles=[(0, -60.0), (F_MUS, -60.0), (F_MUS + 18, -7.0), (F_DROP - 40, -7.0), (F_DROP - 2, -3.0), (F_DROP, 0.0),
+                      (fc + 2, 0.0), (fc + 3, -60.0)],   # entre sur le cri de rage ; coupée net au claquement
                 credit='« Vilified » par Matthew Pablo (www.matthewpablo.com) — CC-BY 3.0, OpenGameArt')
     verif_contacts(D)
     rythme(D)

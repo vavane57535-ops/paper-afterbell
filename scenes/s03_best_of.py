@@ -21,12 +21,24 @@ from engine import s03_bestof as sb
 from engine.gfx import W, H
 from engine.director import FPS
 
+# consigne de l'utilisateur : « rapide pour les combats, PAS rapide pour les dialogues, rallonge un peu »
+kit.TEMPO_DIALOGUE = 1.3
+kit.PAUSE_DIALOGUE = 15
+
 NOM = 's03'
 ANS = 3                                   # âge du serveur (« [X] ans » : à faire valider, structure §11)
-N_IMAGES = 2420
+N_IMAGES = 3418                           # dernier plan (rires devant la télé) : 60 images
 MUSIQUE = 'assets/music/libres/02_soiree_potes/chillin_with_my_friends.mp3'
 JINGLE = 'work/s03/deliciously_sour_48k.wav'        # converti depuis assets/music/libres/02_soiree_potes/deliciously_sour.mp3
 JINGLE_SRC = 'assets/music/libres/02_soiree_potes/deliciously_sour.mp3'
+
+# étalonnage : soirée chaude mais NEUTRE et lisible (retour de l'utilisateur : « très orange ») — le décor 'soir' sort déjà
+# chaud (ambiance '#b8988a' + lampes '#ffc070') : on rééquilibre le décor seul vers le neutre (bleu remonté, rouge baissé,
+# saturation un peu baissée), blancs presque blancs ; les persos gardent leurs vraies couleurs (contour lumineux crème
+# discret au lieu de l'orange de la cour) ; la lueur de la télé reste.
+GRADE_S03 = dict(sat=0.89, con=1.30, mul=(1.13, 0.915, 0.74), curve=0.45, pivot=0.5, shadows=(12, 2, -2), highlights=(9, 6, -1),
+                 floor=(0.55, 0.55, (30, 18, 20)))
+RIM_S03 = dict(kit.RIM_CHAUD, color='#ffe8cc', amt=0.4, halo=0.10)
 
 # plan des persos dans #général (vue 'general', d = 0) ; Ashura apparaît debout sur le canapé (y 13, d 44)
 X = dict(ink=-330.0, luna=-160.0, erzo=-95.0, darky=-25.0, sasaki=40.0, evan=105.0, hanane=170.0, ashura=-58.0)
@@ -47,13 +59,15 @@ TELE_DOS = dict(luna='de_dos', darky='de_dos', sasaki='de_dos_debout', erzo='de_
 def build():
     cartes = sb.cartes_tele(ANS)
     D, S = kit.scene(images=N_IMAGES, vue=di.bg('general', 'soir'), lumiere='crepuscule')
-    D.bg['grade'] = dict(kit.GRADE_BG, mul=(0.84, 0.81, 0.84), con=1.38, sat=1.12)     # intérieur chaud : moins sombre que la cour
+    D.bg['grade'] = dict(GRADE_S03)
     A = {}
     for k in X:
         A[k] = kit.acteur(D, k, X[k], face=FACE[k], d=44.0 if k == 'ashura' else (10.0 if k == 'ink' else 0.0), pose=POSE0[k])
     A['ashura'].y = 13.0; A['ashura'].visible = False
     A['hanane'].visible = False
     EA = kit.acteur(D, 'evan_alt', X['evan'], face=-1, pose='rire_tete_en_arriere'); EA.visible = False
+    for a in list(A.values()) + [EA]:
+        S.rim(a, **RIM_S03)
     I, L, K, DK, SK, E, HN, AS = (A[k] for k in ('ink', 'luna', 'erzo', 'darky', 'sasaki', 'evan', 'hanane', 'ashura'))
     st = dict(vue='general', tv=None, tv_fx=None, alarme=False, rires=[], decals=[], lueur=0.0)
 
@@ -228,7 +242,7 @@ def build():
         coupe(kit.plan_a_deux, E, HN, remplir=0.62, duree=70)
         etiq('evan', 52)
         n = kit.replique(D, 'evan', 'Tope là, la créatrice !', pose='tend_la_main', apres='tend_la_main')
-        yield n - 8
+        yield n - kit.PAUSE_DIALOGUE - 8
         HN.pose('pointe_du_doigt')
         ex0, ex1, ey0, ey1 = kit.bbox(E); hx0, hx1, hy0, hy1 = kit.bbox(HN)
         gap = hx0 - ex1                                  # main d'Evan (bord droit) contre le doigt d'Hanane (bord gauche)
@@ -451,7 +465,7 @@ def build():
         alt(False); E.pose('neutre_profil')
         AS.face = 1; AS.pose('yeux_fermes_tete_basse')
         gp(AS, pousse=1.0)
-        yield 22
+        yield 36                                       # réaction muette : la blague reviendra faire mal
         L.pose('neutre_bras_croises'); DK.pose('neutre')
 
         # 24. la télé : Erzo… quatre secondes
@@ -536,7 +550,7 @@ def build():
             a.pose(p)
         E.pose('choque'); E.face = -1
         gp(E, tete=0.16, hc=8.0, pousse=1.0)
-        yield 16
+        yield 26
         # 35. Darky : bordel, qu'est-ce qu'il se passe encore (comme dans sa vidéo) -> Sasaki, règle ce problème.
         DK.face = 1
         gp(DK)
@@ -553,7 +567,7 @@ def build():
         gp(SK, label='insert : téléphone (Nitro)')
         D.ui('s03_tel', 46, mode='nitro', voile=0.72, zoom=0.98, pousse=0.0015)
         snd('tech/notifications/kalimba_deux_notes_01', 0.8)
-        jingle(23.0, 30.0, vol=0.32, fi=0.8, fo=0.0)
+        jingle(45.0, 30.0, vol=0.32, fi=0.8, fo=0.0)
         yield 46
         # 37. Ink, de dos, sans se retourner
         gp(I)
@@ -561,7 +575,7 @@ def build():
         yield kit.replique(D, 'ink', 'Sasaki. Tu cliques sur rien sans me demander.')
         # 38. Sasaki : Oui oui.
         gp(SK)
-        yield kit.replique(D, 'sasaki', 'Oui oui.', pose='pouce_leve', dur=36)
+        yield kit.replique(D, 'sasaki', 'Oui oui.', pose='pouce_leve', dur=46)
         # 39. la fenêtre d'autorisation (hors champ, ils rient devant la télé)
         gp(SK, label='insert : fenêtre Autoriser')
         D.ui('s03_tel', 36, mode='auth', voile=0.72, zoom=0.98, t_fen=0, doigt=(16, None), pousse=0.002)
@@ -622,7 +636,7 @@ def mesures(D):
     rep = sorted(tl['repliques'], key=lambda r: r['image'])
     trous = [(b['image'] - (a['fin_image'])) / FPS for a, b in zip(rep, rep[1:])]
     for a, b in zip(rep, rep[1:]):
-        if b['image'] - a['fin_image'] > 9: print(f"    trou {(b['image'] - a['fin_image']) / FPS:.2f} s : {a['texte'][:30]!r} ({a['fin_image']}) -> {b['texte'][:30]!r} ({b['image']})")
+        if b['image'] - a['fin_image'] > 9 + kit.PAUSE_DIALOGUE: print(f"    trou {(b['image'] - a['fin_image']) / FPS:.2f} s : {a['texte'][:30]!r} ({a['fin_image']}) -> {b['texte'][:30]!r} ({b['image']})")
     m = dict(duree_s=round(dur, 2), coupes=len(cs), coupes_par_min=round(len(cs) / dur * 60, 1),
              plan_moyen_s=round(dur / max(1, len(cs)), 2), contacts=len(tl['impacts']),
              contacts_par_s=round(len(tl['impacts']) / dur, 3), repliques=len(rep),

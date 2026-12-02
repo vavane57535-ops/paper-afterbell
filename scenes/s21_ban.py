@@ -1,20 +1,21 @@
-"""SCÈNE 21 « /ban » — 37 s (27:58 -> 28:35), le toit de la tour à l'aube (rose et or). Triomphe calme.
+"""SCÈNE 21 « /ban » — 41 s (27:58 -> 28:39), le toit de la tour à l'aube (rose et or). Triomphe calme.
 Fiche : story/structure.md §4 (scène 21) ; elle enchaîne sur la scène 20 (dernier coup à 209,2 s de SA musique, compte à
-rebours figé à 00:03, Evan doré, Metallix fendu qui crache des étincelles).
+rebours figé à 00:03, Evan doré, Metallix fendu qui crache des étincelles). Dialogues posés (kit.TEMPO_DIALOGUE = 1,3,
+kit.PAUSE_DIALOGUE = 15 : consigne « rapide pour les combats, pas pour les dialogues »).
 
   0,0   la fin de SA musique (evan_erzo_vs_metallix_3m32 de 210,2 s à la fin, sans fondu d'entrée) : Metallix, debout, abîmé,
         tombe à genoux ; le cadran du toit et la pastille restent figés sur 00:03 ; le ciel est encore fissuré
   2,9   silence, le vent : le noyau s'éteint (étincelles)
   4,3   LE SCAN DU SERVEUR, BLEU (l'interface des héros) : « METALLIX / MEMBRE / AUCUN RÔLE » — « MENACE : NÉGLIGEABLE »
   7,4   Erzo : « Négligeable. »
-  8,9   Metallix : « Ils… finissent toujours… par partir. » — les notifications d'arrivée répondent pendant qu'il parle
-  11,5  Evan regarde la cour (de dos) ; la cour pleine, vue d'en haut, des gens arrivent encore
-  15,0  Evan : « Pas ceux-là. »  ->  « /ban Metallix »  ->  « Metallix a été banni du serveur. »  ; il part en pixels gris
-  21,8  Darky : « Bon débarras. »
-  23,3  le ciel se répare (fissures qui se referment, reflet doré) ; Evan redevient bleu
-  27,1  la liste des salons : des trous (#bienvenue, #règles, #annonces, #best-of, #memes) ; #bienvenue s'éclaire
-  30,6  Hanane regarde ce trou-là, puis fait un petit signe de tête à Evan ; Evan répond oui de la tête
-  34,1  plan final : la bande de dos, face à l'aube et à la cour ; fondu au noir (la scène 22 est le lendemain)
+  9,7   Metallix : « Ils… finissent toujours… par partir. » — les notifications d'arrivée répondent pendant qu'il parle
+  13,3  Evan regarde la cour (de dos) ; 15,1 la cour pleine, vue d'en haut, des gens arrivent encore
+  17,1  Evan : « Pas ceux-là. »  ->  19,3 « /ban Metallix »  ->  21,2 « Metallix a été banni du serveur. »  ; pixels gris
+  24,5  Darky : « Bon débarras. »
+  26,7  le ciel se répare (fissures qui se referment, reflet doré) ; 28,7 Evan redevient bleu
+  30,5  la liste des salons : des trous (#bienvenue, #règles, #annonces, #best-of, #memes) ; #bienvenue s'éclaire
+  34,0  Hanane regarde ce trou-là, puis fait un petit signe de tête à Evan ; Evan répond oui de la tête
+  37,9  plan final : la bande de dos, face à l'aube et à la cour ; fondu au noir (la scène 22 est le lendemain)
 Musique : la fin de SA musique, puis silence et vent ; « Leap Into Eternity » (Matthew Pablo, CC-BY 3.0) entre en douceur
 sur le ban (fiche : « silence, le vent, puis Leap Into Eternity en douceur »).
 
@@ -36,10 +37,12 @@ from engine.director import FPS
 from engine.gfx import W, H, ease
 
 B.register()
+kit.TEMPO_DIALOGUE = 1.3          # consigne : rapide pour les combats, PAS pour les dialogues
+kit.PAUSE_DIALOGUE = 15
 _ui.UI['s20_compte'] = F20.compte_ui
 
 NOM = 's21'
-N = 1110
+N = 1240
 WORK = os.path.join(ROOT, 'work', 's21')
 MUS = 'assets/music/evan_erzo_vs_metallix_3m32.wav'
 MUS_T0 = 210.2
@@ -59,18 +62,20 @@ DP = dict(metallix=0.0, evan=0.0, erzo=12.0, hanane=26.0, sasaki=40.0, ink=12.0,
 F_KNEEL = 34
 F_SCAN = 130
 F_ERZO = 225
-F_MET = 270
-F_NOTIF0 = 316
-F_EVAN = 452
-F_CMD = 500
-F_BAN = 556
-F_DISS = 560
-F_DARKY = 655
-F_CIEL = 698
-F_BLEU = 760
-F_SALONS = 812
-F_HANANE = 918
-F_FIN = 1022
+F_MET = 294
+F_NOTIF0 = 350
+F_DOS = 398
+F_COUR = 452
+F_EVAN = 514
+F_CMD = 580
+F_BAN = 636
+F_DISS = F_BAN + 4
+F_DARKY = F_BAN + 99
+F_CIEL = 800
+F_BLEU = F_CIEL + 62
+F_SALONS = F_BLEU + 52
+F_HANANE = F_SALONS + 106
+F_FIN = F_HANANE + 116
 
 
 # ------------------------------------------------------------------------------------------- musique de la scène
@@ -252,14 +257,14 @@ def build():
     for j in range(150):
         late = j >= 138
         GENS.append(dict(x=float(rr.uniform(-420, 760)), d=float(rr.uniform(-40, 560)),
-                         f=(F_NOTIF0 + 84 + int(rr.integers(0, 40)) if late else -300), col=R19.PNJ_COLS[j % 8],
+                         f=(F_COUR + 2 + int(rr.integers(0, 40)) if late else -300), col=R19.PNJ_COLS[j % 8],
                          forme=int(rr.integers(0, 3)), face=int(rr.choice([-1, 1])), h=float(rr.uniform(26, 32))))
 
     # ================================================================== LE DÉROULÉ
     def main():
         D.go(etincelles(), 'fx')
-        sfx('ambiance/vent/vent_parc_01', 0.55, dur=24.5, fi=1.2, fo=1.5, f=8)
-        sfx('ambiance/vent/vent_foret_01', 0.5, dur=(N - 700) / FPS, fi=1.5, fo=1.0, f=700)
+        sfx('ambiance/vent/vent_parc_01', 0.55, dur=(F_CIEL + 40 - 8) / FPS, fi=1.2, fo=1.5, f=8)
+        sfx('ambiance/vent/vent_foret_01', 0.5, dur=(N - F_CIEL) / FPS, fi=1.5, fo=1.0, f=F_CIEL)
         hud = D.ui('s20_compte', 76, sec=3, frozen=True, alpha=1.0)
 
         # ---- S1 : il est encore debout, fendu ; la fin de SA musique
@@ -331,13 +336,13 @@ def build():
         yield until(F_ERZO - 3)
 
         # ---- S5 : Erzo — « Négligeable. »
-        gp(K, 'S5 GP Erzo : Négligeable.', 46)
+        gp(K, 'S5 GP Erzo : Négligeable.', F_MET - 2 - D.f)
         yield 3
         yield kit.replique(D, 'erzo', 'Négligeable.', pose='ouvre_un_oeil', apres='pensif_profil_poing_menton')
         yield until(F_MET - 2)
 
         # ---- S6 : Metallix — « Ils… finissent toujours… par partir. » ; les arrivées répondent
-        gp_m('S6 GP Metallix à genoux', sx=0.64, fill=0.72, dur=78, pousse=1.04)
+        gp_m('S6 GP Metallix à genoux', sx=0.64, fill=0.72, dur=F_DOS - D.f, pousse=1.04)
         yield 2
         kit.replique(D, 'metallix', 'Ils… finissent toujours… par partir.')
         yield until(F_NOTIF0)
@@ -345,29 +350,29 @@ def build():
         notif('Kévin', col=R19.PNJ_COLS[0])
         yield until(F_NOTIF0 + 16)
         notif('Inès', col=R19.PNJ_COLS[1]); compteur('1 025')
-        yield until(345)
+        yield until(F_DOS)
 
         # ---- S7 : Evan se tourne vers la cour (de dos)
         E.pose('de_dos')
         zc = 7.0
-        cut('S7 Evan de dos : il regarde la cour', E.x + 0.16 * W / zc, (0.90 * H - H / 2) / zc, zc, hc=40, plan='large', dur=53,
+        cut('S7 Evan de dos : il regarde la cour', E.x + 0.16 * W / zc, (0.90 * H - H / 2) / zc, zc, hc=40, plan='large', dur=F_COUR - F_DOS,
             pousse=1.03)
         D.kit['triche'][K] = (K.x, K.d); K.x = 150.0              # Erzo hors du cadre (annulé au cadrage suivant)
         yield 5
         notif('Yanis', texte='et 6 autres ont rejoint le serveur', col=R19.PNJ_COLS[2]); compteur('1 032')
         yield 18
         notif('Nina', col=R19.PNJ_COLS[3]); compteur('1 033')
-        yield until(398)
+        yield until(F_COUR)
 
         # ---- S8 : la cour pleine, vue d'en haut ; des gens arrivent encore
         cache_toit()
         kit.decor(D, de.bg('plongee', 'aube'))
         D.bg['grade'] = dict(GRADE_AUBE)
         de.cam_plongee(cam, 220, z=3.0, hauteur=540, pieds=0.64)
-        kit._coupe(D, 'large', 'S8 plongée : la cour pleine', cam.cx, cam.cy, cam.z, cam.hc, 52, False, 1.0)
+        kit._coupe(D, 'large', 'S8 plongée : la cour pleine', cam.cx, cam.cy, cam.z, cam.hc, F_EVAN - 2 - F_COUR, False, 1.0)
         de.cam_plongee(cam, 220, z=3.0, hauteur=540, pieds=0.64)
-        cam.to(52, 'lin', zmul=1.05)
-        D.fx('s19_foule', 52, 'under', gens=GENS, f0=D.f, bg=dict(D.bg), lum=1.0, hop_from=D.f - 40)
+        cam.to(F_EVAN - 2 - F_COUR, 'lin', zmul=1.06)
+        D.fx('s19_foule', F_EVAN - 2 - F_COUR, 'under', gens=GENS, f0=D.f, bg=dict(D.bg), lum=1.0, hop_from=D.f - 40)
         sfx('ambiance/foule_reactions/acclamations_foule_02', 0.45, dur=2.2, fi=0.3, fo=0.8)
         yield 6
         notif('Max', texte='et 18 autres ont rejoint le serveur', col=R19.PNJ_COLS[4]); compteur('1 052')
@@ -379,9 +384,9 @@ def build():
         toit()
         range_ui()
         E.pose('neutre_profil'); E.face = -1
-        gp(E, 'S9 GP Evan : Pas ceux-là.', 50, taille=0.92, tete=0.16, hc=E.y + 8)
+        gp(E, 'S9 GP Evan : Pas ceux-là.', F_CMD - D.f, taille=0.92, tete=0.16, hc=E.y + 8)
         D.post['bloom_gain'] = 0.22                      # Evan doré sur le ciel d'or : on retient le halo pour qu'il reste lisible
-        D.fx('shade', 50, 'under', y0=0.95, y1=0.0, amt=0.42, color=(70, 30, 60))
+        D.fx('shade', F_CMD - D.f, 'under', y0=0.95, y1=0.0, amt=0.42, color=(70, 30, 60))
         yield 2
         kit.replique(D, 'evan', 'Pas ceux-là.', acteur=E, pose='sur_de_lui_yeux_mi_clos', apres='sur_de_lui_yeux_mi_clos')
         yield until(F_CMD)
@@ -390,7 +395,7 @@ def build():
         E.pose('tend_la_main')
         D.post['bloom_gain'] = 0.5
         kit.plan_a_deux(D, E, M, duree=56, label='S10 plan à deux : /ban Metallix')
-        D.ui('s19_saisie', 60, cmd='/ban Metallix', t_type=4, t_send=24, reponse='Metallix a été banni du serveur.', t_rep=4)
+        D.ui('s19_saisie', F_BAN - F_CMD, cmd='/ban Metallix', t_type=4, t_send=24, reponse='Metallix a été banni du serveur.', t_rep=4)
         yield 4
         sfx('tech/clavier/clavier_rapide_01', 0.55, dur=0.65, fo=0.1)
         yield 20
@@ -411,13 +416,13 @@ def build():
         montre(M, False)
         sfx('puissance/teleportation/magie_resonance_01', 0.7, at=M, dur=4.0, fo=1.5)
         sfx('tech/glitch/interference_hf_02', 0.3, dur=1.0, fo=0.4)
-        yield until(604)
+        yield until(F_BAN + 48)
         cut_toit('S11b il part en pixels', M.x, 11.0, off=-6, hc=26, plan='insert', dur=51, pousse=1.05)
         sfx('puissance/teleportation/magie_scintille_02', 0.5, at=M)
         yield until(F_DARKY - 3)
 
         # ---- S12 : Darky — « Bon débarras. »
-        gp(DK, 'S12 GP Darky : Bon débarras.', 46, autres=[(A, -122.0)])
+        gp(DK, 'S12 GP Darky : Bon débarras.', F_CIEL - D.f, autres=[(A, -122.0)])
         yield 3
         kit.replique(D, 'darky', 'Bon débarras.', pose='sourire_moqueur', apres='neutre')
         yield until(F_CIEL)
@@ -434,10 +439,12 @@ def build():
         yield until(F_BLEU)
         EB.x, EB.d, EB.face = E.x, E.d, -1
         EB.pose('sur_de_lui_yeux_mi_clos'); E.pose('sur_de_lui_yeux_mi_clos'); montre(EB, True)
+        EB.alpha = 0.0                        # fondu enchaîné : l'or s'en va, le bleu revient (EB est dessiné par-dessus)
         z13 = 13.0
         cut('S13b Evan redevient bleu', E.x - 0.08 * W / z13, cam.cyg(z13) + 12, z13, hc=26, plan='insert', dur=52, pousse=1.03)
         yield 8
         D.go(D.tween(E, 'alpha', 0.0, 26, 'io'))
+        D.go(D.tween(EB, 'alpha', 1.0, 26, 'io'))
         D.fx('sparks', 30, 'over', x=E.x, y=E.y + 14, n=26, speed=0.7, scheme='gold', ang=90, spread=140, g=-0.02)
         D.fx('rays', 30, 'over', x=E.x, y=E.y + 16, n=10, len=60, color=(120, 220, 255), alpha=0.35, spin=0.01, fadein=6, fadeout=14)
         sfx('puissance/charge/descente_puissance_01', 0.5, at=E)
@@ -451,7 +458,7 @@ def build():
                 ('join', 'Lucas a rejoint le serveur.', '06:02'), ('join', 'Mehdi et 23 autres ont rejoint le serveur.', '06:03')]
         D.ui('s21_salons', 56, messages=msgs, t_msgs=4, zoom=1.0, pousse=0.0009, foc=(0.0, 380.0))
         sfx('tech/clavier/souris_clic_01', 0.5)
-        yield until(868)
+        yield until(F_SALONS + 56)
         kit._coupe(D, 'insert', 'S14b le trou de #bienvenue', cam.cx, cam.cy, cam.z, 30.0, 50, False, 1.0)
         D.ui('s21_salons', 50, messages=[], t_focus=8, zoom=1.55, pousse=0.0010, foc=(20.0, 30.0))      # tout tient dans l'image
         yield until(F_HANANE)
@@ -465,12 +472,12 @@ def build():
         montre(EB, False); montre(E, False)
         montre(EA, True); EA.pose('neutre_profil_droite')
         HN.pose('yeux_fermes')
-        gp(HN, 'S15a GP Hanane : le trou de #bienvenue', 44, autres=[(EA, 0.0)])
-        yield 26
+        gp(HN, 'S15a GP Hanane : le trou de #bienvenue', 50, autres=[(EA, 0.0)])
+        yield 30
         HN.pose('neutre_poings_sur_hanches')
-        yield until(962)
-        kit.plan_a_deux(D, EA, HN, duree=60, label='S15b Hanane, signe de tête ; Evan : oui')
-        yield 10
+        yield until(F_HANANE + 50)
+        kit.plan_a_deux(D, EA, HN, duree=F_FIN - D.f, label='S15b Hanane, signe de tête ; Evan : oui')
+        yield 14
         HN.pose('yeux_fermes')                     # le petit signe de tête
         yield 9
         HN.pose('regard_en_coin')
@@ -488,9 +495,9 @@ def build():
             a.pose(pose)
         montre(EA, False); montre(E, False); montre(EB, True)
         zf = 4.6
-        cut('S16 final : de dos, face à l\'aube', -10.0, (0.80 * H - H / 2) / zf, zf, hc=34, plan='large', dur=88, douce=False)
-        cam.to(88, 'io', zmul=1.05, cy=cam.cy + 6)
-        D.fx('motes', 88, 'screen', n=30, kind='dust', wind=(0.6, -0.25), size=0.6, alpha=0.45, fadein=10)
+        cut('S16 final : de dos, face à l\'aube', -10.0, (0.80 * H - H / 2) / zf, zf, hc=34, plan='large', dur=N - F_FIN, douce=False)
+        cam.to(N - F_FIN, 'io', zmul=1.06, cy=cam.cy + 6)
+        D.fx('motes', N - F_FIN, 'screen', n=30, kind='dust', wind=(0.6, -0.25), size=0.6, alpha=0.45, fadein=10)
         yield until(N)
 
     D.run(main())

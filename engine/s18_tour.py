@@ -265,7 +265,7 @@ def fx_ciel(dst, cam, age, dur, seed, p):
     size = int(max(46, min(150, p.get('size', 30.0) * s)))
     if 'px' in p: size = int(p['px'])
     if 'sx' in p: sx, sy = p['sx'] * W, p['sy'] * H
-    l1 = 'SUPPRESSION : ' + compte(f, p.get('depart', 335.0))
+    l1 = 'SUPPRESSION : ' + compte(f, p.get('depart', 335.0), p.get('fps', 30.0))
     l2 = 'CORBEILLE INCLUSE'
     s2 = int(size * 0.5)
     tw = max(_ui.text_w(l1, 'montb', size), _ui.text_w(l2, 'montb', s2) + s2)

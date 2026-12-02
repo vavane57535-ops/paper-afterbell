@@ -32,8 +32,10 @@ from engine.camera import Cam
 from engine.gfx import W, H
 from engine.moves import smoke_to
 
+kit.TEMPO_DIALOGUE = 1.3 ; kit.PAUSE_DIALOGUE = 15     # consigne : rapide pour les combats, PAS pour les dialogues
+
 NOM = 's05'
-N = 1826
+N = 2235
 MUSIQUE = 'assets/music/libres/04_arrivee_mechant/theyre_here.mp3'
 MUS_T = 47.8
 
@@ -183,7 +185,9 @@ def build():
         old = (a.rim, a.noblur, a.white)
         S.rim(a, **RIM_SCAN); a.noblur = True; a.white = 0.22
         S.scan(n, target=a, lock_at=lock_at, card=dict(threat=threat, t0=lock_at + 8), msg=msg, glitch_at=glitch_at,
-               start=start, roles=ROLES, roles_label='CIBLES 8', max_s=2.2)
+               start=start, roles=ROLES, roles_label='CIBLES 8', max_s=2.2, tint=0.0)
+        # la teinte rouge du scanner est LIMITÉE AU CADRE de la cible : le reste de l'image garde ses couleurs
+        D.fx('s05_zone', n, 'screen', box=kit.bbox(a), marge=0.32, feather=48, dim=0.82)
         sfx('tech/glitch/interference_hf_04', 0.32, dur=n / FPS, fi=0.03, fo=0.12, start=0.2)
         sfx('tech/servos/servo_petit_20deg', 0.35, f=D.f + lock_at, dur=0.2, fo=0.05)
         sfx('puissance/electricite/disjoncteur_01', 0.42, f=D.f + lock_at)
@@ -322,17 +326,17 @@ def build():
 
         # ---------------------------------------------------------- 8. « …Ink ? C'est toi ? »
         I.face = 1; K.face = 1; I.pose('neutre'); K.pose('main_a_la_joue_dubitatif')
-        kp(kit.plan_a_deux, I, K, duree=50, label='8 Erzo et Ink', pousse=1.03)
+        kp(kit.plan_a_deux, I, K, duree=120, label='8 Erzo et Ink', pousse=1.03)
         yield 3
         yield kit.replique(D, 'erzo', "…Ink ? C'est toi ?", pose='parle_bouche_ouverte', apres='main_a_la_joue_dubitatif')
 
         # ---------------------------------------------------------- 9. « Je suis à côté de toi, abruti. »
-        kp(kit.champ, I, K, duree=70, label='9 champ Ink (amorce Erzo)', pousse=1.03)
+        kp(kit.champ, I, K, duree=120, label='9 champ Ink (amorce Erzo)', pousse=1.03)
         yield 2
         n9 = kit.replique(D, 'ink', 'Je suis à côté de toi, abruti.', pose='blase')
-        yield n9 - 6
-        K.face = -1; K.pose('gene_se_gratte_la_tete')
-        yield 6
+        yield n9 - 8
+        K.face = -1; K.pose('gene_se_gratte_la_tete')                # réaction muette : Erzo se gratte la tête
+        yield 14
 
         # ---------------------------------------------------------- 10. les yeux rouges s'allument (16 images)
         I.face = 1; K.face = 1
@@ -430,6 +434,15 @@ def build():
         # ---------------------------------------------------------- 17. SCANNER : Ink puis le staff
         scanner(I, 36, 'MENACE : ÉLEVÉE', lock_at=6, start=(-200.0, 120.0))
         yield 36
+        # ---------------------------------------------------------- 17b. plan normal : Metallix se tourne vers le staff
+        M.face = 1; M.pose('neutre')
+        kp(kit.plan_groupe, M, AS, LU, marge=0.06, duree=40, label='17b Metallix se tourne vers le staff', pousse=1.03)
+        S.eyes(M, 1.0, 2, streak=0.6)
+        sfx('tech/servos/servo_moyen_45deg', 0.5, at=M)
+        yield 12
+        AS.pose('rictus_se_reprend')
+        yield 14
+        AS.pose('garde_prete')
         scanner(AS, 26, 'MENACE : MOYENNE', lock_at=4, start=(-160.0, 90.0))
         yield 26
         scanner(LU, 24, 'MENACE : MOYENNE', lock_at=3, start=(-120.0, 60.0))
@@ -457,6 +470,15 @@ def build():
         cam.shake(10, 8)
         yield kit.replique(D, 'erzo', 'NÉGLIGEABLE ??', acteur=KA, pos='cri', geste='crie_en_pointant', fps=8, apres='crie_et_pointe')
         tous(); KA.visible = False
+
+        # ---------------------------------------------------------- 20b. plan normal : Darky se fout de lui
+        DK.face = -1; DK.pose('neutre_face_camera')
+        kp(kit.gros_plan, DK, duree=60, label='20b GP Darky ricane', pousse=1.03)
+        yield 3
+        DK.play('rire', fps=7, loop='once')
+        sfx('voix/generique/rire_homme_01', 0.6, at=DK)
+        yield 30
+        DK.pose(POSE_APRES['darky'])
 
         # ---------------------------------------------------------- 21. SCANNER : Hanane / elle le fixe
         scanner(HA, 36, 'MENACE : NÉGLIGEABLE', lock_at=6, glitch_at=(18,),
@@ -488,7 +510,7 @@ def build():
         cx, cy = cadre(DK, zc, sx=0.62, pieds=0.84)
         coupe('24 Darky charge', cx, cy, zc, plan='action')
         cam.follow(DK, z=zc, sp=0.35, offx=-40, offy=0)
-        n24 = kit.replique(D, 'darky', 'JE VAIS TE DÉMONTER, GRILLE-PAIN DE WISH !', pos='cri')
+        n24 = kit.replique(D, 'darky', 'JE VAIS TE DÉMONTER, GRILLE-PAIN DE WISH !', pos='cri', dur=68)   # combat : tempo serré
         D.fx('lines_d', 40, 'screen', ang=180, n=26, speed=260, len=520, alpha=0.32, color=(240, 236, 230), fadein=3, fadeout=6)
         t_run = 36
         D.go(D.move(DK, x=x_hit, dur=t_run, e='in'))
@@ -581,18 +603,18 @@ def build():
 
         # ---------------------------------------------------------- 28. « J'ai lu tous vos messages. »
         M.face = -1; M.pose('face_tete_basse')
-        kp(kit.gros_plan, M, duree=60, label='28 GP Metallix', pousse=1.035)
+        kp(kit.gros_plan, M, duree=120, label='28 GP Metallix', pousse=1.035)
         yield 2
         yield kit.replique(D, 'metallix', "J'ai lu tous vos messages.")
 
         # ---------------------------------------------------------- 29. « Même ceux que vous avez supprimés. » sur Evan et Ink
         E.pose('choque'); I.pose('bras_croises')
-        kp(kit.plan_a_deux, E, I, duree=66, label='29 Evan et Ink écoutent', pousse=1.03)
+        kp(kit.plan_a_deux, E, I, duree=120, label='29 Evan et Ink écoutent', pousse=1.03)
         yield kit.replique(D, 'metallix', 'Même ceux que vous avez supprimés.', pos='bas')
 
         # ---------------------------------------------------------- 30. « …Même ceux de 2 h du mat ? »
         K.face = 1; K.pose('gene_se_gratte_la_tete')
-        kp(kit.gros_plan, K, duree=58, label='30 GP Erzo', pousse=1.03)
+        kp(kit.gros_plan, K, duree=120, label='30 GP Erzo', pousse=1.03)
         yield 1
         yield kit.replique(D, 'erzo', '…Même ceux de 2 h du mat ?', pose='gene_se_gratte_la_tete')
 
@@ -616,7 +638,7 @@ def build():
         M.x, M.y = x_stop + 70, 26
         M.pose('fonce_en_vol', k=1); M.air = True
         za2 = None
-        kp(kit.plan_a_deux, K, M, duree=60, label='31b nez à nez', pousse=1.03)
+        kp(kit.plan_a_deux, K, M, duree=120, label='31b nez à nez', pousse=1.03)
         K.pose('gene_se_gratte_la_tete')
         M.trail_n = 4; M.trail_alpha = 0.45
         D.go(D.move(M, x=x_stop, y=8, dur=4, e='out3'))
@@ -637,9 +659,10 @@ def build():
         M.face = 1; M.pose('tir_canon_bras', k=0); M.y = 0; M.air = False
         M.x = K.x + 62
         z32 = 3.0
-        coupe('32 Joyeux anniversaire', M.x + 70, (0.86 - 0.5) * H / z32 + 18, z32, hc=60, plan='large', pousse=1.08, duree=46)
-        n32 = kit.replique(D, 'metallix', 'Joyeux anniversaire.', pos='haut')
-        yield 6
+        d32 = kit.duree_lecture('Joyeux anniversaire.')
+        coupe('32 Joyeux anniversaire', M.x + 70, (0.86 - 0.5) * H / z32 + 18, z32, hc=60, plan='large', pousse=1.08, duree=d32 + 12)
+        kit.replique(D, 'metallix', 'Joyeux anniversaire.', pos='haut')
+        yield max(6, d32 - 22)                       # le bras se lève sur la fin de la phrase ; le tir part juste après
         M.play('tir_canon_bras', fps=8, loop='once')
         sfx('tech/servos/mecanisme_robot_03', 0.6, at=M)
         sfx('tech/lasers/grand_ressort_tension_02', 0.4, f=D.f + 10, at=M)
@@ -674,7 +697,7 @@ def build():
 
         # ---------------------------------------------------------- 33. « C'est le dernier. »
         M.pose('tir_canon_bras', k=3)
-        kp(kit.gros_plan, M, duree=46, label='33 GP Metallix', pousse=1.04)
+        kp(kit.gros_plan, M, duree=90, label='33 GP Metallix', pousse=1.04)
         yield 2
         n33 = kit.replique(D, 'metallix', "C'est le dernier.", pose='main_tendue_tete_basse')
         yield n33 - 4
@@ -698,10 +721,10 @@ def build():
         yield 10
 
         # ---------------------------------------------------------- 35. « Tant que le staff est là, tu touches à rien. »
-        kp(kit.champ, AS, M, duree=50, label='35 champ Ashura (amorce Metallix)', pousse=1.03)
+        kp(kit.champ, AS, M, duree=110, label='35 champ Ashura (amorce Metallix)', pousse=1.03)
         yield 2
         n35 = kit.replique(D, 'ashura', 'Tant que le staff est là, tu touches à rien.', pose='pointe_du_doigt', apres='garde_prete')
-        yield 46
+        yield n35 - kit.PAUSE_DIALOGUE - 22          # Luna déboule sur la fin de sa phrase
 
         # ---------------------------------------------------------- 35b. Luna le rejoint en 6 images, la flamme s'allume
         x_lu = max(AS.x + 44.0, contact_x(AS, 'garde_prete', LU, ('derape', 2), side=+1, lo=1) + 12.0)
