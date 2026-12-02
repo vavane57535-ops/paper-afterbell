@@ -264,7 +264,7 @@ def film_unique(sc, haut, crf, cible_mio, preset='medium', ab=160):
     sh(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lv,
         '-f', 'concat', '-safe', '0', '-i', la, '-i', meta,
         '-map', '0:v:0', '-map', '1:a:0', '-map_metadata', '2', '-map_chapters', '2',
-        '-c:v', 'copy', '-c:a', 'aac', '-b:a', f'{ab}k', '-ar', str(SR),
+        '-c:v', 'copy', '-af', 'volume=-1.2dB', '-c:a', 'aac', '-b:a', f'{ab}k', '-ar', str(SR),
         '-metadata', 'title=Le Grand Raid', '-metadata:s:a:0', 'language=fra',
         '-movflags', '+faststart', nom])
     taille = os.path.getsize(nom) / 2**20
