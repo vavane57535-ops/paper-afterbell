@@ -138,7 +138,7 @@ def _build(N, music_debut):
         return ks[(i * 7 + 3) % len(ks)] if len(ks) > 3 else ks[i % len(ks)]
 
     def sfx(name, vol=1.0, f=None, at=None, coup=None, **kw):
-        if name.endswith('_') or name.endswith('/'): name = pick(name)
+        if name.endswith('_') or name.endswith('/') or kit._cle_son(name)[1] is None: name = pick(name)
         return kit.sfx(D, name, vol, at=at, f=f, coup=coup, **kw)
 
     def U():
@@ -693,7 +693,7 @@ def _build(N, music_debut):
         D.fx('debris', 26, 'over', x=K.x - 8, y=2, n=18, speed=0.04 * u, ang=90, spread=120, pal='rock', size=0.8, g=0.004 * u)
         dust(K.x - 10, 0, 'dust_xl', layer='under', dur=24)
         cam.shake(50, 14); cam.punch(0.12)
-        sfx('combat/sol/sol_craque_0', 1.0, at=K, coup=3); sfx('combat/chutes/impact_sol_lourd_0', 1.0, at=K, coup=3)
+        sfx('combat/sol/impact_pierre_', 1.0, at=K, coup=3); sfx('combat/sol/debris_pierres_', 0.7, at=K); sfx('combat/chutes/impact_sol_lourd_0', 1.0, at=K, coup=3)
         sfx('puissance/grondements/grondement_sol_0', 0.6, dur=1.2, fo=0.5, align=False)
         # Evan saute au-dessus de l'onde (esquive)
         e = ev(False); own(e)
@@ -854,7 +854,7 @@ def _build(N, music_debut):
         for k_, dx_ in enumerate((-14, -32, 10, 28, -52)):
             D.decal('crack', K.x + dx_, 3 + (k_ % 3) * 4, 20)
         cam.shake(120, 18)
-        sfx('combat/coups/coup_poing_tres_lourd_02', 1.0, coup=4); sfx('combat/sol/sol_craque_0', 0.9, coup=4)
+        sfx('combat/coups/coup_poing_tres_lourd_02', 1.0, coup=4); sfx('combat/sol/impact_pierre_', 0.9, coup=4); sfx('combat/sol/craquement_sec_', 0.8)
         sfx('puissance/grondements/tremblement_01', 0.7, start=2.0, dur=2.5, fi=0.02, fo=1.2, align=False)
         yield 10
         # Evan TRAVERSE LA COUR : projeté vers la gauche, suivi par la caméra, il laboure le gravier jusqu'aux pieds de Luna
