@@ -235,19 +235,28 @@ def build(N=6000):
         return hx, hy
 
     def strike(Att, mv, Vic, power=2, scheme='white', fps=None, side=None, ang=None, fr=None, note='', kill_v=None, react=None,
-               approach=18.0, e='in', snd=True, metal=True):
-        """coup complet sur Vic : élan, l'image d'impact du catalogue touche AU PIXEL, effets, arrêt court ; renvoie (hx, hy)"""
+               approach=18.0, e='in', snd=True, metal=True, blocked=None):
+        """coup complet sur Vic : élan, l'image d'impact du catalogue touche AU PIXEL, effets, arrêt court ; renvoie (hx, hy).
+        blocked = pose de garde de Vic : le coup est PARÉ (étincelles, son de parade, petite poussée)."""
         m = S.move_def(Att, mv); an = Att.sh.anim(m['anim']); ci = m['contact']
         fps = fps or an['fps'] or 14
         nb = max(1, int(round(ci * FPS / fps)))
         if side is None: side = 1 if Att.x >= Vic.x else -1
+        if blocked: Vic.pose(blocked); Vic.face = side
         xt = place_contact(Att, Vic, mv, side=side)
         Att.face = -side
         if abs(Att.x - xt) > approach * 3 or abs(Att.x - xt) < 2: Att.x = xt + side * approach
         Att.play(mv, fps=fps, loop='once')
-        if nb > 1: D.go(D.move(Att, x=xt, dur=nb, e=e))
+        if nb > 1: D.go(D.move(Att, x=xt, dur=nb - 1, e=e))
         if nb > 0: yield nb
-        Att.x = xt
+        Att.x = place_contact(Att, Vic, mv, side=side)       # recalé sur la position réelle de la cible à l'image d'impact
+        if blocked:
+            hx, hy = contact(Att, Vic, mv, 1, 'white', ang=ang, note=note)
+            TL['impacts'][-1]['type'] = 'parade'
+            pick('combat/parades/parade_garde', 6, 0.8, at=Vic)
+            D.go(D.move(Vic, dx=-side * -1 * 0 - (Att.face) * -6 * -1, dur=4, e='out'))
+            freeze(1); yield 1
+            return hx, hy
         hx, hy = contact(Att, Vic, mv, power, scheme, ang=ang, note=note)
         if snd: hit_snd(power, metal, at=Vic)
         if Vic.char == 'sentinelle' and (kill_v is None or kill_v):

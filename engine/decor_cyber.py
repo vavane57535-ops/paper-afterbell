@@ -81,7 +81,7 @@ class Proj:
 # ------------------------------------------------------------------ lumières
 PAL = {
     'nuit': dict(
-        void=['#03061a', '#091440', '#172e6a', '#24468f', '#1a3472', '#0c1a4a', '#050b26', '#02040f'],
+        void=['#07102e', '#0c1a4c', '#1a3472', '#26489a', '#1c3676', '#0e1c4e', '#060d2a', '#030614'],
         void_pos=[-1.0, -0.30, -0.08, 0.0, 0.06, 0.20, 0.45, 1.0],
         nebula=('#2c2c8e', '#4c3cac', '#2060b0'), neb_k=0.32, shafts=0.0,
         star=('#d8e8ff', '#8fe8ff', '#c8a8ff'), n_star=900,
@@ -111,14 +111,14 @@ PAL = {
         arch_lum=0.8,
     ),
     'pale': dict(
-        void=['#24408e', '#4a72c6', '#6c98e0', '#86b0ec', '#9ec4f2', '#c4def9', '#e8f4ff'],
+        void=['#24408e', '#4a72c6', '#628ede', '#76a2e8', '#94bcf0', '#c0dcf8', '#e8f4ff'],
         void_pos=[-1.0, -0.35, -0.10, 0.0, 0.10, 0.30, 1.0],
         nebula=('#ffffff', '#eef4ff', '#d4e4ff'), neb_k=0.30, shafts=0.16,
         star=('#ffffff', '#e8f6ff', '#bfe4ff'), n_star=520,
-        haze='#b8d6f6', haze_k=0.62, haze_d=2600.0,
+        haze='#a4c6f0', haze_k=0.62, haze_d=2600.0,
         paper='#f8f6f2', ruled='#7d9ad6', margin='#e0605e', pencil='#262a50',
         face='#e8eefb', face_top='#f6f8ff', rim='#ffffff', rim_k=0.65, rim2='#7fd0ff',
-        sol=('#dcd6ec', '#e6ddee', '#efe4da', '#d8e2f0', '#ecdde4', '#e2e8dc'),
+        sol=('#b4acd6', '#c4b0d2', '#d2bcae', '#a8bcdc', '#cab0c4', '#b6c6b0'),
         strates=('#f4f2ee', '#c4d6f2', '#eec4d4', '#f2dea4', '#bce4d4', '#d6c6ee', '#f6f0e4'),
         under='#6a7cb8', abyss='#3a56a4', glow='#7fd8ff',
         card='#c8a07a', card2='#a07c5c', roof='#8a7cc8', fascia='#d0607a', win_lit='#ffe0a0', win_dark='#7a86b8',
@@ -132,7 +132,7 @@ PAL = {
         haze='#a0bce6', haze_k=0.62, haze_d=2400.0,
         paper='#eeeef2', ruled='#7d9ad6', margin='#e0605e', pencil='#20244a',
         face='#d4dcf2', face_top='#e6ecfc', rim='#e8f4ff', rim_k=0.6, rim2='#70c0ff',
-        sol=('#ccc8e0', '#d8d0e4', '#e2d8d0', '#ccd6e8', '#dfd2da', '#d6dcd2'),
+        sol=('#a49cc8', '#b4a0c4', '#c2ac9e', '#98acce', '#ba9fb4', '#a6b6a0'),
         strates=('#e8e8ec', '#b8cae8', '#e0b8ca', '#e6d29a', '#b0d8ca', '#cabae4', '#ece6dc'),
         under='#5a6aa6', abyss='#2e4690', glow='#70c8ff',
         card='#b89474', card2='#947256', roof='#7c70b8', fascia='#c05672', win_lit='#ffd894', win_dark='#6c78ac',
@@ -140,7 +140,7 @@ PAL = {
     ),
 }
 VIDE = dict(x0=-130000.0, x1=130000.0, y0=-60000.0, y1=60000.0, d=60000.0, k=0.0092, ty=30000.0)
-ARCH = dict(x0=-62000.0, x1=62000.0, y0=-16000.0, y1=16000.0, d=20000.0, k=0.04)
+ARCH = dict(x0=-62000.0, x1=62000.0, y0=-26000.0, y1=26000.0, d=20000.0, k=0.03)
 
 
 def _key(grp, lum):
@@ -233,12 +233,12 @@ def paint_archipel(p, seed):
     tops = [lit(p, q, 'face_top') for q in TOPS]
     ter = [lit(p, q, 'face') * 0.75 for q in p['terre']]
     wl = C(p['win_lit']); gl = C(p['glow'])
-    n = 3000
+    n = 3600
     for i in range(n):
-        yn = float(np.clip(r.normal(0, 0.42), -0.97, 0.97))
+        yn = float(np.clip(r.normal(0, 0.36), -0.97, 0.97))
         x = r.uniform(c.x0 + 800, c.x1 - 800); y = yn * (c.y1 - 600)
         X, Y = c.T(x, y)
-        w = (2.2 + 15.0 * abs(yn) ** 1.1) * r.uniform(0.6, 1.5)
+        w = (1.8 + 12.0 * abs(yn) ** 1.1) * r.uniform(0.6, 1.5)
         hgt = w * r.uniform(0.9, 1.6)
         S = 8
         top = tops[int(r.integers(0, len(tops)))] * r.uniform(0.85, 1.1)
@@ -372,19 +372,18 @@ def _earth(c, p, L, Hb, seed, tip_dx=0.0, top_col=None, fibre=1.0, band0=10.0, r
             y = -r.uniform(band0 + 3, Hb * 0.8)
             x0 = r.uniform(-L, L * 0.6); ln = r.uniform(40, 160)
             c.pencil([(x, y + 1.6 * math.sin(x * 0.06 + j)) for x in np.linspace(x0, x0 + ln, 8)], pc, 1.0, 0.22, seed=seed + 600 + j, wob=0.3, over=0)
-        for j in range(34):
+        for j in range(22):
             x, y = r.uniform(-L * 0.9, L * 0.9), -r.uniform(band0 + 8, Hb * 0.7)
-            w_, h_ = r.uniform(6, 18), r.uniform(3, 7)
+            w_, h_ = r.uniform(5, 12), r.uniform(2.5, 5)
             a = r.uniform(-0.4, 0.4)
             q4 = [(x + math.cos(a) * dx - math.sin(a) * dy, y + math.sin(a) * dx + math.cos(a) * dy) for dx, dy in ((-w_, -h_), (w_, -h_), (w_, h_), (-w_, h_))]
-            c.poly(q4, lit(p, ['#f4ecd8', '#e8a4bc', '#9cc0f0', '#e6d27a', '#ffffff'][int(r.integers(0, 5))], 'face') * 0.9, mode='atop', grain=0.05)
-            c.pencil(q4, pc, 1.0, 0.4, closed=True, seed=seed + 700 + j, wob=0.2)
+            c.poly(q4, lit(p, ['#d8a670', '#a87048', '#c08a5c', '#8a5a40', '#e0b888'][int(r.integers(0, 5))], 'face') * 0.95, mode='atop', grain=0.06)
+            c.pencil(q4, pc, 1.0, 0.3, closed=True, seed=seed + 700 + j, wob=0.2)
         for j in range(9):
             x = r.uniform(-L * 0.8, L * 0.8); y = -band0 - 2
             pts_ = [(x, y)]
             for k_ in range(5): pts_.append((pts_[-1][0] + r.uniform(-9, 9), pts_[-1][1] - r.uniform(8, 16)))
-            c.pencil(pts_, lit(p, '#efe2c4', 'face') * 0.8, 2.6, 0.75, seed=seed + 800 + j, wob=0.4, over=0)
-            c.pencil(pts_, pc, 1.0, 0.35, seed=seed + 900 + j, wob=0.4, over=0)
+            c.pencil(pts_, lit(p, '#6a4630', 'face'), 2.2, 0.7, seed=seed + 800 + j, wob=0.4, over=0)
     c.vgrad(-Hb, 0, 0.55, 1.0)
     # bandelettes de papier qui pendent + scotch
     for i in range(int(3 + L / 120)):
@@ -669,19 +668,20 @@ def iles_place(vue):
     r = rng(808 if vue == 'large' else 909)
     out = []
     if vue == 'large':
-        tiers = [(480.0, 3), (1400.0, 6), (2300.0, 8), (3600.0, 11), (5600.0, 14), (9000.0, 18), (14500.0, 24)]
+        tiers = [(480.0, 3), (1400.0, 8), (2300.0, 12), (3600.0, 16), (5600.0, 22), (9000.0, 28), (14500.0, 34)]
         hc = LREF[1]
     else:
         tiers = [(700.0, 2), (1500.0, 4), (2800.0, 6), (5200.0, 8), (9000.0, 10), (14500.0, 12)]
         hc = 30.0
     for ti, (d, n) in enumerate(tiers):
         s = _sref(vue, d)
-        cols = int(math.ceil(n * 0.75)); rows = int(math.ceil(n / cols)) + 1
+        ul, vl = ((3.4, 2.0) if vue == 'large' else (2.4, 1.0))
+        cols = int(math.ceil(math.sqrt(n * ul / vl))); rows = int(math.ceil(n / cols)) + 1
         cells = [(i, j) for i in range(cols) for j in range(rows)]
         r.shuffle(cells)
         for (i, j) in cells[:n]:
-            u = -2.4 + 4.8 * (i + 0.15 + 0.7 * r.random()) / cols
-            v = -1.0 + 2.0 * (j + 0.15 + 0.7 * r.random()) / rows
+            u = -ul + 2 * ul * (i + r.random()) / cols
+            v = -vl + 2 * vl * (j + r.random()) / rows
             if vue == 'ile' and d < 2000 and abs(u) < 0.9 and v > -0.1: continue      # dégage le haut de l'école
             if vue == 'large' and d < 1600 and abs(u) < 0.75 and abs(v) < 0.6: continue  # dégage l'île des héros
             x, y = u * 960 / s, hc - v * 540 / s
@@ -724,7 +724,7 @@ _LBOX = _lbox()
 
 # ================================================================== D8 LA CORBEILLE
 BORD_X = 240.0                          # bord droit du radeau (celui qui s'effrite)
-RADEAU = dict(x0=-1500.0, x1=BORD_X, d0=-250.0, dcut=-40.0, dm=150.0, d1=1100.0, ep=170.0)
+RADEAU = dict(x0=-1500.0, x1=BORD_X, d0=-250.0, dcut=-40.0, dm=150.0, d1=520.0, ep=170.0)
 BORD = dict(x=BORD_X, y=0.0, d=0.0)     # point d'accroche : mains à (BORD_X + 2, 0), corps qui pend à droite, a.shadow = False
 
 
@@ -996,6 +996,10 @@ def paint_debris(p, seed, kind):
     raise ValueError(kind)
 
 
+DEB_P = np.array([3.0 if k.startswith('emoji') else 1.4 if k.startswith('meme') else 0.9 if k.startswith('salon') else 1.3 for k in DEBRIS])
+DEB_P = DEB_P / DEB_P.sum()
+
+
 def debris_place():
     """[(nom, x, y, d, angle, échelle)] : loin = petits et brumeux ; près = au-dessus des têtes ou sur les côtés"""
     r = rng(4242)
@@ -1012,7 +1016,7 @@ def debris_place():
             if d < 1500 and v > -0.45 and abs(u) < 1.15: v = -0.45 - 0.5 * r.random()     # pas derrière les persos
             x, y = cxr + u * 960 / s, hc - v * 540 / s
             if d < 2000 and y < 40: y = 40 + r.uniform(0, 160)
-            nom = DEBRIS[int(r.integers(0, len(DEBRIS)))]
+            nom = DEBRIS[int(r.choice(len(DEBRIS), p=DEB_P))]
             out.append((nom, float(x), float(y), float(d), float(r.uniform(-28, 28)), float(sc0 * r.uniform(0.8, 1.2))))
     return out
 
@@ -1234,6 +1238,13 @@ def render(cam, spec, decal=None, dof=None, blur_x=0.0):
         out = cv2.warpAffine(buf, M[:2], (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     else:
         out = cv2.resize(buf, (W, H), interpolation=cv2.INTER_LINEAR)
+        if avant:          # devant le plan des persos (bord de l'île / du radeau) : flou, tampon demi-taille agrandi ;
+            layer = np.zeros((Hb, Wb, 4), np.uint8)       # dessiné avant la bande nette (couture nette entre les deux)
+            for c in avant: _draw_card(layer, t, c, P)
+            dm = float(np.median([_depth_of(c) for c in avant]))
+            layer = soft_blur(layer, coc(vue, P.z, dm, dof) * q)
+            if blur_x * q > 2: layer = cv2.blur(layer, (int(blur_x * q * P.s(dm) / P.s(0.0)) | 1, 1))
+            _over(out, cv2.resize(layer, (W, H), interpolation=cv2.INTER_LINEAR), 0, 0)
         if sharp:
             P2 = Proj(cam, vue, 1.0, W, H, ox, oy)
             sig = coc(vue, P2.z, 30.0, dof)
@@ -1245,13 +1256,6 @@ def render(cam, spec, decal=None, dof=None, blur_x=0.0):
                 layer = soft_blur(layer, sig)
                 if blur_x > 3: layer = cv2.blur(layer, (int(blur_x) | 1, 1))
                 _over(out, layer, 0, 0)
-        if avant:          # devant le plan des persos (bord de l'île / du radeau) : flou, tampon demi-taille agrandi
-            layer = np.zeros((Hb, Wb, 4), np.uint8)
-            for c in avant: _draw_card(layer, t, c, P)
-            dm = float(np.median([_depth_of(c) for c in avant]))
-            layer = soft_blur(layer, coc(vue, P.z, dm, dof) * q)
-            if blur_x * q > 2: layer = cv2.blur(layer, (int(blur_x * q * P.s(dm) / P.s(0.0)) | 1, 1))
-            _over(out, cv2.resize(layer, (W, H), interpolation=cv2.INTER_LINEAR), 0, 0)
     if spec.get('miroir'):
         out = cv2.flip(out, 1)
     return out
@@ -1551,15 +1555,15 @@ def fx_effrite(dst, cam, age, dur, seed, p):
 
 
 # ------------------------------------------------------------------ premier plan (devant les persos) : fragments / débris qui flottent
-RANGS = {
-    'cyber': [('frag_papier', 0.07, 0.55, 0.20), ('frag_cube', 0.90, 0.6, 0.18), ('frag_cube', 0.16, 0.45, 0.85), ('frag_papier', 0.84, 0.5, 0.86)],
-    'corbeille': [('dbr_emoji_rire', 0.06, 0.55, 0.22), ('dbr_salon_memes', 0.88, 0.5, 0.16), ('dbr_engrenage', 0.93, 0.6, 0.82), ('dbr_emoji_coeur', 0.12, 0.45, 0.86)],
+RANGS = {        # (texture, x écran, profondeur (part de D), y écran, taille)
+    'cyber': [('frag_papier', 0.05, 0.35, 0.16, 0.5), ('frag_cube', 0.93, 0.4, 0.12, 0.45), ('frag_cube', 0.10, 0.3, 0.88, 0.35), ('frag_papier', 0.90, 0.3, 0.86, 0.45)],
+    'corbeille': [('dbr_emoji_rire', 0.05, 0.35, 0.14, 0.32), ('dbr_salon_memes', 0.92, 0.3, 0.10, 0.3), ('dbr_engrenage', 0.95, 0.35, 0.86, 0.3), ('dbr_emoji_coeur', 0.06, 0.3, 0.88, 0.3)],
 }
 
 
 def premier_plan(D, dur, vue=None, lumiere=None, objets=None, flou=1.0, layer='over'):
     """débris / fragments flous DEVANT les persos, qui flottent doucement (ils bougent avec la caméra : profondeur).
-    objets = [(texture, x écran 0..1, profondeur 0..0.9 de D, y écran 0..1)] ; textures : frag_papier, frag_cube (cyberespace),
+    objets = [(texture, x écran 0..1, profondeur 0..0.9 de D, y écran 0..1[, taille])] ; textures : frag_papier, frag_cube (cyberespace),
     dbr_<débris> (corbeille : emoji_rire, emoji_coeur, salon_memes, engrenage, vieux_bot, meme_chat…). Poser à chaque coupe."""
     sp = _spec_of(D)
     vue = vue or (sp['vue'] if sp else 'ile')
@@ -1570,10 +1574,11 @@ def premier_plan(D, dur, vue=None, lumiere=None, objets=None, flou=1.0, layer='o
     if objets is None: objets = RANGS[GROUPE[vue]]
     objs = []
     yh = H / 2 + (cam.cy - cam.hc) * z
-    for (nom, sxf, f, syf) in objets:
+    for o in objets:
+        nom, sxf, f, syf = o[:4]
         d = -f * Dv
         s0 = z * Dv / (Dv + d)
-        objs.append((nom, float(cam.cx + (sxf * W - W / 2) / s0), float(cam.hc - (syf * H - yh) / s0), float(d)))
+        objs.append((nom, float(cam.cx + (sxf * W - W / 2) / s0), float(cam.hc - (syf * H - yh) / s0), float(d), float(o[4] if len(o) > 4 else 0.4)))
     return D.fx('cyber_premier_plan', dur, layer, vue=vue, lum=lum, objs=objs, flou=float(flou), miroir=bool(sp and sp['miroir']))
 
 
@@ -1584,14 +1589,14 @@ def fx_premier_plan(dst, cam, age, dur, seed, p):
     t = textures(vue, lum)
     R = _roll_M(cam)
     k = p.get('flou', 1.0)
-    for j, (nom, x, y, d) in enumerate(sorted(p.get('objs', ()), key=lambda o: -o[3])):
+    for j, (nom, x, y, d, taille) in enumerate(sorted(p.get('objs', ()), key=lambda o: -o[3])):
         if P.D + d < 0.12 * P.D: continue
         tex = t.get(nom)
         if tex is None: continue
         kt = DEB_KS.get(nom[4:], 3.0) if nom.startswith('dbr_') else (6.0 if nom == 'frag_cube' else 5.0)
         s = P.s(d)
-        sx = s / kt
-        bob = 5.0 * math.sin(age * 0.045 + j * 1.7)
+        sx = s / kt * taille
+        bob = 3.0 * math.sin(age * 0.045 + j * 1.7)
         ang = 6.0 * math.sin(age * 0.03 + j * 2.3) + (j * 37) % 40 - 20
         X, Y = P.pt(x, y + bob, d)
         M = cv2.getRotationMatrix2D((tex.shape[1] / 2, tex.shape[0] / 2), ang, sx)

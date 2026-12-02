@@ -23,7 +23,7 @@ def shots(D, S, A):
     vivants = []
 
     def only(*acts):
-        for a in A.values(): a.visible = a in acts; a.shadow = True; a.d = 0.0
+        for a in A.values(): a.visible = a in acts; a.shadow = True; a.d = 0.0; S.rim(a, None)
         while vivants: D.stop_fx(vivants.pop())
 
     def large_nuit():             # scène 1 : Metallix de dos devant le vide plein d'îles ; Evan pour le contraste
@@ -31,14 +31,16 @@ def shots(D, S, A):
         only(E, M)
         M.warp(-60, 30); M.face = 1; M.pose('dos_vol'); M.shadow = False
         E.warp(70, 30); E.face = -1; E.pose('neutre_profil'); E.shadow = False
-        cam.cut(cx=0, cy=40, z=2.6, hc=220)
-        vivants.append(dc.flux(D, 300))
+        S.rim(M, '#cfe6ff', amt=0.8, light=(0.3, 1.0))          # Metallix (bleu marine) : contour lumineux sur fond sombre
+        cam.cut(cx=0, cy=40, z=3.2, hc=220)
+        vivants.append(dc.flux(D, 300, delay=-40))
         return 'large_nuit'
 
     def large_zoom_arriere():     # le grand zoom arrière sur des milliers d'îles (lumière « profond »)
         D.bg = dc.bg('large', 'profond')
         only(M)
         M.warp(-20, 60); M.face = 1; M.pose('dos_vol'); M.shadow = False
+        S.rim(M, '#cfe6ff', amt=0.8, light=(0.3, 1.0))
         cam.cut(cx=200, cy=60, z=1.0, hc=320)
         return 'large_profond_zoom_arriere'
 
@@ -48,7 +50,7 @@ def shots(D, S, A):
         E.warp(-60, 0); E.face = 1; E.pose('neutre_profil')
         M.warp(60, 0); M.face = -1; M.pose('neutre')
         cam.cut(cx=0, cy=55, z=2.2, hc=40)
-        vivants.append(dc.flux(D, 300))
+        vivants.append(dc.flux(D, 300, delay=-60))
         return 'ile_nuit_PL'
 
     def ile_pm():
@@ -82,14 +84,14 @@ def shots(D, S, A):
         K.warp(-60, 0); K.face = -1; K.pose('assis_par_terre')
         E.warp(40, 0); E.face = -1; E.pose('neutre_profil')
         M.warp(130, 0); M.face = -1; M.pose('neutre')
-        cam.cut(cx=-20, cy=cam.cyg(3.0), z=3.0, hc=34)
+        cam.cut(cx=-20, cy=cam.cyg(3.6), z=3.6, hc=34)
         vivants.append(dc.effrite(D, 300))
         return 'corbeille_pale_PL'
 
     def corb_gp():
         D.bg = dc.bg('corbeille', 'pale')
         only(I)
-        I.warp(0, 0); I.face = 1; I.pose('reflexion')
+        I.warp(0, 0); I.face = 1; I.pose('neutre')
         cam.cut(cx=4, cy=30, z=13.0, hc=24)
         vivants.append(dc.premier_plan(D, 2))
         return 'corbeille_pale_GP_ink'
@@ -97,7 +99,7 @@ def shots(D, S, A):
     def corb_bord():              # le bord qui s'effrite : Evan accroché (caméra du côté du vide : cx > BORD_X)
         D.bg = dc.bg('corbeille', 'pale')
         only(E, M)
-        E.warp(dc.BORD_X + 5, -17); E.face = -1; E.pose('suspendu'); E.shadow = False
+        E.warp(dc.BORD_X + 4, -26); E.face = -1; E.pose('suspendu'); E.shadow = False
         M.warp(dc.BORD_X - 70, 0); M.face = 1; M.pose('neutre')
         cam.cut(cx=dc.BORD_X + 40, cy=8, z=6.0, hc=30)
         vivants.append(dc.effrite(D, 300, intensite=1.5))

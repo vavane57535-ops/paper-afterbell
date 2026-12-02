@@ -655,13 +655,4 @@ def build():
     def music_ok():
         pass
 
-    # ================================================================== LE FILM
-    def main():
-        yield from intro_ashura()
-        yield from luna_round()
-        yield from erzo_round()
-        yield from evan_round()
-        yield from fin()
-
-    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_s06_choreo.py'), encoding='utf-8').read(), locals())
-    return D, S, locals()
+    # @@CHOREO@@

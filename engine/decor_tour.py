@@ -25,7 +25,7 @@ from . import paths
 from . import decor_ecole as de
 from .decor_ecole import Card, C, lit, F32
 
-VERSION = 3                       # à augmenter quand la peinture change (invalide le cache)
+VERSION = 4                       # à augmenter quand la peinture change (invalide le cache)
 CACHE = paths.CACHE
 VUES = ('toit', 'escalier', 'puits', 'toits')          # rendues par ce module
 LUMIERES = {'toit': ('nuit', 'or', 'aube'), 'escalier': ('lampe',), 'puits': ('bleu',), 'toits': ('nuit',)}
@@ -365,13 +365,14 @@ def _cour_vue_haut(p, seed, u0, u1, v0, v1, k, ecole=None):
         us = c.x0 + (np.arange(w, dtype=F32) + 0.5) / c.k
         vs = c.y1 - (np.arange(h, dtype=F32) + 0.5) / c.k
         out = 1 - (smoothstep(eu0 - 60, eu0, us)[None, :] * smoothstep(eu1 + 60, eu1, us)[None, :] * smoothstep(ev1 + 60, ev1, vs)[:, None])
-        tr = C(p['tree'][2]) * 0.9
-        c.P = c.P * (1 - out[..., None]) + (tr * (0.85 + 0.25 * nfbm(w, h, seed + 8, octaves=4, base=20))[..., None]) * out[..., None]
-        for j in range(int((u1 - u0) * (v1 - v0) / 90000)):
+        tr = C(p['tree'][1]) * 0.6 + C(p['tree'][2]) * 0.4
+        c.P = c.P * (1 - out[..., None]) + (tr * (0.8 + 0.35 * nfbm(w, h, seed + 8, octaves=4, base=20))[..., None]) * out[..., None]
+        for j in range(int((u1 - u0) * (v1 - v0) / 60000)):
             hx, hv = u0 + rr.random() * (u1 - u0), v0 + rr.random() * (v1 - v0)
             if eu0 - 80 < hx < eu1 + 80 and hv < ev1 + 80: continue
-            hw, hd = 50 + 50 * rr.random(), 40 + 40 * rr.random()
-            m = c.rect(hx, hv, hx + hw, hv + hd, lit(p, p['roof'], 'face_top', 0.6) * (0.9 + 0.25 * rr.random()), grain=0.05)
+            hw, hd = 90 + 90 * rr.random(), 70 + 60 * rr.random()
+            rc = p['fascia'] if rr.random() < 0.4 else (p['paper'] if rr.random() < 0.5 else p['roof'])
+            m = c.rect(hx, hv, hx + hw, hv + hd, lit(p, rc, 'face_top', 0.6) * (0.85 + 0.25 * rr.random()), grain=0.05)
             c.shadow(m, C(p['shadow']), 0.5, dx=8, dy=-8, blur=5, mode='under')
             c.pencil([(hx + hw / 2, hv), (hx + hw / 2, hv + hd)], pc, 1.0, 0.4, seed=seed + j, wob=0.2, over=0)
             if p.get('pools') and rr.random() < 0.3:
@@ -628,8 +629,8 @@ def scene_toit(spec):
     sk = de
     items = [
         dict(t='ciel', k='front', x0=sk.SKY_X0, x1=sk.SKY_X1, y0=sk.SKY_Y0 - 600, y1=sk.SKY_Y1 - 600, d=sk.SKY_D, sky=True),
-        dict(t='collines', k='front', x0=-16000, x1=16000, y0=yb - 10, y1=720, d=9600.0),
-        dict(t='cour_bas', k='plane', y=yb, u0=-7000, u1=7000, v0=300, v1=9400, kt=0.16, dsort=9400.0, fog=True),
+        dict(t='collines', k='front', x0=-12000, x1=12000, y0=yb - 10, y1=960, d=7200.0),
+        dict(t='cour_bas', k='plane', y=yb, u0=-7000, u1=7000, v0=300, v1=7000, kt=0.18, dsort=7000.0, fog=True),
         dict(t='ecole_loin', k='front', x0=-2600, x1=2600, y0=yb - 10, y1=yb + 330, d=3500.0),
         dict(t='arbres_loin', k='front', x0=-2700, x1=2700, y0=yb - 5, y1=yb + 320, d=2900.0),
         dict(t='toit_sol_trou' if 'dalle' in spec['opts'] else 'toit_sol', k='plane', y=0.0, u0=T['x0'], u1=T['x1'], v0=T['d0'], v1=T['d1'],
@@ -1090,8 +1091,8 @@ def _painters(vue, spec_lum):
         T = TOIT
         return {
             'ciel': lambda p, s: de.paint_sky(p, s),
-            'collines': lambda p, s: _hills(p, s + 5, -16000, 16000, YBAS_TOIT - 10, [260, 450, 640], 9600.0, k=0.12),
-            'cour_bas': lambda p, s: _cour_vue_haut(p, s + 10, -7000, 7000, 300, 9400, 0.16, ecole=(-2600, 2600, 300, 4300)),
+            'collines': lambda p, s: _hills(p, s + 5, -12000, 12000, YBAS_TOIT - 10, [420, 650, 880], 7200.0, k=0.14),
+            'cour_bas': lambda p, s: _cour_vue_haut(p, s + 10, -7000, 7000, 300, 7000, 0.18, ecole=(-2600, 2600, 300, 4300)),
             'ecole_loin': lambda p, s: de.paint_school(p, s + 30),
             'arbres_loin': lambda p, s: de.paint_trees(p, s + 40, de.ARBRES_FOND, 2900.0),
             'toit_sol': lambda p, s: paint_toit_sol(p, s + 50),
