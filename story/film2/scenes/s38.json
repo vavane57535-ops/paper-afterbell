@@ -1,0 +1,132 @@
+{
+"n": 38,
+"titre": "Ceux qui ne sont plus là",
+"acte": "ACTE VII : UN SERVEUR, UNE FAMILLE",
+"b": [
+{
+"t": "dir",
+"x": "Quelques jours plus tard.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Les bâtiments du serveur sont progressivement reconstruits. Les membres s'entraident pour réparer les différents salons. Darky utilise ses machines, Sasaki travaille sur un nouveau canon et Ink soulève de grandes structures avec sa télékinésie.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "À l'écart, Evan et Ashura se tiennent devant une petite stèle portant le nom d'Alfa et l'ancienne icône de son serveur.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "La musique devient plus calme.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Tu crois qu'elle aurait aimé voir ça ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Nous voir défoncer un hacker ?",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ouais.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Elle aurait probablement trouvé un truc à critiquer.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Ashura laisse échapper un léger rire.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ouais... Sûrement.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Evan reste silencieux quelques secondes.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'aurais dû lui reparler.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Peut-être.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Evan baisse les yeux.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Mais c'est pas parce que ça s'est mal terminé que tout ce qui s'est passé avant devient de la merde.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Evan regarde la stèle.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Vous étiez amis. Ça, personne peut le changer.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Evan hoche doucement la tête.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Merci.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Ashura dépose une petite fleur devant la stèle. Luna arrive à côté de lui et lui prend la main.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Evan regarde une dernière fois l'ancienne icône du serveur avant de rejoindre les autres.",
+"i": 20
+}
+]
+}

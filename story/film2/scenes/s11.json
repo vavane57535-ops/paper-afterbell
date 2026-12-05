@@ -1,0 +1,238 @@
+{
+"n": 11,
+"titre": "Un entraînement catastrophique",
+"acte": "ACTE III : LE POIDS DU RÔLE",
+"b": [
+{
+"t": "titre",
+"x": "Premier exercice : la gestion de crise",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Chaque fondateur reçoit un serveur fictif contenant plusieurs problèmes simultanés : une dispute entre membres, un staff absent, un bot défectueux et un événement à organiser.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Evan commence à essayer de tout gérer lui-même. Il court d'un salon à l'autre, répond à plusieurs messages et tente de réparer le bot en même temps.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Le compteur de problèmes augmente.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "MAIS ATTENDEZ DEUX SECONDES !",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Le chronomètre arrive à zéro.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "ÉCHEC.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Le Maître s'approche.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Pourquoi n'as-tu pas demandé de l'aide ?",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah... C'est mon serveur.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Et les personnes qui y vivent ?",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mes membres.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Pourtant, tu les as traités comme des spectateurs.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Evan ne répond pas.",
+"i": 13
+},
+{
+"t": "titre",
+"x": "Deuxième exercice : le contrôle de puissance",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Tous les fondateurs reçoivent temporairement le même rôle et une quantité d'énergie identique. Ils doivent traverser un parcours sans endommager les constructions.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Evan accélère immédiatement. Il percute plusieurs obstacles, traverse un mur et arrive de l'autre côté du parcours.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Premier !",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Tout le parcours s'effondre derrière lui.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "ÉCHEC.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais j'ai fini premier !",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Et tu as détruit tout ce que tu étais censé préserver.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "...Ouais, vu comme ça.",
+"i": 22
+},
+{
+"t": "titre",
+"x": "Troisième exercice : la confiance",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Chaque fondateur doit traverser une zone obscure en suivant uniquement les instructions d'un membre placé à l'extérieur.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Evan écoute les instructions pendant quelques secondes, puis décide de suivre son propre instinct. Il tombe immédiatement dans un trou.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "AÏE !",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Il t'avait dit de tourner à gauche.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'avais compris mon autre gauche.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Bien entendu.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Montage d'entraînement. Evan accumule les échecs. Les autres fondateurs progressent rapidement tandis qu'il termine régulièrement dernier.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Le soir, dans sa chambre, il consulte les résultats.",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Classement",
+"mode": "",
+"x": "29e sur 30.",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bon... Au moins, je suis pas dernier.",
+"i": 33
+},
+{
+"t": "dir",
+"x": "Le classement s'actualise.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "30e sur 30.",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'aurais dû fermer ma gueule.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Il pose son téléphone avant d'observer une ancienne photo de groupe du serveur FPE. Son sourire disparaît.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Vous vous en sortez au moins ?",
+"i": 38
+}
+]
+}

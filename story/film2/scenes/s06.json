@@ -1,0 +1,314 @@
+{
+"n": 6,
+"titre": "Le revenant",
+"acte": "ACTE II : LE RETOUR DE METALLIX",
+"b": [
+{
+"t": "dir",
+"x": "Dans la cour de l'école, une silhouette métallique se tient au milieu d'un cratère. La poussière retombe progressivement, dévoilant un personnage presque identique à Metallix.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Evan arrive, accompagné du reste du groupe.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "...",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Non.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "C'est impossible.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "On l'a pas tué, lui ?",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais frère, t'as pas d'autres serveurs à faire chier ?",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Metallix relève la tête. Ses yeux rouges s'illuminent.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Metallix",
+"mode": "",
+"x": "Cibles identifiées.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Attendez. Y a un truc qui va pas.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Son énergie est différente.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Metallix incline la tête.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Metallix",
+"mode": "",
+"x": "Données du prototype chargées.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Du quoi ?",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Metallix disparaît de leur champ de vision. Evan reçoit un coup au visage avant même d'avoir terminé sa phrase. Il traverse la cour et percute le mur de l'école.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "EVAN !",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Ashura attaque immédiatement. Il tente plusieurs coups rapides, mais Metallix analyse chacun de ses mouvements et les contre.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Ink utilise sa télékinésie pour arracher plusieurs morceaux du sol et les projeter sur Metallix. Ce dernier traverse les débris et fonce sur lui.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Erzo intercepte Metallix avec un puissant coup de poing. Le choc fait trembler les fenêtres de l'école.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "BOUGE PAS, TOI !",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Metallix attrape son bras et le projette sur Darky.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "MAIS POURQUOI MOI ?!",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Sasaki tire plusieurs projectiles avec son canon. Hanane profite de la diversion pour charger une attaque électrique et frappe Metallix par-derrière. Luna crée un cercle de flammes autour de lui.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Metallix reste immobile quelques instants. Puis ses yeux brillent de nouveau.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Metallix",
+"mode": "",
+"x": "Stratégies enregistrées.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Il se libère du cercle de flammes et neutralise Hanane d'un coup de coude avant de foncer vers Sasaki.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Chann intervient en activant une barrière de modération. Celle-ci ralentit Metallix, mais se brise presque aussitôt.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Il traverse les protections !",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Evan se relève. Son rôle de propriétaire apparaît au-dessus de lui. Une aura bleue se forme autour de son corps.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "OK. Cette fois, je suis chez moi.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Il prend de la vitesse, contourne Metallix et enchaîne plusieurs coups. Metallix bloque chacun d'entre eux.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "MAIS ARRÊTE DE BOUGER !",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Metallix lui assène un coup qui le plaque au sol. Evan essaie de se relever, mais Metallix pose son pied sur son torse.",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Metallix",
+"mode": "",
+"x": "Propriétaire du serveur identifié.",
+"i": 33
+},
+{
+"t": "dir",
+"x": "Il charge une attaque dans sa main.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Ink repousse brutalement Metallix grâce à sa télékinésie.",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Evan, dégage de là !",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Ashura apparaît derrière Metallix. Luna et Hanane concentrent leurs attaques au même endroit. Erzo frappe le sol, déstabilisant le robot. Sasaki tire dans sa direction tandis que Darky détourne son attention avec plusieurs machines.",
+"i": 37
+},
+{
+"t": "dir",
+"x": "Chann ouvre temporairement une brèche vers l'extérieur du serveur.",
+"i": 38
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "INK ! MAINTENANT !",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Ink immobilise Metallix dans une bulle télékinétique. Ashura utilise un Chaos Control très court pour empêcher le robot de s'échapper.",
+"i": 40
+},
+{
+"t": "dir",
+"x": "Tous concentrent leurs attaques sur lui. Metallix est projeté à travers la brèche.",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "FERMEZ TOUT !",
+"i": 42
+},
+{
+"t": "dir",
+"x": "Evan active finalement la quarantaine. Le serveur entier est enveloppé par une gigantesque barrière transparente.",
+"i": 43
+},
+{
+"t": "rep",
+"qui": "SERVEUR FPE",
+"mode": "",
+"x": "QUARANTAINE ACTIVÉE.",
+"i": 44
+},
+{
+"t": "dir",
+"x": "Silence. Tous les personnages sont épuisés.",
+"i": 45
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "C'est bon ?",
+"i": 46
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Pour le moment.",
+"i": 47
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "On l'a même pas détruit.",
+"i": 48
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "On l'a juste foutu dehors.",
+"i": 49
+},
+{
+"t": "dir",
+"x": "Evan regarde ses mains. Il se remémore chacun de ses échecs pendant le combat.",
+"i": 50
+}
+]
+}

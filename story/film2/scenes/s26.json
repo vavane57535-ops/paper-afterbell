@@ -1,0 +1,262 @@
+{
+"n": 26,
+"titre": "La véritable forme de Chronox",
+"acte": "ACTE V : LE RETOUR DU FONDATEUR",
+"b": [
+{
+"t": "dir",
+"x": "Chronox commence à rire doucement.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Vous avez compris comment contrôler votre colère. Félicitations.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Son corps se déforme progressivement. Des structures cristallines sombres apparaissent sur ses bras, ses jambes et sa tête. Son apparence devient celle de la véritable forme cristallisée de Méphiles. Il ne change pas de taille. Seule sa forme et la densité de son énergie évoluent.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Le ciel entier s'assombrit. Plusieurs interfaces Discord commencent à afficher des erreurs.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Evan se remet en position de combat.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Oh, merde...",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Chronox disparaît. Evan reçoit un coup avant de pouvoir réagir. Il est projeté contre le sol.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Ashura intervient, mais Chronox l'écarte immédiatement. Ink utilise sa télékinésie, qui se brise presque instantanément au contact de l'aura du hacker.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Evan se relève et tente de reprendre le combat. Ses déplacements sont toujours aussi rapides, mais Chronox parvient désormais à anticiper et contrer chacun d'entre eux.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Après plusieurs échanges, Evan est forcé de reculer.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Il observe l'énergie de son adversaire. Elle dépasse désormais approximativement deux fois sa propre puissance.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "dans sa tête",
+"x": "Même si je tiens un moment... Je gagnerai jamais comme ça.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Chronox lance plusieurs projectiles vers les membres. Evan parvient à les bloquer de justesse.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Il regarde les autres, puis son interface de propriétaire.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Flashback du Maître.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Tu veux devenir suffisamment fort pour ne plus avoir besoin de personne. Voilà pourquoi tu échoues.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Evan ouvre son interface.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Gestion des rôles.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Il sélectionne Ashura, Luna, Erzo, Ink, Hanane et les autres défenseurs.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Qu'est-ce que tu fais ?",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Une notification apparaît simultanément au-dessus de chaque personnage.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "RÔLE ATTRIBUÉ",
+"mode": "",
+"x": "FONDATEUR.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Leurs auras augmentent brutalement.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "HEIN ?!",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Evan ?!",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je vous donne toutes les permissions.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "T'es malade ?!",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Probablement.",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Evan regarde Chronox.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Vous allez devoir le retenir.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Et toi ?",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'ai un plan.",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ton dernier plan, c'était quoi déjà ?",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Erzo.",
+"i": 33
+},
+{
+"t": "dir",
+"x": "Evan le regarde sérieusement.",
+"i": 34
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Fais-moi confiance.",
+"i": 35
+},
+{
+"t": "dir",
+"x": "Erzo hésite. Puis serre les poings.",
+"i": 36
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "T'as intérêt à revenir.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Compte sur moi.",
+"i": 38
+},
+{
+"t": "dir",
+"x": "Evan disparaît en direction de l'école.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Chronox tente de le poursuivre, mais Ashura apparaît immédiatement devant lui.",
+"i": 40
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Tu vas rester avec nous, toi.",
+"i": 41
+},
+{
+"t": "dir",
+"x": "Tous les défenseurs se placent autour du hacker.",
+"i": 42
+}
+]
+}

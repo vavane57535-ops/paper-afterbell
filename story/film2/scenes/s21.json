@@ -1,0 +1,162 @@
+{
+"n": 21,
+"titre": "Quelque chose a changé",
+"acte": "ACTE V : LE RETOUR DU FONDATEUR",
+"b": [
+{
+"t": "dir",
+"x": "Quelques minutes plus tôt, au camp des fondateurs.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Evan termine son entraînement lorsqu'il reçoit plusieurs messages simultanément.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Ils sont dans le serveur.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Evan, réponds dès que tu peux.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "On a un gros problème.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Evan lit les messages. Son expression change.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Maître.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Tu dois partir.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais j'ai pas terminé.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Ton véritable entraînement commence maintenant.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Le Maître lui remet le dispositif anti-cheat.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Rappelle-toi ce que tu as appris.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Evan s'incline légèrement avant de se retourner.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Merci... Pour tout.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Evan.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Evan s'arrête.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Ne cherche pas à leur prouver que tu es devenu fort.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Le Maître sourit.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Rentre simplement chez toi.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Evan sourit à son tour avant de disparaître dans un éclair bleu.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Pendant son trajet vers FPE, il envoie un dernier message à Chann.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Prépare l'anti-raid secret. On risque d'en avoir besoin.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Il est pas terminé.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Fais au plus vite.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Retour dans la cour du serveur FPE.",
+"i": 24
+}
+]
+}

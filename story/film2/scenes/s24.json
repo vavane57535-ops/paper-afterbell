@@ -1,0 +1,283 @@
+{
+"n": 24,
+"titre": "Une blessure qui ne s'est jamais refermée",
+"acte": "ACTE V : LE RETOUR DU FONDATEUR",
+"b": [
+{
+"t": "dir",
+"x": "Chronox réapparaît au milieu des débris. Son corps semble endommagé, mais son aura ne cesse de grandir.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Je comprends mieux pourquoi mon projet a rencontré autant de résistance ici.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "T'en veux encore ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Tu tiens beaucoup à cet endroit, n'est-ce pas ?",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ça te regarde pas.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Pourtant, vous n'avez même pas été capables de conserver vos propres membres.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Evan ne répond pas.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Je me suis renseigné sur votre serveur. Vos anciens partenariats, vos disputes, vos alliances...",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Chronox ouvre plusieurs archives. Des icônes de serveurs supprimés apparaissent derrière lui.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Certains d'entre eux n'existent plus.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Ashura remarque une icône familière.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Attends...",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Chronox agrandit celle-ci. Le nom d'Alfa apparaît en tant que propriétaire.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "La musique s'arrête.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "...",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Tu reconnais ce serveur ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ferme ta gueule.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Sa propriétaire a essayé de protéger ses membres. Elle a résisté un certain temps.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Evan fixe l'écran.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Alfa...?",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "C'est ça, son nom.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Chronox fait défiler les informations.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "SERVEUR SUPPRIMÉ.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "PROPRIÉTAIRE",
+"mode": "",
+"x": "COMPTE INTROUVABLE.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Un long silence s'installe.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Qu'est-ce que t'as fait ?",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Ce que je fais toujours.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Ashura commence à trembler.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Qu'est-ce que t'as fait à ma sœur ?",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Chronox le regarde directement.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Elle n'existe plus.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Flashbacks.",
+"i": 31
+},
+{
+"t": "dir",
+"x": "On aperçoit Ashura et Alfa discuter tranquillement dans un vocal. Plusieurs moments heureux apparaissent, des scènes de rire et des discussions tardives.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "D'autres souvenirs montrent Evan et Alfa. Ils parlent, plaisantent et organisent des activités entre leurs serveurs. Puis des messages de dispute apparaissent brièvement. Les deux personnages se tournent le dos.",
+"i": 33
+},
+{
+"t": "dir",
+"x": "Le dernier souvenir montre une conversation interrompue, sans véritable réconciliation.",
+"i": 34
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "à voix basse",
+"x": "Non...",
+"i": 35
+},
+{
+"t": "dir",
+"x": "Retour à la réalité.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Ashura serre ses poings jusqu'à ce que son énergie devienne noire.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ashura...?",
+"i": 38
+},
+{
+"t": "dir",
+"x": "Une explosion sombre l'entoure. Son apparence change. Ses yeux deviennent blancs et une aura noire et rouge se déploie autour de lui.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "DARK ASHURA.",
+"i": 40
+},
+{
+"t": "dir",
+"x": "Evan baisse la tête. Une énergie similaire commence à l'envahir. Ses couleurs s'assombrissent progressivement.",
+"i": 41
+},
+{
+"t": "dir",
+"x": "DARK EVAN.",
+"i": 42
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Voilà.",
+"i": 43
+},
+{
+"t": "dir",
+"x": "Chronox sourit.",
+"i": 44
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "C'est beaucoup mieux.",
+"i": 45
+}
+]
+}

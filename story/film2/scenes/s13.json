@@ -1,0 +1,412 @@
+{
+"n": 13,
+"titre": "Le dernier test",
+"acte": "ACTE III : LE POIDS DU RÔLE",
+"b": [
+{
+"t": "dir",
+"x": "Au camp, les fondateurs sont réunis dans la cour principale. Le Maître se tient devant eux.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Aujourd'hui aura lieu votre dernière épreuve.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Fondateur 1",
+"mode": "",
+"x": "Enfin.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Fondateur 2",
+"mode": "",
+"x": "Ça va être facile.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Evan reste silencieux.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Vous disposerez tous des mêmes capacités. Il n'existera aucune différence de rôle entre vous.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Une interface apparaît.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "RÔLE TEMPORAIRE",
+"mode": "",
+"x": "FONDATEUR.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Une aura entoure chaque participant.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Soudain, une explosion détruit la porte principale du temple. Une énergie noire envahit la cour.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Une silhouette familière apparaît.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Chronox...?",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Les autres fondateurs reculent immédiatement.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Fondateur 1",
+"mode": "",
+"x": "C'est lui ?!",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Fondateur 2",
+"mode": "",
+"x": "Comment il est rentré ?!",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Le Maître s'avance.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Restez derrière moi.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Chronox apparaît soudainement devant lui. Un rayon noir traverse son corps. Le Maître disparaît dans une pluie de pixels.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "UTILISATEUR SUPPRIMÉ.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "La panique éclate. Certains fondateurs tentent d'ouvrir des portails. D'autres désactivent leurs rôles pour essayer de passer inaperçus.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Fondateur 1",
+"mode": "",
+"x": "OUVRE UNE INVITATION !",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Fondateur 2",
+"mode": "",
+"x": "ÇA MARCHE PAS !",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Chronox commence à avancer vers les bâtiments du camp. Plusieurs membres fictifs se cachent derrière les murs.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Evan tremble légèrement. Il se remémore le serveur Undertale et l'administrateur qu'il n'a pas réussi à sauver.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Il serre les poings.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Putain...",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Il se place entre Chronox et les bâtiments.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Fondateur 1",
+"mode": "",
+"x": "T'ES MALADE ?!",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Vous comptez faire quoi ? Attendre qu'il supprime tout le monde ?!",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Fondateur 2",
+"mode": "",
+"x": "ON PEUT RIEN FAIRE CONTRE LUI !",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "VOUS AVEZ TOUS LE MÊME RÔLE QUE MOI !",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Personne ne bouge.",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Evan se retourne vers Chronox.",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bon... Ça va encore faire mal.",
+"i": 33
+},
+{
+"t": "dir",
+"x": "Il fonce.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Le combat commence. Evan tente d'utiliser les techniques apprises durant l'entraînement. Il contrôle davantage ses déplacements, protège les bâtiments des impacts et essaie d'éloigner Chronox des membres cachés.",
+"i": 35
+},
+{
+"t": "dir",
+"x": "Malgré cela, Chronox le domine complètement.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Evan est projeté au sol. Il se relève. Chronox le frappe encore. Evan tombe de nouveau.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Ce serveur n'est même pas le tien.",
+"i": 38
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Et alors ?",
+"i": 39
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Pourquoi te battre pour des inconnus ?",
+"i": 40
+},
+{
+"t": "dir",
+"x": "Evan se remet péniblement debout.",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Parce que j'ai pas besoin d'être leur fondateur pour éviter qu'ils se fassent défoncer.",
+"i": 42
+},
+{
+"t": "dir",
+"x": "Chronox charge son rayon noir. Evan lève ses bras pour protéger les personnes derrière lui.",
+"i": 43
+},
+{
+"t": "dir",
+"x": "Le rayon arrive.",
+"i": 44
+},
+{
+"t": "dir",
+"x": "Écran blanc.",
+"i": 45
+},
+{
+"t": "dir",
+"x": "Quelques secondes plus tard, Evan ouvre les yeux. Le décor entier se reconstitue. Chronox disparaît. Le Maître se tient devant lui, parfaitement intact.",
+"i": 46
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais...?",
+"i": 47
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "L'épreuve est terminée.",
+"i": 48
+},
+{
+"t": "dir",
+"x": "Les autres fondateurs réapparaissent dans la cour.",
+"i": 49
+},
+{
+"t": "rep",
+"qui": "Fondateur 1",
+"mode": "",
+"x": "C'était une simulation ?!",
+"i": 50
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Oui.",
+"i": 51
+},
+{
+"t": "rep",
+"qui": "Fondateur 2",
+"mode": "",
+"x": "Alors on a réussi ?",
+"i": 52
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Non.",
+"i": 53
+},
+{
+"t": "dir",
+"x": "Le Maître désigne Evan.",
+"i": 54
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Lui, oui.",
+"i": 55
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Attendez, j'ai perdu le combat.",
+"i": 56
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Je ne vous ai jamais demandé de gagner.",
+"i": 57
+},
+{
+"t": "dir",
+"x": "Silence.",
+"i": 58
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Vous aviez tous la même puissance. Pourtant, lorsque des vies ont semblé menacées, vous avez presque tous choisi de fuir. Celui que vous considériez comme le plus faible d'entre vous a été le seul à défendre des personnes qui ne lui appartenaient pas.",
+"i": 59
+},
+{
+"t": "rep",
+"qui": "Fondateur 1",
+"mode": "",
+"x": "Mais il a que cent membres !",
+"i": 60
+},
+{
+"t": "dir",
+"x": "Le Maître tourne lentement la tête.",
+"i": 61
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Et toi, avec tes dix mille membres, combien en aurais-tu protégés aujourd'hui ?",
+"i": 62
+},
+{
+"t": "dir",
+"x": "Le fondateur baisse les yeux.",
+"i": 63
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "La taille de votre serveur indique combien de personnes ont franchi sa porte. Elle ne dit rien de votre capacité à les protéger.",
+"i": 64
+},
+{
+"t": "dir",
+"x": "Le Maître tend sa main vers Evan.",
+"i": 65
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Viens avec moi.",
+"i": 66
+}
+]
+}

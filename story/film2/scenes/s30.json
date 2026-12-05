@@ -1,0 +1,107 @@
+{
+"n": 30,
+"titre": "Jusqu'au dernier",
+"acte": "ACTE VI : LE DERNIER ESPOIR",
+"b": [
+{
+"t": "dir",
+"x": "Chronox aperçoit la traînée lumineuse.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Il s'enfuit ?",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "OCCUPE-TOI DE NOUS !",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Erzo lui fonce dessus. Chronox bloque son poing et le frappe violemment, l'envoyant vers le sol.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Ink tente de le récupérer avec sa télékinésie. Chronox profite de cette distraction pour frapper Ink à son tour.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Luna et Hanane combinent leurs attaques, mais Chronox traverse directement leur énergie. Il les projette dans des directions opposées.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Un à un, les cinq combattants perdent du terrain.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Ashura revient immédiatement devant Chronox. Il lui assène plusieurs coups avant de subir une violente attaque dans le ventre.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Il se remémore sa première rencontre avec le hacker dans le serveur Undertale. Cette fois, il refuse de tomber.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "...Pas maintenant.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Chronox l'attrape par le cou et le projette au sol.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Combien de fois devrai-je vous vaincre ?",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Ashura se relève péniblement.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Autant de fois qu'il faudra.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Il charge une nouvelle attaque.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Vue sur l'espace au-dessus du serveur. Evan s'éloigne suffisamment pour que l'explosion qu'il envisage ne puisse pas atteindre les autres.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Il s'arrête au milieu du vide.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "La musique devient silencieuse, à l'exception de quelques notes de piano.",
+"i": 17
+}
+]
+}

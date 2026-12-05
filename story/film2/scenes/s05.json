@@ -1,0 +1,219 @@
+{
+"n": 5,
+"titre": "Une mauvaise nouvelle",
+"acte": "ACTE II : LE RETOUR DE METALLIX",
+"b": [
+{
+"t": "dir",
+"x": "Evan et Ashura réapparaissent brutalement dans la salle de réunion du serveur FPE. Ashura tombe au sol. Evan s'assoit contre le mur, essoufflé.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Bah alors, vous avez fait quoi ?",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Ashura ?",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Luna se précipite vers lui.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Qu'est-ce qui t'est arrivé ?!",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Rien... Une petite rencontre.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Un putain de taré a détruit le serveur devant nous.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Quoi ?",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Ashura se relève difficilement.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Chronox. Il est revenu.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Ink arrête immédiatement de sourire.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "T'es sûr que c'était lui ?",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "J'aurais préféré me tromper.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Chann recherche le serveur Undertale. Aucun résultat. Les anciens liens d'invitation sont invalides.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Le serveur existe plus.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Evan fixe l'écran.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Il avait plus de huit mille membres... En même pas cinq minutes.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Erzo entre dans la salle sans frapper.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Vous faites quoi ?",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Réunion staff.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ah.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Il commence à repartir.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Reste, on s'en fout.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "J'avais oublié que j'étais au chômage.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Darky et Sasaki arrivent également, suivis d'Hanane.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Y a quoi encore ?",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Pourquoi Ashura est dans cet état ?",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Evan a essayé de conduire ?",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais pourquoi c'est toujours moi ?",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Un bruit métallique retentit à l'extérieur de l'école. Itsu, toujours désactivé, émet soudainement un petit signal sonore. Son voyant passe du rouge au blanc pendant une seconde.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Chann se retourne.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Attendez...",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Une alerte apparaît.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Intrusion détectée.",
+"i": 33
+}
+]
+}

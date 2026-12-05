@@ -1,0 +1,188 @@
+{
+"n": 7,
+"titre": "Le propriétaire inutile",
+"acte": "ACTE II : LE RETOUR DE METALLIX",
+"b": [
+{
+"t": "dir",
+"x": "Quelques heures plus tard. Tout le monde est installé dans la salle principale de l'école. Luna soigne les blessures d'Ashura tandis que Sasaki examine les dégâts.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Evan est assis à l'écart, sans parler.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Evan ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Quoi ?",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Ça va ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Ink s'assoit à côté de lui.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "On a réussi à le faire partir. C'est le principal.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Vous avez réussi à le faire partir.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Arrête.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Non, mais sérieusement. J'ai fait quoi pendant le combat ?",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Ink ne répond pas immédiatement.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'ai couru vers lui, je me suis fait défoncer. J'ai recommencé, je me suis encore fait défoncer. Et après vous avez dû me sauver.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "On se protège tous. C'est normal.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je suis censé être le proprio, Ink.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Et alors ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Et alors, je suis censé pouvoir faire quelque chose quand MON serveur se fait attaquer !",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Les autres regardent en direction d'Evan.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Même dans l'autre serveur, j'ai rien pu faire. J'ai juste regardé un admin se faire supprimer devant moi. Et maintenant, ici, alors que je suis censé avoir tous les pouvoirs... C'est pareil.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "T'es fondateur, pas invincible.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Et si tu veux vraiment te rendre utile, commence par arrêter de te jeter sur les gens sans réfléchir.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Merci, Erzo.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Bah quoi ? C'est vrai.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Evan se lève et quitte la salle.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Plus tard, de nuit, il est assis sur le toit de l'école. Il observe les quelques lumières encore allumées dans le serveur. Son téléphone affiche le compteur de membres.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "101 membres.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Il ouvre une page présentant un camp d'entraînement destiné aux fondateurs.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Apprenez à diriger, protéger et développer votre communauté.",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Evan hésite longuement avant de valider son inscription.",
+"i": 28
+}
+]
+}

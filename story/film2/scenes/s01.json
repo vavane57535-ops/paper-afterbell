@@ -1,0 +1,220 @@
+{
+"n": 1,
+"titre": "Être fondateur",
+"acte": "ACTE I : APRÈS LA TEMPÊTE",
+"b": [
+{
+"t": "dir",
+"x": "Musique douce au piano. Bruit de pages.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Dans l'obscurité, un livre apparaît progressivement. Celui-ci s'ouvre et plusieurs illustrations du premier film apparaissent sur ses pages. On y retrouve notamment les affrontements contre Metallix, les membres réunis dans l'école et les moments de tranquillité qui précédaient le raid. Des phrases commencent à s'écrire toutes seules.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Le serv FPE, c'est un serv qui me tient particulièrement à cœur. Un peu un délire de modo Discord, je vous l'accorde, mais je m'en fiche. J'ai tellement de souvenirs que je ne les échangerais pour rien au monde.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Une page se tourne, laissant apparaître une illustration d'Evan et des autres membres face à Metallix.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "C'est après le combat contre Metallix que j'ai appris qu'être fondateur, c'était plus que de simplement modérer un serveur et son staff. C'est quelque chose de bien au-dessus. Je me considère pas vraiment comme un bon fondateur, j'ai pas encore atteint ce cap, mais j'espère un jour le devenir parce que bon, ouais...",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Le livre se referme lentement.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Être fondateur, c'est un peu compliqué... surtout pour moi.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Transition vers la maison d'Evan. Il dort tranquillement sur son lit, une couverture à moitié tombée par terre. La sonnerie de son téléphone retentit soudainement, le faisant tomber de son lit.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Sérieux ? On peut même pas dormir tranquille ?",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Il regarde son téléphone avant de voir que c'est un appel vidéo de Luna. Il y répond.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais, princesse ?",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Luna soupire.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Evan, tu peux m'expliquer t'es où ?",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je suis où, quoi ? Bah je suis chez moi en train de dormir. Pourquoi, tu veux sleep call ? Je suis pas intéressé.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Evan, tu peux me rappeler quel jour on est ?",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Hum...",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Bruit de criquets.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Joyeux anniversaire ?",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Luna commence à perdre patience.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "LA RÉUNION STAFF, ABRUTI !",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Ink et Ashura sont derrière Luna en train de jouer au Uno. Ashura regarde en direction du téléphone.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "J'en connais un qui est dans la merde.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ashura, c'est pas parce que t'es arrivé à l'heure que je peux pas te tuer toi aussi.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Pardon, patronne.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Ink pose un +4 devant Ashura.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Par contre, toi, je vais te tuer.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Nan mais sérieux ! Vous avez pas besoin de moi !",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Tu es fondateur ! Donc t'as intérêt à être là dans cinq minutes, sinon crois-moi, t'es mort !",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Fin de l'appel. Evan regarde son téléphone éteint avant de soupirer et de lever la tête.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Super... Bon, pas de petite sieste, je suppose.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Il va dans sa salle de bain, se regarde rapidement dans le miroir avant de remarquer l'heure.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "ATTENDS, QUOI ?!",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Il traverse sa maison à toute vitesse, enfile ses chaussures et sort par la fenêtre alors que sa porte d'entrée est juste à côté.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Générique d'introduction. Musique rock entraînante. On aperçoit chaque personnage dans différentes situations quotidiennes au sein du serveur. Le titre apparaît finalement à l'écran.",
+"i": 33
+},
+{
+"t": "titre",
+"x": "FPE : LE DERNIER FONDATEUR",
+"i": 34
+}
+]
+}

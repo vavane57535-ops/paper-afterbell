@@ -1,0 +1,141 @@
+{
+"n": 33,
+"titre": "Le dernier Chaos Control",
+"acte": "ACTE VI : LE DERNIER ESPOIR",
+"b": [
+{
+"t": "dir",
+"x": "Ashura se relève. Son aura dorée commence à faiblir, mais il continue de se tenir face à Chronox.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Tu tiens encore debout ?",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ouais.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Ashura observe les autres combattants. Ink, Erzo, Luna et Hanane se remettent progressivement sur pied.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Les gars... J'ai besoin d'une dernière ouverture.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Pour quoi faire ?",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Evan a changé son plan.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Il va bien ?!",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Il va revenir.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Luna sourit avant de raviver ses flammes.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Alors on lui donne son ouverture.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Ink immobilise brièvement Chronox. Hanane fonce vers lui et libère une attaque électrique. Erzo arrive par-dessous et le projette dans les airs.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Luna enferme Chronox dans un tourbillon de flammes.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Ashura traverse le feu et saisit Chronox par le bras.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Lâche-moi.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Avec plaisir.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "L'énergie du Chaos Control se concentre autour d'eux. Chronox tente de se libérer, mais Ink utilise ses dernières forces pour ralentir son mouvement.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "CHAOS CONTROL !",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Une immense lumière blanche envahit l'écran.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Chronox disparaît du serveur.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Ashura tombe au sol, essoufflé.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "À toi de jouer, Evan.",
+"i": 21
+}
+]
+}

@@ -1,0 +1,258 @@
+{
+"n": 16,
+"titre": "La deuxième intrusion",
+"acte": "ACTE IV : LA CHUTE DU SERVEUR FPE",
+"b": [
+{
+"t": "dir",
+"x": "Dans le serveur FPE, Chann surveille les protections lorsque plusieurs alarmes se déclenchent.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Tentative d'intrusion.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Quarantaine compromise.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Elle tente de contacter Ink.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Ink ? Ashura ? Vous me recevez ?",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Aucune réponse.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "À l'extérieur, une main métallique traverse progressivement la barrière de quarantaine. Metallix ouvre de force une brèche avant de pénétrer dans le serveur.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Erzo, Luna et Hanane arrivent dans la cour. Darky et Sasaki les rejoignent.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Bon... On a déjà fait ça une fois.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Cette fois, on le laisse pas repartir.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Metallix les observe.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Metallix",
+"mode": "",
+"x": "Séquences de combat précédentes disponibles.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Bah enregistre ça.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Erzo frappe le sol. Plusieurs plaques se soulèvent devant Metallix. Hanane arrive immédiatement par le côté et lui assène un coup électrique. Luna utilise ses flammes pour limiter ses déplacements.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Metallix esquive une attaque de Sasaki, mais celui-ci avait volontairement tiré à côté. Le projectile percute un bâtiment vide et fait tomber une structure métallique derrière le robot, bloquant temporairement son recul.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Darky active plusieurs machines qui encerclent Metallix et perturbent ses capteurs.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Essaie de calculer ça, espèce de grille-pain !",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Chann modifie temporairement les permissions dans la zone de combat. Les protections ralentissent les mouvements du robot.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Itsu, toujours désactivé dans la salle de réunion, capte les signaux de Metallix. Son écran interne commence automatiquement à afficher certaines informations.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Système principal indisponible.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Fonction d'analyse secondaire active.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Chann reçoit les données.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Sasaki ! Il a un point faible au niveau du noyau !",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Comment tu sais ça ?",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Itsu !",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "IL EST VIVANT, CE CON ?!",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Metallix détruit les machines qui l'entourent. Erzo s'accroche à son bras pour l'empêcher de charger son attaque. Luna brûle les articulations exposées, tandis qu'Hanane envoie une décharge directement dans son torse.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Sasaki vise le noyau.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "TIRE !",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "T'ES DEVANT !",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "TIRE, JE TE DIS !",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Erzo lâche Metallix au dernier moment. Le projectile atteint le noyau du robot. Une série d'explosions parcourt son armure.",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Metallix tombe à genoux. Luna et Hanane combinent une dernière attaque, projetant le robot contre le sol.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Ses yeux s'éteignent.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "METALLIX",
+"mode": "",
+"x": "HORS SERVICE.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Tous restent immobiles quelques secondes.",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "...On l'a eu ?",
+"i": 36
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "ON L'A EU !",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "ENFIN !",
+"i": 38
+},
+{
+"t": "dir",
+"x": "Luna pousse un soupir de soulagement. Sasaki baisse son canon.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Un bruit d'applaudissements retentit.",
+"i": 40
+},
+{
+"t": "dir",
+"x": "Tous se retournent.",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Impressionnant.",
+"i": 42
+}
+]
+}

@@ -1,0 +1,282 @@
+{
+"n": 25,
+"titre": "La rage des deux hérissons",
+"acte": "ACTE V : LE RETOUR DU FONDATEUR",
+"b": [
+{
+"t": "dir",
+"x": "Ashura fonce sur Chronox sans prononcer un mot. Evan le rejoint immédiatement.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "La musique devient beaucoup plus agressive.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Les deux attaquent sans relâche. Ashura frappe Chronox vers Evan, qui le renvoie aussitôt. Les impacts sont violents et accompagnés d'éclairs noirs.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Chronox tente de se défendre, mais les deux hérissons multiplient leurs attaques. Ashura pousse un cri de rage en libérant un Chaos Blast sombre. Evan traverse l'explosion pour poursuivre son adversaire.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Chronox est projeté au sol. Ashura s'apprête à lui porter un nouveau coup.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "JE VAIS TE FAIRE PAYER !",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Il frappe encore et encore.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Pourtant, à chaque impact, l'aura de Chronox augmente légèrement.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Evan commence à le remarquer.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Chronox encaisse un nouveau coup avant de repousser les deux personnages avec une explosion beaucoup plus puissante que les précédentes.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Attends...",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Il observe l'énergie sombre autour de leurs corps. Des particules noires sont progressivement attirées vers Chronox.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ashura, arrête !",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Ashura ne l'écoute pas.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Il fonce de nouveau vers Chronox. Evan l'intercepte.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "LÂCHE-MOI !",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ça sert à rien ! Tu le rends plus fort !",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "JE M'EN FOUS !",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Ashura repousse Evan.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "IL L'A SUPPRIMÉE !",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Evan redevient progressivement normal.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je sais !",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "NON, TU SAIS PAS !",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Silence.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "C'était ma sœur...",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Evan baisse légèrement la tête.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "C'était aussi mon amie.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Ashura s'immobilise.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ça s'est mal terminé entre nous. On s'est pris la tête pour des conneries. Et maintenant, j'aurai peut-être même plus l'occasion de lui reparler.",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Evan regarde Chronox.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Tu crois que j'ai pas envie de lui arracher la tête ?",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Ashura regarde Evan sans répondre.",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais regarde ce qu'on est en train de faire. On lui donne exactement ce qu'il veut.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Evan se tourne vers Luna, qui observe Ashura avec inquiétude.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ashura... On peut plus protéger ceux qu'on a déjà perdus.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Luna fait un pas vers son frère.",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais on peut encore protéger ceux qui sont là.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Ashura regarde Luna. Son aura sombre vacille.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ashura...",
+"i": 38
+},
+{
+"t": "dir",
+"x": "Les souvenirs d'Alfa laissent progressivement place à ceux passés avec Luna.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Ashura ferme les yeux. Il respire profondément. Son énergie sombre se dissipe.",
+"i": 40
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "...Putain.",
+"i": 41
+},
+{
+"t": "dir",
+"x": "Luna s'approche et pose sa main sur son bras.",
+"i": 42
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "On est toujours là.",
+"i": 43
+},
+{
+"t": "dir",
+"x": "Ashura hoche légèrement la tête.",
+"i": 44
+},
+{
+"t": "dir",
+"x": "Chronox observe la scène avec déception.",
+"i": 45
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Quelle perte de temps.",
+"i": 46
+}
+]
+}

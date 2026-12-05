@@ -1,0 +1,173 @@
+{
+"n": 17,
+"titre": "Cinquante pour cent",
+"acte": "ACTE IV : LA CHUTE DU SERVEUR FPE",
+"b": [
+{
+"t": "dir",
+"x": "Chronox apparaît debout sur un lampadaire. Il observe les morceaux de Metallix dispersés dans la cour.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "C'est lui ?",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Chronox...",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Chronox descend tranquillement.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Vous êtes plus résistants que prévu. La dernière fois, mon prototype avait déjà rencontré quelques difficultés ici.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Ton prototype ?",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Vous avez réussi à détruire un modèle de deuxième génération. Félicitations.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Il ouvre une interface.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Puissance maximale autorisée",
+"mode": "",
+"x": "50 %.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "À la moitié de ses capacités.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Le sourire d'Hanane disparaît.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "...Ah.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Une deuxième silhouette métallique tombe du ciel. Un nouveau Metallix atterrit à côté de Chronox.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Retirons cette limitation.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Le corps de Metallix commence à vibrer. Une énergie jaune s'échappe de ses articulations. Son armure change progressivement de couleur, ses yeux deviennent plus lumineux et le sol se fissure autour de lui.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "LIMITEUR DÉSACTIVÉ.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "MODE SUPER METALLIX.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Une gigantesque aura dorée se déploie.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Erzo fonce vers lui, mais Super Metallix apparaît immédiatement devant lui et le frappe. Luna tente de l'intercepter, sans succès. Hanane envoie plusieurs éclairs qui se dispersent autour de son aura.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Darky et Sasaki sont projetés à l'intérieur de l'école. Chann active une protection pour empêcher le bâtiment de s'effondrer.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Super Metallix charge une attaque capable de détruire une grande partie du serveur.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Stop.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Le robot s'immobilise instantanément.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Finalement... J'ai changé d'avis.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Super Metallix abaisse ses bras et retrouve sa couleur habituelle.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Ce serait dommage de laisser une machine terminer ce serveur.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Il s'avance vers Erzo.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "J'aimerais le faire moi-même.",
+"i": 27
+}
+]
+}

@@ -1,0 +1,381 @@
+{
+"n": 23,
+"titre": "Le propriétaire contre le hacker",
+"acte": "ACTE V : LE RETOUR DU FONDATEUR",
+"b": [
+{
+"t": "dir",
+"x": "Chronox observe les débris de Super Metallix. Pour la première fois depuis son arrivée, son expression laisse apparaître une véritable incompréhension.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Tu as détruit mon Metallix...",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Sans même t'arrêter.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je suis pressé.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Chronox attaque soudainement. Evan bloque son poing d'une seule main. Le choc soulève une énorme quantité de poussière autour d'eux.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Chronox tente un deuxième coup. Evan l'esquive et lui assène un coup dans le ventre.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Chronox recule.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "La musique démarre progressivement. Un thème rock orchestral accompagne le début du combat.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Les deux personnages disparaissent simultanément. Plusieurs impacts apparaissent dans les airs, autour de l'école. Ils se déplacent d'un bout à l'autre du serveur à une vitesse difficile à suivre.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Chronox tente de surprendre Evan en apparaissant derrière lui. Evan anticipe son déplacement et le frappe avant même que sa téléportation soit complètement terminée.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Ink suit le combat du regard.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Il gaspille presque plus d'énergie.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Comment ça ?",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Avant, il utilisait toute sa puissance pour chaque mouvement. Maintenant, il la concentre uniquement au moment où il en a besoin.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Evan frappe Chronox vers le ciel. Chronox reprend sa position et lance plusieurs projectiles noirs. Evan les esquive tout en déviant ceux qui se dirigent vers les bâtiments.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Chronox tente volontairement de toucher l'école pour détourner son attention. Evan intercepte le projectile et apparaît immédiatement devant lui.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mauvaise idée.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Il lui assène un puissant coup de pied qui le projette au sol.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Chronox se relève. Plusieurs fissures apparaissent sur son aura.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Il commence à accélérer ses attaques. Evan suit le rythme. Puis le dépasse.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "La caméra montre plusieurs échanges de coups, d'abord équilibrés, puis de plus en plus favorables à Evan. Chaque fois que Chronox manque un coup, Evan profite de l'ouverture.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Evan l'attrape par le bras et le projette vers un bâtiment abandonné. Avant même l'impact, il apparaît derrière lui et le renvoie dans la direction opposée.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "MAIS C'EST QUOI SON CAMP ?!",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Il est parti combien de temps, au juste ?",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Je veux le lien d'inscription.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Chronox parvient à repousser Evan grâce à une explosion d'énergie noire. Il s'élève dans les airs.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Tu n'aurais jamais dû revenir.",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Il charge une immense sphère noire.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Evan ! C'est l'attaque qu'il a utilisée contre Ink !",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "ÉVITE-LA !",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Chronox libère son rayon de suppression. Evan le reçoit de plein fouet.",
+"i": 31
+},
+{
+"t": "dir",
+"x": "L'image se déforme. Le nom d'Evan disparaît brièvement de l'interface.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Utilisateur introuvable.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "EVAN !",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Chronox maintient son attaque.",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Peu importe ta puissance. Tu restes soumis aux règles de ce monde.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Soudain, une lumière bleue apparaît à l'intérieur du rayon.",
+"i": 37
+},
+{
+"t": "dir",
+"x": "L'interface se réactualise.",
+"i": 38
+},
+{
+"t": "dir",
+"x": "Tentative de suppression bloquée.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Protection externe active.",
+"i": 40
+},
+{
+"t": "dir",
+"x": "Evan se trouve au milieu de l'attaque, les bras tendus devant lui. Le rayon commence à se tordre autour de ses mains. Les particules noires deviennent progressivement bleues.",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Qu'est-ce que...?",
+"i": 42
+},
+{
+"t": "dir",
+"x": "Evan absorbe l'énergie du rayon. Une gigantesque sphère bleue se forme entre ses mains.",
+"i": 43
+},
+{
+"t": "dir",
+"x": "Flashback très court du Maître.",
+"i": 44
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Une attaque n'est qu'une forme d'énergie. Celui qui sait la comprendre n'a pas toujours besoin de la subir.",
+"i": 45
+},
+{
+"t": "dir",
+"x": "Retour au combat.",
+"i": 46
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Tiens.",
+"i": 47
+},
+{
+"t": "dir",
+"x": "Evan disparaît. Il réapparaît directement devant Chronox, la sphère bleue à quelques centimètres de son visage.",
+"i": 48
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je crois que c'est à toi.",
+"i": 49
+},
+{
+"t": "dir",
+"x": "Il relâche toute l'énergie accumulée. Chronox est emporté par un immense rayon bleu et traverse une grande partie du ciel du serveur.",
+"i": 50
+},
+{
+"t": "dir",
+"x": "Une explosion illumine l'horizon.",
+"i": 51
+},
+{
+"t": "dir",
+"x": "Les membres poussent des cris de victoire.",
+"i": 52
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "OUI !",
+"i": 53
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "DÉGAGE DE NOTRE SERVEUR !",
+"i": 54
+},
+{
+"t": "dir",
+"x": "Evan atterrit lentement.",
+"i": 55
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Evan !",
+"i": 56
+},
+{
+"t": "dir",
+"x": "Elle s'approche de lui.",
+"i": 57
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Depuis quand tu sais faire ça ?!",
+"i": 58
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'ai enfin lu le règlement du serveur.",
+"i": 59
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Très drôle.",
+"i": 60
+},
+{
+"t": "dir",
+"x": "Evan regarde vers l'horizon. Son sourire disparaît.",
+"i": 61
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Attendez.",
+"i": 62
+},
+{
+"t": "dir",
+"x": "Une énergie noire s'élève dans le ciel.",
+"i": 63
+}
+]
+}

@@ -1,0 +1,351 @@
+{
+"n": 2,
+"titre": "Un serveur qui se vide",
+"acte": "ACTE I : APRÈS LA TEMPÊTE",
+"b": [
+{
+"t": "dir",
+"x": "Evan arrive dans la salle de réunion en dérapant, percutant une chaise avant de s'asseoir comme si rien ne s'était passé.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Présent.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Six minutes.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'ai pris les bouchons.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "T'es littéralement venu en courant.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Des bouchons piétons.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Chann est déjà installée devant un ordinateur. Ink range ses cartes tandis qu'Ashura observe sa main composée de quinze cartes.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Dans un coin de la salle se trouve Itsu, sous son apparence de Metal Sonic. Celui-ci est totalement immobile, la tête baissée. Un petit voyant rouge clignote sur son corps.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Il est mort, lui ?",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Il est désactivé.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Depuis quand ?",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Un moment.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "On a essayé de l'éteindre et de le rallumer ?",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "C'est littéralement ce qu'on n'arrive pas à faire.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Evan remarque une chaise vide.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Et Erzo ?",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Silence général.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Evan... Il est plus staff.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je sais, je vérifiais si vous suiviez.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Bien sûr.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Chann allume un écran géant. Une courbe descendante apparaît.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "INTERFACE DISCORD",
+"i": 22
+},
+{
+"t": "dir",
+"x": "* Membres : 106",
+"i": 23
+},
+{
+"t": "dir",
+"x": "* Activité générale : en baisse",
+"i": 24
+},
+{
+"t": "dir",
+"x": "* Partenariats actifs : en diminution",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Attends, on était pas beaucoup plus que ça ?",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Si. On a perdu des membres.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Encore un raid ?",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Non. Ils sont partis d'eux-mêmes.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Le visage d'Evan change légèrement.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah... Pourquoi ?",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Certains sont inactifs, d'autres ont trouvé d'autres serveurs. Y en a aussi qui ont juste arrêté le RP.",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "On peut pas obliger les gens à rester éternellement.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais, je sais...",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Une notification apparaît.",
+"i": 35
+},
+{
+"t": "dir",
+"x": "Un membre a quitté le serveur.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Le compteur descend à 105. Tout le monde regarde brièvement l'écran.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Timing de connard.",
+"i": 38
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Le serveur est pas mort. Mais si on veut éviter que ça continue, il faut qu'on reprenne les partenariats.",
+"i": 39
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "J'ai préparé une liste de serveurs potentiels.",
+"i": 40
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "On va se séparer en deux groupes. Ink et moi, on s'occupe du premier. Evan et Ashura, vous prenez le deuxième.",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Pourquoi je dois être avec lui ?",
+"i": 42
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "PARDON ?",
+"i": 43
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Non, rien.",
+"i": 44
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Moi, je reste ici. J'ai encore des trucs à terminer sur la sécurité.",
+"i": 45
+},
+{
+"t": "dir",
+"x": "Evan échange un regard avec Chann. Celle-ci ouvre discrètement un dossier nommé « PROJET A.R. ». Elle le referme presque immédiatement.",
+"i": 46
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ça avance ?",
+"i": 47
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Lentement. Et avant que tu demandes, non, c'est toujours pas prêt.",
+"i": 48
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'ai rien dit.",
+"i": 49
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Je te connais.",
+"i": 50
+},
+{
+"t": "dir",
+"x": "Les quatre membres se lèvent. Ashura s'approche d'Itsu et lui donne deux petites tapes sur la tête.",
+"i": 51
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Bon courage, frère.",
+"i": 52
+},
+{
+"t": "dir",
+"x": "Itsu ne réagit pas.",
+"i": 53
+}
+]
+}

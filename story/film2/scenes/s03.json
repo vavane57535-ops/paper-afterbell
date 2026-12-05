@@ -1,0 +1,280 @@
+{
+"n": 3,
+"titre": "Le pire partenariat de l'histoire",
+"acte": "ACTE I : APRÈS LA TEMPÊTE",
+"b": [
+{
+"t": "dir",
+"x": "Luna et Ink traversent un portail Discord avant d'arriver devant une immense usine de jouets. L'ambiance est étonnamment joyeuse pour un serveur Poppy Playtime.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Bon, on reste professionnels. On présente le serveur, on discute avec le fondateur et on repart.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Compris.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "À peine entrés, ils aperçoivent un membre déguisé en Huggy Wuggy courant après un autre membre. Un troisième est en train de hurler dans un vocal.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Membre inconnu",
+"mode": "",
+"x": "QUI A VOLÉ MON RÔLE DE KISSY MISSY ?!",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Un autre membre traverse l'écran à quatre pattes.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "...",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "...",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "On vient d'arriver.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Un modérateur s'approche.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Modérateur",
+"mode": "",
+"x": "Bienvenue ! Vous êtes là pour le partenariat ?",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Oui, exactement.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Modérateur",
+"mode": "",
+"x": "Super ! Avant ça, il faut remplir votre fiche de personnage, passer trois entretiens et choisir votre orientation amoureuse dans le salon présentation.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Pour un partenariat ?",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Modérateur",
+"mode": "",
+"x": "Oui.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Luna regarde Ink.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Dis-moi que j'ai mal entendu.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Un membre apparaît derrière Ink.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Membre inconnu",
+"mode": "",
+"x": "T'es Silver ? Tu veux faire un RP couple ?",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Non.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Membre inconnu",
+"mode": "",
+"x": "Pourquoi ?",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Parce que non.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Membre inconnu",
+"mode": "",
+"x": "T'es sûr ?",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Ink le soulève avec sa télékinésie et le dépose de l'autre côté de la salle.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Très sûr.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Le fondateur du serveur arrive finalement.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Fondateur",
+"mode": "",
+"x": "Alors, vous avez combien de membres ?",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Un peu plus de cent.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Fondateur",
+"mode": "",
+"x": "Ah, c'est petit.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Et vous ?",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Fondateur",
+"mode": "",
+"x": "Trois mille.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Y en a combien d'actifs ?",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Fondateur",
+"mode": "",
+"x": "Sept.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Long silence.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "On va réfléchir.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Une dispute éclate derrière eux parce qu'un membre a utilisé la mauvaise emote. Plusieurs personnes commencent à s'insulter. Un modérateur sort un marteau de bannissement.",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "On a suffisamment réfléchi.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Luna ouvre un portail. Ils repartent immédiatement.",
+"i": 37
+},
+{
+"t": "dir",
+"x": "De retour dans l'espace Discord, Luna prend son téléphone.",
+"i": 38
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Je vais tuer Chann pour nous avoir envoyé là-bas.",
+"i": 39
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Mets juste « partenariat refusé ».",
+"i": 40
+},
+{
+"t": "dir",
+"x": "Sur le compte rendu du partenariat, Luna écrit :",
+"i": 41
+},
+{
+"t": "dir",
+"x": "À ne jamais revisiter.",
+"i": 42
+}
+]
+}

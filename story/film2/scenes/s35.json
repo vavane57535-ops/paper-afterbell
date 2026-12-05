@@ -1,0 +1,211 @@
+{
+"n": 35,
+"titre": "Le canon de Sasaki",
+"acte": "ACTE VI : LE DERNIER ESPOIR",
+"b": [
+{
+"t": "dir",
+"x": "Ashura, Ink, Luna, Erzo et Hanane s'élèvent au-dessus du serveur, toujours sous leurs transformations. Ils observent le clash depuis une certaine distance.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Ashura lance plusieurs Chaos Spears sur Chronox. Luna envoie des boules de feu, tandis qu'Hanane projette de puissants éclairs.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Leurs attaques sont détruites au contact de l'aura du hacker.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Putain, ça lui fait rien !",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Il a encore augmenté sa puissance.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Evan va pas tenir !",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Sasaki arrive en volant grâce à ses deux queues. Son canon est désormais partiellement réparé.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "LES GARS !",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Tout le monde se tourne vers lui.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "J'ai une idée !",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "VAS-Y, VITE !",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Si vous me donnez tous votre énergie, je peux la concentrer dans mon canon !",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Toute notre énergie ?",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Ouais. Au lieu d'attaquer séparément, on rassemble tout dans une seule attaque.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ton canon va supporter ça ?",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "...Probablement.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Pourquoi tous nos plans commencent par probablement ?!",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Sasaki ouvre plusieurs récepteurs d'énergie sur son canon.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "J'ai besoin que vous transfériez le maximum de puissance possible. Je m'occupe du reste.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Ashura est le premier à s'avancer. Il pose une main sur le dispositif. Son énergie dorée commence à circuler à l'intérieur du canon.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Tiens.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Luna le rejoint. Puis Erzo. Hanane et Ink transmettent également leur énergie.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Le canon commence à briller de plusieurs couleurs différentes. Des éclairs parcourent sa structure.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Capacité énergétique",
+"mode": "",
+"x": "100 %.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "150 %.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "220 %.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Limite dépassée.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Les cinq combattants perdent progressivement leurs transformations.",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Erzo retrouve son apparence normale et commence immédiatement à tomber.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "AH, MERDE !",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Ink le rattrape avec sa télékinésie. Il maintient également Luna, Ashura et Hanane dans les airs.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Sasaki, vas-y !",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Sasaki propulse son corps vers l'espace.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Son canon est tellement chargé qu'il laisse une longue traînée lumineuse derrière lui.",
+"i": 33
+}
+]
+}

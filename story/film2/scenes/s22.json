@@ -1,0 +1,260 @@
+{
+"n": 22,
+"titre": "Super Metallix contre Evan",
+"acte": "ACTE V : LE RETOUR DU FONDATEUR",
+"b": [
+{
+"t": "dir",
+"x": "Evan avance tranquillement vers Chronox. Il ne présente aucune aura particulière. Sa démarche est calme, ses mains sont détendues.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Evan...?",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Mais depuis quand il est là ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "C'est lui qui m'a récupéré ?",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Chronox observe Evan.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Le petit propriétaire.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Le petit hacker.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Tu as survécu à notre première rencontre.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Et toi, t'es toujours aussi laid.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Chronox sourit légèrement.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Metallix.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Le robot se place devant lui.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Débarrasse-toi de lui.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Metallix réactive son mode Super. Une violente explosion d'énergie dorée traverse la cour.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Evan continue de marcher.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "EVAN, FAIS ATTENTION !",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Super Metallix fonce à une vitesse extrême vers Evan.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Au moment de l'impact, il semble traverser son corps. Metallix termine sa course derrière lui.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Evan continue d'avancer, sans même tourner la tête.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Metallix",
+"mode": "",
+"x": "...",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Erreur de collision.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Cible non touchée.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Metallix regarde ses mains.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Vue de face sur Evan. La caméra recule lentement au rythme de ses pas. Super Metallix se trouve à l'arrière-plan.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Un premier impact frappe soudainement Metallix au visage.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Puis un deuxième au niveau du torse.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Puis des dizaines d'impacts successifs apparaissent sur toute son armure. Chaque coup semble provenir du vide. Des fissures se forment sur son corps.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Metallix",
+"mode": "",
+"x": "Erreur... Erreur...",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Son système tente de ralentir l'enregistrement. On aperçoit finalement Evan ayant effectué une multitude de déplacements et de frappes pendant l'unique passage du robot.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Vitesse de la cible",
+"mode": "",
+"x": "hors capacité d'analyse.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Le noyau de Super Metallix se fissure.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Une énorme explosion dorée retentit derrière Evan. Ses chaussures continuent de frapper le sol au même rythme.",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Il ne se retourne pas.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Silence complet parmi les membres du serveur.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "...",
+"i": 34
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Pardon ?",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "C'était quoi, ÇA ?!",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Ashura reste bouche bée.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Même moi, j'ai rien vu.",
+"i": 38
+},
+{
+"t": "dir",
+"x": "Evan s'arrête finalement devant Chronox.",
+"i": 39
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bon.",
+"i": 40
+},
+{
+"t": "dir",
+"x": "Il relève les yeux.",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "On en était où, tous les deux ?",
+"i": 42
+}
+]
+}

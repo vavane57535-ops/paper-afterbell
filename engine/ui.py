@@ -1067,3 +1067,9 @@ UI = {'dialog': dialog, 'subtitle': subtitle, 'title_vs': title_vs, 'big_text': 
 
 def draw(dst, f, u):
     UI[u[0]](dst, f, u[1])
+
+
+try:                                   # éléments d'interface du film 2 (carte système…)
+    from . import ui2  # noqa: E402,F401
+except ImportError:
+    pass

@@ -1,0 +1,338 @@
+{
+"n": 29,
+"titre": "Le dernier plan",
+"acte": "ACTE VI : LE DERNIER ESPOIR",
+"b": [
+{
+"t": "dir",
+"x": "Evan se téléporte au-dessus du champ de bataille et rejoint Ashura.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Il utilise un instant d'accalmie pour lui parler.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ashura, écoute-moi.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "On peut encore le tenir !",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Justement. J'ai besoin que tu le tiennes encore un peu.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Evan regarde vers le ciel.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je vais aller le plus loin possible du serveur.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Pourquoi ?",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je vais accumuler toute l'énergie que je peux. Ensuite, tu le téléportes devant moi.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Et après ?",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Evan ne répond pas immédiatement.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je libère tout d'un coup.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Avec un blast ?",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Non.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Ashura comprend.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "...Non.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ashura.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "NON, C'EST QUOI CE PLAN DE MERDE ?!",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "On a essayé tout le reste !",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Alors on essaie encore autre chose !",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Une énorme explosion retentit derrière eux. Ink est projeté en arrière.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Regarde-les ! Ils pourront pas tenir éternellement !",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Ashura serre les poings.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Avec mon rôle de propriétaire et l'énergie de l'anti-raid, c'est moi qui peux accumuler le plus de puissance. Si je fais exploser toute cette énergie au même endroit que lui, y a une chance qu'il disparaisse avec moi.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Une chance ?!",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Tu veux crever pour UNE CHANCE ?!",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Evan baisse brièvement la tête.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je veux pas crever, Ashura.",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Silence.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'ai encore plein de trucs à faire ici.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Il regarde les bâtiments, les salons et les membres encore présents.",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais si c'est le seul moyen de les laisser continuer sans moi...",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Arrête.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "...Alors je le ferai.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Ashura ferme les yeux. Il se remémore ce qui est arrivé à Alfa.",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "J'ai pas envie de perdre quelqu'un d'autre aujourd'hui.",
+"i": 36
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je sais.",
+"i": 37
+},
+{
+"t": "dir",
+"x": "Evan pose sa main sur son épaule.",
+"i": 38
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Fais juste en sorte que les autres restent en vie.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Ashura regarde Luna au loin.",
+"i": 40
+},
+{
+"t": "dir",
+"x": "Après plusieurs secondes, il hoche la tête à contrecœur.",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Je te déteste.",
+"i": 42
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Moi aussi, je t'aime, frère.",
+"i": 43
+},
+{
+"t": "dir",
+"x": "Evan commence à s'élever.",
+"i": 44
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Evan !",
+"i": 45
+},
+{
+"t": "dir",
+"x": "Evan se retourne.",
+"i": 46
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Si tu trouves une autre solution...",
+"i": 47
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je la prendrai.",
+"i": 48
+},
+{
+"t": "dir",
+"x": "Une immense quantité d'énergie dorée se concentre autour d'Evan. Ses cheveux se dressent, son apparence change progressivement.",
+"i": 49
+},
+{
+"t": "dir",
+"x": "SUPER EVAN.",
+"i": 50
+},
+{
+"t": "dir",
+"x": "Il disparaît vers le ciel, laissant derrière lui une longue traînée dorée.",
+"i": 51
+},
+{
+"t": "dir",
+"x": "Ashura reste immobile quelques secondes avant de retourner au combat.",
+"i": 52
+}
+]
+}

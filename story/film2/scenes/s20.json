@@ -1,0 +1,409 @@
+{
+"n": 20,
+"titre": "Les derniers défenseurs",
+"acte": "ACTE IV : LA CHUTE DU SERVEUR FPE",
+"b": [
+{
+"t": "dir",
+"x": "Retour dans le serveur FPE. Chronox s'apprête à frapper Hanane lorsqu'une force invisible immobilise son bras.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Hum ?",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Ink apparaît au-dessus des bâtiments.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Tu touches pas à elle.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Ashura se téléporte à côté de Luna et la relève.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ça va ?",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "T'en as mis du temps...",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Désolé.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Ink projette Chronox à travers la cour. Ashura se téléporte immédiatement derrière lui et enchaîne plusieurs coups.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Chronox bloque les attaques d'Ashura, mais Ink perturbe ses mouvements grâce à sa télékinésie. Pour la première fois, Chronox doit réellement se défendre.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Ashura lance plusieurs Chaos Spears. Ink les redirige pour qu'elles convergent sur Chronox sous des angles différents.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Chronox est touché et recule de plusieurs mètres.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "ALLEZ !",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Le combat s'intensifie. Ink soulève des portions du terrain tandis qu'Ashura utilise chacune d'entre elles comme point d'appui pour multiplier ses attaques.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Chronox commence progressivement à s'adapter à leur coordination. Il neutralise la télékinésie d'Ink pendant un court instant et en profite pour frapper Ashura.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Ink tente de récupérer son allié, mais Chronox apparaît directement devant lui. Un violent coup le projette vers l'école.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Ashura se relève à nouveau.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "On recommence.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Non.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Quoi ?",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Recule.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Ink retire les limites qu'il imposait à sa propre puissance. Son aura cyan devient de plus en plus intense. Plusieurs débris commencent à flotter dans toute la cour.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Je vais essayer quelque chose.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Ashura s'écarte.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Ink attaque seul. Il utilise sa télékinésie pour modifier sa propre trajectoire, accélérer ses coups et immobiliser temporairement Chronox.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Pendant près d'une minute, le combat semble équilibré. Chronox est projeté contre le sol à plusieurs reprises. Ink le maintient dans les airs et lui envoie plusieurs vagues d'énergie.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Chronox se libère finalement en augmentant brutalement sa puissance.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Voilà qui devient intéressant.",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Il lève une main. Une sphère noire apparaît, entourée de lignes rouges rappelant des erreurs informatiques.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ink ! Fais attention !",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Ink concentre toute sa puissance télékinétique dans une attaque frontale. Chronox libère son rayon noir.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Les deux attaques entrent en collision. Une onde de choc traverse le serveur.",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Le clash dure plusieurs secondes. Ink tient initialement sa position, mais le rayon de Chronox commence à dévorer son énergie.",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "...Merde !",
+"i": 33
+},
+{
+"t": "dir",
+"x": "Une alerte apparaît devant lui.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "ATTAQUE DE SUPPRESSION DÉTECTÉE.",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "CONTACT DIRECT",
+"mode": "",
+"x": "FATAL.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Ashura comprend immédiatement le danger.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "CHAOS CONTROL !",
+"i": 38
+},
+{
+"t": "dir",
+"x": "Le temps s'arrête. Les débris restent suspendus dans les airs. Les flammes de Luna se figent. Le rayon noir cesse de progresser.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Ashura commence à courir vers Ink.",
+"i": 40
+},
+{
+"t": "dir",
+"x": "Un bruit de verre brisé retentit derrière lui.",
+"i": 41
+},
+{
+"t": "dir",
+"x": "La caméra se tourne lentement. Metallix se tient toujours immobile, mais une fissure apparaît dans l'espace autour de son bras.",
+"i": 42
+},
+{
+"t": "dir",
+"x": "ANOMALIE TEMPORELLE DÉTECTÉE.",
+"i": 43
+},
+{
+"t": "dir",
+"x": "ADAPTATION EN COURS.",
+"i": 44
+},
+{
+"t": "dir",
+"x": "Metallix brise littéralement la réalité figée autour de lui et retrouve sa mobilité.",
+"i": 45
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Comment...?",
+"i": 46
+},
+{
+"t": "dir",
+"x": "Metallix fonce sur Ashura et le plaque au sol.",
+"i": 47
+},
+{
+"t": "dir",
+"x": "Le Chaos Control prend fin.",
+"i": 48
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "INK !",
+"i": 49
+},
+{
+"t": "dir",
+"x": "Le rayon noir détruit complètement l'attaque d'Ink et l'engloutit.",
+"i": 50
+},
+{
+"t": "dir",
+"x": "Écran blanc.",
+"i": 51
+},
+{
+"t": "dir",
+"x": "Lorsque l'image revient, Ink a disparu. Le sol est détruit sur plusieurs dizaines de mètres.",
+"i": 52
+},
+{
+"t": "dir",
+"x": "Luna porte une main à sa bouche.",
+"i": 53
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "...Non.",
+"i": 54
+},
+{
+"t": "dir",
+"x": "Ashura reste figé au sol.",
+"i": 55
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Un fondateur de moins.",
+"i": 56
+},
+{
+"t": "dir",
+"x": "Une voix retentit derrière Luna.",
+"i": 57
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Ça, c'était vraiment pas passé loin.",
+"i": 58
+},
+{
+"t": "dir",
+"x": "Tous se retournent. Ink se trouve à côté d'eux, essoufflé, mais vivant.",
+"i": 59
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "INK ?!",
+"i": 60
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Mais comment ?!",
+"i": 61
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "J'en sais rien !",
+"i": 62
+},
+{
+"t": "dir",
+"x": "Metallix tourne la tête. Son système relance l'enregistrement de la scène.",
+"i": 63
+},
+{
+"t": "dir",
+"x": "Ralenti extrême. Le rayon approche d'Ink. Une silhouette bleue traverse l'image pendant une fraction de seconde, saisit Ink et disparaît.",
+"i": 64
+},
+{
+"t": "rep",
+"qui": "ANALYSE",
+"mode": "",
+"x": "DÉPLACEMENT NON MESURABLE.",
+"i": 65
+},
+{
+"t": "dir",
+"x": "Metallix relève la tête.",
+"i": 66
+},
+{
+"t": "rep",
+"qui": "Metallix",
+"mode": "",
+"x": "Propriétaire du serveur détecté.",
+"i": 67
+},
+{
+"t": "dir",
+"x": "Bruit de pas.",
+"i": 68
+},
+{
+"t": "dir",
+"x": "La caméra montre une paire de chaussures rouges avançant au milieu des débris.",
+"i": 69
+}
+]
+}

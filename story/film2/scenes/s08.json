@@ -1,0 +1,170 @@
+{
+"n": 8,
+"titre": "Une absence nécessaire",
+"acte": "ACTE II : LE RETOUR DE METALLIX",
+"b": [
+{
+"t": "dir",
+"x": "Le lendemain, le staff est de nouveau réuni.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je vais partir quelque temps.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Partir où ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Dans un camp d'entraînement pour fondateurs.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ça existe, ces conneries ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Apparemment.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "T'es sûr de toi ?",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Non. Mais je vais quand même y aller.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Evan donne temporairement la gestion principale à Ink.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "La quarantaine reste active. Personne rentre sans vérification. Chann, continue de travailler sur notre projet.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Tu sais toujours que c'est dangereux de l'utiliser dans son état actuel ?",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais. Continue quand même.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Erzo croise les bras.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Et pour le robot ?",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Justement. Je vais essayer de comprendre d'où il vient.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Tout seul ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Erzo vient avec moi.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Hein ?",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Maintenant, oui.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Evan sourit brièvement avant de prendre ses affaires.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Fais pas de conneries, là-bas.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Tu dis ça comme si j'en faisais souvent.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Tout le monde le fixe.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "OK, fermez vos gueules.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Il traverse le portail. Ink regarde celui-ci se refermer derrière lui.",
+"i": 24
+}
+]
+}

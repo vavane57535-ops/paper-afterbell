@@ -1,0 +1,480 @@
+{
+"n": 36,
+"titre": "Ensemble",
+"acte": "ACTE VI : LE DERNIER ESPOIR",
+"b": [
+{
+"t": "dir",
+"x": "Chronox continue de repousser le Kamehameha d'Evan.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Tu vas disparaître avec ton serveur !",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Evan essaie de répondre, mais l'effort l'empêche de parler.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Le rayon noir se trouve désormais à quelques mètres de lui.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Soudain, un signal énergétique apparaît sur le côté de Chronox.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "...?",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Sasaki arrive, le canon chargé à pleine puissance.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "HEY !",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Chronox tourne légèrement la tête.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "TIENS, C'EST POUR LE SERVEUR !",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Sasaki tire. Un immense rayon multicolore frappe Chronox de plein fouet sur le côté.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Chronox pousse un cri de douleur. Son attaque vacille, permettant à Evan de regagner quelques mètres.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Pendant plusieurs secondes, les deux rayons attaquent Chronox simultanément.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Cependant, son aura se développe de nouveau. Les fissures de son corps cristallisé se referment progressivement.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "MAIS CRÈVE, PUTAIN !",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Le canon commence à surchauffer.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Retour sur les autres membres.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "ALLEZ, SASAKI !",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "VOUS POUVEZ LE FAIRE !",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "EVAN ! LÂCHE PAS !",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "ENCORE UN PEU !",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "DÉFONCEZ-LE !",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Dans le serveur, Darky continue de crier vers le ciel.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "ALLEZ, LES DEUX CONS ! ON Y EST PRESQUE !",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Chann surveille les mesures de puissance. Elle remarque que l'énergie disponible dans le dispositif anti-raid diminue rapidement.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Evan...",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Dans l'espace, Evan regarde son dispositif.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Réserve restante",
+"mode": "",
+"x": "24 %.",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Il comprend que le dispositif ne pourra pas maintenir le transfert éternellement.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "dans sa tête",
+"x": "Il me reste encore ça...",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Il ouvre brièvement l'interface du projet. Une option apparaît.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Libération intégrale des réserves.",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Conséquence",
+"mode": "",
+"x": "destruction définitive du dispositif.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Evan sourit légèrement.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "On le reconstruira.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Il valide.",
+"i": 35
+},
+{
+"t": "dir",
+"x": "Le dispositif commence à se fissurer. Toute l'énergie restante se déverse dans ses bras.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Le temps semble ralentir.",
+"i": 37
+},
+{
+"t": "dir",
+"x": "Une succession de flashbacks apparaît pendant que la musique monte.",
+"i": 38
+},
+{
+"t": "dir",
+"x": "Les premières journées du serveur.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Les premières annonces.",
+"i": 40
+},
+{
+"t": "dir",
+"x": "Les réunions staff complètement chaotiques.",
+"i": 41
+},
+{
+"t": "dir",
+"x": "Les parties de Uno.",
+"i": 42
+},
+{
+"t": "dir",
+"x": "Les événements RP.",
+"i": 43
+},
+{
+"t": "dir",
+"x": "Les combats amicaux entre Evan et Erzo.",
+"i": 44
+},
+{
+"t": "dir",
+"x": "Ashura se téléportant pour éviter de marcher.",
+"i": 45
+},
+{
+"t": "dir",
+"x": "Darky essayant de regarder tranquillement ses vidéos pendant le premier raid.",
+"i": 46
+},
+{
+"t": "dir",
+"x": "Sasaki réparant les systèmes du serveur.",
+"i": 47
+},
+{
+"t": "dir",
+"x": "Chann travaillant sur les protections.",
+"i": 48
+},
+{
+"t": "dir",
+"x": "Luna hurlant sur Evan parce qu'il est encore en retard.",
+"i": 49
+},
+{
+"t": "dir",
+"x": "Ink sauvant ses amis avec sa télékinésie.",
+"i": 50
+},
+{
+"t": "dir",
+"x": "Itsu au milieu de tout le monde, immobile mais toujours présent.",
+"i": 51
+},
+{
+"t": "dir",
+"x": "Alfa riant avec Evan et Ashura.",
+"i": 52
+},
+{
+"t": "dir",
+"x": "Les victoires, les disputes, les départs, les retours et tous ces moments qui, pris séparément, semblaient insignifiants.",
+"i": 53
+},
+{
+"t": "dir",
+"x": "Flashback du premier film.",
+"i": 54
+},
+{
+"t": "dir",
+"x": "Metallix devant les membres du serveur.",
+"i": 55
+},
+{
+"t": "dir",
+"x": "Puis retour sur Chronox.",
+"i": 56
+},
+{
+"t": "dir",
+"x": "Evan ouvre les yeux.",
+"i": 57
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'AI PAS L'INTENTION DE PERDRE TOUT ÇA !",
+"i": 58
+},
+{
+"t": "dir",
+"x": "Il pousse toute l'énergie du dispositif dans son Kamehameha.",
+"i": 59
+},
+{
+"t": "dir",
+"x": "La puissance du rayon augmente brutalement.",
+"i": 60
+},
+{
+"t": "dir",
+"x": "Le canon de Sasaki atteint également sa dernière limite.",
+"i": 61
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "EVAN !",
+"i": 62
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "VAS-Y !",
+"i": 63
+},
+{
+"t": "dir",
+"x": "Sasaki utilise toute l'énergie de son canon. Plusieurs pièces se détachent de l'arme.",
+"i": 64
+},
+{
+"t": "dir",
+"x": "Chronox commence à perdre le contrôle. Son rayon noir se fissure progressivement.",
+"i": 65
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "NON !",
+"i": 66
+},
+{
+"t": "dir",
+"x": "Il tente d'augmenter encore sa puissance, mais l'attaque combinée d'Evan et de Sasaki traverse son aura avant qu'il puisse s'adapter.",
+"i": 67
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "VOUS N'ÊTES QUE DES MEMBRES !",
+"i": 68
+},
+{
+"t": "dir",
+"x": "Evan pousse un dernier cri.",
+"i": 69
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "JUSTEMENT !",
+"i": 70
+},
+{
+"t": "dir",
+"x": "Le rayon noir est entièrement détruit.",
+"i": 71
+},
+{
+"t": "dir",
+"x": "Chronox reçoit le Kamehameha en plein fouet. Le rayon de Sasaki l'empêche de s'échapper sur le côté. Son corps cristallisé commence à se désintégrer en particules sombres.",
+"i": 72
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "IMPOSSIBLE !",
+"i": 73
+},
+{
+"t": "dir",
+"x": "L'écran se remplit progressivement de lumière.",
+"i": 74
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "IMPOSSIIIIIBLE !",
+"i": 75
+},
+{
+"t": "dir",
+"x": "Le Kamehameha emporte Chronox loin de tous les serveurs. Une immense explosion silencieuse se produit dans l'espace.",
+"i": 76
+},
+{
+"t": "dir",
+"x": "Écran blanc.",
+"i": 77
+},
+{
+"t": "dir",
+"x": "La musique s'interrompt.",
+"i": 78
+},
+{
+"t": "dir",
+"x": "Plusieurs secondes de silence total.",
+"i": 79
+},
+{
+"t": "dir",
+"x": "Une interface apparaît lentement.",
+"i": 80
+},
+{
+"t": "dir",
+"x": "Connexion à Chronox interrompue.",
+"i": 81
+},
+{
+"t": "dir",
+"x": "Signature énergétique introuvable.",
+"i": 82
+},
+{
+"t": "dir",
+"x": "Réseau Metallix hors ligne.",
+"i": 83
+},
+{
+"t": "dir",
+"x": "La menace est terminée.",
+"i": 84
+}
+]
+}

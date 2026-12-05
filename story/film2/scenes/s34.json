@@ -1,0 +1,260 @@
+{
+"n": 34,
+"titre": "La confrontation finale",
+"acte": "ACTE VI : LE DERNIER ESPOIR",
+"b": [
+{
+"t": "dir",
+"x": "Chronox réapparaît dans l'espace. Il regarde autour de lui, surpris.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Qu'est-ce que...",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Une lumière bleue illumine son corps.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Il se retourne. Evan se tient devant lui, sous sa forme Super, les mains placées près de sa hanche. Une gigantesque sphère d'énergie bleue et dorée tourne entre ses paumes. Des centaines de petites lumières continuent de l'alimenter.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Toi...",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "T'as supprimé des serveurs entiers.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "L'énergie continue de s'accumuler.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Des communautés qui avaient rien demandé. Des gens qui voulaient juste s'amuser ensemble.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Chronox commence à charger sa propre énergie.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Et t'as cru que parce que t'étais plus fort qu'eux, t'avais le droit de décider si tout ça méritait d'exister.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Evan regarde directement Chronox.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah tu vas comprendre un truc.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "La caméra tourne lentement autour de lui.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ce serveur, c'est pas juste le mien.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "L'aura d'Evan s'étend brutalement.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "C'EST LE NÔTRE !",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Evan commence à pousser ses mains vers l'avant.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "KAAAAA...",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Retour sur les membres du serveur levant leurs mains vers le ciel.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "MEEEE...",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Chronox concentre toute son énergie négative. Une sphère noire gigantesque apparaît devant lui.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "HAAAA...",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Flashback rapide d'Alfa, souriante, avant sa dispute avec Evan.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "MEEEE...",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Chronox relâche son rayon noir.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "HAAAAAAAAAA !",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Evan libère un immense Kamehameha bleu et doré. Les deux rayons entrent en collision, provoquant une explosion lumineuse visible depuis tous les serveurs voisins.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Les deux attaques restent bloquées au milieu de l'espace.",
+"i": 27
+},
+{
+"t": "dir",
+"x": "La musique du combat final commence. Orchestre, guitare électrique, batterie et chœurs.",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Chronox tente d'augmenter la puissance de son attaque. Evan pousse davantage d'énergie dans la sienne.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Tu crois vraiment que quelques membres suffiront à me vaincre ?!",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "FERME TA GUEULE !",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Le Kamehameha d'Evan commence à repousser celui de Chronox.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Retour au serveur.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "IL LE REPOUSSE !",
+"i": 34
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Continuez ! Arrêtez surtout pas !",
+"i": 35
+},
+{
+"t": "dir",
+"x": "Chronox pousse un cri. Son aura grandit brutalement. Le rayon noir se stabilise avant de recommencer à progresser.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Evan recule légèrement.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "...Merde !",
+"i": 38
+},
+{
+"t": "dir",
+"x": "Il concentre davantage d'énergie, mais Chronox continue d'augmenter sa puissance.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Le point de collision se rapproche dangereusement d'Evan.",
+"i": 40
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "JE N'AI AUCUNE LIMITE !",
+"i": 41
+},
+{
+"t": "dir",
+"x": "Evan serre les dents. Ses bras commencent à trembler.",
+"i": 42
+}
+]
+}

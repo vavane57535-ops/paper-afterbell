@@ -1,0 +1,340 @@
+{
+"n": 18,
+"titre": "Une minute",
+"acte": "ACTE IV : LA CHUTE DU SERVEUR FPE",
+"b": [
+{
+"t": "dir",
+"x": "Hanane s'approche discrètement d'Erzo pendant que Chronox observe les bâtiments du serveur.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Erzo.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Quoi ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Je peux charger une attaque assez grosse pour lui faire quelque chose. Mais il me faut du temps.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Combien ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Une minute.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Une minute ?!",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Ouais.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Erzo regarde Chronox, puis Hanane.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "T'as intérêt à pas me sortir une petite boule de merde.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Promis.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Hanane recule derrière les bâtiments et commence à accumuler son énergie.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Erzo s'avance vers Chronox. Il serre ses poings.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Tu n'as même pas de rôle de staff.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais, longue histoire.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Tu comptes réellement m'arrêter ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Non. Je compte te casser les couilles.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Un chronomètre apparaît.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "01:00.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Erzo fonce. Il frappe Chronox, qui bloque le coup sans difficulté. Erzo enchaîne plusieurs attaques, utilisant sa force pour détruire le sol et rendre les déplacements de Chronox moins prévisibles.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "00:48.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Chronox attrape Erzo par le bras et le projette dans un bâtiment. Erzo traverse le mur avant de revenir immédiatement.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "C'est bon ?!",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "au loin",
+"x": "ÇA FAIT DOUZE SECONDES !",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "PUTAIN !",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Chronox apparaît derrière Erzo et le frappe dans le dos. Erzo tombe au sol.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "00:36.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Alors que Chronox s'apprête à poursuivre, une colonne de flammes s'interpose entre eux. Luna apparaît.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "T'as besoin d'aide ?",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Nan, nan, je domine là.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ça se voit.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Luna et Erzo attaquent simultanément. Luna force Chronox à se déplacer grâce à ses flammes tandis qu'Erzo tente de le frapper dès qu'il change de position.",
+"i": 31
+},
+{
+"t": "dir",
+"x": "00:20.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Chronox traverse les flammes et saisit Luna par le poignet. Erzo percute son bras pour la libérer.",
+"i": 33
+},
+{
+"t": "dir",
+"x": "Les deux sont projetés en arrière.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "00:09.",
+"i": 35
+},
+{
+"t": "dir",
+"x": "Chronox marche vers eux.",
+"i": 36
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Vous gagnez du temps.",
+"i": 37
+},
+{
+"t": "dir",
+"x": "Il tourne la tête vers Hanane.",
+"i": 38
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Je vois.",
+"i": 39
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "ANAN !",
+"i": 40
+},
+{
+"t": "dir",
+"x": "00:00.",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "DÉGAGEZ !",
+"i": 42
+},
+{
+"t": "dir",
+"x": "Hanane surgit au-dessus de l'école, entourée d'une immense aura électrique verte. Toute l'énergie accumulée se concentre dans ses mains.",
+"i": 43
+},
+{
+"t": "dir",
+"x": "Elle relâche un gigantesque rayon qui engloutit Chronox. L'attaque traverse la cour et soulève une épaisse poussière.",
+"i": 44
+},
+{
+"t": "dir",
+"x": "Silence.",
+"i": 45
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Putain... OK.",
+"i": 46
+},
+{
+"t": "dir",
+"x": "Hanane reste sur ses gardes.",
+"i": 47
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Attendez. C'est pas fini.",
+"i": 48
+},
+{
+"t": "dir",
+"x": "La fumée se dissipe. Chronox se tient toujours au même endroit. Aucune blessure visible.",
+"i": 49
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Une minute entière pour ça ?",
+"i": 50
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Bon bah...",
+"i": 51
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "J'ai fait ce que j'ai pu.",
+"i": 52
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Vous m'amusez.",
+"i": 53
+},
+{
+"t": "dir",
+"x": "Il apparaît soudainement devant Hanane.",
+"i": 54
+}
+]
+}

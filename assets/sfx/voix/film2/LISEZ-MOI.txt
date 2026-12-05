@@ -1,0 +1,10 @@
+Petites voix des NOUVEAUX personnages du film 2 (ils n'ont pas de petite voix dans les vidéos de l'utilisateur).
+Aucun son synthétisé : ce sont les VRAIS enregistrements du pack (pack/references/son/petites_voix) ou de
+assets/sfx/voix/metallix (voir assets/sfx/voix/CREDITS.txt), simplement lus plus vite ou plus lentement
+(changement de vitesse/hauteur) pour distinguer les personnages.
+  chann_1/2       = luna_2 / luna_1 x1.24          chronox_1/2   = darky_0603_2 / darky_1 x0.70
+  maitre_1/2      = ashura_1 x0.78 / erzo_1 x0.76   admin_1       = raven_1 x0.82
+  fondateur1_1    = erzo_1 x1.14                    fondateur2_1  = ashura_1 x1.16
+  fondateur_1     = evan_2 x0.88                    organisateur_1 = darky_0603_3 x1.12
+  moderateur_1    = raven_1 x1.12                   membre_1      = hanane_1 x0.88
+  itsu_1/2        = metallix_voix_02 / 03 x1.18

@@ -1,0 +1,154 @@
+{
+"n": 19,
+"titre": "Ink et Ashura, mission extérieure",
+"acte": "ACTE IV : LA CHUTE DU SERVEUR FPE",
+"b": [
+{
+"t": "dir",
+"x": "Retour quelques minutes en arrière.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Ink et Ashura arrivent devant un immense relais flottant dans l'espace Discord. Des flux d'énergie parcourent sa structure, reliant différentes installations de Chronox entre elles.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "C'est ça ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Normalement.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Ils pénètrent à l'intérieur. Plusieurs Metallix incomplets protègent la structure.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Ink immobilise deux robots grâce à sa télékinésie pendant qu'Ashura traverse le couloir avec plusieurs Chaos Spears.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Les deux avancent méthodiquement. Ils comprennent qu'ils n'ont pas besoin de détruire tous les robots, seulement de les empêcher d'atteindre le noyau du relais.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Ashura reçoit un message de Chann.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Quarantaine compromise.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Merde.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Quoi ?",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ils sont rentrés.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Ink regarde le noyau, puis le portail de retour.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Si on repart maintenant, ils vont continuer d'envoyer des robots.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Luna est là-bas.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Je sais.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Ashura serre les poings.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Alors on fait vite.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Ink arrache les protections du noyau avec sa télékinésie. Ashura libère une explosion d'énergie concentrée à l'intérieur.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Le relais entier se met à trembler.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "RÉSEAU DE DÉPLOIEMENT INTERROMPU.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Plusieurs dizaines de portails reliant les installations de Chronox s'éteignent simultanément.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Ça devrait au moins bloquer les renforts extérieurs.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Chaos Control !",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Ils disparaissent juste avant l'explosion du relais.",
+"i": 24
+}
+]
+}

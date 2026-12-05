@@ -1,0 +1,159 @@
+{
+"n": 41,
+"titre": "Scène post-générique",
+"acte": "ACTE VII : UN SERVEUR, UNE FAMILLE",
+"b": [
+{
+"t": "dir",
+"x": "Écran noir.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Bruit de notifications Discord.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Evan est de nouveau dans son lit. Son téléphone sonne. Il ouvre les yeux avec difficulté et répond.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais...?",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Evan.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Quoi encore ?",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "La réunion staff.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Evan regarde l'heure.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Long silence.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Joyeux anniversaire ?",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "EVAAAAAAAAAN !",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Evan jette son téléphone par la fenêtre.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Écran noir.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Un utilisateur a été déconnecté du vocal.",
+"i": 13
+},
+{
+"t": "titre",
+"x": "Direction musicale et moments importants pour Claude",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Pour que le film ne ressemble pas simplement à une succession de dialogues et de combats, voilà les scènes qui méritent particulièrement une mise en scène travaillée.",
+"i": 15
+},
+{
+"t": "titre",
+"x": "Les règles de puissance à respecter",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Pour éviter les incohérences dans l'animation :",
+"i": 17
+},
+{
+"t": "dir",
+"x": "* Metallix du premier film : prototype original.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "* Nouveau Metallix à 50 % : déjà supérieur au prototype et nécessite la coordination du groupe pour être détruit.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "* Super Metallix : nouveau modèle utilisant toute sa puissance.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "* Evan après son entraînement : largement supérieur à Super Metallix et au Chronox initial.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "* Chronox sous sa véritable forme : approximativement deux fois plus puissant qu'Evan dans sa forme normale après entraînement, avec une croissance continue.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "* Les cinq fondateurs transformés : suffisamment puissants ensemble pour surpasser temporairement Chronox, mais incapables de suivre indéfiniment son évolution.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "* Super Evan avec l'énergie collective et le canon de Sasaki : seule combinaison capable de vaincre définitivement Chronox.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Le point important est qu'Evan ne gagne pas parce qu'il est le propriétaire du serveur. Il gagne parce que tous les autres contribuent à sa victoire. Même Sasaki, qui n'est normalement qu'un simple membre, joue un rôle déterminant dans le combat final.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "J'ai volontairement conservé la conclusion humoristique, même après les événements dramatiques. Evan a évolué en tant que fondateur, mais ça reste Evan : il n'a pas besoin de perdre sa personnalité pour devenir un meilleur leader.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "J'ai également choisi de laisser la disparition d'Alfa définitive dans ce film pour conserver le poids émotionnel de sa révélation. Concernant le premier film joint, j'ai pu examiner sa durée et plusieurs de ses scènes visuelles, mais pas retranscrire intégralement ses dialogues audio. Le scénario se fonde donc principalement sur ton résumé détaillé et sur la continuité visuelle du film original.",
+"i": 27
+}
+]
+}

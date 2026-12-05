@@ -1,0 +1,323 @@
+{
+"n": 9,
+"titre": "L'enquête d'Ashura et Erzo",
+"acte": "ACTE III : LE POIDS DU RÔLE",
+"b": [
+{
+"t": "dir",
+"x": "Dans l'espace Discord, Ashura et Erzo se déplacent entre plusieurs serveurs abandonnés. Certains ne sont plus que des fragments de décors flottant dans le vide.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Donc ton plan, c'est de se balader dans des serveurs morts jusqu'à trouver le mec qui les a tués ?",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "En gros.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Très bon plan. Aucune faille.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Ils arrivent devant les ruines d'un ancien serveur. Ashura remarque des traces d'énergie identiques à celles laissées par Chronox.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Erzo soulève une plaque métallique. Sous celle-ci se trouve un bras robotique ressemblant à celui de Metallix.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ashura.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Ashura s'approche.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "C'est le même métal.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Le même que celui qui nous a attaqués ?",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ouais.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Ils continuent leur exploration avant de découvrir un portail dissimulé parmi les débris. Ashura l'active. Celui-ci mène à une installation gigantesque, isolée du reste de Discord.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Des centaines de câbles parcourent les murs. Des écrans affichent les noms de différents serveurs, ainsi que leurs statistiques et leurs niveaux de protection.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Au centre d'une salle se trouve une capsule vide.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "PROJET METALLIX",
+"mode": "",
+"x": "PROTOTYPE 01",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "STATUT",
+"mode": "",
+"x": "DÉTRUIT",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Attends... Prototype ?",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Ils avancent vers une seconde capsule.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "METALLIX",
+"mode": "",
+"x": "MODÈLE 02",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "STATUT",
+"mode": "",
+"x": "OPÉRATIONNEL",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Une vidéo montre le combat ayant eu lieu dans le serveur FPE. Le robot semble avoir enregistré absolument tout ce qui s'est passé, y compris les capacités de chaque membre.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Il nous analysait.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Il a enregistré même nos attaques ?",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Toutes.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Erzo aperçoit une autre information sur l'écran.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Limiteur de puissance",
+"mode": "",
+"x": "ACTIVÉ.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Erzo reste silencieux quelques secondes.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ashura... C'est quoi, ça ?",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Ashura regarde l'indication avant de comprendre.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Il utilisait même pas toute sa puissance.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Les lumières de la salle s'allument progressivement. La caméra recule derrière les deux personnages. On découvre des dizaines de capsules contenant chacune un Metallix différent. Certaines sont encore en construction. D'autres sont entièrement opérationnelles.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Oh, les fils de pute...",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Sur un écran central apparaît le nom du créateur du projet.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "CHRONOX.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Donc c'était lui depuis le début.",
+"i": 34
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Même celui qu'on a combattu la première fois ?",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "C'était son prototype.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Ashura commence à copier les informations sur son téléphone. Soudain, une capsule s'ouvre.",
+"i": 37
+},
+{
+"t": "dir",
+"x": "Intrus détectés.",
+"i": 38
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Cours.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Plusieurs Metallix activent simultanément leurs yeux rouges.",
+"i": 40
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "COURS, COURS, COURS !",
+"i": 41
+},
+{
+"t": "dir",
+"x": "Une course-poursuite commence dans l'installation. Erzo détruit plusieurs portes tandis qu'Ashura se téléporte entre les attaques des robots.",
+"i": 42
+},
+{
+"t": "dir",
+"x": "Un Metallix se place devant la sortie. Erzo le percute de toutes ses forces, permettant à Ashura d'atteindre le portail.",
+"i": 43
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "CHAOS CONTROL !",
+"i": 44
+},
+{
+"t": "dir",
+"x": "Les deux disparaissent de l'installation.",
+"i": 45
+},
+{
+"t": "dir",
+"x": "À peine quelques secondes plus tard, Chronox arrive dans la salle. Il consulte les enregistrements de sécurité.",
+"i": 46
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Ils ont trouvé l'atelier.",
+"i": 47
+},
+{
+"t": "dir",
+"x": "Un Metallix attend ses instructions.",
+"i": 48
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Laissez-les faire.",
+"i": 49
+},
+{
+"t": "dir",
+"x": "Chronox observe une carte de Discord.",
+"i": 50
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Je veux voir ce qu'ils feront de cette information.",
+"i": 51
+}
+]
+}

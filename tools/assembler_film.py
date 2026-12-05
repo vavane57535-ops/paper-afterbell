@@ -25,6 +25,21 @@ FPS = 30
 SR = 48000
 
 TITRES = {}
+NSC = 23                               # nombre de scènes
+NOM = 'Le_Grand_Raid'                  # nom des fichiers livrés
+TITRE = 'Le Grand Raid'                # titre du film (métadonnées, chapitres)
+if '--film2' in sys.argv:              # film 2 : out/film2/s01…s41.mp4 -> out/livraison2/
+    FILM = os.path.join(RACINE, 'out', 'film2')
+    SORTIE = os.path.join(RACINE, 'out', 'livraison2')
+    TRAVAIL = os.path.join(RACINE, 'work', 'assemblage2')
+    NSC = 41
+    NOM = 'FPE_Le_Dernier_Fondateur'
+    TITRE = 'FPE : Le Dernier Fondateur — Le Grand Raid II'
+    for _n in range(1, NSC + 1):
+        try:
+            TITRES[_n] = json.load(open(os.path.join(RACINE, 'story', 'film2', 'scenes', 's%02d.json' % _n), encoding='utf-8'))['titre']
+        except Exception:
+            pass
 
 
 def titres():
@@ -64,7 +79,7 @@ def fichier_scene(n):
 
 def scenes():
     res = []
-    for n in range(1, 24):
+    for n in range(1, NSC + 1):
         f = fichier_scene(n)
         if f is None:
             continue
@@ -123,13 +138,13 @@ def fabrique_partie(k, nparts, groupe):
                 '-ac', '2', '-c:a', 'pcm_s16le', wav])
         ts_list.append(ts)
         wav_list.append(wav)
-    nom = os.path.join(SORTIE, f'Le_Grand_Raid_partie_{k}_sur_{nparts}.mp4')
+    nom = os.path.join(SORTIE, f'{NOM}_partie_{k}_sur_{nparts}.mp4')
     liste = os.path.join(TRAVAIL, f'partie_{k}_audio.txt')
     with open(liste, 'w') as fh:
         for w in wav_list:
             fh.write(f"file '{w}'\n")
     premiere, derniere = groupe[0]['n'], groupe[-1]['n']
-    titre = f'Le Grand Raid — partie {k}/{nparts} (scènes {premiere} à {derniere})'
+    titre = f'{TITRE} — partie {k}/{nparts} (scènes {premiere} à {derniere})'
     cmd = ['ffmpeg', '-v', 'error', '-y',
            '-i', 'concat:' + '|'.join(ts_list),
            '-f', 'concat', '-safe', '0', '-i', liste,
@@ -192,7 +207,7 @@ def credits_complets(sc):
             for l in sections[sec][cle]:
                 out.append('    ' + l)
         out.append('')
-    chemin = os.path.join(SORTIE, 'CREDITS_Le_Grand_Raid.txt')
+    chemin = os.path.join(SORTIE, f'CREDITS_{NOM}.txt')
     os.makedirs(SORTIE, exist_ok=True)
     open(chemin, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
     return chemin
@@ -255,24 +270,24 @@ def film_unique(sc, haut, crf, cible_mio, preset='medium', ab=160):
     meta = os.path.join(TRAVAIL, 'film_chapitres.txt')
     t = 0
     with open(meta, 'w', encoding='utf-8') as fh:
-        fh.write(';FFMETADATA1\ntitle=Le Grand Raid\n')
+        fh.write(f';FFMETADATA1\ntitle={TITRE}\n')
         for s in sc:
             fh.write(f'[CHAPTER]\nTIMEBASE=1/{FPS}\nSTART={t}\nEND={t + s["images"]}\n'
                      f'title=Scène {s["n"]} — {titres().get(s["n"], "")}\n')
             t += s['images']
-    nom = os.path.join(SORTIE, 'Le_Grand_Raid.mp4')
+    nom = os.path.join(SORTIE, NOM + '.mp4')
     sh(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lv,
         '-f', 'concat', '-safe', '0', '-i', la, '-i', meta,
         '-map', '0:v:0', '-map', '1:a:0', '-map_metadata', '2', '-map_chapters', '2',
         '-c:v', 'copy', '-af', 'volume=-1.2dB', '-c:a', 'aac', '-b:a', f'{ab}k', '-ar', str(SR),
-        '-metadata', 'title=Le Grand Raid', '-metadata:s:a:0', 'language=fra',
+        '-metadata', f'title={TITRE}', '-metadata:s:a:0', 'language=fra',
         '-movflags', '+faststart', nom])
     taille = os.path.getsize(nom) / 2**20
     images = sonde(nom)[0]
     print(f'{nom} : {taille:.0f} Mio, {images} images ({images/FPS/60:.1f} min, attendu {t} images), {haut}p crf {crf}')
     if taille >= 380:
         raise SystemExit('trop lourd pour l\'envoi')
-    chap = [f'LE GRAND RAID — {os.path.basename(nom)} ({taille:.0f} Mio, {images/FPS/60:.1f} min)', '']
+    chap = [f'{TITRE.upper()} — {os.path.basename(nom)} ({taille:.0f} Mio, {images/FPS/60:.1f} min)', '']
     t = 0.0
     for s in sc:
         chap.append(f'  {int(t//60):02d}:{int(t%60):02d}  Scène {s["n"]} — {titres().get(s["n"], "")}')
@@ -290,7 +305,7 @@ def main():
         cible = float(args[args.index('--cible-mio') + 1]) if '--cible-mio' in args else 370.0
         preset = args[args.index('--preset') + 1] if '--preset' in args else 'medium'
         sc = scenes()
-        manquent = sorted(set(range(1, 24)) - {s['n'] for s in sc})
+        manquent = sorted(set(range(1, NSC + 1)) - {s['n'] for s in sc})
         if manquent:
             print('ATTENTION, scènes absentes :', manquent)
         film_unique(sc, haut, crf, cible, preset)
@@ -302,7 +317,7 @@ def main():
     if '--parties' in args:
         nparts = int(args[args.index('--parties') + 1])
     sc = scenes()
-    manquent = sorted(set(range(1, 24)) - {s['n'] for s in sc})
+    manquent = sorted(set(range(1, NSC + 1)) - {s['n'] for s in sc})
     if manquent:
         print('ATTENTION, scènes absentes :', manquent)
     max_octets = max_mio * 1024 * 1024 * 0.97  # marge pour le son réencodé

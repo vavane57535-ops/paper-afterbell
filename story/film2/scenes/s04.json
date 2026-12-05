@@ -1,0 +1,513 @@
+{
+"n": 4,
+"titre": "Un serveur prometteur",
+"acte": "ACTE I : APRÈS LA TEMPÊTE",
+"b": [
+{
+"t": "dir",
+"x": "Pendant ce temps, Evan et Ashura arrivent dans un serveur Undertale. Ils apparaissent dans une reproduction de Snowdin. Le village est rempli de membres discutant, réalisant des RP et organisant des événements.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "COMPTEUR",
+"mode": "",
+"x": "8 421 MEMBRES",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Putain, ça c'est un serveur.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Essaie de pas nous faire passer pour des débiles.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Tu me connais.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Justement.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Un administrateur incarnant Sans s'approche des deux personnages.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Administrateur",
+"mode": "",
+"x": "Salut, vous devez être les gars du serveur FPE ?",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Exactement ! Evan, fondateur. Et lui, c'est mon garde du corps.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Je suis staff.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Administrateur",
+"mode": "",
+"x": "Ravi de vous rencontrer. Venez, je vais vous faire visiter.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "L'administrateur leur montre les différents salons représentés par des lieux d'Undertale : les Ruines, Snowdin, Waterfall, Hotland et le CORE.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "La visite prend quelques minutes. Evan s'intéresse aux activités, à la gestion des événements et aux méthodes utilisées pour maintenir une communauté active.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Comment vous faites pour avoir autant de monde actif ?",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Administrateur",
+"mode": "",
+"x": "On essaie surtout de faire participer les membres. Les événements, c'est bien, mais faut aussi leur laisser créer leurs propres trucs.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ça serait bien qu'on fasse ça plus souvent.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais...",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Une notification rouge apparaît au-dessus de l'administrateur.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Activité suspecte détectée.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "L'administrateur consulte rapidement l'alerte.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Administrateur",
+"mode": "",
+"x": "Encore un raid, probablement.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Encore ?",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Administrateur",
+"mode": "",
+"x": "Ça arrive régulièrement. Vous inquiétez pas, nos bots gèrent ça.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Une deuxième notification apparaît. Puis une troisième.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Bot de modération hors ligne.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Connexion interrompue.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Salon indisponible.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "La musique de Snowdin commence à se déformer. Plusieurs membres cessent de bouger. Au loin, une partie du décor disparaît.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Euh... C'est normal, ça ?",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Administrateur",
+"mode": "",
+"x": "Attendez ici.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "L'administrateur ouvre son interface de modération. Il essaie de restaurer les permissions, mais ses commandes sont immédiatement annulées.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Administrateur",
+"mode": "",
+"x": "Qu'est-ce que...",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Le compteur de membres commence à diminuer rapidement.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "8 421... 7 980... 6 412... 3 847...",
+"i": 33
+},
+{
+"t": "dir",
+"x": "Une ombre apparaît derrière l'administrateur. Ashura la remarque.",
+"i": 34
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "DERRIÈRE TOI !",
+"i": 35
+},
+{
+"t": "dir",
+"x": "L'administrateur se retourne. Un violent impact l'envoie traverser plusieurs bâtiments de Snowdin. Il tente de se relever, mais son rôle disparaît au-dessus de sa tête.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "ADMINISTRATEUR → MEMBRE",
+"i": 37
+},
+{
+"t": "dir",
+"x": "Une silhouette noire et violette émerge des interférences. Elle possède l'apparence de Méphiles.",
+"i": 38
+},
+{
+"t": "dir",
+"x": "La musique s'arrête brutalement.",
+"i": 39
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "...Non.",
+"i": 40
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Tu le connais ?",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Chronox.",
+"i": 42
+},
+{
+"t": "dir",
+"x": "Gros plan sur les yeux de Chronox.",
+"i": 43
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Au moins, quelqu'un ici sait qui je suis.",
+"i": 44
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "C'est qui, ce mec ?",
+"i": 45
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Un hacker. Un vrai. Pas un gamin qui utilise un bot de raid. Il a déjà fait disparaître des serveurs entiers.",
+"i": 46
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Et pourtant, vous continuez tous à ouvrir vos portes à n'importe qui.",
+"i": 47
+},
+{
+"t": "dir",
+"x": "L'administrateur essaie de ramper vers son interface. Chronox tourne simplement la tête vers lui.",
+"i": 48
+},
+{
+"t": "dir",
+"x": "Utilisateur déconnecté.",
+"i": 49
+},
+{
+"t": "dir",
+"x": "L'administrateur disparaît dans une pluie de pixels.",
+"i": 50
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "EH !",
+"i": 51
+},
+{
+"t": "dir",
+"x": "Evan fonce vers Chronox et tente un coup de pied. Chronox le bloque d'une seule main avant de le projeter contre un mur.",
+"i": 52
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Hein ?!",
+"i": 53
+},
+{
+"t": "dir",
+"x": "Evan ouvre son interface.",
+"i": 54
+},
+{
+"t": "rep",
+"qui": "Rôle actuel",
+"mode": "",
+"x": "MEMBRE.",
+"i": 55
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah... Merde.",
+"i": 56
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Un fondateur, je suppose ?",
+"i": 57
+},
+{
+"t": "dir",
+"x": "Chronox s'approche lentement.",
+"i": 58
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Loin de ton petit royaume, tu n'es rien de plus qu'un membre ordinaire.",
+"i": 59
+},
+{
+"t": "dir",
+"x": "Ashura intervient avec plusieurs Chaos Spears. Chronox esquive les premiers avant d'en arrêter un à main nue. Ashura se téléporte derrière lui et lui assène un coup de pied. Chronox recule légèrement.",
+"i": 60
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Evan, ouvre un portail !",
+"i": 61
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'essaie ! Les invitations marchent plus !",
+"i": 62
+},
+{
+"t": "dir",
+"x": "Ashura enchaîne plusieurs attaques rapides. Chronox bloque ses coups avant de l'envoyer au sol. Ashura se relève et commence à accumuler son énergie.",
+"i": 63
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Très bien...",
+"i": 64
+},
+{
+"t": "dir",
+"x": "Une aura rouge entoure son corps. Le sol commence à trembler.",
+"i": 65
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "CHAOS BLAST !",
+"i": 66
+},
+{
+"t": "dir",
+"x": "Une gigantesque explosion rouge engloutit toute la zone. La neige disparaît et les bâtiments les plus proches sont projetés en arrière. Evan se protège derrière un mur.",
+"i": 67
+},
+{
+"t": "dir",
+"x": "Pendant plusieurs secondes, seule l'énergie rouge est visible.",
+"i": 68
+},
+{
+"t": "dir",
+"x": "Puis une silhouette apparaît au milieu de l'explosion.",
+"i": 69
+},
+{
+"t": "dir",
+"x": "Chronox marche tranquillement vers Ashura. Chacun de ses pas traverse l'énergie du Chaos Blast sans le ralentir.",
+"i": 70
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "...Quoi ?",
+"i": 71
+},
+{
+"t": "dir",
+"x": "Chronox arrive devant lui. Il arme son poing et le frappe violemment dans le ventre.",
+"i": 72
+},
+{
+"t": "dir",
+"x": "Le Chaos Blast s'interrompt instantanément. Ashura tombe à genoux, incapable de respirer correctement.",
+"i": 73
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "C'est tout ?",
+"i": 74
+},
+{
+"t": "dir",
+"x": "Alors que Chronox s'apprête à porter un nouveau coup, Evan arrive en courant, saisit Ashura et continue sa course.",
+"i": 75
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "ASHURA, MAINTENANT !",
+"i": 76
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Chaos... Control !",
+"i": 77
+},
+{
+"t": "dir",
+"x": "Une lumière blanche les enveloppe. Les deux disparaissent une fraction de seconde avant l'effondrement du serveur.",
+"i": 78
+},
+{
+"t": "dir",
+"x": "Chronox regarde l'endroit où ils se trouvaient.",
+"i": 79
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "FPE...",
+"i": 80
+},
+{
+"t": "dir",
+"x": "Il ouvre une interface contenant plusieurs dossiers. Parmi eux, une ancienne image de Metallix.",
+"i": 81
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Intéressant.",
+"i": 82
+},
+{
+"t": "dir",
+"x": "Vue extérieure du serveur Undertale. L'icône entière se fissure avant de disparaître de l'espace Discord.",
+"i": 83
+}
+]
+}

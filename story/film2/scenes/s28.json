@@ -1,0 +1,307 @@
+{
+"n": 28,
+"titre": "Les fondateurs unis",
+"acte": "ACTE VI : LE DERNIER ESPOIR",
+"b": [
+{
+"t": "dir",
+"x": "À l'extérieur, le combat continue.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Ashura, Luna, Erzo, Ink et Hanane utilisent leurs rôles de fondateurs pour contenir Chronox. Ils sont considérablement plus puissants qu'auparavant, mais même leurs attaques combinées ne suffisent pas à le vaincre.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Ink tente de l'immobiliser tandis qu'Erzo et Ashura attaquent de chaque côté. Luna crée des barrières de flammes pour protéger les autres. Hanane parcourt le champ de bataille à grande vitesse.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Chronox libère une vague d'énergie noire. Tout le groupe est projeté au sol.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Vous avez changé vos rôles.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Il avance lentement.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Vous n'avez pas changé votre nature.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Depuis le toit de l'école, Evan active le dispositif anti-raid.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Modification temporaire des limites autorisée.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Distribution de l'énergie en cours.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Cinq rayons lumineux quittent le dispositif et atteignent les combattants.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Ashura regarde ses mains. Une énergie dorée commence à l'entourer.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Qu'est-ce que...",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Luna s'élève progressivement dans les airs tandis que ses flammes changent de couleur.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Ink est entouré d'une lumière blanche et dorée. L'électricité d'Hanane devient beaucoup plus intense. Erzo observe son corps commencer à clignoter.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Attendez...",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Il regarde en direction de l'école.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Il l'a vraiment utilisé, ce con.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "La musique commence à monter.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Transformation successive des personnages, chacun bénéficiant de son propre moment à l'écran.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "* Ashura devient Super Ashura, sous la forme de Super Shadow.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "* Erzo devient Hyper Erzo, sous la forme d'Hyper Knuckles.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "* Luna devient Burning Luna, sous la forme de Burning Blaze.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "* Ink devient Super Ink, sous la forme de Super Silver.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "* Hanane devient Super Hanane, sous la forme de Super Surge.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Une immense onde de lumière traverse le serveur.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Chronox observe les cinq personnages s'élever devant lui.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Chronox",
+"mode": "",
+"x": "Encore une modification des règles ?",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais.",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Erzo fait craquer ses poings.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Et celle-là, c'est nous qui l'avons faite.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Les cinq foncent simultanément.",
+"i": 31
+},
+{
+"t": "titre",
+"x": "Combat aérien : les cinq formes ultimes",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Ashura engage Chronox avec une multitude d'attaques rapides. Il se téléporte autour de lui tandis qu'Hanane utilise sa vitesse pour empêcher le hacker d'anticiper leurs mouvements.",
+"i": 33
+},
+{
+"t": "dir",
+"x": "Luna crée plusieurs tourbillons de flammes qui enferment Chronox dans une zone limitée. Ink utilise sa télékinésie pour le maintenir en l'air.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Erzo arrive par le dessus et lui assène un coup de poing monstrueux qui traverse les barrières de son aura.",
+"i": 35
+},
+{
+"t": "dir",
+"x": "Chronox tombe en direction du sol. Hanane le rattrape et le renvoie vers Ashura. Ashura le frappe à son tour vers Luna.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Luna libère une explosion de flammes. Ink concentre tous les débris autour de Chronox, avant de les écraser simultanément contre lui.",
+"i": 37
+},
+{
+"t": "dir",
+"x": "Le serveur entier est illuminé par le combat.",
+"i": 38
+},
+{
+"t": "dir",
+"x": "Depuis l'école, Darky et Sasaki observent les cinq lumières parcourir le ciel.",
+"i": 39
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "On est vraiment devenus Dragon Ball.",
+"i": 40
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "On était déjà des personnages de Sonic.",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "C'est pas la question.",
+"i": 42
+},
+{
+"t": "dir",
+"x": "Chronox commence à subir de véritables dégâts. Son corps cristallisé se fissure légèrement.",
+"i": 43
+},
+{
+"t": "dir",
+"x": "Evan sourit en observant le combat.",
+"i": 44
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Allez...",
+"i": 45
+},
+{
+"t": "dir",
+"x": "Mais son sourire disparaît lorsque l'aura de Chronox augmente de nouveau.",
+"i": 46
+},
+{
+"t": "dir",
+"x": "Chaque fois que les cinq combattants parviennent à prendre l'avantage, Chronox devient suffisamment puissant pour les rattraper. Sa croissance semble ne jamais s'arrêter.",
+"i": 47
+},
+{
+"t": "dir",
+"x": "Ink tente de le maintenir avec sa télékinésie. Chronox se libère. Luna projette ses flammes, mais celles-ci commencent à se disperser avant même de le toucher.",
+"i": 48
+},
+{
+"t": "dir",
+"x": "Erzo bloque un coup de Chronox et recule de plusieurs dizaines de mètres.",
+"i": 49
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "IL EST ENCORE PLUS FORT !",
+"i": 50
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "MAIS COMMENT C'EST POSSIBLE ?!",
+"i": 51
+},
+{
+"t": "dir",
+"x": "Evan regarde les informations du dispositif anti-raid. La puissance des cinq combattants reste élevée. C'est celle de Chronox qui continue de grimper.",
+"i": 52
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "...Ça suffira pas.",
+"i": 53
+}
+]
+}

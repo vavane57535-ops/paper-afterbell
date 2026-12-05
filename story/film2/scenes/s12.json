@@ -1,0 +1,216 @@
+{
+"n": 12,
+"titre": "Discord en état d'alerte",
+"acte": "ACTE III : LE POIDS DU RÔLE",
+"b": [
+{
+"t": "dir",
+"x": "De retour au serveur FPE, Ashura et Erzo présentent leurs découvertes à Chann, Luna et Ink.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Les images de l'installation de Chronox apparaissent sur un écran.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Attendez... Ils sont combien ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Trop.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Vous êtes en train de me dire que le Metallix qu'on a combattu est produit en série ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ouais.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Et celui qu'on a affronté était déjà incapable d'être détruit par nous tous réunis.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Silence.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "On est dans une sacrée merde.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Ink contacte immédiatement plusieurs serveurs partenaires. Chann transmet les informations recueillies.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Montage à travers Discord. Les alertes circulent. Des serveurs ferment leurs invitations, activent leurs quarantaines et rappellent leurs équipes de modération.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "ALERTE GÉNÉRALE.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "MENACE",
+"mode": "",
+"x": "CHRONOX.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "PROJET METALLIX",
+"mode": "",
+"x": "PRODUCTION MULTIPLE CONFIRMÉE.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Des centaines de boucliers entourent progressivement les serveurs visibles dans l'espace Discord.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Ink regarde une carte des zones encore accessibles.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Il faut trouver un moyen d'empêcher d'autres Metallix d'arriver.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "On pourrait retourner à leur installation.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Tu veux vraiment retourner là-bas ?",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Pas forcément dans l'usine. Y avait un relais externe qui gérait leurs déplacements entre serveurs.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Si vous arrivez à désactiver ce relais, vous pourriez couper l'arrivée des renforts.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Je viens avec toi.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Luna se tourne vers eux.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Et si on se fait attaquer pendant que vous êtes partis ?",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "La quarantaine est active. Vous avez Erzo, Chann, Hanane, Sasaki et Darky.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Et puis on reviendra vite.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Vous avez intérêt.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Ashura pose une main sur l'épaule de Luna.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "T'inquiète, petite sœur.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Arrête de dire ça avant de partir faire des trucs dangereux.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "D'accord, grande sœur.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Je vais te frapper.",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Ink et Ashura quittent le serveur.",
+"i": 32
+}
+]
+}

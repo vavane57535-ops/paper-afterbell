@@ -1,0 +1,256 @@
+{
+"n": 32,
+"titre": "Tu n'as jamais été seul",
+"acte": "ACTE VI : LE DERNIER ESPOIR",
+"b": [
+{
+"t": "dir",
+"x": "Evan ouvre réellement les yeux. Devant lui, un gigantesque amas de lumières colorées monte depuis le serveur FPE et traverse l'espace en sa direction.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Qu'est-ce que...",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Retour au serveur.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Chann se trouve devant l'école, une main levée vers le ciel. Le dispositif secondaire de l'anti-raid est actif à côté d'elle.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Darky et Sasaki se tiennent près d'elle, la main également levée.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Dans différents endroits du serveur, plusieurs membres sortent progressivement de leurs maisons, des bâtiments et des salons sécurisés. Certains sont blessés. D'autres venaient simplement de se reconnecter.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Tous lèvent la main vers le ciel.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Tu croyais vraiment qu'on allait te laisser faire ça tout seul ?",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Sasaki regarde les mesures d'énergie.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Le transfert fonctionne !",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "ALLEZ ! DONNEZ TOUT CE QUE VOUS AVEZ !",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Anciens membres encore en contact avec le serveur, membres inactifs et amis de la communauté répondent aux appels de Chann. Leurs lumières rejoignent progressivement celles qui montent vers Evan.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Le compteur de membres apparaît.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Membres en ligne",
+"mode": "",
+"x": "9.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "17.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "28.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "46.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "63.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Evan reçoit l'énergie. Son aura cesse de se concentrer vers l'intérieur et se stabilise progressivement autour de lui.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Il observe toutes les lumières.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Flashback du Maître.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Tu dois comprendre pourquoi ils sont présents pour toi.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Evan regarde de nouveau le serveur.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "à voix basse",
+"x": "Vous êtes vraiment des cons...",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Il sourit. Une larme s'échappe de son œil.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Putain...",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Il comprend enfin que le serveur n'a jamais reposé uniquement sur son rôle de propriétaire. Chaque membre a contribué à construire cet endroit. Même lorsqu'il doutait de lui-même, les souvenirs qu'ils avaient créés ensemble continuaient d'exister.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "J'étais tellement occupé à essayer de devenir le fondateur dont ils avaient besoin...",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Les lumières tournent autour de lui.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "...que j'avais oublié de regarder les personnes qui avaient choisi de rester à mes côtés.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Evan désactive volontairement la surcharge.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Autodestruction interrompue.",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Il concentre désormais toute l'énergie reçue entre ses mains. Une sphère bleue et dorée commence à apparaître.",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Evan contacte Ashura grâce au dispositif.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ashura.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Ashura, toujours en train de combattre, entend sa voix.",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Quoi ? T'es prêt ?",
+"i": 36
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Changement de plan.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "...Quoi ?",
+"i": 38
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je rentre après ça.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Ashura reste surpris quelques instants avant de sourire.",
+"i": 40
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "T'as intérêt, enfoiré.",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Envoie-le-moi.",
+"i": 42
+}
+]
+}

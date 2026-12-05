@@ -1,0 +1,180 @@
+{
+"n": 10,
+"titre": "Bienvenue chez les fondateurs",
+"acte": "ACTE III : LE POIDS DU RÔLE",
+"b": [
+{
+"t": "dir",
+"x": "Evan arrive devant un immense temple construit sur une montagne, au milieu d'un serveur isolé. Plusieurs dizaines de fondateurs sont déjà présents.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "L'endroit est un mélange entre un dojo traditionnel et une grande académie Discord. Des symboles représentant les différents rôles sont gravés sur les murs.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "OK... Je pensais que ça serait un Google Meet.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Un organisateur vérifie les inscriptions.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Organisateur",
+"mode": "",
+"x": "Nom ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Evan.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Organisateur",
+"mode": "",
+"x": "Serveur ?",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "FPE.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Organisateur",
+"mode": "",
+"x": "Nombre de membres ?",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Euh... Cent.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Organisateur",
+"mode": "",
+"x": "Cent mille ?",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Non.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Organisateur",
+"mode": "",
+"x": "Dix mille ?",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Non, non. Cent.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Deux fondateurs derrière lui commencent à rigoler.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Fondateur 1",
+"mode": "",
+"x": "Cent membres et il vient ici ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Fondateur 2",
+"mode": "",
+"x": "Frérot, mon salon général a plus de monde que son serveur entier.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Vous voulez un cookie ?",
+"i": 17
+},
+{
+"t": "dir",
+"x": "L'organisateur lui remet sa tenue d'entraînement.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Un personnage âgé apparaît en haut des marches du temple. Il avance lentement, les mains derrière le dos. Son nom n'est jamais affiché. Tout le monde le désigne simplement comme le Maître.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Tous les fondateurs se taisent.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Vous êtes venus ici pour devenir de meilleurs fondateurs. Certains d'entre vous pensent déjà l'être.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Il observe les fondateurs qui se moquaient d'Evan.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Nous verrons combien de temps cette conviction survivra.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "à voix basse",
+"x": "Il a pas l'air marrant, lui.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Celui qui vient de parler fera le premier exercice.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Putain.",
+"i": 26
+}
+]
+}

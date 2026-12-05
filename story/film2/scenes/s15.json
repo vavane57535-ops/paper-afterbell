@@ -1,0 +1,209 @@
+{
+"n": 15,
+"titre": "Le véritable entraînement",
+"acte": "ACTE III : LE POIDS DU RÔLE",
+"b": [
+{
+"t": "dir",
+"x": "Montage musical. L'entraînement d'Evan reprend, mais cette fois sous la supervision directe du Maître.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Le Maître lui apprend à concentrer son énergie plutôt qu'à la dépenser constamment. Evan tente de déplacer sa puissance dans certaines parties de son corps pour augmenter sa vitesse ou la force de ses impacts.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Premier essai",
+"mode": "",
+"x": "Evan traverse accidentellement un rocher.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "JE MAÎTRISE !",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Il percute un deuxième rocher.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Je vois cela.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Deuxième essai",
+"mode": "",
+"x": "Evan traverse le parcours d'obstacles sans rien toucher.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Troisième essai",
+"mode": "",
+"x": "le Maître lance plusieurs projectiles. Evan les esquive, mais comprend que sa vitesse seule ne suffit pas lorsqu'il doit protéger quelqu'un derrière lui. Il recommence jusqu'à pouvoir dévier chaque projectile sans quitter sa position.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Quatrième essai",
+"mode": "",
+"x": "Evan apprend à masquer ses déplacements en concentrant sa puissance dans des accélérations extrêmement courtes.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Le Maître lance une petite feuille dans les airs.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Attrape-la avant qu'elle touche le sol.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Evan disparaît. La feuille semble tomber normalement. Pourtant, Evan se tient déjà derrière le Maître avec la feuille dans sa main. Une image résiduelle de celle-ci disparaît progressivement.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Comme ça ?",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Le Maître sourit légèrement.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Dernier entraînement",
+"mode": "",
+"x": "le Maître présente à Evan un dispositif lumineux de couleur bleue.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "C'est quoi ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Un anti-cheat.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah, vous aussi vous avez des bots ?",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Pas exactement.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Le Maître projette un rayon d'énergie noire semblable à celui de Chronox. Evan tente de le bloquer, mais une alerte apparaît immédiatement.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "RISQUE DE SUPPRESSION.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Les attaques de certains hackers ne se contentent pas de te blesser. Elles tentent de réécrire ton existence au sein de Discord.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Le dispositif se fixe au rôle d'Evan.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Cette protection empêchera une attaque de suppression de te faire disparaître instantanément. Si tu maîtrises suffisamment ton énergie, tu pourras également convertir celle de ton adversaire.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Donc je peux lui renvoyer son propre rayon ?",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Si ton corps résiste à sa puissance.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ça me paraît raisonnable.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Cela ne te rend pas immortel.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Une protection n'est pas une victoire. Souviens-t'en.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Evan ferme les yeux et laisse l'énergie du dispositif circuler dans son corps. Son aura bleue devient plus stable.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "La caméra s'éloigne du sommet de la montagne.",
+"i": 31
+}
+]
+}

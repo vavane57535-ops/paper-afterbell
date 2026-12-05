@@ -1,0 +1,230 @@
+{
+"n": 31,
+"titre": "Pardon",
+"acte": "ACTE VI : LE DERNIER ESPOIR",
+"b": [
+{
+"t": "dir",
+"x": "Evan commence à accumuler son énergie. Son aura dorée s'étend autour de lui. Le dispositif anti-raid affiche plusieurs avertissements.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Surcharge énergétique.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Limite recommandée dépassée.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Evan ignore les avertissements.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Vue rapprochée sur son visage. Il ferme lentement les yeux.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Bon...",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Un souvenir apparaît. Le jour où Hanane a confié le serveur FPE à Evan : la couronne de propriétaire passe d'elle à lui. Puis l'arrivée des premiers membres.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Je pensais pas que ça se finirait comme ça.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Les premiers événements, les premiers RP et les premières conversations défilent.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Quand Hanane m'a confié ce serveur, je savais même pas ce que je faisais. Je voulais juste que ça reste un endroit où on pourrait s'amuser.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Souvenir d'Evan en train de rire avec Erzo, Darky et Sasaki.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Et au final... C'est devenu beaucoup plus que ça.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Souvenir de Luna reprochant à Evan son absence à une réunion.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Luna... Désolé de t'avoir autant cassé les couilles. Je sais que t'as souvent dû faire mon boulot à ma place.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Souvenir d'Ink et Evan travaillant ensemble sur le serveur.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Ink... Merci d'avoir continué à m'aider, même quand j'étais incapable de savoir ce que je voulais faire de ce serveur.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Souvenir d'Erzo lors de leurs combats et de leurs disputes.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Erzo... On s'est pris la tête plusieurs fois. Mais je suis content que tu sois toujours resté.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Souvenir d'Ashura et Evan discutant, se battant amicalement ou se provoquant.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Ashura... Désolé de te demander ça. Après ce qui s'est passé avec Alfa, j'aurais préféré ne jamais avoir à te mettre dans cette position.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Souvenirs de Chann travaillant tard sur les protections du serveur, de Darky et de ses machines, de Sasaki, d'Hanane, d'Itsu et des autres membres.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Et tous les autres... Je sais que j'ai pas toujours été là. Que j'ai sûrement déçu plus d'une personne. J'ai fait des mauvais choix. J'ai ignoré des problèmes qui auraient mérité que je m'en occupe.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Plusieurs notifications de départ apparaissent dans ses souvenirs.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "J'ai souvent pensé qu'en devenant plus fort, j'arriverais enfin à devenir un bon fondateur.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "La lumière de son aura commence à prendre une teinte blanche.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Mais même après tout ça... Je sais toujours pas si j'y suis arrivé.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Evan retient difficilement ses émotions.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "J'aurais aimé avoir encore un peu de temps.",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Les souvenirs disparaissent. Tout devient noir.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Merci d'avoir été là.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Silence de plusieurs secondes.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Une petite lumière apparaît dans l'obscurité. Evan ouvre les yeux dans cet espace mental. À l'intérieur de la lumière se trouve le reflet de Chann.",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "...Chann ?",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Une deuxième lumière apparaît. Darky.",
+"i": 33
+},
+{
+"t": "dir",
+"x": "Une troisième. Sasaki.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Puis une quatrième. Itsu.",
+"i": 35
+},
+{
+"t": "dir",
+"x": "D'autres lumières apparaissent progressivement autour de lui, révélant des visages familiers. Certains appartiennent à des membres actifs. D'autres à des personnes qu'il n'avait pas vues depuis longtemps.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Evan observe toutes ces lumières sans comprendre.",
+"i": 37
+},
+{
+"t": "dir",
+"x": "L'obscurité disparaît progressivement.",
+"i": 38
+}
+]
+}

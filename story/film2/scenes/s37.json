@@ -1,0 +1,366 @@
+{
+"n": 37,
+"titre": "Le retour à la maison",
+"acte": "ACTE VII : UN SERVEUR, UNE FAMILLE",
+"b": [
+{
+"t": "dir",
+"x": "Dans l'espace, Evan flotte au milieu des dernières particules lumineuses. Sa transformation disparaît progressivement. Le dispositif anti-raid se désintègre entièrement dans sa main.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Sasaki s'approche en volant difficilement, son canon complètement détruit.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Evan ?",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Evan ne répond pas.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Evan !",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Evan ouvre un œil.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Quoi ?",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "PUTAIN, TU M'AS FAIT PEUR !",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je suis fatigué, laisse-moi dormir.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "ON EST DANS L'ESPACE !",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Et ?",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Sasaki soupire avant de saisir Evan par le bras.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Viens, abruti.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Ils redescendent progressivement vers le serveur.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Ink, Ashura, Erzo, Luna et Hanane aperçoivent les deux silhouettes arriver.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ils reviennent !",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Sasaki dépose Evan au sol. Celui-ci tient debout quelques secondes avant de tomber assis.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Alors ?",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Alors quoi ?",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Il est mort ?",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'espère, parce que je recommence pas.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Un immense cri de joie retentit.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Luna se précipite vers Evan et le serre dans ses bras avant de lui mettre une petite claque derrière la tête.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "AÏE !",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ça, c'est pour avoir essayé de te faire exploser !",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais-",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Une deuxième claque.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Et ça, c'est parce que t'as failli nous laisser gérer le serveur sans toi !",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais vous vous débrouillez mieux que moi !",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "C'EST PAS LA QUESTION !",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Ashura s'approche à son tour.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Les deux se regardent quelques secondes.",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "T'avais promis de revenir.",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah je suis là.",
+"i": 33
+},
+{
+"t": "dir",
+"x": "Ashura lui tend son poing. Evan le percute avec le sien.",
+"i": 34
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Bien joué, frère.",
+"i": 35
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Toi aussi.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Erzo rejoint le groupe.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Bon, du coup, on est toujours fondateurs ?",
+"i": 38
+},
+{
+"t": "dir",
+"x": "Tout le monde se tourne vers Evan.",
+"i": 39
+},
+{
+"t": "dir",
+"x": "Evan ouvre immédiatement son interface.",
+"i": 40
+},
+{
+"t": "rep",
+"qui": "Rôle retiré",
+"mode": "",
+"x": "Fondateur.",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "MAIS QUEL FILS DE PUTE !",
+"i": 42
+},
+{
+"t": "dir",
+"x": "Tout le monde éclate de rire.",
+"i": 43
+},
+{
+"t": "dir",
+"x": "Chann arrive devant Evan.",
+"i": 44
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Le dispositif ?",
+"i": 45
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "...",
+"i": 46
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Evan.",
+"i": 47
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Alors, techniquement...",
+"i": 48
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "EVAN.",
+"i": 49
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Il est parti dans un meilleur monde.",
+"i": 50
+},
+{
+"t": "dir",
+"x": "Chann ferme les yeux.",
+"i": 51
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Des mois de travail.",
+"i": 52
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ça veut dire qu'il va falloir le refaire ?",
+"i": 53
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "VOUS ALLEZ LE REFAIRE AVEC MOI !",
+"i": 54
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J'aurais peut-être dû exploser finalement.",
+"i": 55
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "JE T'AI ENTENDU !",
+"i": 56
+}
+]
+}

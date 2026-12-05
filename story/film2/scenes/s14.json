@@ -1,0 +1,201 @@
+{
+"n": 14,
+"titre": "Ce qu'est réellement un fondateur",
+"acte": "ACTE III : LE POIDS DU RÔLE",
+"b": [
+{
+"t": "dir",
+"x": "Le Maître emmène Evan au sommet de la montagne. La vue donne sur plusieurs serveurs flottant dans l'espace Discord.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Le vent souffle doucement.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Pourquoi es-tu venu ici ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Pour devenir plus fort.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Pourquoi ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Pour protéger mon serveur.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Et pourquoi penses-tu en être incapable ?",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Parce que je perds tout le temps. Mes membres partent. Mon staff doit toujours réparer mes conneries. Et quand quelque chose de grave arrive, je suis jamais celui qui règle le problème.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Le Maître s'assoit sur une pierre.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Imagine un serveur sans aucun membre.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah... Il est mort.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Son propriétaire possède pourtant toujours son rôle.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Est-il encore un fondateur ?",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Techniquement, oui.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Techniquement.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Le Maître dessine un cercle dans le sol.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Un rôle peut te donner une autorité. Il peut te donner des privilèges, des permissions et même une grande puissance. Mais aucune de ces choses ne peut obliger quelqu'un à avoir confiance en toi.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Il dessine plusieurs petits cercles autour du premier.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Un fondateur sans membres n'est que le propriétaire d'un endroit vide.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Donc je dois être plus présent pour eux ?",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Tu dois comprendre pourquoi ils sont présents pour toi.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Evan réfléchit.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Tu veux devenir suffisamment fort pour ne plus avoir besoin de personne. Voilà pourquoi tu échoues.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais si je suis assez fort, j'aurai plus besoin qu'ils risquent leur peau pour moi.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Et qui décidera de protéger ces personnes lorsque tu ne seras plus là ?",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Evan ne trouve aucune réponse.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Un bon fondateur ne construit pas une communauté incapable de vivre sans lui. Il construit une communauté capable de se relever, même en son absence.",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Le Maître se relève.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Je vais t'apprendre à utiliser ta puissance. Mais tu devras également apprendre à faire confiance à celle des autres.",
+"i": 29
+}
+]
+}
