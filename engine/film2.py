@@ -69,7 +69,7 @@ moves.SCHEME.update({'evan2': 'blue', 'darkevan': 'purple', 'darkashura': 'red',
                      'itsu': 'blue', 'alfa': 'white'})
 # hauteur debout visée en « pixels film » (Evan film 1 = 99, Metallix film 1 = 108 ; 1 unité monde = 3 pixels film)
 # -> échelle de chaque nouvelle planche (unités monde par pixel de planche)
-HAUTEUR = {'evan2': 99, 'darkevan': 101, 'superevan': 101, 'darkashura': 101, 'superashura': 101, 'chann': 80, 'chronox': 104,
+HAUTEUR = {'evan2': 99, 'darkevan': 101, 'superevan': 101, 'darkashura': 101, 'superashura': 101, 'chann': 90, 'chronox': 104,
            'chronox2': 110, 'metallix2': 108, 'supermetallix': 110, 'sans': 92}
 
 

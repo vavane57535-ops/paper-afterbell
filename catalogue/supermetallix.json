@@ -706,7 +706,7 @@
   },
   {
    "nom": "a_genoux_tremble",
-   "categorie": "degat",
+   "categorie": "special",
    "images": [
     "r6_0",
     "r6_1",
@@ -853,14 +853,6 @@
    "usage": "Toise ses adversaires depuis le ciel."
   },
   {
-   "nom": "rire_en_vol",
-   "image": "r1_7",
-   "regarde": "D",
-   "ancre": "pieds",
-   "description": "En l'air, buste ramassé, tête levée (doute : rire ou effort).",
-   "usage": "Rire / provocation en vol (à défaut de vrai rire)."
-  },
-  {
    "nom": "vol_stationnaire",
    "image": "r1_17",
    "regarde": "D",
@@ -970,7 +962,7 @@
   "explosion / défaite",
   "transformation base -> super (aucune image intermédiaire ; faire un fondu/flash entre metallix2 cri_de_puissance et supermetallix cri_de_puissance)",
   "court-circuit avec étincelles (utiliser a_genoux + effet eclairs de metallix2)",
-  "vrai rire (rire_en_vol r1_7 est un doute)",
+  "rire (aucune pose de rire claire ; substitut : menace r5_7)",
   "uppercut au sol, rafale de coups, griffe montante (présents seulement dans metallix2)",
   "effets séparés (prendre ceux de metallix2)"
  ],

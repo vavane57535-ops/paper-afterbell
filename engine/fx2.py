@@ -641,7 +641,7 @@ def _decal(dst, cam, age, dur, seed, p, kind):
     x0, y0 = int(round(x - w / 2)), int(round(y - h / 2))
     if gfx.clip_roi(x0, y0, w, h, dst.shape[1], dst.shape[0]) is None: return
     dk = cv2.resize(dark, (w, h), interpolation=it); lt = cv2.resize(light, (w, h), interpolation=it)
-    gfx.blend_mask(dst, lt, p.get('clair', (188, 196, 204)), x0, y0, 0.5 * al)
+    gfx.blend_mask(dst, lt, p.get('clair', (188, 196, 204)), x0, y0, 0.72 * al)
     gfx.blend_mask(dst, dk, p.get('fonce', (16, 15, 18)), x0, y0, 0.92 * al)
     lu = p.get('lueur')
     if lu is not None:                               # fissures / cratère incandescents qui refroidissent
@@ -825,10 +825,10 @@ def _beam(dst, cam, age, seed, A, B, wpx, col, sombre=False, power=1.0, bulb=1.0
     halo = np.exp(-aV / (wl * 1.25))
     fil = n * np.exp(-(V / (wl * 1.35)) ** 2)
     if sombre:
-        core = np.exp(-(V / (wl * 0.78)) ** 4)
-        _dark(dst, X0, Y0, s, np.clip(core * su * 1.05 * min(1.0, power * 1.2), 0, 1))
-        edge = np.exp(-((aV - wl * 0.8) / (wl * 0.26)) ** 2)
-        I = (1.25 * edge * (0.55 + 0.8 * n) + 0.5 * halo * (0.3 + n) + 0.3 * fil) * su * power
+        core = np.exp(-(V / (wl * 1.0)) ** 4)
+        _dark(dst, X0, Y0, s, np.clip(core * su * 1.1 * min(1.0, power * 1.2), 0, 1))
+        edge = np.exp(-((aV - wl * 1.02) / (wl * 0.3)) ** 2)
+        I = (1.5 * edge * (0.5 + 0.9 * n) + 0.8 * np.exp(-aV / (wl * 1.9)) * (0.25 + n) + 0.45 * fil * (n > 0.62)) * su * power
     else:
         core = np.exp(-(V / (wl * 0.5)) ** 2)
         I = (1.75 * core * (0.8 + 0.4 * n) + 0.75 * halo * (0.25 + 1.3 * n) + 0.8 * fil * fil) * su * power
@@ -944,7 +944,11 @@ def _flame(dst, cam, age, seed, x, y, w, h, col, power=1.0, hollow=0.0, speed=1.
     if sombre:
         _dark(dst, X0, Y0, s, np.clip(I * 0.6, 0, 0.9))
         I = np.clip(I - 0.35, 0, None) * np.clip(1.3 - e, 0, 1) * 1.6
-    _put(dst, X0, Y0, s, (_feu(I * 0.8) if blackbody else _ramp(I, col)), bloom=0.55)
+    if blackbody:                                            # vraie flamme : cœur jaune, langues orange, pointes rouges
+        I = np.clip(I, 0, 2.2) * (0.42 + 0.2 * np.clip(1 - v * 1.4, 0, 1)) + 0.25 * e ** 3 * np.clip(1 - v * 2.5, 0, 1)
+        _put(dst, X0, Y0, s, _feu(I), bloom=0.5)
+    else:
+        _put(dst, X0, Y0, s, _ramp(I, col), bloom=0.55)
 
 
 @fx('r_aura')
@@ -1174,8 +1178,8 @@ def r_feu(dst, cam, age, dur, seed, p):
             py = y + ph * h * (0.5 + 0.8 * A[i, 3])
             sx, sy = cam.w2s(px, py)
             a = e * math.sin(ph * math.pi) ** 0.6 * (0.6 + 0.4 * math.sin(age * 0.8 + i * 2.3))
-            _sglow(dst, sx, sy, z * (1.3 + 1.2 * A[i, 4]), None, o, 0.8 * a, p=1.6)
-            _sglow(dst, sx, sy, z * 0.55, None, m, 1.0 * a, p=1.2)
+            _sglow(dst, sx, sy, z * (1.8 + 1.6 * A[i, 4]), None, o, 0.8 * a, p=1.6)
+            _sglow(dst, sx, sy, max(1.5, z * 0.7), None, m, 1.0 * a, p=1.2)
         return
     if mode == 'jet':
         L = p.get('l', 80.0); wend = p.get('largeur', 22.0)
@@ -1193,12 +1197,12 @@ def r_feu(dst, cam, age, dur, seed, p):
         dx = X - ax; dy = Y - ay
         U = dx * ux + dy * uy; V = -dx * uy + dy * ux
         uu = np.clip(U / max(1.0, Lp), 0, 1.15)
-        hw = (0.12 + 0.88 * uu ** 0.8) * wend * z * 0.5
+        hw = (0.3 + 0.7 * uu ** 0.8) * wend * z * 0.5
         so = (seed * 17) % 256
         kn = 46.0 / max(8.0, wend * z * 0.6)
         n = 0.6 * _samp(0, U * kn * 0.55 - age * 16.0 + so, V * kn, (bh, bw)) + 0.4 * _samp(1, U * kn * 1.1 - age * 25.0, V * kn * 1.8 + so, (bh, bw))
         env = np.clip(1 - np.abs(V) / (hw + 1e-3), 0, 1) * np.clip(U / (4.0 + z), 0, 1)
-        T = np.clip(env ** 0.8 * (0.35 + 1.5 * n) - 0.2 - 0.75 * uu ** 1.6, 0, None) * 2.6 + 0.9 * env ** 2 * np.clip(1 - uu * 2.2, 0, 1)
+        T = np.clip(env ** 0.6 * (0.42 + 1.35 * n) - 0.16 - 0.6 * uu ** 2.0, 0, None) * 1.7 + 0.7 * env ** 2 * np.clip(1 - uu * 1.8, 0, 1)
         T = (T * e).astype(np.float32)
         sol = p.get('sol', 0.0)
         if sol is not None:
@@ -1206,20 +1210,21 @@ def r_feu(dst, cam, age, dur, seed, p):
             _sglow(dst, gx, gy, Lp * 0.6 + 10, wend * z * 0.5 + 6, _c3('feu' if bb else col), 0.4 * e, p=1.5)
         d = (n - 0.5) * wend * z * 0.12 * env
         _remap(dst, X0, Y0, bw, bh, s, -uy * d, ux * d)
-        _put(dst, X0, Y0, s, _feu(T * 0.85) if bb else _ramp(T, col), bloom=0.55)
+        _put(dst, X0, Y0, s, _feu(T * 0.62) if bb else _ramp(T, col), bloom=0.55)
         return
     w = p.get('l', 14.0); h = p.get('h', 30.0)
     if p.get('sol', True):
         _ground_light(dst, cam, x, y, w * 3.0, _c3('feu' if bb else col), 0.5 * e * (0.85 + 0.15 * math.sin(age * 1.3 + seed)))
     if p.get('fumee', bb):
-        r = rng(seed + 9); n = 7; A = r.random((n, 4))
+        r = rng(seed + 9); n = 12; A = r.random((n, 4))
         items = []
         for i in range(n):
-            ph = (age / (34.0 + 20.0 * A[i, 0]) + A[i, 1]) % 1.0
-            px = x + (A[i, 2] - 0.5) * w * 1.2 + math.sin(ph * 4 + i) * w * 0.25 * ph
-            py = y + h * (0.75 + 1.5 * ph)
+            ph = (age / (40.0 + 24.0 * A[i, 0]) + A[i, 1]) % 1.0
+            px = x + (A[i, 2] - 0.5) * w * 0.9 + math.sin(ph * 4 + i) * w * 0.3 * ph + ph * w * 0.8
+            py = y + h * (0.55 + 1.9 * ph)
             sx, sy = cam.w2s(px, py)
-            items.append((sx, sy, w * z * (0.5 + 0.9 * ph), 0.5 * e * math.sin(ph * math.pi) ** 0.8, i))
+            items.append((sx, sy, w * z * (0.4 + 1.0 * ph), 0.3 * e * math.sin(ph * math.pi) ** 0.8, i))
+        items.sort(key=lambda it: it[1])
         _volutes(dst, items, *_pous_pal('feu'))
     _flame(dst, cam, age, seed, x, y - 0.5, w, h, col, e, 0.0, p.get('vitesse', 0.8), False, blackbody=bb)
 
@@ -1297,7 +1302,7 @@ def r_ombre(dst, cam, age, dur, seed, p):
     g = min(1.0, (age + 1.0) / max(1.0, p.get('pousse', 8.0)))
     g = (1 - (1 - g) ** 2.5) * _env(age, dur, 0.0, p.get('fin', 6.0))
     if g <= 0.02: return
-    w0 = p.get('largeur', 5.0); wob = p.get('ondulation', 1.0)
+    w0 = p.get('largeur', 7.0); wob = p.get('ondulation', 1.0)
     al = p.get('alpha', 1.0)
     S = np.linspace(0, 1, 26, dtype=np.float32)
     polys = []; cores = []
@@ -1322,7 +1327,7 @@ def r_ombre(dst, cam, age, dur, seed, p):
         cores.append(P)
     oc = tuple(float(v) for v in o)
     for poly in polys:                                           # halo violet autour, puis le corps noir
-        fill_poly(dst, poly, oc, 0.55 * al, blur=max(2.0, w0 * z * 0.35), additive=True)
+        fill_poly(dst, poly, oc, 0.8 * al, blur=max(2.0, w0 * z * 0.3), additive=True)
     for poly in polys:
         fill_poly(dst, poly, (14, 6, 12), 0.96 * al, blur=0.8)
     line_mask_draw(dst, cores, tuple(float(v) for v in (o * 0.6)), width=max(1.0, w0 * z * 0.1), alpha=0.5 * al, blur=1.0)

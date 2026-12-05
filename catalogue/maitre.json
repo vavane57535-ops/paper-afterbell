@@ -1,0 +1,806 @@
+{
+ "perso": "Le Maître",
+ "key": "maitre",
+ "planche": "pack/references/sprites/Ink_Silver.png (planche de Ink recolorée + barbe peinte)",
+ "dossier_sprites": "assets/sprites/maitre",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 48,
+ "style": "Sprites custom style Sonic Advance (GBA) de Silver (base Shock Rabbit, ajouts Nebula / Daniel Sidney, planche Cylent Nite), échelle native 1:1, contour gris-bleu foncé, 3/4 vers la droite ; aura psychique cyan dessinée dans certaines images — RECOLORÉ : fourrure taupe/gris perle chaud, gants crème, chaussures brun cuir, aura or pâle ; barbe+moustache blanches et sourcils broussailleux peints au pixel",
+ "animations": [
+  {
+   "nom": "idle",
+   "categorie": "idle",
+   "images": [
+    "r0_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Le Maître debout, calme, 3/4 droite, bras le long du corps (une main devant). Barbe, moustache et sourcils blancs peints.",
+   "usage": "attente / écoute pendant un dialogue (image fixe)",
+   "interdit": "ne pas animer en boucle"
+  },
+  {
+   "nom": "cligne_des_yeux",
+   "categorie": "idle",
+   "images": [
+    "r0_3",
+    "r0_9",
+    "r0_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Pose neutre 3/4 droite, pupilles vers l'arrière de l'œil (regard vers la caméra, r0_3) : yeux ouverts (0), paupières mi-closes (1), rouverts (2). Seules les paupières bougent (r0_9 = r0_3 + paupières, rien d'autre).",
+   "usage": "toutes les 3 à 5 s sur la pose 'regard_camera' (r0_3) pendant qu'il parle ou écoute",
+   "interdit": "ne pas jouer en boucle continue (effet GIF) ; pas pour montrer la fatigue (prendre la pose fixe 'blase' r0_9)"
+  },
+  {
+   "nom": "parle_explique",
+   "categorie": "parole",
+   "images": [
+    "r0_2",
+    "r0_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 3,
+   "description": "Passe de la pose neutre aux deux mains ouvertes devant lui (geste d'explication). Pas de bouche animée sur cette planche.",
+   "usage": "pendant une réplique : jouer une fois, puis rester sur r0_7 ; revenir à r0_2 en fin de phrase",
+   "interdit": "pas en boucle continue (effet GIF)"
+  },
+  {
+   "nom": "parle_main_levee",
+   "categorie": "parole",
+   "images": [
+    "r0_2",
+    "r0_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 3,
+   "description": "Lève une main près de la poitrine, l'autre le long du corps (enseigne, nuance un propos).",
+   "usage": "réplique posée, conseil, leçon",
+   "interdit": "pas en boucle"
+  },
+  {
+   "nom": "se_met_a_reflechir",
+   "categorie": "emotion",
+   "images": [
+    "r0_2",
+    "r0_6",
+    "r0_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Depuis la pose neutre, lève la main arrière (paume aux cercles cyan) vers le visage (1) puis la pose sous le menton (2).",
+   "usage": "réflexion, doute, 'hmm…' ; rester ensuite sur la dernière image (pose fixe 'reflexion' r0_5)",
+   "interdit": "ne pas boucler ; ce n'est pas un geste de psychokinèse (la main ne vise rien)"
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r2_0",
+    "r2_1",
+    "r2_2",
+    "r2_3",
+    "r2_4",
+    "r2_5",
+    "r2_6",
+    "r2_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Cycle de marche de 8 images, tête de profil (un seul œil visible), bras le long du corps ; la 7 enchaîne sur la 0.",
+   "usage": "marche LENTE de vieux sage : 5 à 6 img/s et vitesse au sol faible (~25 px/s à l'échelle 1). Pas de mains derrière le dos sur la planche (manque).",
+   "interdit": "ne jamais jouer à l'envers (il reculerait) ; pas pour courir"
+  },
+  {
+   "nom": "marche_main_tendue",
+   "categorie": "deplacement",
+   "images": [
+    "r8_0",
+    "r8_1",
+    "r8_2",
+    "r8_3",
+    "r8_4",
+    "r8_5",
+    "r8_6",
+    "r8_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Marche de 8 images en gardant le bras avant tendu, main ouverte paume vers l'avant (pouvoir maintenu en avançant).",
+   "usage": "s'avance lentement en tendant la main (vers un élève, pour désigner ou retenir)",
+   "interdit": "pas pour une marche normale (le bras tendu n'a de sens qu'avec un pouvoir actif) ; ne pas jouer à l'envers"
+  },
+  {
+   "nom": "psychokinese_tend_la_main",
+   "categorie": "special",
+   "images": [
+    "r4_0",
+    "r4_1",
+    "r4_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Garde poings devant (0), tend le bras avant main ouverte paume vers l'avant (1), lève la main plus haut en fléchissant un peu les jambes (2) : saisir puis soulever à distance. Sans aura.",
+   "usage": "tend la main / désigne / va tirer : préparer, tendre le bras, ouvrir la main",
+   "interdit": "ce n'est pas un coup de poing ni une poussée au contact ; ne pas boucler"
+  },
+  {
+   "nom": "poussee_psychique",
+   "categorie": "attaque",
+   "images": [
+    "r6_8",
+    "r6_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Fente avant jambes écartées, buste penché, paume avant projetée à bout de bras (main tramée = mouvement rapide / onde) (0) ; même pose, mèches arrière fouettées vers l'arrière (1).",
+   "usage": "pousse une onde de la main (souffle qui balaie, écarte un élève)",
+   "interdit": "jouer une seule fois (pas en boucle) ; ce n'est pas un coup de poing (main ouverte)"
+  },
+  {
+   "nom": "levitation",
+   "categorie": "special",
+   "images": [
+    "r7_7",
+    "r7_8"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 4,
+   "description": "Flotte en couleurs normales, bras écartés paumes ouvertes (cercles cyan des gants), jambes pendantes ; mains et jambes oscillent légèrement entre les deux images.",
+   "usage": "lévite calmement (boucle douce de 2 images, 4 img/s, flottement ajouté par le moteur)",
+   "interdit": "pas pour une chute ni pour un perso projeté"
+  },
+  {
+   "nom": "projete_en_arriere",
+   "categorie": "degat",
+   "images": [
+    "r4_13",
+    "r4_14"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "Projeté en arrière, tête renversée, bras tendu (barbe peinte, sourcils non visibles sur ces images).",
+   "usage": "encaisse un coup / touché par une attaque avant de disparaître (le moteur ajoute la pluie de pixels)",
+   "interdit": "pas pour un saut, une vrille volontaire ou un vol ; pas en dialogue"
+  },
+  {
+   "nom": "demi_tour_par_la_face",
+   "categorie": "transition",
+   "images": [
+    "r1_4",
+    "r1_5",
+    "r1_6",
+    "r1_7",
+    "r1_8"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Part de 3/4 vers la GAUCHE (0), passe presque de face (1), de face (2), presque de face côté droit (3) et finit 3/4 vers la DROITE dans la pose d'idle (4).",
+   "usage": "se retourner sur place pour changer de côté (en miroir : de la droite vers la gauche) ; se tourner vers la caméra en s'arrêtant sur l'image 2",
+   "interdit": "attention : il commence tourné à GAUCHE et finit tourné à DROITE (sur la planche)"
+  },
+  {
+   "nom": "se_retourne_de_dos",
+   "categorie": "transition",
+   "images": [
+    "r1_8",
+    "r1_9",
+    "r1_10",
+    "r1_11",
+    "r1_12"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "De 3/4 droite (0), profil droit (1), profil vu un peu de dos (2), 3/4 dos (3), complètement de dos (4).",
+   "usage": "tourner le dos à quelqu'un (vexé, part, regarde au loin)",
+   "interdit": "aucune marche de dos n'existe : ne pas faire glisser l'image de dos pour simuler une marche"
+  },
+  {
+   "nom": "se_retourne_depuis_le_dos",
+   "categorie": "transition",
+   "images": [
+    "r1_12",
+    "r1_11",
+    "r1_10",
+    "r1_9",
+    "r1_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Les mêmes images que se_retourne_de_dos dans l'ordre inverse (légitime : c'est une rotation sur place) : de dos (0) jusqu'à 3/4 droite (4).",
+   "usage": "se retourne vers son interlocuteur après lui avoir tourné le dos ('…Quoi ?')",
+   "interdit": "finit en regardant à DROITE (sur la planche)"
+  },
+  {
+   "nom": "tire_un_rayon",
+   "categorie": "attaque",
+   "images": [
+    "r4_0",
+    "r4_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Arme puis tend le bras, paume ouverte vers l'avant (pose de tir d'une main).",
+   "usage": "tir d'un rayon d'une main : le rayon part de la paume sur l'image d'impact (r4_1) et est dessiné par le moteur ; tenir r4_1 pendant le tir",
+   "interdit": "ne pas boucler ; pas de kamehameha à deux mains"
+  },
+  {
+   "nom": "lance_une_feuille",
+   "categorie": "attaque",
+   "images": [
+    "r6_8",
+    "r6_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Fente avant, bras projeté en avant, main ouverte (geste de lancer / pousser).",
+   "usage": "lance un petit objet (une feuille) : l'objet quitte la main sur l'image d'impact (r6_9), trajectoire dessinée par la scène",
+   "interdit": "pas en boucle"
+  },
+  {
+   "nom": "s_agenouille",
+   "categorie": "transition",
+   "images": [
+    "r0_2",
+    "r6_1",
+    "r4_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout -> se baisse en regardant le sol -> un genou à terre.",
+   "usage": "s'accroupit pour examiner quelque chose, s'assoit faute de pose assise",
+   "interdit": "pas pour une chute ni un KO"
+  },
+  {
+   "nom": "se_releve",
+   "categorie": "transition",
+   "images": [
+    "r4_9",
+    "r6_1",
+    "r0_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Un genou à terre -> à demi relevé -> debout.",
+   "usage": "se relève (après s'être agenouillé / reposé sur une pierre)",
+   "interdit": "pas pour 'se remet d'un coup' violent"
+  },
+  {
+   "nom": "touche",
+   "categorie": "degat",
+   "images": [
+    "r4_15"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Choc de face, bras écartés, bouche ouverte (image fixe ; barbe et sourcils peints, vue de face).",
+   "usage": "frappé / surpris violemment, juste avant de disparaître en pixels",
+   "interdit": "pas pour la joie ni pour saluer"
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre",
+   "image": "r0_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Debout 3/4 vers la droite, poing arrière à la taille, bras avant le long du corps, regarde droit devant (pupilles à l'avant de l'œil).",
+   "usage": "dialogue : neutre, sérieux, calme, sûr de lui (meilleure pose de gros plan)"
+  },
+  {
+   "nom": "regard_camera",
+   "image": "r0_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Même pose que 'neutre', seules les pupilles changent : elles glissent vers l'arrière de l'œil, il regarde vers la caméra (et plus vers la personne devant lui).",
+   "usage": "dialogue : aparté, regard complice vers le public, se détourne un instant de son interlocuteur ; base du clignement et de la tape du pied"
+  },
+  {
+   "nom": "yeux_fermes_serein",
+   "image": "r0_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Debout, yeux fermés, bras avant détendu.",
+   "usage": "sourire serein / bienveillance / sagesse (yeux clos, à défaut de vrai sourire)"
+  },
+  {
+   "nom": "bras_croises",
+   "image": "r0_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Debout 3/4, bras croisés devant le torse (à cette taille on voit surtout les deux gants, un de chaque côté), regard droit.",
+   "usage": "dialogue : sûr de lui, agacé, attend une explication, désapprouve"
+  },
+  {
+   "nom": "reflexion",
+   "image": "r0_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Main sous le menton (paume aux cercles cyan), regard devant.",
+   "usage": "dialogue : réflexion, doute, 'hmm…', analyse un plan"
+  },
+  {
+   "nom": "enseigne_main_levee",
+   "image": "r0_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Main levée à hauteur de poitrine, en chemin vers le menton.",
+   "usage": "dialogue : hésite, cherche ses mots, 'euh… attends'"
+  },
+  {
+   "nom": "mains_ouvertes",
+   "image": "r0_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Les deux mains ouvertes de chaque côté, paumes vers le haut, à hauteur de taille.",
+   "usage": "dialogue : haussement d'épaules, 'je sais pas', explique, se justifie, 'qu'est-ce que tu veux que je fasse ?'"
+  },
+  {
+   "nom": "pointe_du_doigt",
+   "image": "r0_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Pointe l'index vers l'avant, l'autre main contre la poitrine.",
+   "usage": "désigne, montre le chemin, accuse gentiment"
+  },
+  {
+   "nom": "blase",
+   "image": "r0_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Même pose, paupières mi-closes, pupilles vers l'arrière de l'œil (r0_9 = r0_3 + paupières).",
+   "usage": "dialogue : blasé, sceptique, pas impressionné, fatigué, ironie"
+  },
+  {
+   "nom": "face_camera",
+   "image": "r1_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) De face, bras le long du corps, poings souples, regard sérieux (vue de face : le miroir ne change rien).",
+   "usage": "dialogue : s'adresse au groupe ou à la caméra, annonce, discours de chef"
+  },
+  {
+   "nom": "presque_de_face",
+   "image": "r1_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Presque de face, légèrement tourné vers la droite, bras le long du corps.",
+   "usage": "dialogue : parle à quelqu'un à côté de lui en restant tourné vers la caméra"
+  },
+  {
+   "nom": "profil_droit",
+   "image": "r1_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Profil strict vers la droite, bras le long du corps.",
+   "usage": "dialogue : face-à-face de profil, deux persos qui se toisent"
+  },
+  {
+   "nom": "de_dos",
+   "image": "r1_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Complètement de dos, bras le long du corps.",
+   "usage": "dialogue : tourne le dos, regarde au loin, départ dramatique, plan par-dessus l'épaule"
+  },
+  {
+   "nom": "trois_quarts_dos",
+   "image": "r1_11",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) De 3/4 dos, tourné vers le fond à droite, bras le long du corps (miroir exact de r1_1).",
+   "usage": "dialogue : plan par-dessus l'épaule, regarde au loin vers le fond du décor, écoute en tournant le dos à moitié"
+  },
+  {
+   "nom": "bras_croises_tete_haute",
+   "image": "r6_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Debout, bras croisés (mêmes bras que r6_1), tête levée, regarde vers le haut, paupières un peu baissées : c'est la pose 'regarde en haut' des jeux, pas une image de saut.",
+   "usage": "dialogue : fier, hautain, 'pff' ; regarde le ciel ou quelque chose au-dessus de lui"
+  },
+  {
+   "nom": "reflexion_de_face",
+   "image": "r5_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Presque de face (même tête que garde_de_face r5_1, museau et regard un peu vers la droite) : une main sous le menton, l'autre bras plié à la taille sous le coude.",
+   "usage": "dialogue face caméra : réfléchit, doute, 'hmm…', analyse un plan, pèse le pour et le contre"
+  },
+  {
+   "nom": "arme_le_bras",
+   "image": "r4_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Garde basse, poings devant le corps, jambes un peu écartées.",
+   "usage": "prêt à agir, vigilant ; anticipation avant un pouvoir ou la poussée psychique"
+  },
+  {
+   "nom": "tend_la_main",
+   "image": "r4_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Bras avant tendu, main ouverte paume vers l'avant, sans aura.",
+   "usage": "tend la main à un élève / pose de tir d'une main tenue"
+  },
+  {
+   "nom": "souleve",
+   "image": "r4_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Main tendue levée plus haut, jambes un peu fléchies.",
+   "usage": "psychokinèse : soulève un objet ou un ennemi à distance"
+  },
+  {
+   "nom": "genou_a_terre",
+   "image": "r4_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Un genou à terre, une main au sol, l'autre levée près de la tête, regard droit devant.",
+   "usage": "accroupi / se repose (à défaut de pose assise sur une pierre)"
+  },
+  {
+   "nom": "accroupi_regarde_en_bas",
+   "image": "r6_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) Accroupi, bras croisés (mêmes bras que r6_0), tête baissée, regarde vers le bas, mèches qui retombent : c'est la pose 's'accroupir / regarder en bas' des jeux.",
+   "usage": "regarde quelque chose au sol ou quelqu'un de plus petit ; élan juste avant un saut ; réception accroupie après 'tombe'"
+  },
+  {
+   "nom": "levitation_calme",
+   "image": "r7_7",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "(Maître, recoloré, barbe peinte) Flotte en couleurs normales, bras écartés paumes ouvertes, jambes pendantes.",
+   "usage": "dialogue en l'air, domine la scène, calme et puissant"
+  },
+  {
+   "nom": "choc_de_face",
+   "image": "r4_15",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "(Maître, recoloré, barbe peinte) de face, bras écartés, bouche ouverte",
+   "usage": "choc, stupeur"
+  }
+ ],
+ "effets": [],
+ "a_eviter": [
+  {
+   "image": "r5_7",
+   "raison": "Amy (autre personnage, rose) qui serre Silver dans ses bras : pas Ink, personnage absent du film"
+  },
+  {
+   "image": "r5_8",
+   "raison": "Amy qui serre Silver dans ses bras (2e image) : pas Ink, personnage absent du film"
+  },
+  {
+   "image": "r6_10",
+   "raison": "Silver SANS BRAS (calque de base pour le câlin d'Amy) : inutilisable seul"
+  },
+  {
+   "image": "r6_11",
+   "raison": "Silver SANS BRAS (calque de base pour le câlin d'Amy, variante) : inutilisable seul"
+  },
+  {
+   "image": "r7_9",
+   "raison": "seulement les deux chaussures (morceau du montage du câlin d'Amy)"
+  },
+  {
+   "image": "r4_3",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r4_4",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r4_5",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r4_10",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r4_11",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r4_12",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r6_5",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r7_1",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r7_2",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r7_3",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r7_4",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r7_5",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r7_6",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_0",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_1",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_2",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_3",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_4",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_5",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_6",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_7",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_8",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_9",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_10",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_11",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_12",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_13",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_14",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r9_15",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_0",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_1",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_2",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_3",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_4",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_5",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_6",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_7",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_8",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_9",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_10",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_11",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_12",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_13",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_14",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r10_15",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_0",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_1",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_2",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_3",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_4",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_5",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_6",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_7",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_8",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_9",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_10",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_11",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_12",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_13",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_14",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r11_15",
+   "raison": "image à aura : reste de vert/cyan mal recoloré et pas de barbe peinte"
+  },
+  {
+   "image": "r3_5",
+   "raison": "émeraude : objet d'Ink, et pas de barbe peinte sur la ligne 3"
+  }
+ ],
+ "manque": [
+  "mains derrière le dos (marche ou debout) : pas sur la planche source ; utiliser 'marche' lente ou 'idle'",
+  "vrai sourire / rire (utiliser 'yeux_fermes_serein' r0_1)",
+  "assis sur une pierre (utiliser 'genou_a_terre' r4_9 ou 's_agenouille')",
+  "bouche qui parle",
+  "disparition : la pluie de pixels est faite par le moteur",
+  "barbe/sourcils peints SEULEMENT sur les images de ce catalogue ; les autres images de la planche (r3_*, r4_6..r4_8, r5_*, r6_2..r6_7, r6_10, r6_11, r7_0, r7_9 et les lignes 9-11) n'en ont pas : ne pas les utiliser"
+ ],
+ "meilleure_pose_dialogue": "r0_3",
+ "notes": "Planche = celle de Ink (Silver) recolorée palette par palette (aucun flou, aucun redimensionnement, mêmes ids que assets/sprites/ink/boxes.json). Différence avec Ink : fourrure taupe chaude au lieu de blanc bleuté, chaussures brunes au lieu de turquoise, barbe blanche, moustache et sourcils blancs. Ink est grand (48 px) : réduire à l'échelle des autres comme pour Ink. Personnage âgé : jouer la marche à 5-6 img/s et peu de déplacements brusques. Le rayon, la feuille, l'aura et la pluie de pixels sont dessinés par la scène / le moteur."
+}

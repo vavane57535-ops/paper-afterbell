@@ -1,0 +1,410 @@
+{
+ "perso": "Itsu",
+ "key": "itsu",
+ "planche": "pack/references/sprites/Metallix.png (planche de Metallix recolorée)",
+ "dossier_sprites": "assets/sprites/itsu",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 54,
+ "style": "Planche custom « Metallix » (sprite type Sonic Advance / Sonic Battle, GBA), pixels 1:1, contour sombre ; métal bleu nuit, chrome gris, yeux et emblème rouges, chaussures rouges à semelles-propulseurs. Planche MODULAIRE. — RECOLORÉ : bleu roi lumineux (au lieu de bleu marine), poitrine/visage jaune or, chaussures et yeux rouges",
+ "animations": [
+  {
+   "nom": "immobile_eteint",
+   "categorie": "idle",
+   "images": [
+    "r57_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Itsu désactivé : de face, tête baissée, bras le long du corps, yeux ÉTEINTS (gris sombre). Copie retouchée de r8_2.",
+   "usage": "presque tout le film : debout immobile dans un coin (image fixe ; le voyant est ajouté par la scène)",
+   "interdit": "ne pas animer ; pas pour un KO"
+  },
+  {
+   "nom": "immobile_eteint_profil",
+   "categorie": "idle",
+   "images": [
+    "r57_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Désactivé, 3/4 profil droit, tête baissée, yeux éteints (copie retouchée de r2_11).",
+   "usage": "même usage vu de côté",
+   "interdit": "ne pas animer"
+  },
+  {
+   "nom": "releve_la_tete",
+   "categorie": "transition",
+   "images": [
+    "r57_0",
+    "r8_2",
+    "r8_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 3,
+   "description": "De face : tête baissée yeux éteints -> les yeux s'allument (rouges), tête encore baissée -> relève la tête, regard droit.",
+   "usage": "fin du film : Itsu se réactive (jouer une fois, puis rester sur r8_0)",
+   "interdit": "pas en boucle"
+  },
+  {
+   "nom": "releve_la_tete_profil",
+   "categorie": "transition",
+   "images": [
+    "r57_1",
+    "r2_11",
+    "r2_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 3,
+   "description": "3/4 profil : éteint tête basse -> yeux allumés -> tête relevée.",
+   "usage": "réactivation vue de côté",
+   "interdit": "pas en boucle"
+  },
+  {
+   "nom": "idle",
+   "categorie": "idle",
+   "images": [
+    "r2_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Debout de trois quarts profil vers la droite, jambes légèrement écartées, bras le long du corps, poings serrés, tête droite, bouche fermée. Image fixe. Noyau (centre de l'emblème rouge de la poitrine) : (18, 23) dans la boîte 29x54 (x vers la droite, y vers le bas ; emblème de x 15 à 22, y 21 à 25). En miroir : (10, 23).",
+   "usage": "Metallix immobile au sol, plan large ou moyen ; pose de base des dialogues.",
+   "interdit": "Ne pas l'animer en boucle avec r2_9 / r2_11 : ce sont la même pose avec la tête levée / baissée, pas une respiration (effet GIF)."
+  },
+  {
+   "nom": "tourne_la_tete",
+   "categorie": "emotion",
+   "images": [
+    "r2_12",
+    "r2_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout bras le long du corps : tête face caméra (r2_12) puis tête de profil vers la DROITE (r2_10). Seules les 22 premières lignes (la tête) changent : corps, bras et jambes identiques au pixel près.",
+   "usage": "Il tourne la tête vers quelqu'un placé à sa droite (miroir pour la gauche) ; à l'envers (r2_10 -> r2_12) il se tourne vers la caméra. Une image chacune, puis image fixe.",
+   "interdit": "Ne pas faire d'aller-retour en boucle (effet GIF)."
+  },
+  {
+   "nom": "leve_la_main",
+   "categorie": "parole",
+   "images": [
+    "r2_10",
+    "r2_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout bras le long du corps (r2_10) puis main avant levée devant lui à hauteur d'épaule, paume ouverte, doigts vers le haut (r2_7). Seul le bras change : tête et jambes identiques au pixel près.",
+   "usage": "geste en parlant (lève la main ouverte)",
+   "interdit": "Ne pas revenir à r2_10 et recommencer (effet GIF)."
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r10_0",
+    "r10_1",
+    "r10_2",
+    "r10_3",
+    "r10_4",
+    "r10_5",
+    "r10_6",
+    "r10_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Cycle de marche de profil vers la droite, 8 images, pas lourd et posé (jambes qui alternent, bras qui balancent).",
+   "usage": "Avance calmement et menaçant vers une cible ; arrivée lente dans une scène.",
+   "interdit": "Pas pour courir ni foncer (trop lent) ; ne pas la jouer sur place sans faire avancer le perso."
+  },
+  {
+   "nom": "regarde_par_dessus_l_epaule",
+   "categorie": "emotion",
+   "images": [
+    "r9_6",
+    "r9_7",
+    "r9_8"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Vu de DOS, debout : tête droite (r9_6), qui commence à tourner (r9_7, aucun œil visible), puis œil rouge visible par-dessus l'épaule GAUCHE de l'écran (r9_8). Seule la tête change.",
+   "usage": "Il tourne le dos et jette un regard en arrière (« Vous êtes encore là ? »).",
+   "interdit": "Ne pas boucler."
+  },
+  {
+   "nom": "s_eteint_de_face",
+   "categorie": "ko",
+   "images": [
+    "r7_18",
+    "r7_17"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 3,
+   "description": "Inverse de yeux_s_allument_de_face : yeux rouges (r7_18) qui s'éteignent (r7_17, bande noire). Le corps ne bouge pas (pose écartée, en l'air).",
+   "usage": "Défaite / mise hors service : Metallix s'éteint (gros plan ou plan moyen de face, les yeux doivent être lisibles). Le moteur peut ensuite le faire tomber d'un bloc (image fixe r7_17) sans autre animation.",
+   "interdit": "Seulement pour sa défaite / mise en veille : jamais pendant un combat normal ni pour un simple coup reçu."
+  },
+  {
+   "nom": "yeux_s_allument_de_face",
+   "categorie": "special",
+   "images": [
+    "r7_17",
+    "r7_18"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 3,
+   "description": "Vu de face, en l'air (pointes des pieds vers le bas), jambes et bras écartés, poings serrés : les yeux sont ÉTEINTS (bande noire, r7_17) puis s'allument en rouge (r7_18). Seuls 10 pixels changent : les yeux.",
+   "usage": "Réveil / activation de Metallix, plan de révélation (tenir r7_17 longtemps, puis passer à r7_18 avec un flash rouge du moteur dans les yeux).",
+   "interdit": "Ne pas boucler (clignotement = effet GIF). Pas au sol (les pieds pointent vers le bas)."
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre",
+   "image": "r2_10",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout de trois quarts profil, bras le long du corps, tête droite, bouche fermée. Noyau (centre de l'emblème) : (18, 23) dans la boîte.",
+   "usage": "Dialogue neutre, froid, calculateur ; écoute."
+  },
+  {
+   "nom": "regard_haut",
+   "image": "r2_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Même pose, tête très légèrement relevée (quelques pixels de différence avec r2_10 : peu lisible).",
+   "usage": "Arrogance, fierté, s'adresse à quelqu'un plus haut que lui."
+  },
+  {
+   "nom": "regard_bas",
+   "image": "r2_11",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Même pose, tête baissée, regarde vers le bas.",
+   "usage": "Mépris (« insecte »), analyse / scan d'une cible à terre, réflexion."
+  },
+  {
+   "nom": "tete_vers_camera",
+   "image": "r2_12",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Même pose, tête tournée face caméra, deux yeux rouges visibles.",
+   "usage": "S'adresse au spectateur, menace directe en gros plan, révélation."
+  },
+  {
+   "nom": "bras_croises",
+   "image": "r2_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout, bras croisés sur la poitrine, tête droite.",
+   "usage": "Sûr de lui, impatient, dédaigneux ; attend."
+  },
+  {
+   "nom": "bras_croises_tete_basse",
+   "image": "r2_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras croisés, tête baissée.",
+   "usage": "Réflexion, calcul, regard noir par en dessous."
+  },
+  {
+   "nom": "main_tendue",
+   "image": "r2_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout, une main tendue devant lui paume ouverte, tête droite.",
+   "usage": "« Stop. », ordonne, explique, réclame (« Donnez-moi le serveur. »)."
+  },
+  {
+   "nom": "index_leve",
+   "image": "r1_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout, index levé vers le ciel, bras tendu au-dessus de la tête.",
+   "usage": "« Erreur. », « Une seule règle... », fait la leçon ; aussi « je suis le numéro un »."
+  },
+  {
+   "nom": "face",
+   "image": "r8_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, debout, bras le long du corps, yeux rouges face caméra.",
+   "usage": "Plan de face neutre, arrivée, révélation."
+  },
+  {
+   "nom": "face_tete_basse",
+   "image": "r8_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, debout, bras le long du corps, tête baissée : on voit le dessus du crâne, les yeux rouges par en dessous.",
+   "usage": "Regard noir face caméra, menace froide, « Insecte. »"
+  },
+  {
+   "nom": "face_tete_haute",
+   "image": "r8_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, debout, bras le long du corps, menton levé (visage gris et emblème bien visibles).",
+   "usage": "Arrogance face caméra, regarde de haut."
+  },
+  {
+   "nom": "face_mains_dans_le_dos",
+   "image": "r8_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, debout, bras passés derrière le dos.",
+   "usage": "Chef calme et sûr de lui, discours."
+  },
+  {
+   "nom": "face_bras_croises",
+   "image": "r8_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de face, debout, bras croisés.",
+   "usage": "Défi, attente, dédain (face caméra)."
+  },
+  {
+   "nom": "face_yeux_eteints",
+   "image": "r7_17",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Même pose que face_puissance (en l'air, membres écartés) mais yeux ÉTEINTS (bande noire, pas de rouge).",
+   "usage": "Metallix en veille / pas encore activé, ou éteint après sa défaite. Ne pas l'utiliser quand il parle ou se bat."
+  },
+  {
+   "nom": "dos",
+   "image": "r9_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de dos, debout (gros propulseur noir dans le dos).",
+   "usage": "Il tourne le dos aux héros / regarde le serveur qu'il attaque."
+  },
+  {
+   "nom": "trois_quarts_dos",
+   "image": "r9_14",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Trois quarts dos (tourné vers le fond à droite), debout, poings visibles.",
+   "usage": "Plan par-dessus l'épaule pendant un dialogue avec les héros."
+  },
+  {
+   "nom": "eteint_de_face",
+   "image": "r57_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "de face, tête baissée, yeux éteints (retouche)",
+   "usage": "désactivé"
+  },
+  {
+   "nom": "eteint_profil",
+   "image": "r57_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "3/4 profil, tête baissée, yeux éteints (retouche)",
+   "usage": "désactivé vu de côté"
+  },
+  {
+   "nom": "eteint_de_face_bras_ballants",
+   "image": "r57_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "de face, tête baissée, bras pendants, yeux éteints (copie retouchée de r8_9)",
+   "usage": "désactivé, variante"
+  }
+ ],
+ "effets": [],
+ "a_eviter": [
+  {
+   "image": "r4_16",
+   "raison": "Pose acrobatique ambiguë (plonge tête en avant, griffe levée) : peut passer pour une chute ou un perso à l'envers."
+  },
+  {
+   "image": "r4_17",
+   "raison": "Pose acrobatique ambiguë (corps tordu, jambe en l'air, bras pendant) : ressemble à une chute."
+  },
+  {
+   "image": "r32_5",
+   "raison": "Même pose acrobatique ambiguë que r4_16 (plonge en vrille, griffe levée)."
+  },
+  {
+   "image": "r9_21",
+   "raison": "Corps de face, tête tournée vers la GAUCHE, jambes écartées : pose de transition illisible et dans l'autre sens."
+  },
+  {
+   "image": "r9_22",
+   "raison": "Idem r9_21 (tête vers la gauche, corps tordu)."
+  },
+  {
+   "image": "r6_4",
+   "raison": "Ramassé en boule au sol, piquants et bras-canon mêlés : illisible."
+  },
+  {
+   "image": "r5_18",
+   "raison": "Saut groupé compact (genoux sous le menton) : ressemble à une boule."
+  },
+  {
+   "image": "r3_10",
+   "raison": "Image de passage course -> sprint, seule elle ressemble à une glissade."
+  },
+  {
+   "image": "r16_0",
+   "raison": "Boule vue par la tranche : seule, ne ressemble pas à Metallix (fuseau bleu)."
+  },
+  {
+   "image": "r20_0",
+   "raison": "Exemple : toutes les images des lignes 20 à 27 sont des corps SANS TÊTE (voir effets/corps_sans_tete)."
+  },
+  {
+   "image": "r32_0",
+   "raison": "Corps sans tête dans la lame d'énergie : utiliser r12_0 (avec tête)."
+  },
+  {
+   "image": "r34_0",
+   "raison": "Corps sans tête aux sabres : utiliser r13_0 (avec tête)."
+  },
+  {
+   "image": "r41_0",
+   "raison": "Corps endommagé SANS TÊTE : utiliser r17_0."
+  }
+ ],
+ "manque": [
+  "voyant lumineux (ajouté par la scène)",
+  "bouche qui parle",
+  "toutes les attaques de Metallix sont volontairement absentes du catalogue (robot désactivé)",
+  "le recoloriage poitrine->jaune n'est vérifié que sur les images debout de ce catalogue"
+ ],
+ "meilleure_pose_dialogue": "r8_0",
+ "notes": "Planche de Metallix (film 1) recolorée : bleu marine -> bleu roi, rouge de la poitrine/visage -> jaune (chaussures et yeux restent rouges) pour qu'Itsu ne soit pas confondu avec Metallix. Ids identiques à assets/sprites/metallix/boxes.json + 3 images ajoutées en bas de planche (ligne 57 : r57_0, r57_1, r57_2 = copies de r8_2, r2_11, r8_9 avec les yeux éteints)."
+}

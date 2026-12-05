@@ -1,0 +1,762 @@
+{
+ "perso": "Administrateur",
+ "key": "sans",
+ "planche": "pack/references/sprites_film2/Sans_admin_Undertale.png",
+ "dossier_sprites": "assets/sprites/sans",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 42,
+ "style": "Undertale (sprites de combat de fans), Sans en trois-quarts face, contour noir, échelle x1",
+ "animations": [
+  {
+   "nom": "idle",
+   "categorie": "idle",
+   "images": [
+    "r0_0",
+    "r0_5",
+    "r0_11",
+    "r0_15",
+    "r0_19",
+    "r0_23"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 4,
+   "description": "Trois-quarts face, mains dans les poches, grand sourire ; léger mouvement de respiration (r0_0 = r0_11).",
+   "usage": "attente décontractée, écoute.",
+   "interdit": "pas en gros plan pour une longue réplique (pose 'neutre')."
+  },
+  {
+   "nom": "parle_geste",
+   "categorie": "parole",
+   "images": [
+    "r2_217",
+    "r2_225",
+    "r2_237",
+    "r2_246",
+    "r2_257",
+    "r2_265"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Une main dans la poche, l'autre fait un petit geste du doigt vers la droite.",
+   "usage": "parle tranquillement en expliquant.",
+   "interdit": ""
+  },
+  {
+   "nom": "se_moque_haussement",
+   "categorie": "emotion",
+   "images": [
+    "r2_195",
+    "r2_209",
+    "r2_216",
+    "r2_228",
+    "r2_236",
+    "r2_249",
+    "r2_256",
+    "r2_270"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Haussement d'épaules répété, paumes en l'air, petits sautillements des jambes.",
+   "usage": "'bah…', se moque gentiment, rit.",
+   "interdit": ""
+  },
+  {
+   "nom": "se_gratte_la_tete",
+   "categorie": "emotion",
+   "images": [
+    "r2_15",
+    "r2_22",
+    "r2_29"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Yeux fermés, se gratte l'arrière du crâne.",
+   "usage": "gêné, 'hé hé'.",
+   "interdit": ""
+  },
+  {
+   "nom": "marche_sautillee",
+   "categorie": "deplacement",
+   "images": [
+    "r3_2",
+    "r3_16",
+    "r3_6",
+    "r3_21",
+    "r3_10"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Yeux fermés souriants, grandes enjambées sautillées vers la droite, une main en avant (r3_16/r3_21 = petits sauts ; r3_5=r3_19, r3_14=r3_2, r3_23=r3_10 en doublon). Ordre reconstruit.",
+   "usage": "avancer d'un pas nonchalant.",
+   "interdit": "pas une vraie marche mains dans les poches (manque)."
+  },
+  {
+   "nom": "esquive",
+   "categorie": "defense",
+   "images": [
+    "r1_1",
+    "r1_10",
+    "r1_29"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Penché en arrière, glisse sur le côté (vers la gauche) en gardant le regard à droite (esquive typique). Variantes r0_58, r0_62.",
+   "usage": "esquive un coup sans effort.",
+   "interdit": "pas une chute."
+  },
+  {
+   "nom": "esquive_accroupi",
+   "categorie": "defense",
+   "images": [
+    "r3_13",
+    "r3_15"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Se baisse et se penche de côté, mains dans les poches.",
+   "usage": "esquive basse.",
+   "interdit": ""
+  },
+  {
+   "nom": "fonce",
+   "categorie": "deplacement",
+   "images": [
+    "r2_173",
+    "r2_190"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Se jette en avant vers la droite, bras tendu, traînée bleue (r2_173) puis bras tendu (r2_190).",
+   "usage": "ruée rapide / coup de poing en se jetant.",
+   "interdit": ""
+  },
+  {
+   "nom": "oeil_s_allume",
+   "categorie": "special",
+   "images": [
+    "r3_45",
+    "r3_40",
+    "r3_41",
+    "r3_43"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Face, mains dans les poches (r3_45), l'œil gauche s'allume en bleu (r3_40), lève la main (r3_41), œil jaune main levée (r3_43).",
+   "usage": "Montre sa puissance : invocation (os, blasters, magie bleue).",
+   "interdit": "jouer une seule fois."
+  },
+  {
+   "nom": "bras_leves_pouvoir",
+   "categorie": "special",
+   "images": [
+    "r3_18",
+    "r3_20",
+    "r3_22",
+    "r3_26",
+    "r3_28",
+    "r3_30",
+    "r3_33"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Bras levés de chaque côté, œil qui clignote bleu (r3_28, r3_33) / jaune (r3_30).",
+   "usage": "charge son pouvoir, contrôle des attaques.",
+   "interdit": ""
+  },
+  {
+   "nom": "coups_de_poing",
+   "categorie": "attaque",
+   "images": [
+    "r3_27",
+    "r3_29",
+    "r3_32"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Coup de poing vers la droite, poing flou (r3_29) puis bras tendu (r3_32).",
+   "usage": "coup de poing rapide.",
+   "interdit": "un seul coup."
+  },
+  {
+   "nom": "lance_os",
+   "categorie": "attaque",
+   "images": [
+    "r2_80",
+    "r2_116",
+    "r2_146"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Se fend vers la droite avec traînée (r2_80) en projetant un long os horizontal (r2_116, r2_146 os le plus long).",
+   "usage": "coup d'os en estoc vers la droite — la pointe de l'os touche la cible.",
+   "interdit": ""
+  },
+  {
+   "nom": "frappe_os",
+   "categorie": "attaque",
+   "images": [
+    "r2_245",
+    "r2_261"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Tient un os en diagonale et le balance du haut-gauche (r2_245) vers le bas-gauche (r2_261) : le coup part vers la gauche.",
+   "usage": "frappe avec un os tenu à la main.",
+   "interdit": ""
+  },
+  {
+   "nom": "touche_entaille",
+   "categorie": "degat",
+   "images": [
+    "r0_26",
+    "r0_6",
+    "r0_20",
+    "r0_142"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Trace d'entaille blanche en travers du corps, posture qui fléchit.",
+   "usage": "reçoit un coup tranchant (rare : il esquive d'habitude).",
+   "interdit": ""
+  },
+  {
+   "nom": "trombone",
+   "categorie": "emotion",
+   "images": [
+    "r0_2",
+    "r0_8",
+    "r0_16",
+    "r0_21"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Joue du trombone (blague).",
+   "usage": "moment comique 'ba dum tss'.",
+   "interdit": ""
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre",
+   "image": "r0_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Mains dans les poches, grand sourire.",
+   "usage": "pose de dialogue par défaut."
+  },
+  {
+   "nom": "clin_oeil",
+   "image": "r1_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Clin d'œil, mains dans les poches.",
+   "usage": "blague, complicité."
+  },
+  {
+   "nom": "clin_oeil_haussement",
+   "image": "r1_45",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Clin d'œil + haussement d'épaules.",
+   "usage": "'tranquille'."
+  },
+  {
+   "nom": "haussement_epaules",
+   "image": "r1_41",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras écartés, paumes en l'air.",
+   "usage": "'bah', indifférence."
+  },
+  {
+   "nom": "mains_poches_profil",
+   "image": "r0_29",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De profil (vers la droite), mains dans les poches.",
+   "usage": "plan de profil."
+  },
+  {
+   "nom": "main_levee_salut",
+   "image": "r1_12",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Lève une main pour saluer.",
+   "usage": "'yo'."
+  },
+  {
+   "nom": "geste_explique",
+   "image": "r2_55",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Main ouverte, geste d'explication.",
+   "usage": "explique."
+  },
+  {
+   "nom": "pointe",
+   "image": "r1_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras tendu qui pointe vers la droite.",
+   "usage": "désigne."
+  },
+  {
+   "nom": "pointe_oeil_bleu",
+   "image": "r2_71",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Pointe vers la droite, œil cyan allumé.",
+   "usage": "menace calme."
+  },
+  {
+   "nom": "oeil_bleu",
+   "image": "r1_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Mains dans les poches, œil gauche bleu.",
+   "usage": "montre qu'il est sérieux."
+  },
+  {
+   "nom": "oeil_bleu_main_levee",
+   "image": "r1_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Œil bleu, main levée.",
+   "usage": "invoque."
+  },
+  {
+   "nom": "capuche_sombre",
+   "image": "r1_11",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Orbites noires sans pupilles, ombre sur le visage.",
+   "usage": "menace froide, 'tu vas passer un sale moment'."
+  },
+  {
+   "nom": "capuche_oeil_bleu",
+   "image": "r1_15",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Orbites noires, un œil bleu.",
+   "usage": "puissance."
+  },
+  {
+   "nom": "yeux_vides",
+   "image": "r0_41",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Orbites vides, sourire figé.",
+   "usage": "sérieux, silence glaçant."
+  },
+  {
+   "nom": "magie_bleue",
+   "image": "r2_145",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras tendu, énergie bleue dans la main.",
+   "usage": "télékinésie bleue sur quelqu'un."
+  },
+  {
+   "nom": "invoque_os",
+   "image": "r3_58",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Œil jaune, mur d'os derrière lui.",
+   "usage": "invocation d'os."
+  },
+  {
+   "nom": "fonce",
+   "image": "r0_137",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Élan vers la droite avec traînée de vitesse.",
+   "usage": "déplacement éclair."
+  },
+  {
+   "nom": "esquive",
+   "image": "r1_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Penché de côté.",
+   "usage": "esquive."
+  },
+  {
+   "nom": "a_terre",
+   "image": "r3_42",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Allongé à plat ventre, tête à droite.",
+   "usage": "à terre / fait la sieste par terre."
+  },
+  {
+   "nom": "allonge_dos",
+   "image": "r3_36",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Allongé sur le dos, tête à gauche.",
+   "usage": "couché / dort."
+  },
+  {
+   "nom": "oeil_jaune_gros_plan",
+   "image": "r0_24",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Style différent (plus grand, sweat), œil jaune flamboyant.",
+   "usage": "plan choc unique."
+  }
+ ],
+ "effets": [
+  {
+   "nom": "gaster_blaster_profil",
+   "images": [
+    "r0_147",
+    "r0_148",
+    "r1_58",
+    "r2_363",
+    "r2_364"
+   ],
+   "description": "Crâne de dragon gris de profil, museau à GAUCHE : mâchoire fermée œil jaune -> s'ouvre -> grande ouverte œil noir (tir)."
+  },
+  {
+   "nom": "gaster_blaster_profil_2",
+   "images": [
+    "r2_361",
+    "r2_365",
+    "r2_362",
+    "r2_359"
+   ],
+   "description": "Même blaster, variantes (fermé / ouvert), museau à gauche."
+  },
+  {
+   "nom": "gaster_blaster_face",
+   "images": [
+    "r2_366",
+    "r2_349",
+    "r2_367",
+    "r3_59",
+    "r3_62"
+   ],
+   "description": "Blaster vu de face, yeux qui changent (blanc, jaune, bleu)."
+  },
+  {
+   "nom": "gaster_blaster_grand",
+   "images": [
+    "r3_35",
+    "r3_38",
+    "r3_46"
+   ],
+   "description": "Grand blaster blanc de profil, mâchoire ouverte, museau à DROITE ; œil bleu / jaune / noir."
+  },
+  {
+   "nom": "gaster_blaster_incline",
+   "images": [
+    "r2_308",
+    "r3_0",
+    "r3_51"
+   ],
+   "description": "Blaster blanc incliné vers le bas-gauche, gueule ouverte."
+  },
+  {
+   "nom": "gaster_blaster_petit",
+   "images": [
+    "r3_7",
+    "r3_17",
+    "r3_24",
+    "r2_7",
+    "r2_309",
+    "r3_31"
+   ],
+   "description": "Petits blasters gris (yeux bleu/jaune/noir)."
+  },
+  {
+   "nom": "blasters_blancs",
+   "images": [
+    "r2_4",
+    "r2_165",
+    "r2_218",
+    "r2_244",
+    "r2_294"
+   ],
+   "description": "Têtes de blaster blanches, yeux noirs."
+  },
+  {
+   "nom": "tete_gaster_face",
+   "images": [
+    "r2_111"
+   ],
+   "description": "Crâne blanc de face (gros plan menace)."
+  },
+  {
+   "nom": "grand_os",
+   "images": [
+    "r2_2"
+   ],
+   "description": "Os géant vertical (236 px)."
+  },
+  {
+   "nom": "os_simple",
+   "images": [
+    "r1_21",
+    "r0_13",
+    "r2_25",
+    "r2_38",
+    "r2_357",
+    "r2_151"
+   ],
+   "description": "Os isolés (diagonaux / verticaux) à lancer."
+  },
+  {
+   "nom": "os_horizontaux",
+   "images": [
+    "r2_58",
+    "r2_59",
+    "r2_60",
+    "r2_61",
+    "r2_62",
+    "r2_63",
+    "r2_64"
+   ],
+   "description": "Os horizontaux (dégradé de gris)."
+  },
+  {
+   "nom": "os_bleu",
+   "images": [
+    "r2_183"
+   ],
+   "description": "Os bleu cyan horizontal (attaque bleue : ne bouge pas = pas de dégât)."
+  },
+  {
+   "nom": "os_cyan_verticaux",
+   "images": [
+    "r0_66",
+    "r0_67",
+    "r0_69",
+    "r0_70",
+    "r0_72"
+   ],
+   "description": "Os cyan verticaux (rangée en haut de la planche)."
+  },
+  {
+   "nom": "murs_d_os",
+   "images": [
+    "r2_112",
+    "r2_125",
+    "r2_166",
+    "r2_177",
+    "r2_191",
+    "r2_207"
+   ],
+   "description": "Rangées d'os en perspective qui sortent du sol."
+  },
+  {
+   "nom": "os_du_sol",
+   "images": [
+    "r2_49",
+    "r2_56",
+    "r2_65",
+    "r2_68"
+   ],
+   "description": "Os verticaux de hauteur 70/84 px (mur d'os à aligner)."
+  },
+  {
+   "nom": "trace_teleport",
+   "images": [
+    "r2_90",
+    "r2_107"
+   ],
+   "description": "Silhouettes de fumée grise (disparition / téléportation)."
+  },
+  {
+   "nom": "alerte",
+   "images": [
+    "r0_56",
+    "r0_68"
+   ],
+   "description": "Cadre rouge avec '!' rouge / jaune."
+  },
+  {
+   "nom": "ketchup",
+   "images": [
+    "r0_146"
+   ],
+   "description": "Bouteille de ketchup."
+  }
+ ],
+ "a_eviter": [
+  {
+   "image": "r0_64",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_65",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_71",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_77",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_82",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_86",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_93",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_100",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_107",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_113",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_120",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_126",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_130",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_134",
+   "raison": "corps sans tête (pièce de montage)"
+  },
+  {
+   "image": "r0_125",
+   "raison": "crâne seul"
+  },
+  {
+   "image": "r0_36",
+   "raison": "décor (poste de garde)"
+  },
+  {
+   "image": "r0_45",
+   "raison": "décor (poste de garde)"
+  },
+  {
+   "image": "r2_311",
+   "raison": "lettre 'MISS'"
+  },
+  {
+   "image": "r2_318",
+   "raison": "lettre 'MISS'"
+  },
+  {
+   "image": "r2_325",
+   "raison": "lettre 'MISS'"
+  },
+  {
+   "image": "r2_319",
+   "raison": "tête en bas (salto)"
+  },
+  {
+   "image": "r2_350",
+   "raison": "tête en bas"
+  },
+  {
+   "image": "r3_47",
+   "raison": "tête en bas (salto)"
+  },
+  {
+   "image": "r3_34",
+   "raison": "culbute, à l'envers"
+  },
+  {
+   "image": "r0_51",
+   "raison": "autre style graphique"
+  },
+  {
+   "image": "r0_54",
+   "raison": "autre style graphique"
+  },
+  {
+   "image": "r3_60",
+   "raison": "pieds rouges glitchés (ambigu)"
+  },
+  {
+   "image": "r3_61",
+   "raison": "pieds rouges glitchés (ambigu)"
+  },
+  {
+   "image": "r0_151",
+   "raison": "glitché / poussière (mort ?)"
+  },
+  {
+   "image": "r0_150",
+   "raison": "tête qui sort de la veste, ambigu"
+  }
+ ],
+ "manque": [
+  "vraie marche mains dans les poches",
+  "téléportation (pas d'animation : utiliser trace_teleport + coupe)",
+  "assis",
+  "dort avec 'zzz' (utiliser allonge_dos / a_terre)",
+  "animation de bouche",
+  "se relève"
+ ],
+ "meilleure_pose_dialogue": "r0_0",
+ "notes": "Découpe refaite (slice_sheet --gap 0 --min-area 20 : 653 images) : l'ancienne fusionnait plusieurs sprites. Les 'lignes' de boxes.json ne suivent pas la planche (seulement 4 groupes) : l'ordre des ids ne veut rien dire, les animations ont été reconstruites image par image. La plupart des poses sont trois-quarts face (regarde D = tourné vers la droite) ; un miroir reste correct."
+}

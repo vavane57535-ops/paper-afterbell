@@ -1,0 +1,818 @@
+{
+ "perso": "Alfa",
+ "key": "alfa",
+ "planche": "pack/references/sprites/Luna_Blaze.png (planche de Luna recolorée)",
+ "dossier_sprites": "assets/sprites/alfa",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 46,
+ "style": "Planche custom « Blaze the Cat » (Gabriel Frag), style Sonic Advance / Rush (GBA), pixels 1:1, contours sombres ; fourrure violette, manteau violet, collants blancs (gris 224) — RECOLORÉ : fourrure bleu ciel (au lieu de lilas), chaussures et liserés rose pâle (au lieu de magenta) ; gemme du front rouge, collier or inchangés",
+ "animations": [
+  {
+   "nom": "idle",
+   "categorie": "idle",
+   "images": [
+    "r13_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Debout de profil vers la droite, bras croisés, regard calme. Image fixe (identique à r13_9 et r14_2).",
+   "usage": "Perso immobile au sol, en plan large ou moyen ; base de toutes les scènes calmes.",
+   "interdit": "Ne pas l'animer en boucle avec d'autres images (perso immobile = image fixe)."
+  },
+  {
+   "nom": "cligne_des_yeux",
+   "categorie": "idle",
+   "images": [
+    "r13_0",
+    "r13_10",
+    "r13_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Bras croisés de profil : yeux ouverts (r13_0), yeux fermés (r13_10), yeux ouverts. ATTENTION : r13_10 vient de l'animation d'attente et ses bras croisés ne sont pas dessinés comme ceux de r13_0 (environ 95 pixels changent sur les lignes 25 à 35 de l'image, en plus des yeux) : joué tel quel, les bras sautent pendant le clignement. Clignement propre = copier seulement le haut de r13_10 (lignes 0 à 24 de l'image, la tête) sur r13_0 ; les deux images ont la même taille (26 x 46) et la même position, la tête ne diffère que par les yeux.",
+   "usage": "À glisser de temps en temps (toutes les 3-5 s) pendant un plan fixe pour qu'elle ait l'air vivante.",
+   "interdit": "Ne pas répéter en continu (effet GIF) ; ne pas jouer en plan rapproché sans le collage de la tête seule (sinon les bras bougent)."
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r28_9",
+    "r28_10",
+    "r28_11",
+    "r28_12",
+    "r28_13",
+    "r28_14",
+    "r28_15",
+    "r28_16"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Marche de profil vers la droite, 8 images, petits pas, bras le long du corps.",
+   "usage": "Se déplacer calmement, entrer dans le champ, marcher en discutant.",
+   "interdit": "Ne pas jouer en sens inverse ni en reculant (elle marche vers l'avant, vers la droite de la planche)."
+  },
+  {
+   "nom": "court",
+   "categorie": "deplacement",
+   "images": [
+    "r13_1",
+    "r13_2",
+    "r13_3",
+    "r13_4",
+    "r13_5",
+    "r13_6",
+    "r13_7",
+    "r13_8"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Course de profil vers la droite, 8 images = 2 foulées (0-3 et 4-7, mêmes largeurs d'images). La tête est de profil sur 0-4 et tournée de 3/4 vers la caméra sur 5-7 : c'est dessiné ainsi, la boucle est régulière, mais la tête tourne une fois par cycle (environ 1,5 fois par seconde à 12 i/s).",
+   "usage": "Courir à vitesse normale (avant le sprint), de préférence en plan large où la tête qui tourne ne se remarque pas.",
+   "interdit": "Ne pas utiliser pour la marche lente ; ne pas jouer à l'envers."
+  },
+  {
+   "nom": "tourne_sur_elle_meme",
+   "categorie": "transition",
+   "images": [
+    "r14_0",
+    "r14_1",
+    "r14_2",
+    "r14_3",
+    "r14_4",
+    "r14_5",
+    "r14_6",
+    "r14_7",
+    "r14_8",
+    "r14_9",
+    "r14_10",
+    "r14_11"
+   ],
+   "regarde": "F",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Tour complet debout en 12 vues : 0 face, 1 3/4 droite, 2 profil droit (bras croisés, = idle), 3 profil droit, 4-5 3/4 dos, 6 dos, 7-8 3/4 dos gauche, 9 profil gauche, 10-11 3/4 gauche, puis retour face.",
+   "usage": "Se retourner : face->profil droit = 0,1,2 ; profil droit->dos = 3,4,5,6 ; dos->profil gauche = 6,7,8,9 ; profil gauche->face = 9,10,11,0. Jouer seulement le morceau utile, une fois.",
+   "interdit": "Ne pas boucler pour faire 'tourner' le perso sans raison ; ce n'est pas une attaque tournoyante."
+  },
+  {
+   "nom": "regarde_en_haut",
+   "categorie": "transition",
+   "images": [
+    "r15_0",
+    "r15_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Bras croisés, elle lève la tête vers le haut-droite (0) puis lève les yeux, yeux ouverts tournés vers le ciel (1). Les images suivantes de la planche (r15_2, r15_3) FERMENT les yeux : voir 'leve_le_nez_hmph'.",
+   "usage": "Regarder quelque chose qui arrive du ciel, un bâtiment, un personnage en hauteur ; garder r15_1 ensuite.",
+   "interdit": "Ne pas utiliser comme coup reçu au menton ; ne pas prolonger avec r15_2/r15_3 (elle fermerait les yeux)."
+  },
+  {
+   "nom": "leve_le_nez_hmph",
+   "categorie": "emotion",
+   "images": [
+    "r15_0",
+    "r15_1",
+    "r15_2",
+    "r15_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Bras croisés de profil, elle lève la tête (0-1) puis ferme les yeux : paupières qui tombent (2), yeux fermés, nez en l'air (3). Pose classique de Blaze fière et vexée.",
+   "usage": "Dédain, fierté, vexée, « hmph ! », snober quelqu'un, refuser d'écouter ; garder r15_3 ensuite (pose 'nez_en_l_air_hmph').",
+   "interdit": "Ne pas utiliser pour regarder le ciel ou une menace en hauteur (elle finit les yeux fermés)."
+  },
+  {
+   "nom": "rire",
+   "categorie": "emotion",
+   "images": [
+    "r20_17",
+    "r20_18",
+    "r20_19",
+    "r20_20"
+   ],
+   "regarde": "F",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "De face, tête renversée en arrière, mains ouvertes : bouche fermée (0), entrouverte (1), grande ouverte (2-3). On ne voit pas les yeux.",
+   "usage": "Rire aux éclats (moquerie, joie) ; alterner 2-3 pour un fou rire.",
+   "interdit": "Peut se lire comme un cri vers le ciel : ne pas l'utiliser pour de la peur."
+  },
+  {
+   "nom": "parle_tete_profil",
+   "categorie": "parole",
+   "images": [
+    "r0_0",
+    "r11_0"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "TÊTE SEULE de profil droit : bouche fermée / bouche entrouverte (seuls 4 pixels changent).",
+   "usage": "Très gros plan de dialogue (le cadre coupe au cou) : alterner sur les syllabes.",
+   "interdit": "Ne jamais montrer le bas de la tête (pas de cou ni de corps) : uniquement en très gros plan."
+  },
+  {
+   "nom": "parle_tete_face",
+   "categorie": "parole",
+   "images": [
+    "r0_5",
+    "r11_5"
+   ],
+   "regarde": "F",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "TÊTE SEULE de face : bouche fermée / entrouverte (2 pixels changent).",
+   "usage": "Très gros plan de face en dialogue.",
+   "interdit": "Uniquement en très gros plan coupé au cou."
+  },
+  {
+   "nom": "parle_bras_croises_fachee",
+   "categorie": "parole",
+   "images": [
+    "r19_18",
+    "r19_19"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "De 3/4 droite, bras croisés, regard noir ; seule la bouche change (3 pixels : fermée / trait de bouche).",
+   "usage": "Réplique sèche ou menaçante en plan moyen.",
+   "interdit": "Changement très discret : ne pas compter dessus en plan large."
+  },
+  {
+   "nom": "s_endort_assise",
+   "categorie": "emotion",
+   "images": [
+    "r21_0",
+    "r21_1",
+    "r21_2",
+    "r21_3",
+    "r21_4",
+    "r21_5",
+    "r21_6",
+    "r21_7",
+    "r21_8",
+    "r21_9",
+    "r21_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Assise par terre jambes tendues vers la droite : éveillée (0-1), ferme les yeux (2-3), pique du nez (4-5), tête tombée vers l'avant, endormie (6-7), entrouvre les yeux (8), les paupières retombent (9) et elle se rendort (10). Elle FINIT ENDORMIE.",
+   "usage": "Somnoler pendant une longue attente, gag d'ennui. Pour un réveil, s'arrêter sur l'image 8 (r21_8, yeux ouverts) puis passer à 'assise_regard_devant'.",
+   "interdit": "Ne pas utiliser comme KO ; ne pas finir sur r21_10 si elle doit être réveillée (elle a les yeux fermés)."
+  },
+  {
+   "nom": "s_accroupit",
+   "categorie": "transition",
+   "images": [
+    "r22_1",
+    "r22_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Accroupie vers la droite, tête haute, yeux ouverts.",
+   "usage": "Se baisser pour esquiver, regarder sous quelque chose, se cacher derrière un obstacle bas.",
+   "interdit": "Ne pas utiliser comme chute ni comme KO."
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre_bras_croises",
+   "image": "r13_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, bras croisés, regard calme.",
+   "usage": "dialogue neutre, calme, sûre d'elle (pose de base)"
+  },
+  {
+   "nom": "yeux_fermes_bras_croises",
+   "image": "r13_10",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, bras croisés, yeux fermés.",
+   "usage": "calme, réfléchit, 'hmph' discret, clignement"
+  },
+  {
+   "nom": "parle_bras_croises",
+   "image": "r15_15",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, bras croisés, bouche entrouverte. Les bras ne sont pas dessinés comme sur r13_0 (environ 100 pixels changent sous le menton) : ne pas l'alterner avec r13_0 pour faire parler.",
+   "usage": "parle calmement, explique"
+  },
+  {
+   "nom": "explique_main_tendue",
+   "image": "r15_16",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, main tendue paume vers le haut, bouche ouverte.",
+   "usage": "explique, propose, 'voilà ce qu'on va faire'"
+  },
+  {
+   "nom": "reflexion_main_menton",
+   "image": "r15_17",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, main au menton, yeux plissés.",
+   "usage": "réflexion, doute, analyse"
+  },
+  {
+   "nom": "regarde_en_haut_fixe",
+   "image": "r15_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, bras croisés, tête levée, yeux ouverts tournés vers le haut.",
+   "usage": "regarde le ciel, une menace en hauteur, espoir"
+  },
+  {
+   "nom": "surprise_de_face",
+   "image": "r18_5",
+   "regarde": "F",
+   "ancre": "pieds",
+   "description": "De face, yeux grands ouverts, petite bouche ouverte, bras écartés.",
+   "usage": "surprise, stupeur"
+  },
+  {
+   "nom": "mains_devant_visage",
+   "image": "r18_10",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, mains devant la bouche/le visage, yeux fermés.",
+   "usage": "se protège, honte, tousse, choquée"
+  },
+  {
+   "nom": "facepalm",
+   "image": "r19_11",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "3/4 droite, main sur le visage, yeux cachés.",
+   "usage": "désespérée par la bêtise des autres, 'pas possible…'"
+  },
+  {
+   "nom": "pointe_du_doigt",
+   "image": "r20_13",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, bras tendu, index pointé vers la droite, yeux plissés.",
+   "usage": "accuse, désigne, 'toi !'"
+  },
+  {
+   "nom": "idee_index_leve",
+   "image": "r20_14",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, regarde en haut, index levé, bouche ouverte.",
+   "usage": "idée !, 'regardez là-haut !'"
+  },
+  {
+   "nom": "haussement_d_epaules",
+   "image": "r20_15",
+   "regarde": "F",
+   "ancre": "pieds",
+   "description": "De face, yeux fermés, mains ouvertes paumes en l'air.",
+   "usage": "'bof', moqueuse, 'je n'y peux rien'"
+  },
+  {
+   "nom": "rire_tete_renversee",
+   "image": "r20_19",
+   "regarde": "F",
+   "ancre": "pieds",
+   "description": "De face, tête renversée, grande bouche ouverte, mains ouvertes.",
+   "usage": "grand rire, moquerie"
+  },
+  {
+   "nom": "de_dos",
+   "image": "r14_6",
+   "regarde": "dos",
+   "ancre": "pieds",
+   "description": "Vue de dos, debout.",
+   "usage": "tourne le dos (vexée, part), regarde l'horizon, plan par-dessus l'épaule"
+  },
+  {
+   "nom": "de_dos_bras_leves",
+   "image": "r20_21",
+   "regarde": "dos",
+   "ancre": "pieds",
+   "description": "Vue de dos, bras levés et écartés.",
+   "usage": "victoire vue de dos, salue une foule, appelle au loin"
+  },
+  {
+   "nom": "profil_gauche",
+   "image": "r14_9",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Profil gauche dessiné (non retourné), debout.",
+   "usage": "quand elle doit regarder à gauche sans miroir"
+  },
+  {
+   "nom": "de_face_bras_croises_tour",
+   "image": "r14_0",
+   "regarde": "F",
+   "ancre": "pieds",
+   "description": "De face, bras croisés (image du tour sur elle-même).",
+   "usage": "face caméra, écoute"
+  },
+  {
+   "nom": "assise_jambes_tendues",
+   "image": "r21_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Assise par terre, jambes tendues vers la droite, regard devant.",
+   "usage": "repos, discussion calme assise"
+  },
+  {
+   "nom": "assise_regarde_en_l_air",
+   "image": "r21_14",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Assise jambes tendues, tête levée vers le haut.",
+   "usage": "rêvasse, regarde le ciel"
+  },
+  {
+   "nom": "assise_regard_devant",
+   "image": "r21_16",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Assise jambes tendues vers la droite, regarde devant elle.",
+   "usage": "repos, écoute assise"
+  },
+  {
+   "nom": "assise_yeux_fermes",
+   "image": "r21_17",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Assise jambes tendues, yeux fermés.",
+   "usage": "se repose, médite, épuisée"
+  },
+  {
+   "nom": "bras_croises_tete_baissee",
+   "image": "r19_17",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, bras croisés, tête un peu baissée, regard bas.",
+   "usage": "pensive, peinée, se remet en question"
+  },
+  {
+   "nom": "tete_baissee_yeux_fermes",
+   "image": "r29_14",
+   "regarde": "F",
+   "ancre": "pieds",
+   "description": "De face, tête baissée (on voit le dessus de la tête), bras croisés, yeux fermés.",
+   "usage": "triste, souvenir douloureux"
+  },
+  {
+   "nom": "main_levee",
+   "image": "r26_17",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit en appui, main ouverte levée, yeux ouverts.",
+   "usage": "salue de la main (bonjour / au revoir), à défaut d'animation de salut"
+  },
+  {
+   "nom": "genee_rougit",
+   "image": "r29_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, main devant la bouche, joues roses, yeux grands ouverts.",
+   "usage": "gênée, timide, prise en faute"
+  },
+  {
+   "nom": "main_a_la_bouche",
+   "image": "r29_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, main devant la bouche, sans rougir.",
+   "usage": "hésite, réfléchit, retient un rire"
+  },
+  {
+   "nom": "reveuse_en_l_air_mains_jointes",
+   "image": "r29_11",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "3/4 droite, tête de PROFIL levée vers le haut, yeux fermés, mains jointes sur la poitrine. EN L'AIR : jambes pendantes, pointes des pieds vers le bas, queue qui pend (mêmes jambes que 'chute_bras_ecartes').",
+   "usage": "en l'air uniquement : flotte de bonheur (gag), s'envole rêveuse, soulagée pendant une chute ; posée au sol elle serait sur la pointe des pieds"
+  },
+  {
+   "nom": "soupir_en_l_air",
+   "image": "r29_12",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "3/4 droite, tête de PROFIL levée, yeux fermés, bras le long du corps mains ouvertes. EN L'AIR : jambes pendantes, pointes des pieds vers le bas (comme 'chute_bras_ecartes').",
+   "usage": "en l'air uniquement : se laisse tomber/flotter, soupir de soulagement ; pas une pose debout au sol"
+  },
+  {
+   "nom": "presente_main_basse_face",
+   "image": "r29_16",
+   "regarde": "F",
+   "ancre": "pieds",
+   "description": "De face, une main ouverte tendue sur le côté à hauteur de la taille, l'autre bras le long du corps (début du geste de r29_17). La main n'est PAS levée.",
+   "usage": "explique, présente, « voilà » (enchaîner avec 'explique_main_ouverte_face')"
+  },
+  {
+   "nom": "explique_main_ouverte_face",
+   "image": "r29_17",
+   "regarde": "F",
+   "ancre": "pieds",
+   "description": "De face, main ouverte tendue sur le côté.",
+   "usage": "explique, présente, 'voilà'"
+  },
+  {
+   "nom": "calin",
+   "image": "r29_18",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Profil droit, yeux fermés, penchée en avant, bras tendus devant elle, une jambe levée derrière. C'est la pose de r29_19 où elle enlace Sonic : la jambe levée en fait une étreinte très affectueuse, presque romantique.",
+   "usage": "câlin très affectueux, retrouvailles émues (placer l'autre perso contre ses bras) ; pour un simple réconfort entre amis, préférer une pose plus neutre"
+  },
+  {
+   "nom": "allongee_fait_coucou",
+   "image": "r22_20",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Allongée par terre, tête et buste relevés à gauche de l'image, jambes tendues à plat vers la droite, visage tourné vers la caméra, fait coucou de la main levée.",
+   "usage": "détendue, taquine, « salut ! », ou tombée par terre qui fait signe que tout va bien"
+  },
+  {
+   "nom": "regarde_le_ciel_bras_ecartes",
+   "image": "r22_19",
+   "regarde": "F",
+   "ancre": "pieds",
+   "description": "De face, tête renversée en arrière, bras écartés.",
+   "usage": "regarde le ciel, ébahie, 'qu'est-ce que c'est que ça ?'"
+  },
+  {
+   "nom": "bras_croises_face_neutre",
+   "image": "r23_13",
+   "regarde": "F",
+   "ancre": "pieds",
+   "description": "De face, bras croisés, regard sérieux.",
+   "usage": "écoute, attend, sérieuse (plan de face)"
+  },
+  {
+   "nom": "tete_profil_neutre",
+   "image": "r0_0",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). Profil droit, regard neutre.",
+   "usage": "très gros plan : neutre, écoute"
+  },
+  {
+   "nom": "tete_profil_heureuse",
+   "image": "r1_3",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). Profil, œil fermé en arc ^.",
+   "usage": "très gros plan : joie, sourire"
+  },
+  {
+   "nom": "tete_profil_apaisee",
+   "image": "r1_4",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). Profil, œil fermé doux.",
+   "usage": "très gros plan : apaisée, tendresse"
+  },
+  {
+   "nom": "tete_profil_triste",
+   "image": "r8_0",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). Profil, sourcil relevé, regard triste.",
+   "usage": "très gros plan : tristesse, inquiétude"
+  },
+  {
+   "nom": "tete_profil_pleure",
+   "image": "r4_4",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). Profil, yeux fermés, torrents de larmes.",
+   "usage": "très gros plan : pleure (seule image de larmes)"
+  },
+  {
+   "nom": "tete_profil_sourire_timide",
+   "image": "r9_2",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). Profil, œil fermé souriant, joues roses.",
+   "usage": "très gros plan : sourire timide"
+  },
+  {
+   "nom": "tete_profil_parle",
+   "image": "r11_0",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). Profil, bouche entrouverte.",
+   "usage": "très gros plan : parle"
+  },
+  {
+   "nom": "tete_profil_genee",
+   "image": "r9_1",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). Profil, grand œil, joues roses.",
+   "usage": "très gros plan : gênée, surprise flattée"
+  },
+  {
+   "nom": "tete_profil_emerveillee",
+   "image": "r9_3",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). Profil, œil brillant, joues roses.",
+   "usage": "très gros plan : émerveillée"
+  },
+  {
+   "nom": "tete_face_neutre",
+   "image": "r0_5",
+   "regarde": "F",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). De face, regard neutre.",
+   "usage": "très gros plan : neutre"
+  },
+  {
+   "nom": "tete_face_heureuse",
+   "image": "r1_8",
+   "regarde": "F",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). De face, yeux fermés en ^^.",
+   "usage": "très gros plan : joie"
+  },
+  {
+   "nom": "tete_face_triste",
+   "image": "r8_5",
+   "regarde": "F",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). De face, sourcils relevés, regard triste.",
+   "usage": "très gros plan : tristesse"
+  },
+  {
+   "nom": "tete_face_pleure",
+   "image": "r4_9",
+   "regarde": "F",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). De face, yeux fermés, larmes.",
+   "usage": "très gros plan : pleure"
+  },
+  {
+   "nom": "tete_face_sourire_timide",
+   "image": "r9_7",
+   "regarde": "F",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). De face, yeux fermés souriants, joues roses.",
+   "usage": "très gros plan : sourire timide"
+  },
+  {
+   "nom": "tete_face_parle",
+   "image": "r11_5",
+   "regarde": "F",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). De face, bouche entrouverte.",
+   "usage": "très gros plan : parle"
+  },
+  {
+   "nom": "tete_face_inquiete",
+   "image": "r8_6",
+   "regarde": "F",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). De face, regard levé inquiet.",
+   "usage": "très gros plan : inquiétude"
+  },
+  {
+   "nom": "tete_face_serieuse",
+   "image": "r10_7",
+   "regarde": "F",
+   "ancre": "centre",
+   "description": "TÊTE SEULE (très gros plan uniquement, cadre coupé au cou). De face, sourcils froncés, bouche fermée.",
+   "usage": "très gros plan : sérieuse, déterminée"
+  }
+ ],
+ "effets": [],
+ "a_eviter": [
+  {
+   "image": "r29_19",
+   "raison": "Luna enlacée avec Sonic (autre personnage collé dans la même image) : inutilisable telle quelle."
+  },
+  {
+   "image": "r28_6",
+   "raison": "Palette ternie/brunâtre : seulement juste après la silhouette carbonisée (explosion_de_rage)."
+  },
+  {
+   "image": "r23_11",
+   "raison": "Palette ternie (fin du dash enflammé) : seulement dans 'dash_enflamme'."
+  },
+  {
+   "image": "r28_5",
+   "raison": "Silhouette carbonisée rouge sombre : seulement dans 'explosion_de_rage' (pas une ombre ni un ennemi)."
+  },
+  {
+   "image": "r23_10",
+   "raison": "Silhouette rouge sombre du dash qui refroidit : seulement dans 'dash_enflamme'."
+  },
+  {
+   "image": "r18_11",
+   "raison": "Silhouette blanche (flash) : seulement en première image de 'transformation_burning'."
+  },
+  {
+   "image": "r10_3",
+   "raison": "Tête de profil sans yeux (base pour composer un visage), pas une expression."
+  },
+  {
+   "image": "r10_4",
+   "raison": "Tête de profil sans yeux (base pour composer un visage), pas une expression."
+  },
+  {
+   "image": "r11_4",
+   "raison": "Tête de profil sans yeux (base pour composer un visage), pas une expression."
+  },
+  {
+   "image": "r12_0",
+   "raison": "Tête de profil sans yeux (base pour composer un visage), pas une expression."
+  },
+  {
+   "image": "r12_4",
+   "raison": "Tête de profil sans yeux (base pour composer un visage), pas une expression."
+  },
+  {
+   "image": "r10_8",
+   "raison": "Tête de face sans yeux (base pour composer un visage), pas une expression."
+  },
+  {
+   "image": "r10_9",
+   "raison": "Tête de face sans yeux (base pour composer un visage), pas une expression."
+  },
+  {
+   "image": "r11_9",
+   "raison": "Tête de face sans yeux (base pour composer un visage), pas une expression."
+  },
+  {
+   "image": "r12_5",
+   "raison": "Tête de face sans yeux (base pour composer un visage), pas une expression."
+  },
+  {
+   "image": "r12_9",
+   "raison": "Tête de face sans yeux (base pour composer un visage), pas une expression."
+  },
+  {
+   "image": "r12_1",
+   "raison": "Tête avec plaque de museau sans yeux (pièce pour composer), pas une expression."
+  },
+  {
+   "image": "r12_2",
+   "raison": "Tête avec plaque de museau sans yeux (pièce pour composer), pas une expression."
+  },
+  {
+   "image": "r12_3",
+   "raison": "Tête avec plaque de museau sans yeux (pièce pour composer), pas une expression."
+  },
+  {
+   "image": "r12_6",
+   "raison": "Tête avec plaque de museau sans yeux (pièce pour composer), pas une expression."
+  },
+  {
+   "image": "r12_7",
+   "raison": "Tête avec plaque de museau sans yeux (pièce pour composer), pas une expression."
+  },
+  {
+   "image": "r12_8",
+   "raison": "Tête avec plaque de museau sans yeux (pièce pour composer), pas une expression."
+  },
+  {
+   "image": "r16_4",
+   "raison": "Série r16_4..r16_9 : corps à l'horizontale, bras tendus au-dessus de la tête, qui tourne sur lui-même (la pose 'suspendue' couchée à 90°). Usage incertain (tirée par une poignée ?) : jamais comme vol, attaque ou personne allongée."
+  },
+  {
+   "image": "r16_5",
+   "raison": "Série r16_4..r16_9 : corps à l'horizontale, bras tendus au-dessus de la tête, qui tourne sur lui-même (la pose 'suspendue' couchée à 90°). Usage incertain (tirée par une poignée ?) : jamais comme vol, attaque ou personne allongée."
+  },
+  {
+   "image": "r16_6",
+   "raison": "Série r16_4..r16_9 : corps à l'horizontale, bras tendus au-dessus de la tête, qui tourne sur lui-même (la pose 'suspendue' couchée à 90°). Usage incertain (tirée par une poignée ?) : jamais comme vol, attaque ou personne allongée."
+  },
+  {
+   "image": "r16_7",
+   "raison": "Série r16_4..r16_9 : corps à l'horizontale, bras tendus au-dessus de la tête, qui tourne sur lui-même (la pose 'suspendue' couchée à 90°). Usage incertain (tirée par une poignée ?) : jamais comme vol, attaque ou personne allongée."
+  },
+  {
+   "image": "r16_8",
+   "raison": "Série r16_4..r16_9 : corps à l'horizontale, bras tendus au-dessus de la tête, qui tourne sur lui-même (la pose 'suspendue' couchée à 90°). Usage incertain (tirée par une poignée ?) : jamais comme vol, attaque ou personne allongée."
+  },
+  {
+   "image": "r16_9",
+   "raison": "Série r16_4..r16_9 : corps à l'horizontale, bras tendus au-dessus de la tête, qui tourne sur lui-même (la pose 'suspendue' couchée à 90°). Usage incertain (tirée par une poignée ?) : jamais comme vol, attaque ou personne allongée."
+  },
+  {
+   "image": "r17_3",
+   "raison": "Série r17_3..r17_10 : la pose du plongeon (à plat, bras devant) vue sous 8 angles (face, 3/4, profil, dos…). Pas une action claire ; seule r17_3 (de face, à plat ventre, tête relevée) peut servir en plan fixe (se cache au sol)."
+  },
+  {
+   "image": "r17_4",
+   "raison": "Série r17_3..r17_10 : la pose du plongeon (à plat, bras devant) vue sous 8 angles (face, 3/4, profil, dos…). Pas une action claire ; seule r17_3 (de face, à plat ventre, tête relevée) peut servir en plan fixe (se cache au sol)."
+  },
+  {
+   "image": "r17_5",
+   "raison": "Série r17_3..r17_10 : la pose du plongeon (à plat, bras devant) vue sous 8 angles (face, 3/4, profil, dos…). Pas une action claire ; seule r17_3 (de face, à plat ventre, tête relevée) peut servir en plan fixe (se cache au sol)."
+  },
+  {
+   "image": "r17_6",
+   "raison": "Série r17_3..r17_10 : la pose du plongeon (à plat, bras devant) vue sous 8 angles (face, 3/4, profil, dos…). Pas une action claire ; seule r17_3 (de face, à plat ventre, tête relevée) peut servir en plan fixe (se cache au sol)."
+  },
+  {
+   "image": "r17_7",
+   "raison": "Série r17_3..r17_10 : la pose du plongeon (à plat, bras devant) vue sous 8 angles (face, 3/4, profil, dos…). Pas une action claire ; seule r17_3 (de face, à plat ventre, tête relevée) peut servir en plan fixe (se cache au sol)."
+  },
+  {
+   "image": "r17_8",
+   "raison": "Série r17_3..r17_10 : la pose du plongeon (à plat, bras devant) vue sous 8 angles (face, 3/4, profil, dos…). Pas une action claire ; seule r17_3 (de face, à plat ventre, tête relevée) peut servir en plan fixe (se cache au sol)."
+  },
+  {
+   "image": "r17_9",
+   "raison": "Série r17_3..r17_10 : la pose du plongeon (à plat, bras devant) vue sous 8 angles (face, 3/4, profil, dos…). Pas une action claire ; seule r17_3 (de face, à plat ventre, tête relevée) peut servir en plan fixe (se cache au sol)."
+  },
+  {
+   "image": "r17_10",
+   "raison": "Série r17_3..r17_10 : la pose du plongeon (à plat, bras devant) vue sous 8 angles (face, 3/4, profil, dos…). Pas une action claire ; seule r17_3 (de face, à plat ventre, tête relevée) peut servir en plan fixe (se cache au sol)."
+  }
+ ],
+ "manque": [
+  "animation de salut de la main (pose fixe 'main_levee' r26_17 à la place)",
+  "attaques de feu de Luna volontairement retirées (Alfa n'a que des souvenirs)",
+  "les flammes de la planche n'ont pas été recolorées : ne pas utiliser les images avec du feu"
+ ],
+ "meilleure_pose_dialogue": "r13_0",
+ "notes": "Alfa, amie disparue d'Evan et d'Ashura (souvenirs). Planche de Luna (Blaze) recolorée palette par palette, mêmes ids que assets/sprites/luna/boxes.json ; descriptions héritées de luna (mêmes images). Pour les souvenirs, la scène peut ajouter un filtre doux/sépia."
+}
