@@ -133,6 +133,28 @@ class Actor:
         if y is not None: self.y = float(y)
         self.px, self.py = self.x, self.y
         self.hist.clear()
+        self._nolerp = True          # temps continu (D.warp) : pas d'interpolation à travers ce saut
+
+    # ---- temps continu (Director.warp) : état interpolable d'un pas de simulation au suivant
+    _DISC = ('gk', 'faces', 'air', 'face', 'visible', 'white', 'anim', 'mul', 'sil', 'add', 'skin')
+
+    def _state(self):
+        return (self.x, self.y, self.rot, self.sx, self.sy, self.alpha, self.d) + tuple(getattr(self, k) for k in self._DISC)
+
+    def _restore(self, st):
+        self.x, self.y, self.rot, self.sx, self.sy, self.alpha, self.d = st[:7]
+        for k, v in zip(self._DISC, st[7:]): setattr(self, k, v)
+
+    def _display(self, prev, u):
+        """état AFFICHÉ entre le pas précédent (prev) et le pas courant : positions interpolées (u dans ]0, 1[),
+        pose / sens / visibilité du pas précédent (une pose ne change qu'à son instant exact)"""
+        cur = (self.x, self.y, self.rot, self.sx, self.sy, self.alpha, self.d)
+        if getattr(self, '_nolerp', False):
+            self.x, self.y, self.rot, self.sx, self.sy, self.alpha, self.d = prev[:7]
+            self.px, self.py = self.x, self.y
+        else:
+            self.x, self.y, self.rot, self.sx, self.sy, self.alpha, self.d = [a + (b - a) * u for a, b in zip(prev[:7], cur)]
+        for k, v in zip(self._DISC, prev[7:]): setattr(self, k, v)
 
     def look(self, other):
         self.face = 1 if (other.x if hasattr(other, 'x') else other) >= self.x else -1
@@ -258,12 +280,15 @@ class CamCtl:
         return self
 
     def punch(self, amt=0.10, decay=0.72):
+        if self.D._defer(lambda: self.punch(amt, decay)): return
         self.punch_v = max(self.punch_v, amt); self.punch_d = decay
 
     def kick(self, deg=3.0, decay=0.7):
+        if self.D._defer(lambda: self.kick(deg, decay)): return
         self.kick_v = deg; self.kick_d = decay
 
     def shake(self, amp=14.0, dur=10):
+        if self.D._defer(lambda: self.shake(amp, dur)): return
         self.shakes.append([float(amp), int(dur), 0])
 
     def _target(self):
@@ -353,6 +378,59 @@ class Director:
         self.shot = 0               # numéro de plan (incrémenté à chaque coupe franche de la caméra principale)
         self._scale_bad = {}
         self.warnings = []
+        # ---- TEMPS CONTINU (engine/combat2.py) : désactivé par défaut -> le film 1 tourne exactement comme avant.
+        # warp_on() : la simulation (tâches, animations, effets) avance de `vitesse` pas par image au lieu de 1 ; l'image
+        # affichée interpole entre deux pas -> vrais ralentis (slowmo), sans gel. Les tâches de catégorie 'real' (caméra de
+        # combat) tournent, elles, à chaque image réelle.
+        self.warp = False
+        self.ts = 1.0               # vitesse de base du temps (1 = normal)
+        self.ts_eff = 1.0           # vitesse effective de l'image (ralentis compris), lissée
+        self._acc = 1.0             # position entre le pas précédent et le pas courant, dans ]0, 1]
+        self.simclock = 0           # numéro du pas de simulation courant
+        self.simt = 0.0             # temps de simulation AFFICHÉ
+        self._pend = []             # (temps sim, fn) : déclenchés quand l'affichage atteint ce temps (sons, secousses…)
+        self._slow = []             # fenêtres de ralenti (s0, s1, facteur, rampe d'entrée, rampe de sortie)
+        self._in_real = False
+
+    # ---- temps continu
+    def warp_on(self):
+        if not self.warp:
+            self.warp = True; self.simclock = self.f; self.simt = float(self.f); self._acc = 1.0; self.ts_eff = self.ts
+            for a in self.actors: a._prev = None; a._nolerp = False
+        return self
+
+    def now_s(self):
+        """temps de simulation « maintenant » pour le code qui s'exécute (pas courant ; temps affiché pour une tâche 'real')"""
+        if not self.warp: return float(self.f)
+        return self.simt if self._in_real else float(self.simclock)
+
+    def _defer(self, fn):
+        """temps continu : un évènement demandé pendant un pas de simulation est déclenché quand l'IMAGE atteint ce pas
+        (au ralenti, le pas est calculé plusieurs images avant d'être affiché). Renvoie True si l'appel est différé."""
+        if not self.warp or self._in_real or self._acc >= 1.0 - 1e-6: return False
+        self._pend.append((float(self.simclock), fn))
+        return True
+
+    def slowmo(self, scale=0.25, at=0.0, avant=1.0, apres=2.0, rin=2.0, rout=3.0):
+        """RALENTI réel (temps continu) autour de l'instant `at` (en pas de simulation à partir de maintenant) : la vitesse
+        descend à `scale` sur `rin` pas, reste basse de at-avant à at+apres, puis remonte sur `rout` pas. Sans effet hors warp."""
+        c = self.now_s() + at
+        self._slow.append((c - avant, c + apres, float(scale), max(0.01, float(rin)), max(0.01, float(rout))))
+
+    def _slow_factor(self, s):
+        k = 1.0; keep = []
+        for w in self._slow:
+            s0, s1, sc, rin, rout = w
+            if s > s1 + rout: continue
+            keep.append(w)
+            if s < s0 - rin: continue
+            if s < s0: u = (s0 - s) / rin
+            elif s <= s1: u = 0.0
+            else: u = (s - s1) / rout
+            u = u * u * (3 - 2 * u)
+            k = min(k, sc + (1.0 - sc) * u)
+        self._slow = keep
+        return k
 
     # ---- actors
     def actor(self, name, sheet_name, x=0, y=0, face=1, mid=16.0):
@@ -365,9 +443,10 @@ class Director:
         t = Task(gen, cat); self.tasks.append(t)
         return t
 
-    def _step(self):
+    def _step(self, real=False):
         for t in list(self.tasks):
             if not t.alive: continue
+            if self.warp and (t.cat == 'real') != real: continue
             if self.freeze > 0 and t.cat == 'act' and t is not self.freeze_owner: continue
             if t.wait > 0:
                 t.wait -= 1; continue
@@ -380,7 +459,58 @@ class Director:
         self.cur = None
         self.tasks = [t for t in self.tasks if t.alive]
 
+    def _tick_warp(self):
+        """une image en temps continu : 0, 1 ou plusieurs pas de simulation, puis affichage interpolé"""
+        tgt = max(0.04, self.ts * self._slow_factor(self.simt))
+        self.ts_eff += (tgt - self.ts_eff) * 0.6
+        if abs(tgt - self.ts_eff) < 0.004: self.ts_eff = tgt
+        self._acc += self.ts_eff
+        while self._acc > 1.0 + 1e-6:
+            self._acc -= 1.0
+            for a in self.actors:
+                if getattr(a, '_nolerp', False):          # téléportation du pas précédent jamais affichée « arrivée »
+                    a.px, a.py = a.x, a.y; a.hist.clear()
+                a._nolerp = False
+                a._prev = a._state()
+            if self.freeze == 0:
+                for a in self.actors: a.advance()
+            self.simclock += 1
+            self._step()
+            if self.freeze > 0:
+                self.freeze -= 1
+                if self.freeze == 0: self.freeze_owner = None
+        u = min(1.0, self._acc)
+        self.simt = self.simclock - 1 + u
+        if self._pend:                                    # évènements dont l'instant est atteint à l'image
+            due = [e for e in self._pend if e[0] <= self.simt + 1e-6]
+            if due:
+                self._pend = [e for e in self._pend if e[0] > self.simt + 1e-6]
+                self._in_real = True
+                for _, fn in due: fn()
+                self._in_real = False
+        saved = []
+        for a in self.actors:
+            if u < 1.0 - 1e-6:
+                p = getattr(a, '_prev', None)
+                if p is not None:
+                    saved.append((a, a._state()))
+                    a._display(p, u)
+            elif getattr(a, '_nolerp', False):            # arrivée d'une téléportation : pas de flou ni de traînée en travers
+                a.px, a.py = a.x, a.y; a.hist.clear(); a._nolerp = False
+        self._in_real = True
+        self._step(real=True)                             # caméra de combat : à chaque image réelle, sur l'état affiché
+        self._in_real = False
+        self.cam.update()
+        for c in self.panels: c.update()
+        if self.cam.cut_now: self.shot += 1
+        self._snapshot()
+        self.cam.cut_now = False
+        for c in self.panels: c.cut_now = False
+        for a, st in saved: a._restore(st)
+        self.f += 1
+
     def tick(self):
+        if self.warp: return self._tick_warp()
         if self.freeze == 0:
             for a in self.actors: a.advance()
         self._step()
@@ -462,17 +592,22 @@ class Director:
     def fx(self, _kind, dur=8, layer='over', attach=None, off=(0.0, 0.0), delay=0, **p):
         self.seed += 1
         e = dict(kind=_kind, t0=self.f + delay, dur=int(dur), seed=self.seed, p=p, layer=layer, attach=attach, off=off)
+        if self.warp: e['t0s'] = self.now_s() + delay      # temps continu : l'effet naît (et vieillit) en temps de simulation
         self.fxs.append(e)
         return e
 
     def stop_fx(self, e, fade=0):
         if e is None: return
+        if self.warp:
+            e['dur'] = min(e['dur'], int(math.ceil(self.now_s() - e.get('t0s', e['t0']))) + int(fade))
+            return
         if fade:
             e['dur'] = min(e['dur'], self.f - e['t0'] + fade)
         else:
             e['dur'] = min(e['dur'], self.f - e['t0'])
 
     def decal(self, kind, u, v=0.0, r=30.0):
+        if self._defer(lambda: self.decal(kind, u, v, r)): return
         self.seed += 1
         self.decals = self.decals + ((kind, round(float(u), 1), round(float(v), 1), round(float(r), 1), self.seed),)
 
@@ -485,6 +620,7 @@ class Director:
         self._impact = dict(left=int(n), n=int(n), bg=bg, fg=fg, under=[(k, d, self.seed + i, p) for i, (k, d, p) in enumerate(under)], over=[(k, d, self.seed + 50 + i, p) for i, (k, d, p) in enumerate(over)])
 
     def tpost(self, key, dur, fn):
+        if self._defer(lambda: self.tpost(key, dur, fn)): return
         self.timed.append((key, self.f, int(dur), fn))
 
     def flash(self, dur=5, color=(255, 255, 255), alpha=1.0, layer='screen', **kw):
@@ -574,6 +710,12 @@ class Director:
         if fi: e['fi'] = float(fi)
         if fo: e['fo'] = float(fo)
         if start: e['start'] = float(start)
+        if self.warp and not self._in_real and (self._acc < 1.0 - 1e-6 or delay > 0):
+            neg = min(0.0, delay)                          # avance d'alignement (transitoire du fichier) : en temps réel
+            def emit(e=e, neg=neg):
+                e['f'] = self.f + neg; self.audio.append(e)
+            self._pend.append((self.simclock + max(0.0, delay), emit))
+            return e
         self.audio.append(e)
         return e
 
@@ -594,10 +736,18 @@ class Director:
         fxl = []
         keep = []
         for e in self.fxs:
-            age = f - e['t0']
-            if age >= e['dur']: continue
-            keep.append(e)
-            if age < 0: continue
+            if self.warp:
+                age = self.simt - e.get('t0s', e['t0'])
+                if age >= e['dur']: continue
+                keep.append(e)
+                if age < -1e-6: continue
+                # effets réalistes (kinds « r_… ») : âge en flottant (ralenti fluide) ; effets du film 1 : âge entier
+                age = max(0.0, age) if (e['kind'].startswith('r_') or e['p'].get('fage')) else int(age + 1e-6)
+            else:
+                age = f - e['t0']
+                if age >= e['dur']: continue
+                keep.append(e)
+                if age < 0: continue
             p = e['p']
             at = e['attach']
             if at is not None:
