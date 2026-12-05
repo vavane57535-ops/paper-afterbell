@@ -67,7 +67,8 @@ moves.SCHEME.update({'evan2': 'blue', 'darkevan': 'purple', 'darkashura': 'red',
                      'chronox2': 'purple', 'metallix2': 'red', 'supermetallix': 'gold', 'sans': 'cyan', 'superevan': 'gold',
                      'superashura': 'gold', 'superink': 'cyan', 'hypererzo': 'fire', 'superhanane': 'green', 'maitre': 'gold',
                      'itsu': 'blue', 'alfa': 'white'})
-# hauteur debout visée (unités monde ; Evan film 1 = 99, Metallix film 1 = 108) -> échelle de chaque nouvelle planche
+# hauteur debout visée en « pixels film » (Evan film 1 = 99, Metallix film 1 = 108 ; 1 unité monde = 3 pixels film)
+# -> échelle de chaque nouvelle planche (unités monde par pixel de planche)
 HAUTEUR = {'evan2': 99, 'darkevan': 101, 'superevan': 101, 'darkashura': 101, 'superashura': 101, 'chann': 80, 'chronox': 104,
            'chronox2': 110, 'metallix2': 108, 'supermetallix': 110, 'sans': 92}
 
@@ -77,7 +78,10 @@ def _echelles():
         f = os.path.join(paths.ROOT, 'catalogue', cle + '.json')
         try:
             px = json.load(open(f, encoding='utf-8')).get('hauteur_debout_px')
-            if px: sprites.SCALE[cle] = round(h / float(px), 4)
+            if not px: continue
+            defaut = px * (2 if px >= 42 else 3)                # taille « pixels film » avec l'échelle de sa famille
+            if abs(defaut - h) / float(h) > 0.12:               # trop loin de la taille voulue : échelle imposée
+                sprites.SCALE[cle] = round(h / 3.0 / float(px), 4)
         except Exception:
             pass
 
