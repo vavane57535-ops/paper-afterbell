@@ -1569,7 +1569,7 @@ Il tourne la tête vers Hanane.
 
 Chronox : Je vois.
 
-Erzo : ANAN !
+Erzo : HANANE !
 
 00:00.
 

@@ -36,8 +36,9 @@ PERSO = {
     'organisateur': ('organisateur', None), 'moderateur': ('moderateur', None), 'membre inconnu': ('membre', None),
 }
 # formes : clé de planche à passer à F.acteur(…, cle=…)
-FORMES = {'evan': ('evan2', 'darkevan'), 'ashura': ('ashura', 'darkashura'), 'chronox': ('chronox', 'chronox2'),
-          'metallix': ('metallix2', 'supermetallix')}
+FORMES = {'evan': ('evan2', 'darkevan', 'superevan'), 'ashura': ('ashura', 'darkashura', 'superashura'),
+          'ink': ('ink', 'superink'), 'erzo': ('erzo', 'hypererzo'), 'hanane': ('hanane', 'superhanane'),
+          'luna': ('luna',), 'chronox': ('chronox', 'chronox2'), 'metallix': ('metallix2', 'supermetallix')}
 # sous-titres « Nom: texte » : (nom affiché, remplissage, contour) — nouveaux persos du film 2
 SUB2 = {
     'chann': ('Chann', '#ffe0b0', '#9a4f16'),
@@ -63,10 +64,12 @@ VOIX2 = {'chann': [_V + 'chann_1.wav', _V + 'chann_2.wav'], 'chronox': [_V + 'ch
 kit.VOIX.update(VOIX2)
 # couleur des effets par planche
 moves.SCHEME.update({'evan2': 'blue', 'darkevan': 'purple', 'darkashura': 'red', 'chann': 'gold', 'chronox': 'purple',
-                     'chronox2': 'purple', 'metallix2': 'red', 'supermetallix': 'gold', 'sans': 'cyan'})
+                     'chronox2': 'purple', 'metallix2': 'red', 'supermetallix': 'gold', 'sans': 'cyan', 'superevan': 'gold',
+                     'superashura': 'gold', 'superink': 'cyan', 'hypererzo': 'fire', 'superhanane': 'green', 'maitre': 'gold',
+                     'itsu': 'blue', 'alfa': 'white'})
 # hauteur debout visée (unités monde ; Evan film 1 = 99, Metallix film 1 = 108) -> échelle de chaque nouvelle planche
-HAUTEUR = {'evan2': 99, 'darkevan': 101, 'darkashura': 101, 'chann': 80, 'chronox': 104, 'chronox2': 110, 'metallix2': 108,
-           'supermetallix': 110, 'sans': 92}
+HAUTEUR = {'evan2': 99, 'darkevan': 101, 'superevan': 101, 'darkashura': 101, 'superashura': 101, 'chann': 80, 'chronox': 104,
+           'chronox2': 110, 'metallix2': 108, 'supermetallix': 110, 'sans': 92}
 
 
 def _echelles():
