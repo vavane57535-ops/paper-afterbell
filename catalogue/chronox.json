@@ -1,0 +1,3124 @@
+{
+ "perso": "Chronox",
+ "key": "chronox",
+ "planche": "pack/references/sprites_film2/Chronox_base_Mephiles.png",
+ "dossier_sprites": "assets/sprites/chronox",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 35,
+ "style": "Sprites style Sonic Advance/Battle (GBA) d'un hérisson noir et gris aux yeux verts, contour noir, échelle 1:1 ; ombre violette pour dash/téléportation",
+ "animations": [
+  {
+   "nom": "idle",
+   "categorie": "idle",
+   "images": [
+    "r1_3",
+    "r1_11",
+    "r1_18",
+    "r1_24",
+    "r1_28",
+    "r1_32"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout 3/4 vers la droite, légèrement voûté, griffes (mains gantées) levées devant le torse, doigts qui bougent ; respiration discrète.",
+   "usage": "attente en plan moyen/large, prêt à agir, présence inquiétante",
+   "interdit": "pas en boucle pendant un long gros plan de dialogue (effet GIF) : prendre une pose fixe"
+  },
+  {
+   "nom": "idle_calme",
+   "categorie": "idle",
+   "images": [
+    "r5_8",
+    "r5_9",
+    "r5_10"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout droit, bras le long du corps, petite variation de la tête/des pics.",
+   "usage": "attente calme, écoute un interlocuteur",
+   "interdit": "pas pour un combat"
+  },
+  {
+   "nom": "idle_combat",
+   "categorie": "idle",
+   "images": [
+    "r4_0",
+    "r4_1",
+    "r4_2",
+    "r4_3",
+    "r4_4",
+    "r4_5"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Garde offensive : jambes fléchies, deux griffes tendues en avant vers la droite, doigts crispés.",
+   "usage": "attente pendant un combat, face à un adversaire",
+   "interdit": "pas en dialogue calme"
+  },
+  {
+   "nom": "idle_voute",
+   "categorie": "idle",
+   "images": [
+    "r3_0",
+    "r3_1",
+    "r3_2",
+    "r3_3",
+    "r3_4",
+    "r3_5"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Penché en avant, épaules rentrées, griffes devant la poitrine qui remuent : posture de prédateur.",
+   "usage": "attente menaçante, guette sa proie, juste avant d'attaquer",
+   "interdit": ""
+  },
+  {
+   "nom": "accroupi_respire",
+   "categorie": "idle",
+   "images": [
+    "r3_7",
+    "r3_8",
+    "r3_9",
+    "r3_10"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Plus bas, genoux fléchis, une main descendue vers le sol, l'autre près du genou (posture basse, souffle).",
+   "usage": "essoufflé après un gros échange, ou se ramasse avant de bondir (doute sur le sens exact)",
+   "interdit": "pas comme une chute ni comme un KO"
+  },
+  {
+   "nom": "parle",
+   "categorie": "parole",
+   "images": [
+    "r66_1",
+    "r66_2",
+    "r66_3",
+    "r66_4"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 5,
+   "description": "Debout 3/4 droite, une main sur la hanche, l'autre à hauteur de poitrine qui fait un petit geste ; r66_2 = clignement d'yeux.",
+   "usage": "répliques normales (plan moyen) ; au gros plan préférer alterner des poses fixes",
+   "interdit": "pas pour un cri ou une colère"
+  },
+  {
+   "nom": "parle_geste",
+   "categorie": "parole",
+   "images": [
+    "r2_6",
+    "r2_7",
+    "r2_8",
+    "r2_9",
+    "r2_10",
+    "r2_11",
+    "r2_12",
+    "r2_13",
+    "r2_14"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout bien droit, une griffe levée devant la poitrine, les doigts s'ouvrent et se referment (geste théâtral).",
+   "usage": "explique son plan, discours de méchant, provocation posée",
+   "interdit": ""
+  },
+  {
+   "nom": "frotte_mains",
+   "categorie": "emotion",
+   "images": [
+    "r2_0",
+    "r2_1",
+    "r2_2",
+    "r2_3",
+    "r2_4"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Légèrement voûté, se frotte les mains devant le ventre.",
+   "usage": "complote, savoure, 'tout se passe comme prévu'",
+   "interdit": ""
+  },
+  {
+   "nom": "croise_les_bras",
+   "categorie": "transition",
+   "images": [
+    "r66_4",
+    "r66_5",
+    "r66_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Depuis la main sur la hanche, ramène les bras et les croise. Finit sur r66_6 (bras croisés).",
+   "usage": "avant une réplique arrogante ; enchaîner sur la pose fixe bras_croises",
+   "interdit": "ne pas boucler"
+  },
+  {
+   "nom": "bras_croises_face",
+   "categorie": "emotion",
+   "images": [
+    "r67_13",
+    "r67_14",
+    "r67_15",
+    "r67_16"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "De face, bras croisés : tête baissée (yeux cachés) puis il relève la tête, yeux plissés, puis regard franc ; r67_16 se tourne légèrement.",
+   "usage": "révélation théâtrale, 'regarde de haut', relève les yeux vers le héros",
+   "interdit": "ne pas boucler"
+  },
+  {
+   "nom": "tend_la_main",
+   "categorie": "parole",
+   "images": [
+    "r67_0",
+    "r67_1",
+    "r67_2",
+    "r67_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Bras tendu vers la droite, paume vers le haut ; les doigts se referment peu à peu (geste 'viens' / proposition).",
+   "usage": "propose un marché, 'rejoins-moi', invite",
+   "interdit": ""
+  },
+  {
+   "nom": "tient_cristal",
+   "categorie": "special",
+   "images": [
+    "r66_13",
+    "r66_14",
+    "r66_15"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Tient une gemme violette dans la main droite (r66_13 bas, r66_14 levée, r66_15 bras tendu qui la présente).",
+   "usage": "montre/brandit le cristal, l'objet de pouvoir",
+   "interdit": "la gemme est dessinée : ne pas l'utiliser hors histoire de cristal"
+  },
+  {
+   "nom": "rire",
+   "categorie": "emotion",
+   "images": [
+    "r11_10",
+    "r11_13"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Tête rejetée en arrière (museau vers le ciel), bras écartés, griffes ouvertes : grand rire maléfique.",
+   "usage": "rire de méchant, triomphe",
+   "interdit": "pas pour la douleur"
+  },
+  {
+   "nom": "rire_au_ciel",
+   "categorie": "emotion",
+   "images": [
+    "r14_8",
+    "r14_9",
+    "r14_10",
+    "r14_11"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Se redresse et lève la tête vers le ciel, bras écartés, de 3/4 vers presque de face.",
+   "usage": "début de rire, extase de pouvoir, 'enfin !'",
+   "interdit": ""
+  },
+  {
+   "nom": "cri_pouvoir",
+   "categorie": "emotion",
+   "images": [
+    "r11_0",
+    "r11_5"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Tête en arrière, mains crispées près de la tête (dans la section POWER UP) : hurlement de puissance.",
+   "usage": "libère sa puissance, rage extrême",
+   "interdit": "pas comme douleur ou mort (ce n'est pas une anim de dégât)"
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r1_4",
+    "r1_8",
+    "r1_14",
+    "r1_21",
+    "r1_27",
+    "r1_31",
+    "r1_33",
+    "r1_36"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Marche de profil vers la droite, cycle de 8 images, bras bas.",
+   "usage": "se déplace tranquillement",
+   "interdit": "pas pour courir"
+  },
+  {
+   "nom": "marche_lente",
+   "categorie": "deplacement",
+   "images": [
+    "r1_41",
+    "r1_43",
+    "r1_45",
+    "r1_48",
+    "r1_50",
+    "r1_52",
+    "r1_55",
+    "r1_57"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Marche plus raide et posée, buste droit, bras tombants.",
+   "usage": "avance lentement vers sa victime, marche menaçante",
+   "interdit": ""
+  },
+  {
+   "nom": "marche_vers_camera",
+   "categorie": "deplacement",
+   "images": [
+    "r1_62",
+    "r1_63",
+    "r1_66",
+    "r1_67"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "De face, avance vers la caméra, bras le long du corps.",
+   "usage": "s'approche de l'objectif (plan de face)",
+   "interdit": "pas de profil"
+  },
+  {
+   "nom": "court_vers_camera",
+   "categorie": "deplacement",
+   "images": [
+    "r7_0",
+    "r7_1",
+    "r7_2",
+    "r7_3"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "De face, avance en courant/glissant, flaques d'ombre violette aux pieds (r7_1-3).",
+   "usage": "fonce vers la caméra",
+   "interdit": ""
+  },
+  {
+   "nom": "se_tourne_profil",
+   "categorie": "transition",
+   "images": [
+    "r7_0",
+    "r7_4",
+    "r7_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Passe de face (r7_0) à 3/4 droite (r7_5).",
+   "usage": "après un plan de face, se remettre de profil",
+   "interdit": ""
+  },
+  {
+   "nom": "marche_de_dos",
+   "categorie": "deplacement",
+   "images": [
+    "r7_7",
+    "r7_8",
+    "r7_9",
+    "r7_10",
+    "r7_11",
+    "r7_12",
+    "r7_13",
+    "r7_14",
+    "r7_15",
+    "r7_16"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Vu de dos, s'éloigne vers le fond du décor.",
+   "usage": "part dans la profondeur du décor",
+   "interdit": ""
+  },
+  {
+   "nom": "dash_depart",
+   "categorie": "deplacement",
+   "images": [
+    "r1_1",
+    "r1_9",
+    "r1_17",
+    "r1_23"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Se penche et prend son élan ; l'ombre violette apparaît sous ses pieds (r1_17, r1_23).",
+   "usage": "démarrage du dash d'ombre",
+   "interdit": ""
+  },
+  {
+   "nom": "dash",
+   "categorie": "deplacement",
+   "images": [
+    "r1_29",
+    "r1_34",
+    "r1_37",
+    "r1_42",
+    "r1_46",
+    "r1_49",
+    "r1_53",
+    "r1_58",
+    "r1_61"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Glisse au ras du sol vers la droite, penché, griffe en avant, traînée d'ombre violette derrière.",
+   "usage": "déplacement rapide (glissade d'ombre), poursuite",
+   "interdit": "pas un spin dash ni une homing attack"
+  },
+  {
+   "nom": "dash_variante",
+   "categorie": "deplacement",
+   "images": [
+    "r1_22",
+    "r1_30",
+    "r1_35",
+    "r1_40",
+    "r1_44",
+    "r1_47"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Même glissade d'ombre, variante plus courte.",
+   "usage": "dash rapide",
+   "interdit": ""
+  },
+  {
+   "nom": "dash_arret",
+   "categorie": "deplacement",
+   "images": [
+    "r1_51",
+    "r1_54",
+    "r1_56",
+    "r1_59"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Freine, l'ombre violette se dissipe, se redresse (finit debout).",
+   "usage": "fin du dash (dérape)",
+   "interdit": ""
+  },
+  {
+   "nom": "bond_avant",
+   "categorie": "saut",
+   "images": [
+    "r1_0",
+    "r1_7",
+    "r1_15"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Prend appui, bondit vers l'avant bras tendu, jambes repliées en l'air.",
+   "usage": "petit bond / saut d'attaque",
+   "interdit": ""
+  },
+  {
+   "nom": "saute",
+   "categorie": "saut",
+   "images": [
+    "r8_1",
+    "r8_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Envol : corps tendu vers le haut, regarde en l'air.",
+   "usage": "décolle du sol",
+   "interdit": ""
+  },
+  {
+   "nom": "tombe",
+   "categorie": "saut",
+   "images": [
+    "r8_13",
+    "r8_15",
+    "r8_17",
+    "r8_19",
+    "r8_22"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Redescend, bras écartés, jambes vers le bas.",
+   "usage": "phase descendante d'un saut",
+   "interdit": "pas une chute de KO"
+  },
+  {
+   "nom": "atterrit",
+   "categorie": "saut",
+   "images": [
+    "r8_24",
+    "r8_26",
+    "r8_28"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Touche le sol jambes fléchies puis se redresse.",
+   "usage": "réception de saut",
+   "interdit": ""
+  },
+  {
+   "nom": "atterrit_lourd_se_releve",
+   "categorie": "transition",
+   "images": [
+    "r8_0",
+    "r8_3",
+    "r8_5",
+    "r8_11",
+    "r8_12",
+    "r8_14",
+    "r8_16"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Ramassé très bas, une main vers le sol, puis se redresse progressivement jusqu'à la posture voûtée.",
+   "usage": "atterrissage lourd, ou se relève lentement d'un genou (se_releve)",
+   "interdit": ""
+  },
+  {
+   "nom": "disparait",
+   "categorie": "special",
+   "images": [
+    "r1_5",
+    "r1_12",
+    "r1_19",
+    "r1_25"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "En élan vers la droite, le corps devient transparent (contour gris puis cyan) et s'efface ; ombre violette au sol.",
+   "usage": "téléportation : disparaît",
+   "interdit": "pas pour une mort"
+  },
+  {
+   "nom": "disparait_variante",
+   "categorie": "special",
+   "images": [
+    "r1_6",
+    "r1_13",
+    "r1_20",
+    "r1_26"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Même fondu de disparition, variante bras tendu.",
+   "usage": "téléportation : disparaît",
+   "interdit": "pas pour une mort"
+  },
+  {
+   "nom": "apparait",
+   "categorie": "special",
+   "images": [
+    "r8_21",
+    "r8_23",
+    "r8_25",
+    "r8_27"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Le contour transparent se remplit jusqu'au perso voûté complet (inverse de disparait).",
+   "usage": "téléportation : réapparaît (enchaîner aura_menace ou idle_voute)",
+   "interdit": ""
+  },
+  {
+   "nom": "aura_menace",
+   "categorie": "emotion",
+   "images": [
+    "r8_31",
+    "r8_32",
+    "r8_33",
+    "r8_34"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Voûté, griffe tendue, les pics scintillent (gris clair) : aura qui ondule. Joué ×3 sur la planche.",
+   "usage": "juste après apparait, intimidation",
+   "interdit": ""
+  },
+  {
+   "nom": "face_menace",
+   "categorie": "emotion",
+   "images": [
+    "r8_36",
+    "r8_37",
+    "r8_38"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "De face, griffes ouvertes de chaque côté, puis une griffe levée.",
+   "usage": "fin d'apparition, défie la caméra",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_poing",
+   "categorie": "attaque",
+   "images": [
+    "r16_0",
+    "r16_1",
+    "r16_2",
+    "r16_3",
+    "r16_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Armé, direct du droit bras complètement tendu (r16_2-3), retour.",
+   "usage": "coup de poing simple",
+   "interdit": "jouer une seule fois"
+  },
+  {
+   "nom": "coup_de_poing_2",
+   "categorie": "attaque",
+   "images": [
+    "r16_5",
+    "r16_6",
+    "r16_7",
+    "r16_8",
+    "r16_9",
+    "r16_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Second direct en avançant, bras tendu (r16_7-8), retour garde.",
+   "usage": "enchaîné après coup_de_poing",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_court",
+   "categorie": "attaque",
+   "images": [
+    "r19_0",
+    "r19_1",
+    "r19_2",
+    "r19_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Petit direct rapide, bras tendu en r19_2.",
+   "usage": "coup rapide, jab",
+   "interdit": ""
+  },
+  {
+   "nom": "double_paume",
+   "categorie": "attaque",
+   "images": [
+    "r21_0",
+    "r21_1",
+    "r21_2",
+    "r21_3",
+    "r21_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Pivote sur lui-même puis frappe des deux paumes vers l'avant.",
+   "usage": "repousse un adversaire",
+   "interdit": ""
+  },
+  {
+   "nom": "griffe",
+   "categorie": "attaque",
+   "images": [
+    "r17_0",
+    "r17_1",
+    "r17_2",
+    "r17_3",
+    "r17_4",
+    "r17_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup de griffe horizontal, arc blanc de lame en r17_2.",
+   "usage": "lacération, coup de griffes",
+   "interdit": ""
+  },
+  {
+   "nom": "paume_choc",
+   "categorie": "attaque",
+   "images": [
+    "r17_7",
+    "r17_8",
+    "r17_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Paume poussée vers l'avant avec traînée de vitesse grise (r17_8).",
+   "usage": "frappe rapide en poussée",
+   "interdit": ""
+  },
+  {
+   "nom": "griffe_sombre",
+   "categorie": "attaque",
+   "images": [
+    "r18_0",
+    "r18_2",
+    "r18_3",
+    "r18_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Griffe en avant qui laisse un croissant d'énergie violette (r18_2), qui se dissipe (r18_3).",
+   "usage": "coup de griffe chargé d'ombre",
+   "interdit": "ne pas utiliser r18_1 (deux sprites collés)"
+  },
+  {
+   "nom": "poing_volant",
+   "categorie": "attaque",
+   "images": [
+    "r23_0",
+    "r23_1",
+    "r23_2"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Se jette à l'horizontale, les deux poings en avant vers la GAUCHE (sens d'après les pics, qui partent à droite).",
+   "usage": "charge en vol vers l'adversaire",
+   "interdit": "vérifier le sens à l'écran (doute G/D)"
+  },
+  {
+   "nom": "combo",
+   "categorie": "attaque",
+   "images": [
+    "r24_8",
+    "r24_9",
+    "r24_10",
+    "r24_11",
+    "r24_12",
+    "r24_13",
+    "r24_14",
+    "r24_15",
+    "r24_16",
+    "r24_17",
+    "r24_18",
+    "r24_19",
+    "r24_20"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 7,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Enchaînement : pivote (de dos r24_9-11), coup de pied, revers avec grand arc (r24_15), poing, retour garde.",
+   "usage": "enchaînement rapide au corps à corps",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied",
+   "categorie": "attaque",
+   "images": [
+    "r28_0",
+    "r28_1",
+    "r28_2",
+    "r28_3",
+    "r28_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup de pied de face, jambe tendue (r28_2-3).",
+   "usage": "coup de pied simple",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_haut",
+   "categorie": "attaque",
+   "images": [
+    "r39_0",
+    "r39_1",
+    "r39_2",
+    "r39_3",
+    "r39_4",
+    "r39_5",
+    "r39_6",
+    "r39_7",
+    "r39_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 4,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Élan, coup de pied tendu horizontal (r39_4-5), retour.",
+   "usage": "coup de pied puissant",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_tournant",
+   "categorie": "attaque",
+   "images": [
+    "r29_0",
+    "r29_1",
+    "r29_2",
+    "r29_3",
+    "r29_4",
+    "r29_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Pivote, coup de pied horizontal avec traînée (r29_3), puis demi-lune au sol (r29_4).",
+   "usage": "coup de pied circulaire",
+   "interdit": ""
+  },
+  {
+   "nom": "balayette",
+   "categorie": "attaque",
+   "images": [
+    "r30_0",
+    "r30_1",
+    "r30_2",
+    "r30_3",
+    "r30_4",
+    "r30_5",
+    "r30_6",
+    "r30_7",
+    "r30_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Balayage bas avec arc au ras du sol (r30_2-3), puis coups de griffes.",
+   "usage": "faucher les jambes",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_lame",
+   "categorie": "attaque",
+   "images": [
+    "r36_0",
+    "r36_1",
+    "r36_2",
+    "r36_3",
+    "r36_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup de pied rapide avec traînée en lame (r36_1), suivi d'un poing.",
+   "usage": "frappe tranchante",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_croissant",
+   "categorie": "attaque",
+   "images": [
+    "r37_0",
+    "r37_1",
+    "r37_2",
+    "r37_3",
+    "r37_4",
+    "r37_5",
+    "r37_6",
+    "r37_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 5,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Vrille, grand croissant gris (r37_5) puis traînée au sol.",
+   "usage": "gros coup de pied circulaire",
+   "interdit": ""
+  },
+  {
+   "nom": "tornade",
+   "categorie": "attaque",
+   "images": [
+    "r38_0",
+    "r38_1",
+    "r38_2",
+    "r38_3",
+    "r38_4",
+    "r38_5",
+    "r38_6",
+    "r38_7",
+    "r38_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Tourne sur lui-même, anneaux blancs autour (r38_3-5), finit en coup de griffe.",
+   "usage": "attaque tourbillon",
+   "interdit": ""
+  },
+  {
+   "nom": "combo_pieds",
+   "categorie": "attaque",
+   "images": [
+    "r27_1",
+    "r27_2",
+    "r27_4",
+    "r27_6",
+    "r27_9",
+    "r27_10",
+    "r27_12",
+    "r27_14",
+    "r27_15",
+    "r27_16",
+    "r27_18"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Coup de pied montant (traînée r27_2), sauté, balayage avec traînée (r27_12), coups de griffes au sol, retour.",
+   "usage": "long enchaînement de pieds (2e contact sur l'index 6)",
+   "interdit": "ne pas utiliser r27_17 (deux sprites collés)"
+  },
+  {
+   "nom": "combo_pieds_2",
+   "categorie": "attaque",
+   "images": [
+    "r35_0",
+    "r35_1",
+    "r35_2",
+    "r35_3",
+    "r35_4",
+    "r35_5",
+    "r35_6",
+    "r35_7",
+    "r35_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Enchaînement : genou, coup de pied horizontal tendu (r35_3), pivot, finit bras ouverts.",
+   "usage": "enchaînement de pieds",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_double",
+   "categorie": "attaque",
+   "images": [
+    "r31_0",
+    "r31_1",
+    "r31_2",
+    "r31_3",
+    "r31_4",
+    "r31_5",
+    "r31_6",
+    "r31_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup de pied rasant avec traînée (r31_1), puis coup de pied vers le bas avec traînée (r31_5).",
+   "usage": "double coup de pied",
+   "interdit": "r31_8 (tête d'un autre perso) exclue"
+  },
+  {
+   "nom": "coup_de_pied_aerien",
+   "categorie": "attaque",
+   "images": [
+    "r34_3",
+    "r34_4",
+    "r34_5",
+    "r34_6",
+    "r34_7",
+    "r34_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Descend en frappant : grand arc gris (r34_4), atterrit et se redresse.",
+   "usage": "attaque plongeante",
+   "interdit": "r34_0-2 (rotations, dont une tête en bas) exclues"
+  },
+  {
+   "nom": "garde",
+   "categorie": "defense",
+   "images": [
+    "r9_0",
+    "r9_1",
+    "r9_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Se met en garde, poing levé puis bras croisés devant le torse.",
+   "usage": "se protège, garde",
+   "interdit": ""
+  },
+  {
+   "nom": "bloque",
+   "categorie": "defense",
+   "images": [
+    "r10_0",
+    "r10_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Avant-bras levé devant le visage pour encaisser.",
+   "usage": "bloque un coup (au moment du contact)",
+   "interdit": ""
+  },
+  {
+   "nom": "garde_griffes",
+   "categorie": "defense",
+   "images": [
+    "r11_3",
+    "r11_6",
+    "r11_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Griffes levées devant le visage.",
+   "usage": "pare / repousse",
+   "interdit": ""
+  },
+  {
+   "nom": "entre_en_boule",
+   "categorie": "special",
+   "images": [
+    "r41_0",
+    "r41_1",
+    "r41_2",
+    "r41_3",
+    "r41_4",
+    "r41_5",
+    "r41_6",
+    "r41_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Se roule en boule d'ombre tourbillonnante (spirale grise).",
+   "usage": "début d'une charge en boule sombre",
+   "interdit": "ce n'est PAS une homing attack (réservée à Evan)"
+  },
+  {
+   "nom": "sort_de_boule",
+   "categorie": "special",
+   "images": [
+    "r41_8",
+    "r41_9",
+    "r41_10",
+    "r41_11"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Se déroule et retombe debout, bras écartés.",
+   "usage": "fin de la boule sombre",
+   "interdit": ""
+  },
+  {
+   "nom": "boule_sombre",
+   "categorie": "special",
+   "images": [
+    "r42_0",
+    "r42_1",
+    "r42_2",
+    "r42_3"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 16,
+   "description": "Boule noire qui roule.",
+   "usage": "charge roulante d'ombre",
+   "interdit": "pas de homing attack ; ne pas montrer seule à l'arrêt"
+  },
+  {
+   "nom": "boule_lancee",
+   "categorie": "attaque",
+   "images": [
+    "r43_0",
+    "r43_1",
+    "r43_2",
+    "r43_3",
+    "r43_4",
+    "r43_5",
+    "r43_6",
+    "r43_7",
+    "r43_8",
+    "r43_9",
+    "r43_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 5,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Se met en boule, explose en jet d'énergie violette (r43_4-6), redevient boule puis se déroule debout.",
+   "usage": "charge explosive d'ombre (droit devant)",
+   "interdit": "pas de homing attack"
+  },
+  {
+   "nom": "charge",
+   "categorie": "special",
+   "images": [
+    "r13_0",
+    "r13_1",
+    "r13_2",
+    "r13_3",
+    "r13_4",
+    "r13_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Griffes levées au-dessus de la tête, se recroqueville, puis ouvre les bras (POWER UP).",
+   "usage": "charge d'énergie",
+   "interdit": ""
+  },
+  {
+   "nom": "charge_2",
+   "categorie": "special",
+   "images": [
+    "r14_2",
+    "r14_3",
+    "r14_4",
+    "r14_5",
+    "r14_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Se ramasse, poings serrés, puis écarte bras et griffes (libération r14_6).",
+   "usage": "charge puis libère sa puissance",
+   "interdit": ""
+  },
+  {
+   "nom": "charge_tension",
+   "categorie": "special",
+   "images": [
+    "r11_2",
+    "r11_7",
+    "r11_11",
+    "r11_14",
+    "r11_16",
+    "r11_17"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Jambes fléchies, poings serrés près du corps, tremble de puissance.",
+   "usage": "maintien de charge",
+   "interdit": ""
+  },
+  {
+   "nom": "invocation_face",
+   "categorie": "special",
+   "images": [
+    "r11_1",
+    "r11_4",
+    "r11_8",
+    "r11_12",
+    "r11_15"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "De face : bras croisés en X avec éclair blanc (r11_4, r11_12), puis tête renversée vers le ciel (r11_15, on voit le dessous du museau).",
+   "usage": "invocation, concentration, sort",
+   "interdit": ""
+  },
+  {
+   "nom": "tir_paume",
+   "categorie": "attaque",
+   "images": [
+    "r69_0",
+    "r69_1",
+    "r69_2",
+    "r69_3",
+    "r69_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Lève la main droite paume ouverte vers l'avant ; étincelle d'énergie en r69_3.",
+   "usage": "pose de tir de rayon/sphère sombre (le rayon part de la paume à l'index 3) ; aussi 'halte !'",
+   "interdit": ""
+  },
+  {
+   "nom": "attaque_energie",
+   "categorie": "attaque",
+   "images": [
+    "r49_0",
+    "r49_1",
+    "r49_3",
+    "r49_4",
+    "r49_6",
+    "r49_7",
+    "r49_8",
+    "r49_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 4,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Section BLAST (seules images à ses couleurs) : de face griffes, griffe éclair blanc, de face avec arc blanc (r49_6), poussée main.",
+   "usage": "tir / onde d'énergie de près",
+   "interdit": "le reste de la section BLAST est un autre perso (exclu)"
+  },
+  {
+   "nom": "touche",
+   "categorie": "degat",
+   "images": [
+    "r56_1",
+    "r56_2",
+    "r56_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Encaisse : voûté, yeux éteints, griffes pendantes, puis se reprend (r56_3).",
+   "usage": "touché léger / douleur",
+   "interdit": ""
+  },
+  {
+   "nom": "touche_lourd",
+   "categorie": "degat",
+   "images": [
+    "r57_3",
+    "r56_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Rejeté en arrière, bras en avant, buste penché vers l'arrière.",
+   "usage": "touché fort, recule",
+   "interdit": ""
+  },
+  {
+   "nom": "projete",
+   "categorie": "degat",
+   "images": [
+    "r56_4",
+    "r56_6",
+    "r56_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "De face tête renversée vers le ciel (r56_4), puis corps tendu à la verticale, membres mous (soulevé/projeté vers le haut).",
+   "usage": "projeté par un gros coup",
+   "interdit": "pas une mort ; doute sur le sens exact"
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre",
+   "image": "r66_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout 3/4 droite, bras bas, regard franc.",
+   "usage": "dialogue neutre (meilleure pose de gros plan)"
+  },
+  {
+   "nom": "main_hanche",
+   "image": "r66_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Main sur la hanche, l'autre au niveau de la poitrine.",
+   "usage": "dialogue : assuré, condescendant"
+  },
+  {
+   "nom": "bras_croises",
+   "image": "r66_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras croisés, regard droit.",
+   "usage": "dialogue : arrogant, attend"
+  },
+  {
+   "nom": "bras_croises_yeux_fermes",
+   "image": "r66_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras croisés, yeux fermés.",
+   "usage": "dialogue : méprisant, 'pathétique'"
+  },
+  {
+   "nom": "tend_la_main",
+   "image": "r67_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras tendu paume vers le haut.",
+   "usage": "propose, invite"
+  },
+  {
+   "nom": "colere",
+   "image": "r67_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Face 3/4, poings serrés le long du corps.",
+   "usage": "colère, tension"
+  },
+  {
+   "nom": "menace_griffes_face",
+   "image": "r67_11",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, griffes écartées.",
+   "usage": "menace"
+  },
+  {
+   "nom": "poing_tendu",
+   "image": "r67_10",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poing tendu vers la droite.",
+   "usage": "menace, défi"
+  },
+  {
+   "nom": "reflexion",
+   "image": "r67_6",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Tourné vers la GAUCHE, main près du menton.",
+   "usage": "réflexion, calcule"
+  },
+  {
+   "nom": "doigt_leve",
+   "image": "r67_7",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Tourné vers la GAUCHE, main levée devant le visage.",
+   "usage": "fait une remarque"
+  },
+  {
+   "nom": "regarde_de_haut",
+   "image": "r67_14",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, bras croisés, yeux plissés.",
+   "usage": "toise, mépris"
+  },
+  {
+   "nom": "bras_croises_face",
+   "image": "r67_15",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, bras croisés, regard franc.",
+   "usage": "défie la caméra"
+  },
+  {
+   "nom": "haussement_epaules",
+   "image": "r68_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras écartés, paumes ouvertes.",
+   "usage": "'et alors ?', fausse innocence"
+  },
+  {
+   "nom": "presentation",
+   "image": "r68_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras tendu main ouverte vers la droite.",
+   "usage": "montre quelque chose, 'regardez'"
+  },
+  {
+   "nom": "griffe_levee",
+   "image": "r68_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Griffe levée près du visage.",
+   "usage": "menace, 'je vais t'écraser'"
+  },
+  {
+   "nom": "main_hanche_face",
+   "image": "r68_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Presque de face, main sur la hanche.",
+   "usage": "dialogue détendu"
+  },
+  {
+   "nom": "ricane_main_visage",
+   "image": "r68_8",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Tourné vers la GAUCHE, main devant le visage (doute : ricane ou réfléchit).",
+   "usage": "ricanement discret"
+  },
+  {
+   "nom": "profil_gauche",
+   "image": "r68_6",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Debout tourné vers la GAUCHE, bras bas.",
+   "usage": "écoute quelqu'un placé à gauche"
+  },
+  {
+   "nom": "dos",
+   "image": "r68_11",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vu de dos.",
+   "usage": "regarde vers le fond / tourne le dos avec mépris"
+  },
+  {
+   "nom": "halte_paume",
+   "image": "r69_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Paume levée vers l'avant.",
+   "usage": "'halte', pose de tir"
+  },
+  {
+   "nom": "tient_cristal",
+   "image": "r66_14",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Gemme violette levée dans la main.",
+   "usage": "montre le cristal"
+  },
+  {
+   "nom": "rire",
+   "image": "r11_10",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tête en arrière, bras écartés.",
+   "usage": "rire maléfique (une image fixe pour un plan court)"
+  },
+  {
+   "nom": "douleur",
+   "image": "r56_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Voûté, yeux éteints.",
+   "usage": "douleur, affaibli"
+  },
+  {
+   "nom": "surpris",
+   "image": "r57_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Recule buste en arrière, main en avant.",
+   "usage": "surprise, choc"
+  },
+  {
+   "nom": "vol_plane",
+   "image": "r67_17",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Corps en diagonale, jambes en arrière, comme en vol.",
+   "usage": "pose fixe pour un déplacement aérien glissé (translation)"
+  },
+  {
+   "nom": "face_neutre",
+   "image": "r67_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, bras le long du corps.",
+   "usage": "plan de face"
+  },
+  {
+   "nom": "garde",
+   "image": "r9_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poing levé en garde.",
+   "usage": "combat : en garde"
+  },
+  {
+   "nom": "aura_menace",
+   "image": "r8_31",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Voûté, griffe tendue, aura scintillante.",
+   "usage": "menace"
+  }
+ ],
+ "effets": [
+  {
+   "nom": "traces_ombre_violette",
+   "images": [
+    "r7_17",
+    "r7_18",
+    "r7_19",
+    "r7_20",
+    "r7_21",
+    "r7_22",
+    "r7_23",
+    "r7_24"
+   ],
+   "description": "Petites flammèches d'ombre violettes (traces de pas / résidu de téléportation)."
+  },
+  {
+   "nom": "jet_ombre_violet",
+   "images": [
+    "r43_4",
+    "r43_5",
+    "r43_6"
+   ],
+   "description": "Gerbe d'énergie violette (souffle d'explosion) dirigée vers la droite."
+  },
+  {
+   "nom": "sphere_sombre_rotation",
+   "images": [
+    "r45_0",
+    "r45_1",
+    "r45_2",
+    "r45_3",
+    "r45_4",
+    "r45_5",
+    "r45_6",
+    "r45_7",
+    "r46_0",
+    "r46_1",
+    "r46_2",
+    "r46_3",
+    "r46_4",
+    "r46_5",
+    "r46_6",
+    "r46_7",
+    "r47_0",
+    "r47_1",
+    "r47_2",
+    "r47_3"
+   ],
+   "description": "Sphère noire qui tourne sur elle-même (reflets) : utilisable comme projectile/sphère d'énergie noire."
+  },
+  {
+   "nom": "boule_impact",
+   "images": [
+    "r44_0",
+    "r44_1",
+    "r44_2",
+    "r44_3",
+    "r44_4",
+    "r44_5",
+    "r44_6",
+    "r44_7",
+    "r44_8",
+    "r44_9"
+   ],
+   "description": "Boule noire qui s'écrase/rebondit (s'aplatit, s'étire en goutte verticale r44_3, puis s'ébouriffe)."
+  }
+ ],
+ "a_eviter": [
+  {
+   "image": "r0_0",
+   "raison": "texte / étiquette de section"
+  },
+  {
+   "image": "r1_39",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r1_60",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r1_64",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r1_70",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r1_71",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r1_72",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r2_5",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r2_15",
+   "raison": "logo « J4 » (signature), pas un sprite"
+  },
+  {
+   "image": "r2_16",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r3_6",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r3_11",
+   "raison": "logo « J4 » (signature), pas un sprite"
+  },
+  {
+   "image": "r5_6",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r5_7",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r7_6",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r7_17",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r7_18",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r7_19",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r7_20",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r7_21",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r7_22",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r7_23",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r7_24",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r7_25",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r7_26",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r7_27",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r7_28",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r7_29",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r7_30",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r8_2",
+   "raison": "texte / étiquette de section"
+  },
+  {
+   "image": "r8_7",
+   "raison": "perso tête en bas / à l'envers (salto)"
+  },
+  {
+   "image": "r8_8",
+   "raison": "deux sprites collés dans une seule boîte"
+  },
+  {
+   "image": "r8_9",
+   "raison": "perso tête en bas / à l'envers (salto)"
+  },
+  {
+   "image": "r8_18",
+   "raison": "logo « J4 » (signature), pas un sprite"
+  },
+  {
+   "image": "r8_20",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r8_29",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r8_30",
+   "raison": "texte « ×3 »"
+  },
+  {
+   "image": "r8_35",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r8_39",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r8_40",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r8_41",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r8_42",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r8_43",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r8_44",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r8_45",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r8_46",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r8_47",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r8_48",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r10_2",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r10_3",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r11_18",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r11_19",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r11_20",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r11_21",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r11_22",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r11_23",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r12_0",
+   "raison": "texte / étiquette de section"
+  },
+  {
+   "image": "r13_6",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r14_0",
+   "raison": "deux sprites collés dans une seule boîte"
+  },
+  {
+   "image": "r14_1",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r14_7",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r14_12",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r14_13",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r14_14",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r14_15",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r15_0",
+   "raison": "texte / étiquette de section"
+  },
+  {
+   "image": "r16_11",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_6",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r17_10",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_11",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_12",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_13",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_14",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_15",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_16",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_17",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_18",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_19",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_20",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_21",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_22",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_23",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r17_24",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r18_1",
+   "raison": "deux sprites collés dans une seule boîte"
+  },
+  {
+   "image": "r18_5",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r18_6",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r18_7",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r18_8",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r19_4",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r19_5",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r19_6",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r19_7",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r19_8",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r19_9",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r19_10",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r19_11",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r19_12",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r19_13",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r19_14",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r20_0",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r20_1",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r20_2",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r20_3",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r22_0",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r22_1",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r22_2",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r22_3",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r22_4",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r22_5",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r22_6",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r22_7",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r22_8",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r22_9",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r22_10",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r23_3",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r23_4",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r23_5",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r23_6",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r24_7",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r24_21",
+   "raison": "logo « J4 » (signature), pas un sprite"
+  },
+  {
+   "image": "r25_0",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r25_1",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r26_0",
+   "raison": "texte / étiquette de section"
+  },
+  {
+   "image": "r27_17",
+   "raison": "deux sprites collés dans une seule boîte"
+  },
+  {
+   "image": "r27_19",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r27_20",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r27_21",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r27_22",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r27_23",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r31_8",
+   "raison": "tête d'un autre personnage (blond)"
+  },
+  {
+   "image": "r32_0",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r32_1",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r32_2",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r32_3",
+   "raison": "perso tête en bas / à l'envers (salto)"
+  },
+  {
+   "image": "r32_4",
+   "raison": "perso tête en bas / à l'envers (salto)"
+  },
+  {
+   "image": "r32_5",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r32_6",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r32_7",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r32_8",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r33_0",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r33_1",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r33_2",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r33_3",
+   "raison": "perso tête en bas / à l'envers (salto)"
+  },
+  {
+   "image": "r33_4",
+   "raison": "perso tête en bas / à l'envers (salto)"
+  },
+  {
+   "image": "r33_5",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r33_6",
+   "raison": "perso tête en bas / à l'envers (salto)"
+  },
+  {
+   "image": "r33_7",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r33_8",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r33_9",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r34_0",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r34_1",
+   "raison": "morceau d'un salto (rotation) : pas d'usage isolé sûr"
+  },
+  {
+   "image": "r34_2",
+   "raison": "perso tête en bas / à l'envers (salto)"
+  },
+  {
+   "image": "r34_9",
+   "raison": "tête d'un autre personnage (blond)"
+  },
+  {
+   "image": "r40_0",
+   "raison": "texte / étiquette de section"
+  },
+  {
+   "image": "r48_0",
+   "raison": "texte / étiquette de section"
+  },
+  {
+   "image": "r49_2",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r49_5",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r49_10",
+   "raison": "trait séparateur de la planche"
+  },
+  {
+   "image": "r49_11",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_12",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_13",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_14",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_15",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_16",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_17",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_18",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_19",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_20",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_21",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_22",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_23",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_24",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_25",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_26",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_27",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_28",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_29",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_30",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_31",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_32",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_33",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_34",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_35",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_36",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_37",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_38",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_39",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_40",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_41",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_42",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_43",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_44",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_45",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_46",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_47",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_48",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r49_49",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r50_0",
+   "raison": "hors zone des sprites (artworks, palettes, portraits, icônes, autres personnages)"
+  },
+  {
+   "image": "r51_0",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_1",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_2",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_3",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_4",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_5",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_6",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_7",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_8",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_9",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_10",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_11",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_12",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_13",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_14",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_15",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_16",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_17",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_18",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_19",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_20",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_21",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_22",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_23",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r51_24",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r52_0",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r52_1",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r52_2",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r52_3",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r52_4",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r52_5",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r52_6",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r52_7",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r52_8",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r52_9",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r52_10",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_0",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_1",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_2",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_3",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_4",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_5",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_6",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_7",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_8",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_9",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_10",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_11",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_12",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_13",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_14",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_15",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_16",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_17",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_18",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_19",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_20",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_21",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_22",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_23",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_24",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_25",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_26",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_27",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_28",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_29",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_30",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_31",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_32",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_33",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_34",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_35",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_36",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_37",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r53_38",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r54_0",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r54_1",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r54_2",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r54_3",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r54_4",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r54_5",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r54_6",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r54_7",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r54_8",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r55_0",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r55_1",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r55_2",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r55_3",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r55_4",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r55_5",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r55_6",
+   "raison": "autre personnage (hérisson noir et rouge, non recoloré)"
+  },
+  {
+   "image": "r56_0",
+   "raison": "texte / étiquette de section"
+  },
+  {
+   "image": "r56_5",
+   "raison": "fragment isolé"
+  },
+  {
+   "image": "r57_0",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r57_1",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r57_2",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r57_4",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r57_5",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r57_6",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r57_7",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r58_0",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r58_1",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r58_2",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r58_3",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r58_4",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r58_5",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r58_6",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r58_7",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r58_8",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r58_9",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r59_0",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r59_1",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r59_2",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r59_3",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r59_4",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r59_5",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r59_6",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r59_7",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r59_8",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r60_0",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r60_1",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r60_2",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r60_3",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r60_4",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r60_5",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r60_6",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r60_7",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r60_8",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r60_9",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r61_0",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r61_1",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r61_2",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r61_3",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r61_4",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r61_5",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r62_0",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r62_1",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r62_2",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r62_3",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r62_4",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r62_5",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r62_6",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r62_7",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r62_8",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r63_0",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r63_1",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r63_2",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r63_3",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r63_4",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r63_5",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r63_6",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r63_7",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r64_0",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r64_1",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r64_2",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r64_3",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r64_4",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r64_5",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r64_6",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r64_7",
+   "raison": "sprite en couleurs jaune/bleu (gabarit non recoloré), pas aux couleurs du perso"
+  },
+  {
+   "image": "r65_0",
+   "raison": "texte / étiquette de section"
+  }
+ ],
+ "manque": [
+  "flotter/voler en forme de base (seulement la pose fixe vol_plane r67_17 ; la forme cristal flotte)",
+  "à terre, se relève du sol, KO, vaincu/désintégration (substitut : disparait en fondu, ou passer à la forme cristal)",
+  "rayon d'énergie noire continu et vraie sphère tirée : seulement la pose tir_paume + l'effet sphere_sombre_rotation (la section BLAST est un autre perso)",
+  "animation de parole (bouche) : alterner les poses fixes",
+  "vraie surprise et peur (substitut : surpris r57_3)",
+  "les sprites de dégâts jaunes/bleus (r57-r64 : projeté, à terre, etc.) existent mais ne sont pas à ses couleurs : à recolorer avant usage",
+  "transformation vers le cristal : elle est sur la planche chronox2 (anim 'transformation')",
+  "ATTENTION découpe : des pixels cyan (couleur du fond, légèrement différente) restent opaques dans de nombreux sprites (sheet_rgba) : à nettoyer au rendu (clé de couleur ~#44E0F0)"
+ ],
+ "meilleure_pose_dialogue": "r66_0",
+ "notes": "Regarde à DROITE sur toute la planche sauf exceptions notées (poing_volant, reflexion, doigt_leve, ricane_main_visage, profil_gauche = G). Noms partagés avec chronox2 : idle, idle_calme, idle_combat, parle, marche, dash, saute, tombe, atterrit, coup_de_poing, coup_de_poing_2, coup_court, griffe, coup_de_pied, coup_de_pied_haut, coup_de_pied_tournant, combo_pieds, charge, rire, garde, touche, touche_lourd, projete, invocation_face, tir_paume. Les cases du coin droit (artworks, carte, palettes, persos de comparaison) ne doivent jamais être utilisées."
+}

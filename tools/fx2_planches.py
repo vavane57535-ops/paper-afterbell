@@ -11,6 +11,7 @@ import cv2
 from engine import kit, render, fx2      # noqa: F401  (fx2 enregistre les kinds)
 
 OUT = os.path.join(ROOT, 'out', 'film2', 'fx')
+PLEIN = ('r_vent',)
 Z = 5.0
 # (nom du fichier, [(kind, durée, couche, params, attach?)], âges à montrer, zoom)
 CAS = [
@@ -80,7 +81,8 @@ def planche(cas):
         t1 = time.time()
         fr = render.render_frame(D.frames[1 + a], with_ui=False)
         dt.append(time.time() - t1)
-        fr = cv2.resize(fr, (960, 540), interpolation=cv2.INTER_AREA)
+        if z >= 5.0 and nom not in PLEIN: fr = np.ascontiguousarray(fr[330:870, 480:1440])      # détail à l'échelle 1
+        else: fr = cv2.resize(fr, (960, 540), interpolation=cv2.INTER_AREA)
         cv2.putText(fr, f'{nom}  age {a}', (14, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 0), 4, cv2.LINE_AA)
         cv2.putText(fr, f'{nom}  age {a}', (14, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2, cv2.LINE_AA)
         ims.append(fr)

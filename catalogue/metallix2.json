@@ -1,0 +1,1236 @@
+{
+ "perso": "Metallix",
+ "key": "metallix2",
+ "forme": "Ultimate Metallix (forme de base du film 2)",
+ "planche": "pack/references/sprites_film2/Metallix_Ultimate.png",
+ "dossier_sprites": "assets/sprites/metallix2",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 54,
+ "style": "Planche « Ultimate Metallix » (sprites style Sonic Advance / Battle, GBA), pixels 1:1, contour sombre ; métal bleu-violet, chrome gris, yeux rouges, emblème rouge en V sur la poitrine, chaussures rouges. Même échelle que catalogue/metallix.json et supermetallix.",
+ "animations": [
+  {
+   "nom": "idle",
+   "categorie": "idle",
+   "images": [
+    "r1_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Debout de profil vers la droite, jambes légèrement écartées, bras le long du corps, poings serrés, yeux rouges allumés. Image fixe.",
+   "usage": "Metallix (forme Ultimate) immobile au sol ; pose de base des dialogues en plan moyen.",
+   "interdit": "Ne pas l'animer en boucle avec r1_1 ou r0_0 (effet GIF)."
+  },
+  {
+   "nom": "idle_face",
+   "categorie": "idle",
+   "images": [
+    "r1_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "De face, debout, bras écartés du corps, poings ouverts, yeux rouges. Image fixe.",
+   "usage": "Plan de face (arrivée, menace frontale, champ/contrechamp de face).",
+   "interdit": "Pas pour un plan de profil."
+  },
+  {
+   "nom": "geste_parole",
+   "categorie": "parole",
+   "images": [
+    "r1_0",
+    "r1_1",
+    "r1_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 5,
+   "description": "Debout de profil : il avance légèrement la main gauche (r1_1) puis revient à l'idle. Pas de bouche animée sur la planche.",
+   "usage": "Ponctuer UNE réplique (un geste au début), puis rester sur l'idle fixe.",
+   "interdit": "Ne pas boucler pendant toute la réplique."
+  },
+  {
+   "nom": "vol_stationnaire",
+   "categorie": "idle",
+   "images": [
+    "r1_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "En l'air de profil vers la droite, jambes tendues et serrées, pointes des pieds vers le bas, bras près du corps. Image fixe (pas de flamme dessinée).",
+   "usage": "Metallix qui plane / reste en l'air pendant un dialogue ; ajouter l'effet flamme_propulseur sous les pieds si on veut montrer les propulseurs.",
+   "interdit": "Ne pas l'utiliser posé au sol (pieds en pointe = en l'air)."
+  },
+  {
+   "nom": "vol_stationnaire_propulseurs",
+   "categorie": "idle",
+   "images": [
+    "r3_3",
+    "r3_4"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "En l'air de profil, griffes ouvertes devant lui, gerbe de flammes jaunes sous les pieds ; les 2 images ne diffèrent que par la flamme (scintillement).",
+   "usage": "Décollage / vol sur place menaçant, montée en puissance avant un assaut aérien.",
+   "interdit": "La boucle ne concerne que la flamme : ne pas l'utiliser au sol."
+  },
+  {
+   "nom": "vol_combat",
+   "categorie": "idle",
+   "images": [
+    "r1_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "En l'air de profil, genou droit relevé, griffes ouvertes à hauteur de poitrine, garde haute. Image fixe.",
+   "usage": "Garde en plein vol pendant le duel aérien, entre deux échanges.",
+   "interdit": ""
+  },
+  {
+   "nom": "vol_griffes",
+   "categorie": "emotion",
+   "images": [
+    "r3_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "En l'air de profil, jambes pendantes, les deux mains ouvertes en griffes vers l'avant, menaçant.",
+   "usage": "Menace en vol, juste avant de fondre sur Evan.",
+   "interdit": ""
+  },
+  {
+   "nom": "decolle",
+   "categorie": "saut",
+   "images": [
+    "r0_2",
+    "r0_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "r0_2 : debout, poing ramené contre la poitrine ; r0_3 : il s'élève, poing tendu droit vers le haut, jambes tendues.",
+   "usage": "Décollage vertical façon super-héros (le moteur fait monter le perso).",
+   "interdit": "Pas pour un uppercut (le poing ne frappe personne)."
+  },
+  {
+   "nom": "tombe",
+   "categorie": "saut",
+   "images": [
+    "r2_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "En l'air de profil, un genou plié, l'autre jambe pendante, bras le long du corps.",
+   "usage": "Descente / chute contrôlée avant un atterrissage.",
+   "interdit": "Pas pour une chute après un coup (utiliser projete)."
+  },
+  {
+   "nom": "atterrit",
+   "categorie": "saut",
+   "images": [
+    "r0_4",
+    "r0_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Atterrissage lourd : r0_4 accroupi très bas, jambe avant pliée, main tendue vers l'avant ; r0_5 se redresse à moitié, toujours accroupi.",
+   "usage": "Atterrissage lourd (ajouter tremblement + onde_de_choc au sol à l'image 0), puis enchaîner sur idle.",
+   "interdit": ""
+  },
+  {
+   "nom": "atterrit_face",
+   "categorie": "saut",
+   "images": [
+    "r0_14"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "De face, accroupi très bas, bras écartés, mains au sol.",
+   "usage": "Atterrissage lourd vu de face (arrivée spectaculaire).",
+   "interdit": ""
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r13_8",
+    "r13_9",
+    "r13_10",
+    "r13_11",
+    "r13_12",
+    "r13_13",
+    "r13_14",
+    "r13_15"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Marche de profil vers la droite, 8 images, bras le long du corps, yeux rouges allumés.",
+   "usage": "Marche lente et menaçante.",
+   "interdit": ""
+  },
+  {
+   "nom": "marche_eteint",
+   "categorie": "deplacement",
+   "images": [
+    "r13_0",
+    "r13_1",
+    "r13_2",
+    "r13_3",
+    "r13_4",
+    "r13_5",
+    "r13_6",
+    "r13_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Même marche de profil mais YEUX ÉTEINTS (noirs, sans rouge).",
+   "usage": "Robot sous contrôle / somnambule, ou avant sa réactivation.",
+   "interdit": "Pas pour Metallix en pleine conscience (yeux éteints)."
+  },
+  {
+   "nom": "marche_face",
+   "categorie": "deplacement",
+   "images": [
+    "r15_8",
+    "r15_9",
+    "r15_10",
+    "r15_11",
+    "r15_12",
+    "r15_13",
+    "r15_14",
+    "r15_15"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Marche de face vers la caméra, 8 images, yeux rouges.",
+   "usage": "Metallix qui avance vers la caméra.",
+   "interdit": "Pas pour un déplacement latéral."
+  },
+  {
+   "nom": "court",
+   "categorie": "deplacement",
+   "images": [
+    "r12_0",
+    "r12_1",
+    "r12_2",
+    "r12_3",
+    "r12_4",
+    "r12_5",
+    "r12_6",
+    "r12_7",
+    "r12_8",
+    "r12_9",
+    "r12_10",
+    "r12_11",
+    "r12_12",
+    "r12_13"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 16,
+   "description": "Course de profil vers la droite, buste penché, poings serrés, 14 images (deux séries de 3 grandes foulées + 4 images jambes croisées, r12_0-6 puis r12_7-13).",
+   "usage": "Course au sol (si la boucle semble saccadée, ne garder que r12_0-6).",
+   "interdit": ""
+  },
+  {
+   "nom": "vol_avant",
+   "categorie": "deplacement",
+   "images": [
+    "r17_0",
+    "r17_1",
+    "r17_2"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Vol horizontal vers la droite, corps à plat, jambes tendues derrière, bras ramenés le long du corps (les 3 images bougent à peine).",
+   "usage": "Vol rapide avec propulseurs (ajouter flamme_propulseur derrière les pieds).",
+   "interdit": ""
+  },
+  {
+   "nom": "dash",
+   "categorie": "deplacement",
+   "images": [
+    "r17_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Corps presque horizontal au ras du sol, bras derrière, ruée vers la droite.",
+   "usage": "Dash propulsé très rapide (avec trainées / onde_de_choc).",
+   "interdit": ""
+  },
+  {
+   "nom": "ruee_griffe",
+   "categorie": "attaque",
+   "images": [
+    "r17_6",
+    "r17_7",
+    "r17_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "r17_6 ramassé, poing armé ; r17_7-8 il se jette vers la droite, griffe tendue en avant, corps presque à l'horizontale.",
+   "usage": "Charge propulsée qui frappe de la griffe (contact à l'image 2).",
+   "interdit": ""
+  },
+  {
+   "nom": "dash_pointe",
+   "categorie": "deplacement",
+   "images": [
+    "r17_4",
+    "r17_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Glissade très basse vers la droite ; en r17_5 il tend le bras et pointe l'index/griffe vers l'avant.",
+   "usage": "Arrivée en glissade qui désigne la cible.",
+   "interdit": ""
+  },
+  {
+   "nom": "boule",
+   "categorie": "special",
+   "images": [
+    "r10_0",
+    "r10_1",
+    "r10_2"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 20,
+   "description": "Boule hérissée bleue (spin dash), noyau blanc au centre, 3 images de rotation.",
+   "usage": "Vrille / spin dash, roulade d'attaque.",
+   "interdit": "Ne pas utiliser pour Evan."
+  },
+  {
+   "nom": "boule_rouge",
+   "categorie": "special",
+   "images": [
+    "r11_0",
+    "r11_1",
+    "r11_2"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 20,
+   "description": "Même boule hérissée, noyau rouge (variante plus agressive).",
+   "usage": "Spin dash chargé / à pleine puissance.",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_poing",
+   "categorie": "attaque",
+   "images": [
+    "r6_2",
+    "r6_3",
+    "r6_4",
+    "r6_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "De profil vers la droite : garde (r6_2-3), poing lancé avec trainée de vitesse (r6_4), bras tendu (r6_5).",
+   "usage": "Direct du droit, contact à l'image 3.",
+   "interdit": ""
+  },
+  {
+   "nom": "combo_griffes",
+   "categorie": "attaque",
+   "images": [
+    "r6_6",
+    "r6_7",
+    "r6_8",
+    "r6_9",
+    "r6_10",
+    "r6_11",
+    "r6_12"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Enchaînement debout, pieds rouges : garde (r6_6), direct droit tendu (r6_7, contact), recul (r6_8), griffe gauche ouverte tendue (r6_9), retours (r6_10-12).",
+   "usage": "Enchaînement rapide du duel ; 2e contact possible à l'image 3.",
+   "interdit": "Ne pas boucler."
+  },
+  {
+   "nom": "rafale_de_coups",
+   "categorie": "attaque",
+   "images": [
+    "r6_15",
+    "r6_16",
+    "r7_12",
+    "r7_14"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Rafale de poings façon « mille coups » : Metallix debout, une dizaine de poings blancs fantômes vers la droite avec traînées.",
+   "usage": "Coup spécial : déluge de coups sur Evan (une seule fois, puis arrêt sur image).",
+   "interdit": "Ne pas boucler longtemps."
+  },
+  {
+   "nom": "coup_de_pied",
+   "categorie": "attaque",
+   "images": [
+    "r5_0",
+    "r5_1",
+    "r5_2",
+    "r5_3",
+    "r5_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Garde haute (r5_0), genou armé (r5_1), coup de pied latéral tendu vers la droite (r5_2), jambe qui revient (r5_3), reprise d'appui (r5_4).",
+   "usage": "Coup de pied latéral au corps.",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_haut",
+   "categorie": "attaque",
+   "images": [
+    "r4_0",
+    "r4_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "r4_0 petit saut genou relevé ; r4_1 coup de pied montant, pied vers le haut à droite.",
+   "usage": "Coup de pied à la tête / qui envoie en l'air.",
+   "interdit": ""
+  },
+  {
+   "nom": "uppercut",
+   "categorie": "attaque",
+   "images": [
+    "r7_0",
+    "r7_1",
+    "r7_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Il s'élève, poing droit levé haut au-dessus de la tête, bouche ouverte (r7_1 contact, r7_2 tenue).",
+   "usage": "Uppercut qui projette l'adversaire vers le haut.",
+   "interdit": ""
+  },
+  {
+   "nom": "uppercut_saute",
+   "categorie": "attaque",
+   "images": [
+    "r4_6",
+    "r4_7",
+    "r4_8",
+    "r4_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "En l'air : genoux repliés (r4_6), bras armés (r4_7-8), poing projeté vers le haut (r4_9).",
+   "usage": "Uppercut aérien pendant le duel en l'air.",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_poing_ruee",
+   "categorie": "attaque",
+   "images": [
+    "r4_11"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Fente basse vers la droite, poing droit tendu, corps penché.",
+   "usage": "Coup de poing en arrivant d'un dash (le moteur gère l'élan).",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_poing_fort",
+   "categorie": "attaque",
+   "images": [
+    "r4_2"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Tourné vers la GAUCHE (vu un peu de dos), grand direct du bras, poing tendu loin vers la gauche, jambes fléchies.",
+   "usage": "Gros coup de poing (une image, avec anticipation/arrêt sur image du moteur).",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_plongeant",
+   "categorie": "attaque",
+   "images": [
+    "r4_4",
+    "r4_5"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Corps en diagonale, pied pointé vers le bas-gauche, bras levé : coup de pied en piqué vers la gauche.",
+   "usage": "Attaque plongeante depuis le ciel.",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_vole",
+   "categorie": "attaque",
+   "images": [
+    "r4_12",
+    "r4_13"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Corps à l'horizontale, pieds en avant vers la GAUCHE (coup de pied sauté).",
+   "usage": "Coup de pied volant horizontal.",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_retourne",
+   "categorie": "attaque",
+   "images": [
+    "r4_14",
+    "r4_15"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "De trois quarts face, jambe lancée très haut vers le haut-gauche (coup de pied haut circulaire).",
+   "usage": "Coup de pied haut puissant.",
+   "interdit": ""
+  },
+  {
+   "nom": "griffe_montante",
+   "categorie": "attaque",
+   "images": [
+    "r5_16",
+    "r5_17",
+    "r5_18",
+    "r5_19"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Tourné vers la gauche, bras griffe levé, grande traînée blanche verticale qui s'efface en 4 images.",
+   "usage": "Taillade de griffe montante.",
+   "interdit": ""
+  },
+  {
+   "nom": "tir_canon_bras",
+   "categorie": "attaque",
+   "images": [
+    "r18_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Accroupi en fente vers la droite, bras droit tendu transformé en canon (embout bleu).",
+   "usage": "Pose de tir de rayon depuis le bras (ajouter rayon_laser / projectile_energie partant du bout du canon, vers la droite).",
+   "interdit": ""
+  },
+  {
+   "nom": "tir_minigun",
+   "categorie": "attaque",
+   "images": [
+    "r18_1",
+    "r18_2",
+    "r18_3"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 15,
+   "description": "Même fente, bras transformé en mitrailleuse à canons rotatifs (canons qui tournent).",
+   "usage": "Rafale de tirs (boucle autorisée pendant la rafale, avec projectiles).",
+   "interdit": ""
+  },
+  {
+   "nom": "tir_main",
+   "categorie": "attaque",
+   "images": [
+    "r19_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Debout de profil, bras tendu vers la droite, main-canon (petit canon blanc) pointée devant.",
+   "usage": "Tir de rayon depuis la main.",
+   "interdit": ""
+  },
+  {
+   "nom": "charge",
+   "categorie": "special",
+   "images": [
+    "r19_3",
+    "r19_4"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "En l'air, mains jointes devant la poitrine qui concentrent de l'énergie blanche, jambes pendantes.",
+   "usage": "Charge d'un tir (avec boule_energie qui grossit entre ses mains).",
+   "interdit": ""
+  },
+  {
+   "nom": "tir_charge",
+   "categorie": "attaque",
+   "images": [
+    "r19_5"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Tourné vers la GAUCHE, jambes écartées, gros canon tenu à deux mains pointé vers la gauche.",
+   "usage": "Décharge du tir chargé (gros projectile_energie).",
+   "interdit": ""
+  },
+  {
+   "nom": "canons_epaules",
+   "categorie": "attaque",
+   "images": [
+    "r19_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "De trois quarts, deux gros canons sortis sur les épaules, griffes ouvertes.",
+   "usage": "Pose de bombardement / menace d'artillerie.",
+   "interdit": ""
+  },
+  {
+   "nom": "tir_torse",
+   "categorie": "attaque",
+   "images": [
+    "r20_4",
+    "r20_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Le plastron s'ouvre : r20_4 de trois quarts, poitrine ouverte sur un noyau ; r20_5 de face, cavité du torse ouverte, bras écartés.",
+   "usage": "Tir de rayon depuis le torse (rayon partant de la cavité de la poitrine).",
+   "interdit": ""
+  },
+  {
+   "nom": "touche_leger",
+   "categorie": "degat",
+   "images": [
+    "r9_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Plié en avant, épaules rentrées, recule sous le coup.",
+   "usage": "Coup léger encaissé.",
+   "interdit": ""
+  },
+  {
+   "nom": "touche",
+   "categorie": "degat",
+   "images": [
+    "r9_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Debout, tête rejetée en arrière, bras écartés vers l'arrière.",
+   "usage": "Coup encaissé au visage.",
+   "interdit": ""
+  },
+  {
+   "nom": "touche_lourd",
+   "categorie": "degat",
+   "images": [
+    "r8_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "Projeté en arrière, tête et buste rejetés, bras ouverts, jambes fléchies.",
+   "usage": "Gros coup encaissé juste avant d'être projeté.",
+   "interdit": ""
+  },
+  {
+   "nom": "projete",
+   "categorie": "degat",
+   "images": [
+    "r9_4",
+    "r9_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "r9_4 en l'air, jambes vers l'avant, bras qui battent ; r9_5 à l'horizontale sur le dos, yeux fermés.",
+   "usage": "Éjecté en arrière par un gros coup (trajectoire gérée par le moteur).",
+   "interdit": "Pas pour un saut volontaire."
+  },
+  {
+   "nom": "a_genoux",
+   "categorie": "degat",
+   "images": [
+    "r9_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "À genoux, penché en avant, une main au sol, yeux rouges.",
+   "usage": "Épuisé / sonné après un échange, avant de se relever.",
+   "interdit": ""
+  },
+  {
+   "nom": "court_circuit",
+   "categorie": "degat",
+   "images": [
+    "r8_1",
+    "r8_2",
+    "r8_4",
+    "r8_5"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "À genoux, yeux éteints, des arcs électriques blancs crépitent autour de lui (r8_2, r8_4).",
+   "usage": "Endommagé / court-circuit après une grosse attaque.",
+   "interdit": ""
+  },
+  {
+   "nom": "se_rallume",
+   "categorie": "transition",
+   "images": [
+    "r8_5",
+    "r8_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 4,
+   "description": "À genoux, les yeux se rallument en rouge (r8_6).",
+   "usage": "Il revient à lui après le court-circuit.",
+   "interdit": ""
+  },
+  {
+   "nom": "se_releve",
+   "categorie": "transition",
+   "images": [
+    "r9_1",
+    "r0_5",
+    "r1_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Montage : à genoux (r9_1) -> accroupi (r0_5) -> debout (r1_0).",
+   "usage": "Se relève après avoir été sonné.",
+   "interdit": ""
+  },
+  {
+   "nom": "ko_assis",
+   "categorie": "ko",
+   "images": [
+    "r9_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 1,
+   "description": "De face, assis au sol jambes tendues, bras écartés, yeux ÉTEINTS.",
+   "usage": "Désactivé / KO (fin du combat).",
+   "interdit": "Pas pour une pause ou une pose de repos."
+  },
+  {
+   "nom": "activation",
+   "categorie": "transition",
+   "images": [
+    "r20_1",
+    "r20_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 4,
+   "description": "De face, bras écartés : yeux éteints (r20_1) puis yeux rouges allumés (r20_2).",
+   "usage": "Réactivation / démarrage du robot.",
+   "interdit": ""
+  },
+  {
+   "nom": "activation_accroupi",
+   "categorie": "transition",
+   "images": [
+    "r2_6",
+    "r2_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 4,
+   "description": "Accroupi de face, main tendue : yeux éteints puis allumés.",
+   "usage": "Démarrage / retour au combat depuis le sol.",
+   "interdit": ""
+  },
+  {
+   "nom": "cri_de_puissance",
+   "categorie": "special",
+   "images": [
+    "r21_0",
+    "r21_1",
+    "r21_2",
+    "r21_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "En l'air yeux éteints (r21_0), se ramasse (r21_1), tête rejetée en arrière, bouche grande ouverte (r21_2-3).",
+   "usage": "Montée en puissance / début de transformation (ajouter éclairs, aura).",
+   "interdit": "Ne pas confondre avec une mort."
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "idle",
+   "image": "r1_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout de profil, yeux rouges.",
+   "usage": "Dialogue : neutre, sûr de lui."
+  },
+  {
+   "nom": "idle_face",
+   "image": "r1_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, debout.",
+   "usage": "Dialogue de face."
+  },
+  {
+   "nom": "garde",
+   "image": "r5_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Garde haute, poings levés près de la tête.",
+   "usage": "Garde / attente d'un coup."
+  },
+  {
+   "nom": "pose_de_combat",
+   "image": "r2_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Fente, griffes ouvertes, prêt à bondir.",
+   "usage": "Face-à-face avant le duel."
+  },
+  {
+   "nom": "menace",
+   "image": "r3_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout, griffes ouvertes devant lui, buste penché.",
+   "usage": "Dialogue : menaçant."
+  },
+  {
+   "nom": "bras_croises",
+   "image": "r1_13",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De profil, bras replié en travers du ventre.",
+   "usage": "Dialogue : hautain, dédaigneux."
+  },
+  {
+   "nom": "bras_croises_face",
+   "image": "r1_5",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, bras croisés sur le ventre.",
+   "usage": "Dialogue de face : hautain."
+  },
+  {
+   "nom": "rire",
+   "image": "r2_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tête rejetée en arrière, griffes ouvertes, éclat de rire.",
+   "usage": "Rire maléfique au sol."
+  },
+  {
+   "nom": "rire_en_vol",
+   "image": "r3_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "En l'air, tête rejetée en arrière, griffes ouvertes.",
+   "usage": "Rire maléfique en vol."
+  },
+  {
+   "nom": "rire_face",
+   "image": "r0_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, accroupi, bras écartés, bouche grande ouverte.",
+   "usage": "Rire / provocation de face."
+  },
+  {
+   "nom": "tend_la_main",
+   "image": "r19_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De profil, bras tendu, main grande ouverte en griffe vers l'avant.",
+   "usage": "Dialogue : ordre, menace (« donne-moi… ») ; à défaut de pose « pointe »."
+  },
+  {
+   "nom": "scan",
+   "image": "r0_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout, main ouverte avancée devant lui, l'autre près de la tête.",
+   "usage": "Analyse / scan de l'adversaire (doute : pose d'intro ambiguë)."
+  },
+  {
+   "nom": "vol_stationnaire",
+   "image": "r1_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "En l'air, jambes tendues.",
+   "usage": "Dialogue en vol."
+  },
+  {
+   "nom": "a_genoux_eteint",
+   "image": "r8_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "À genoux, yeux éteints.",
+   "usage": "Désactivé à genoux."
+  },
+  {
+   "nom": "immobile_eteint",
+   "image": "r15_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face, debout droit, pieds joints, bras le long du corps, YEUX ÉTEINTS (noirs, aucun rouge). Pose neutre parfaitement immobile.",
+   "usage": "Robot désactivé debout : à utiliser pour « Itsu » (autre robot éteint, recoloration possible)."
+  },
+  {
+   "nom": "immobile_eteint_profil",
+   "image": "r13_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De profil vers la droite, jambes presque jointes (image de marche la plus neutre), yeux éteints.",
+   "usage": "Variante de profil pour Itsu désactivé (à défaut de mieux)."
+  },
+  {
+   "nom": "eteint_en_vol",
+   "image": "r20_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De trois quarts, flottant, yeux éteints.",
+   "usage": "Robot en suspension, éteint."
+  }
+ ],
+ "effets": [
+  {
+   "nom": "flamme_propulseur",
+   "images": [
+    "r25_4"
+   ],
+   "description": "Jet de flamme blanc-bleu vertical (s'élargit vers le haut) : à placer sous les pieds (retourner verticalement si on veut une flamme vers le bas)."
+  },
+  {
+   "nom": "aura_bleue",
+   "images": [
+    "r25_5"
+   ],
+   "description": "Deux gerbes de flammes bleues (aura / flamme au sol de part et d'autre)."
+  },
+  {
+   "nom": "onde_de_choc_sol",
+   "images": [
+    "r25_7"
+   ],
+   "description": "Vague de poussière blanc-bleu au sol (atterrissage lourd, dash)."
+  },
+  {
+   "nom": "anneau_de_choc",
+   "images": [
+    "r25_27"
+   ],
+   "description": "Anneau bleu très large, vu à plat (onde de choc au sol)."
+  },
+  {
+   "nom": "eclat_jaune",
+   "images": [
+    "r25_3",
+    "r25_6"
+   ],
+   "description": "Éclat d'énergie jaune et blanc pointé vers la droite (flash de tir / impact)."
+  },
+  {
+   "nom": "projectile_energie",
+   "images": [
+    "r26_1",
+    "r26_2",
+    "r27_9"
+   ],
+   "description": "Projectile d'énergie jaune en flèche, pointe vers la droite."
+  },
+  {
+   "nom": "boule_energie",
+   "images": [
+    "r27_0",
+    "r27_1",
+    "r27_2",
+    "r27_3"
+   ],
+   "description": "Boule d'énergie jaune qui se charge (de plus en plus d'éclairs blancs) : tir chargé."
+  },
+  {
+   "nom": "rayon_laser_rouge",
+   "images": [
+    "r23_0",
+    "r23_4",
+    "r23_5",
+    "r23_6",
+    "r23_7"
+   ],
+   "description": "Rayon laser rouge : départ (r23_0), vertical (r23_4), incliné (r23_5), diagonale (r23_6), horizontal (r23_7). Choisir l'image selon l'angle."
+  },
+  {
+   "nom": "rayon_laser_magenta",
+   "images": [
+    "r23_8",
+    "r23_12",
+    "r23_13",
+    "r23_14",
+    "r23_15"
+   ],
+   "description": "Même rayon en magenta (départ, vertical, incliné, diagonale, horizontal)."
+  },
+  {
+   "nom": "rayon_vertical_long",
+   "images": [
+    "r24_0",
+    "r24_1",
+    "r24_2",
+    "r24_3"
+   ],
+   "description": "Rayons verticaux (rouge court/long, magenta court/long)."
+  },
+  {
+   "nom": "eclairs",
+   "images": [
+    "r27_4",
+    "r27_5",
+    "r27_6",
+    "r27_7",
+    "r27_8",
+    "r8_3"
+   ],
+   "description": "Petits éclairs blancs (court-circuit, étincelles)."
+  },
+  {
+   "nom": "poings_rafale",
+   "images": [
+    "r25_12",
+    "r25_13",
+    "r25_28",
+    "r25_32",
+    "r7_13"
+   ],
+   "description": "Poings blancs fantômes avec traînées (à ajouter sur une rafale de coups vers la droite)."
+  },
+  {
+   "nom": "trainee_griffe",
+   "images": [
+    "r6_14",
+    "r25_11"
+   ],
+   "description": "Petit arc gris de taillade."
+  },
+  {
+   "nom": "entaille_magenta",
+   "images": [
+    "r25_33",
+    "r25_34",
+    "r25_35",
+    "r25_36",
+    "r25_37",
+    "r25_38",
+    "r25_39"
+   ],
+   "description": "Grandes entailles d'énergie magenta (coups d'épée / taillades spéciales)."
+  },
+  {
+   "nom": "mains_geantes",
+   "images": [
+    "r25_30",
+    "r25_31"
+   ],
+   "description": "Deux énormes mains de métal grises (prise / écrasement géant)."
+  }
+ ],
+ "a_eviter": [
+  {
+   "image": "r2_4",
+   "raison": "Metallix tient la tête arrachée d'un autre personnage (Knuckles) : violent et hors sujet."
+  },
+  {
+   "image": "r2_8",
+   "raison": "Silhouette assombrie ambiguë (téléportation ? ombre ?) : sens incertain."
+  },
+  {
+   "image": "r0_6",
+   "raison": "Accroupi avec une cape bleue (intro) : accessoire qui n'apparaît nulle part ailleurs."
+  },
+  {
+   "image": "r2_5",
+   "raison": "Pose avec une cape marron : accessoire."
+  },
+  {
+   "image": "r22_0",
+   "raison": "Portrait pixel-art géant (autre échelle) : seulement en insert gros plan, jamais comme sprite."
+  },
+  {
+   "image": "r22_1",
+   "raison": "Gros plan d'œil (pixel art, autre échelle)."
+  },
+  {
+   "image": "r25_2",
+   "raison": "Grosse capsule / réacteur gris : objet, pas Metallix."
+  },
+  {
+   "image": "r24_4",
+   "raison": "Émeraude jaune (objet)."
+  },
+  {
+   "image": "r25_14",
+   "raison": "Anneau doré (objet)."
+  },
+  {
+   "image": "r38_0",
+   "raison": "Texte des crédits de la planche."
+  },
+  {
+   "image": "r28_0",
+   "raison": "Lignes 28 à 37 = pièces détachées (têtes, bras, jambes, torses) : jamais comme perso."
+  }
+ ],
+ "manque": [
+  "freine / dérape",
+  "pointe du doigt debout (substitut : tend_la_main r19_0, ou dash_pointe r17_5)",
+  "bouclier / barrière d'énergie (r18_4 = disque gris tenu à la main, sens incertain)",
+  "à terre allongé (seulement projete r9_5 en l'air et ko_assis r9_2)",
+  "explosion / défaite (seulement eclat_jaune et eclairs ; pas d'explosion dessinée)",
+  "transformation vers Super Metallix (seulement cri_de_puissance / activation, aucune image de passage au doré)",
+  "tristesse, peur, surprise, réflexion",
+  "bouche qui parle"
+ ],
+ "meilleure_pose_dialogue": "r1_0",
+ "notes": "Découpe REFAITE (planche nettoyée des cadres/textes rouges, une image = son seul sprite, lignes dans l'ordre de lecture de chaque cadre ; voir boxes.json « row_sections »). Lignes : 0 Intro, 1-3 Idles/Poses, 4-7 coups, 8-9 dégâts, 10-11 spin dash, 12-17 déplacements, 18-19 tirs, 20-21 Power Up, 22 pixel art, 23-27 effets, 28-37 pièces détachées, 38 crédits. ATTENTION : la plupart des sprites regardent à DROITE, mais plusieurs coups (coup_de_poing_fort, coup_de_pied_plongeant/vole/retourne, griffe_montante, tir_charge) regardent à GAUCHE : respecter le champ « regarde » de chaque animation. Yeux éteints (aucun pixel rouge) : r13_0-7, r14_0-7, r15_0-7, r16_0-7, r20_0-1, r21_0, r2_6, r8_0-5, r9_2. Autres marches : r14_8-15 (profil, variante), r16_8-15 (face, variante). Les poses de face r3_10/r3_11 ont un plastron en V différent (armure de l'intro)."
+}

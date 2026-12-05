@@ -30,7 +30,7 @@ POUSSIERES = {      # (clair, ombre) BGR
     'sombre': ('#3a2450', '#0e0816'), 'feu': ('#6a5a50', '#221c1a'),
 }
 MATIERES = {        # (clair, moyen, sombre)
-    'beton': ('#c9c5bc', '#8f8a82', '#56524d'), 'pierre': ('#a19d98', '#6d6965', '#3f3c3a'), 'terre': ('#8f6c48', '#5f452c', '#35261a'),
+    'beton': ('#aeaaa0', '#7a766e', '#45413c'), 'pierre': ('#a19d98', '#6d6965', '#3f3c3a'), 'terre': ('#8f6c48', '#5f452c', '#35261a'),
     'metal': ('#c2ccd8', '#737d8a', '#363d47'), 'cristal': ('#8a48c8', '#2c1244', '#12061e'), 'bois': ('#b08858', '#74552f', '#3e2c18'),
 }
 
@@ -55,11 +55,11 @@ def _pal(c):
 
 
 def _ramp(I, c):
-    """intensité (0..2+) -> BGR float : couleur saturée (I<0,5) -> claire (≈1,2) -> blanc (≥1,9)"""
+    """intensité (0..2,5) -> BGR float : couleur saturée (I<0,6) -> claire (≈1,5) -> blanc (≥2,2)"""
     o, m = _pal(c)
     a = np.clip(I, 0, 1)[..., None]
-    b = np.clip((I - 0.45) / 0.75, 0, 1)[..., None]
-    w = np.clip((I - 1.05) / 0.85, 0, 1)[..., None]
+    b = np.clip((I - 0.6) / 0.9, 0, 1)[..., None]
+    w = np.clip((I - 1.3) / 0.9, 0, 1)[..., None]
     return o * a + (m - o) * b + (BLANC - m) * w
 
 
@@ -254,8 +254,8 @@ def _ring_light(dst, cx, cy, R, wd, flat, col, alpha):
     a = np.linspace(0, 2 * math.pi, 73, dtype=np.float32)
     pts = np.stack([cx + np.cos(a) * R, cy + np.sin(a) * R * flat], 1)
     c = tuple(float(v) for v in col)
-    line_mask_draw(dst, [pts], c, width=max(2.0, wd), alpha=alpha * 0.55, blur=max(1.0, wd * 0.8))
-    line_mask_draw(dst, [pts], (255, 255, 255), width=max(1.2, wd * 0.25), alpha=alpha * 0.6, blur=0.7)
+    line_mask_draw(dst, [pts], c, width=max(2.0, wd), alpha=alpha * 0.6, blur=max(1.5, wd * 1.1))
+    line_mask_draw(dst, [pts], (255, 255, 255), width=max(1.2, wd * 0.3), alpha=alpha * 0.3, blur=max(1.0, wd * 0.35))
 
 
 def _ground_light(dst, cam, x, y_sol, r, col, gain, plat=0.24):
@@ -277,9 +277,9 @@ def _puff(k):
         nz = gfx.fbm(n, n, 7100 + k, octaves=4, base=3)
         nz2 = gfx.fbm(n, n, 7200 + k, octaves=4, base=6)
         rr = np.hypot(u, v)
-        al = np.clip(1.12 - rr * (1.0 + 0.9 * (nz - 0.5)) * 1.3, 0, 1)
-        al = al * al * (3 - 2 * al) * (0.55 + 0.45 * nz2) * np.clip((1 - rr) * 5, 0, 1)
-        sh = np.clip(0.5 - 0.55 * v + 0.9 * (nz2 - 0.5), 0, 1)       # 1 = face éclairée (haut), 0 = ombre (bas)
+        al = np.clip((1.18 - rr * (1.0 + 0.9 * (nz - 0.5)) * 1.3) * 1.5, 0, 1)
+        al = al * al * (3 - 2 * al) * (0.72 + 0.28 * nz2) * np.clip((1 - rr) * 5, 0, 1)
+        sh = np.clip(0.5 - 0.75 * v + 1.3 * (nz2 - 0.5), 0, 1)       # 1 = face éclairée (haut), 0 = ombre (bas)
         t = _PUFF[k] = (al.astype(np.float32), sh.astype(np.float32))
     return t
 
@@ -417,7 +417,7 @@ def _chunks(dst, cam, age, seed, x, y, n, speed, ang, spread, g, floor, mat, siz
     for i in range(int(n)):
         a = math.radians(ang + (A[i, 0] - 0.5) * spread)
         v = speed * (0.35 + 0.8 * A[i, 1])
-        sz = size * (0.45 + 1.0 * A[i, 2] ** 1.6) * z
+        sz = size * (0.5 + 1.5 * A[i, 2] ** 2.2) * z
         lf = life * (0.7 + 0.3 * A[i, 8])
         if age >= lf or sz < 0.8: continue
         px, py, vx, vy, nb = _traj(x, y, math.cos(a) * v, math.sin(a) * v, g, age, floor)
@@ -451,7 +451,7 @@ def _chunks(dst, cam, age, seed, x, y, n, speed, ang, spread, g, floor, mat, siz
                 if A[i, 7] > 0.6: _sglow(dst, float(P[0][0]), float(P[0][1]), sz * 0.8, None, glow, 0.7 * al)
         else:
             hi = ctr + (P - ctr) * 0.62 + np.array([-sz * 0.12, -sz * 0.2], np.float32)       # face du dessus, éclairée
-            fill_poly(dst, hi.astype(np.float32), c0, al * 0.85, blur=0.6)
+            fill_poly(dst, hi.astype(np.float32), c0, al * 0.7, blur=0.8)
             lo = ctr + (P - ctr) * 0.9
             lo = lo[lo[:, 1] > ctr[1]]
             if len(lo) >= 2:
@@ -517,9 +517,9 @@ def r_poussiere(dst, cam, age, dur, seed, p):
     noire, blanche, sombre, feu ou '#hex'), dir (None = s'étale des deux côtés au ras du sol ; sinon angle de la poussée),
     vitesse, etale, montee (monde/image), alpha, ouverture (degrés autour de dir)"""
     age = float(age); z = cam.z
-    n = int(p.get('n', 10)); r = rng(seed)
+    n = int(p.get('n', 14)); r = rng(seed)
     A = r.random((n, 8))
-    size = p.get('taille', 9.0); sp = p.get('vitesse', 1.6); spread = p.get('etale', 1.0); rise = p.get('montee', 0.22)
+    size = p.get('taille', 9.0); sp = p.get('vitesse', 2.2); spread = p.get('etale', 1.0); rise = p.get('montee', 0.22)
     dirr = p.get('dir'); op = p.get('alpha', 0.8); ouv = p.get('ouverture', 70.0)
     clair, ombre = _pous_pal(p.get('couleur', 'sable'))
     items = []
@@ -536,8 +536,8 @@ def r_poussiere(dst, cam, age, dur, seed, p):
         k = (1 - math.exp(-0.11 * ta)) / 0.11
         px = p['x'] + math.cos(a) * v * k * spread + (A[i, 4] - 0.5) * size * 0.9
         py = p.get('y', 0.0) + math.sin(a) * v * k + rise * ta * (0.4 + A[i, 5]) + size * 0.3 * A[i, 6]
-        rad = size * (0.4 + 0.8 * (1 - math.exp(-ta * 0.2))) * (0.7 + 0.6 * A[i, 7]) + 0.015 * size * ta
-        al = op * min(1.0, ta / 2.5) * (1 - u) ** 1.5
+        rad = size * (0.55 + 1.0 * (1 - math.exp(-ta * 0.2))) * (0.7 + 0.6 * A[i, 7]) + 0.02 * size * ta
+        al = op * min(1.0, ta / 2.0) * (1 - u ** 1.6) ** 1.3
         sx, sy = cam.w2s(px, py)
         items.append((sx, sy, rad * z, al, i + seed % 12))
     _volutes(dst, items, clair, ombre)
@@ -548,7 +548,7 @@ def r_debris(dst, cam, age, dur, seed, p):
     """DÉBRIS solides. p : x, y, n, force (vitesse monde/image), dir, ouverture, g, sol (y du sol : rebonds), matiere (beton,
     pierre, terre, metal, bois, cristal), taille (monde)"""
     _chunks(dst, cam, float(age), seed, p['x'], p['y'], p.get('n', 12), p.get('force', 4.5), p.get('dir', 90.0), p.get('ouverture', 120.0),
-            p.get('g', 0.3), p.get('sol', 0.0), p.get('matiere', 'beton'), p.get('taille', 2.2), float(dur))
+            p.get('g', 0.3), p.get('sol', 0.0), p.get('matiere', 'beton'), p.get('taille', 3.0), float(dur))
 
 
 # ------------------------------------------------------------------------------------------------ marques au sol
@@ -671,7 +671,7 @@ def _fireball(dst, cam, age, dur, seed, x, y, R, heat_dur, smoke=True, rise=0.35
     """boule de feu turbulente (px écran) qui se refroidit en fumée sombre et monte"""
     t = age / max(1.0, dur)
     grow = 1 - math.exp(-age / max(1.0, heat_dur * 0.35))
-    Rt = R * (0.25 + 0.75 * grow) * (1 + 0.35 * t)
+    Rt = R * (0.3 + 0.7 * grow) * (1 + 0.7 * t)
     cy = y - rise * age * cam.z * (0.3 + 0.7 * t)
     s = 2 if Rt < 420 else 3
     c = _roi(dst, x - Rt * 1.5, cy - Rt * 1.5, x + Rt * 1.5, cy + Rt * 1.5, s)
@@ -679,22 +679,25 @@ def _fireball(dst, cam, age, dur, seed, x, y, R, heat_dur, smoke=True, rise=0.35
     X0, Y0, bw, bh = c
     X, Y = _xy(X0, Y0, bw, bh, s)
     dx = (X - x) / Rt; dy = (Y - cy) / Rt
-    rr = np.sqrt(dx * dx + dy * dy)
     sc = 70.0 / max(20.0, Rt) * 1.0
     so = (seed * 37) % 256
+    rr = np.sqrt(dx * dx + dy * dy) * (0.8 + 0.45 * _samp(2, (X - x) * sc * 0.45 + so, (Y - cy) * sc * 0.45 + age * 0.6, (bh, bw)))
     n = 0.62 * _samp(0, (X - x) * sc * 0.9 + so, (Y - cy) * sc * 0.9 + age * 2.2, (bh, bw)) + 0.38 * _samp(1, (X - x) * sc * 1.9 - age * 1.3, (Y - cy) * sc * 1.9 + so + age * 3.1, (bh, bw))
-    dens = np.clip((1.05 - rr ** 2.2) * (0.5 + 1.0 * n) - 0.18 - 0.5 * t ** 1.5, 0, 1)
+    n2 = _samp(3, (X - x) * sc * 2.6 + so, (Y - cy) * sc * 2.6 - age * 1.7, (bh, bw))
     heat = max(0.0, 1 - age / max(1.0, heat_dur))
     if smoke:
-        a = np.clip(dens * 2.2, 0, 1) * min(1.0, 0.25 + age / 5.0) * (1 - t) ** 1.2 * 0.92
-        shade = np.clip(0.55 - 0.5 * dy + 0.8 * (n - 0.5), 0, 1)[..., None]
-        lit = np.array([30, 30, 34], np.float32) + (np.array([96, 92, 92], np.float32) - np.array([30, 30, 34], np.float32)) * shade
-        lit = lit + np.array([20, 70, 150], np.float32) * (heat * 0.8) * np.clip(1 - rr, 0, 1)[..., None]       # dessous rougi par le feu
+        ds = np.clip((1.12 - rr ** 2.0) * (0.38 + 1.05 * n) - 0.12, 0, 1)
+        a = np.clip(ds * 2.0, 0, 1) * min(1.0, age / 7.0) * (1 - t ** 1.5) ** 1.2 * 0.9
+        shade = np.clip(0.5 - 0.6 * dy + 1.1 * (n2 - 0.5), 0, 1)[..., None]
+        lo = np.array([26, 24, 28], np.float32); hi = np.array([112, 104, 110], np.float32)
+        lit = lo + (hi - lo) * shade
+        lit = lit + np.array([14, 60, 150], np.float32) * (heat * 0.9) * np.clip(1.1 - rr, 0, 1)[..., None]       # dessous rougi par le feu
         _over(dst, X0, Y0, s, lit * a[..., None], a)
     if heat > 0.01:
-        T = dens * (0.5 + 1.6 * heat ** 0.8) * power * (1.15 - 0.5 * np.clip(rr, 0, 1))
-        T = np.where(dens > 0.02, T + 0.5 * heat ** 2, 0.0).astype(np.float32)
-        _put(dst, X0, Y0, s, _feu(T) * min(1.0, 0.4 + heat * 1.2), bloom=0.5)
+        df = np.clip((1.05 - rr ** 2.2) * (0.4 + 1.15 * n) - 0.12 - 0.85 * (1 - heat) ** 1.6, 0, 1)
+        T = df ** 1.15 * (0.3 + 1.7 * heat ** 0.9) * (0.45 + 1.0 * n2) * power * (1.25 - 0.55 * np.clip(rr, 0, 1))
+        T = T + 1.2 * max(0.0, 1 - age / 5.0) * np.clip(1 - rr, 0, 1)
+        _put(dst, X0, Y0, s, _feu(T.astype(np.float32)), bloom=0.5)
 
 
 @fx('r_explosion')
@@ -707,7 +710,7 @@ def r_explosion(dst, cam, age, dur, seed, p):
     x, y = cam.w2s(p['x'], p['y'])
     sol = p.get('sol', 0.0); col = p.get('couleur')
     hd = max(6.0, dur * 0.42)
-    _refr_ring(dst, x, y, R * z * 3.2 * (1 - (1 - min(1.0, age / max(1.0, dur * 0.45))) ** 2.5), max(10.0, R * z * 0.3), (16 + 30 * f) * (z / 5.0) ** 0.6 * max(0.0, 1 - age / (dur * 0.45)) ** 1.2)
+    _refr_ring(dst, x, y, R * z * 3.2 * (1 - (1 - min(1.0, age / max(1.0, dur * 0.45))) ** 2.5), max(14.0, R * z * 0.45), (10 + 16 * f) * (z / 5.0) ** 0.6 * max(0.0, 1 - age / (dur * 0.45)) ** 1.6)
     lg = max(0.0, 1 - age / hd)
     if sol is not None and lg > 0:
         _ground_light(dst, cam, p['x'], sol, R * 4.5, _c3(col or 'feu'), 0.75 * lg * f)
@@ -793,7 +796,7 @@ def r_boule(dst, cam, age, dur, seed, p):
     _ball(dst, cam, age, seed, sx, sy, r * cam.z * pul, p.get('couleur', 'bleu'), bool(p.get('sombre', False)), e, p.get('aspire', 0), 1.0, p.get('eclairs', 0))
 
 
-def _beam(dst, cam, age, seed, A, B, wpx, col, sombre=False, power=1.0, bulb=1.0, head=0.0, heat=1.0):
+def _beam(dst, cam, age, seed, A, B, wpx, col, sombre=False, power=1.0, bulb=1.0, head=0.0, heat=1.0, arcs=0):
     """rayon d'énergie de A à B (px écran), largeur wpx : cœur blanc, halo, filaments qui filent, air qui ondule"""
     (ax, ay), (bx, by) = A, B
     L = math.hypot(bx - ax, by - ay)
@@ -827,14 +830,23 @@ def _beam(dst, cam, age, seed, A, B, wpx, col, sombre=False, power=1.0, bulb=1.0
         edge = np.exp(-((aV - wl * 0.8) / (wl * 0.26)) ** 2)
         I = (1.25 * edge * (0.55 + 0.8 * n) + 0.5 * halo * (0.3 + n) + 0.3 * fil) * su * power
     else:
-        core = np.exp(-(V / (wl * 0.58)) ** 2)
-        I = (1.5 * core + 0.55 * halo * (0.55 + 0.9 * n) + 0.55 * fil) * su * power
+        core = np.exp(-(V / (wl * 0.5)) ** 2)
+        I = (1.75 * core * (0.8 + 0.4 * n) + 0.75 * halo * (0.25 + 1.3 * n) + 0.8 * fil * fil) * su * power
     if bulb > 0:
-        I = I + bulb * power * (0.6 if sombre else 1.7) * np.exp(-(dx * dx + dy * dy) / (wpx * 1.05) ** 2)
+        I = I + bulb * power * (0.6 if sombre else 2.2) * np.exp(-(dx * dx + dy * dy) / (wpx * 0.95) ** 2)
     if head > 0:
         ex = X - bx; ey = Y - by
-        I = I + head * power * (0.7 if sombre else 1.9) * np.exp(-(ex * ex + ey * ey) / (wpx * 1.15) ** 2)
-    _put(dst, X0, Y0, s, _ramp(np.maximum(I, 0), col), bloom=0.5, sig=max(1.5, wpx * 0.7 / s))
+        I = I + head * power * (0.7 if sombre else 2.3) * np.exp(-(ex * ex + ey * ey) / (wpx * 1.05) ** 2)
+    _put(dst, X0, Y0, s, _ramp(np.maximum(I, 0), col), bloom=0.4, sig=max(1.5, wpx * 0.7 / s))
+    if arcs and L > wpx * 3:
+        r = rng(seed * 3 + int(age / 2.0) * 17)
+        paths = []
+        for i in range(int(arcs)):
+            u0 = r.random() * (L - wpx * 2.5); ln = wpx * (1.2 + 1.8 * r.random())
+            v0 = (r.random() - 0.5) * 1.5 * wpx; v1 = (r.random() - 0.5) * 2.2 * wpx
+            p0 = (ax + ux * u0 - uy * v0, ay + uy * u0 + ux * v0); p1 = (ax + ux * (u0 + ln) - uy * v1, ay + uy * (u0 + ln) + ux * v1)
+            paths.append(_bolt_path(r, p0, p1, 0.3, 4))
+        _draw_bolts(dst, paths, col, max(1.0, wpx * 0.03), 0.85 * min(1.0, power))
 
 
 def _beam_common(dst, cam, age, dur, seed, p, xa, ya, xb, yb, col, sombre, wd, front, power, impact=True):
@@ -848,7 +860,7 @@ def _beam_common(dst, cam, age, dur, seed, p, xa, ya, xb, yb, col, sombre, wd, f
         if g > 0.02:
             sx0, sy0 = cam.w2s(xa, sol); sx1, _ = cam.w2s(xe, sol)
             _sglow(dst, (sx0 + sx1) / 2, sy0, abs(sx1 - sx0) / 2 + wd * z * 3, (wd * 2.4 + hm * 0.35) * z * 0.3 + 6, _c3(col), g, p=1.5)
-    _beam(dst, cam, age, seed, A, B, wd * z, col, sombre, power, p.get('bulbe', 1.0), 1.0 if front < 0.999 else p.get('tete', 0.0), p.get('chaleur', 1.0))
+    _beam(dst, cam, age, seed, A, B, wd * z, col, sombre, power, p.get('bulbe', 1.0), 1.0 if front < 0.999 else p.get('tete', 0.0), p.get('chaleur', 1.0), p.get('eclairs', 3))
     if impact and front >= 0.999 and p.get('impact', True) and power > 0.05:      # le rayon s'écrase sur sa cible
         ux, uy = (A[0] - B[0]), (A[1] - B[1])
         nn = math.hypot(ux, uy) or 1.0
@@ -920,12 +932,12 @@ def _flame(dst, cam, age, seed, x, y, w, h, col, power=1.0, hollow=0.0, speed=1.
     v = (sy - Y) / H_                                            # 0 au sol, 1 en haut
     so = (seed * 29) % 256
     sway = 0.10 * np.sin(v * 5.0 - age * 0.55 * speed + so) * np.clip(v, 0, 1)
-    wv = np.clip(1.0 - np.clip(v, 0, 1.2) / 1.12, 0, 1) ** 0.62 * (0.9 + 0.1 * np.clip(v * 6, 0, 1))
+    wv = np.clip(1.0 - np.clip(v, 0, 1.2) / 1.12, 0, 1) ** 0.7 * (0.62 + 0.38 * np.clip(v * 3.2, 0, 1))
     e = np.clip(1 - np.abs(u - sway) / (wv + 1e-3), 0, 1) * np.clip((v + 0.06) * 14, 0, 1)
-    kx = 46.0 / max(8.0, W_); ky = 46.0 / max(8.0, H_ * 0.42)
+    kx = 50.0 / max(8.0, W_ * 0.8); ky = 50.0 / max(8.0, H_ * 0.62)
     n = 0.6 * _samp(0, (X - sx) * kx + so, (Y - sy) * ky + age * 7.5 * speed, (bh, bw)) + 0.4 * _samp(1, (X - sx) * kx * 2.2 - so, (Y - sy) * ky * 1.7 + age * 12.0 * speed, (bh, bw))
-    I = np.clip(e ** 0.85 * (0.3 + 1.55 * n) - 0.22 - 0.5 * np.clip(v, 0, 1.2) ** 1.4, 0, None) * 2.4
-    I = I + 0.75 * e ** 2.2 * np.clip(1 - v * 1.5, 0, 1)                                    # base dense, près du corps
+    I = np.clip(e ** 0.6 * (0.22 + 1.55 * n ** 1.5) - 0.17 - 0.4 * np.clip(v, 0, 1.2) ** 1.3, 0, None) * 2.0
+    I = I + 0.3 * e ** 1.2 * np.clip(1 - v * 0.85, 0, 1)                                    # voile plus dense près du corps
     if hollow > 0:                                           # version « devant le perso » : seulement les bords
         I = I * np.clip((np.abs(u - sway) - 0.22 * hollow) / 0.3, 0, 1)
     I = (I * power).astype(np.float32)
@@ -969,9 +981,9 @@ def r_aura(dst, cam, age, dur, seed, p):
         paths = []
         for i in range(na):
             x0 = x + (r.random() - 0.5) * 1.8 * w; y0 = y + r.random() * h * 0.75
-            a = r.random() * 6.283; ln = w * (0.5 + 0.7 * r.random())
+            a = r.random() * 6.283; ln = w * (0.3 + 0.5 * r.random())
             paths.append(_bolt_path(r, cam.w2s(x0, y0), cam.w2s(x0 + math.cos(a) * ln, y0 + math.sin(a) * ln), 0.28, 4))
-        _draw_bolts(dst, paths, p.get('couleur_eclairs', col), max(1.0, z * 0.22), 0.9 * e)
+        _draw_bolts(dst, paths, p.get('couleur_eclairs', col), max(1.0, z * 0.16), 0.9 * e)
 
 
 @fx('r_eclair')
