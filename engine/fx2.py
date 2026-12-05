@@ -762,11 +762,11 @@ def _ball(dst, cam, age, seed, x, y, rpx, col, sombre=False, power=1.0, aspire=0
             ph = (age / (9.0 + 9.0 * A[i, 0]) + A[i, 1]) % 1.0
             a = A[i, 2] * 6.283 + 1.3 * ph
             d0 = rpx * (1.05 + 3.3 * (1 - ph) ** 1.4)
-            d1 = d0 + rpx * (0.25 + 0.5 * (1 - ph))
-            segs.append([(x + math.cos(a) * d0, y + math.sin(a) * d0), (x + math.cos(a - 0.08) * d1, y + math.sin(a - 0.08) * d1)])
+            d1 = d0 + rpx * (0.5 + 0.9 * (1 - ph))
+            segs.append([(x + math.cos(a) * d0, y + math.sin(a) * d0), (x + math.cos(a - 0.1) * d1, y + math.sin(a - 0.1) * d1)])
         o, mm = _pal(col)
-        line_mask_draw(dst, segs, tuple(float(v) for v in o), width=max(2.0, rpx * 0.09), alpha=0.6 * min(1.0, power), blur=max(1.0, rpx * 0.05))
-        line_mask_draw(dst, segs, tuple(float(v) for v in mm), width=max(1.0, rpx * 0.04), alpha=0.9 * min(1.0, power), blur=0.4)
+        line_mask_draw(dst, segs, tuple(float(v) for v in o), width=max(1.5, rpx * 0.05), alpha=0.5 * min(1.0, power), blur=max(1.2, rpx * 0.05))
+        line_mask_draw(dst, segs, tuple(float(v) for v in mm), width=max(1.0, rpx * 0.018), alpha=0.75 * min(1.0, power), blur=0.6)
     if arcs:
         r = rng(seed + 31 + int(age / 2.0) * 13)
         paths = []

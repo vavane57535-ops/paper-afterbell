@@ -1,0 +1,1487 @@
+{
+ "perso": "Chann",
+ "key": "chann",
+ "planche": "pack/references/sprites_film2/Chann_Cream_SonicAdvance3.png",
+ "dossier_sprites": "assets/sprites/chann",
+ "regarde_par_defaut": "G",
+ "hauteur_debout_px": 30,
+ "style": "Sonic Advance 3 (GBA), Cream the Rabbit, contour noir, échelle native x1",
+ "animations": [
+  {
+   "nom": "idle",
+   "categorie": "idle",
+   "images": [
+    "r0_0",
+    "r0_1",
+    "r0_2",
+    "r0_3",
+    "r0_4",
+    "r0_5",
+    "r0_6",
+    "r0_7",
+    "r0_8",
+    "r0_9",
+    "r0_10",
+    "r0_11",
+    "r0_12"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout de profil, mains qui se balancent doucement devant/derrière, clignement des yeux en r0_10-r0_11. r0_12≈r0_7 ; r26_16..r26_28 sont des copies exactes.",
+   "usage": "attente en plan moyen/large, écoute pendant la réplique d'un autre.",
+   "interdit": "pas pour une longue réplique en gros plan (prendre la pose fixe 'neutre')."
+  },
+  {
+   "nom": "parle_main_tendue",
+   "categorie": "parole",
+   "images": [
+    "r0_26",
+    "r0_27",
+    "r0_28",
+    "r0_29"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 5,
+   "description": "Debout, un bras tendu devant elle main ouverte ; la main bouge très légèrement. Pas d'animation de bouche sur la planche.",
+   "usage": "Chann explique / montre quelque chose pendant qu'elle parle (gros plan), en alternance avec 'neutre'.",
+   "interdit": "ce n'est pas une attaque ni un ordre (voir ordonne_pointe)."
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r2_14",
+    "r2_15",
+    "r2_16",
+    "r2_17",
+    "r2_18",
+    "r2_19",
+    "r2_20",
+    "r2_21"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Cycle de marche calme de profil (8 images), bras qui balancent. r2_22..r2_24 répètent r2_18..r2_20.",
+   "usage": "marche normale.",
+   "interdit": "pas pour courir."
+  },
+  {
+   "nom": "marche_rapide",
+   "categorie": "deplacement",
+   "images": [
+    "r2_25",
+    "r2_26",
+    "r2_27",
+    "r2_28",
+    "r2_29",
+    "r2_30",
+    "r2_31",
+    "r3_0"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Marche pressée, grandes enjambées (8 images ; r3_1..r3_4 répètent).",
+   "usage": "se dépêcher sans courir.",
+   "interdit": ""
+  },
+  {
+   "nom": "trottine",
+   "categorie": "deplacement",
+   "images": [
+    "r3_5",
+    "r3_6",
+    "r3_7",
+    "r3_8",
+    "r3_9",
+    "r3_10",
+    "r3_11",
+    "r3_12"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Petite course, oreilles qui commencent à flotter derrière (8 images ; r3_13..r3_15 répètent).",
+   "usage": "course légère.",
+   "interdit": ""
+  },
+  {
+   "nom": "court",
+   "categorie": "deplacement",
+   "images": [
+    "r3_20",
+    "r3_21",
+    "r3_22",
+    "r3_23"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Course, oreilles à l'horizontale derrière la tête (4 images ; r3_24..r3_27 répètent). Démarrage possible avec r3_16..r3_19.",
+   "usage": "courir.",
+   "interdit": ""
+  },
+  {
+   "nom": "sprint",
+   "categorie": "deplacement",
+   "images": [
+    "r4_3",
+    "r4_4",
+    "r4_5",
+    "r4_6"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 16,
+   "description": "Course très rapide penchée en avant, oreilles plaquées (4 images ; r4_7..r4_9 répètent ; r4_0..r4_2 = transition depuis 'court').",
+   "usage": "sprint, fuite.",
+   "interdit": ""
+  },
+  {
+   "nom": "court_bras_tendu",
+   "categorie": "deplacement",
+   "images": [
+    "r5_4",
+    "r5_5",
+    "r5_6",
+    "r5_7",
+    "r5_8",
+    "r5_9",
+    "r5_10",
+    "r5_11"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Court en tendant un bras droit devant elle, oreilles qui flottent (8 images ; r5_12..r5_17 répètent). Versions plus lentes en r4_10..r5_3.",
+   "usage": "courir vers quelqu'un pour l'attraper / le rejoindre.",
+   "interdit": "pas une attaque."
+  },
+  {
+   "nom": "derape",
+   "categorie": "deplacement",
+   "images": [
+    "r6_24",
+    "r6_25"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Freine, penchée en arrière, petits nuages de poussière (variante r7_10..r7_12, r8_5..r8_7).",
+   "usage": "arrêt brusque après une course.",
+   "interdit": ""
+  },
+  {
+   "nom": "demi_tour",
+   "categorie": "transition",
+   "images": [
+    "r7_6",
+    "r7_7",
+    "r7_8",
+    "r7_9"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Se retourne sur place, les oreilles balayent ; part regardant à gauche, finit regardant à droite (r7_9).",
+   "usage": "faire demi-tour.",
+   "interdit": "pas pour une chute."
+  },
+  {
+   "nom": "saute",
+   "categorie": "saut",
+   "images": [
+    "r9_5",
+    "r9_6",
+    "r9_7",
+    "r9_8",
+    "r9_9"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "S'accroupit (r9_5-r9_6) puis s'élance vers le haut bras écartés, pieds pointés, oreilles dressées (r9_7-r9_9). Copie : r15_16..r15_21.",
+   "usage": "saut / bond vers le haut.",
+   "interdit": "pas une chute."
+  },
+  {
+   "nom": "saute_boule",
+   "categorie": "saut",
+   "images": [
+    "r5_18",
+    "r5_19",
+    "r5_20",
+    "r5_21",
+    "r5_22",
+    "r5_23",
+    "r6_0",
+    "r6_1"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Saut en boule (jeu Sonic) : corps roulé en boule, oreilles qui dépassent.",
+   "usage": "saut acrobatique façon jeu.",
+   "interdit": "pas pour une personne qui tombe ou est assommée."
+  },
+  {
+   "nom": "boule",
+   "categorie": "special",
+   "images": [
+    "r6_2",
+    "r6_3",
+    "r6_4",
+    "r6_5"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 16,
+   "description": "Boule beige seule (sans oreilles visibles) qui tourne.",
+   "usage": "milieu d'un saut en boule.",
+   "interdit": "seule à l'écran elle ne ressemble pas à Chann : enchaîner avec saute_boule."
+  },
+  {
+   "nom": "roule",
+   "categorie": "special",
+   "images": [
+    "r8_10",
+    "r8_11",
+    "r8_12",
+    "r8_13",
+    "r8_14",
+    "r8_15"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 16,
+   "description": "Roulée en boule qui tourne, traînée orange (r8_10-r8_11 = début).",
+   "usage": "attaque en roulade / roulade d'esquive.",
+   "interdit": ""
+  },
+  {
+   "nom": "vol_decollage",
+   "categorie": "deplacement",
+   "images": [
+    "r7_13",
+    "r7_14",
+    "r7_15",
+    "r7_16",
+    "r7_17",
+    "r7_18",
+    "r7_19"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Les oreilles se déploient au-dessus de la tête et commencent à battre, jambes repliées.",
+   "usage": "début du vol avec les oreilles.",
+   "interdit": ""
+  },
+  {
+   "nom": "vol",
+   "categorie": "deplacement",
+   "images": [
+    "r7_20",
+    "r7_21",
+    "r7_22",
+    "r7_23"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Vole en battant des oreilles au-dessus de la tête, jambes pendantes repliées (4 images ; r7_24, r8_0, r8_1 répètent).",
+   "usage": "vol (capacité de Chann).",
+   "interdit": "ne pas utiliser au sol."
+  },
+  {
+   "nom": "tombe",
+   "categorie": "saut",
+   "images": [
+    "r23_14",
+    "r23_15",
+    "r23_16"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "En l'air, un bras levé, jambes pendantes, regarde vers le haut : chute.",
+   "usage": "chute dans le vide / redescente d'un saut.",
+   "interdit": "pas une mort ni un dégât."
+  },
+  {
+   "nom": "atterrit",
+   "categorie": "saut",
+   "images": [
+    "r9_6",
+    "r9_5"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Petite flexion accroupie bras écartés puis ramenés.",
+   "usage": "réception d'un saut, puis enchaîner sur idle.",
+   "interdit": ""
+  },
+  {
+   "nom": "tombe_sur_les_fesses",
+   "categorie": "degat",
+   "images": [
+    "r18_0",
+    "r18_1",
+    "r18_2",
+    "r18_3",
+    "r18_4",
+    "r18_5",
+    "r18_6",
+    "r18_7"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Bouche ouverte, bras qui moulinent (r18_0-r18_1), perd l'équilibre puis se retrouve assise par terre jambes devant, oreilles dressées (r18_4-r18_7).",
+   "usage": "bousculée / surprise au point de tomber assise (comique ou léger dégât).",
+   "interdit": "pas un KO."
+  },
+  {
+   "nom": "se_releve",
+   "categorie": "transition",
+   "images": [
+    "r18_11",
+    "r18_12",
+    "r18_13",
+    "r18_14",
+    "r18_15",
+    "r18_16"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Accroupie (r18_11-r18_14) puis se redresse, oreilles qui remontent (r18_15-r18_16).",
+   "usage": "se relever après tombe_sur_les_fesses ou accroupie.",
+   "interdit": "ne part pas d'une position couchée (pas de sprite 'couchée -> debout' propre)."
+  },
+  {
+   "nom": "projetee",
+   "categorie": "degat",
+   "images": [
+    "r23_22",
+    "r23_23",
+    "r23_24"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "Corps à l'horizontale sur le dos, oreilles qui traînent à gauche, pieds à droite : emportée en l'air. Variante vue de dos r23_18..r23_20.",
+   "usage": "projetée par un coup : déplacer vers le côté des pieds (droite sur la planche).",
+   "interdit": "ne pas faire tourner le sprite en tête en bas."
+  },
+  {
+   "nom": "sonnee",
+   "categorie": "emotion",
+   "images": [
+    "r26_13",
+    "r26_14",
+    "r26_15"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout, yeux en spirale, vacille.",
+   "usage": "sonnée après un coup / une mauvaise nouvelle comique.",
+   "interdit": ""
+  },
+  {
+   "nom": "s_endort",
+   "categorie": "emotion",
+   "images": [
+    "r1_15",
+    "r1_16",
+    "r1_17",
+    "r1_18",
+    "r1_19",
+    "r1_20",
+    "r1_21",
+    "r1_22",
+    "r1_23",
+    "r1_24",
+    "r1_25"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Se frotte les yeux, s'accroupit puis s'assoit et pique du nez.",
+   "usage": "fatigue, s'endort en travaillant tard.",
+   "interdit": ""
+  },
+  {
+   "nom": "dort",
+   "categorie": "idle",
+   "images": [
+    "r1_26",
+    "r1_27",
+    "r1_28",
+    "r1_29"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 3,
+   "description": "Assise par terre, tête penchée, endormie ; petits 'z' en r1_28.",
+   "usage": "dort.",
+   "interdit": "pas un KO ni une mort."
+  },
+  {
+   "nom": "se_reveille",
+   "categorie": "emotion",
+   "images": [
+    "r2_0",
+    "r2_1",
+    "r2_2",
+    "r2_3",
+    "r2_4",
+    "r2_5",
+    "r2_6",
+    "r2_7",
+    "r2_8",
+    "r2_9",
+    "r2_10",
+    "r2_11",
+    "r2_12",
+    "r2_13"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Se relève, se frotte les yeux puis s'étire bras derrière la tête, revient debout.",
+   "usage": "réveil, s'étirer.",
+   "interdit": ""
+  },
+  {
+   "nom": "frotte_les_yeux_pleure",
+   "categorie": "emotion",
+   "images": [
+    "r1_15",
+    "r1_16",
+    "r1_17",
+    "r1_18",
+    "r1_19"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout, les deux mains sur les yeux, yeux fermés, petites secousses.",
+   "usage": "pleure / sanglote (ou se frotte les yeux de fatigue).",
+   "interdit": ""
+  },
+  {
+   "nom": "surprise_face",
+   "categorie": "emotion",
+   "images": [
+    "r20_9",
+    "r20_10",
+    "r20_11",
+    "r20_12",
+    "r20_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Face caméra : sourire (r20_9) puis bouche grande ouverte, bras écartés (r20_10-r20_11), puis cri énorme oreilles droites avec gouttes de sueur (r20_12-r20_13).",
+   "usage": "grosse surprise / panique, face caméra.",
+   "interdit": ""
+  },
+  {
+   "nom": "surprise_saute",
+   "categorie": "emotion",
+   "images": [
+    "r30_9",
+    "r30_10"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Petit sursaut, bouche ouverte, bras levés.",
+   "usage": "sursaut de surprise de profil.",
+   "interdit": ""
+  },
+  {
+   "nom": "idee_doigt_leve",
+   "categorie": "emotion",
+   "images": [
+    "r12_0",
+    "r12_1",
+    "r12_2",
+    "r12_3",
+    "r12_4",
+    "r12_5",
+    "r12_6"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Lève l'index en l'air, bouche ouverte : 'j'ai une idée !'.",
+   "usage": "idée, 'attendez !', remarque.",
+   "interdit": ""
+  },
+  {
+   "nom": "ordonne_pointe",
+   "categorie": "emotion",
+   "images": [
+    "r12_7",
+    "r12_8",
+    "r12_9",
+    "r12_10",
+    "r12_11",
+    "r12_12",
+    "r12_13",
+    "r12_14"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Se penche en avant et pointe le bras droit devant elle avec traits de mouvement (le geste où Cream envoie Cheese, Cheese absent).",
+   "usage": "pointer du doigt avec énergie, donner un ordre, 'là-bas !'.",
+   "interdit": "ce n'est pas un coup qui touche."
+  },
+  {
+   "nom": "salue_face",
+   "categorie": "emotion",
+   "images": [
+    "r29_11",
+    "r29_12",
+    "r29_13",
+    "r29_14",
+    "r29_15",
+    "r29_16"
+   ],
+   "regarde": "D",
+   "boucle": "cassee",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Face caméra, lève la main et fait coucou (boucle r29_13..r29_16).",
+   "usage": "dire bonjour / au revoir.",
+   "interdit": ""
+  },
+  {
+   "nom": "appelle_deux_mains",
+   "categorie": "emotion",
+   "images": [
+    "r13_8",
+    "r13_9",
+    "r13_10",
+    "r13_11"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Agite les deux mains au-dessus de la tête.",
+   "usage": "appeler quelqu'un de loin, joie.",
+   "interdit": ""
+  },
+  {
+   "nom": "agite_les_bras",
+   "categorie": "emotion",
+   "images": [
+    "r13_19",
+    "r13_20",
+    "r13_21",
+    "r13_22",
+    "r13_23",
+    "r13_24",
+    "r14_0"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Bras qui s'agitent frénétiquement, bouche ouverte.",
+   "usage": "panique ou excitation.",
+   "interdit": ""
+  },
+  {
+   "nom": "reverence",
+   "categorie": "emotion",
+   "images": [
+    "r31_12",
+    "r31_13",
+    "r31_14",
+    "r31_15"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "S'incline poliment (révérence typique de Cream).",
+   "usage": "saluer poliment, remercier, s'excuser.",
+   "interdit": ""
+  },
+  {
+   "nom": "victoire_V",
+   "categorie": "emotion",
+   "images": [
+    "r31_0",
+    "r31_1",
+    "r31_5",
+    "r31_8",
+    "r31_11"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Fait le V de la victoire (les émeraudes r31_2..r31_10 sont des pièces séparées, voir effets).",
+   "usage": "victoire, mission réussie.",
+   "interdit": ""
+  },
+  {
+   "nom": "poing_leve",
+   "categorie": "emotion",
+   "images": [
+    "r34_11",
+    "r34_12",
+    "r34_13",
+    "r34_14"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Lève le poing en l'air, déterminée.",
+   "usage": "encouragement, 'on va y arriver !'.",
+   "interdit": ""
+  },
+  {
+   "nom": "joie_face",
+   "categorie": "emotion",
+   "images": [
+    "r22_10",
+    "r22_11",
+    "r22_12",
+    "r22_13",
+    "r22_14",
+    "r22_15",
+    "r22_16",
+    "r22_17",
+    "r22_18"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Face caméra, bras ouverts, grand sourire, oreilles qui bougent.",
+   "usage": "grande joie, accueil.",
+   "interdit": ""
+  },
+  {
+   "nom": "triste_tete_basse",
+   "categorie": "emotion",
+   "images": [
+    "r29_7",
+    "r29_8",
+    "r29_9",
+    "r29_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 5,
+   "description": "Trois-quarts face, tête basse, mains jointes.",
+   "usage": "tristesse, culpabilité.",
+   "interdit": ""
+  },
+  {
+   "nom": "timide",
+   "categorie": "emotion",
+   "images": [
+    "r30_22",
+    "r30_23",
+    "r30_24",
+    "r30_25",
+    "r30_26"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 5,
+   "description": "Trois-quarts face, tête baissée puis relevée timidement.",
+   "usage": "gênée, timide.",
+   "interdit": ""
+  },
+  {
+   "nom": "gene_goutte",
+   "categorie": "emotion",
+   "images": [
+    "r10_20",
+    "r10_21",
+    "r10_22",
+    "r10_23",
+    "r10_24"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Se redresse d'une posture accroupie, goutte de sueur au-dessus de la tête (r10_23-r10_24).",
+   "usage": "gêne, 'oups'.",
+   "interdit": ""
+  },
+  {
+   "nom": "marteau_frappe",
+   "categorie": "attaque",
+   "images": [
+    "r14_5",
+    "r14_6",
+    "r14_7",
+    "r14_8",
+    "r14_9",
+    "r14_10"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 4,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Sort un gros marteau (r14_5-r14_6), le lève puis l'abat devant elle : le marteau touche le sol en r14_9.",
+   "usage": "attaque (coup de marteau) — placer la cible devant elle au niveau du sol.",
+   "interdit": "un seul coup, ne pas boucler."
+  },
+  {
+   "nom": "marteau_frappe_2",
+   "categorie": "attaque",
+   "images": [
+    "r14_11",
+    "r14_12",
+    "r14_13",
+    "r14_14",
+    "r14_16",
+    "r14_18"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Relève le marteau au-dessus de la tête puis l'écrase devant elle avec un éclair jaune (r14_13-r14_16), puis le baisse (r14_18).",
+   "usage": "deuxième coup de marteau, plus puissant.",
+   "interdit": "un seul coup."
+  },
+  {
+   "nom": "parapluie",
+   "categorie": "special",
+   "images": [
+    "r10_6",
+    "r10_7",
+    "r10_8",
+    "r10_9",
+    "r10_10",
+    "r10_11",
+    "r10_12",
+    "r10_13",
+    "r10_14",
+    "r10_15",
+    "r10_16",
+    "r10_17",
+    "r10_18",
+    "r10_19"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Ouvre un parapluie orange, le tient au-dessus d'elle en flottant (r10_11-r10_17) puis le referme (r10_18-r10_19).",
+   "usage": "descente en douceur / protection improvisée (objet tenu).",
+   "interdit": ""
+  },
+  {
+   "nom": "flotte_parapluie",
+   "categorie": "special",
+   "images": [
+    "r10_12",
+    "r10_13",
+    "r10_14",
+    "r10_15",
+    "r10_16",
+    "r10_17"
+   ],
+   "regarde": "G",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Tient le parapluie ouvert au-dessus de sa tête, se balance.",
+   "usage": "flotte en descendant.",
+   "interdit": ""
+  },
+  {
+   "nom": "tient_emeraude",
+   "categorie": "special",
+   "images": [
+    "r29_24",
+    "r29_25",
+    "r29_26",
+    "r29_27",
+    "r30_0",
+    "r30_1",
+    "r30_2",
+    "r30_3",
+    "r30_4",
+    "r30_5",
+    "r30_6",
+    "r30_7",
+    "r30_8"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Ramasse et tient une émeraude verte contre elle, scintillement en r30_6-r30_7.",
+   "usage": "tient un objet précieux (clé, fichier, protection du serveur symbolisée).",
+   "interdit": ""
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre",
+   "image": "r0_0",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Debout de profil, mains devant, petit sourire.",
+   "usage": "pose de dialogue par défaut."
+  },
+  {
+   "nom": "main_tendue",
+   "image": "r0_26",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Bras tendu devant, main ouverte.",
+   "usage": "explique, montre, propose."
+  },
+  {
+   "nom": "doigt_leve",
+   "image": "r12_4",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Index levé, bouche ouverte.",
+   "usage": "idée, remarque."
+  },
+  {
+   "nom": "pointe",
+   "image": "r12_9",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Penchée, bras tendu qui pointe, traits de mouvement.",
+   "usage": "désigne quelqu'un / quelque chose."
+  },
+  {
+   "nom": "salue",
+   "image": "r29_13",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Face caméra, main levée.",
+   "usage": "bonjour / au revoir."
+  },
+  {
+   "nom": "joie_face",
+   "image": "r22_14",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Face caméra, bras ouverts, grand sourire.",
+   "usage": "joie."
+  },
+  {
+   "nom": "surprise",
+   "image": "r20_10",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Face caméra, bouche ouverte, bras écartés.",
+   "usage": "surprise."
+  },
+  {
+   "nom": "choc",
+   "image": "r20_12",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Face caméra, cri, oreilles droites.",
+   "usage": "choc, panique."
+  },
+  {
+   "nom": "triste",
+   "image": "r29_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tête basse, mains jointes.",
+   "usage": "tristesse."
+  },
+  {
+   "nom": "timide",
+   "image": "r30_24",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tête un peu baissée, trois-quarts face.",
+   "usage": "gênée / timide."
+  },
+  {
+   "nom": "souriante_mains_jointes",
+   "image": "r30_27",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Face, sourire doux, mains jointes.",
+   "usage": "gentillesse, remerciement."
+  },
+  {
+   "nom": "gene",
+   "image": "r10_24",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Goutte de sueur au-dessus de la tête.",
+   "usage": "gêne, 'oups'."
+  },
+  {
+   "nom": "reverence",
+   "image": "r31_15",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Inclinée poliment.",
+   "usage": "remercie / s'excuse."
+  },
+  {
+   "nom": "victoire",
+   "image": "r31_0",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "V de la victoire.",
+   "usage": "réussite."
+  },
+  {
+   "nom": "poing_leve",
+   "image": "r34_12",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Poing levé.",
+   "usage": "détermination."
+  },
+  {
+   "nom": "peur_mains_visage",
+   "image": "r23_13",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Penchée, mains devant le visage.",
+   "usage": "peur, se protège."
+  },
+  {
+   "nom": "touchee",
+   "image": "r22_0",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Penchée en arrière, bouche ouverte, bras en l'air : reçoit un coup.",
+   "usage": "image fixe de dégât (une seule fois) au moment de l'impact."
+  },
+  {
+   "nom": "tombee_assise",
+   "image": "r18_5",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Assise par terre jambes devant, oreilles dressées, surprise.",
+   "usage": "après une chute légère."
+  },
+  {
+   "nom": "assise",
+   "image": "r25_22",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Assise par terre, jambes devant.",
+   "usage": "repos, assise."
+  },
+  {
+   "nom": "dort",
+   "image": "r1_27",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Assise, tête penchée, endormie.",
+   "usage": "dort."
+  },
+  {
+   "nom": "a_terre",
+   "image": "r25_9",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Couchée au sol, tête à gauche, yeux fermés.",
+   "usage": "à terre / KO léger."
+  },
+  {
+   "nom": "sonnee",
+   "image": "r26_14",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Debout, yeux en spirale.",
+   "usage": "sonnée."
+  },
+  {
+   "nom": "accroupie",
+   "image": "r9_10",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Accroupie, oreilles sur le dos.",
+   "usage": "se cacher, se faire petite."
+  },
+  {
+   "nom": "face_camera",
+   "image": "r6_22",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout face caméra, bras le long du corps.",
+   "usage": "plan de face."
+  },
+  {
+   "nom": "regarde_en_haut",
+   "image": "r9_3",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Debout, oreilles dressées, regarde vers le haut.",
+   "usage": "regarde le ciel / quelque chose au-dessus."
+  },
+  {
+   "nom": "tient_emeraude",
+   "image": "r30_0",
+   "regarde": "G",
+   "ancre": "pieds",
+   "description": "Tient une émeraude verte.",
+   "usage": "tient un objet."
+  },
+  {
+   "nom": "de_dos",
+   "image": "r27_20",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Vue de dos.",
+   "usage": "plan où elle regarde le décor."
+  }
+ ],
+ "effets": [
+  {
+   "nom": "emeraudes",
+   "images": [
+    "r31_2",
+    "r31_3",
+    "r31_4",
+    "r31_6",
+    "r31_7",
+    "r31_9",
+    "r31_10"
+   ],
+   "description": "Émeraudes isolées (rouge, bleue, jaune, verte, blanche, cyan, violette)."
+  },
+  {
+   "nom": "souffle_marteau",
+   "images": [
+    "r14_15",
+    "r14_17"
+   ],
+   "description": "Traînées jaunes de l'impact du marteau, séparées du sprite."
+  },
+  {
+   "nom": "eclat_bleu",
+   "images": [
+    "r27_10"
+   ],
+   "description": "Éclat d'énergie bleu (bouclier / téléportation)."
+  },
+  {
+   "nom": "boules_poil",
+   "images": [
+    "r28_11",
+    "r28_12",
+    "r28_13",
+    "r28_14",
+    "r28_15",
+    "r28_16"
+   ],
+   "description": "Boules beiges / qui s'illuminent (transformation en boule)."
+  }
+ ],
+ "a_eviter": [
+  {
+   "image": "r6_6",
+   "raison": "oreilles seules sans corps"
+  },
+  {
+   "image": "r6_7",
+   "raison": "oreilles seules sans corps"
+  },
+  {
+   "image": "r6_8",
+   "raison": "oreilles seules sans corps"
+  },
+  {
+   "image": "r6_9",
+   "raison": "oreilles seules sans corps"
+  },
+  {
+   "image": "r6_10",
+   "raison": "oreilles seules sans corps"
+  },
+  {
+   "image": "r6_11",
+   "raison": "oreilles seules sans corps"
+  },
+  {
+   "image": "r6_12",
+   "raison": "oreilles seules sans corps"
+  },
+  {
+   "image": "r6_13",
+   "raison": "oreilles seules sans corps"
+  },
+  {
+   "image": "r22_1",
+   "raison": "salto : tête en bas"
+  },
+  {
+   "image": "r22_2",
+   "raison": "salto : tête en bas"
+  },
+  {
+   "image": "r22_3",
+   "raison": "salto : tête en bas"
+  },
+  {
+   "image": "r22_4",
+   "raison": "salto : tête en bas"
+  },
+  {
+   "image": "r22_5",
+   "raison": "salto : tête en bas"
+  },
+  {
+   "image": "r22_6",
+   "raison": "salto : tête en bas"
+  },
+  {
+   "image": "r22_7",
+   "raison": "salto : tête en bas"
+  },
+  {
+   "image": "r22_8",
+   "raison": "salto : tête en bas"
+  },
+  {
+   "image": "r22_9",
+   "raison": "salto : tête en bas"
+  },
+  {
+   "image": "r23_3",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r23_4",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r23_5",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r23_6",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r23_7",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r23_8",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r23_9",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r23_10",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r23_11",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r23_12",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_0",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_1",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_2",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_3",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_4",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_5",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_6",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_7",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_8",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_9",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_10",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_11",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r26_12",
+   "raison": "culbute : tête en bas / à l'envers"
+  },
+  {
+   "image": "r24_9",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_10",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_11",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_12",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_13",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_14",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_15",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_16",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_17",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_18",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_19",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_20",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_21",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_22",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_23",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r24_24",
+   "raison": "vue de dos suspendue, ressemble à un perso tête en bas"
+  },
+  {
+   "image": "r27_11",
+   "raison": "morceaux de tête (icônes de vie)"
+  },
+  {
+   "image": "r27_12",
+   "raison": "morceaux de tête (icônes de vie)"
+  },
+  {
+   "image": "r27_13",
+   "raison": "morceaux de tête (icônes de vie)"
+  },
+  {
+   "image": "r27_14",
+   "raison": "morceaux de tête (icônes de vie)"
+  },
+  {
+   "image": "r27_15",
+   "raison": "morceaux de tête (icônes de vie)"
+  },
+  {
+   "image": "r27_16",
+   "raison": "morceaux de tête (icônes de vie)"
+  },
+  {
+   "image": "r27_17",
+   "raison": "morceaux de tête (icônes de vie)"
+  },
+  {
+   "image": "r27_18",
+   "raison": "morceaux de tête (icônes de vie)"
+  },
+  {
+   "image": "r25_16",
+   "raison": "sprite coupé en morceaux"
+  },
+  {
+   "image": "r25_17",
+   "raison": "fragment de pieds seul"
+  },
+  {
+   "image": "r19_18",
+   "raison": "boule écrasée déformée"
+  },
+  {
+   "image": "r19_19",
+   "raison": "boule écrasée déformée"
+  },
+  {
+   "image": "r19_20",
+   "raison": "traînée verticale"
+  },
+  {
+   "image": "r35_0",
+   "raison": "cadre de texte des crédits"
+  },
+  {
+   "image": "r16_12",
+   "raison": "en bouée dans l'eau (hors contexte)"
+  },
+  {
+   "image": "r17_11",
+   "raison": "en bouée dans l'eau (hors contexte)"
+  },
+  {
+   "image": "r18_20",
+   "raison": "suspendue à une barre, bras en l'air (hors contexte)"
+  },
+  {
+   "image": "r18_28",
+   "raison": "suspendue à une barre, bras en l'air (hors contexte)"
+  }
+ ],
+ "manque": [
+  "Cheese (le chao) : absent de la planche",
+  "garde / bloque",
+  "colère",
+  "réflexion (main au menton)",
+  "animation de bouche pour parler",
+  "mort",
+  "coup de poing / coup de pied",
+  "travaille à l'ordinateur / tape au clavier (utiliser tient_emeraude ou neutre)"
+ ],
+ "meilleure_pose_dialogue": "r0_0",
+ "notes": "Regarde à gauche sur la planche sauf poses face caméra (marquées D, symétriques ou presque). Lignes 16-17 = bouée, 18_20-29 = suspendue, 24/27/28 = vues de dos/spéciales, 32-34 = sprites trois-quarts supplémentaires (course r32_13..r33_5). r26_16..r26_28 = doublons de l'idle. Attaques possibles : marteau (r14), roule (r8_10..15)."
+}
