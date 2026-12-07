@@ -256,7 +256,6 @@ class Blocs:
             b = dict(e=e, gl=gl, x=float(x), y=C.sol + 2.0, h=float(h), ph=len(self.l) * 1.7)
             self.l.append(b); nouveaux.append(b)
             C.effet('poussiere', x, C.sol, 0.7, sens=0); C.effet('debris', x, C.sol + 2, 0.5)
-            C._decor_degat = None
             combat2_decor(D, 'degat', x, 'cratere', 16.0); combat2_decor(D, 'choc', x, C.sol, 0.35)
         C.son('craque', 0.8, at=pts[0][0]); C.son('debris', 0.6, at=pts[-1][0]); C.son('grondement', 0.5, dur=1.2, fo=0.4)
         for i in range(1, int(dur) + 1):

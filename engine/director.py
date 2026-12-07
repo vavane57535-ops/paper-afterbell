@@ -136,7 +136,9 @@ class Actor:
         self._nolerp = True          # temps continu (D.warp) : pas d'interpolation à travers ce saut
 
     # ---- temps continu (Director.warp) : état interpolable d'un pas de simulation au suivant
-    _DISC = ('gk', 'faces', 'air', 'face', 'visible', 'white', 'anim', 'mul', 'sil', 'add', 'skin')
+    # 'char' et 'sh' en font partie : un changement de planche (combat2.devient) ne doit pas afficher l'ancienne image avec la
+    # nouvelle planche entre deux pas (KeyError au rendu)
+    _DISC = ('gk', 'faces', 'air', 'face', 'visible', 'white', 'anim', 'mul', 'sil', 'add', 'skin', 'char', 'sh')
 
     def _state(self):
         return (self.x, self.y, self.rot, self.sx, self.sy, self.alpha, self.d) + tuple(getattr(self, k) for k in self._DISC)
