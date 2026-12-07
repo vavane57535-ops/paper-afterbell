@@ -585,8 +585,8 @@ def build(duree=185.0):
 
         # ---- #25–26 : l'onde de lumière ; les cinq s'élèvent devant Chronox
         C.camera(False)
-        X.warp(170, 0); X.face = -1; C._libere(X); X.pose('idle_combat')
-        for h, (hx_, hy_) in ((ER, (20, 40)), (AS, (-45, 62)), (LU, (-112, 46)), (IK, (-176, 70)), (HN, (-240, 44))):
+        X.warp(112, 0); X.face = -1; C._libere(X); X.pose('idle_combat')
+        for h, (hx_, hy_) in ((ER, (0, 40)), (AS, (-48, 64)), (LU, (-98, 44)), (IK, (-150, 68)), (HN, (-200, 42))):
             C._libere(h); h.warp(hx_, hy_ - 26); h.face = 1; eq.plane(h); D.go(monte(h, 26.0, 30))
         kit.plan_groupe(D, *HEROS, X); O.auras()
         yield from attends(145.75, 'onde de lumière')
@@ -810,6 +810,35 @@ def build(duree=185.0):
             yield from O.foudre_hanane(HN)
             yield from O.eclairs_hanane(HN, 2)
 
+        def q_hanane():
+            """Hanane : vitesse pure ; Chronox finit par la cueillir, Erzo arrive"""
+            eq.mene(HN, ER); C.sujets(HN, X)
+            yield from O.eclairs_hanane(HN, 3)
+            yield from C.esquive(HN, X, 'coup_de_pied_tournant', sens='arriere')           # elle évite le revers
+            yield from C.contre(HN, X, 'attaque_en_boule', pw=3, reaction=dict(kind='envol', vx=36, vy=5))
+            yield from C.teleport(X, devant=HN)                                            # Chronox riposte
+            yield from C.frappe(X, HN, 'griffe_lourde', pw=3, reaction=dict(kind='envol', vx=40, vy=4), recup=2)
+            C.sujets(ER, X)
+            yield from C.ruee(ER, X, 'coup_de_pied_avant', pw=4, reaction=dict(kind='envol', vx=50, vy=-3))
+
+        def q_duo():
+            """Luna et Erzo : rayon de flammes, puis Erzo le cueille en plein vol"""
+            eq.mene(LU, ER); C.sujets(LU, X)
+            yield from C.attendre(X, maxi=30)
+            yield from C.rayon(LU, X, dur=32, scheme='fire', pw=3)
+            C.sujets(ER, X)
+            yield from C.rejoint(ER, X)
+            yield from C.combo_aerien(ER, X, n=4)
+            yield from C.frappe(ER, X, 'grand_direct_b', pw=4, reaction=dict(kind='bas', angle=40, vitesse=30), recup=2)
+
+        def q_tous():
+            """à la chaîne : un coup chacun, Chronox passe de l'un à l'autre"""
+            for h, coup, vx, vy in ((HN, 'attaque_en_boule', 40, 6), (LU, 'coup_de_pied_croissant_enflamme', 38, -5),
+                                    (AS, 'coup_de_pied', 42, 4), (ER, 'grand_direct', 54, 0)):
+                eq.mene(h, net=(AS,)); C.sujets(h, X)
+                if h is AS: yield from C.teleport(AS, devant=X)
+                yield from C.ruee(h, X, coup, pw=3, reaction=dict(kind='envol', vx=vx, vy=vy))
+
         yield from p_ashura_hanane()
         yield from p_prison_et_poing()
         yield from p_ping_pong()
@@ -876,15 +905,21 @@ def build(duree=185.0):
         O.niveau(-2.5)
         C.camera(True, coupe=True)
         T = im(218.3)
-        for ph in (q_erzo, q_luna, q_ink, q_ashura):
-            if D.f > T - 130: break
+        for ph in (q_erzo, q_luna, q_ink, q_ashura, q_hanane, q_duo, q_tous):
+            if D.f > T - 200: break
+            f0 = D.f
             yield from ph()
+            print(f'  [calage] {ph.__name__} : images {f0}–{D.f}')
         reste = T - D.f
-        print(f'  [calage] fin des relais : image {D.f}, reste {reste / FPS:.1f} s avant la retombée')
         if reste > 50:
             eq.mene(AS, net=(AS,)); C.sujets(AS, X)
             yield from C.teleport(AS, devant=X)
-            yield from C.rafale(AS, X, dur=min(reste - 24, 110))
+            yield from C.rafale(AS, X, dur=min(reste - 30, 110))
+        reste = T - D.f
+        if reste > 40:
+            eq.mene(HN); C.sujets(HN, X)
+            yield from O.eclairs_hanane(HN, min(4, (reste - 10) // 24))
+        print(f'  [calage] fin des relais : image {D.f}')
         yield from attends(218.3, "l'aura de Chronox remonte")
 
         # ======================================================================== #46–51 : Chronox les rattrape
