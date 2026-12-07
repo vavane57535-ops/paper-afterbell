@@ -1,0 +1,1599 @@
+{
+ "perso": "Super Ashura",
+ "key": "superashura",
+ "planche": "assets/sprites/superashura/sheet_rgba.png (recoloration de pack/references/sprites_film2/Dark_Ashura_DarkShadow.png)",
+ "dossier_sprites": "assets/sprites/superashura",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 37,
+ "style": "Dark Shadow, style Sonic Battle/Advance fan-made, gris foncé à bandes rouges",
+ "animations": [
+  {
+   "nom": "idle",
+   "categorie": "idle",
+   "images": [
+    "r1_0",
+    "r1_1",
+    "r1_2",
+    "r1_3",
+    "r1_4",
+    "r1_5"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout 3/4 vers la droite, bras bas, respiration légère ; regard froid.",
+   "usage": "attente en plan moyen/large dans la forme sombre",
+   "interdit": "pas pour un long gros plan de dialogue (prendre une pose fixe)"
+  },
+  {
+   "nom": "idle_garde",
+   "categorie": "idle",
+   "images": [
+    "r1_8",
+    "r1_9",
+    "r1_10",
+    "r1_11",
+    "r1_12",
+    "r1_13"
+   ],
+   "regarde": "D",
+   "boucle": "cassee",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout, poing serré levé, prêt à frapper ; balancement.",
+   "usage": "attente en combat face à l'adversaire",
+   "interdit": "boucle un peu cassée : jouer en aller-retour ou une seule fois"
+  },
+  {
+   "nom": "idle_face",
+   "categorie": "idle",
+   "images": [
+    "r1_14",
+    "r1_15",
+    "r1_16",
+    "r1_17",
+    "r1_18"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout de face, bras le long du corps, respiration.",
+   "usage": "attente face caméra (menace frontale)",
+   "interdit": "pas pour parler en profil"
+  },
+  {
+   "nom": "idle_bras_croises_face",
+   "categorie": "idle",
+   "images": [
+    "r4_9",
+    "r4_10",
+    "r4_11",
+    "r4_12",
+    "r4_13",
+    "r4_14"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "De face, bras croisés, très léger mouvement (yeux/épaules).",
+   "usage": "attente hautaine, écoute un autre perso",
+   "interdit": "pas en combat"
+  },
+  {
+   "nom": "idle_vol",
+   "categorie": "idle",
+   "images": [
+    "r2_21",
+    "r2_22",
+    "r2_23",
+    "r2_24",
+    "r2_25",
+    "r2_26",
+    "r2_27",
+    "r2_28"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "En lévitation, flammes des chaussures (jets) qui vacillent sous les pieds, petit flottement.",
+   "usage": "flotte en l'air (forme sombre), attente aérienne",
+   "interdit": "ne pas poser au sol"
+  },
+  {
+   "nom": "transformation_sombre",
+   "categorie": "special",
+   "images": [
+    "r50_0",
+    "r50_1",
+    "r50_2",
+    "r50_3",
+    "r50_4",
+    "r50_5",
+    "r50_6",
+    "r50_7",
+    "r50_8",
+    "r50_9",
+    "r50_10",
+    "r50_11",
+    "r50_13",
+    "r50_16",
+    "r50_18",
+    "r50_19",
+    "r50_20",
+    "r50_22",
+    "r50_23",
+    "r50_25",
+    "r50_27"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Ashura normal (noir à bandes rouges claires) qui s'assombrit progressivement (50_0-7), puis forme sombre bras écartés, entouré d'étincelles dorées qui jaillissent puis retombent (50_8-27).",
+   "usage": "LA transformation de rage d'Ashura",
+   "interdit": "ne pas boucler ; ne pas utiliser les lignes r49 (forme super dorée) ni r52 (hyper/silhouettes)"
+  },
+  {
+   "nom": "retour_forme_normale",
+   "categorie": "transition",
+   "images": [
+    "r50_7",
+    "r50_6",
+    "r50_5",
+    "r50_4",
+    "r50_3",
+    "r50_2",
+    "r50_1",
+    "r50_0"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Les 8 premières images de la transformation jouées à l'envers : la couleur sombre s'éteint et Ashura redevient normal.",
+   "usage": "fin de la rage, retour au calme",
+   "interdit": "ne pas boucler"
+  },
+  {
+   "nom": "power_up",
+   "categorie": "special",
+   "images": [
+    "r10_11",
+    "r10_12",
+    "r10_13",
+    "r10_14",
+    "r10_15",
+    "r10_16",
+    "r10_17",
+    "r10_18",
+    "r10_19",
+    "r10_20",
+    "r10_21",
+    "r10_22",
+    "r10_23",
+    "r10_24",
+    "r10_25",
+    "r10_26",
+    "r10_27"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Se ramasse, flash blanc (10_11-13), crie de face bouche grande ouverte (10_22-23), puis lève les bras au ciel (10_24-27).",
+   "usage": "montée de puissance / cri de rage",
+   "interdit": "ne pas boucler (flash blanc)"
+  },
+  {
+   "nom": "power_up_court",
+   "categorie": "special",
+   "images": [
+    "r10_0",
+    "r10_1",
+    "r10_2",
+    "r10_3",
+    "r10_4",
+    "r10_5",
+    "r10_6",
+    "r10_7",
+    "r10_8",
+    "r10_9",
+    "r10_10"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Concentration puis flash blanc (10_8-10).",
+   "usage": "petite montée d'énergie avant une attaque",
+   "interdit": "ne pas boucler"
+  },
+  {
+   "nom": "concentration_energie",
+   "categorie": "special",
+   "images": [
+    "r9_0",
+    "r9_1",
+    "r9_2",
+    "r9_3",
+    "r9_4",
+    "r9_6",
+    "r9_7",
+    "r9_8",
+    "r9_9",
+    "r9_10",
+    "r9_11",
+    "r9_12",
+    "r9_13",
+    "r9_14",
+    "r9_15",
+    "r9_16",
+    "r9_17",
+    "r9_18",
+    "r9_19",
+    "r9_20",
+    "r9_21",
+    "r9_22",
+    "r9_23"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Se tend, poings serrés, l'énergie monte (variante longue de power-up, sans flash plein écran).",
+   "usage": "charge de rage en plan moyen",
+   "interdit": "r9_5 exclu (boîte fusionnée)"
+  },
+  {
+   "nom": "chaos_control",
+   "categorie": "special",
+   "images": [
+    "r5_0",
+    "r5_1",
+    "r5_2",
+    "r5_3",
+    "r5_4",
+    "r5_5",
+    "r5_6",
+    "r5_7",
+    "r5_8",
+    "r5_9",
+    "r5_10",
+    "r5_11",
+    "r5_12",
+    "r5_13",
+    "r5_14"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Sort l'émeraude verte et la lève (5_0-12), puis s'efface (5_13-14).",
+   "usage": "contrôle du chaos : arrêt du temps / téléportation avec l'émeraude",
+   "interdit": "ne pas boucler ; après 5_14 il a disparu"
+  },
+  {
+   "nom": "teleportation_disparait",
+   "categorie": "special",
+   "images": [
+    "r43_1",
+    "r43_5",
+    "r43_9",
+    "r43_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Debout : normal → teinté bleu → glitch vert → presque invisible.",
+   "usage": "téléportation (disparition) debout",
+   "interdit": "pour réapparaître, jouer reapparait"
+  },
+  {
+   "nom": "teleportation_reapparait",
+   "categorie": "special",
+   "images": [
+    "r43_13",
+    "r43_9",
+    "r43_5",
+    "r43_1"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Même suite à l'envers : réapparition debout.",
+   "usage": "réapparition après téléportation",
+   "interdit": ""
+  },
+  {
+   "nom": "teleportation_patin",
+   "categorie": "special",
+   "images": [
+    "r43_0",
+    "r43_4",
+    "r43_8",
+    "r43_12"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Disparition en pleine glisse (pose de patinage).",
+   "usage": "se téléporte en fonçant",
+   "interdit": ""
+  },
+  {
+   "nom": "teleportation_sphere",
+   "categorie": "special",
+   "images": [
+    "r24_25",
+    "r24_26",
+    "r24_27",
+    "r24_28",
+    "r24_29",
+    "r24_30",
+    "r24_31",
+    "r24_32",
+    "r24_33",
+    "r24_34",
+    "r24_35",
+    "r24_36"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Disparaît (24_25-29), réapparaît en se relevant (24_30-32), puis grande sphère d'énergie (24_33-36).",
+   "usage": "téléportation offensive suivie d'une sphère",
+   "interdit": "regarde à gauche sur la planche"
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r7_1",
+    "r7_2",
+    "r7_3",
+    "r7_4",
+    "r7_5",
+    "r7_6",
+    "r7_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Marche vers la droite.",
+   "usage": "avance lentement, menaçant",
+   "interdit": ""
+  },
+  {
+   "nom": "court",
+   "categorie": "deplacement",
+   "images": [
+    "r7_8",
+    "r7_9",
+    "r7_10",
+    "r7_11",
+    "r7_12",
+    "r7_13",
+    "r7_14",
+    "r7_15"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Course, bras en arrière.",
+   "usage": "course rapide",
+   "interdit": ""
+  },
+  {
+   "nom": "patine",
+   "categorie": "deplacement",
+   "images": [
+    "r8_5",
+    "r8_6",
+    "r8_7",
+    "r8_8",
+    "r8_9"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Glisse sur les chaussures (style patin à réaction), sans flammes.",
+   "usage": "déplacement rapide signature",
+   "interdit": ""
+  },
+  {
+   "nom": "patine_flammes",
+   "categorie": "deplacement",
+   "images": [
+    "r8_10",
+    "r8_11",
+    "r8_12",
+    "r8_13",
+    "r8_14",
+    "r8_15",
+    "r8_16",
+    "r8_17",
+    "r8_18",
+    "r8_19",
+    "r8_20",
+    "r8_21"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Glisse avec flammes des chaussures.",
+   "usage": "glisse à pleine vitesse",
+   "interdit": ""
+  },
+  {
+   "nom": "derape",
+   "categorie": "deplacement",
+   "images": [
+    "r7_16",
+    "r7_17"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Freine en dérapage.",
+   "usage": "arrêt brusque",
+   "interdit": ""
+  },
+  {
+   "nom": "saute",
+   "categorie": "saut",
+   "images": [
+    "r7_21"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Une seule image de saut (jambes repliées).",
+   "usage": "saut (déplacer l'image en arc)",
+   "interdit": "image unique : ne pas la faire clignoter"
+  },
+  {
+   "nom": "dash",
+   "categorie": "deplacement",
+   "images": [
+    "r7_22",
+    "r7_23"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Élan horizontal (images larges).",
+   "usage": "dash/charge rapide",
+   "interdit": ""
+  },
+  {
+   "nom": "boule",
+   "categorie": "saut",
+   "images": [
+    "r17_0",
+    "r17_1",
+    "r17_2",
+    "r17_3",
+    "r17_4",
+    "r17_5",
+    "r17_6",
+    "r17_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Boule qui tourne (rotation).",
+   "usage": "saut en boule, roulade",
+   "interdit": "ne jamais montrer pendant un dialogue"
+  },
+  {
+   "nom": "boule_2",
+   "categorie": "saut",
+   "images": [
+    "r18_0",
+    "r18_1",
+    "r18_2",
+    "r18_3",
+    "r18_4",
+    "r18_5",
+    "r18_6",
+    "r18_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Boule qui tourne (variante).",
+   "usage": "saut en boule",
+   "interdit": ""
+  },
+  {
+   "nom": "spin_dash",
+   "categorie": "attaque",
+   "images": [
+    "r11_3",
+    "r11_8",
+    "r11_15",
+    "r11_19",
+    "r11_24",
+    "r11_30"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Boule qui tourne sur place avec tourbillon rouge.",
+   "usage": "charge du spin dash",
+   "interdit": ""
+  },
+  {
+   "nom": "dash_enflamme",
+   "categorie": "attaque",
+   "images": [
+    "r16_0",
+    "r16_1",
+    "r16_3",
+    "r16_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Fonce enveloppé de feu.",
+   "usage": "charge de feu",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_poing",
+   "categorie": "attaque",
+   "images": [
+    "r21_4",
+    "r21_5",
+    "r21_6",
+    "r21_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup de poing droit.",
+   "usage": "coup simple",
+   "interdit": ""
+  },
+  {
+   "nom": "combo_poings",
+   "categorie": "attaque",
+   "images": [
+    "r21_0",
+    "r21_1",
+    "r21_2",
+    "r21_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Enchaînement de poings.",
+   "usage": "combo court",
+   "interdit": ""
+  },
+  {
+   "nom": "combo_poings_2",
+   "categorie": "attaque",
+   "images": [
+    "r26_0",
+    "r26_1",
+    "r26_2",
+    "r26_3",
+    "r26_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Autre enchaînement de poings.",
+   "usage": "combo",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied",
+   "categorie": "attaque",
+   "images": [
+    "r21_8",
+    "r21_9",
+    "r21_10",
+    "r21_11"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup de pied bas (21_9) puis latéral (21_10-11).",
+   "usage": "coup de pied",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_haut",
+   "categorie": "attaque",
+   "images": [
+    "r21_18",
+    "r21_19",
+    "r21_20",
+    "r21_22"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup de pied haut.",
+   "usage": "coup de pied au visage",
+   "interdit": "r21_21 exclu (fragment)"
+  },
+  {
+   "nom": "griffe",
+   "categorie": "attaque",
+   "images": [
+    "r21_12",
+    "r21_13",
+    "r21_14",
+    "r21_15",
+    "r21_16",
+    "r21_17"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup de griffe main ouverte.",
+   "usage": "attaque rageuse",
+   "interdit": ""
+  },
+  {
+   "nom": "tranche_chaos",
+   "categorie": "attaque",
+   "images": [
+    "r20_2",
+    "r20_3",
+    "r20_4",
+    "r20_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup avec arc orange (tranche d'énergie).",
+   "usage": "coup spécial",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_montant",
+   "categorie": "attaque",
+   "images": [
+    "r20_6",
+    "r20_7",
+    "r20_8",
+    "r20_9",
+    "r20_10",
+    "r20_11"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup de pied montant puis tranche de feu basse.",
+   "usage": "attaque",
+   "interdit": ""
+  },
+  {
+   "nom": "glissade",
+   "categorie": "attaque",
+   "images": [
+    "r20_12",
+    "r20_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Glissade au sol.",
+   "usage": "balayage, esquive",
+   "interdit": ""
+  },
+  {
+   "nom": "tranche_tournoyante",
+   "categorie": "attaque",
+   "images": [
+    "r22_10",
+    "r22_11",
+    "r22_12",
+    "r22_13",
+    "r22_14"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Tourne sur lui avec arc rouge.",
+   "usage": "attaque tournoyante",
+   "interdit": ""
+  },
+  {
+   "nom": "uppercut",
+   "categorie": "attaque",
+   "images": [
+    "r22_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Une image d'uppercut (bras levé).",
+   "usage": "uppercut (image unique : ajouter un swoosh)",
+   "interdit": "image unique"
+  },
+  {
+   "nom": "coup_de_pied_saute",
+   "categorie": "attaque",
+   "images": [
+    "r22_17"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Coup de pied sauté (une image).",
+   "usage": "plongeon en coup de pied",
+   "interdit": "image unique"
+  },
+  {
+   "nom": "charge_bras_leve",
+   "categorie": "attaque",
+   "images": [
+    "r14_5",
+    "r14_6",
+    "r14_7",
+    "r14_8",
+    "r14_9",
+    "r14_10",
+    "r14_11",
+    "r14_12"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Lève le bras pour concentrer l'énergie.",
+   "usage": "charge avant un tir ou une lance du chaos",
+   "interdit": ""
+  },
+  {
+   "nom": "lance_du_chaos",
+   "categorie": "attaque",
+   "images": [
+    "r14_13",
+    "r14_14",
+    "r14_15",
+    "r14_16",
+    "r14_17"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Lance un projectile (lance du chaos).",
+   "usage": "lances du chaos",
+   "interdit": ""
+  },
+  {
+   "nom": "tir_une_main",
+   "categorie": "attaque",
+   "images": [
+    "r15_14",
+    "r15_15",
+    "r15_16",
+    "r15_17",
+    "r15_18",
+    "r15_19"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Tir à une main.",
+   "usage": "tir d'énergie",
+   "interdit": ""
+  },
+  {
+   "nom": "croissant_tranchant",
+   "categorie": "attaque",
+   "images": [
+    "r11_2",
+    "r11_11",
+    "r11_16",
+    "r11_21"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Tranche avec arc blanc en croissant.",
+   "usage": "vague tranchante",
+   "interdit": ""
+  },
+  {
+   "nom": "double_croissant",
+   "categorie": "attaque",
+   "images": [
+    "r11_44",
+    "r11_50",
+    "r11_54",
+    "r11_57"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Double arc en croissant.",
+   "usage": "vague tranchante double",
+   "interdit": ""
+  },
+  {
+   "nom": "claquement_doigts_explosion",
+   "categorie": "attaque",
+   "images": [
+    "r20_17",
+    "r20_18",
+    "r20_19",
+    "r20_20",
+    "r20_21",
+    "r20_22",
+    "r20_23",
+    "r20_24",
+    "r20_25",
+    "r20_26"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 6,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Claque des doigts, une explosion jaillit devant lui.",
+   "usage": "explosion du chaos",
+   "interdit": "regarde à gauche ; r20_27 exclu (fusion)"
+  },
+  {
+   "nom": "sphere_une_main",
+   "categorie": "attaque",
+   "images": [
+    "r21_23",
+    "r21_24",
+    "r21_25",
+    "r21_26",
+    "r21_27",
+    "r21_28",
+    "r21_29",
+    "r21_30",
+    "r21_31",
+    "r21_32",
+    "r21_33",
+    "r21_34",
+    "r21_35",
+    "r21_36",
+    "r21_37"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 6,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Forme une sphère d'énergie dans une main et la lance.",
+   "usage": "tir de sphère",
+   "interdit": "regarde à gauche"
+  },
+  {
+   "nom": "spheres_deux_cotes",
+   "categorie": "attaque",
+   "images": [
+    "r22_23",
+    "r22_24",
+    "r22_25",
+    "r22_26",
+    "r22_27",
+    "r22_28",
+    "r22_29",
+    "r22_30",
+    "r22_31",
+    "r22_32",
+    "r22_33",
+    "r22_34",
+    "r22_35",
+    "r22_36",
+    "r22_37",
+    "r22_38"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Sphères des deux côtés.",
+   "usage": "attaque d'énergie large",
+   "interdit": "regarde à gauche"
+  },
+  {
+   "nom": "spheres_face",
+   "categorie": "attaque",
+   "images": [
+    "r23_23",
+    "r23_24",
+    "r23_25",
+    "r23_26",
+    "r23_27",
+    "r23_28",
+    "r23_29",
+    "r23_30",
+    "r23_31",
+    "r23_32",
+    "r23_33",
+    "r23_34"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "De face, sphères d'énergie autour de lui.",
+   "usage": "attaque frontale",
+   "interdit": ""
+  },
+  {
+   "nom": "grande_explosion",
+   "categorie": "attaque",
+   "images": [
+    "r25_22",
+    "r25_23",
+    "r25_24",
+    "r25_25",
+    "r25_26",
+    "r25_27",
+    "r25_28",
+    "r25_29",
+    "r25_30",
+    "r25_32",
+    "r25_33",
+    "r25_34",
+    "r25_35",
+    "r25_36",
+    "r25_37",
+    "r25_38",
+    "r25_39",
+    "r25_40"
+   ],
+   "regarde": "G",
+   "boucle": "non",
+   "impact": 6,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Gros tir puis récupération.",
+   "usage": "attaque finale",
+   "interdit": "regarde à gauche"
+  },
+  {
+   "nom": "garde",
+   "categorie": "defense",
+   "images": [
+    "r36_0",
+    "r36_3",
+    "r36_4",
+    "r36_5",
+    "r36_6",
+    "r36_7",
+    "r36_8",
+    "r36_9"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Bras croisés devant en garde.",
+   "usage": "bloque un coup",
+   "interdit": ""
+  },
+  {
+   "nom": "bloque_bouclier",
+   "categorie": "defense",
+   "images": [
+    "r36_10",
+    "r36_11"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Garde avec éclat de bouclier.",
+   "usage": "bloque une attaque d'énergie",
+   "interdit": ""
+  },
+  {
+   "nom": "touche",
+   "categorie": "degat",
+   "images": [
+    "r34_0",
+    "r34_1",
+    "r34_2",
+    "r34_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Recule sous un coup.",
+   "usage": "coup léger reçu",
+   "interdit": ""
+  },
+  {
+   "nom": "projete",
+   "categorie": "degat",
+   "images": [
+    "r34_4",
+    "r34_5",
+    "r34_6",
+    "r34_7",
+    "r34_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Projeté en arrière.",
+   "usage": "coup lourd reçu",
+   "interdit": "34_9-11 exclus (tête en bas)"
+  },
+  {
+   "nom": "touche_debout",
+   "categorie": "degat",
+   "images": [
+    "r33_0",
+    "r33_2",
+    "r33_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Touché debout.",
+   "usage": "coup reçu debout",
+   "interdit": ""
+  },
+  {
+   "nom": "chute_au_sol",
+   "categorie": "degat",
+   "images": [
+    "r33_4",
+    "r33_5",
+    "r33_6",
+    "r33_7",
+    "r33_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Tombe au sol.",
+   "usage": "tombe après coup",
+   "interdit": ""
+  },
+  {
+   "nom": "a_terre",
+   "categorie": "ko",
+   "images": [
+    "r33_8",
+    "r33_9",
+    "r33_10",
+    "r33_11",
+    "r33_12",
+    "r33_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Allongé au sol.",
+   "usage": "KO au sol",
+   "interdit": ""
+  },
+  {
+   "nom": "se_releve",
+   "categorie": "transition",
+   "images": [
+    "r35_1",
+    "r35_4",
+    "r35_6",
+    "r35_8",
+    "r35_11",
+    "r35_14",
+    "r35_15",
+    "r35_16"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Se relève depuis le sol jusqu'à debout.",
+   "usage": "se relève après chute",
+   "interdit": "35_12-13 exclus (jambes en l'air)"
+  },
+  {
+   "nom": "se_releve_genou",
+   "categorie": "transition",
+   "images": [
+    "r35_0",
+    "r35_3",
+    "r35_5",
+    "r35_7",
+    "r35_9",
+    "r35_10",
+    "r35_16"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Se relève depuis un genou.",
+   "usage": "se relève depuis à genoux",
+   "interdit": ""
+  },
+  {
+   "nom": "cligne_sourire",
+   "categorie": "emotion",
+   "images": [
+    "r31_0",
+    "r31_1",
+    "r31_2",
+    "r31_3",
+    "r31_4",
+    "r31_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Cligne des yeux, sourire narquois.",
+   "usage": "dialogue : moqueur",
+   "interdit": ""
+  },
+  {
+   "nom": "crie",
+   "categorie": "parole",
+   "images": [
+    "r32_0",
+    "r32_1",
+    "r32_2"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Bouche ouverte, crie.",
+   "usage": "cri de rage, réplique criée",
+   "interdit": "jouer une fois puis rester sur la dernière image"
+  },
+  {
+   "nom": "croise_les_bras",
+   "categorie": "emotion",
+   "images": [
+    "r32_4",
+    "r32_5",
+    "r32_6",
+    "r32_7",
+    "r32_8",
+    "r32_9",
+    "r32_10",
+    "r32_11",
+    "r32_12",
+    "r32_13",
+    "r32_14"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Croise les bras.",
+   "usage": "dialogue : hautain",
+   "interdit": ""
+  },
+  {
+   "nom": "flotte_immobile",
+   "categorie": "idle",
+   "images": [
+    "r37_12",
+    "r37_13",
+    "r37_14",
+    "r37_15",
+    "r37_16"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "Flotte en l'air.",
+   "usage": "flotte",
+   "interdit": ""
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre",
+   "image": "r1_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout, regard froid.",
+   "usage": "dialogue neutre"
+  },
+  {
+   "nom": "poing_serre",
+   "image": "r37_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poing serré.",
+   "usage": "dialogue : colère"
+  },
+  {
+   "nom": "dos_tourne",
+   "image": "r37_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Dos tourné.",
+   "usage": "dialogue : ignore"
+  },
+  {
+   "nom": "pointe_du_doigt",
+   "image": "r37_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Pointe du doigt.",
+   "usage": "dialogue : accuse"
+  },
+  {
+   "nom": "bras_croises_face",
+   "image": "r37_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras croisés de face.",
+   "usage": "dialogue : hautain"
+  },
+  {
+   "nom": "poing_en_avant",
+   "image": "r38_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poing tendu.",
+   "usage": "dialogue : menace"
+  },
+  {
+   "nom": "pointe_du_doigt_2",
+   "image": "r38_6",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Pointe du doigt.",
+   "usage": "dialogue : accuse"
+  },
+  {
+   "nom": "reflexion",
+   "image": "r38_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Main au menton.",
+   "usage": "dialogue : réfléchit"
+  },
+  {
+   "nom": "provocation_bras_ouverts",
+   "image": "r38_27",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras écartés.",
+   "usage": "dialogue : provoque"
+  },
+  {
+   "nom": "haussement_epaules",
+   "image": "r38_32",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Haussement d'épaules.",
+   "usage": "dialogue : indifférent"
+  },
+  {
+   "nom": "debout",
+   "image": "r38_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout.",
+   "usage": "dialogue"
+  },
+  {
+   "nom": "dos_trois_quarts",
+   "image": "r38_13",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Dos 3/4.",
+   "usage": "dialogue : regarde au loin"
+  },
+  {
+   "nom": "face_camera",
+   "image": "r38_22",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De face.",
+   "usage": "dialogue face caméra"
+  },
+  {
+   "nom": "tient_emeraude",
+   "image": "r39_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Tient l'émeraude.",
+   "usage": "dialogue avec émeraude"
+  },
+  {
+   "nom": "cri",
+   "image": "r32_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bouche ouverte.",
+   "usage": "cri"
+  },
+  {
+   "nom": "bras_croises",
+   "image": "r32_14",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras croisés.",
+   "usage": "dialogue : hautain"
+  },
+  {
+   "nom": "sourire_narquois",
+   "image": "r31_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Sourire narquois.",
+   "usage": "dialogue : moqueur"
+  },
+  {
+   "nom": "a_terre",
+   "image": "r33_10",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Allongé.",
+   "usage": "KO"
+  },
+  {
+   "nom": "garde_prete",
+   "image": "r1_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poing levé.",
+   "usage": "combat"
+  },
+  {
+   "nom": "flotte",
+   "image": "r37_12",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "Flotte.",
+   "usage": "en l'air"
+  }
+ ],
+ "effets": [
+  {
+   "nom": "pilier_lumiere_glitch",
+   "images": [
+    "r27_22",
+    "r27_23",
+    "r27_24",
+    "r27_25",
+    "r27_26",
+    "r27_27",
+    "r27_28",
+    "r27_29",
+    "r27_30",
+    "r27_31",
+    "r27_32",
+    "r27_33",
+    "r27_34",
+    "r27_35",
+    "r27_36",
+    "r27_37",
+    "r27_38",
+    "r27_39",
+    "r28_23",
+    "r28_24",
+    "r28_25",
+    "r28_26"
+   ],
+   "description": "Glitch puis pilier de lumière (perso en partie inclus)."
+  },
+  {
+   "nom": "grand_anneau",
+   "images": [
+    "r29_55"
+   ],
+   "description": "Grand anneau d'énergie."
+  },
+  {
+   "nom": "eclat_feu",
+   "images": [
+    "r16_2"
+   ],
+   "description": "Flamme de dash."
+  }
+ ],
+ "a_eviter": [
+  {
+   "image": "r9_5",
+   "raison": "fusion"
+  },
+  {
+   "image": "r3_15",
+   "raison": "fusion"
+  },
+  {
+   "image": "r11_4",
+   "raison": "fusion"
+  },
+  {
+   "image": "r20_1",
+   "raison": "fusion"
+  },
+  {
+   "image": "r20_15",
+   "raison": "fusion"
+  },
+  {
+   "image": "r20_27",
+   "raison": "fusion"
+  },
+  {
+   "image": "r34_9",
+   "raison": "tête en bas"
+  },
+  {
+   "image": "r34_10",
+   "raison": "tête en bas"
+  },
+  {
+   "image": "r34_11",
+   "raison": "tête en bas"
+  },
+  {
+   "image": "r35_12",
+   "raison": "jambes en l'air"
+  },
+  {
+   "image": "r35_13",
+   "raison": "jambes en l'air"
+  },
+  {
+   "image": "r38_17",
+   "raison": "fusion"
+  },
+  {
+   "image": "r38_20",
+   "raison": "fusion"
+  },
+  {
+   "image": "r39_27",
+   "raison": "autre personnage"
+  },
+  {
+   "image": "r40_3",
+   "raison": "jambes en l'air"
+  },
+  {
+   "image": "r40_4",
+   "raison": "jambes en l'air"
+  },
+  {
+   "image": "r33_1",
+   "raison": "titre HURT"
+  },
+  {
+   "image": "r36_1",
+   "raison": "titre BLOCKING"
+  },
+  {
+   "image": "r36_2",
+   "raison": "titre CUSTOM POSES"
+  },
+  {
+   "image": "r21_21",
+   "raison": "fragment"
+  },
+  {
+   "image": "r25_31",
+   "raison": "petit fragment"
+  }
+ ],
+ "manque": [
+  "mort (aucune)",
+  "chope / projette (aucune prise)",
+  "parle (pas de bouche dédiée : poses fixes + crie)",
+  "atterrit / tombe (une seule image de saut r7_21)",
+  "épuisé / à genoux essoufflé (aucune : utiliser se_releve_genou figé sur r35_0)",
+  "kamehameha (non : sphères et lances du chaos à la place)"
+ ],
+ "meilleure_pose_dialogue": "r1_0",
+ "notes": "FORME SUPER ASHURA : catalogue copié de catalogue/darkashura.json par tools/film2_formes.py (mêmes ids, mêmes animations ; seules les couleurs changent : or pâle / jaune citron : (194,132,30) / (226,172,46) / (250,222,94) / (255,242,156) / (255,252,220) ; rayures rouges conservées). Ne pas éditer à la main : modifier la source puis relancer le script. La section CHAOS POWERS (claquement_doigts_explosion, sphere_une_main, spheres_deux_cotes, grande_explosion, teleportation_sphere) regarde à GAUCHE sur la planche ; tout le reste regarde à droite (spheres_face = de face). Les ids r<ligne> ne suivent pas les lignes visuelles : se fier aux ids listés. Retour à la normale = transformation r50_0-7 à l'envers. Lignes r49 (forme dorée) et r52 (silhouettes) non cataloguées.",
+ "perso_base": "Ashura",
+ "forme_de": "darkashura"
+}

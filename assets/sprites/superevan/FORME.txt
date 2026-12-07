@@ -1,0 +1,3 @@
+Super Evan = recoloration au pixel de assets/sprites/darkevan/sheet_rgba.png par tools/film2_formes.py ; boxes.json et ids identiques à la source.
+Les contact_*.png sont ceux de la source (non recolorés).
+Palette : or : ombre profonde (214,128,22) / ombre (242,174,34) / base (255,214,58) / clair (255,238,132) / reflet (255,251,214) ; auras violettes -> dorées

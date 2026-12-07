@@ -1,0 +1,3 @@
+Hyper Erzo = recoloration au pixel de assets/sprites/erzo/sheet_rgba.png par tools/film2_formes.py ; boxes.json et ids identiques à la source.
+Les contact_*.png sont ceux de la source (non recolorés).
+Palette : blanc rosé : ombre profonde (212,104,156) / ombre (244,168,204) / base (255,226,238) ; gants blancs et chaussures rouges conservés

@@ -79,7 +79,11 @@ def regle_superashura(c):
     # fourrure gris neutre 32 / 43 / 48 / 64 / 67 / 89
     if 22 <= mx <= 100 and mx - mn <= 6:
         return ramp(OR_ASHURA, lum(c))
-    return None
+    # rayures rouges sombres de la forme Dark : ravivées comme les rouges des sprites Super de la planche
+    # (nuancier (255,53,53) / (198,26,1) / (129,16,1)), sinon elles virent au brun sur l'or pâle
+    ROUGES = {(71, 0, 0): (129, 16, 1), (91, 11, 11): (176, 21, 12), (112, 0, 0): (176, 21, 12),
+              (155, 0, 0): (220, 36, 20), (154, 0, 5): (220, 36, 20), (176, 21, 21): (255, 53, 53)}
+    return ROUGES.get(c)
 
 
 def regle_superink(c):

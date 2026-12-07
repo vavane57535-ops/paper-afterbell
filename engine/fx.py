@@ -817,3 +817,7 @@ def spear_px(dst, cam, age, dur, seed, p):
         s2 = max(1, int(zpx))
         col = hot_c if t < 3 else (edge_c if t < life - 2 else edge2_c)
         cv2.rectangle(dst, (int(sx_), int(sy_)), (int(sx_) + s2, int(sy_) + s2), (col[2], col[1], col[0]), -1)
+
+
+# effets réalistes du film 2 (kinds « r_* ») : enregistrés dès que fx est importé, donc aussi dans les processus de rendu
+from . import fx2  # noqa: E402,F401

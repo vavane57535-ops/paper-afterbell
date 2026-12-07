@@ -803,7 +803,7 @@ def _beam(dst, cam, age, seed, A, B, wpx, col, sombre=False, power=1.0, bulb=1.0
     if L < 2.0 or wpx < 0.8 or power <= 0.01: return
     ux, uy = (bx - ax) / L, (by - ay) / L
     m = wpx * 4.0 + 10
-    s = 2 if (abs(bx - ax) + 2 * m) * (abs(by - ay) + 2 * m) < 1.6e6 else 3
+    s = 2 if wpx < 56 else (3 if wpx < 110 else 4)            # gros plan : le rayon est flou de toute façon
     c = _roi(dst, min(ax, bx) - m, min(ay, by) - m, max(ax, bx) + m, max(ay, by) + m, s)
     if c is None: return
     X0, Y0, bw, bh = c
@@ -837,7 +837,7 @@ def _beam(dst, cam, age, seed, A, B, wpx, col, sombre=False, power=1.0, bulb=1.0
     if head > 0:
         ex = X - bx; ey = Y - by
         I = I + head * power * (0.7 if sombre else 2.3) * np.exp(-(ex * ex + ey * ey) / (wpx * 1.05) ** 2)
-    _put(dst, X0, Y0, s, _ramp(np.maximum(I, 0), col), bloom=0.4, sig=max(1.5, wpx * 0.7 / s))
+    _put(dst, X0, Y0, s, _ramp(np.maximum(I, 0), col), bloom=0.4, sig=min(14.0, max(1.5, wpx * 0.7 / s)))
     if arcs and L > wpx * 3:
         r = rng(seed * 3 + int(age / 2.0) * 17)
         paths = []

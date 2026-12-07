@@ -595,7 +595,7 @@
    ],
    "regarde": "D",
    "boucle": "non",
-   "impact": 2,
+   "impact": 3,
    "ancre": "pieds",
    "fps_conseille": 12,
    "description": "Coup de poing droit.",
@@ -613,7 +613,7 @@
    ],
    "regarde": "D",
    "boucle": "non",
-   "impact": 1,
+   "impact": 2,
    "ancre": "pieds",
    "fps_conseille": 12,
    "description": "Enchaînement de poings.",
@@ -650,7 +650,7 @@
    ],
    "regarde": "D",
    "boucle": "non",
-   "impact": 2,
+   "impact": 1,
    "ancre": "pieds",
    "fps_conseille": 12,
    "description": "Coup de pied bas (21_9) puis latéral (21_10-11).",
@@ -706,7 +706,7 @@
    ],
    "regarde": "D",
    "boucle": "non",
-   "impact": 2,
+   "impact": 1,
    "ancre": "pieds",
    "fps_conseille": 12,
    "description": "Coup avec arc orange (tranche d'énergie).",
@@ -1017,7 +1017,6 @@
     "r25_28",
     "r25_29",
     "r25_30",
-    "r25_31",
     "r25_32",
     "r25_33",
     "r25_34",
@@ -1579,14 +1578,20 @@
   {
    "image": "r21_21",
    "raison": "fragment"
+  },
+  {
+   "image": "r25_31",
+   "raison": "petit fragment"
   }
  ],
  "manque": [
-  "mort",
-  "chope",
-  "parole",
-  "atterrit"
+  "mort (aucune)",
+  "chope / projette (aucune prise)",
+  "parle (pas de bouche dédiée : poses fixes + crie)",
+  "atterrit / tombe (une seule image de saut r7_21)",
+  "épuisé / à genoux essoufflé (aucune : utiliser se_releve_genou figé sur r35_0)",
+  "kamehameha (non : sphères et lances du chaos à la place)"
  ],
  "meilleure_pose_dialogue": "r1_0",
- "notes": "Section CHAOS POWERS regarde à gauche."
+ "notes": "La section CHAOS POWERS (claquement_doigts_explosion, sphere_une_main, spheres_deux_cotes, grande_explosion, teleportation_sphere) regarde à GAUCHE sur la planche ; tout le reste regarde à droite (spheres_face = de face). Les ids r<ligne> ne suivent pas les lignes visuelles : se fier aux ids listés. Retour à la normale = transformation r50_0-7 à l'envers. Lignes r49 (forme dorée) et r52 (silhouettes) non cataloguées."
 }

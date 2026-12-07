@@ -1,0 +1,1842 @@
+{
+ "perso": "Super Evan",
+ "key": "superevan",
+ "planche": "assets/sprites/superevan/sheet_rgba.png (recoloration de pack/references/sprites_film2/Dark_Evan_DarkSuperSonic.png)",
+ "dossier_sprites": "assets/sprites/superevan",
+ "regarde_par_defaut": "D",
+ "hauteur_debout_px": 37,
+ "style": "Dark Super Sonic, sprites style Sonic Advance (GBA) fan-made, corps noir, peau orange, yeux blancs sans pupille ; contour sombre",
+ "animations": [
+  {
+   "nom": "idle",
+   "categorie": "idle",
+   "images": [
+    "r4_0",
+    "r4_1",
+    "r4_2",
+    "r4_3",
+    "r4_4",
+    "r4_5"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout 3/4 vers la droite, poings bas, épaules voûtées ; respiration très légère (1 px). Pose menaçante calme.",
+   "usage": "attente en plan moyen/large dans la forme sombre",
+   "interdit": "pas pour un long gros plan de dialogue (prendre une pose fixe)"
+  },
+  {
+   "nom": "idle_garde",
+   "categorie": "idle",
+   "images": [
+    "r1_11",
+    "r1_12",
+    "r1_13",
+    "r1_14",
+    "r1_15",
+    "r1_16",
+    "r1_17"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout, poings serrés levés devant le torse, prêt à frapper ; balancement léger.",
+   "usage": "attente en combat, face au méchant",
+   "interdit": "pas pendant une réplique en gros plan (effet GIF)"
+  },
+  {
+   "nom": "idle_vol",
+   "categorie": "idle",
+   "images": [
+    "r5_6",
+    "r5_7",
+    "r5_8",
+    "r5_9",
+    "r5_10",
+    "r5_11"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "En lévitation, pieds pointés vers le bas, jambes pendantes, petit flottement vertical.",
+   "usage": "flotte en l'air (forme sombre = il vole), attente aérienne",
+   "interdit": "ne pas poser au sol (les pieds ne touchent rien)"
+  },
+  {
+   "nom": "transformation_aura_violette",
+   "categorie": "special",
+   "images": [
+    "r35_3",
+    "r35_4",
+    "r35_5",
+    "r35_6",
+    "r35_7",
+    "r35_8",
+    "r35_9",
+    "r35_10",
+    "r35_11",
+    "r35_12",
+    "r35_13",
+    "r36_7",
+    "r36_8",
+    "r36_9",
+    "r36_10",
+    "r36_11",
+    "r36_12",
+    "r36_13",
+    "r36_14",
+    "r36_15",
+    "r36_16",
+    "r36_21",
+    "r36_22",
+    "r36_23",
+    "r36_24"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Evan (couleurs déjà assombries) accroupi, étincelles violettes qui crépitent (35_6-13), l'aura sombre surgit (36_7-8), une immense flamme violette l'engloutit (36_9-14, silhouette), puis retombe (36_15-16) et révèle Dark Evan debout (36_21-24). Les images 36_9-16 sont très grandes (~100 px).",
+   "usage": "LA transformation de rage : moment clé, plan fixe ou léger zoom",
+   "interdit": "ne pas boucler ; ancrer aux pieds (les grandes images ont les pieds en bas)"
+  },
+  {
+   "nom": "transformation_flash",
+   "categorie": "special",
+   "images": [
+    "r39_9",
+    "r39_10",
+    "r39_11",
+    "r39_12",
+    "r39_13",
+    "r39_14",
+    "r39_15",
+    "r39_16",
+    "r39_17",
+    "r39_18",
+    "r39_19",
+    "r39_20",
+    "r39_21",
+    "r39_22",
+    "r39_23",
+    "r39_24",
+    "r39_25",
+    "r39_26",
+    "r39_27",
+    "r39_28",
+    "r39_29",
+    "r39_30",
+    "r39_31",
+    "r39_32",
+    "r39_33",
+    "r39_34"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Evan bleu accroupi qui tremble (39_9-16), puis sprite noir (39_17-31) : le passage au noir est instantané ; il se redresse et lève le bras (39_32-34).",
+   "usage": "transformation rapide sans grosse aura (variante, ou plan de coupe)",
+   "interdit": "ne pas boucler"
+  },
+  {
+   "nom": "transformation_explosion_aura",
+   "categorie": "special",
+   "images": [
+    "r40_17",
+    "r40_18",
+    "r40_19",
+    "r40_20",
+    "r40_21",
+    "r40_22",
+    "r40_23",
+    "r40_24",
+    "r40_25",
+    "r40_26",
+    "r40_27",
+    "r40_28",
+    "r40_29",
+    "r40_30",
+    "r40_31",
+    "r40_32"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Evan bleu accroupi (40_17-24), s'assombrit (40_25-26), devient noir (40_27), énorme aura sombre en épines violet foncé qui explose autour de lui (40_28-31, ~100 px), puis Dark Evan debout (40_32).",
+   "usage": "transformation spectaculaire (coup de colère)",
+   "interdit": "ne pas boucler"
+  },
+  {
+   "nom": "retour_forme_normale",
+   "categorie": "transition",
+   "images": [
+    "r11_19",
+    "r11_20",
+    "r11_21",
+    "r11_22",
+    "r11_23",
+    "r11_24"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Dark Evan debout (19-21), flash silhouette violette (22), redevient Evan bleu (23-24).",
+   "usage": "fin de la rage, il se calme et redevient normal",
+   "interdit": "ne pas jouer à l'envers comme transformation (pas d'aura)"
+  },
+  {
+   "nom": "cri_de_rage_transformation",
+   "categorie": "emotion",
+   "images": [
+    "r72_0",
+    "r72_1",
+    "r72_2",
+    "r72_3",
+    "r72_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Face caméra : se recroqueville bras croisés en concentrant (72_1-3) puis explose en hurlant bras écartés, bouche grande ouverte (72_4).",
+   "usage": "juste avant / pendant la transformation, gros plan",
+   "interdit": "ne pas boucler (finir sur 72_4 figé ou enchaîner)"
+  },
+  {
+   "nom": "crie_de_rage",
+   "categorie": "emotion",
+   "images": [
+    "r71_1",
+    "r71_3",
+    "r71_5",
+    "r71_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Face caméra, bras écartés vers le bas, bouche ouverte qui hurle (de plus en plus ouverte).",
+   "usage": "hurle de rage, réplique criée",
+   "interdit": "pas pour parler calmement"
+  },
+  {
+   "nom": "crie_de_rage_profil",
+   "categorie": "emotion",
+   "images": [
+    "r71_2",
+    "r71_4",
+    "r71_6",
+    "r71_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "3/4 vers la droite, poings serrés, bouche grande ouverte qui crie.",
+   "usage": "crie sur l'ennemi en plan moyen",
+   "interdit": "pas pour une réplique calme"
+  },
+  {
+   "nom": "cri_poings_ecartes",
+   "categorie": "emotion",
+   "images": [
+    "r61_4",
+    "r61_7",
+    "r61_11",
+    "r61_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Face caméra, poings serrés écartés, cri (bouche ouverte rouge).",
+   "usage": "cri de puissance face caméra",
+   "interdit": ""
+  },
+  {
+   "nom": "power_up_bras_ecartes",
+   "categorie": "special",
+   "images": [
+    "r43_6",
+    "r43_7",
+    "r43_8",
+    "r43_9",
+    "r43_10",
+    "r43_11",
+    "r43_12",
+    "r43_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Bras croisés (43_6-8) puis écarte les bras grands ouverts, torse en avant (43_9-13).",
+   "usage": "libère sa puissance, défi",
+   "interdit": "43_14 et suivantes contiennent d'autres persos : ne pas prolonger"
+  },
+  {
+   "nom": "charge_poings_serres",
+   "categorie": "special",
+   "images": [
+    "r64_0",
+    "r64_1",
+    "r64_2",
+    "r64_3",
+    "r64_4",
+    "r64_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Se ramasse et serre les poings en concentrant son énergie (petits mouvements).",
+   "usage": "charge / concentration de colère avant une attaque",
+   "interdit": ""
+  },
+  {
+   "nom": "poing_leve_puissance",
+   "categorie": "emotion",
+   "images": [
+    "r63_0",
+    "r63_1",
+    "r63_2",
+    "r63_3",
+    "r63_4",
+    "r63_5",
+    "r63_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Poing serré, se baisse puis lève le poing très haut au-dessus de la tête (63_3-4), redescend.",
+   "usage": "démonstration de force, serment de vengeance",
+   "interdit": ""
+  },
+  {
+   "nom": "marche",
+   "categorie": "deplacement",
+   "images": [
+    "r13_2",
+    "r13_4",
+    "r13_6",
+    "r13_8",
+    "r13_9",
+    "r13_10",
+    "r13_11"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Marche lente vers la droite, épaules basses, bras le long du corps.",
+   "usage": "avance lentement, menaçant, vers l'ennemi",
+   "interdit": "pas pour courir"
+  },
+  {
+   "nom": "depart_course",
+   "categorie": "deplacement",
+   "images": [
+    "r14_0",
+    "r14_3",
+    "r14_6",
+    "r14_9",
+    "r14_12",
+    "r14_15",
+    "r14_17",
+    "r14_20"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Course vers la droite, foulée moyenne, bras alternés.",
+   "usage": "course normale",
+   "interdit": ""
+  },
+  {
+   "nom": "court",
+   "categorie": "deplacement",
+   "images": [
+    "r14_2",
+    "r14_4",
+    "r14_7",
+    "r14_10",
+    "r14_13",
+    "r14_16",
+    "r14_19",
+    "r14_22"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Course rapide penché en avant, un bras tendu devant.",
+   "usage": "course rapide",
+   "interdit": ""
+  },
+  {
+   "nom": "sprint",
+   "categorie": "deplacement",
+   "images": [
+    "r14_1",
+    "r14_5",
+    "r14_8",
+    "r14_11",
+    "r14_14",
+    "r14_18",
+    "r14_21",
+    "r14_23"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 16,
+   "description": "Sprint, grandes foulées, jambes très écartées.",
+   "usage": "pleine vitesse",
+   "interdit": ""
+  },
+  {
+   "nom": "sprint_jambes_huit",
+   "categorie": "deplacement",
+   "images": [
+    "r15_0",
+    "r15_1",
+    "r15_2",
+    "r15_3"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 16,
+   "description": "Super-vitesse : jambes en roue (huit rouge et bleu flou) sous le corps.",
+   "usage": "vitesse maximale au sol (Evan seulement)",
+   "interdit": ""
+  },
+  {
+   "nom": "derape",
+   "categorie": "deplacement",
+   "images": [
+    "r13_0",
+    "r13_3",
+    "r13_5",
+    "r13_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Freine : se penche en arrière, pieds en avant, de plus en plus bas.",
+   "usage": "arrêt brusque après une course",
+   "interdit": ""
+  },
+  {
+   "nom": "vol_decollage",
+   "categorie": "deplacement",
+   "images": [
+    "r80_2",
+    "r80_3",
+    "r80_4",
+    "r80_5",
+    "r80_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "S'élance du sol en diagonale vers le haut-droite et finit à l'horizontale, bras le long du corps.",
+   "usage": "décolle pour voler",
+   "interdit": ""
+  },
+  {
+   "nom": "vol_horizontal",
+   "categorie": "deplacement",
+   "images": [
+    "r79_0",
+    "r79_1"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "Vole à l'horizontale vers la droite, corps tendu (pose de super-héros).",
+   "usage": "vol en déplacement",
+   "interdit": "ce n'est PAS un perso couché au sol"
+  },
+  {
+   "nom": "vol_dash",
+   "categorie": "deplacement",
+   "images": [
+    "r81_0",
+    "r81_1"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 12,
+   "description": "Fonce en vol à l'horizontale avec traits de vitesse blancs derrière.",
+   "usage": "dash aérien vers l'ennemi",
+   "interdit": ""
+  },
+  {
+   "nom": "vol_stationnaire_face",
+   "categorie": "deplacement",
+   "images": [
+    "r76_1",
+    "r76_2",
+    "r76_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 8,
+   "description": "Flotte face caméra bras écartés (76_1) puis se tourne de 3/4 (76_2-3).",
+   "usage": "arrive en vol et se tourne vers l'ennemi",
+   "interdit": ""
+  },
+  {
+   "nom": "saute",
+   "categorie": "saut",
+   "images": [
+    "r85_0",
+    "r85_1",
+    "r85_2",
+    "r85_3",
+    "r85_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "Monte bras levés (0-1) puis se ramasse en l'air (2-4).",
+   "usage": "saut",
+   "interdit": ""
+  },
+  {
+   "nom": "tombe",
+   "categorie": "saut",
+   "images": [
+    "r85_5",
+    "r85_6",
+    "r85_7",
+    "r85_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "Retombe jambes pendantes, bras qui s'écartent.",
+   "usage": "chute contrôlée après un saut",
+   "interdit": "pas pour une chute après un coup (prendre projete)"
+  },
+  {
+   "nom": "atterrit",
+   "categorie": "saut",
+   "images": [
+    "r85_9",
+    "r85_10",
+    "r85_11"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Atterrissage accroupi puis se redresse.",
+   "usage": "réception au sol",
+   "interdit": ""
+  },
+  {
+   "nom": "boule",
+   "categorie": "special",
+   "images": [
+    "r104_0",
+    "r104_1",
+    "r104_2",
+    "r104_3",
+    "r104_4",
+    "r104_5",
+    "r104_6",
+    "r104_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 16,
+   "description": "Boule de piques noire qui tourne (reflets rouges/jaunes).",
+   "usage": "vrille / spin dash / homing attack (Evan seulement)",
+   "interdit": ""
+  },
+  {
+   "nom": "spin_dash_lance",
+   "categorie": "attaque",
+   "images": [
+    "r101_0",
+    "r101_1",
+    "r101_2",
+    "r101_3",
+    "r101_4",
+    "r101_5",
+    "r101_6",
+    "r101_7",
+    "r101_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 14,
+   "description": "Boule avec traînée rouge (0), boule qui roule (1-4), boule avec arcs (5-6), se déroule (7) et sort en pose aérienne (8).",
+   "usage": "spin dash / homing attack qui percute puis se déroule",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_poing",
+   "categorie": "attaque",
+   "images": [
+    "r28_0",
+    "r28_1",
+    "r28_2",
+    "r28_3",
+    "r28_4",
+    "r28_5",
+    "r28_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Garde (0), jab (1-2), direct du droit bras tendu (3-4), retour (5-6).",
+   "usage": "coup de poing simple",
+   "interdit": ""
+  },
+  {
+   "nom": "combo_poings",
+   "categorie": "attaque",
+   "images": [
+    "r23_0",
+    "r23_1",
+    "r23_2",
+    "r23_3",
+    "r23_4",
+    "r23_5",
+    "r23_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Garde (0), fonce en frappant avec flou (1), poing tendu (2), retour (3-4), second direct flou (5) et tendu (6).",
+   "usage": "enchaînement de deux directs",
+   "interdit": ""
+  },
+  {
+   "nom": "combo_poings_2",
+   "categorie": "attaque",
+   "images": [
+    "r30_0",
+    "r30_1",
+    "r30_2",
+    "r30_3",
+    "r30_4",
+    "r30_6",
+    "r30_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Jab (1), gros crochet bouche ouverte de rage (2), direct (3-4), direct flou (30_6-7).",
+   "usage": "enchaînement rageur",
+   "interdit": ""
+  },
+  {
+   "nom": "enchainement_long_uppercut",
+   "categorie": "attaque",
+   "images": [
+    "r29_0",
+    "r29_1",
+    "r29_2",
+    "r29_3",
+    "r29_4",
+    "r29_5",
+    "r29_6",
+    "r29_7",
+    "r29_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 7,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Revers tournoyant avec grand arc blanc (1-2), coups bas (3-5), arc qui monte (6) et uppercut vers le haut (7), poing levé (8).",
+   "usage": "long combo qui finit en uppercut",
+   "interdit": ""
+  },
+  {
+   "nom": "uppercut",
+   "categorie": "attaque",
+   "images": [
+    "r32_1",
+    "r32_2",
+    "r32_4",
+    "r32_6",
+    "r32_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "S'accroupit (1-2), uppercut avec traînée verticale blanche (4), poing levé (6-8).",
+   "usage": "uppercut qui envoie l'ennemi en l'air",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_poing_plonge",
+   "categorie": "attaque",
+   "images": [
+    "r32_0",
+    "r32_3",
+    "r32_5",
+    "r32_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Se baisse et fonce poing en avant avec flou (3), poing tendu.",
+   "usage": "charge basse au poing",
+   "interdit": ""
+  },
+  {
+   "nom": "rafale_poings",
+   "categorie": "attaque",
+   "images": [
+    "r17_5",
+    "r17_6",
+    "r17_7",
+    "r17_8",
+    "r17_9",
+    "r17_10"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 16,
+   "description": "Rafale de coups de poing : poings fantômes blancs multiples devant lui.",
+   "usage": "rafale (mitraillette de poings)",
+   "interdit": "ne pas jouer trop longtemps"
+  },
+  {
+   "nom": "rafale_poings_grosse",
+   "categorie": "attaque",
+   "images": [
+    "r20_10",
+    "r20_11",
+    "r20_13"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Rafale énorme : dizaines de poings et traînées blanches intégrées à l'image (cadre large ~130 px).",
+   "usage": "final d'une rafale, très gros plan d'action",
+   "interdit": "l'effet fait partie de l'image : l'aligner au contact de la cible"
+  },
+  {
+   "nom": "coup_de_pied",
+   "categorie": "attaque",
+   "images": [
+    "r50_0",
+    "r50_1",
+    "r50_2",
+    "r50_3",
+    "r50_4"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Garde (0-1), coup de pied latéral jambe tendue (2-3), retour (4). Propre, sans effet.",
+   "usage": "coup de pied simple",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_tranchant",
+   "categorie": "attaque",
+   "images": [
+    "r36_1",
+    "r36_2",
+    "r36_3",
+    "r36_4",
+    "r36_5",
+    "r36_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup de pied bas avec traînée rouge (2), coup de pied haut latéral (3-4), retour (5-6).",
+   "usage": "coup de pied enflammé",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_haut",
+   "categorie": "attaque",
+   "images": [
+    "r40_1",
+    "r40_3",
+    "r40_6",
+    "r40_8",
+    "r40_10",
+    "r40_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Coup de pied montant avec grand arc de feu rouge-jaune (8).",
+   "usage": "coup de pied puissant vers le haut",
+   "interdit": ""
+  },
+  {
+   "nom": "balayette_tournoyante",
+   "categorie": "attaque",
+   "images": [
+    "r44_0",
+    "r44_1",
+    "r44_2",
+    "r44_3",
+    "r44_4",
+    "r44_5",
+    "r44_6",
+    "r44_7"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "S'accroupit et tourne sur lui-même jambe tendue, anneau de traînée au sol (3-4).",
+   "usage": "balayage au sol",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_en_pique",
+   "categorie": "attaque",
+   "images": [
+    "r48_0",
+    "r48_1",
+    "r48_2",
+    "r48_3",
+    "r48_4",
+    "r48_5",
+    "r48_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "centre",
+   "fps_conseille": 12,
+   "description": "Se ramasse (0-1), plonge en diagonale vers le bas-droite pied en avant avec traînée de feu (2-3), atterrit (4-6).",
+   "usage": "coup de pied en piqué depuis les airs",
+   "interdit": ""
+  },
+  {
+   "nom": "coup_de_pied_aerien_pique",
+   "categorie": "attaque",
+   "images": [
+    "r2_12",
+    "r2_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "En l'air, corps en diagonale, pied tendu vers le bas-droite.",
+   "usage": "tombe sur l'ennemi pied en avant",
+   "interdit": ""
+  },
+  {
+   "nom": "rafale_coups_de_pied",
+   "categorie": "attaque",
+   "images": [
+    "r42_0",
+    "r42_1",
+    "r42_2",
+    "r42_3",
+    "r42_5"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": 0,
+   "ancre": "pieds",
+   "fps_conseille": 14,
+   "description": "Jambe qui frappe en rafale vers l'avant avec traînées rouges.",
+   "usage": "rafale de coups de pied",
+   "interdit": "r42_4 est un débris"
+  },
+  {
+   "nom": "claquement_doigts_explosion",
+   "categorie": "special",
+   "images": [
+    "r22_1",
+    "r22_2",
+    "r22_3",
+    "r22_4",
+    "r22_5",
+    "r22_6"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Claque des doigts : étincelle (2), explosion orange devant sa main (3-4), se dissipe (5-6).",
+   "usage": "explosion provoquée d'un claquement de doigts (geste arrogant)",
+   "interdit": ""
+  },
+  {
+   "nom": "charge_tir_deux_mains",
+   "categorie": "attaque",
+   "images": [
+    "r3_12",
+    "r3_13",
+    "r3_14",
+    "r3_15",
+    "r3_16",
+    "r3_17",
+    "r3_18"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 5,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Pousse (12-13), croise les bras (14), se ramasse mains sur le côté pour charger (15-16), pousse les mains vers l'avant (17-18).",
+   "usage": "charge puis tir à deux mains (projectile à ajouter en effet)",
+   "interdit": "pas de vrai kamehameha visible : ajouter la sphère depuis effets"
+  },
+  {
+   "nom": "tir_une_main",
+   "categorie": "attaque",
+   "images": [
+    "r1_18",
+    "r1_19",
+    "r1_20",
+    "r1_21",
+    "r1_22"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 1,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Main ramenée (18), paume poussée en avant (19), reprise (20), poussées répétées (21-22).",
+   "usage": "tir d'énergie d'une main / rafale de tirs",
+   "interdit": ""
+  },
+  {
+   "nom": "tir_aerien",
+   "categorie": "attaque",
+   "images": [
+    "r2_14",
+    "r2_15",
+    "r2_16",
+    "r2_17",
+    "r2_18"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 3,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "Monte (14), flotte (15-16), pousse une paume en l'air (17-18).",
+   "usage": "tir depuis les airs",
+   "interdit": ""
+  },
+  {
+   "nom": "tir_paume_puissant",
+   "categorie": "attaque",
+   "images": [
+    "r8_19",
+    "r8_20",
+    "r8_21",
+    "r8_22",
+    "r8_23",
+    "r8_24",
+    "r8_25",
+    "r8_26"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 5,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Se ramasse (19), fonce en poussant la paume avec flou (20-21), recul (22-23), énorme poussée avec souffle intégré (24), maintien (25), retour (26).",
+   "usage": "gros tir paume en avant",
+   "interdit": ""
+  },
+  {
+   "nom": "tir_sphere_une_main",
+   "categorie": "attaque",
+   "images": [
+    "r15_8",
+    "r15_9",
+    "r15_10",
+    "r15_11",
+    "r15_12",
+    "r15_13",
+    "r15_14",
+    "r15_15",
+    "r15_16",
+    "r15_17",
+    "r15_18",
+    "r15_19",
+    "r15_20",
+    "r15_21",
+    "r15_22"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 4,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Arme le bras (8-9), balayage (10), main tendue (11), une sphère d'énergie rose/violette grossit devant sa main (12-16) puis se dissipe en anneau (17-20), retour (21-22).",
+   "usage": "attaque du chaos : explosion d'énergie devant lui",
+   "interdit": ""
+  },
+  {
+   "nom": "explosion_deux_mains",
+   "categorie": "attaque",
+   "images": [
+    "r16_11",
+    "r16_12",
+    "r16_13",
+    "r16_14",
+    "r16_15",
+    "r16_16",
+    "r16_17",
+    "r16_18",
+    "r16_19",
+    "r16_20"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Bras levés (11), bras écartés (12), deux sphères d'énergie de chaque côté (13-16) qui se dissipent (17-18), retour (19-20).",
+   "usage": "frappe deux ennemis de chaque côté",
+   "interdit": ""
+  },
+  {
+   "nom": "onde_aura_sphere",
+   "categorie": "special",
+   "images": [
+    "r13_13",
+    "r13_14",
+    "r13_15",
+    "r13_16",
+    "r13_17",
+    "r13_18",
+    "r13_19",
+    "r13_20",
+    "r13_21",
+    "r13_22",
+    "r13_23",
+    "r13_24",
+    "r13_25",
+    "r13_26",
+    "r13_27"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": 2,
+   "ancre": "pieds",
+   "fps_conseille": 12,
+   "description": "Se ramasse (13-14), petite sphère (15), grande bulle d'énergie violette qui pulse autour de lui (16-23), rétrécit (24), retour debout (25-27).",
+   "usage": "explosion/onde d'aura autour de lui, bouclier",
+   "interdit": "13_12 est une image fusionnée (titre) : ne pas l'utiliser"
+  },
+  {
+   "nom": "garde",
+   "categorie": "defense",
+   "images": [
+    "r57_1",
+    "r57_2",
+    "r57_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Bras croisés devant lui, se protège (57_2 main tendue).",
+   "usage": "bloque un coup",
+   "interdit": ""
+  },
+  {
+   "nom": "touche",
+   "categorie": "degat",
+   "images": [
+    "r88_0",
+    "r88_1",
+    "r88_2",
+    "r88_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Tête rejetée en arrière, recule d'un pas.",
+   "usage": "touché léger",
+   "interdit": ""
+  },
+  {
+   "nom": "touche_lourd",
+   "categorie": "degat",
+   "images": [
+    "r88_4",
+    "r88_5",
+    "r88_6",
+    "r88_7",
+    "r88_8"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Encaisse un gros coup, titube en arrière.",
+   "usage": "touché fort",
+   "interdit": ""
+  },
+  {
+   "nom": "projete",
+   "categorie": "degat",
+   "images": [
+    "r88_9",
+    "r88_10",
+    "r84_9",
+    "r84_13"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "centre",
+   "fps_conseille": 10,
+   "description": "Soufflé vers le haut bras écartés (88_9), puis projeté en arrière quasi horizontal (88_10, 84_9, 84_13).",
+   "usage": "projeté par un coup puissant",
+   "interdit": ""
+  },
+  {
+   "nom": "chute_au_sol",
+   "categorie": "degat",
+   "images": [
+    "r84_33",
+    "r84_38",
+    "r84_44",
+    "r84_48",
+    "r84_54"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 10,
+   "description": "Glisse sur le dos puis roule et finit allongé.",
+   "usage": "atterrit au sol après projection",
+   "interdit": ""
+  },
+  {
+   "nom": "touche_debout_face",
+   "categorie": "degat",
+   "images": [
+    "r84_4",
+    "r84_5",
+    "r84_10",
+    "r84_12",
+    "r84_16",
+    "r84_19"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Debout de 3/4 face, grimace de douleur, petit recul.",
+   "usage": "encaisse face caméra",
+   "interdit": ""
+  },
+  {
+   "nom": "a_terre",
+   "categorie": "ko",
+   "images": [
+    "r92_3",
+    "r92_6",
+    "r92_9",
+    "r92_13",
+    "r92_15",
+    "r92_18",
+    "r92_20",
+    "r92_22",
+    "r92_25"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 4,
+   "description": "Allongé sur le ventre, tête à droite ; ne bouge presque pas.",
+   "usage": "au sol, sonné",
+   "interdit": "pas une mort ; pour immobile prendre une seule image"
+  },
+  {
+   "nom": "se_releve",
+   "categorie": "transition",
+   "images": [
+    "r92_2",
+    "r92_5",
+    "r92_7",
+    "r92_10",
+    "r92_12",
+    "r92_14",
+    "r92_16"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Accroupi, se redresse progressivement jusqu'à debout.",
+   "usage": "se relève après une chute",
+   "interdit": ""
+  },
+  {
+   "nom": "epuise",
+   "categorie": "emotion",
+   "images": [
+    "r84_41",
+    "r84_46",
+    "r84_49",
+    "r84_50",
+    "r84_53",
+    "r84_56"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 6,
+   "description": "Debout, vacille, épaules affaissées.",
+   "usage": "essoufflé / épuisé après la rage",
+   "interdit": ""
+  },
+  {
+   "nom": "a_genoux",
+   "categorie": "emotion",
+   "images": [
+    "r91_4",
+    "r91_5"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 4,
+   "description": "Recroquevillé à genoux au sol.",
+   "usage": "à genoux, épuisé ou effondré",
+   "interdit": "pas pour 'mort'"
+  },
+  {
+   "nom": "demi_tour_face",
+   "categorie": "transition",
+   "images": [
+    "r16_0",
+    "r16_1",
+    "r16_2",
+    "r16_3"
+   ],
+   "regarde": "D",
+   "boucle": "non",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "Face caméra, petits pas (marche vers la caméra).",
+   "usage": "s'approche de face",
+   "interdit": ""
+  },
+  {
+   "nom": "marche_dos",
+   "categorie": "deplacement",
+   "images": [
+    "r21_0",
+    "r21_1",
+    "r21_2",
+    "r21_3",
+    "r21_4",
+    "r21_5",
+    "r21_6",
+    "r21_7"
+   ],
+   "regarde": "D",
+   "boucle": "propre",
+   "impact": null,
+   "ancre": "pieds",
+   "fps_conseille": 8,
+   "description": "De dos, marche en s'éloignant.",
+   "usage": "part en tournant le dos",
+   "interdit": ""
+  }
+ ],
+ "poses_fixes": [
+  {
+   "nom": "neutre",
+   "image": "r8_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout 3/4 droite, poings bas, regard dur.",
+   "usage": "dialogue : neutre, menaçant"
+  },
+  {
+   "nom": "bras_croises",
+   "image": "r10_21",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Grand, bras croisés sur la poitrine, tête haute.",
+   "usage": "dialogue : méprisant, sûr de lui"
+  },
+  {
+   "nom": "bras_croises_2",
+   "image": "r8_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras croisés, 3/4.",
+   "usage": "dialogue : agacé"
+  },
+  {
+   "nom": "provocation_bras_ouverts",
+   "image": "r8_7",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras grands ouverts, sourire mauvais.",
+   "usage": "dialogue : provoque l'ennemi"
+  },
+  {
+   "nom": "haussement_epaules",
+   "image": "r8_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras écartés vers le bas.",
+   "usage": "dialogue : 'et alors ?'"
+  },
+  {
+   "nom": "poings_serres",
+   "image": "r9_9",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout, poings serrés le long du corps.",
+   "usage": "dialogue : colère contenue"
+  },
+  {
+   "nom": "pointe_du_doigt",
+   "image": "r9_11",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bras tendu, désigne devant lui.",
+   "usage": "dialogue : accuse, menace"
+  },
+  {
+   "nom": "pointe_du_doigt_2",
+   "image": "r95_1",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Pointe du doigt vers l'avant.",
+   "usage": "dialogue : accuse"
+  },
+  {
+   "nom": "main_tendue_stop",
+   "image": "r9_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Paume tendue vers l'avant.",
+   "usage": "dialogue : 'arrête', explique"
+  },
+  {
+   "nom": "poing_leve",
+   "image": "r9_13",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poing levé devant lui.",
+   "usage": "dialogue : détermination"
+  },
+  {
+   "nom": "face_camera",
+   "image": "r8_15",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Face caméra, bras le long du corps.",
+   "usage": "gros plan face"
+  },
+  {
+   "nom": "dos_tourne",
+   "image": "r8_16",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De dos.",
+   "usage": "plan de dos"
+  },
+  {
+   "nom": "dos_trois_quarts",
+   "image": "r8_13",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "De dos 3/4, regarde par-dessus l'épaule.",
+   "usage": "regard en arrière"
+  },
+  {
+   "nom": "main_a_la_tete",
+   "image": "r8_12",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Main portée à la tête.",
+   "usage": "dialogue : douleur, il se tient la tête de rage"
+  },
+  {
+   "nom": "cri_face",
+   "image": "r72_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Face, bras écartés, bouche grande ouverte.",
+   "usage": "cri de rage figé"
+  },
+  {
+   "nom": "crie_profil",
+   "image": "r71_8",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "3/4 droite, poings serrés, bouche ouverte.",
+   "usage": "réplique criée (fixe)"
+  },
+  {
+   "nom": "poings_serres_hauts",
+   "image": "r94_2",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poings serrés, grand, tendu.",
+   "usage": "colère"
+  },
+  {
+   "nom": "rire_mauvais",
+   "image": "r94_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Bouche ouverte, ricane.",
+   "usage": "dialogue : moquerie"
+  },
+  {
+   "nom": "regarde_en_haut",
+   "image": "r98_0",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Lève la tête.",
+   "usage": "regarde le ciel / un ennemi en hauteur"
+  },
+  {
+   "nom": "garde_prete",
+   "image": "r1_11",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Poings levés, prêt.",
+   "usage": "juste avant un combat"
+  },
+  {
+   "nom": "vol_immobile",
+   "image": "r5_9",
+   "regarde": "D",
+   "ancre": "centre",
+   "description": "En l'air, pieds vers le bas.",
+   "usage": "plan fixe en vol"
+  },
+  {
+   "nom": "a_terre_ventre",
+   "image": "r92_3",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Allongé sur le ventre.",
+   "usage": "au sol immobile"
+  },
+  {
+   "nom": "a_genoux",
+   "image": "r91_4",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "À genoux recroquevillé.",
+   "usage": "effondré"
+  },
+  {
+   "nom": "epuise",
+   "image": "r84_41",
+   "regarde": "D",
+   "ancre": "pieds",
+   "description": "Debout voûté, vacillant.",
+   "usage": "essoufflé"
+  }
+ ],
+ "effets": [
+  {
+   "nom": "aura_flamme_violette",
+   "images": [
+    "r36_9",
+    "r36_10",
+    "r36_11",
+    "r36_12",
+    "r36_13",
+    "r36_14"
+   ],
+   "description": "Énorme flamme d'aura violette (~100 px) ; 36_12-14 contiennent la silhouette d'Evan dedans."
+  },
+  {
+   "nom": "aura_epines_sombres",
+   "images": [
+    "r40_28",
+    "r40_29",
+    "r40_30",
+    "r40_31"
+   ],
+   "description": "Aura sombre en épines violet foncé autour d'Evan (perso inclus)."
+  },
+  {
+   "nom": "bulle_energie_violette",
+   "images": [
+    "r104_9",
+    "r104_10",
+    "r104_11",
+    "r104_12",
+    "r104_13",
+    "r104_14",
+    "r104_15",
+    "r104_16",
+    "r104_17",
+    "r106_1",
+    "r106_2",
+    "r106_3",
+    "r106_4",
+    "r106_5",
+    "r106_6",
+    "r106_7",
+    "r106_8",
+    "r106_9",
+    "r106_10",
+    "r106_11",
+    "r106_12"
+   ],
+   "description": "Sphères/bulles d'énergie rose-violet de tailles diverses (tir, bouclier, explosion)."
+  },
+  {
+   "nom": "anneau_dissipation",
+   "images": [
+    "r105_5",
+    "r105_7",
+    "r106_14"
+   ],
+   "description": "Anneaux fins violets : onde qui se dissipe."
+  },
+  {
+   "nom": "explosion_etoile",
+   "images": [
+    "r95_5",
+    "r95_6",
+    "r95_7"
+   ],
+   "description": "Petite explosion : étoile blanche, éclat orange, anneau (claquement de doigts, impact)."
+  },
+  {
+   "nom": "boule_aura_violette",
+   "images": [
+    "r100_25",
+    "r100_26",
+    "r102_0",
+    "r102_1"
+   ],
+   "description": "Boule noire entourée d'aura violette et traînée violette (boule chargée)."
+  },
+  {
+   "nom": "boule_aura_epineuse",
+   "images": [
+    "r102_4",
+    "r102_5",
+    "r102_6",
+    "r102_7",
+    "r102_8",
+    "r102_9",
+    "r102_10",
+    "r102_11",
+    "r102_12",
+    "r102_13",
+    "r102_14",
+    "r102_15"
+   ],
+   "description": "Boule noire dans une aura violette en épines (variantes)."
+  },
+  {
+   "nom": "trainees_poings",
+   "images": [
+    "r91_16",
+    "r91_21",
+    "r91_23",
+    "r91_26"
+   ],
+   "description": "Grandes traînées de poings blancs (rafale) sans perso."
+  },
+  {
+   "nom": "arcs_blancs",
+   "images": [
+    "r84_57",
+    "r84_67",
+    "r84_88"
+   ],
+   "description": "Arcs de vitesse blancs (coups, swoosh)."
+  },
+  {
+   "nom": "silhouette_noire_flash",
+   "images": [
+    "r43_19",
+    "r43_20",
+    "r43_21",
+    "r43_22",
+    "r45_6",
+    "r45_7"
+   ],
+   "description": "Silhouette entièrement noire (flash 'black flash' de power-up)."
+  }
+ ],
+ "a_eviter": [
+  {
+   "image": "r0_0",
+   "raison": "titre texte"
+  },
+  {
+   "image": "r1_1",
+   "raison": "deux sprites fusionnés dans une boîte"
+  },
+  {
+   "image": "r10_39",
+   "raison": "titre VICTORY + plusieurs sprites fusionnés"
+  },
+  {
+   "image": "r13_12",
+   "raison": "titre CHAOS ATTACKS + sprites fusionnés"
+  },
+  {
+   "image": "r37_2",
+   "raison": "deux sprites fusionnés"
+  },
+  {
+   "image": "r30_5",
+   "raison": "deux sprites fusionnés"
+  },
+  {
+   "image": "r39_0",
+   "raison": "plusieurs sprites fusionnés"
+  },
+  {
+   "image": "r47_4",
+   "raison": "deux sprites fusionnés"
+  },
+  {
+   "image": "r40_7",
+   "raison": "salto : perso tête en bas"
+  },
+  {
+   "image": "r40_9",
+   "raison": "salto : perso tête en bas"
+  },
+  {
+   "image": "r40_12",
+   "raison": "salto : tête en bas"
+  },
+  {
+   "image": "r47_2",
+   "raison": "tête en bas"
+  },
+  {
+   "image": "r47_3",
+   "raison": "appui renversé, tête en bas"
+  },
+  {
+   "image": "r84_52",
+   "raison": "jambes en l'air, tête en bas"
+  },
+  {
+   "image": "r92_1",
+   "raison": "recroquevillé tête en bas"
+  },
+  {
+   "image": "r92_4",
+   "raison": "kip-up jambes en l'air"
+  },
+  {
+   "image": "r84_1",
+   "raison": "trois sprites fusionnés"
+  },
+  {
+   "image": "r84_8",
+   "raison": "sprites fusionnés"
+  },
+  {
+   "image": "r84_21",
+   "raison": "sprites fusionnés"
+  },
+  {
+   "image": "r84_11",
+   "raison": "sprites fusionnés"
+  },
+  {
+   "image": "r86_0",
+   "raison": "titre HURT + deux sprites"
+  },
+  {
+   "image": "r86_3",
+   "raison": "deux sprites fusionnés"
+  },
+  {
+   "image": "r91_0",
+   "raison": "titre RECOVER + sprites"
+  },
+  {
+   "image": "r92_0",
+   "raison": "titre EXPRESSIONS"
+  },
+  {
+   "image": "r93_0",
+   "raison": "deux sprites fusionnés"
+  },
+  {
+   "image": "r93_2",
+   "raison": "deux sprites fusionnés"
+  },
+  {
+   "image": "r99_0",
+   "raison": "titre SPINDASH + 3 sprites"
+  },
+  {
+   "image": "r71_0",
+   "raison": "deux sprites empilés"
+  },
+  {
+   "image": "r68_2",
+   "raison": "deux sprites fusionnés"
+  },
+  {
+   "image": "r61_3",
+   "raison": "sprites fusionnés"
+  },
+  {
+   "image": "r61_14",
+   "raison": "sprites fusionnés"
+  },
+  {
+   "image": "r60_2",
+   "raison": "autre personnage (Silver)"
+  },
+  {
+   "image": "r60_3",
+   "raison": "autre personnage (Shadow)"
+  },
+  {
+   "image": "r60_4",
+   "raison": "autre personnage"
+  },
+  {
+   "image": "r43_14",
+   "raison": "autre personnage (fusion)"
+  },
+  {
+   "image": "r43_16",
+   "raison": "autre personnage"
+  },
+  {
+   "image": "r43_17",
+   "raison": "plusieurs persos"
+  },
+  {
+   "image": "r43_18",
+   "raison": "plusieurs persos"
+  },
+  {
+   "image": "r33_14",
+   "raison": "portrait géant (échelle différente)"
+  },
+  {
+   "image": "r45_20",
+   "raison": "rectangle noir"
+  },
+  {
+   "image": "r61_15",
+   "raison": "grand cadre vide"
+  },
+  {
+   "image": "r10_40",
+   "raison": "Evan bleu normal (pas la forme sombre) — seulement pour le retour"
+  }
+ ],
+ "manque": [
+  "mort (aucune)",
+  "chope / projette (aucune prise)",
+  "lances du chaos (non, ce n'est pas son pouvoir)",
+  "marche lente vraiment 'menaçante' (la marche est normale)",
+  "parle (pas d'animation de bouche dédiée : utiliser poses fixes + crie_de_rage pour les cris)",
+  "atterrit après vol (utiliser atterrit)"
+ ],
+ "meilleure_pose_dialogue": "r8_0",
+ "notes": "FORME SUPER EVAN : catalogue copié de catalogue/darkevan.json par tools/film2_formes.py (mêmes ids, mêmes animations ; seules les couleurs changent : or : ombre profonde (214,128,22) / ombre (242,174,34) / base (255,214,58) / clair (255,238,132) / reflet (255,251,214) ; auras violettes -> dorées). Ne pas éditer à la main : modifier la source puis relancer le script. Planche immense de type 'full sprite sheet' : ~la moitié droite (lignes 50-62) est du texte d'intrigue et d'autres personnages, à ne pas utiliser. Les ids r<ligne> du découpage ne suivent pas les lignes visuelles : se fier aux ids listés. Beaucoup de boîtes 'titre' fusionnent un libellé et des sprites (voir a_eviter). Les grandes images d'aura (transformation) font ~100 px de haut pour un perso de 37 px : ancrer aux pieds. Le bleu des premières images des transformations = Evan normal mais dans un style différent du catalogue evan (Sonic Advance 3).",
+ "perso_base": "Evan",
+ "forme_de": "darkevan"
+}
