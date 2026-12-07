@@ -28,6 +28,36 @@ VUES = [
     ('cour_dore', 'cour', 'dore', 'normal', dict(cx=-1150, **MOYEN), [('evan', -1190, 0, 1), ('luna', -1110, 0, -1)]),
     ('cour_nuit_toit', 'cour', 'nuit', 'toit', dict(cx=0, **MOYEN), [('evan', -40, 0, 1), ('ashura', 40, 0, -1)]),
     ('cour_crepuscule_toit_large', 'cour', 'crepuscule', 'toit', dict(cx=-200, **LARGE), [('evan', -330, 0, 1), ('ashura', -60, 50, -1)]),
+    ('cour_jour_dome_large', 'cour', 'jour', 'dome', dict(cx=0, cy=96, z=2.2, hc=52), [('evan', -60, 0, 1), ('ashura', 80, 0, -1)]),
+    ('cour_crepuscule_cratere_large', 'cour', 'crepuscule', 'cratere', dict(cx=0, **LARGE), [('evan', -150, 0, 1), ('ashura', 170, 0, -1)]),
+    ('cour_orage_cratere', 'cour', 'orage', 'cratere', dict(cx=60, **MOYEN), [('evan', 20, 0, 1), ('ashura', 100, 0, -1)]),
+    ('ciel_crepuscule', 'ciel', 'crepuscule', 'normal', dict(cx=0, cy=300, z=5.0, hc=300), [('evan', -50, 292, 1), ('ashura', 50, 305, -1)]),
+    ('ciel_rouge_large', 'ciel', 'rouge', 'normal', dict(cx=0, cy=320, z=2.4, hc=320), [('evan', -160, 300, 1), ('ashura', 150, 350, -1)]),
+    ('ciel_aube', 'ciel', 'aube', 'normal', dict(cx=0, cy=300, z=4.0, hc=300), [('evan', -60, 296, 1), ('luna', 60, 300, -1)]),
+    ('ciel_crepuscule_trouee', 'ciel', 'crepuscule', 'trouee', dict(cx=0, cy=420, z=2.4, hc=330), [('evan', -120, 400, 1), ('ashura', 120, 440, -1)]),
+    ('espace_profond', 'espace', 'espace', 'profond', dict(cx=0, cy=200, z=4.6, hc=200), [('evan', -60, 195, 1), ('ashura', 60, 205, -1)]),
+    ('espace_profond_large', 'espace', 'noir', 'profond', dict(cx=0, cy=200, z=2.2, hc=200), [('evan', -200, 180, 1), ('ashura', 180, 230, -1)]),
+    ('espace_normal', 'espace', 'espace', 'normal', dict(cx=0, **MOYEN), [('evan', -50, 0, 1), ('ashura', 50, 0, -1)]),
+    ('espace_relais_large', 'espace', 'espace', 'relais', dict(cx=0, cy=110, z=2.2, hc=60), [('evan', -160, 0, 1), ('ashura', 200, 0, -1)]),
+    ('espace_morts_large', 'espace', 'espace', 'morts', dict(cx=0, **LARGE), [('evan', -100, 0, 1), ('luna', 120, 0, -1)]),
+    ('espace_boucliers', 'espace', 'espace', 'boucliers', dict(cx=0, cy=60, z=3.4, hc=44), [('evan', -60, 0, 1), ('luna', 60, 0, -1)]),
+    ('snowdin_neige', 'snowdin', 'neige', 'normal', dict(cx=-560, **MOYEN), [('evan', -610, 0, 1), ('ashura', -520, 0, -1)]),
+    ('snowdin_neige_large', 'snowdin', 'neige', 'normal', dict(cx=300, **LARGE), [('evan', 180, 0, 1), ('ashura', 430, 60, -1)]),
+    ('snowdin_rouge_glitch_large', 'snowdin', 'rouge', 'glitch', dict(cx=-300, **LARGE), [('evan', -420, 0, 1), ('ashura', -180, 40, -1)]),
+    ('snowdin_crepuscule_ravage', 'snowdin', 'crepuscule', 'ravage', dict(cx=800, cy=50, z=3.6, hc=42), [('evan', 730, 0, 1), ('ashura', 870, 0, -1)]),
+    ('temple_jour', 'temple', 'jour', 'normal', dict(cx=-300, **MOYEN), [('evan', -340, 0, 1), ('luna', -260, 0, -1)]),
+    ('temple_jour_large', 'temple', 'jour', 'normal', dict(cx=0, cy=96, z=2.2, hc=52), [('evan', -120, 0, 1), ('luna', 130, 0, -1)]),
+    ('temple_orage_simulation_large', 'temple', 'orage', 'simulation', dict(cx=60, **LARGE), [('evan', -80, 0, 1), ('ashura', 200, 60, -1)]),
+    ('ecole_int_couloir', 'ecole_int', 'int_neon', 'couloir', dict(cx=620, **MOYEN), [('evan', 570, 0, 1), ('ashura', 670, 0, -1)]),
+    ('ecole_int_couloir_alarme_large', 'ecole_int', 'int_alarme', 'couloir', dict(cx=300, cy=60, z=3.6, hc=44), [('evan', 200, 0, 1), ('ashura', 400, 0, -1)]),
+    ('ecole_int_salle_large', 'ecole_int', 'int_cyan', 'salle', dict(cx=120, cy=84, z=2.8, hc=50), [('evan', -140, 0, 1), ('ashura', 150, 0, -1)]),
+    ('ecole_int_salle_alarme', 'ecole_int', 'int_alarme', 'salle', dict(cx=160, **MOYEN), [('evan', 110, 0, 1), ('ashura', 210, 0, -1)]),
+    ('usine_couloir', 'usine', 'int_alarme', 'couloir', dict(cx=280, cy=56, z=3.8, hc=44), [('evan', 190, 0, 1), ('ashura', 370, 0, -1)]),
+    ('usine_capsules_large', 'usine', 'int_cyan', 'capsules', dict(cx=-60, cy=100, z=2.4, hc=52), [('evan', -180, 0, 1), ('ashura', 80, 0, -1)]),
+    ('usine_relais_large', 'usine', 'int_nuit', 'relais', dict(cx=0, cy=100, z=2.4, hc=52), [('evan', -200, 0, 1), ('ashura', 210, 0, -1)]),
+    ('memoire', 'memoire', 'noir', 'normal', dict(cx=0, cy=50, z=4.0, hc=42), [('evan', -50, 0, 1), ('luna', 50, 0, -1)]),
+    ('reunion_jour', 'reunion', 'int_jour', 'normal', dict(cx=0, cy=50, z=4.0, hc=42), [('evan', -80, 0, 1), ('ashura', 20, 0, -1), ('luna', 90, 0, -1)]),
+    ('reunion_alarme_large', 'reunion', 'int_alarme', 'normal', dict(cx=0, cy=74, z=2.9, hc=48), [('evan', -150, 0, 1), ('ashura', 160, 0, -1)]),
 ]
 
 
@@ -75,7 +105,8 @@ def reaction():
         for k, n in enumerate((3, 10, 22)):
             yield n - (0 if k == 0 else (3, 10, 22)[k - 1]); prises[f'cour_choc_{k + 1}'] = D.f - 1
         yield 40
-        decor2.degat(D, 40, 'cratere', 90); decor2.degat(D, 200, 'mur', 110, y=120); decor2.degat(D, -150, 'fissure', 120, profondeur=-40)
+        decor2.degat(D, 40, 'cratere', 90); decor2.degat(D, -205, 'mur', 100, y=105); decor2.degat(D, -150, 'fissure', 120, profondeur=-40)
+        decor2.degat(D, -60, 'vitre', y=150); decor2.degat(D, 390, 'vitre', y=60)
         decor2.choc(D, 40, 0, 0.7)
         for k, n in enumerate((2, 12, 40)):
             yield n - (0 if k == 0 else (2, 12, 40)[k - 1]); prises[f'cour_degat_{k + 1}'] = D.f - 1

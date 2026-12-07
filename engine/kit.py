@@ -119,6 +119,12 @@ def scene(duree_s=None, images=None, vue='cour', lumiere='crepuscule', etalonnag
 
 def decor(D, vue='cour', lumiere='crepuscule', etalonnage=True):
     """change de décor (au moment d'une coupe) : vue de decor_ecole ('cour', 'plongee', 'tour', 'facade') ou dict D.bg"""
+    if isinstance(vue, str) and vue.startswith('r2:'):          # décor réaliste du film 2 : 'r2:<décor>[:<état>]' (engine/DECOR2.md)
+        from . import decor2
+        p = vue.split(':'); ok = decor2.info(p[1])['lumieres']
+        decor2.pose(D, p[1], lumiere if lumiere in ok else None, p[2] if len(p) > 2 else 'normal', etalonnage=etalonnage)
+        D.kit['vue'] = vue
+        return
     D.bg = dict(vue) if isinstance(vue, dict) else de.bg(vue, lumiere)
     if etalonnage:
         D.bg['grade'] = dict(GRADE_BG)

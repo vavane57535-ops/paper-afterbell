@@ -671,23 +671,34 @@ def _tex_degat(typ, seed):
         # ombre intérieure côté lumière, éclat du bord opposé
         c *= (1 + 0.5 * np.clip((yy - n / 2) / (n / 2), -1, 1) * bowl)[..., None]
         out = np.dstack([np.clip(c, 0, 255), a * 255])
-    elif typ == 'mur':
-        hole = smoothstep(0.52, 0.40, dd + (nz - 0.5) * 0.35)
-        edge = smoothstep(0.75, 0.5, dd + (nz - 0.5) * 0.4) * (1 - hole)
-        m = fissures(8, 0.95, 2, depuis=0.42)
-        a = np.clip(hole + edge * 0.85 + m * 0.85, 0, 1)
-        br = M.matiere('brique', 256, rangs=10, par_rang=4)
-        c = (np.array([10, 9, 12], F32) * hole[..., None] + br * 0.62 * edge[..., None] * 0.85 + np.array([14, 12, 12], F32) * (m * 0.85)[..., None])
-        c *= (1 - 0.5 * np.clip((n * 0.42 - yy) / (n * 0.2), 0, 1) * hole)[..., None]
-        out = np.dstack([np.clip(c, 0, 255), a * 255])
-    else:                                                    # vitre : trou noir déchiqueté + fêlures claires
-        pts = [(n / 2 + math.cos(k / 14 * 6.283) * n * (0.2 + 0.24 * r.random()), n / 2 + math.sin(k / 14 * 6.283) * n * (0.2 + 0.24 * r.random())) for k in range(14)]
-        m = np.zeros((n, n), np.uint8); cv2.fillPoly(m, [np.array(pts, np.int32)], 255, cv2.LINE_AA)
-        hole = m.astype(F32) / 255.0
-        cr = fissures(9, 0.95, 1, depuis=0.3) * (1 - hole)
-        a = np.clip(hole * 0.95 + cr * 0.8, 0, 1)
-        c = np.array([8, 8, 12], F32) * (hole * 0.95)[..., None] + np.array([235, 240, 245], F32) * (cr * 0.8)[..., None]
-        out = np.dstack([c, a * 255])
+    elif typ == 'mur':                                       # trou anguleux, briques apparentes autour, fissures
+        def poly(r0, r1, nb):
+            pts = [(n / 2 + math.cos(k / nb * 6.283) * n * (r0 + (r1 - r0) * r.random()), n / 2 + math.sin(k / nb * 6.283) * n * (r0 + (r1 - r0) * r.random())) for k in range(nb)]
+            m = np.zeros((n, n), np.uint8); cv2.fillPoly(m, [np.array(pts, np.int32)], 255, cv2.LINE_AA)
+            return m.astype(F32) / 255.0
+        hole = poly(0.17, 0.30, 13); ring = np.clip(poly(0.30, 0.43, 17) - hole, 0, 1)
+        m = fissures(7, 0.95, 2, depuis=0.62) * (1 - hole) * (1 - ring)
+        br = M.matiere('brique', 256, teinte='#a8604a', rangs=11, par_rang=4)
+        inner = np.array([14, 11, 13], F32) + np.array([46, 40, 40], F32) * np.clip((yy - n * 0.55) / (n * 0.2), 0, 1)[..., None] * (nz[..., None] > 0.45)
+        c = inner * hole[..., None] + br * (0.72 + 0.4 * nz[..., None]) * ring[..., None] + np.array([16, 13, 14], F32) * (m * 0.85)[..., None]
+        c *= (1 - 0.45 * cv2.GaussianBlur(hole, (0, 0), 5.0) * (1 - hole))[..., None]          # ombre du bord du trou sur les briques
+        out = np.dstack([np.clip(c, 0, 255), np.clip(hole * 0.97 + ring * 0.96 + m * 0.85, 0, 1) * 255])
+    else:                                                    # vitre brisée : le cadre entier devient sombre, des éclats restent le long du cadre
+        sh = np.zeros((n, n), np.uint8); ed = np.zeros((n, n), np.uint8)
+        for side in range(4):
+            for k in range(4):
+                u0 = (k + 0.15 * r.random()) * n / 4; u1 = u0 + n * (0.14 + 0.16 * r.random()); tip = n * (0.10 + 0.26 * r.random()); um = (u0 + u1) / 2 + (r.random() - 0.5) * 30
+                tri = [(u0, 0), (u1, 0), (um, tip)]
+                if side == 1: tri = [(u, n - v) for u, v in tri]
+                elif side == 2: tri = [(v, u) for u, v in tri]
+                elif side == 3: tri = [(n - v, u) for u, v in tri]
+                pa = np.array(tri, np.int32); cv2.fillPoly(sh, [pa], 255, cv2.LINE_AA); cv2.polylines(ed, [pa], True, 255, 2, cv2.LINE_AA)
+        shf, edf = sh.astype(F32) / 255.0, ed.astype(F32) / 255.0
+        cr = fissures(6, 0.5, 1, depuis=0.75) * shf
+        c = (np.array([18, 13, 11], F32) * (1 - shf)[..., None] + np.array([214, 196, 170], F32) * (shf * (0.75 + 0.3 * nz))[..., None])
+        c = c * (1 - edf * 0.8)[..., None] + np.array([255, 250, 240], F32) * (edf * 0.8)[..., None]
+        c = c * (1 - cr * 0.7)[..., None]
+        out = np.dstack([np.clip(c, 0, 255), np.clip(0.94 * (1 - shf) + shf * 0.8 + edf, 0, 1) * 255])
     t = np.clip(out + 0.5, 0, 255).astype(np.uint8)
     _DG[key] = t
     return t
@@ -741,6 +752,13 @@ def render(cam, bg, f, dl=None):
     items = [(c['d'], 0, c) for c in S['cartes'] if c['d'] >= 0]
     for fq in S['flaques']: items.append((fq['d'] + 1.0, 1, fq))
     for fu in S.get('fumees', ()): items.append((fu['d'], 3, fu))
+    for e in ctx.chocs:                                          # vitres proches d'un choc : leur reflet tremble (à LEUR profondeur)
+        age = t - e[1]
+        if e[0] != 'choc' or age >= 22: continue
+        for w in S['fenetres']:
+            if abs((w[0] + w[2]) / 2 - e[2]) < e[5] * 0.8 and abs(w[4]) < 420:
+                g = int(34 * e[4] * (1 - age / 22) * (0.5 + 0.5 * math.sin(age * 2.4 + w[0])))
+                if g > 3: items.append((w[4] - 0.4, 4, (w, g)))
     for g in ctx.dg:
         if g[0] in ('mur', 'vitre'): items.append((_dg_prof(S, g) - 0.6, 2, g))
     items.sort(key=lambda it: -it[0])
@@ -831,6 +849,11 @@ def _item(buf, Q, it, S, ctx):
             X, Y = P.pt(x, o['y'] + ph * o['h'], o['d'])
             a = o['a'] * min(1.0, ph * 6) * (1 - ph) ** 1.3
             _bouffee(buf, Q, X, Y, (o['r'] * (0.45 + 1.5 * ph)) * s + sg, o['c'], a, i)
+    elif kind == 4:                                              # reflet d'une vitre qui tremble
+        (x0, y0, x1, y1, dw, on), g = o
+        Xa, Ya = P.pt(x0, y1, dw); Xb, Yb = P.pt(x1, y0, dw)
+        roi = buf[max(0, int(Ya * Q)):max(0, int(Yb * Q)), max(0, int(Xa * Q)):max(0, int(Xb * Q))]
+        if roi.size: roi[:] = cv2.add(roi, np.full_like(roi, g))
     elif kind == 1:                                              # flaque de lumière d'une lampe
         g = o['g']
         pu = o.get('puls')
@@ -904,15 +927,6 @@ def _evenements(buf, S, ctx, devant):
             k = 1.0 / (1.0 + max(0.0, y) / max(20.0, R))
             if S['sol'] is not None: _lueur(buf, 1.0, X, Yf, R * P.z * 1.15, max(3.0, R * P.z * 0.26), c, 0.55 * I * env * k)
             _lueur(buf, 1.0, X, Ys, R * P.z * 1.9, R * P.z * 1.5, c, 0.20 * I * env)
-        for (x0, y0, x1, y1, d, on) in S['fenetres']:           # vitres : reflets qui tremblent après un choc
-            for e in ctx.chocs:
-                age = t - e[1]
-                if e[0] == 'choc' and age < 26 and abs((x0 + x1) / 2 - e[2]) < e[5] * 2.0:
-                    Xa, Ya = P.pt(x0, y1, d); Xb, Yb = P.pt(x1, y0, d)
-                    g = int(60 * e[4] * (1 - age / 26) * (0.5 + 0.5 * math.sin(age * 2.4 + x0)))
-                    if g > 2 and Xb > 0 and Xa < buf.shape[1] and Yb > 0 and Ya < buf.shape[0]:
-                        roi = buf[max(0, int(Ya)):max(0, int(Yb)), max(0, int(Xa)):max(0, int(Xb))]
-                        if roi.size: roi[:] = cv2.add(roi, np.full_like(roi, g))
     if pc is None: return
     for e in ctx.chocs:                                         # anneau de poussière soulevée
         if e[0] != 'choc': continue
@@ -1063,10 +1077,10 @@ def _push(D, key, item, maxn=60):
     return True
 
 
-def choc(D, x, y=0.0, force=0.5, rayon=None):
+def choc(D, x, y=0.0, force=0.5, rayon=None, profondeur=0.0):
     """ONDE DE CHOC dans le décor (impact, explosion, atterrissage lourd) : l'herbe, les arbres et les drapeaux se couchent
-    puis reviennent, les lampes clignotent, les vitres tremblent (et éclatent si force >= 0.8), la poussière se soulève,
-    les particules en l'air sont chassées. force 0..1, rayon en unités monde (défaut 120 + 380·force). Sans effet (et sans
+    puis reviennent, les lampes clignotent, les vitres PROCHES tremblent (et, si force >= 0.8, celles qui sont à moins de
+    220 de profondeur et tout près de l'impact éclatent : 1 à 4), la poussière se soulève, les particules sont chassées. force 0..1, rayon en unités monde (défaut 120 + 380·force). Sans effet (et sans
     erreur) si le décor courant n'est pas un décor r2."""
     force = float(max(0.0, min(1.5, force)))
     R = float(rayon if rayon is not None else 120 + 380 * force)
@@ -1074,10 +1088,10 @@ def choc(D, x, y=0.0, force=0.5, rayon=None):
     if force >= 0.8:
         try:
             S = scene(D.bg['variant'])
-            near = [w for w in S['fenetres'] if abs((w[0] + w[2]) / 2 - x) < R * 0.9 + w[4] * 0.2]
+            near = [w for w in S['fenetres'] if abs(w[4] - profondeur) <= 220 and abs((w[0] + w[2]) / 2 - x) < R * 0.45 and abs((w[1] + w[3]) / 2 - y) < R * 0.6]
             near.sort(key=lambda w: abs((w[0] + w[2]) / 2 - x))
             deja = {(round(g[1]), round(g[2])) for g in D.bg.get('r2dg', ()) if g[0] == 'vitre'}
-            for w in near[:int(2 + 4 * (force - 0.8) / 0.4)]:
+            for w in near[:int(1 + 3 * (force - 0.8) / 0.4)]:
                 cx_, cy_ = (w[0] + w[2]) / 2, (w[1] + w[3]) / 2
                 if (round(cx_), round(cy_)) not in deja:
                     D.seed = getattr(D, 'seed', 0) + 1

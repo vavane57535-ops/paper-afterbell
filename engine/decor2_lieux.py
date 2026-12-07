@@ -438,7 +438,7 @@ TEINTES['sapin_neige'] = ('#14302c', '#2f5a50', '#eef4fa')
 
 
 # ================================================================== LE CIEL (combats aériens, défilement infini)
-@lieu('ciel', ['crepuscule', 'rouge', 'dore', 'jour', 'nuit'], ('normal', 'trouee'),
+@lieu('ciel', ['crepuscule', 'rouge', 'aube', 'dore', 'jour', 'nuit', 'orage'], ('normal', 'trouee'),
       info=dict(x=(-1e6, 1e6), reperes={}, murs=[], sol=None, infini=True), look=dict(sol=False))
 def ciel(lum, etat):
     """pas de sol : bancs de nuages à cinq profondeurs qui dérivent et se répètent en largeur ET en hauteur, îles-serveurs au loin.
@@ -447,7 +447,7 @@ def ciel(lum, etat):
     if etat == 'trouee': lm['zen'] = '#05030f'; lm['etoiles'] = 1.8
     sc.ciel(vitesse=2.5)
     _lointains(sc, y0=-2700, ville=False)
-    win = (np.sin(np.pi * np.linspace(0, 1, 448, dtype=F32)) ** 0.8)[:, None, None]
+    win = (np.clip(np.sin(np.pi * np.linspace(0, 1, 448, dtype=F32)), 0, 1) ** 0.8)[:, None, None]
     for i, (d, w, h, cov, vx) in enumerate(((5200, 9000, 2300, 0.50, 0.5), (2600, 5600, 1450, 0.42, 0.9), (1300, 3400, 900, 0.36, 1.5), (600, 2300, 620, 0.30, 2.4),
                                             (-150, 1500, 400, 0.22, 4.5))):
         im = M.nuages(1536, 448, 40 + i * 9, couvert=cov, L=lm['L'], sombre=nu['sombre'], clair=nu['clair'], bord=nu['bord'], echelle=3 + i % 2, doux=0.24) * win

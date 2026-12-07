@@ -144,6 +144,8 @@ class Rig:
     def __init__(self, C, zmin=3.4, zmax=6.2, coupe=True):
         self.C = C; self.D = C.D
         self._repli = None
+        self._tenu = None                # poursuite : le combattant que le cadre TIENT (toujours au moins un perso à l'image)
+        self._sxp = {}                   # position écran de chaque sujet à l'image précédente
         cam = self.D.cam
         self.zmin, self.zmax = zmin, zmax
         self.padx, self.pady = 44.0, 30.0
@@ -189,6 +191,11 @@ class Rig:
         if D._defer(lambda: self.interet(x, y, poids)): return
         self.poi = [float(x), float(y), float(poids)]
 
+    def _voit(self, a, kx=0.47):
+        """le perso est-il dans le cadre actuel (marges comprises) ?"""
+        z = math.exp(self.lz)
+        return abs((a.x - self.x) * z) <= W * kx and abs((a.y + a.mid - self.y) * z) <= H * 0.47
+
     # ---- cible
     def _cible(self):
         D = self.D; cam = D.cam
@@ -211,11 +218,24 @@ class Rig:
         m = self.meneur if self.meneur in self.suj else None
         if m is not None: self._repli = m
         elif loin: m = self._repli if self._repli in self.suj else self.suj[0]   # trop loin l'un de l'autre : on en suit UN, lisible
-        if loin and m is not None:                                           # poursuite : le meneur reste dans le cadre
-            mx, my = m.x, m.y + m.mid
-            fx_ = mx + _clamp((fx_ - mx) * 0.3, -W * 0.2 / zt, W * 0.2 / zt)
-            fy_ = my + _clamp((fy_ - my) * 0.3, -H * 0.15 / zt, H * 0.15 / zt)
-        if m is not None and self.avance:
+        tenu = None
+        if loin and m is not None:
+            # RÈGLE : jamais de cadre vide. Si le meneur est hors champ (il vient de changer, il s'est téléporté…), le cadre RESTE
+            # sur le combattant qu'on voit, décalé et un peu élargi du côté d'où l'autre arrive, jusqu'à ce qu'il entre dans le champ.
+            tenu = m
+            if not self._coupe and not self._voit(m, 0.75 if self._tenu is m else 0.47):
+                vus = [a for a in self.suj if a is not m and self._voit(a, 0.75 if self._tenu is a else 0.47)]
+                if vus: tenu = self._tenu if self._tenu in vus else vus[0]
+            if tenu is m:                                                    # poursuite : le meneur reste dans le cadre
+                mx, my = m.x, m.y + m.mid
+                fx_ = mx + _clamp((fx_ - mx) * 0.3, -W * 0.2 / zt, W * 0.2 / zt)
+                fy_ = my + _clamp((fy_ - my) * 0.3, -H * 0.15 / zt, H * 0.15 / zt)
+            else:
+                zt = self.zmin * 0.9 * self.serre
+                fx_ = tenu.x + (1.0 if m.x > tenu.x else -1.0) * W * 0.30 / zt
+                fy_ = tenu.y + tenu.mid
+        self._tenu = tenu
+        if m is not None and tenu in (None, m) and self.avance:
             mv = self._vel.get(m.name, (0.0, 0.0))
             fx_ += _clamp(mv[0] * 7.0 * self.avance, -W * 0.17 / zt, W * 0.17 / zt)
             fy_ += _clamp(mv[1] * 4.0 * self.avance, -H * 0.10 / zt, H * 0.10 / zt)
@@ -229,7 +249,7 @@ class Rig:
         zt *= 1.0 + 0.16 * lent                                              # le ralenti resserre (travelling avant)
         if self.calme: zt *= 1.0 + 0.05 * math.sin(self.t * 0.011)
         base = min(a.mid for a in self.suj)
-        return fx_, fy_, zt, base, loin, m
+        return fx_, fy_, zt, base, loin, (tenu if loin else m)
 
     def _run(self):
         D = self.D; cam = D.cam
@@ -246,6 +266,7 @@ class Rig:
                 fy_ += 0.8 * math.sin(t * 0.023 + 0.7)
                 zt *= 1.0 + 0.012 * math.sin(t * 0.019)
                 cy_t = cam.cyg(zt) + max(0.0, fy_ - base) * 0.92
+                franc = self._coupe
                 if self._coupe:
                     self.x, self.y, self.lz = fx_, cy_t, math.log(zt)
                     self.vx = self.vy = self.vlz = 0.0; self.roll = self.vroll = 0.0
@@ -258,12 +279,16 @@ class Rig:
                     self.lz, self.vlz = _ressort(self.lz, self.vlz, math.log(zt), self.w_z * (0.6 if self.calme else 1.0), dt)
                 z = math.exp(self.lz)
                 # garde-fou de lisibilité : les sujets (ou le meneur seul en poursuite) restent dans le cadre
-                keep = [men] if (loin and men is not None) else self.suj
+                # (si le zoom est encore trop serré pour tenir tout le monde, c'est le meneur qui gagne : il passe en dernier)
+                keep = [men] if (loin and men is not None) else [a for a in self.suj if a is not men] + [a for a in self.suj if a is men]
                 limx = W * 0.5 - W * 0.10
                 for a in keep:
                     sx = (a.x - self.x) * z
-                    if sx > limx: self.x += (sx - limx) / z; self.vx = max(self.vx, 0.0)
-                    elif sx < -limx: self.x += (sx + limx) / z; self.vx = min(self.vx, 0.0)
+                    # la borne RETIENT un perso dans le cadre ; elle ne va jamais en CHERCHER un d'un coup (pas de saut de cadre) :
+                    # celui qui est encore au bord ou dehors est ramené à vitesse bornée, le ressort fait le reste
+                    lim = limx if franc else max(limx, abs(self._sxp.get(a.name, 0.0)) - 40.0)
+                    if sx > lim: self.x += (sx - lim) / z; self.vx = max(self.vx, 0.0)
+                    elif sx < -lim: self.x += (sx + lim) / z; self.vx = min(self.vx, 0.0)
                     top = (a.y + a.sh.stand_h - self.y) * z                                        # tête au-dessus du centre
                     if top > H * 0.5 - H * 0.07: self.y += (top - (H * 0.5 - H * 0.07)) / z; self.vy = max(self.vy, 0.0)
                     bot = (self.y - a.y) * z                                                       # pieds sous le centre
@@ -279,13 +304,14 @@ class Rig:
                 else:
                     cam.jx = cam.jy = 0.0
                 cam.cx, cam.cy, cam.z, cam.roll = self.x, self.y, z, self.roll
+                self._sxp = {a.name: (a.x - self.x) * z for a in self.suj}
             yield 1
 
     def resync(self, coupe=False):
         cam = self.D.cam
         self.x, self.y, self.lz = cam.cx, cam.cy, math.log(max(0.5, cam.z))
         self.vx = self.vy = self.vlz = 0.0; self.roll = cam.roll; self.vroll = 0.0
-        self._last.clear(); self._vel.clear()
+        self._last.clear(); self._vel.clear(); self._sxp = {}; self._tenu = None
         if coupe: self._coupe = True
 
 

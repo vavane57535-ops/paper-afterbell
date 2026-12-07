@@ -74,7 +74,9 @@ Ressort critique-amorti : anticipe dans le sens du meneur, serre au contact (jus
 (pas en dessous de `zmin` 3,4), file avec celui qui est projeté, penche un peu dans les panoramiques (≤ 2°, 4° sur un choc),
 tremble pendant les charges, dérive en permanence (jamais fixe) — et garde les sujets dans le cadre (marges 10 %).
 Si les deux persos sont trop loin pour tenir à `zmin`, elle suit le **meneur** seul : ne laisse pas deux persos se tirer dessus à
-plus de ~300 unités (téléporte / fais reculer à 150-250). Réglages : `Combat(…, zmin=, zmax=)`, `C.sujets(E, M, X, meneur=E)`
+plus de ~300 unités (téléporte / fais reculer à 150-250). **Il y a toujours au moins un combattant à l'image** : si le meneur est
+hors champ (il vient de changer, il arrive de loin), le cadre reste sur celui qu'on voit, décalé et un peu élargi (0,9 × `zmin`)
+du côté d'où l'autre arrive, et ne passe au meneur que lorsqu'il entre dans le champ — jamais de saut ni de cadre vide. Réglages : `Combat(…, zmin=, zmax=)`, `C.sujets(E, M, X, meneur=E)`
 (3 combattants ou plus), `C.rig.serre = 1.1` (plus serré), `C.rig.avance = 0` (sans anticipation).
 `C.camera(False)` rend la caméra à la scène (dialogue, insert) ; `C.camera(True, coupe=True)` la reprend. `C.fin()` en fin de combat.
 
