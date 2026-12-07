@@ -428,16 +428,72 @@ class Combat:
 
     def effet(self, nom, x=0.0, y=0.0, force=1.0, scheme='white', angle=0.0, **kw):
         """effet logique -> kind réaliste « r_<nom> » (engine/fx2.py) s'il existe, sinon les effets du film 1"""
-        D = self.D
-        r = 'r_' + nom
-        if r in _fx.FX:
-            dur = kw.pop('dur', DUR.get(nom, 16)); layer = kw.pop('layer', COUCHE.get(nom, 'over'))
-            attach = kw.pop('attach', None); off = kw.pop('off', (0.0, 0.0)); delay = kw.pop('delay', 0)
-            if attach is not None: kw2 = dict(kw)
-            else: kw2 = dict(kw, x=x, y=y)
-            return D.fx(r, dur, layer, attach=attach, off=off, delay=delay, force=force, couleur=COUL.get(scheme, scheme),
-                        scheme=scheme, angle=angle, **kw2)
+        if self.realiste and 'r_' + nom in _fx.FX:
+            return self._r2(nom, x, y, force, scheme, angle, **kw)
         return getattr(self, '_v1_' + nom)(x, y, force, scheme, angle, **kw)
+
+    def _r2(self, nom, x, y, f, sc, ang, **kw):
+        """traduit (force, scheme, angle…) vers les paramètres des kinds réalistes « r_<nom> » (voir engine/FX2.md).
+        Les paramètres en trop (r=, n=, couleur=…) passent tels quels : ils écrasent ceux calculés ici."""
+        D = self.D; s = self.sol
+        col = COUL.get(sc, sc); blanc = sc == 'white'
+        dur = kw.pop('dur', None); layer = kw.pop('layer', None); attach = kw.pop('attach', None)
+        off = kw.pop('off', (0.0, 0.0)); delay = kw.pop('delay', 0)
+        sens = kw.pop('sens', 0); au_sol = kw.pop('sol', False); spread = kw.pop('spread', None); rayon = kw.pop('rayon', None)
+        kw.pop('pal', None)
+        fx = lambda d, l, **p: D.fx('r_' + nom, int(dur or d), layer or l, attach=attach, off=off, delay=delay, **dict(p, **kw))
+        if nom == 'choc':
+            return fx(10 + 5 * f, 'over', x=x, y=y, force=min(1.0, f), couleur=col, angle=ang, sol=s)
+        if nom == 'onde':
+            return fx(14 + 5 * f, 'under', x=x, y=y, r=(50 + 80 * f) if au_sol else (26 + 60 * f), plat=0.26 if au_sol else 1.0,
+                      force=min(1.0, 0.35 + 0.5 * f), couleur=None if blanc else col)
+        if nom == 'poussiere':
+            return fx(24 + 14 * f, 'over', x=x, y=y, n=int(4 + 9 * f), taille=4.5 + 6.0 * f, couleur=self.poussiere,
+                      dir=None if not sens else (20.0 if sens > 0 else 160.0), vitesse=1.5 + 1.3 * f, alpha=0.4 + 0.3 * min(1.0, f))
+        if nom == 'debris':
+            return fx(40 + 12 * f, 'over', x=x, y=y, n=int(5 + 11 * f), force=3.2 + 3.0 * f, matiere=self.matiere, sol=s,
+                      taille=2.2 + 1.3 * f)
+        if nom == 'etincelles':
+            return fx(14 + 8 * f, 'over', x=x, y=y, n=int(6 + 14 * f), vitesse=3.5 + 4.0 * f, dir=ang, ouverture=spread or 150,
+                      couleur='or' if blanc else col, sol=s)
+        if nom in ('cratere', 'fissure'):
+            return fx(99999, 'under', x=x, y=s, r=(12 + 14 * f) if nom == 'cratere' else (14 + 16 * f))
+        if nom == 'explosion':
+            return fx(36 + 14 * f, 'over', x=x, y=y, r=14 + 30 * f, force=min(1.0, 0.45 + 0.5 * f), sol=s, matiere=self.matiere,
+                      couleur=None if sc in ('fire', 'white') else col)
+        if nom == 'boule':
+            return fx(30, 'over', x=x, y=y, r=rayon or 6.0, couleur='blanc' if blanc else col, sol=s)
+        if nom == 'faisceau':
+            return fx(30, 'over', x0=x, y0=y, x1=kw.pop('x2', x + 600.0), y1=kw.pop('y2', y), largeur=kw.pop('largeur', 9.0),
+                      couleur=col, sol=s)
+        if nom == 'aura':
+            a = attach
+            h = (a.sh.stand_h if a is not None else 34.0) * (1.45 + 0.25 * f); it = min(1.5, 0.65 + 0.4 * f)
+            p = dict(h=h, l=h * 0.4, couleur=col, eclairs=2 if f >= 1.2 else 0)
+            if a is None: p.update(x=x, y=y)
+            e1 = fx(60, 'under', intensite=it, **p)
+            layer = None
+            return [e1, fx(60, 'over', intensite=it * 0.7, devant=1.0, etincelles=0, **dict(p, eclairs=0))]
+        if nom == 'eclair':
+            return fx(8, 'over', x=x, y=y, r=12 + 16 * f, n=3 + int(3 * f), couleur='blanc' if blanc else col)
+        if nom == 'teleport':
+            return fx(12, 'over', x=x, y=kw.pop('pieds', y - 17.0), h=kw.pop('h', 34.0), couleur='cyan' if blanc else col,
+                      sens=kw.pop('sens', 1))
+        if nom == 'vent':                                         # ang = sens du déplacement : le vent file à l'opposé
+            dr = (ang + 180.0) % 360.0
+            es = [fx(12, 'over', dir=dr, n=int(10 + 18 * f), alpha=0.2 + 0.25 * f)]
+            if f >= 0.6 and layer is None: es.append(D.fx('r_vent', int(dur or 12), 'under', dir=dr, n=0, flou=int(10 + 26 * f)))
+            return es
+        if nom == 'lueur':
+            return fx(6, 'over', x=x, y=y, r=18 + 40 * f, couleur=col, intensite=0.6 + 0.5 * f, sol=False)
+        if nom == 'trainee':
+            p = dict(len=kw.pop('len', 8), l=kw.pop('l', 9.0), couleur=col, alpha=kw.pop('alpha', 0.7))
+            if attach is None: p.update(x=x, y=y)
+            return fx(14, 'under', **p)
+        return fx(DUR.get(nom, 16), COUCHE.get(nom, 'over'), x=x, y=y, couleur=col)
+
+    def _v1_trainee(self, x, y, force, scheme, angle, **kw):
+        return None
 
     # ---- effets du film 1 (repli tant que fx2 n'est pas là)
     def _v1_choc(self, x, y, force, scheme, angle, **kw):

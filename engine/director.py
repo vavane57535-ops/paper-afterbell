@@ -752,7 +752,7 @@ class Director:
             at = e['attach']
             if at is not None:
                 p = dict(p)
-                if e['kind'] == 'trail':
+                if e['kind'] in ('trail', 'r_trainee'):
                     n = p.get('len', 10)
                     hs = list(at.hist)[-n:]
                     p['pts'] = [(h['x'] + e['off'][0], h['y'] + e['off'][1]) for h in hs]
