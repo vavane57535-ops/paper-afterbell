@@ -17,6 +17,27 @@ Phase en cours : on ne fabrique QUE les scènes de combat (les scènes de dialog
 - **Décors faits par le code, vivants, qui réagissent** aux coups (c'est automatique avec les briques de combat) ; effets réalistes (`r_*`).
 - Sons : uniquement `kit.sfx` (vrais enregistrements des catalogues `assets/sfx`), jamais de son synthétisé. Musiques : tableau § 5.
 
+## 1 bis. Retours de l'utilisateur sur la démo (7 déc.) — PRIORITAIRES
+> « Les ralentis, t'en abuses un peu trop. Les combos, faut pas que ce soit tout le temps les mêmes. Faut aussi que les combats, ça
+> change beaucoup d'environnement, genre ça s'envoie partout, pas trop souvent, hein, c'est comme les ralentis. Genre quand ça se tape,
+> ça nous envoie un peu plus loin que juste 10 mètres. » — et : « dépêche-toi ».
+- **Ralentis rares** : le moteur n'en accepte plus qu'UN toutes les 12 s (`C.ralenti_ecart`) et les briques n'en mettent plus par
+  défaut, sauf `smash`, `projection`, `clash`. N'ajoute `ralenti=` que sur LE coup qui compte (2 à 4 par minute de combat au grand
+  maximum ; `'fort!'` avec « ! » pour le coup décisif de la scène). La vitesse se sent par la caméra, les traînées, les distances.
+- **Combos jamais pareils** : donne à chaque combattant 6 à 9 coups variés dans `C.regle(coups_sol=…, coups_air=…)` (le moteur les
+  mélange à chaque tour) et surtout varie la FORME des phrases : nombre de coups (3 à 9), coups nommés, parades (`blocs`), `esquive` /
+  `contre`, `teleport` dans le dos, `rafale`, `clash`, `homing` (Evan), projectiles, saisies, sol arraché… Ne répète jamais deux fois
+  la suite « ruée → combo → lanceur → combo aérien → smash ». Chaque perso se bat avec SES pouvoirs.
+- **Ils s'envoient LOIN** : `projection` envoie maintenant à plus d'un écran (vx=30 par défaut ; monte à 40–55 pour les très gros
+  coups), les coups pw 4–5 aussi ; une ruée de loin ne dure jamais plus d'une demi-seconde. Utilise la longueur du décor (cour : ±2600).
+- **Le combat change de lieu** (2 à 4 fois par grand combat, pas plus) : `yield from C.change_lieu(A, V, '<décor>', lumiere=…, etat=…,
+  x=…, fin='sol'|'pieds', mur=…)` — V est projeté hors champ, coupe DANS le mouvement, il arrive dans le nouveau lieu à la même vitesse
+  et s'y écrase ; enchaîne aussitôt (`C.teleport(A, devant=V)` ou `C.ruee(A, V)`, sans long temps mort). Lieux cohérents avec
+  l'histoire : autre bout de la cour (terrain de sport, pelouse : `decor=None, x=…`), toit de l'école (`cour` état `toit`), à travers
+  le mur de l'école dans un couloir (`ecole_int`), dans le ciel (`ciel`), d'un bout à l'autre du serveur (`espace`), puis RETOUR au
+  lieu de la scène avant les répliques qui s'y passent. Exemple : `scenes2/_essai_lieu.py`.
+- **Vite** : pas de perfectionnisme ; un build propre (0 avertissement), une planche-contact, UN rendu.
+
 ## 2. Règles du film (non négociables)
 - La bonne animation au bon moment : lis `description`, `usage`, `interdit` de chaque entrée du catalogue que tu utilises ; jamais une
   pose de chute/mort pour autre chose ; jamais de perso tête en bas ; perso immobile = image fixe ; un coup est joué une seule fois.
@@ -83,9 +104,10 @@ musique **dicter la durée** du combat quand c'est une musique de l'utilisateur 
 | s13 (combat 3) | `assets/music/libres/05_bataille_epique/fight_them_until_we_cant.mp3` | |
 | s16, s17 | `assets/music/libres/05_bataille_epique/arclight.mp3` | s17 reprend là où s16 s'arrête |
 | **s18** | **`assets/music/film2/one_minute_erzo.mp3`** (3:25 ; calme 0–6 s puis très fort) | « Erzo doit tenir une minute… en réalité ça dure pas vraiment 1 minute, tranquille » : le chrono à l'écran reste celui du script, mais la scène peut durer 2:30–3:15 |
-| s19, s20 | `assets/music/libres/05_bataille_epique/dream_raid_full.mp3` | s20 reprend là où s19 s'arrête |
+| s19 | `assets/music/libres/05_bataille_epique/dream_raid_full.mp3` | court (≈ 50 s) |
+| **s20** | **`assets/music/film2/ink_vs_chronox.mp3`** (2:10 ; 0–10 s calme, 10–41 fort, 41–130 très fort) | MUSIQUE DE L'UTILISATEUR pour Ink contre Chronox : démarre à l'arrivée d'Ink (#0–7), couvre les combats 7a et 7b (le duel Ink seul contre Chronox doit durer : ≈ 1 min d'écran) et s'arrête NET au Chaos Control (#37 : tout se fige, son étouffé). Ensuite : silence / ambiance jusqu'à la fin. |
 | s22 | `assets/music/evan_erzo_vs_metallix_3m32.wav` (+ `.beats.json`) | sa musique du film 1 contre Metallix |
-| **s23** | **`assets/music/film2/evan_after_training_vs_chronox.mp3`** (3:29) | démarre dès que Metallix est détruit (fin de s22) ; Evan s'en sort beaucoup mieux ; scène ≈ 3:00–3:25 |
+| **s23** | **`assets/music/film2/evan_after_training_vs_chronox.mp3`** (3:29) | démarre au battement #8 (écrit dans le script) ; Evan s'en sort beaucoup mieux ; le combat suit la musique (≈ 2:00–3:00) |
 | **s25** | **`assets/music/film2/dark_evan_dark_ashura_vs_chronox.mp3`** (2:24 ; moyen 0–14 s puis très fort) | l'intro 0–14 s couvre la fin de s24 (révélation sur Alfa) : en s25 démarre vers `debut_s≈10` |
 | **s26** | **`assets/music/film2/chronox_transformation.mp3`** (4:10) | la musique contient la VOIX de Chronox, **de 0:28 à 0:43 de la musique** (confirmé par l'utilisateur). Il dit : « Qu'est-ce que j'adore vous voir essayer de vous battre en sachant pertinemment que vous n'avez aucune chance, vous avez peut-être les rôles les plus puissants mais je suis au-dessus de cette force, BIEN AU-DESSUS QUE N'IMPORTE QUEL AUTRE FONDATEUR !! MOUREZ ». Pendant ces 15 s : **AUCUN sous-titre, aucune autre réplique, aucun blip de voix** ; on anime seulement Chronox qui parle (gros plan, caméra qui tourne lentement autour de lui, aura) : d'abord moqueur et calme (poses `parle` / `rire`), puis il HURLE à partir de « BIEN AU-DESSUS » (pose de cri, aura qui explose, décor qui tremble), et sur « MOUREZ » (≈ 0:42–0:43) il lance son attaque : le combat repart exactement là. Cale donc la scène pour que ce passage tombe juste après sa transformation (0–28 s de musique = la transformation). Le reste de la musique n'a pas de voix : répliques du script sous-titrées normalement. |
 | s27 (combat 11) | `assets/music/libres/03_tension_intrusion/alert_outsider.mp3` | |

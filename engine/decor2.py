@@ -199,6 +199,7 @@ class Sc:
                 hz = col(lm['hor'])
                 tx[..., :3] = tx[..., :3] * fade + hz * tx[..., 3:] * (1 - fade) * 0.9
                 tx *= op
+                if dessous: tx *= np.clip((SKY_H - yy) / (SKY_H * 0.12), 0, 1)[..., None]      # pas de coupure nette à l'horizon
                 pm = np.clip(tx * np.array([1, 1, 1, 255], F32) + 0.5, 0, 255).astype(np.uint8)
                 couches.append((np.concatenate([pm, pm], 1), vit * vitesse))
         g8 = np.clip(g * lm['expo'] + 0.5, 0, 255).astype(np.uint8)
@@ -206,7 +207,7 @@ class Sc:
         if dessous == 'miroir': bas = g8[::-1]
         elif dessous:
             w_ = (np.linspace(0, 1, SKY_H // 2, dtype=F32) ** 0.6)[:, None, None]
-            bas = np.clip((g[-1:] * (1 - w_) + (mid * 0.42 + zen * 0.40) * w_) * lm['expo'] + 0.5, 0, 255).astype(np.uint8)
+            bas = np.clip((g[-1:] * (1 - w_) + (mid * 0.70 + hor * 0.22) * w_) * lm['expo'] + 0.5, 0, 255).astype(np.uint8)
         self.ciel_ = dict(grad=np.concatenate([g8, g8], 1), couches=couches, bas=None if bas is None else np.concatenate([bas, bas], 1))
 
     # -- cartes
@@ -493,6 +494,7 @@ def _carte(buf, Q, c, ctx):
     pery = c.get('pery')
     if pery:                                                  # répétition verticale (ciel : défilement infini en hauteur)
         ppy = pery * sq
+        c.setdefault('_mw', {})
         for k in range(int(math.floor((Yb - hp - Hb_) / ppy)) + 1, int(math.floor(Yb / ppy)) + 1):
             c2 = dict(c); c2['pery'] = None; c2['flotte'] = None; c2['y0'] = y0c + k * pery
             _carte(buf, Q, c2, ctx)
@@ -511,13 +513,35 @@ def _carte(buf, Q, c, ctx):
         if gain <= 0.01: return
     sig = 0.0 if c.get('net') else ctx.sig(c['d']) * Q * c.get('flou', 1.0)
     per = c.get('per')
+    mips = c['mips']; tk = mips[0].shape[1] / c['w']
+    if per and abs(per - c['w']) < 0.5 and not (c.get('vent', 0.0) > 0 or c.get('souple')):   # carte périodique jointive rigide : UNE passe, texture répétée (aucune couture)
+        ya, yb = max(0, int(math.ceil(Yb - hp))), min(Hb_, int(math.floor(Yb)))
+        if yb <= ya: return
+        qi = 1.0 if sig < 1.1 else (0.5 if sig < 3.2 else 0.25)
+        L = int(min(len(mips) - 1, max(0, math.floor(math.log2(max(1.0, tk / max(1e-6, sq * qi)))))))
+        mw = c.setdefault('_mw', {}).get(L)
+        if mw is None: mw = c['_mw'][L] = cv2.copyMakeBorder(mips[L], 1, 1, 0, 0, cv2.BORDER_REPLICATE)     # (pas de repli vertical)
+        sc = sq * qi / (tk / (2 ** L))
+        rw, rh = max(1, int(math.ceil(Wb_ * qi))), max(1, int(math.ceil((yb - ya) * qi)))
+        Mx = np.array([[sc, 0, (X0 % (per * sq)) * qi], [0, sc, (Yb - hp - ya) * qi - sc]], np.float64)
+        img = cv2.warpAffine(mw, Mx, (rw, rh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        pt = pb = 0
+        if sig * qi > 0.45:
+            pq = int(sig * qi * 3) + 1
+            pt = min(pq, int(ya * qi)); pb = min(pq if c.get('add') else 1, int((Hb_ - yb) * qi))
+            if pt or pb: img = cv2.copyMakeBorder(img, pt, pb, 0, 0, cv2.BORDER_CONSTANT, value=0)
+            img = cv2.GaussianBlur(img, (0, 0), sig * qi)
+        ya -= int(pt / qi); yb += int(pb / qi)
+        if qi < 1.0: img = cv2.resize(img, (Wb_, yb - ya), interpolation=cv2.INTER_LINEAR)
+        if c.get('add'): gfx.add_bgr(buf, img[:yb - ya, :Wb_], 0, ya, gain)
+        else: over_pm(buf, img[:yb - ya, :Wb_], 0, ya, c.get('a', 1.0))
+        return
     if per:
         pp = per * sq
         k0 = int(math.floor((-X0 - wp) / pp)) + 1; k1 = int(math.floor((Wb_ - X0) / pp))
         offs = [X0 + k * pp for k in range(k0, k1 + 1)]
     else:
         offs = [X0]
-    mips = c['mips']; tk = mips[0].shape[1] / c['w']
     souple = (c.get('vent', 0.0) > 0) or c.get('souple')
     for xo in offs:
         pad = int(sig * 3) + 2 + (int(6 * sq) if souple else 0)

@@ -39,3 +39,15 @@ Musiques de l'utilisateur (assets/music/film2/) et leur place :
 
 → s26, `chronox_transformation.mp3` : de 0:28 à 0:43 de la musique, pas de sous-titres, pas de blip, pas d'autre réplique ; Chronox est
 animé en train de dire cette phrase (moqueur, puis il hurle, puis il attaque sur « MOUREZ »).
+
+
+## 7 décembre (matin) — après la démo de combat, + musique « Ink vs Chronox » (mot pour mot)
+> Tiens, j'avais aussi oublié cette musique-là. Maintenant, ce que tu vas faire, c'est que tu vas vite faire les combats avec du coup le
+> Fable 5.2 et tu te dépêches, s'il te plaît. Aussi, les ralentis, t'en abuses un peu trop. Les combos, faut pas que ce soit tout le
+> temps les mêmes. Faut aussi que les combats, ça change beaucoup d'environnement, genre ça s'envoie partout, pas trop souvent, hein,
+> c'est comme les ralentis. Genre, faut que, genre quand ça se tape, ça nous envoie un peu plus loin que juste 10 mètres, des trucs comme
+> ça, tu vois. Bref, dépêche-toi de faire des combats et dès que t'as fini, tu arrêtes. Et comme ça, je peux repasser dans un modèle un
+> peu moins coûteux pour les dialogues. Voilà, donc fais juste les combats, s'il te plaît, pour l'instant.
+
+→ `assets/music/film2/ink_vs_chronox.mp3` (2:10) : s20, Ink contre Chronox. Moteur : ralentis rares (un toutes les 12 s au plus), coups
+mélangés, projections à plus d'un écran, brique `change_lieu` (le combat change de décor). Voir GUIDE_COMBATS.md § 1 bis.

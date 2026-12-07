@@ -430,7 +430,7 @@ def _halo(sc, x, y, d, r, c, gain=1.0, puls=(1.0, 0.12, 0.07, 0.0), flick=0.0, r
 
 def m_neige(n=1024, seed=5):
     g = M.bruit(n, n, seed, base=3, octv=4); f = cv2.GaussianBlur(M.bruit(n, n, seed + 1, base=22, octv=3), (0, 0), 3.0); sp = M.bruit(n, n, seed + 2, base=260, octv=1)
-    c = col('#e9eef8')[None, None] * (0.90 + 0.12 * g[..., None]) * M.relief(f, (-0.5, -0.6), 1.1)[..., None] + smoothstep(0.88, 0.98, sp)[..., None] * 22.0
+    c = col('#e9eef8')[None, None] * (0.90 + 0.12 * g[..., None]) * M.relief(f, (-0.5, -0.6), 0.45)[..., None] + smoothstep(0.88, 0.98, sp)[..., None] * 22.0
     return np.clip(c, 0, 255).astype(F32)
 
 
@@ -444,14 +444,14 @@ def ciel(lum, etat):
     """pas de sol : bancs de nuages à cinq profondeurs qui dérivent et se répètent en largeur ET en hauteur, îles-serveurs au loin.
     état trouee : le zénith s'ouvre sur l'espace (noir étoilé)."""
     sc = Sc('ciel', lum, etat); lm = sc.lum; nu = lm['nu']
-    if etat == 'trouee': lm['zen'] = '#05030f'; lm['etoiles'] = 1.8
-    sc.ciel(vitesse=2.5, dessous='degrade')
-    _lointains(sc, y0=-2700, ville=False)
+    if etat == 'trouee': lm['zen'] = '#05030f'; lm['mid'] = '#2a1c4a'; lm['etoiles'] = 2.2
+    if lum == 'aube': lm['sol'] = dict(lm['sol'], halo=0.75)
+    sc.ciel(vitesse=2.5, dessous='degrade', sans_nuages=(etat == 'trouee'))
     win = (np.clip(np.sin(np.pi * np.linspace(0, 1, 448, dtype=F32)), 0, 1) ** 0.8)[:, None, None]
-    for i, (d, w, h, cov, vx) in enumerate(((5200, 9000, 2300, 0.50, 0.5), (2600, 5600, 1450, 0.42, 0.9), (1300, 3400, 900, 0.36, 1.5), (600, 2300, 620, 0.30, 2.4),
-                                            (-150, 1500, 400, 0.22, 4.5))):
+    for i, (d, w, cov, vx) in enumerate(((5200, 9000, 0.50, 0.5), (2600, 5600, 0.42, 0.9), (1300, 3400, 0.36, 1.5), (600, 2300, 0.30, 2.4), (-150, 1500, 0.22, 4.5))):
         im = M.nuages(1536, 448, 40 + i * 9, couvert=cov, L=lm['L'], sombre=nu['sombre'], clair=nu['clair'], bord=nu['bord'], echelle=3 + i % 2, doux=0.24) * win
-        sc.carte(im, i * 700, -h * 0.5 + i * 130, d, w=w, h=h, per=w, pery=h * 1.7, derive=(vx, 0.0), brume_k=0.6, a=(0.7 if d < 0 else 1.0))
+        h = w * 448 / 1536
+        sc.carte(im, i * 700, -h * 0.5 + i * 130, d, w=w, per=w, pery=h * 1.6, derive=(vx, 0.0), brume_k=0.6, a=(0.7 if d < 0 else 1.0))
     for i, (x, y, d, w, c, l) in enumerate(((-2600, -500, 6200, 900, '#5865f2', 'F'), (3400, 300, 7400, 700, '#3ba55d', 'S'), (600, -1100, 5200, 600, '#ed4245', 'A'))):
         T = _ile(sc, 30 + i, w, c, l, k=0.5)
         sc.carte(T, x - w / 2, y, d, per=15000 + 2000 * i, flotte=(30, 900 + 100 * i, i), brume_k=0.7)
@@ -490,10 +490,10 @@ def espace(lum, etat):
         if not morts:
             _halo(sc, x, y + w * 0.97, d - 1, w * 0.36, c, 0.55, per=7000 + 900 * i + d, pery=(5200 + 700 * i if profond else None), flotte=(14 + w * 0.02, 380 + 60 * i, i * 1.7))
     if etat == 'boucliers':                                                       # bulles de protection : anneaux qui respirent
-        for q, (d, n) in enumerate(((1100, 26), (2600, 40))):
+        for q, (d, n) in enumerate(((1100, 18), (2600, 30))):
             B = Toile(0, 3200, 0, 1500, 0.4); r = rng(3 + q)
             for _ in range(n):
-                cx, cy, R = 3200 * r.random(), 1500 * r.random(), 60 + 130 * r.random()
+                R = 60 + 130 * r.random(); cx, cy = 2.2 * R + (3200 - 4.4 * R) * r.random(), 2.2 * R + (1500 - 4.4 * R) * r.random()   # (rien de coupé au bord)
                 B.ligne([(cx + R * math.cos(a), cy + R * math.sin(a)) for a in np.linspace(0, 6.283, 40)], '#6ad8ff', 5.0, 0.55); B.lueur(cx, cy, R, R, '#3a7ae0', 0.22, libre=True)
             B.im[..., 3] = 1; sc.carte(B, 0, -300, d, add=True, brume=False, per=3200, puls=(0.8, 0.25, 0.05 + 0.02 * q, q), net=True)
     if not profond and not morts:                                                 # portails : anneaux de lumière
@@ -572,9 +572,6 @@ def snowdin(lum, etat):
             cx, cv, rr = -2400 + 4800 * _h(k * 1.9), -80 + 460 * _h(k * 4.3 + 1), 50 + 80 * _h(k * 8.1)
             S_.ell(cx, cv, rr * 1.6, rr, '#5a4a3c', 0.85, blur=8.0); S_.ell(cx, cv, rr * 0.8, rr * 0.5, '#2a2420', 0.8, blur=6.0)
     sc.sol(m_neige(), tk=2.6, trace=S_)
-    Mo = Toile(0, 900, 0, 20, 1.2)                                                 # congères du premier plan
-    for q in range(9): Mo.ell(50 + q * 100 + 40 * _h(q), 0, 60 + 30 * _h(q * 3), 9 + 9 * _h(q * 5), '#f4f7fc', 1.0, blur=1.5)
-    Mo.im[..., :3] *= sc.mur(0.95); sc.carte(Mo, 0, 0, -150, per=900)
     _herbe(sc, 290, 8.0, 520.0, 5, ('#8a9aa8', '#c8d4e0', '#f4f8fc'), vent=1.0, dens=0.5)
     sc.particules('neige', 60, 1400, (0, 340), (20, 620), '#ffffff', 1.3, (-0.5, -1.1), 0.85)
     sc.particules('neige', 22, 1000, (0, 260), (-150, 10), '#ffffff', 1.5, (-0.8, -1.5), 0.9)
@@ -666,7 +663,6 @@ def temple(lum, etat):
             a = 3.6 + q * 0.28; S_.ligne([(40 * math.cos(a), 590 + 30 * math.sin(a)), (420 * math.cos(a) + 60 * _h(q), 590 + 520 * math.sin(a))], '#141016', 4.0, 0.9)
         S_.ell(0, 540, 300, 110, '#141018', 0.7, blur=20.0)
     sc.sol(M.matiere('dalles', 1024, teinte='#b0a898', teinte2='#98928a', nx=6, ny=6, joint=4), tk=3.0, trace=S_)
-    _herbe(sc, -160, 10.0, 560.0, 7, dens=0.35)
     _air(sc)
     if lum in ('dore', 'crepuscule'): _rayons(sc, 340)
     if lum == 'jour': sc.particules('oiseaux', 6, 4000, (1100, 2400), (1800, 3400), '#2a2c34', 1.0, (1.5, 0.0), 1.0)

@@ -35,7 +35,8 @@ des effets : blue, red, gold, purple, green, cyan, fire, white), `matiere='metal
 | `lanceur(A, V, pw=3, hauteur=96)` | envoie V en l'air et A le rejoint aussitôt (`suit=True`) |
 | `rejoint(A, V)` · `combo_aerien(A, V, n=4)` | poursuite en l'air · combo en l'air (V reste suspendu tant qu'on le frappe) |
 | `smash(A, V, pw=4, ralenti='fort', angle=58)` | écrase V au sol : cratère, débris, rebond ; A retombe |
-| `projection(A, V, coup, pw=4, vx=17, fin='sol'\|'pieds', mur=None)` | V vole très loin (la caméra file avec lui), rebondit, glisse ; `mur=x` : il s'y écrase |
+| `change_lieu(A, V, decor, lumiere=, etat=, x=0, fin='sol'\|'pieds', mur=None, vx=40)` | V est projeté DANS UN AUTRE LIEU : il file hors champ, coupe dans le mouvement, arrive dans le nouveau décor à la même vitesse et s'y écrase ; `decor=None` = autre bout du même décor. 2 à 4 fois par grand combat |
+| `projection(A, V, coup, pw=4, vx=30, fin='sol'\|'pieds', mur=None)` | V vole très loin (la caméra file avec lui), rebondit, glisse ; `mur=x` : il s'y écrase |
 | `esquive(V, A, coup, sens='arriere'\|'dos')` · `contre(V, A, coup, pw=3)` | V évite le coup de A (recul, ou passe dans son dos) · puis riposte |
 | `teleport(A, x=, y=, derriere=V, devant=V, au_dessus=V, ecart=)` | disparaît / reparaît (2 images de vide) |
 | `clash(A, B, coupA, coupB, pw=3)` | les deux frappent en même temps : onde, ralenti fort, les deux reculent |
@@ -65,8 +66,9 @@ des effets : blue, red, gold, purple, green, cyan, fire, white), `matiere='metal
 
 ## Ralentis
 `ralenti=` sur toute brique de frappe : `'leger'` 0,50× · `'moyen'` 0,30× · `'fort'` 0,18× · `'enorme'` 0,11× (ou `None`).
-Rampe douce avant l'impact, tenue, retour à 1×. À garder pour les **gros** coups (1 toutes les 3 à 6 s) ; par défaut : `ruee`,
-fin de `combo`, `lanceur` = moyen ; `smash`, `projection`, `clash` = fort. Vitesse générale : `D.ts = 1.15` (combat nerveux).
+Rampe douce avant l'impact, tenue, retour à 1×. **RARES** (demande de l'utilisateur) : le moteur n'en accepte qu'un toutes les
+12 s (`C.ralenti_ecart = 360` images) et ignore les autres ; `'fort!'` (avec « ! ») passe toujours. Par défaut : aucun, sauf
+`projection` = moyen, `smash` et `clash` = fort. Vitesse générale : `D.ts = 1.15` (combat nerveux).
 Pendant un ralenti la caméra pousse vers l'impact, les effets `r_…` et les sons restent calés sur l'image affichée.
 
 ## Caméra (automatique)

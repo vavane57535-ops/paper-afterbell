@@ -419,7 +419,15 @@ class Combat:
         if not lst:
             raise KeyError(f"{A.char} : aucun coup avec « impact » dans le catalogue -> C.regle(A, coups_sol=[…]) ou S.define_move")
         c['i'] += 1
-        return lst[(c['i'] - 1) % len(lst)]
+        n = len(lst); tour, k = divmod(c['i'] - 1, n)
+        if n < 3: return lst[k]
+        def ordre(t):                                            # permutation déterministe, différente à chaque tour
+            import random
+            o = list(range(n)); random.Random(sum(map(ord, A.char)) * 131 + t * 17 + (7 if en_l_air else 0)).shuffle(o)
+            return o
+        o = ordre(tour)
+        if tour and o[0] == ordre(tour - 1)[-1]: o[0], o[-1] = o[-1], o[0]      # jamais deux fois le même coup de suite
+        return lst[o[k]]
 
     def devient(self, A, cle, **regles):
         """change la planche d'un perso (transformation : forme Super, cristal…) en gardant sa place et son nom"""
@@ -459,11 +467,21 @@ class Combat:
             _avertir(f'son refusé : {ex}')
             return None
 
+    ralenti_ecart = 360                  # images réelles au minimum entre deux ralentis (12 s) : « les ralentis, t'en abuses »
+
     def ralenti(self, force='moyen', at=0.0):
-        """ralenti réel autour de l'instant `at` (pas de simulation à partir de maintenant). force : nom de RALENTIS ou dict"""
-        if not force: return
+        """ralenti réel autour de l'instant `at` (pas de simulation à partir de maintenant). force : nom de RALENTIS ou dict.
+        RARE : au plus un ralenti toutes les `ralenti_ecart` images réelles, les autres demandes sont ignorées (-> False).
+        Un nom suivi de « ! » ('fort!') passe toujours : à réserver au coup décisif d'une scène."""
+        if not force: return False
+        oblige = isinstance(force, str) and force.endswith('!')
+        if oblige: force = force[:-1]
+        f = int(self.D.f)
+        if not oblige and f - getattr(self, '_ral_f', -10 ** 9) < self.ralenti_ecart: return False
+        self._ral_f = f
         p = RALENTIS[force] if isinstance(force, str) else force
         self.D.slowmo(at=at, **p)
+        return True
 
     def effet(self, nom, x=0.0, y=0.0, force=1.0, scheme='white', angle=0.0, **kw):
         """effet logique -> kind réaliste « r_<nom> » (engine/fx2.py) s'il existe, sinon les effets du film 1"""
@@ -638,6 +656,33 @@ class Combat:
         t = getattr(a, 'task', None)
         return t is None or not t.alive
 
+    def change_lieu(self, A, V, decor, lumiere=None, etat='normal', coup=None, pw=5, ralenti=None, x=0.0, haut=60.0, vx=40.0,
+                    fin='sol', mur=None, sol=None, bornes=None, vol=8, **kw):
+        """A frappe V si fort qu'il est PROJETÉ DANS UN AUTRE LIEU (ou à l'autre bout du même décor : decor=None, x=…) :
+        V file hors champ (traînée, vent, la caméra le suit `vol` images), COUPE DANS LE MOUVEMENT, et il arrive dans le
+        nouveau décor à la même vitesse et dans le même sens, vers le point x, où il s'écrase (fin='sol'), se rétablit
+        (fin='pieds') ou percute un mur (mur=x). A reste hors champ derrière lui : enchaîne avec `teleport(A, devant=V)`,
+        `ruee(A, V)` ou laisse V se relever. sol / bornes = nouveau sol et nouvelles limites (défaut : zone du décor).
+        À utiliser 2 à 4 fois par grand combat, pas plus (comme les ralentis)."""
+        yield from self.frappe(A, V, coup, pw=pw, ralenti=ralenti, reaction=dict(kind='envol', vx=vx, vy=7.0, g=0.3, fin=fin),
+                               recup=4, **kw)
+        d = 1 if V.x >= A.x else -1
+        yield int(vol)
+        D = self.D
+        if decor is not None:
+            from . import decor2
+            inf = decor2.pose(D, decor, lumiere=lumiere, etat=etat) or {}
+            if sol is not None: self.sol = float(sol)
+            self.bornes = bornes if bornes is not None else (tuple(inf['x']) if inf.get('x') else None)
+        elif bornes is not None: self.bornes = bornes
+        V.x = x - d * 300.0; V.y = self.sol + haut; V.rot = 0.0
+        A.x = V.x - d * 520.0; A.y = self.sol
+        if self.bornes is not None: A.x = self._borne(A.x)
+        self.S.act(V, self._r_envol(V, d, vx=vx * 0.8, vy=2.5, fin=fin, mur=mur))
+        self.rig.meneur = V
+        self.rig.resync(True)
+        yield 2
+
     def camera(self, on=True, coupe=False):
         """rend la main à la scène (dialogue : kit.gros_plan, kit.champ…) puis la reprend"""
         self.rig.actif = bool(on)
@@ -711,7 +756,7 @@ class Combat:
         if r is None:
             if V.y > self.sol + 6: r = dict(kind='flotte')
             else: r = {0: dict(kind='recul', dist=4, dur=4), 1: dict(kind='recul', dist=7, dur=5), 2: dict(kind='recul', dist=16, dur=7),
-                       3: dict(kind='recul', dist=40, dur=11, poussiere=True)}.get(pw, dict(kind='envol'))
+                       3: dict(kind='recul', dist=40, dur=11, poussiere=True)}.get(pw, dict(kind='envol', vx=22.0 if pw == 4 else 30.0))
         if isinstance(r, str): r = dict(kind=r)
         k = r.get('kind')
         if k in (None, 'aucune'): return None
@@ -902,7 +947,7 @@ class Combat:
     def _fonce(self, A, V, m=None, marge=46.0, vitesse=None, ecart=30.0, lignes=True):
         """A fonce vers V (course au sol ; vol / boule en l'air) en le SUIVANT, jusqu'à `marge` du point visé"""
         D = self.D
-        vit = vitesse or A.c2['vitesse']
+        vit = vitesse or max(A.c2['vitesse'], math.hypot(V.x - A.x, V.y - A.y) / 16.0)   # de loin : jamais plus de ~0,5 s
         haut = V.y > self.sol + 14 or A.y > self.sol + 14
         if haut:
             role = 'fly' if (A.c2['vole'] and self.a_role(A, 'fly')) else ('ball' if self.a_role(A, 'ball') else 'jump')
@@ -1024,7 +1069,7 @@ class Combat:
             A.look(V)
         A.play(m['anim'], fps=fps, loop='once')
         self.son('whoosh1' if pw <= 1 else ('whoosh2' if pw <= 3 else 'whoosh3'), 0.5, at=A)
-        if ralenti and res != 'whiff': self.ralenti(ralenti, at=pre)
+        ralenti = bool(ralenti and res != 'whiff' and self.ralenti(ralenti, at=pre))
         x0, y0 = A.x, A.y
         for i in range(1, pre + 1):
             tx, ty = self._contact(A, V, m)[:2]
@@ -1067,11 +1112,11 @@ class Combat:
         if recup is not None: post = min(post, int(recup))
         yield max(1, post)
 
-    def ruee(self, A, V, coup=None, pw=3, ralenti='moyen', **kw):
+    def ruee(self, A, V, coup=None, pw=3, ralenti=None, **kw):
         """A fonce sur V de loin (traînée, poussière, lignes de vitesse) et frappe ; le temps ralentit à l'impact"""
         yield from self.frappe(A, V, coup, pw=pw, ralenti=ralenti, glisse=kw.pop('glisse', 60.0), **kw)
 
-    def combo(self, A, V, coups=None, n=5, pw=1, pw_fin=3, fin=None, ralenti_fin='moyen', pousse=8.0, vite=1.25, blocs=()):
+    def combo(self, A, V, coups=None, n=5, pw=1, pw_fin=3, fin=None, ralenti_fin=None, pousse=8.0, vite=1.25, blocs=()):
         """SUITE de coups enchaînés sans pause : chaque coup coupe la récupération du précédent ; A avance, V recule à chaque
         touche. coups = noms du catalogue (None = n coups du kit). blocs = index des coups que V pare. Le dernier coup
         (pw_fin, ralenti_fin) finit par `fin` : None (selon pw_fin) | 'haut' | 'bas' | 'envol' | 'sol' | 'recul'."""
@@ -1083,7 +1128,7 @@ class Combat:
             else:
                 yield from self.frappe(A, V, mv, pw=pw, res='block' if i in blocs else 'hit', vite=vite, recup=1, pousse=pousse)
 
-    def lanceur(self, A, V, coup=None, pw=3, ralenti='moyen', hauteur=96.0, suit=True, **kw):
+    def lanceur(self, A, V, coup=None, pw=3, ralenti=None, hauteur=96.0, suit=True, **kw):
         """coup qui envoie V en l'air ; avec suit=True A bondit aussitôt à sa hauteur (prêt pour combo_aerien / smash)"""
         mv = coup or A.c2['lanceur']
         yield from self.frappe(A, V, mv, pw=pw, ralenti=ralenti, reaction=dict(kind='haut', hauteur=hauteur, **kw), recup=2)
@@ -1119,7 +1164,7 @@ class Combat:
         self.rig.meneur = V
         if retombe: yield from self.retombe(A)
 
-    def projection(self, A, V, coup=None, pw=4, ralenti='fort', vx=17.0, fin='sol', mur=None, **kw):
+    def projection(self, A, V, coup=None, pw=4, ralenti='moyen', vx=30.0, fin='sol', mur=None, **kw):
         """gros coup qui PROJETTE V très loin (la caméra file avec lui) ; rend la main dès la fin du geste : enchaîner par
         C.ruee / C.teleport pour le cueillir, ou `yield from C.attendre(V)`."""
         yield from self.frappe(A, V, coup, pw=pw, ralenti=ralenti, reaction=dict(kind='envol', vx=vx, fin=fin, mur=mur, **kw), recup=4)
@@ -1154,7 +1199,7 @@ class Combat:
         yield from self.frappe(A, V, mv, pw=2, res='whiff', vite=vite, recup=2, glisse=9999.0)
         yield from D.join(t)
 
-    def contre(self, V, A, coup=None, pw=3, ralenti='moyen', **kw):
+    def contre(self, V, A, coup=None, pw=3, ralenti=None, **kw):
         """V contre-attaque aussitôt (après une esquive ou une parade)"""
         yield from self.frappe(V, A, coup, pw=pw, ralenti=ralenti, **kw)
 
@@ -1270,9 +1315,9 @@ class Combat:
         if fin == 'clash': yield from self.clash(A, B)
         elif fin in ('A', 'B'):
             X, Y = (A, B) if fin == 'A' else (B, A)
-            yield from self.frappe(X, Y, None, pw=3, ralenti='moyen', recup=3)
+            yield from self.frappe(X, Y, None, pw=3, recup=3)
 
-    def homing(self, A, V, n=3, pw=2, coup='homing_attack', ralenti_fin='moyen', fin=None):
+    def homing(self, A, V, n=3, pw=2, coup='homing_attack', ralenti_fin=None, fin=None):
         """HOMING ATTACK (Evan seulement) : n rebonds en boule sur V, sans pause ; le dernier finit par `fin`"""
         if not A.c2['homing']: raise ValueError(f'homing attack = Evan seulement (pas {A.char})')
         for i in range(int(n)):
