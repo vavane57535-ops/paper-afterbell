@@ -488,7 +488,7 @@ def espace(lum, etat):
         T = _ile(sc, 50 + i, w, c, l, mort=morts, k=(1.0 if d < 2500 else 0.5))
         sc.carte(T, x - w / 2, y, d, per=7000 + 900 * i + d, pery=(5200 + 700 * i if profond else None), flotte=(14 + w * 0.02, 380 + 60 * i, i * 1.7), brume_k=0.5)
         if not morts:
-            _halo(sc, x, y + w * 0.42, d - 1, w * 0.36, c, 0.55, per=7000 + 900 * i + d, pery=(5200 + 700 * i if profond else None), flotte=(14 + w * 0.02, 380 + 60 * i, i * 1.7))
+            _halo(sc, x, y + w * 0.97, d - 1, w * 0.36, c, 0.55, per=7000 + 900 * i + d, pery=(5200 + 700 * i if profond else None), flotte=(14 + w * 0.02, 380 + 60 * i, i * 1.7))
     if etat == 'boucliers':                                                       # bulles de protection : anneaux qui respirent
         for q, (d, n) in enumerate(((1100, 26), (2600, 40))):
             B = Toile(0, 3200, 0, 1500, 0.4); r = rng(3 + q)
@@ -642,7 +642,7 @@ def temple(lum, etat):
     G.poly([(-290, 330), (290, 330), (236, 372), (-236, 372)], tuiles); G.poly([(-250, 372), (250, 372), (190, 398), (-190, 398)], '#6a2a22')
     G.poly([(-270, 398), (270, 398), (150, 440), (-150, 440)], tuiles); G.rect(-290, 322, 290, 330, '#000000', 0.4, 'atop', 1.5)
     _eclaire(sc, G, 0.92)
-    if simu: _ruiner(G, -150, 150, 300, 5, 1.0); G.poly([(-120, 0), (120, 0), (90, 230), (10, 280), (-80, 240)], '#08040c', 0.97, 'atop'); _pixeliser(G, 9, 0.5)
+    if simu: _ruiner(G, -150, 150, 360, 5, 1.0); G.poly([(-120, 0), (120, 0), (90, 230), (10, 280), (-80, 240)], '#08040c', 0.97, 'atop'); _pixeliser(G, 9, 0.5)
     sc.carte(G, d=610); sc.info['murs'].append((-240.0, 240.0, 610.0, 330.0))
     Mm = Toile(-240, 240, 0, 30, 1.8)                                              # marches
     for q in range(5): Mm.mat(-236 + q * 9, 0, 236 - q * 9, 6 + q * 6, pierre, ech=2.2, mul=1.2 - 0.07 * q)
@@ -651,8 +651,7 @@ def temple(lum, etat):
         Pm = Toile(-3, 3, 0, 230, 2.0); Pm.rect(-1.2, 0, 1.2, 230, '#4a3a2a'); Pm.rect(-1.2, 222, 40, 225, '#4a3a2a'); _eclaire(sc, Pm, 0.9); sc.carte(Pm, sx - 3, 0, 560)
         Bn = Toile(0, 110, 0, 34, 2.0); Bn.rect(0, 0, 110, 34, cf); Bn.rect(0, 0, 110, 4, '#d8b050'); Bn.rect(0, 30, 110, 34, '#d8b050'); Bn.ell(55, 17, 9, 9, '#d8b050')
         Bn.im[..., :3] *= sc.mur(0.95)
-        im = np.ascontiguousarray(np.rot90(Bn.im, 3)); sc.carte(im, sx + 4, 112, 560, w=34, h=110, vent=0.9, pied=0.0)          # pend du mât, flotte par le bas
-        c_ = sc.cartes[-1]; c_['y0'] = 222.0 - 110.0; c_['inv'] = True
+        sc.carte(np.ascontiguousarray(np.rot90(Bn.im, 3)), sx + 4, 112, 560, w=34, h=110, vent=1.6, inv=True)           # pend du mât : c'est le bas qui flotte
     for xl in (-1500, -1100, -700, -300, 300, 700, 1100, 1500): _lanterne(sc, xl, 270)
     S_ = Toile(-2000, 2000, -290, 660, 1.0)
     _sol_bruit(S_, 6, 0.22, (30, 44, 30))                                           # mousse et salissures
@@ -675,4 +674,254 @@ def temple(lum, etat):
         for k, fx in enumerate((-90, 0, 100)): sc.fumee(fx, 606, 40, 520, 54, '#160a22', 0.9, 11, 0.006, 60, feu='#8a2ae0')
         sc.particules('pixels', 70, 1500, (0, 320), (-100, 620), '#b06aff', 2.8, (0.3, 0.7), 0.9)
     sc.info.update(x=(-1800.0, 1800.0), poussiere='#b8b0a0', sol='dur')
+    return sc.fini()
+
+
+# ================================================================== INTÉRIEURS : outils
+def _plafonnier(sc, x, d, h, c='#fff2d8', r=150.0, g=0.40, flick=0.0, cone=True):
+    """lampe suspendue : abat-jour, cône de lumière dans l'air (additif), tache de lumière au sol ; clignote aux chocs"""
+    T = sc._memo.get(('p', 'abatjour'))
+    if T is None:
+        T = Toile(-14, 14, 0, 40, 2.0); T.rect(-0.8, 12, 0.8, 40, '#1c1e24'); T.poly([(-13, 0), (13, 0), (6, 12), (-6, 12)], '#2a2e36'); T.rect(-11, 0, 11, 2, c)
+        sc._memo[('p', 'abatjour')] = T
+    sc.carte(T, x - 14, h - 40, d)
+    if cone:
+        C = sc._memo.get(('p', 'cone', c))
+        if C is None:
+            C = Toile(-90, 90, 0, 200, 0.5); m = C._mask_poly([(-10, 200), (10, 200), (88, 0), (-88, 0)], 10.0)
+            C.im[m[2]:m[2] + m[0].shape[0], m[1]:m[1] + m[0].shape[1], :3] = col(c) * m[0][..., None] * 0.16
+            C.im[..., :3] *= np.linspace(1.0, 0.2, C.h, dtype=F32)[:, None, None]; C.im[..., 3] = 1; sc._memo[('p', 'cone', c)] = C
+        sc.carte(C, x - 90, h - 40 - 200, d - 0.4, add=True, brume=False, puls=(1.0, 0.05, 0.4, x * 0.1), flick=flick, choc_flick=True, net=True)
+    _halo(sc, x, h - 40, d - 0.5, 16, c, 1.0, puls=(1.0, 0.05, 0.4, 0.0), flick=flick, choc_flick=True)
+    sc.flaques.append(dict(x=float(x), d=float(d), r=float(r), c=tuple(float(v) for v in col(c)), g=float(g), flick=flick))
+
+
+def _ecran(T, x0, y0, x1, y1, c='#35d6f0', seed=1, genre='courbes'):
+    """écran allumé (à peindre APRÈS _eclaire : il émet) : fond sombre, courbes / barres / lignes de texte"""
+    r = rng(seed); cc = col(c)
+    T.rect(x0 - 2, y0 - 2, x1 + 2, y1 + 2, '#101218'); T.rect(x0, y0, x1, y1, cc * 0.16)
+    w, h = x1 - x0, y1 - y0
+    if genre == 'courbes':
+        for q in range(2):
+            pts = [(x0 + w * i / 14, y0 + h * (0.2 + 0.6 * r.random())) for i in range(15)]; T.ligne(pts, cc * (1.0 - 0.3 * q), 1.4, 0.95)
+        for i in range(1, 5): T.rect(x0, y0 + h * i / 5, x1, y0 + h * i / 5 + 0.4, cc, 0.25)
+    elif genre == 'barres':
+        for i in range(9): T.rect(x0 + w * (0.06 + i * 0.1), y0 + h * 0.1, x0 + w * (0.06 + i * 0.1) + w * 0.06, y0 + h * (0.15 + 0.7 * r.random()), cc, 0.9)
+    else:
+        for i in range(int(h / 6)): T.rect(x0 + w * 0.06, y1 - 5 - i * 6, x0 + w * (0.2 + 0.7 * r.random()), y1 - 3 - i * 6, cc, 0.8)
+
+
+def _capsule(T, x, y, w=46.0, h=112.0, c='#2ad8f0', vide=False, seed=1):
+    """capsule de l'atelier : socle et coiffe de métal, tube de verre rempli d'un liquide lumineux, silhouette endormie dedans"""
+    r = rng(seed); cc = col(c)
+    T.rect(x - w * 0.62, y, x + w * 0.62, y + 12, '#2a2e36'); T.rect(x - w * 0.56, y + h - 10, x + w * 0.56, y + h, '#2a2e36'); T.rect(x - w * 0.62, y + 10, x + w * 0.62, y + 12, '#5a626e')
+    T.rect(x - w / 2, y + 12, x + w / 2, y + h - 10, cc * 0.30); T.degrade(x - w / 2, y + 12, x + w / 2, y + h - 10, 1.25, 0.7)
+    if not vide:
+        T.ell(x, y + h * 0.40, w * 0.2, h * 0.24, '#06141a', 0.85, blur=1.0); T.ell(x, y + h * 0.70, w * 0.16, w * 0.16, '#06141a', 0.85, blur=1.0)
+        for q in range(5): T.ell(x + (r.random() - 0.5) * w * 0.7, y + 16 + r.random() * (h - 34), 1.2, 1.2, cc, 0.7)      # bulles
+    T.rect(x - w / 2 + 3, y + 14, x - w / 2 + 6, y + h - 12, '#ffffff', 0.28); T.rect(x + w / 2 - 5, y + 14, x + w / 2 - 3.5, y + h - 12, '#ffffff', 0.12)
+    T.rect(x - w / 2, y + 12, x - w / 2 + 1.2, y + h - 10, '#0a0c10', 0.7); T.rect(x + w / 2 - 1.2, y + 12, x + w / 2, y + h - 10, '#0a0c10', 0.7)
+
+
+# ================================================================== L'ATELIER DE CHRONOX
+@lieu('usine', ['int_nuit', 'int_alarme', 'int_cyan', 'int_neon'], ('capsules', 'couloir', 'relais'),
+      info=dict(x=(-2600.0, 2600.0), reperes=dict(prototype_01=-150.0, modele_02=-50.0, noyau=0.0, portes_couloir='tous les 560 (… -280, 280, 840 …)',
+                                                 piliers_avant='tous les 760 (flous, devant les persos)'),
+                murs=[(-1e5, 1e5, 520.0, 330.0)], sol='dur', plafond=dict(capsules=330.0, relais=330.0, couloir=172.0), boucle=dict(capsules=900.0, couloir=1120.0)),
+      look=dict(reflet=0.22))
+def usine(lum, etat):
+    """états : capsules (grande salle : deux niveaux de capsules, passerelle, écrans, câbles ; « prototype 01 » vide et « modèle 02 ») ;
+    couloir (couloir industriel en boucle : portes blindées, tuyaux, feux d'alarme) ; relais (la salle autour d'un noyau d'énergie)."""
+    if etat == 'normal': etat = 'capsules'
+    sc = Sc('usine', lum, etat); lm = sc.lum; sc.ciel_ = None
+    me = M.matiere('metal', 1024, teinte='#4c545e', panneaux=4, rouille=0.3); sombre = M.matiere('metal', 512, teinte='#2e333b', panneaux=2, rouille=0.15)
+    acc = {'int_alarme': '#ff4a3a', 'int_cyan': '#35d6f0'}.get(lum, '#2ad8f0')
+    if etat == 'couloir':
+        Hc, dw, per = 172.0, 150.0, 1120.0
+        T = Toile(0, per, 0, Hc, 2.0)
+        T.mat(0, 0, per, Hc, me, ech=2.0)
+        for yy, cc in ((150, '#6a4a2a'), (138, '#3a5a6a'), (128, '#5a5e66')): T.rect(0, yy, per, yy + 7, cc); T.rect(0, yy, per, yy + 1.6, '#000000', 0.4); T.rect(0, yy + 5.6, per, yy + 7, '#ffffff', 0.18)
+        for q in range(0, int(per), 140): T.rect(q, 126, q + 5, 160, '#2a2e36')                                       # colliers des tuyaux
+        T.rect(0, 0, per, 16, '#1c1e24')
+        for q in range(0, int(per), 24): T.poly([(q, 0), (q + 12, 0), (q + 24, 16), (q + 12, 16)], '#d8b02a', 0.9)    # bande de danger
+        for px in (280, 840):                                                                                        # portes blindées
+            T.mat(px - 46, 0, px + 46, 112, sombre, ech=2.0); T.rect(px - 50, 0, px - 46, 116, '#16181c'); T.rect(px + 46, 0, px + 50, 116, '#16181c'); T.rect(px - 50, 112, px + 50, 118, '#16181c')
+            T.rect(px - 1, 0, px + 1, 112, '#0a0a0c'); T.ell(px - 14, 58, 7, 7, '#5a626e'); T.ell(px - 14, 58, 4, 4, '#1c1e24'); T.rect(px + 16, 60, px + 34, 84, '#0c0e12')
+        _eclaire(sc, T, 0.8, 0.8, 1.0, 0)
+        for px in (280, 840): _txt(T, 'B-%02d' % (px // 280), px + 25, 66, 9, acc); T.rect(px - 8, 122, px + 8, 127, acc)
+        sc.carte(T, 0, 0, dw, per=per); sc.info['murs'] = [(-1e5, 1e5, dw, Hc)]
+        for px in (280, 840): _halo(sc, px, 124, dw - 0.5, 26, acc, 0.9, puls=(0.7, 0.3, 0.2 if lum == 'int_alarme' else 0.05, px), per=per, choc_flick=True)
+        for k in range(-9, 10): sc.flaque(280 + k * 560, dw - 30, 150, acc, 0.30, puls=(0.7, 0.3, 0.2 if lum == 'int_alarme' else 0.05, 0.0))
+        for k in range(-7, 8): _plafonnier(sc, k * 380.0, 70, Hc + 14, '#dfe8f4', 150, 0.34, flick=(0.5 if k % 3 == 0 else 0.0), cone=False)
+        sc.sol(sombre, tk=2.5, plafond=True, h=Hc)
+        S_ = Toile(-2800, 2800, -290, 160, 0.8); _sol_bruit(S_, 3, 0.25)
+        S_.rect(-2800, 132, 2800, 150, '#000000', 0.45, blur=4.0); S_.rect(-2800, -64, 2800, -58, '#d8b02a', 0.6); S_.rect(-2800, 96, 2800, 101, '#d8b02a', 0.5)
+        sc.sol(M.matiere('metal', 1024, teinte='#565c66', panneaux=8, rouille=0.2), tk=3.0, trace=S_, reflet=0.26, reflet_d=dw)
+        Tu = Toile(0, 900, 0, 30, 1.0)                                                                               # tuyaux flous du premier plan (en haut)
+        Tu.rect(0, 6, 900, 22, '#2a2e36'); Tu.rect(0, 17, 900, 19, '#6a727e', 0.6)
+        for q in range(0, 900, 300): Tu.rect(q, 2, q + 14, 26, '#1c1e24')
+        Tu.im[..., :3] *= sc.mur(0.7); sc.carte(Tu, 0, 128, -90, per=900)
+        sc.particules('poussiere', 30, 1100, (4, 160), (-80, 140), '#dfe8f4', 0.9, (0.2, 0.02), 0.35)
+        sc.info.update(x=(-2600.0, 2600.0), poussiere='#8a8e96', sol='dur')
+        return sc.fini()
+    Hc, dw, per = 330.0, 520.0, 900.0
+    T = Toile(0, per, 0, Hc, 1.6)                                                                                    # mur du fond (périodique)
+    T.mat(0, 0, per, Hc, me, ech=1.6); T.rect(0, 0, per, 14, '#1c1e24')
+    T.mat(0, 158, per, 172, sombre, ech=1.6); T.rect(0, 155, per, 158, '#000000', 0.45, 'atop', 1.0)                 # passerelle du 2e niveau
+    for q in range(0, int(per), 30): T.rect(q, 172, q + 1.5, 196, '#3a3f48')
+    T.rect(0, 195, per, 197.5, '#5a626e')
+    caps = [(90 + i * 180, yy) for yy in (16, 174) for i in range(5)]
+    for i, (cx, yy) in enumerate(caps):
+        if etat == 'relais' and yy < 100: continue
+        _capsule(T, cx, yy, 46, 112 if yy < 100 else 106, acc, seed=i)
+        for q in range(2): T.ligne([(cx - 10 + q * 20, yy + 112), (cx - 16 + q * 34, min(Hc, yy + 140)), (cx - 30 + q * 60, Hc)] if yy > 100 else [(cx - 10 + q * 20, yy + 112), (cx - 22 + q * 44, 156)], '#16181c', 2.2)
+    for q in range(4):                                                                                               # câbles en guirlande
+        x0 = 40 + q * 220; T.ligne([(x0 + 200 * i / 12, Hc - 6 - 26 * math.sin(math.pi * i / 12)) for i in range(13)], '#121418', 2.4)
+    _eclaire(sc, T, 0.75, 0.75, 1.0, 0)
+    T.im[..., :3] *= 0.9
+    for i, (cx, yy) in enumerate(caps):                                                                              # le liquide des capsules émet
+        if not (etat == 'relais' and yy < 100): T.rect(cx - 20, yy + 14, cx + 20, yy + 100, acc, 0.22)
+    _ecran(T, 20, 60, 70, 110, acc, 2, 'courbes'); _ecran(T, 470, 222, 520, 262, '#57f287', 5, 'barres'); _ecran(T, 830, 70, 880, 120, acc, 7, 'texte')
+    sc.carte(T, 0, 0, dw, per=per); sc.info['murs'] = [(-1e5, 1e5, dw, Hc)]
+    G = Toile(0, per, 0, Hc, 0.25)                                                                                   # lueur des capsules et des écrans (respire)
+    for (cx, yy) in caps:
+        if not (etat == 'relais' and yy < 100): G.lueur(cx, yy + 56, 52, 80, acc, 0.42, libre=True)
+    G.im[..., 3] = 1; sc.carte(G, 0, 0, dw - 1, add=True, brume=False, per=per, puls=(0.85, 0.15, 0.06, 0.0), net=True, choc_flick=True)
+    if etat == 'capsules':                                                                                           # les deux capsules de l'histoire
+        E = Toile(-190, -10, 0, 150, 2.0)
+        _capsule(E, -150, 16, 50, 118, acc, vide=True, seed=3); _capsule(E, -50, 16, 50, 118, acc, seed=4)
+        E.im[..., :3] *= sc.mur(0.8); E.rect(-176, 2, -124, 13, '#d8dce4'); E.rect(-76, 2, -24, 13, '#d8dce4')
+        _txt(E, 'PROTOTYPE 01', -150, 4.5, 6, '#101218'); _txt(E, 'MODÈLE 02', -50, 4.5, 6, '#101218')
+        sc.carte(E, d=dw - 26)
+        for cx in (-150, -50): _halo(sc, cx, 76, dw - 27, 70, acc, 0.5, puls=(0.8, 0.2, 0.07, cx))
+    else:                                                                                                            # relais : noyau d'énergie entre deux anneaux
+        N = Toile(-150, 150, 0, Hc, 1.4)
+        N.mat(-120, 0, 120, 34, sombre, ech=2.0); N.mat(-120, Hc - 34, 120, Hc, sombre, ech=2.0); N.mat(-70, 34, 70, 52, me, ech=2.0); N.mat(-70, Hc - 52, 70, Hc - 34, me, ech=2.0)
+        N.im[..., :3] *= sc.mur(0.8); N.rect(-34, 52, 34, Hc - 52, '#bff6ff'); N.degrade(-34, 52, 34, Hc - 52, 0.9, 1.0)
+        sc.carte(N, d=dw - 120); sc.info['murs'].append((-120.0, 120.0, dw - 120, Hc))
+        for yy in (80, 165, 250): _halo(sc, 0, yy, dw - 121, 120, '#5ae8ff', 0.9, puls=(0.72, 0.28, 0.21, yy * 0.1), rx=150, choc_flick=True)
+        sc.flaque(0, dw - 140, 330, '#5ae8ff', 0.6, puls=(0.75, 0.25, 0.21, 0.0))
+        sc.particules('braises', 40, 700, (10, 300), (200, 480), '#8af0ff', 1.2, (0.0, 1.0), 0.9)
+    for k in range(-6, 7): _plafonnier(sc, k * 450.0 + 225, 300, Hc + 6, '#dfe8f4' if lum != 'int_alarme' else '#ff6a5a', 190, 0.36, flick=(0.5 if k % 4 == 1 else 0.0))
+    sc.sol(sombre, tk=2.0, plafond=True, h=Hc)
+    S_ = Toile(-2800, 2800, -290, 540, 0.8); _sol_bruit(S_, 5, 0.28)
+    S_.rect(-2800, 500, 2800, 540, '#000000', 0.5, blur=6.0)
+    for vv in (-70, 120): S_.rect(-2800, vv, 2800, vv + 6, '#d8b02a', 0.55)
+    for q in range(-2700, 2701, 450): S_.rect(q - 3, -290, q + 3, 500, '#1c1e24', 0.5)
+    sc.sol(M.matiere('beton', 1024, teinte='#5c6068', joints=256, sale=0.8), tk=3.0, trace=S_, reflet=0.30, reflet_d=dw)
+    Pl = Toile(-22, 22, 0, 420, 1.0)                                                                                 # piliers flous du premier plan
+    Pl.mat(-16, 0, 16, 420, sombre, ech=1.5); Pl.rect(-22, 0, 22, 14, '#16181c'); Pl.rect(-16, 0, -11, 420, '#000000', 0.4); Pl.im[..., :3] *= sc.mur(0.55)
+    sc.carte(Pl, 380 - 22, 0, -130, per=760)
+    sc.particules('poussiere', 36, 1200, (4, 300), (-100, 480), '#dfe8f4', 1.0, (0.12, 0.03), 0.34)
+    sc.info.update(x=(-2600.0, 2600.0), poussiere='#8a8e96', sol='dur')
+    return sc.fini()
+
+
+# ================================================================== L'INTÉRIEUR DE L'ÉCOLE
+@lieu('ecole_int', ['int_neon', 'int_alarme', 'int_soir', 'int_cyan', 'int_nuit'], ('couloir', 'salle'),
+      info=dict(x=(-2600.0, 2600.0), reperes=dict(portes_couloir='tous les 1200 (x = 680 + k·1200)', casiers='x = 40..520 + k·1200', caisson=0.0, relais=380.0,
+                                                 ecrans=(-420.0, 420.0)),
+                murs=[(-1e5, 1e5, 165.0, 150.0)], sol='dur', plafond=dict(couloir=150.0, salle=260.0), boucle=dict(couloir=1200.0)),
+      look=dict(reflet=0.24))
+def ecole_int(lum, etat):
+    """états : couloir (long couloir en boucle : casiers, portes de classes, panneaux d'affichage, néons qui grésillent) ;
+    salle (salle secrète anti-raid : mur d'écrans, baies de serveurs, caisson de verre et son noyau instable, relais)."""
+    if etat == 'normal': etat = 'couloir'
+    sc = Sc('ecole_int', lum, etat); lm = sc.lum; sc.ciel_ = None
+    neon = {'int_alarme': '#ff5a4a', 'int_soir': '#ffd9a8', 'int_cyan': '#8af0ff'}.get(lum, '#eaf6ff')
+    if etat == 'couloir':
+        Hc, dw, per = 150.0, 165.0, 1200.0
+        T = Toile(0, per, 0, Hc, 2.2)
+        T.mat(0, 0, per, Hc, M.matiere('crepi', 1024, teinte='#e4dfd0', sale=0.6), ech=2.2); T.rect(0, 0, per, 54, '#5f918e', 0.92); T.rect(0, 53, per, 56, '#3f6a68'); T.rect(0, 0, per, 6, '#3a3a3e')
+        mc = M.matiere('metal', 512, teinte='#6f8092', panneaux=8, rouille=0.08)
+        for i in range(28):                                                                                          # casiers
+            x0 = 40 + i * 17.2; T.mat(x0, 6, x0 + 16.4, 70, mc, ech=2.2, mul=(1.0, 1.0, 1.0) if i % 2 else (0.9, 0.93, 1.0))
+            for q in range(3): T.rect(x0 + 3, 60 - q * 2.6, x0 + 13.4, 61 - q * 2.6, '#000000', 0.5)
+            T.rect(x0 + 12, 36, x0 + 13.6, 41, '#d8dce4'); T.rect(x0 + 16.2, 6, x0 + 17.2, 70, '#000000', 0.55)
+        T.rect(40, 70, 40 + 28 * 17.2, 72, '#3a4450'); T.rect(40, 72, 40 + 28 * 17.2, 76, '#000000', 0.25, 'atop', 1.2)
+        T.rect(636, 0, 724, 90, '#d8d2c2'); T.mat(642, 0, 718, 86, M.matiere('bois', 512, teinte='#9a6a3c', lames=2), ech=2.5)      # porte de classe
+        T.rect(664, 48, 696, 78, '#1c2a34'); T.rect(664, 48, 696, 78, lm['vitre_b'], 0.4); T.ell(710, 42, 2.2, 2.2, '#c8ccd0')
+        T.rect(730, 62, 770, 76, '#2a4a8a'); T.mat(820, 46, 960, 96, M.matiere('bois', 256, teinte='#b08a58', lames=1), ech=2.0); T.rect(818, 44, 962, 98, '#6a4a2a', 0.0)
+        r = rng(4)
+        for q in range(11):
+            ax, ay = 826 + 122 * r.random(), 50 + 32 * r.random(); T.rect(ax, ay, ax + 10 + 8 * r.random(), ay + 12, ['#f4f0e4', '#f8e08a', '#a8d8f0', '#f0a8a8'][q % 4])
+        T.ell(1090, 104, 11, 11, '#2a2a2e'); T.ell(1090, 104, 9.4, 9.4, '#f4f2ec'); T.ligne([(1090, 104), (1090, 111)], '#1a1a1e', 1.0); T.ligne([(1090, 104), (1095, 102)], '#1a1a1e', 1.0)
+        T.ombre(0, 138, per, 152, 0.3, 4.0); _eclaire(sc, T, 0.92, 0.88, 1.04, 0)
+        _txt(T, 'SALLE %d' % 12, 750, 65, 7, '#f4f4f4')
+        sc.carte(T, 0, 0, dw, per=per); sc.info['murs'] = [(-1e5, 1e5, dw, Hc)]
+        sc.fen([(664.0 + k * per, 48.0, 696.0 + k * per, 78.0, False) for k in range(-3, 3)], dw)
+        Nt = Toile(-46, 46, -6, 6, 2.0); Nt.rect(-40, -1.6, 40, 1.6, neon); Nt.lueur(0, 0, 46, 6, neon, 0.8, libre=True); Nt.im[..., 3] = 1
+        for k in range(-9, 10):                                                                                      # néons du plafond : certains grésillent
+            x = k * 300.0 + 150; fk = 0.75 if k % 4 == 0 else 0.12 if k % 3 == 0 else 0.0
+            sc.carte(Nt, x - 46, Hc - 9, 95, add=True, brume=False, puls=(1.0, 0.04, 1.3, k), flick=fk, choc_flick=True, net=True)
+            sc.flaques.append(dict(x=x, d=95.0, r=170.0, c=tuple(float(v) for v in col(neon)), g=0.26, flick=fk))
+        sc.sol(M.matiere('dalles', 512, teinte='#d0d2d0', nx=8, ny=8, joint=2, var=0.06), tk=2.4, plafond=True, h=Hc)
+        S_ = Toile(-2800, 2800, -290, 175, 0.8); _sol_bruit(S_, 8, 0.16)
+        S_.rect(-2800, 150, 2800, 175, '#000000', 0.42, blur=4.0)
+        sc.sol(M.matiere('dalles', 1024, teinte='#b9b4a6', teinte2='#8fa09c', nx=12, ny=12, joint=2, var=0.10, decale=False, poli=0.9), tk=3.0, trace=S_, reflet=0.30, reflet_d=dw)
+        sc.particules('poussiere', 26, 1100, (4, 140), (-80, 150), '#ffffff', 0.9, (0.1, 0.02), 0.30)
+        sc.info.update(x=(-2600.0, 2600.0), poussiere='#c8c4b8', sol='dur')
+        return sc.fini()
+    Hc, dw = 260.0, 420.0                                                                                            # ---- salle secrète anti-raid
+    acc = {'int_alarme': '#ff4a3a'}.get(lum, '#35d6f0')
+    sombre = M.matiere('metal', 512, teinte='#2c313a', panneaux=2, rouille=0.1)
+    T = Toile(0, 700, 0, Hc, 1.6); T.mat(0, 0, 700, Hc, sombre, ech=1.6)                                             # mur de baies de serveurs (périodique)
+    for q in range(5):
+        x0 = 30 + q * 136; T.rect(x0, 10, x0 + 100, 190, '#14161a'); T.rect(x0 + 4, 14, x0 + 96, 186, '#1e2128')
+        for e in range(14): T.rect(x0 + 8, 20 + e * 12, x0 + 92, 28 + e * 12, '#101216')
+    _eclaire(sc, T, 0.7, 0.75, 1.0, 0); r = rng(6)
+    for q in range(5):
+        for e in range(14):
+            for z_ in range(3):
+                if r.random() < 0.7: T.rect(36 + q * 136 + 8 + z_ * 7, 23 + e * 12, 36 + q * 136 + 11 + z_ * 7, 25.5 + e * 12, [acc, '#57f287', '#faa61a'][int(r.random() * 3)])
+    sc.carte(T, 0, 0, dw, per=700); sc.info['murs'] = [(-1e5, 1e5, dw, Hc)]
+    E = Toile(-430, 430, 60, 250, 1.6)                                                                               # mur d'écrans
+    for i, (x0, x1, g) in enumerate(((-420, -160, 'texte'), (-150, 150, 'courbes'), (160, 420, 'barres'))): _ecran(E, x0, 80, x1, 240, [acc, '#8fa0ff', '#57f287'][i], 11 + i, g)
+    _txt(E, 'ANTI-RAID', 0, 216, 16, '#ffffff')
+    sc.carte(E, d=dw - 4)
+    for x0 in (-290, 0, 290): _halo(sc, x0, 160, dw - 5, 110, acc, 0.42, puls=(0.9, 0.1, 0.5, x0), flick=0.15, rx=170, choc_flick=True)
+    C = Toile(-80, 80, 0, 170, 2.0)                                                                                  # caisson de verre du noyau
+    C.mat(-74, 0, 74, 22, sombre, ech=2.0); C.mat(-74, 148, 74, 170, sombre, ech=2.0); C.im[..., :3] *= sc.mur(0.8)
+    C.rect(-66, 22, 66, 148, '#bfe8f4', 0.10); C.rect(-66, 22, -63, 148, '#ffffff', 0.35); C.rect(63, 22, 66, 148, '#ffffff', 0.2); C.rect(-52, 24, -46, 146, '#ffffff', 0.10)
+    sc.carte(C, d=300)
+    _halo(sc, 0, 86, 299, 44, '#ffffff', 1.0, puls=(0.75, 0.25, 0.9, 0.0), flick=0.35, choc_flick=True)               # le noyau instable
+    _halo(sc, 0, 86, 298, 120, acc, 0.7, puls=(0.7, 0.3, 0.9, 0.5), flick=0.35, choc_flick=True)
+    sc.flaque(0, 290, 260, acc, 0.55, puls=(0.7, 0.3, 0.9, 0.0))
+    Rl = Toile(-30, 30, 0, 150, 2.0); Rl.mat(-20, 0, 20, 140, M.matiere('metal', 512, teinte='#5a6474', rouille=0.1), ech=2.0); Rl.rect(-26, 0, 26, 10, '#16181c'); Rl.im[..., :3] *= sc.mur(0.8)
+    for e in range(5): Rl.rect(-12, 30 + e * 20, 12, 38 + e * 20, acc)
+    sc.carte(Rl, 380 - 30, 0, 320); _halo(sc, 380, 78, 319, 60, acc, 0.4, puls=(0.8, 0.2, 0.3, 0.0))
+    for k in range(-4, 5): _plafonnier(sc, k * 420.0 + 210, 240, Hc + 6, neon, 170, 0.22, flick=(0.6 if k % 2 else 0.0))
+    sc.sol(sombre, tk=2.0, plafond=True, h=Hc)
+    S_ = Toile(-2000, 2000, -290, 440, 0.8); _sol_bruit(S_, 2, 0.26)
+    S_.rect(-2000, 400, 2000, 440, '#000000', 0.5, blur=6.0)
+    for q in range(7):                                                                                               # câbles au sol vers le caisson
+        a = 0.5 + q * 0.38; S_.ligne([(70 * math.cos(a), 300 + 30 * math.sin(a)), (300 * math.cos(a) + 80 * _h(q), 300 + 110 * math.sin(a)), (700 * math.cos(a), 410)], '#101216', 5.0, 0.9)
+    sc.sol(M.matiere('tech', 1024, teinte='#1c2028', trait=acc, maille=128, lueur=0.45), tk=2.4, trace=S_, reflet=0.34, reflet_d=dw, mul='#ffffff')
+    sc.particules('poussiere', 30, 1000, (4, 240), (-90, 400), '#dff6ff', 0.9, (0.1, 0.04), 0.34)
+    sc.info.update(x=(-1700.0, 1700.0), poussiere='#8a8e96', sol='dur')
+    return sc.fini()
+
+
+# ================================================================== LA MÉMOIRE (fond noir des souvenirs)
+@lieu('memoire', ['noir', 'espace'], ('normal', 'vide'),
+      info=dict(x=(-1e6, 1e6), reperes={}, murs=[], sol='miroir noir', infini=True), look=dict(reflet=0.34))
+def memoire(lum, etat):
+    """noir profond, miroir sombre au sol, petites lumières qui naissent, cadres de souvenirs flous et désaturés qui flottent
+    au loin (état vide : sans les cadres)."""
+    sc = Sc('memoire', lum, etat); lm = sc.lum; r = rng(15)
+    sc.ciel(etoiles=0.35, sans_nuages=True)
+    if etat != 'vide':
+        for i in range(9):                                                         # cadres de souvenirs : formes vagues, délavées
+            w, h = 150 + 120 * r.random(), 100 + 70 * r.random()
+            T = Toile(0, w, 0, h, 0.6); base = col(['#6a6e80', '#807468', '#5e7078', '#786a78'][i % 4])
+            T.rect(0, 0, w, h, base * 0.55); T.rect(0, 0, w, h * 0.42, base * 0.36)
+            for q in range(3): T.ell(w * (0.25 + 0.25 * q), h * 0.42, w * 0.07, h * 0.20, base * 0.16, 0.9, blur=2.0); T.ell(w * (0.25 + 0.25 * q), h * 0.68, w * 0.045, w * 0.045, base * 0.16, 0.9, blur=2.0)
+            T.im *= 0.9
+            for (a, b, c, e) in ((0, 0, w, 3), (0, h - 3, w, h), (0, 0, 3, h), (w - 3, 0, w, h)): T.rect(a, b, c, e, '#c8ccd8', 0.55)
+            sc.carte(T, -1700 + 400 * i + 150 * r.random(), 60 + 260 * r.random(), 500 + 900 * r.random(), per=3900, flotte=(10 + 10 * r.random(), 300 + 200 * r.random(), i),
+                     flou=1.6, a=0.75, brume_k=0.5)
+    sc.sol(M.matiere('tech', 512, teinte='#0c0c12', trait='#2a2c40', maille=256, lueur=0.25), tk=1.6, a=0.85, reflet=0.42, reflet_d=600, mul='#ffffff', horizon='#06060a')
+    sc.particules('lucioles', 34, 1500, (4, 320), (-120, 900), '#e8ecff', 1.5, (0.04, 0.10), 0.85, suivi=True)
+    sc.particules('volutes', 10, 1800, (0, 80), (60, 700), '#1a1c2c', 90.0, (0.2, 0.0), 0.30)
+    sc.info.update(x=(-1e6, 1e6), poussiere=None, sol='miroir')
     return sc.fini()

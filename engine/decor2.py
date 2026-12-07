@@ -446,7 +446,8 @@ def _vent(xw, t, amp):
 def _depl(xw, yw, c, ctx):
     """déplacement horizontal (unités monde) des points (xw, yw) d'une carte souple : vent + chocs + persos"""
     amp = c.get('vent', 0.0)
-    hf = np.clip((yw - c['y0'] - c.get('pied', 0.0) * c['h']) / max(1e-3, c['h'] * (1 - c.get('pied', 0.0))), 0, 1) ** 1.5
+    if c.get('inv'): hf = np.clip((c['y0'] + c['h'] - yw) / max(1e-3, c['h']), 0, 1) ** 1.5      # suspendu : c'est le bas qui bouge
+    else: hf = np.clip((yw - c['y0'] - c.get('pied', 0.0) * c['h']) / max(1e-3, c['h'] * (1 - c.get('pied', 0.0))), 0, 1) ** 1.5
     t = ctx.t
     dx = _vent(xw, t, amp) + amp * 0.22 * np.sin(0.31 * yw + 0.27 * t + 0.05 * xw)
     k = 4.5 if c.get('herbe') else 2.4
