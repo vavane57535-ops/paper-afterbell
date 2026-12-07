@@ -7,6 +7,7 @@ from .gfx import W, H, hexc, glow
 from .camera import Cam
 from .sprites import sheet
 from .fx import FX
+from . import decor2, look2          # décors réalistes + intégration des sprites (film 2) ; sans effet sur les autres fonds
 
 _NOISE = {}
 
@@ -271,6 +272,7 @@ def draw_actor(dst, cam, a, force_sil=None, soft=0.0):
         pm = gfx.tint_sprite(gfr.rgba, alpha=g['alpha'], sil=sil if force_sil is not None else g.get('sil'), white=g.get('white', 0.0), mul=g.get('mul'))
         gfx.warp_pm(dst, pm, actor_matrix(cam, gfr, g))
     pm = gfx.tint_sprite(fr.rgba, alpha=a.get('alpha', 1.0), white=a.get('white', 0.0), mul=a.get('mul'), sil=sil, add=a.get('add'))
+    if a.get('shade') and sil is None: pm = look2.ombrer(pm, a['shade'], face)      # face éclairée / face à l'ombre (look2)
     b = a.get('blur')
     Mx = actor_matrix(cam, fr, a)
     if rim and rim.get('amt', 1.0) > 0.01: _halo(dst, fr, Mx, cam, rim)
@@ -412,8 +414,14 @@ def render_view(dl, view=None):
     bg = dl['bg']
     imp = dl.get('impact')
     kind = bg.get('kind', 'world')
+    r2 = decor2.est_r2(bg) and not imp
     if imp:
         frame = bg_void(f, dict(top=imp.get('bg', '#000000')))
+    elif kind == 'world' and r2:              # décors réalistes du film 2 (engine/decor2.py) : fond = fonction de l'image et des persos
+        frame = decor2.render(cam.as_dict(), bg, f, dl)
+        mix = bg.get('mix')
+        if mix and mix[1] > 0.004 and str(mix[0]).startswith('r2.'):
+            frame = cv2.addWeighted(frame, 1 - mix[1], decor2.render(cam.as_dict(), dict(bg, variant=mix[0]), f, dl), mix[1], 0)
     elif kind == 'world':
         bd = backdrop.get(bg.get('variant', 'gold'))
         frame = backdrop.render_bg(cam.as_dict(), bd, decal=backdrop.decal_tex(bg.get('decals')), dof=bg.get('dof'), blur_x=bg.get('blur_x', 0.0))
@@ -444,7 +452,10 @@ def render_view(dl, view=None):
 
     def fcam(p):
         return depth_cam(cam, p['d'], bg)[0] if p.get('d') else cam
-    if kind == 'world' and not imp:
+    if r2:                                    # ombres portées douces + persos éclairés par le lieu (engine/look2.py)
+        for a, (ca, _) in zip(acts, dcams): look2.ombres(frame, ca, a, bg)
+        acts = [look2.acteur(a, bg) for a in acts]
+    elif kind == 'world' and not imp:
         for a, (ca, _) in zip(acts, dcams): draw_shadow(frame, ca, a)
     if not imp:
         for e in fxs:
@@ -454,6 +465,7 @@ def render_view(dl, view=None):
             FX[e[0]](frame, fcam(e[4]), e[1], e[2], e[3], e[4])
     for a, (ca, sg) in zip(acts, dcams):
         draw_actor(frame, ca, a, force_sil=(hexc(imp['fg']) if imp and imp.get('fg') else None), soft=0.0 if imp else sg)
+    if r2: decor2.render_front(frame, cam.as_dict(), bg, f, dl)      # premier plan du décor (herbes, poussière) devant les persos
     if imp:
         for e in imp.get('over', ()):
             FX[e[0]](frame, fcam(e[4]), e[1], e[2], e[3], e[4])
