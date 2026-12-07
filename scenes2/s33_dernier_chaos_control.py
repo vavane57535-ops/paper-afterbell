@@ -169,7 +169,7 @@ def build(duree=75.0):
         C.son('explosion3', 0.9); C.son('onde', 0.9); C.son('puissance/teleportation/magie_scintille_07', 0.7)
         yield 6
         K.lache_fx(D, feu, ax, fondu=0)
-        X.visible = False; IN.visible = False; LU.visible = False
+        X.visible = False; K.lache_fx(D, al, fondu=20)
         AS.pose('flotte', air=True); K.lache_fx(D, aa, fondu=30)
         kit.plan_large(D, AS.x + 40, z=4.2, pieds=0.5, hc=AS.y + 20); D.cam.cy = AS.y + 22
         D.fx('r_etincelles', 40, 'over', x=X.x, y=X.y + 20, n=40, vitesse=2.2, couleur='chaos', g=0.02, sol=None)
