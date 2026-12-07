@@ -44,7 +44,7 @@ def build(duree=130.0):
         C._pose(E, 'charge')                                         # mains près de la hanche
         sch = ('blue', 'purple')
         ae = K.aura(D, E, 'or', intensite=0.7)
-        hx, hy = E.x - 9.0, E.y + 15.0
+        hx, hy = E.x - 13.0, E.y + 21.0
         sph = [D.fx('r_boule', 99999, 'under', x=hx, y=hy, r=5.5, couleur='bleu', aspire=18, eclairs=2)]   # derrière lui : il reste lisible
         K.garde_fx(sph)
 
