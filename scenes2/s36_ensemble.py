@@ -55,6 +55,13 @@ def build(duree=175.0, debut=0.0):
         sch = ('blue', 'purple')
         du = K.Duel(C, E, X, u=0.32, schemes=sch, largeur=11.0)
         C.sujets(E, X)
+        C.camera(False); kit.plan_large(D, XS - 30, z=3.6, pieds=0.5, hc=Y + 20); D.cam.cy = Y + 20; D.cam.shake(1.5, 46)
+
+        def trio(secoue=2, n=70, z=3.25):
+            """plan large fixe sur les trois (Evan, Chronox, Sasaki) : trop écartés pour la caméra de combat"""
+            C.camera(False)
+            kit.plan_large(D, XS + 62, z=z, pieds=0.5, hc=Y + 48); D.cam.cy = Y + 48
+            if secoue: D.cam.shake(secoue, n)
 
         def plan(a, taille=0.82, secoue=0, n=40):
             C.camera(False); kit.gros_plan(D, a, taille=taille)
@@ -82,7 +89,7 @@ def build(duree=175.0, debut=0.0):
         K.garde_fx(gl)
         D.fx('r_etincelles', 30, 'over', x=gx, y=gy, n=24, vitesse=2.5, couleur='blanc', g=0.0, sol=None)
         C.son('tech/notifications/cloche_verre_02', 0.7, at=sx); C.son('puissance/teleportation/magie_scintille_07', 0.6, at=sx)
-        C.sujets(E, X, SA)                                           # le cadre s'ouvre vers le signal
+        trio(0)                                                      # le cadre s'ouvre vers le signal
         yield 28
         plan(X)
         yield from F.L(5, cadre=None)
@@ -104,11 +111,11 @@ def build(duree=175.0, debut=0.0):
         C.son('charge', 0.8, at=SA)
         yield from F.L(9, cadre=None, pos='cri')
         # #10 : il tire — un immense rayon multicolore frappe Chronox de côté
-        large(E, X, SA)
+        trio()
         tx, ty = X.x + 9.0, X.y + 20.0
         K.lache_fx(D, sph, fondu=3)
-        bs = [D.fx('r_faisceau', 99999, 'over', x0=gx, y0=gy + o, x1=tx, y1=ty + o, largeur=4.5, couleur=c, pousse=4, sol=C.sol)
-              for o, c in ((5.0, 'rose'), (0.0, 'jaune'), (-5.0, 'cyan'))]
+        bs = [D.fx('r_faisceau', 99999, 'over', x0=gx, y0=gy + o, x1=tx, y1=ty + o, largeur=3.4, couleur=c, pousse=4, sol=C.sol)
+              for o, c in ((9.0, 'rose'), (3.0, 'jaune'), (-3.0, 'vert'), (-9.0, 'cyan'))]
         K.garde_fx(bs)
         C.son('tir', 1.0, at=SA); C.son('explosion2', 0.8, at=X)
         tir = dict(on=True)
@@ -129,9 +136,11 @@ def build(duree=175.0, debut=0.0):
         C.son('puissance/verre/glace_craque_01', 0.9, at=X)
         du.vers(0.38, 50)
         yield 54
+        large(E, X)
         du.jb = 1.6; du.vers(0.47, 70)                                # #12 : les deux rayons le frappent ensemble
         yield 76
         # #13 : son aura se redéploie, ses fissures se referment
+        plan(X, 0.45)
         K.lache_fx(D, ax, fondu=10)
         ax = K.aura(D, X, 'violet', sombre=True, h=X.sh.stand_h * 2.4, intensite=[(0, 0.9), (30, 1.5), (99999, 1.3)], eclairs=2)
         D.fx('r_onde', 20, 'under', x=X.x, y=X.y + 20, r=150, force=0.9, couleur='violet')
@@ -152,7 +161,7 @@ def build(duree=175.0, debut=0.0):
         decor2.pose(D, 'ciel', lumiere='crepuscule', etat='trouee')
         for a in cinq: a.visible = True
         C.camera(False)
-        kit.plan_large(D, CX, z=3.6, pieds=0.5); D.cam.cy = CY + 30
+        kit.plan_large(D, CX, z=3.6, pieds=0.5, hc=CY + 30); D.cam.cy = CY + 30
         kit.sfx(D, 'puissance/vent/vent_continu_02', 0.35, dur=sum(F.duree(i) for i in range(17, 22)) / 30.0 + 1.2, fi=0.2, fo=0.8)
         tk = [D.fx('r_aura', 99999, 'under', attach=a, h=a.sh.stand_h * 1.5, l=a.sh.stand_h * 0.5, couleur='cyan', intensite=0.5,
                    etincelles=2) for a in (ER, AS, LU, HN)] + K.aura(D, IN, 'cyan', intensite=0.9)
@@ -203,7 +212,7 @@ def build(duree=175.0, debut=0.0):
         F.info('Option', F.texte(31), style='ok', pos='hd', dur=46)
         yield 24
         # #36 : le dispositif se fissure, toute l'énergie passe dans ses bras
-        large(E, X, SA)
+        trio()
         C.son('puissance/verre/glace_craque_02', 0.9, at=E); C.son('puissance/electricite/decharge_tesla_01', 0.8, at=E)
         D.fx('r_eclair', 40, 'over', attach=E, off=(6, 18), r=22, n=6, couleur='or')
         D.fx('r_etincelles', 30, 'over', x=E.x + 4, y=E.y + 16, n=20, vitesse=3.0, couleur='or', g=0.0, sol=None)
@@ -310,8 +319,8 @@ def build(duree=175.0, debut=0.0):
                                      (MS, 0, 1, 'victoire_poing_en_l_air'), (CH, 46, -1, 'victoire|joie_face'),
                                      (LU, 92, -1, 'rire_tete_renversee'), (AS, 138, -1, 'bras_croises')]),                          # 53
             ('cour', 'rouge', N_, 0, [(ME, -60, 1, 'garde|pret_poings'), (MX, 60, -1, 'menace_griffes')]),                          # 54
-            ('cour', 'crepuscule', N_, 0, [(ER, -230, 1, 'neutre_garde_profil'), (IN, -180, 1, 'pret_au_combat|neutre'), (LU, -130, 1, 'en_garde'),
-                                           (AS, -80, 1, 'garde_prete'), (ME, -30, 1, 'pret_poings'), (MX, 120, -1, 'bras_croises')]),  # 55
+            ('cour', 'crepuscule', N_, 0, [(ER, -200, 1, 'neutre_garde_profil'), (IN, -160, 1, 'pret_au_combat|neutre'), (LU, -120, 1, 'en_garde'),
+                                           (AS, -80, 1, 'garde_prete'), (ME, -40, 1, 'pret_poings'), (MX, 80, -1, 'bras_croises')]),  # 55
         ):
             yield from vig(*v)
         for a in mem: a.visible = False
@@ -330,7 +339,7 @@ def build(duree=175.0, debut=0.0):
         D.cam.shake(4, 80)
         yield from F.L(58, cadre=None, pos='cri')
         # #59–60 : toute l'énergie du dispositif dans le Kamehameha
-        large(E, X, SA)
+        trio()
         du.puissance(1.6); du.trem = 0.9
         K.lache_fx(D, ae, fondu=4)
         ae = K.aura(D, E, 'or', h=E.sh.stand_h * 3.0, intensite=1.5, eclairs=3) + K.aura(D, E, 'bleu', h=E.sh.stand_h * 2.0, intensite=0.8)
@@ -345,14 +354,15 @@ def build(duree=175.0, debut=0.0):
         plan(E, 0.85, secoue=3)
         yield from F.L(63, cadre=None, pos='cri')
         # #64 : Sasaki vide son canon, des pièces s'en détachent
-        large(E, X, SA)
-        for q in bs: D.fx_set(q, largeur=7.5)
+        trio()
+        for q in bs: D.fx_set(q, largeur=5.5)
         D.fx('r_debris', 60, 'over', x=gx + 6, y=gy, n=9, force=3.0, dir=30, ouverture=140, g=0.0, sol=C.sol, matiere='metal', taille=3)
         D.fx('r_explosion', 24, 'over', x=gx, y=gy, r=16, force=0.6, couleur='blanc', debris=0, sol=C.sol)
         C.son('puissance/metal/metal_tordu_03', 0.9, at=SA); C.son('explosion1', 0.8, at=SA)
         du.vers(0.68, 40)
         yield 34
         # #65 : Chronox perd le contrôle, son rayon noir se fissure
+        large(E, X)
         px, py = du.choc()
         D.fx('r_eclair', 46, 'over', x=X.x - 24, y=py, x2=px + 30, y2=py, couleur='blanc', branches=3)
         C.son('puissance/verre/glace_craque_01', 0.9, at=X)
@@ -361,7 +371,7 @@ def build(duree=175.0, debut=0.0):
         plan(X, 0.8, secoue=4)
         yield from F.L(66, cadre=None, pos='cri')
         # #67 : il veut encore monter en puissance — l'attaque combinée traverse son aura
-        large(E, X, SA)
+        large(E, X)
         K.lache_fx(D, ax, fondu=3)
         ax = K.aura(D, X, 'violet', sombre=True, h=X.sh.stand_h * 3.0, intensite=[(0, 1.2), (14, 1.8), (30, 0.5), (99999, 0.35)], eclairs=3)
         C.son('aura', 1.0, at=X)
@@ -375,7 +385,7 @@ def build(duree=175.0, debut=0.0):
         yield from F.L(70, cadre=None, pos='cri')
         # ================= #71–76 : le rayon noir cède — Chronox se désintègre =================
         D.mark('final')
-        large(E, X, SA)
+        trio(4, 60)
         du.vers(0.985, 12); du.trem = 1.2
         yield 12
         du.stop(fondu=0)
@@ -403,10 +413,11 @@ def build(duree=175.0, debut=0.0):
                 yield 1
         D.go(desintegre(), 'fx')
         yield 30
-        plan(X, 0.75, secoue=5, n=60)
+        C.camera(False)                                               # plan moyen : il se défait dans le rayon
+        kit.plan_large(D, X.x - 24, z=6.4, pieds=0.5, hc=Y + 26); D.cam.cy = Y + 26; D.cam.shake(4, 60)
         yield from F.L(73, cadre=None, pos='cri')
         # #74–75 : la lumière monte
-        large(E, X, SA)
+        trio(3, 140)
         n75 = F.duree(75)
         lum = D.fx('flash', n75 + 70, 'screen', color=(255, 252, 240), alpha=0.55, curve='in'); K.garde_fx(lum)
         yield 20
@@ -415,7 +426,7 @@ def build(duree=175.0, debut=0.0):
         # #76 : le Kamehameha l'emporte loin de tous les serveurs ; immense explosion silencieuse
         tir['on'] = False; K.lache_fx(D, bs, surch, gl, fondu=6)
         C.camera(False)
-        kit.plan_large(D, XS + 110, z=3.2, pieds=0.5); D.cam.cy = Y + 45
+        kit.plan_large(D, XS + 110, z=3.2, pieds=0.5, hc=Y + 45); D.cam.cy = Y + 45
         X.trail_n = 5
         D.go(D.move(X, x=X.x + 560, dur=24, e='in'), 'fx')
         yield 26
@@ -431,7 +442,7 @@ def build(duree=175.0, debut=0.0):
         C.fin()
         E.jit = 0.0; E.pose(K.nom(E, 'epuise', 'vol_immobile'), air=True); SA.pose(K.nom(SA, 'vol_fatigue', 'vol_neutre'), 0, air=True)
         K.aura(D, E, 'or', intensite=0.3)
-        kit.plan_large(D, XS + 60, z=3.4, pieds=0.5); D.cam.cy = Y + 45
+        kit.plan_large(D, XS + 62, z=3.25, pieds=0.5, hc=Y + 48); D.cam.cy = Y + 48
         yield 125                                                     # plusieurs secondes de silence total
         for k, i in enumerate((81, 82, 83, 84)):
             F.info('', F.texte(i), style='ok' if i == 84 else 'info', pos='centre', dur=(4 - k) * 54 + 80, slot=k - 1.5)
