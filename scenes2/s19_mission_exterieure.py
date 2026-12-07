@@ -239,6 +239,9 @@ def build(duree=90.0, quiet=False):
         yield 8
         D.flash(12, alpha=1.0); D.cam.shake(22.0, 40)
         C.son('puissance/explosions/explosion_enorme_01', 1.0); C.son('explosion3', 0.9)
+        yield 2
+        decor2.pose(D, 'espace', lumiere='espace', etat='normal')           # sous l'éclair blanc : le relais n'existe plus
+        for k in range(4): C.effet('debris', -60.0 + 40.0 * k, 90.0 + 60.0 * k, 1.4, d=620.0, delay=3 * k)
         for k, (x, y, r, dl) in enumerate(((0, 170, 150, 0), (-70, 90, 90, 5), (60, 260, 110, 9), (10, 40, 120, 14), (-30, 330, 90, 19))):
             D.fx('r_explosion', 50, 'over', x=float(x), y=float(y), r=float(r), force=1.0, couleur='violet' if k % 2 else 'or', d=620.0,
                  delay=dl)

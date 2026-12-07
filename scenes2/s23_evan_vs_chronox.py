@@ -8,6 +8,7 @@ Lieux : cour -> toit -> ciel -> espace (îles-serveurs) -> cour. Ralentis : #10,
   python3 -I scenes2/s23_evan_vs_chronox.py [build | png images…]      -> out/film2/s23.mp4
 """
 import os, sys, json, subprocess
+import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from engine import kit, film2, combat2, decor2
@@ -18,6 +19,61 @@ BEATS = json.load(open(os.path.join(ROOT, MUS.replace('.mp3', '.beats.json'))))[
 DEMI = sorted(BEATS + [(a + b) / 2 for a, b in zip(BEATS, BEATS[1:])])
 ETAT = 'cratere' if 'cratere' in decor2.info('cour')['etats'] else 'ruine'
 COUL = combat2.COUL
+
+
+class _BusCourt:
+    """bus audio presque vide (un coup, une petite voix) dont on ne garde que le segment non nul. kit.mix_audio garde un bus
+    PLEINE LONGUEUR par groupe de coups et par voix (83 Mo chacun pour 217 s de scène : plus de 14 Go, processus tué par le
+    noyau). Cette classe se comporte comme ce tableau pour les seules opérations que le mixage lui applique (même résultat)."""
+
+    def __array_ufunc__(self, ufunc, method, *inputs, **kw):
+        autre = inputs[0] if inputs[1] is self else inputs[1]
+        if ufunc is np.add and isinstance(autre, np.ndarray):   # bus_dense + ce bus, ou V += ce bus : ajouté sur place
+            autre[self.s0:self.s0 + len(self.seg)] += self.seg
+            return autre
+        if ufunc is np.multiply: return self.__mul__(autre)
+        return NotImplemented
+
+    def __init__(self, n, s0, seg): self.n, self.s0, self.seg = n, s0, seg
+
+    def dense(self):
+        d = np.zeros((self.n, 2), np.float32); d[self.s0:self.s0 + len(self.seg)] = self.seg
+        return d
+
+    def __array__(self, dtype=None, copy=None): return self.dense()
+
+    def __mul__(self, k):
+        if isinstance(k, np.ndarray): return self.dense() * k
+        return _BusCourt(self.n, self.s0, self.seg * np.float32(k))
+    __rmul__ = __mul__
+
+    def __radd__(self, o):
+        if isinstance(o, np.ndarray):
+            o[self.s0:self.s0 + len(self.seg)] += self.seg
+            return o
+        return self.dense()                                     # 0 + bus : début de sum()
+    __add__ = __radd__
+
+    def __getitem__(self, sl):
+        a, b, _ = sl.indices(self.n)
+        out = np.zeros((max(0, b - a), 2), np.float32)
+        i0, i1 = max(a, self.s0), min(b, self.s0 + len(self.seg))
+        if i1 > i0: out[i0 - a:i1 - a] = self.seg[i0 - self.s0:i1 - self.s0]
+        return out
+
+
+def _bus_leger(events, n, hp=None, _orig=kit._bus):
+    if len(events) > 8: return _orig(events, n, hp)
+    rs = [r for r in (kit._render_event(e, n, hp) for e in events) if r is not None]
+    if not rs: return _BusCourt(n, 0, np.zeros((0, 2), np.float32))
+    a = min(r[0] for r in rs); b = max(r[0] + len(r[1]) for r in rs)
+    if b - a > n // 4: return _orig(events, n, hp)
+    seg = np.zeros((b - a, 2), np.float32)
+    for s0, x in rs: seg[s0 - a:s0 - a + len(x)] += x
+    return _BusCourt(n, a, seg)
+
+
+kit._bus = _bus_leger            # contournement local (ce fichier seulement) : voir _BusCourt
 
 
 def demi(t):
