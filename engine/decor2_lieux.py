@@ -898,6 +898,161 @@ def ecole_int(lum, etat):
     return sc.fini()
 
 
+# ================================================================== LA SALLE DE RÉUNION DE L'ÉCOLE FPE
+_RE_BAIES = [(-1180.0, -300.0), (300.0, 1180.0)]
+
+
+def _chaise(T, x, y=0.0, dos=True, c='#2c3038', s=1.0):
+    """chaise de bureau vue de face (ou de dos) : piétement étoile, vérin, assise, dossier rembourré"""
+    T.rect(x - 15 * s, y, x + 15 * s, y + 2.4 * s, '#1a1c20'); T.ell(x - 14 * s, y + 1.2 * s, 2 * s, 1.4 * s, '#101114'); T.ell(x + 14 * s, y + 1.2 * s, 2 * s, 1.4 * s, '#101114')
+    T.rect(x - 1.4 * s, y + 2, x + 1.4 * s, y + 15 * s, '#3c4048'); T.rect(x - 1.4 * s, y + 2, x - 0.6 * s, y + 15 * s, '#9aa0a8', 0.5)
+    T.rect(x - 13 * s, y + 15 * s, x + 13 * s, y + 19 * s, c); T.rect(x - 13 * s, y + 18.2 * s, x + 13 * s, y + 19 * s, '#ffffff', 0.12)
+    if dos:
+        T.rect(x - 2 * s, y + 19 * s, x + 2 * s, y + 24 * s, '#1a1c20')
+        T.poly([(x - 12 * s, y + 23 * s), (x + 12 * s, y + 23 * s), (x + 13 * s, y + 44 * s), (x + 10 * s, y + 47 * s), (x - 10 * s, y + 47 * s), (x - 13 * s, y + 44 * s)], c)
+        T.degrade(x - 13 * s, y + 23 * s, x + 13 * s, y + 47 * s, 0.82, 1.08); T.rect(x - 10 * s, y + 45.6 * s, x + 10 * s, y + 47 * s, '#ffffff', 0.10)
+
+
+@lieu('reunion', ['int_jour', 'int_soir', 'int_alarme'], ('normal',),
+      info=dict(x=(-700.0, 700.0), reperes=dict(table=(-200.0, 200.0), table_d=(150.0, 270.0), ecran=0.0, poste_chann=-540.0, coin_itsu=540.0,
+                                                 baies=_RE_BAIES, chaises=[-150.0, -50.0, 150.0], chaise_vide=60.0),
+                murs=[(-1e5, 1e5, 400.0, 250.0)], sol='dur', plafond=250.0),
+      look=dict(reflet=0.20))
+def reunion(lum, etat):
+    """salle de réunion de l'école FPE : grande table et chaises (une repoussée, vide), écran géant mural (x = 0, lueur qui
+    respire), poste informatique de Chann (x = -540), coin d'Itsu et sa borne au voyant (x = 540), baies vitrées sur la cour,
+    sol poli, dalles lumineuses au plafond. Mur du fond d = 400, plafond 250."""
+    sc = Sc('reunion', lum, etat); lm = sc.lum; sc.ciel_ = None
+    Hc, dw = 250.0, 400.0
+    alarme = lum == 'int_alarme'
+    acc = '#ff4a3a' if alarme else '#35d6f0'
+    pan = {'int_soir': '#ffe2b8', 'int_alarme': '#ffb0a0'}.get(lum, '#f4f8ff')
+    # ---- dehors (derrière les baies) : ciel, bâtiments de l'école, arbres de la cour. Carte opaque BORNÉE en hauteur (y -10..358 à
+    #      d = 890) : vue par les baies (y 36..216 à d = 400) pour toute caméra hc 30..80, sans déborder sur le plafond ni le sol
+    O = Toile(-2600, 2600, -10, 358, 0.35)
+    zen, mid, hor = col(lm['zen']), col(lm['mid']), col(lm['hor'])
+    v = np.linspace(1, 0, O.h, dtype=F32)[:, None, None]                         # 1 en haut, 0 en bas
+    O.im[..., :3] = np.where(v > 0.45, mid + (zen - mid) * ((v - 0.45) / 0.55), hor + (mid - hor) * (v / 0.45)); O.im[..., 3] = 1
+    if not alarme: O.lueur(-900, 120, 900, 200, lm['sol']['c'], 0.35 if lum == 'int_jour' else 0.7, libre=True)
+    r = rng(23); x = -2600.0
+    while x < 2600:                                                                  # silhouettes d'immeubles / ailes de l'école
+        w, h = 160 + 260 * r.random(), 90 + 170 * r.random() ** 1.4
+        O.rect(x, -10, x + w, h, col('#b8b4ac') * sc.mur(0.55) * 0.95 if not alarme else '#2a1418')
+        for yy in range(30, int(h) - 30, 40):
+            for xx in range(int(x) + 18, int(x + w) - 26, 40):
+                on = r.random() < lm['allume']
+                O.rect(xx, yy, xx + 20, yy + 22, lm.get('fen_on', '#ffd08a') if on else lm['vitre_h'], 0.8 if on else 0.55)
+        x += w + 30 * r.random()
+    O.rect(-2600, -10, 2600, 22, '#4a6a34' if lum == 'int_jour' else '#3a4030' if lum == 'int_soir' else '#1c1012')      # pelouse de la cour
+    O.brume(lm['brume'] if not alarme else '#3a0c12', 0.18)
+    sc.carte(O, d=890, brume=False, flou=0.8)
+    _arbres(sc, [-1350, -980, -640, 620, 960, 1320], 860, h=230, vent=1.2, seed=4, dj=0.0)
+    # ---- mur du fond : crépi clair, soubassement bois, baies vitrées, panneau d'acoustique derrière l'écran
+    crepi = M.matiere('crepi', 1024, teinte='#e6e1d6', sale=0.25, grain=0.3)
+    bois = M.matiere('bois', 512, teinte='#8a6440', lames=3)
+    T = Toile(-1500, 1500, 0, Hc, 1.4)
+    T.mat(-1500, 0, 1500, Hc, crepi, ech=1.4)
+    T.mat(-1500, 0, 1500, 28, bois, ech=1.6); T.rect(-1500, 27, 1500, 29.5, '#5a3e26'); T.rect(-1500, 0, 1500, 4, '#3a2a1e')
+    T.mat(-250, 40, 250, 236, M.matiere('bois', 512, teinte='#6e5236', lames=10), ech=1.6)                     # panneau bois derrière l'écran
+    for q in range(-250, 251, 25): T.rect(q - 0.6, 40, q + 0.6, 236, '#000000', 0.25)
+    T.ombre(-250, 34, 250, 42, 0.35, 3.0)
+    wins = []
+    for (a, b) in _RE_BAIES:                                                         # baies : cadre alu, meneaux, vitres (trous)
+        n = int(round((b - a) / 110)); wp = (b - a) / n
+        T.rect(a - 6, 30, b + 6, 222, '#c8ccd0')
+        for i in range(n):
+            x0, x1 = a + i * wp + 3, a + (i + 1) * wp - 3
+            T.trou(x0, 36, x1, 216); wins.append((x0, 36.0, x1, 216.0, False))
+        T.rect(a - 6, 92, b + 6, 95, '#c8ccd0')                                      # traverse (garde-corps)
+    _eclaire(sc, T, 0.92, 0.86, 1.04, 0.06)
+    for (x0, y0, x1, y1, _) in wins:                                                 # vitre : léger voile + reflets obliques
+        T.rect(x0, y0, x1, y1, lm['vitre_b'], 0.10)
+        T.poly([(x0 + 10, y0), (x0 + 30, y0), (x0 + 70, y1), (x0 + 50, y1)], '#ffffff', 0.07)
+    T.ombre(-1500, 222, 1500, 252, 0.25, 6.0)
+    sc.carte(T, d=dw); sc.info['murs'] = [(-1e5, 1e5, dw, Hc)]
+    sc.fen(wins, dw)
+    # ---- écran géant mural (allumé) : diaporama de l'école
+    E = Toile(-170, 170, 70, 222, 2.0)
+    E.rect(-166, 74, 166, 220, '#0c0d10'); E.rect(-160, 80, 160, 214, '#121820')
+    if alarme:
+        E.rect(-160, 80, 160, 214, '#3a0a0e'); E.rect(-160, 196, 160, 214, '#c0201c')
+        _txt(E, 'ALERTE RAID', 0, 199, 11, '#ffffff'); _txt(E, 'SERVEUR ATTAQUÉ', 0, 150, 16, '#ff6a5a')
+        _ecran(E, -140, 92, 140, 136, '#ff4a3a', 31, 'courbes')
+    else:
+        E.rect(-160, 80, 160, 214, '#16243a'); E.degrade(-160, 80, 160, 214, 0.8, 1.25)
+        E.rect(-160, 196, 160, 214, '#5865f2'); _txt(E, 'ÉCOLE FPE — RÉUNION', 0, 199.5, 10, '#ffffff')
+        _ecran(E, -146, 92, -10, 184, '#57f287', 32, 'barres'); _ecran(E, 6, 92, 146, 184, '#35d6f0', 33, 'courbes')
+    E.rect(-160, 210, 160, 214, '#ffffff', 0.10)
+    sc.carte(E, d=dw - 3)
+    _halo(sc, 0, 147, dw - 4, 110, acc if alarme else '#8fb4ff', 0.30, puls=(0.88, 0.12, 0.05, 0.0), rx=230)
+    sc.flaque(0, dw - 40, 260, acc if alarme else '#8fb4ff', 0.22, puls=(0.88, 0.12, 0.05, 0.0))
+    # ---- poste de Chann (côté gauche) : bureau, trois écrans, tour, chaise
+    P = Toile(-640, -440, 0, 80, 2.0)
+    P.rect(-620, 27, -460, 30, '#d8d4cc'); P.rect(-620, 25, -460, 27, '#8a8478')
+    P.rect(-616, 0, -612, 25, '#5a5650'); P.rect(-468, 0, -464, 25, '#5a5650'); P.rect(-604, 0, -580, 22, '#22252b'); P.rect(-600, 18, -584, 19, acc, 0.9)
+    for xm in (-575, -540, -505): P.rect(xm - 2, 30, xm + 2, 36, '#2a2c30'); P.rect(xm - 8, 30, xm + 8, 31.5, '#2a2c30')
+    P.rect(-555, 30.5, -525, 32, '#3a3c42')
+    _eclaire(sc, P, 0.85, 0.8, 1.0, 0)
+    for i, xm in enumerate((-575, -540, -505)): _ecran(P, xm - 16, 37, xm + 16, 57, ['#35d6f0', '#57f287', '#8fa0ff'][i] if not alarme else '#ff4a3a', 40 + i, ['texte', 'courbes', 'barres'][i])
+    _txt(P, 'CHANN', -540, 6, 5, '#ffffff', 0.55)
+    sc.carte(P, d=300)
+    _halo(sc, -540, 47, 299, 34, '#8fc8ff' if not alarme else acc, 0.45, puls=(0.9, 0.1, 0.4, 1.0), rx=70)
+    sc.flaque(-540, 280, 120, '#8fc8ff' if not alarme else acc, 0.20)
+    Cc = Toile(-560, -520, 0, 50, 2.0); _chaise(Cc, -540, 0, True, '#24282e', 0.95); Cc.im[..., :3] *= sc.mur(0.85); sc.carte(Cc, d=262)
+    # ---- coin d'Itsu (côté droit) : tapis, borne avec voyant, plante, pouf
+    I = Toile(450, 640, 0, 100, 2.0)
+    I.rect(520, 0, 560, 6, '#2a2e36'); I.rect(526, 6, 554, 62, '#d8dce2'); I.rect(526, 6, 530, 62, '#ffffff', 0.35); I.rect(550, 6, 554, 62, '#000000', 0.18)
+    I.rect(522, 62, 558, 68, '#2a2e36'); I.rect(530, 40, 550, 56, '#14161a')
+    I.rect(600, 0, 620, 18, '#b0805a'); I.rect(600, 15, 620, 18, '#8a5a3a')                                   # pot + plante
+    for q in range(9):
+        a_ = -1.25 + q * 0.31; I.poly([(610, 17), (610 + 30 * math.sin(a_) - 3, 17 + 34 * math.cos(a_) ** 0.6), (610 + 30 * math.sin(a_) + 3, 17 + 34 * math.cos(a_) ** 0.6)], ['#2f5a2a', '#46793a', '#3a6a30'][q % 3])
+    I.ell(478, 8, 18, 9, '#6a5a8a'); I.ell(478, 12, 16, 4, '#ffffff', 0.10)                                   # pouf
+    _eclaire(sc, I, 0.88, 0.82, 1.02, 0)
+    _ecran(I, 531, 41, 549, 55, acc if alarme else '#b58cff', 50, 'texte')
+    _txt(I, 'ITSU', 540, 20, 5, '#4a4e58', 0.8)
+    sc.carte(I, d=300)
+    _halo(sc, 540, 74, 299, 9, acc if alarme else '#b58cff', 1.0, puls=(0.6, 0.4, 0.12, 0.0), choc_flick=True)    # voyant de la borne
+    _halo(sc, 540, 48, 298.6, 30, acc if alarme else '#b58cff', 0.35, puls=(0.7, 0.3, 0.12, 0.0))
+    sc.flaque(540, 280, 90, acc if alarme else '#b58cff', 0.18, puls=(0.7, 0.3, 0.12, 0.0))
+    # ---- chaises du fond (derrière la table), table, chaises de devant (une repoussée, vide)
+    C1 = Toile(-240, 240, 0, 50, 2.0)
+    for xc in (-150, -50, 50, 150): _chaise(C1, xc, 0, True, '#3a4250')
+    C1.im[..., :3] *= sc.mur(0.85); sc.carte(C1, d=285)
+    Tb = Toile(-215, 215, 0, 34, 2.0)                                                 # table : plateau vu par-dessus, chant, pieds
+    Tb.rect(-205, 0, -195, 22, '#3a3c42'); Tb.rect(195, 0, 205, 22, '#3a3c42'); Tb.rect(-90, 0, -80, 22, '#3a3c42'); Tb.rect(80, 0, 90, 22, '#3a3c42')
+    Tb.rect(-210, 22, 210, 26.5, '#5a3c26'); Tb.rect(-210, 26.5, 210, 33, '#9a7450'); Tb.degrade(-210, 26.5, 210, 33, 0.92, 1.12)
+    Tb.rect(-210, 26.3, 210, 27, '#ffffff', 0.22)
+    for xs, c_ in ((-120, '#e8e6e0'), (-30, '#3a3c42'), (70, '#e8e6e0'), (140, '#c8a060')): Tb.rect(xs, 29, xs + 16, 30.4, c_, 0.9)   # papiers, portable
+    _eclaire(sc, Tb, 0.9, 0.85, 1.02, 0.05)
+    sc.carte(Tb, d=150)
+    C2 = Toile(-200, 200, 0, 50, 2.0)
+    for xc in (-150, -50, 150): _chaise(C2, xc, 0, True, '#2c323c')
+    C2.im[..., :3] *= sc.mur(0.8); sc.carte(C2, d=128)
+    C3 = Toile(40, 80, 0, 50, 2.0); _chaise(C3, 60, 0, True, '#2c323c'); C3.im[..., :3] *= sc.mur(0.8); sc.carte(C3, d=95)     # la chaise vide, repoussée
+    # ---- plafond : dalles lumineuses encastrées
+    Nt = Toile(-40, 40, -10, 10, 2.0); Nt.rect(-34, -6, 34, 6, pan); Nt.lueur(0, 0, 40, 10, pan, 0.6, libre=True); Nt.im[..., 3] = 1
+    for dd in (120.0, 290.0):
+        for k in range(-3, 4):
+            x = k * 280.0; fk = (0.6 if (alarme and k % 2) else 0.0)
+            sc.carte(Nt, x - 40, Hc - 10, dd, add=True, brume=False, puls=(1.0, 0.03, 1.1, k), flick=fk, choc_flick=True, net=True)
+            sc.flaques.append(dict(x=x, d=dd, r=170.0, c=tuple(float(v) for v in col(pan)), g=0.18 if alarme else 0.24, flick=fk))
+    if alarme:                                                                        # gyrophares d'alarme au-dessus des baies
+        for xa in (-740.0, 740.0):
+            _halo(sc, xa, 238, dw - 2, 14, '#ff3a2a', 1.0, puls=(0.5, 0.5, 0.35, 0.0), choc_flick=True)
+            _halo(sc, xa, 200, dw - 3, 90, '#ff3a2a', 0.35, puls=(0.5, 0.5, 0.35, 0.0), rx=200)
+    sc.sol(M.matiere('dalles', 512, teinte='#f0eee8', nx=4, ny=4, joint=1, var=0.04), tk=2.0, plafond=True, h=Hc)
+    S_ = Toile(-1800, 1800, -290, 420, 0.8); _sol_bruit(S_, 6, 0.10)
+    S_.rect(-1800, 385, 1800, 420, '#000000', 0.40, blur=6.0)                         # occlusion au pied du mur
+    S_.rect(-330, 105, 330, 330, '#3a4658', 0.55, blur=1.5); S_.rect(-322, 112, 322, 323, '#4a586c', 0.35)       # tapis sous la table
+    S_.ell(0, 205, 230, 60, '#000000', 0.30, blur=12.0)                               # ombre de la table
+    S_.ell(-540, 300, 100, 26, '#000000', 0.28, blur=8.0); S_.ell(540, 300, 70, 22, '#000000', 0.25, blur=8.0)
+    sc.sol(M.matiere('dalles', 1024, teinte='#c8c4bc', teinte2='#b4b0a8', nx=6, ny=6, joint=1, var=0.05, decale=False, poli=1.0), tk=2.6, trace=S_,
+           reflet=0.22, reflet_d=dw)
+    sc.particules('poussiere', 22, 1000, (4, 220), (-80, 380), '#ffffff', 0.9, (0.08, 0.02), 0.25)
+    sc.info.update(x=(-700.0, 700.0), poussiere='#c8c4b8', sol='dur')
+    return sc.fini()
+
+
 # ================================================================== LA MÉMOIRE (fond noir des souvenirs)
 @lieu('memoire', ['noir', 'espace'], ('normal', 'vide'),
       info=dict(x=(-1e6, 1e6), reperes={}, murs=[], sol='miroir noir', infini=True), look=dict(reflet=0.34))

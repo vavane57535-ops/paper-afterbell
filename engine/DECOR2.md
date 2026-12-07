@@ -45,7 +45,7 @@ que le moteur, distance 300) ; un étage ≈ 95. Les persos peuvent être envoy�
 | `ecole_int` | int_neon, int_alarme, int_soir, int_cyan, int_nuit | couloir (boucle 1200) ; salle (anti-raid) | ±2600 ; salle ±1700 | couloir : mur d = 165, plafond 150, portes x = 680 + k·1200 ; salle : mur d = 420, plafond 260, caisson du noyau x = 0 (d = 300), relais x = 380 |
 | `usine` | int_nuit, int_alarme, int_cyan, int_neon | capsules ; couloir (boucle 1120) ; relais (noyau en x = 0) | ±2600 | capsules : mur d = 520, plafond 330, « prototype 01 » x = −150, « modèle 02 » x = −50, piliers flous devant ; couloir : mur d = 150, plafond 172, portes blindées tous les 560 |
 | `memoire` | noir, espace | normal ; vide (sans cadres) | infinie | miroir noir au sol, cadres de souvenirs flous au loin, petites lumières |
-| `reunion` | int_jour, int_soir, int_alarme | normal | ±700 | (version simple) table x −200..200, écran mural x = 0, baies vitrées sur la cour |
+| `reunion` | int_jour, int_soir, int_alarme | normal | ±700 | mur du fond d = 400 (plafond 250) ; table x −200..200 (d 150..270), chaises devant x −150, −50, 150 (d = 128) + chaise vide repoussée x = 60 (d = 95), 4 au fond (d = 285) ; écran géant mural x = 0 (y 80..214) ; poste de Chann x = −540, coin d'Itsu (borne + voyant) x = 540 (d = 300) ; baies vitrées x ±300..±1180 sur la cour |
 `livre`, `chambre`, `poppy`, `sommet` : pas encore faits (voir § 6).
 
 ## 4. L'image (look2) et le coût
