@@ -1,3 +1,3 @@
 Super Ink = recoloration au pixel de assets/sprites/ink/sheet_rgba.png par tools/film2_formes.py ; boxes.json et ids identiques à la source.
 Les contact_*.png sont ceux de la source (non recolorés).
-Palette : blanc / or pâle : (214,170,84) / (236,200,110) / (255,238,168) / (255,250,222) ; marques cyan, gants lavande et contour conservés
+Palette : blanc / or pâle : (214,170,84) / (236,200,110) / (255,238,168) / (255,250,222) ; corps et gants lavande -> crème (236,214,160)/(255,248,222) ; marques cyan et contour conservés

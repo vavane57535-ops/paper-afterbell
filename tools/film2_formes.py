@@ -91,6 +91,11 @@ def regle_superink(c):
     h, s, v = hsv(c)
     if c == (224, 224, 224):
         return (255, 253, 232)
+    # corps lavande (torse, bras, jambes ; les gants partagent ces tons) -> blanc crème, sinon corps gris sous tête dorée
+    if c == (192, 192, 224):
+        return (255, 248, 222)
+    if c == (160, 160, 192):
+        return (236, 214, 160)
     # fourrure gris-bleu (176,193,205) (126,139,153) ; le lavande des gants (teinte 240) et le contour (96,96,128) restent
     if 195 <= h <= 218 and 0.05 <= s <= 0.3 and 110 <= v <= 235:
         return ramp([(110, (214, 170, 84)), (140, (236, 200, 110)), (190, (255, 238, 168)), (235, (255, 250, 222))], v)
@@ -109,8 +114,8 @@ def regle_superhanane(c):
     r, g, b = c
     h, s, v = hsv(c)
     if 70 <= h <= 145 and s >= 0.55 and v >= 60:
-        return ramp([(50, (64, 140, 0)), (80, (112, 186, 0)), (115, (176, 226, 10)), (150, (218, 248, 40)),
-                     (190, (244, 255, 120)), (230, (255, 255, 214))], lum(c))
+        return ramp([(40, (90, 175, 0)), (63, (150, 216, 0)), (106, (212, 250, 28)), (160, (246, 255, 110)),
+                     (176, (255, 255, 190)), (230, (255, 255, 224))], lum(c))
     return None
 
 
@@ -159,16 +164,16 @@ FORMES = {
                       palette='or : ombre profonde (214,128,22) / ombre (242,174,34) / base (255,214,58) / clair (255,238,132) / reflet (255,251,214) ; auras violettes -> dorées',
                       echantillon=['r1_0', 'r2_14', 'r2_17', 'r3_15', 'r4_6', 'r5_13', 'r8_16', 'r9_19', 'r6_7', 'r2_12']),
     'superashura': dict(source='darkashura', perso='Super Ashura', base='Ashura', regle=regle_superashura,
-                        palette='or pâle / jaune citron : (194,132,30) / (226,172,46) / (250,222,94) / (255,242,156) / (255,252,220) ; rayures rouges conservées',
+                        palette='or pâle / jaune citron : (194,132,30) / (226,172,46) / (250,222,94) / (255,242,156) / (255,252,220) ; rayures rouges conservées et ravivées (129,16,1)/(176,21,12)/(255,53,53)',
                         echantillon=['r1_0', 'r1_8', 'r1_14', 'r2_6', 'r2_15', 'r3_10', 'r3_41', 'r3_62', 'r3_120', 'r40_0']),
     'superink': dict(source='ink', perso='Super Ink', base='Ink', regle=regle_superink,
-                     palette='blanc / or pâle : (214,170,84) / (236,200,110) / (255,238,168) / (255,250,222) ; marques cyan, gants lavande et contour conservés',
+                     palette='blanc / or pâle : (214,170,84) / (236,200,110) / (255,238,168) / (255,250,222) ; corps et gants lavande -> crème (236,214,160)/(255,248,222) ; marques cyan et contour conservés',
                      echantillon=['r0_0', 'r1_6', 'r2_3', 'r3_0', 'r3_10', 'r4_5', 'r4_13', 'r6_8', 'r8_10', 'r9_4']),
     'hypererzo': dict(source='erzo', perso='Hyper Erzo', base='Erzo', regle=regle_hypererzo, chaussures=True,
                       palette='blanc rosé : ombre profonde (212,104,156) / ombre (244,168,204) / base (255,226,238) ; gants blancs et chaussures rouges conservés',
                       echantillon=None),
     'superhanane': dict(source='hanane', perso='Super Hanane', base='Hanane', regle=regle_superhanane,
-                        palette='vert-or électrique : (64,140,0) / (112,186,0) / (176,226,10) / (218,248,40) / (244,255,120) / (255,255,214)',
+                        palette='vert-or électrique : (90,175,0) / (150,216,0) / (212,250,28) / (246,255,110) / (255,255,190)',
                         echantillon=['r0_0', 'r1_2', 'r2_0', 'r3_0', 'r3_6', 'r4_0', 'r4_3', 'r5_6', 'r7_4', 'r8_3']),
 }
 
