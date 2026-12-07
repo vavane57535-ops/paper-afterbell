@@ -12,3 +12,19 @@ Conséquences :
 - AUCUNE image générée par IA, AUCUNE photo téléchargée pour les décors : tout est construit par le code (comme le film 1), avec un rendu plus réaliste (lumière, matière, profondeur).
 - Le décor est VIVANT (vent, nuages, lumières, particules…) : jamais une image fixe.
 - Le décor RÉAGIT aux personnages et aux combats (ondes de choc, poussière, dégâts qui restent, lumière des attaques, ombres).
+
+## Ajout du 7 décembre (musiques de l'utilisateur + organisation) — mot pour mot
+
+« Là, j'ai rajouté plein de musique. […] J'ai mis Fable 5.2. Donc, c'est un peu ton modèle le plus puissant et le plus coûteux. Déjà, je veux que tu fasses attention. Tu fais pas du code pour rien, t'essayes d'économiser un peu, sans pour autant changer la qualité. Donc, avec Fable 5.2, tu vas t'occuper principalement des combats. Parce que c'est le modèle le plus puissant, les combats, c'est les trucs les plus importants en soi, donc tu vas t'occuper vraiment que des combats. Une fois que tu as fini les combats avec 5.2, tu arrêtes. Moi je reviens et je remets en Opus 5.5 Ultra Code. »
+
+« Chronox Transformation, c'est quand il se transforme et qu'on entend même parler dans la musique. Donc ça, fais attention. Tu mets au moment où il parle, tu mets pas de sous-titres, tu animes juste ce qu'il dit. Ensuite, on a Dark Evan et Dark Ashura. Donc ça, c'est quand ils s'énervent et qu'ils vont sur Chronox parce qu'ils apprennent qu'il a tué Alfa. On a Don't Lose Hope, au moment où il fait noir et qu'Evan est sur le point de se faire exploser, et après il y a l'énergie de tous les membres qui arrive au dernier moment, et après il comprend qu'il y a une autre solution encore. Ensuite, on a Evan After Training versus Chronox. Donc là, c'est le combat de Evan et Chronox. Dès que Evan revient, il tue Metallix. Et il se rebat contre Chronox. Et là, il s'en sort beaucoup mieux. One minute Erzo, c'est quand Erzo doit tenir 1 minute […] et c'est la musique là. En réalité, ça dure pas vraiment 1 minute, mais vas-y, tranquille. Après, on a Evan Sacrifice : c'est quand il commence à parler du plan à Ashura et qu'il compte se faire exploser. Donc c'est juste avant qu'il perde tout espoir. Donc c'est avant Don't Lose Hope. N'oublie pas ce que je t'avais dit avant, les prompts d'avant, ne les oublie pas, c'est les plus importants. Sois économique, sans pour autant gâcher la qualité. »
+
+Musiques de l'utilisateur (assets/music/film2/) et leur place :
+| fichier | scène(s) | moment |
+|---|---|---|
+| `one_minute_erzo.mp3` | s18 « Une minute » | Erzo doit tenir une minute |
+| `evan_after_training_vs_chronox.mp3` | s23 (dès la fin de Metallix en s22) | Evan revenu de l'entraînement contre Chronox, il s'en sort beaucoup mieux |
+| `dark_evan_dark_ashura_vs_chronox.mp3` | s24 (révélation sur Alfa) → s25 | Dark Evan et Dark Ashura se déchaînent sur Chronox |
+| `chronox_transformation.mp3` | s26 | transformation de Chronox ; la musique contient SA VOIX : pas de sous-titres pendant qu'il parle dans la musique, on anime seulement Chronox qui parle |
+| `evan_sacrifice.mp3` | s29 → s30 | Evan explique son plan à Ashura, il compte se faire exploser |
+| `dont_lose_hope.mp3` | s31 → s32 | le noir, Evan sur le point d'exploser, l'énergie de tous les membres arrive, il comprend qu'il y a une autre solution |

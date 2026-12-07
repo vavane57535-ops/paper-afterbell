@@ -942,8 +942,8 @@ def _flame(dst, cam, age, seed, x, y, w, h, col, power=1.0, hollow=0.0, speed=1.
         I = I * np.clip((np.abs(u - sway) - 0.22 * hollow) / 0.3, 0, 1)
     I = (I * power).astype(np.float32)
     if sombre:
-        _dark(dst, X0, Y0, s, np.clip(I * 0.6, 0, 0.9))
-        I = np.clip(I - 0.35, 0, None) * np.clip(1.3 - e, 0, 1) * 1.6
+        _dark(dst, X0, Y0, s, np.clip(I * 0.95, 0, 0.93))
+        I = np.clip(I - 0.3, 0, None) * np.clip(1.25 - e, 0, 1) * 1.8
     if blackbody:                                            # vraie flamme : cœur jaune, langues orange, pointes rouges
         I = np.clip(I, 0, 2.2) * (0.42 + 0.2 * np.clip(1 - v * 1.4, 0, 1)) + 0.25 * e ** 3 * np.clip(1 - v * 2.5, 0, 1)
         _put(dst, X0, Y0, s, _feu(I), bloom=0.5)
@@ -1133,7 +1133,7 @@ def r_vent(dst, cam, age, dur, seed, p):
     mask = cv2.blur(mask, (kb, 1) if abs(ux) >= abs(uy) else (1, kb))
     mask = cv2.GaussianBlur(mask, (0, 0), 0.8)
     col = _c3(p.get('couleur', '#ffffff'))
-    rgb = mask.astype(np.float32)[..., None] * (col / 255.0 * p.get('alpha', 0.5) * e * 2.2)
+    rgb = mask.astype(np.float32)[..., None] * (col / 255.0 * p.get('alpha', 0.5) * e * 3.0)
     _put(dst, 0, 0, s, rgb)
 
 

@@ -136,7 +136,7 @@ def _ressort(x, v, cible, w, dt):
 class Rig:
     """caméra-ressort du combat. Tourne à chaque image RÉELLE (même pendant un ralenti) sur les positions affichées."""
 
-    def __init__(self, C, zmin=2.6, zmax=5.6, coupe=True):
+    def __init__(self, C, zmin=2.6, zmax=6.2, coupe=True):
         self.C = C; self.D = C.D
         cam = self.D.cam
         self.zmin, self.zmax = zmin, zmax
@@ -254,7 +254,7 @@ class Rig:
                     sx = (a.x - self.x) * z
                     if sx > limx: self.x += (sx - limx) / z; self.vx = max(self.vx, 0.0)
                     elif sx < -limx: self.x += (sx + limx) / z; self.vx = min(self.vx, 0.0)
-                    top = (a.y + a.sh.stand_h * a.sh.scale * 0.0 + a.sh.stand_h - self.y) * z      # tête au-dessus du centre
+                    top = (a.y + a.sh.stand_h - self.y) * z                                        # tête au-dessus du centre
                     if top > H * 0.5 - H * 0.07: self.y += (top - (H * 0.5 - H * 0.07)) / z; self.vy = max(self.vy, 0.0)
                     bot = (self.y - a.y) * z                                                       # pieds sous le centre
                     if bot > H * 0.5 - H * 0.05: self.y -= (bot - (H * 0.5 - H * 0.05)) / z; self.vy = min(self.vy, 0.0)
@@ -284,7 +284,7 @@ class Combat:
     """C = Combat(D, S, A, B, …) : met la scène en temps continu, lance la caméra de combat, prépare le kit de chacun.
     sol = hauteur du sol ; bornes = (xmin, xmax) que les persos ne dépassent pas ; coupe = la caméra recadre d'un coup."""
 
-    def __init__(self, D, S, *combattants, sol=0.0, bornes=None, zmin=2.6, zmax=5.6, coupe=True):
+    def __init__(self, D, S, *combattants, sol=0.0, bornes=None, zmin=2.6, zmax=6.2, coupe=True):
         self.D, self.S = D, S
         self.sol = float(sol); self.bornes = bornes
         self._si = {}
