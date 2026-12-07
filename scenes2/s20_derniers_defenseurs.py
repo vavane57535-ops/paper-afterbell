@@ -21,6 +21,7 @@ def f(t):
     return int(round(t * 30))
 
 
+DEBUG = os.environ.get('S20_DEBUG') == '1'
 FZ = f(128.0)                      # Chaos Control : la musique s'arrête net, tout se fige
 
 
@@ -74,6 +75,7 @@ def build(duree=215.0, quiet=False):
             """attend le temps `t` (secondes de la musique), moins `avance` images ; note les retards"""
             r = D.f - (f(t) - avance)
             if r > 2: retards.append('%s %.2f s : +%d' % (nom, t, r))
+            if DEBUG: print('%7.2f %+4d %-22s I %5.0f,%4.0f  A %5.0f,%4.0f  X %5.0f,%4.0f' % (D.f / 30.0, r, nom, I.x, I.y, A.x, A.y, X.x, X.y))
             yield from C.jusqua(f(t) - avance)
 
         def dit(i, **kw):
@@ -187,6 +189,16 @@ def build(duree=215.0, quiet=False):
                     yield 1
                 I.look(X); X.look(I)
 
+        def suit(dist=175.0, dur=10):
+            """Ink suit le combat en volant et se pose à `dist` de Chronox (qui peut bouger pendant ce temps)"""
+            C._libere(I); C._joue(I, 'fly', air=True); C._ruban(I, dur + 4); C.son('dash', 0.5, at=I)
+            x0, y0 = I.x, I.y
+            for i in range(1, dur + 1):
+                u = ease(i / float(dur), 'io'); s = sgn(X.x - x0) or 1
+                I.face = s; I.x = x0 + (X.x - s * dist - x0) * u; I.y = y0 + (C.sol - y0) * u
+                yield 1
+            I.y = C.sol; I.look(X); C._pose(I, 'guard', air=False)
+
         def cratere(cx):
             for dx, t in ((20, 150.0), (115, 90.0), (-70, 70.0)): decor2.degat(D, cx + dx, 'cratere', t)
 
@@ -215,6 +227,7 @@ def build(duree=215.0, quiet=False):
         yield from cale(13.26, 0, 'Chronox force'); secoue(X)
         yield from cale(13.70, 0); secoue(X)
         yield from C.teleport(A, x=I.x - 44.0, y=0.0); A.look(X)
+        yield from cale(14.50, 0); secoue(X)
 
         # ============================================================ #8–17 : Combat 7a — Ink + Ashura contre Chronox
         yield from cale(15.21, 2, 'Ink le lance')
@@ -222,19 +235,22 @@ def build(duree=215.0, quiet=False):
         yield from tk_lance(C, I, X, vx=44.0, vy=7.0, fin='pieds')
         C.sujets(A, X, I, meneur=X)
         yield from cale(15.65, 3, 'Ashura le cueille')
-        yield from C.teleport(A, derriere=X)                               # Ashura le cueille en plein vol et l'écrase au sol
+        yield from C.teleport(A, devant=X)                                 # Ashura le cueille en plein vol et l'écrase au sol
         yield from C.smash(A, X, 'plongeon_eagle', pw=3, ralenti=None)
-        yield from vol(C, I, X.x - 150.0 * (sgn(X.x - I.x) or 1), 0.0, dur=12, face=X)
+        yield from vol(C, I, X.x - 150.0, 0.0, dur=12, face=X)
         yield from C.attendre(X, maxi=45)
         yield from C.ruee(A, X, 'coup_tranchant', pw=2, res='block')        # pour la première fois, Chronox doit se défendre
         yield from C.combo(A, X, n=3, pw=1, pw_fin=2, fin='recul', blocs=(0, 1))
+        yield from C.esquive(A, X, 'coup_de_pied', sens='arriere')         # il riposte : Ashura se dérobe d'un bond
         tk_tient(C, I, X, dur=26, leve=8.0)                                # #9 : Ink le fige, les coups d'Ashura passent
         yield 3
         yield from C.combo(A, X, coups=['coup_de_pied_haut', 'coup_tranchant'], pw=2, pw_fin=2, fin='recul')
-        yield from C.projection(A, X, 'chaos_upper', pw=4, ralenti=None, vx=30.0, fin='pieds')
+        yield from C.projection(A, X, 'chaos_upper', pw=4, ralenti=None, vx=26.0, fin='pieds')
+        yield from suit(175.0, 14)                                         # Ink suit le combat
+        yield from cale(20.90, 12, 'salve')
         yield from salve([f(t) for t in (20.90, 21.06, 21.20, 21.36, 21.50, 21.66)])       # #10–11
         F.bg(12, pos='haut')                                               # Erzo : « ALLEZ ! »
-        yield 8
+        yield from suit(185.0, 8)
         B = Blocs(C, taille=7.5)                                           # #13 : blocs de terrain soulevés, appuis d'Ashura
         C._libere(I); I.look(X); I.pose('pleine_puissance')
         x0 = X.x
@@ -248,7 +264,18 @@ def build(duree=215.0, quiet=False):
             yield from C.frappe(A, X, coup, pw=3 if res == 'hit' else 2, res=res, glisse=9999.0, recup=2,
                                 reaction=dict(kind='recul', dist=24.0, dur=7, poussiere=True))
         yield from C.retombe(A)
-        yield from cale(28.3, 0, 'Chronox neutralise')                     # #14 : Chronox neutralise la télékinésie
+        yield from cale(24.6, 0, 'riposte Chronox')
+        yield from C.esquive(A, X, 'griffe', sens='arriere')              # Chronox riposte : Ashura se dérobe, puis encaisse
+        yield from C.combo(X, A, n=3, pw=1, pw_fin=2, fin='recul', blocs=(0,))
+        C._libere(I); I.look(X); I.pose('main_tendue_aura')                # Ink lui jette deux des blocs
+        for k in (0, 1):
+            b = B.l.pop(); C.stop([b['e'], b['gl']], 0)
+            D.go(tir(C, I, X, 'bloc', depart=(b['x'], b['y']), dur=7, pw=3, res='block' if k == 0 else 'hit', taille=7.5,
+                     reaction=dict(kind='recul', dist=44.0, dur=9, poussiere=True), attente=1 + 9 * k), 'fx')
+        yield 20
+        yield from C.ruee(A, X, 'coup_de_pied_haut', pw=2, res='block')
+        yield from C.rafale(A, X, dur=44)
+        yield from cale(28.75, 0, 'Chronox neutralise')                     # #14 : Chronox neutralise la télékinésie
         C._libere(X); X.play('cri_pouvoir', loop='once')
         souffle(X, 'purple', 1.3); repousse(A, X, 64.0); repousse(I, X, 30.0)
         D.go(B.lache(), 'fx')
@@ -257,6 +284,10 @@ def build(duree=215.0, quiet=False):
         yield 6
         tk_tient(C, I, A, dur=20, leve=0.0, geste='main_tendue_psychokinese', tremble=0.3)   # #15 : Ink rattrape Ashura
         C.sujets(I, X, A, meneur=I)
+        yield 10
+        yield from C.ruee(X, I, 'griffe', pw=2, res='block')               # Chronox se jette sur Ink : le bouclier psychique tient…
+        yield from C.combo(X, I, n=4, pw=1, pw_fin=2, fin='recul', blocs=(0, 1, 2))
+        yield from C.esquive(I, X, 'coup_de_pied_lame', sens='arriere')
         yield from cale(32.88, 4, 'Chronox frappe Ink')
         s = 1 if I.x > 0 else -1
         yield from C.teleport(X, x=I.x + 30.0 * s, y=I.y)
@@ -305,7 +336,6 @@ def build(duree=215.0, quiet=False):
         yield from vol(C, I, X.x - s * 40.0, 78.0, dur=5, face=X)          # zigzag : par-dessus lui…
         yield from vol(C, I, X.x + s * 46.0, 6.0, dur=5, face=X)           # … et dans son dos
         yield from C.frappe(I, X, 'poing_psy', pw=3, reaction=dict(kind='recul', dist=70.0, dur=10, poussiere=True))
-        yield from cale(48.67, 6, 'combo Ink')
         yield from C.combo(I, X, n=4, pw=1, pw_fin=3, fin='haut', vite=1.6, blocs=(1,))
         yield from C.rejoint(I, X)
         yield from C.combo_aerien(I, X, n=3, vite=1.6)
@@ -315,6 +345,9 @@ def build(duree=215.0, quiet=False):
         yield from C.smash(X, I, pw=3, ralenti=None)
         yield from C.retombe(X)
         yield from C.attendre(I, maxi=40)
+        yield from C.ruee(X, I, 'coup_de_pied', pw=2, res='block')
+        yield from C.contre(I, X, 'paume_psy', pw=3, reaction=dict(kind='recul', dist=60.0, dur=9, poussiere=True))
+        yield from C.rafale(I, X, dur=34)
         yield from cale(52.38, 12, 'clash')
         yield from C.clash(I, X, 'paume_psy', 'paume_choc', pw=4, ralenti='fort')
         yield from cale(53.87, 6, 'sphères')                               # sphères noires arrêtées en l'air puis renvoyées
@@ -340,11 +373,12 @@ def build(duree=215.0, quiet=False):
         yield from C.charge(X, dur=60, niveau=0.9)
         yield from cale(64.69, 9, 'ruée Chronox')
         yield from C.ruee(X, I, 'coup_de_pied_lame', pw=3, reaction=dict(kind='recul', dist=56.0, dur=10, poussiere=True))
-        yield from cale(65.88, 5, 'combo Chronox')
         yield from C.combo(X, I, n=5, pw=1, pw_fin=2, fin='recul', blocs=(0, 2))
+        yield from C.esquive(I, X, 'coup_de_poing', sens='arriere')
         yield from cale(67.06, 9, 'projection Chronox')
         yield from C.projection(X, I, 'coup_de_pied_tournant', pw=4, ralenti=None, vx=36.0, fin='pieds')
         yield from C.attendre(I, maxi=40)
+        yield from vol(C, I, X.x - 190.0 * (sgn(X.x - I.x) or 1), 0.0, dur=8, face=X)
         C._libere(I); I.look(X); I.pose('souleve')
         d = sgn(X.x - I.x) or 1
         for k, (dx, h, res, pw) in enumerate(((20, 44, 'rate', 2), (-10, 70, 'block', 2), (34, 90, 'hit', 2), (0, 58, 'hit', 3))):
@@ -363,6 +397,8 @@ def build(duree=215.0, quiet=False):
         yield from C.attendre(X, maxi=50)
         yield from cale(77.67, 8, 'esquive Ink')
         yield from C.esquive(I, X, 'griffe_sombre', sens='dos')
+        yield from C.contre(I, X, 'paume_psy', pw=3, reaction=dict(kind='recul', dist=50.0, dur=8, poussiere=True))
+        yield from C.combo(I, X, n=3, pw=1, pw_fin=2, fin='recul', vite=1.6)
         # ---- phase C : le ciel
         yield from cale(78.86, 3, 'vers le ciel'); flottants()
         yield from C.change_lieu(I, X, 'ciel', lumiere='crepuscule', coup='poing_psy', pw=5, ralenti='moyen', x=0.0, haut=2000.0,
@@ -376,7 +412,7 @@ def build(duree=215.0, quiet=False):
         I.warp(X.x - d * 330.0, X.y + 40.0)
         yield from vol(C, I, X.x - d * 190.0, X.y + 28.0, dur=5, face=X)
         C.sujets(I, X, meneur=I)
-        yield from passes([f(t) for t in (79.88, 80.32, 80.62, 81.06)])
+        yield from passes([f(t) for t in (79.88, 80.32, 80.62, 81.06, 81.50, 81.94)])
         yield from cale(82.50, 4, 'Chronox ciel 1')
         yield from C.teleport(X, derriere=I)
         yield from C.frappe(X, I, 'coup_de_pied_lame', pw=3, reaction=dict(kind='recul', dist=80.0, dur=9))
@@ -391,25 +427,26 @@ def build(duree=215.0, quiet=False):
         yield from cale(86.77, 4, 'Chronox ciel 3')
         yield from C.teleport(X, au_dessus=I)
         yield from C.frappe(X, I, 'coup_de_pied_lame', pw=3, reaction=dict(kind='recul', dist=90.0, dur=9))
-        yield from cale(87.96, 5, 'croisements 2')
+        yield from cale(87.52, 8, 'croisements 2')
         d = sgn(X.x - I.x) or 1
         yield from vol(C, I, X.x - d * 190.0, X.y + 28.0, dur=4, face=X)
-        yield from passes([f(t) for t in (88.40, 88.84, 89.28)])
+        yield from passes([f(t) for t in (87.52, 87.96, 88.40, 88.84, 89.28)])
         yield from vol(C, I, X.x - 40.0, X.y + 120.0, dur=9, face=X, pose='levitation_aura')   # Ink monte et concentre tout
         C._libere(X); X.look(I); X.pose('tir_paume', 3)
-        for k in range(3):                                                 # les tirs de Chronox se brisent sur son aura
+        for k in range(4):                                                 # les tirs de Chronox se brisent sur son aura
             D.go(tir(C, X, I, 'sphere', dur=9, res='rate', cible=(I.x + 26.0 * (k - 1), I.y - 4.0 + 16.0 * k), attente=4 + 12 * k), 'fx')
         souffle(I, 'cyan', 1.0); C.son('charge', 0.8, at=I)
         yield from cale(92.04, 7, 'coup décisif')
-        yield from C.change_lieu(I, X, 'cour', lumiere='crepuscule', etat='siege', coup='poing_psy', pw=5, ralenti='fort!', x=520.0,
-                                 haut=230.0, vx=46.0, fin='sol', sol=0.0, bornes=(-2500.0, 2500.0))
+        yield from C.change_lieu(I, X, 'cour', lumiere='crepuscule', etat='siege', coup='poing_psy', pw=5, ralenti='fort!', x=100.0,
+                                 haut=120.0, vx=30.0, fin='sol', sol=0.0, bornes=(-2500.0, 2500.0))
         # ---- phase D : retour dans la cour, Chronox plaqué au sol puis maintenu en l'air
         public(True)
-        I.warp(100.0, 150.0)
+        I.warp(X.x - 420.0, 150.0)
         yield from C.attendre(X, maxi=45)
         yield from vol(C, I, X.x - 150.0, 44.0, dur=9, face=X, pose='main_tendue_aura')
         yield from cale(95.27, 10, 'plaqué au sol')
-        yield from tk_plaque(C, I, X, n=3, h=60.0, dx=30.0, temps=[f(95.27), f(96.29), f(96.73)])
+        yield from tk_plaque(C, I, X, n=3, h=60.0, dx=12.0, temps=[f(95.27), f(96.29), f(96.73)])
+        yield from vol(C, I, X.x - 170.0, 0.0, dur=8, face=X)
         K['tient'] = tk_tient(C, I, X, dur=400, leve=48.0, tremble=1.0, chute=False)
         flottants([(X.x + dx, h) for dx, h in ((-250, 30), (-185, 66), (-120, 26), (-55, 82), (60, 34), (125, 62), (190, 30))])
         yield from cale(98.20, 0); secoue(X)
@@ -419,7 +456,7 @@ def build(duree=215.0, quiet=False):
         yield from cale(100.96, 0, 'Chronox se libère')
         K['tient'](); C._libere(X); X.jit = 0.0; X.play('cri_pouvoir', loop='once', air=True)
         souffle(X, 'purple', 1.6); C.explosion(X.x, X.y + 16.0, 0.5, 'dark')
-        C._libere(I); I.y = C.sol; C._pose(I, 'guard', air=False); C.S.act(I, C._r_recul(I, -1, 60.0, 12, poussiere=True))
+        C._libere(I); I.y = C.sol; C._pose(I, 'guard', air=False); C.S.act(I, C._r_recul(I, -1, 40.0, 12, poussiere=True))
         yield 14
         X.pose('regarde_de_haut'); X.look(I)
         yield from dit(27)                                                 # « Voilà qui devient intéressant. »
@@ -469,7 +506,7 @@ def build(duree=215.0, quiet=False):
                 while len(CLES) > 2 and t > CLES[1][0]: CLES.pop(0)
                 (t0, u0), (t1, u1) = CLES[0], CLES[1]
                 u = u0 + (u1 - u0) * ease(min(1.0, max(0.0, (t - t0) / (t1 - t0))), 'io') + 0.012 * math.sin(k * 0.9)
-                I.x -= 0.10; ax, ay = paume()
+                I.x -= 0.05; ax, ay = paume()
                 D.fx_set(duel, u=u, xa=ax, ya=ay)
                 px, py = ax + (xb - ax) * u, ay + (yb - ay) * u
                 if k % 5 == 0: C.effet('etincelles', px, py, 0.7, 'purple' if k % 10 else 'cyan', 180.0 if k % 10 else 0.0)
@@ -495,7 +532,7 @@ def build(duree=215.0, quiet=False):
         F.info('', F.texte(35), style='alerte', pos='haut', dur=165)       # ATTAQUE DE SUPPRESSION DÉTECTÉE.
         C.son('tech/alarmes/alarme_piezo_01', 0.3, dur=1.2, fo=0.2); D.glitch(3, 0.6)
         yield from cale(121.3, 0)
-        F.carte(36, style='alerte', pos='haut', slot=1); D.glitch(2, 0.5)   # CONTACT DIRECT : FATAL.
+        F.carte(36, style='alerte', pos='haut', slot=1, label=F.b[36]['qui'] + '      '); D.glitch(2, 0.5)   # CONTACT DIRECT : FATAL.
         yield from cale(125.3, 0, 'Chaos Control')
         A.pose('charge_poings_serres', 0); A.look(I)
         yield from dit(38, pos='cri')                                      # « CHAOS CONTROL ! »
@@ -503,7 +540,8 @@ def build(duree=215.0, quiet=False):
         yield from cale(128.0, 0, 'tout se fige')
 
         # ============================================================ #37–47 : le temps figé
-        I.jit = X.jit = 0.0; retards.append('POS figé : Ink %.0f, Chronox %.0f/%.0f' % (I.x, X.x, X.y))
+        I.jit = X.jit = 0.0
+        if DEBUG: print('FIGÉ Ink %.0f, Chronox %.0f/%.0f' % (I.x, X.x, X.y))
         D.flash(4, alpha=0.55); C.son('tp_out', 0.9); C.son('puissance/teleportation/magie_resonance_01', 0.7)
         kit.sfx(D, 'ambiance/coeur/battement_coeur_lent_01', 0.5, dur=12.0, fi=0.5, fo=1.0)        # son étouffé
         g0 = D.post.get('grade'); D.post['grade'] = dict(g0 or {}, sat=0.42)
@@ -531,7 +569,7 @@ def build(duree=215.0, quiet=False):
             C.sujets(A, meneur=A); C.camera(True, coupe=True)              # #39–40 : seul Ashura bouge, il court vers Ink
             gA.face = 1; gA.joue('court', loop='loop')
             n = 0
-            while gA.x < -76.0:
+            while gA.x < 60.0:
                 gA.x += 6.0; n += 1
                 if n % 7 == 1: C.son('combat/pas/pas_dur_0%d' % (1 + (n // 7) % 3), 0.45, at=gA.x)
                 yield 1
@@ -576,12 +614,14 @@ def build(duree=215.0, quiet=False):
                 yield 1
             gM.joue('ruee_griffe', loop='once', fps=15)
             yield 4
-            gM.x = gA.x - 12.0; gA.x += 12.0; gA.y = 0.0; gA.pose('rebond_au_sol', 5)
+            gM.x = gA.x - 14.0; gA.x += 14.0; gA.y = 0.0; gA.pose('rebond_au_sol', 5)
             vif(C.effet('choc', gA.x, 8.0, 1.0, 'white', 270.0)); vif(C.effet('poussiere', gA.x, 0.0, 1.0, sens=0))
             vif(C.effet('debris', gA.x, 2.0, 0.9)); decor2.degat(D, gA.x, 'cratere', 30.0)
             C.son('sol', 1.0, at=gA.x); C.son('metal3', 0.8, at=gA.x); C.rig.coup(0.0, -1.0, 1.0)
             kit.impact(D, M, A, 4, 'Metallix plaque Ashura au sol (temps figé)')
-            yield 34
+            yield 8
+            gM.pose('menace'); gM.x = gA.x - 20.0                          # debout au-dessus de lui, il le tient au sol
+            yield 26
             etat['fin'] = True; D.ts = 1.0                                 # #48 : le temps reprend
             while not etat['lache']: yield 1
 
@@ -627,7 +667,7 @@ def build(duree=215.0, quiet=False):
         yield 38
         Z.pose('choque_assis')
         yield from F.L(54, cadre='gros')                                   # Erzo : « ...Non. »
-        kit.plan_a_deux(D, A, M); A.jit = 1.5                              # #55 : Ashura immobilisé sous Metallix
+        kit.plan_large(D, (A.x + M.x) / 2.0, z=8.0); A.jit = 1.5                              # #55 : Ashura immobilisé sous Metallix
         yield 20
         A.jit = 1.5
         yield 22
@@ -655,11 +695,11 @@ def build(duree=215.0, quiet=False):
         D.fx('r_lueur', 34, 'over', x=M.x + 5.0 * M.face, y=M.y + 45.0, r=7, couleur='rouge', intensite=0.9, sol=False)
         yield 38
         D.glitch(4, 1.0); C.son('tech/glitch/interference_hf_01', 0.6, dur=0.7)
-        g1 = D.post.get('grade'); D.post['grade'] = dict(g1 or {}, sat=0.22)
         decor2.pose(D, 'cour', lumiere='crepuscule', etat='siege')
+        D.post['grade'] = dict(D.post.get('grade') or {}, sat=0.42)        # image « enregistrée » : presque sans couleur
         I.warp(cx, 0.0); I.face = 1; I.pose('crie', 1)
-        rep = D.fx('r_duel', 100000, 'over', xa=cx + 13.0, ya=21.0, xb=xb, yb=yb, u=0.16, couleur_a='cyan', couleur_b='sombre',
-                   sombre_b=True, largeur=12.0)
+        rep = garde_fx(D.fx('r_duel', 100000, 'over', xa=cx + 13.0, ya=21.0, xb=xb, yb=yb, u=0.16, couleur_a='cyan', couleur_b='sombre',
+                            sombre_b=True, largeur=12.0))
         E.visible = True; E.sil = (255, 140, 42); E.warp(cx - 200.0, 0.0); E.face = 1; E.play('sprint', loop='loop')
         E.trail_n = 4; E.trail_alpha = 0.4; E.trail_step = 1
         kit.plan_large(D, cx - 30.0, z=7.0)
@@ -675,8 +715,6 @@ def build(duree=215.0, quiet=False):
         D.ts = 1.0
         D.flash(8, alpha=0.9); D.glitch(4, 1.0); C.stop([rep], 0)
         E.visible = False; E.sil = None; E.trail_n = 0
-        if g1 is None: D.post.pop('grade', None)
-        else: D.post['grade'] = g1
         decor2.pose(D, 'cour', lumiere='crepuscule', etat='cratere' if 'cratere' in decor2.info('cour')['etats'] else 'ruine')
         cratere(cx)
         I.warp(-352.0, 0.0); I.air = False; I.face = 1; I.pose('neutre')
@@ -690,12 +728,14 @@ def build(duree=215.0, quiet=False):
         for k in range(4):
             C.son('combat/pas/pas_dur_0%d' % (1 + k % 3), 0.5 + 0.12 * k)
             yield 14
-        E.warp(-815.0, 0.0); E.face = 1; E.visible = True; E.play('marche', loop='loop')
-        kit.plan_large(D, -790.0, z=30.0, pieds=0.68)
-        for k in range(120):
-            E.x += 0.42
+        E.warp(-806.0, 0.0); E.face = 1; E.visible = True; E.play('marche', loop='loop')
+        kit.plan_large(D, -790.0, z=60.0, pieds=0.72)                      # #69 : gros plan des chaussures rouges
+        for k in range(40):
+            E.x += 0.5
             if k % 13 == 3: C.son('combat/pas/pas_dur_0%d' % (1 + (k // 13) % 3), 0.9)
             yield 1
+        E.pose('neutre_profil'); C.son('combat/pas/pas_dur_02', 1.0)
+        yield 80
         F.fin()
         D.mark('fin')
         yield D.N
