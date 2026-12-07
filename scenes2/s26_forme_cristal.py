@@ -44,7 +44,7 @@ KIT_CH2 = dict(
     garde='bras_croises', touche=('touche', 0), projete=('projete', 1), a_terre='a_terre', se_releve='atterrit_accroupi',
     course='dash', saut='saute', chute='tombe', atterrit='atterrit', derape=('idle_combat', 0), charge='charge',
     rayon=('tir_rayon_noir', 1), essouffle='bras_croises', vol='dash_vol', vole=True, vitesse=40.0, scheme='purple')
-ERREURS = (('Connexion au serveur instable', 'hg'), ('Permissions illisibles', 'hd'), ('Synchronisation impossible', 'haut'))
+ERREURS = (('Connexion au serveur instable', 'hg'), ('Permissions illisibles', 'hd'), ('Synchronisation impossible', 'bas'))
 
 
 def build(duree=128.0):
@@ -420,7 +420,7 @@ def build(duree=128.0):
         yield from F.L(15, cadre='gros', pose='enseigne_main_levee')                 # « Tu veux devenir suffisamment fort… »
         D.flash(7, alpha=0.9)
         EM.visible = MA.visible = False
-        decor2.pose(D, 'cour', lumiere=LUM, etat='ruine'); ciel(MIX_MAX)
+        decor2.pose(D, 'cour', lumiere=LUM, etat='ruine'); ciel(0.4)
         for a in vis: a.visible = True
         aura_set(CH, 1.4, 2.9)
         # #16-18 : Evan ouvre son interface — Gestion des rôles — il sélectionne les défenseurs

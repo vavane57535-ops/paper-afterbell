@@ -15,7 +15,7 @@ def kit_ink(C, I):
     S.define_move(I, 'poing_psy', anim=['r4_6', 'r4_7', 'r4_8'], contact=1, fps=14)      # se ramasse et lance le poing en criant
     S.define_move(I, 'paume_psy', anim=['r4_0', 'r6_8', 'r6_9'], contact=1, fps=14)       # garde puis poussée de la paume
     C.regle(I, coups_sol=['paume_psy', 'poing_psy', 'poussee_psychique'], coups_air=['poing_psy', 'paume_psy'], lanceur='paume_psy',
-            smash='poing_psy', garde='pret_au_combat', touche='pret_au_combat', projete='projete_en_arriere', a_terre='genou_a_terre',
+            smash='poing_psy', garde='pret_au_combat', touche='pret_au_combat', projete=('projete_en_arriere', 1), a_terre='genou_a_terre',
             se_releve=False, course='court_aura_legere', saut='saute', chute='tombe', atterrit=False, boule=False,
             derape='pret_au_combat', charge=('accroupi_charge_aura', 3), rayon='main_tendue_aura', essouffle='genou_a_terre',
             vol=('vol_horizontal', 4), scheme='cyan', vole=True, vitesse=20.0)
