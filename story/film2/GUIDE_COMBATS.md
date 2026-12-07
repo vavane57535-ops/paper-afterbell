@@ -40,8 +40,8 @@ Phase en cours : on ne fabrique QUE les scènes de combat (les scènes de dialog
 | Administrateur | `sans` | — |
 | Le Maître, fondateurs, Itsu, Alfa | `maitre`, `fond1`…`fond6`, `itsu`, `alfa` | — |
 `F.acteur('Evan', x=…, face=…)` prend la planche normale ; `F.acteur('Evan', cle='superevan', …)` une forme. Pour changer de forme
-en cours de scène : crée le second acteur invisible, fais la transformation (aura `r_aura`, flash, `r_onde`), échange les deux à la
-même position (`F.lie('Evan', nouvel_acteur)` pour que ses répliques suivent). Les tirs d'énergie (kamehameha, rayon noir, lances) :
+en cours de scène : `yield from C.transformation(A, scheme=…, change='superevan')` (ou `C.devient(A, 'superevan')` sans mise en scène) ;
+vérifie au build que ses répliques suivent toujours (sinon `F.lie('Evan', acteur)`). Les tirs d'énergie (kamehameha, rayon noir, lances) :
 pose de tir du catalogue + effet `r_faisceau` / `r_duel` / `r_boule` du moteur.
 
 ## 4. Fichiers, commandes, économie
@@ -57,6 +57,20 @@ pose de tir du catalogue + effet `r_faisceau` / `r_duel` / `r_boule` du moteur.
   corrige seulement ce qui viole une règle. Machine partagée (4 cœurs, d'autres agents rendent en même temps) : `workers=2` au plus.
 - Ne touche qu'à TES fichiers (`scenes2/sNN_*`, `out/film2/sNN*`). Si une brique du moteur a un bug bloquant, corrige au plus petit
   et signale-le dans ton rapport ; sinon contourne. Pas de git commit.
+
+## 4 bis. Décor et moteur partagés
+- Décor : `D, S = kit.scene(durée, vue='r2:<décor>[:<état>]', lumiere='…')` ou `decor2.pose(D, '<décor>', lumiere=…, etat=…)` à chaque
+  changement de lieu / lumière / état (toujours à une coupe, ou en fondu avec `D.bg['mix']`). Lieux, lumières, états et repères
+  (murs, toit, zone jouable) : tableau de `engine/DECOR2.md` § 3 + `decor2.info('<décor>')`. Regarde UNE image de contrôle de ton décor
+  (`out/film2/decors/`, ou `python3 -I engine/exemples/decor2_controle.py <décor>`) avant de placer les persos. Le décor réagit tout
+  seul aux briques de combat ; ajoute `decor2.degat / choc / lumiere` à la main pour ce que le script impose (mur traversé, cratère
+  géant, vitres, sol arraché).
+- `engine/combat2.py`, `decor2*.py`, `fx2.py`, `film2.py` sont PARTAGÉS par 5 équipes qui travaillent en même temps : n'y touche que
+  pour un bug bloquant, par une retouche minimale et compatible (aucune signature ni valeur par défaut changée, pas de reformatage),
+  puis vérifie que `python3 -I scenes2/demo_combat.py build` passe encore. Un besoin propre à ta scène (chrono, effet spécial,
+  3ᵉ combattant) se code DANS ta scène.
+- Plusieurs combattants : les briques sont à deux ; pour une mêlée, lance les autres paires en tâche (`kit.maintenant(D, C.combo(X, Y))`)
+  et garde UNE action principale lisible que la caméra suit (`C.sujets(...)`), les autres en arrière-plan ou hors champ.
 
 ## 5. Musiques des combats (`kit.musique(D, fichier, debut_s=…, db=…, fondu_in=…, fondu_out=…)`)
 Les musiques de l'utilisateur (`assets/music/film2/*.mp3`) ont une carte `*.beats.json` (bpm, `beats`, `onsets_forts`, `energie_par_s`,
@@ -75,7 +89,7 @@ musique **dicter la durée** du combat quand c'est une musique de l'utilisateur 
 | **s25** | **`assets/music/film2/dark_evan_dark_ashura_vs_chronox.mp3`** (2:24 ; moyen 0–14 s puis très fort) | l'intro 0–14 s couvre la fin de s24 (révélation sur Alfa) : en s25 démarre vers `debut_s≈10` |
 | **s26** | **`assets/music/film2/chronox_transformation.mp3`** (4:10) | la musique contient la VOIX de Chronox, **de 0:28 à 0:43 de la musique** (confirmé par l'utilisateur). Il dit : « Qu'est-ce que j'adore vous voir essayer de vous battre en sachant pertinemment que vous n'avez aucune chance, vous avez peut-être les rôles les plus puissants mais je suis au-dessus de cette force, BIEN AU-DESSUS QUE N'IMPORTE QUEL AUTRE FONDATEUR !! MOUREZ ». Pendant ces 15 s : **AUCUN sous-titre, aucune autre réplique, aucun blip de voix** ; on anime seulement Chronox qui parle (gros plan, caméra qui tourne lentement autour de lui, aura) : d'abord moqueur et calme (poses `parle` / `rire`), puis il HURLE à partir de « BIEN AU-DESSUS » (pose de cri, aura qui explose, décor qui tremble), et sur « MOUREZ » (≈ 0:42–0:43) il lance son attaque : le combat repart exactement là. Cale donc la scène pour que ce passage tombe juste après sa transformation (0–28 s de musique = la transformation). Le reste de la musique n'a pas de voix : répliques du script sous-titrées normalement. |
 | s27 (combat 11) | `assets/music/libres/03_tension_intrusion/alert_outsider.mp3` | |
-| s28 | `assets/music/libres/05_bataille_epique/vilified.mp3` | |
+| **s28** | **`assets/music/film2/chronox_transformation.mp3`** à partir de `debut_s≈130` | c'est le thème de Chronox cristal : 130–146 s (fort) = les transformations des fondateurs, 146–219 s (très fort) = le combat aérien, 219–250 s = la musique retombe (fin de scène). Aucune voix dans cette partie. |
 | s30 | `assets/music/film2/evan_sacrifice.mp3` (1:02) à partir de `debut_s≈17` | s29 (dialogue, autre équipe) en utilise le début ; s31 enchaînera sur `dont_lose_hope.mp3` |
 | s33, s34 | `assets/music/libres/08_espoir_remontee/heroic_demise.mp3` | s34 reprend là où s33 s'arrête |
 | s36 | `assets/music/libres/08_espoir_remontee/heroic_minority.mp3` | finale ; silence au moment de la désintégration si le script le demande |

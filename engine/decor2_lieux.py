@@ -445,7 +445,7 @@ def ciel(lum, etat):
     état trouee : le zénith s'ouvre sur l'espace (noir étoilé)."""
     sc = Sc('ciel', lum, etat); lm = sc.lum; nu = lm['nu']
     if etat == 'trouee': lm['zen'] = '#05030f'; lm['etoiles'] = 1.8
-    sc.ciel(vitesse=2.5)
+    sc.ciel(vitesse=2.5, dessous='degrade')
     _lointains(sc, y0=-2700, ville=False)
     win = (np.clip(np.sin(np.pi * np.linspace(0, 1, 448, dtype=F32)), 0, 1) ** 0.8)[:, None, None]
     for i, (d, w, h, cov, vx) in enumerate(((5200, 9000, 2300, 0.50, 0.5), (2600, 5600, 1450, 0.42, 0.9), (1300, 3400, 900, 0.36, 1.5), (600, 2300, 620, 0.30, 2.4),
@@ -480,7 +480,7 @@ def espace(lum, etat):
     petites lumières des membres au loin)."""
     sc = Sc('espace', lum, etat); lm = sc.lum
     profond, morts = etat == 'profond', etat == 'morts'
-    sc.ciel(etoiles=3.0 if profond else 2.2, sans_nuages=True, extra=_nebuleuse(0.22 if profond else 0.6 if morts else 1.0))
+    sc.ciel(etoiles=3.0 if profond else 2.2, sans_nuages=True, extra=_nebuleuse(0.22 if profond else 0.6 if morts else 1.0), dessous='miroir' if profond else None)
     iles = [(-900, 330, 1500, 420, '#5865f2', 'F'), (760, 520, 2300, 520, '#3ba55d', 'S'), (-2300, 760, 3600, 700, '#ed4245', 'A'), (2400, 240, 3100, 560, '#faa61a', 'G'),
             (300, 1050, 5200, 900, '#eb459e', 'M'), (-600, 80, 6400, 760, '#57f287', 'T'), (1700, 900, 7800, 1100, '#5865f2', 'D')]
     for i, (x, y, d, w, c, l) in enumerate(iles):

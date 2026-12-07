@@ -157,7 +157,8 @@ class Sc:
         return float(1 - math.exp(-max(0.0, d) * self.lum['brume_k'] / 1000.0))
 
     # -- ciel
-    def ciel(self, etoiles=None, sans_nuages=False, vitesse=1.0, extra=None):
+    def ciel(self, etoiles=None, sans_nuages=False, vitesse=1.0, extra=None, dessous=None):
+        """dessous (décors sans sol) : 'degrade' = le ciel continue sous l'horizon en s'assombrissant ; 'miroir' = espace"""
         lm = self.lum; r = rng(77)
         v = np.linspace(0, 1, SKY_H, dtype=F32)[:, None, None] ** 1.25
         zen, mid, hor = col(lm['zen']), col(lm['mid']), col(lm['hor'])
@@ -201,7 +202,12 @@ class Sc:
                 pm = np.clip(tx * np.array([1, 1, 1, 255], F32) + 0.5, 0, 255).astype(np.uint8)
                 couches.append((np.concatenate([pm, pm], 1), vit * vitesse))
         g8 = np.clip(g * lm['expo'] + 0.5, 0, 255).astype(np.uint8)
-        self.ciel_ = dict(grad=np.concatenate([g8, g8], 1), couches=couches)
+        bas = None
+        if dessous == 'miroir': bas = g8[::-1]
+        elif dessous:
+            w_ = (np.linspace(0, 1, SKY_H // 2, dtype=F32) ** 0.6)[:, None, None]
+            bas = np.clip((g[-1:] * (1 - w_) + (mid * 0.42 + zen * 0.40) * w_) * lm['expo'] + 0.5, 0, 255).astype(np.uint8)
+        self.ciel_ = dict(grad=np.concatenate([g8, g8], 1), couches=couches, bas=None if bas is None else np.concatenate([bas, bas], 1))
 
     # -- cartes
     def carte(self, src, x0=None, y0=None, d=0.0, w=None, h=None, brume=True, **attrs):
@@ -421,6 +427,10 @@ def _ciel(S, P, Q, Wa, Ha, t):
     if u0 - win / 2 < 0: u0 += SKY_W
     Mx = np.array([[ks, 0, xc - u0 * ks], [0, ks, yh - SKY_H * ks]], np.float64)
     buf = cv2.warpAffine(ci['grad'], Mx, (Wa, Ha), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    bas = ci.get('bas')
+    if bas is not None and yh < Ha:                        # pas de sol : le ciel continue sous l'horizon
+        y0 = max(0, int(yh))
+        buf[y0:] = cv2.warpAffine(bas, np.array([[ks, 0, xc - u0 * ks], [0, ks, yh - y0]], np.float64), (Wa, Ha - y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     for pm, vit in ci['couches']:
         u1 = (SKY_W * 0.5 + P.cx * 0.045 + vit * t) % SKY_W
         if u1 - win / 2 < 0: u1 += SKY_W
@@ -432,7 +442,7 @@ def _ciel(S, P, Q, Wa, Ha, t):
         for i in range(7):
             h1 = _hash(k * 7 + i); h2 = _hash(k * 13 + i * 3 + 1); h3 = _hash(k * 5 + i * 11 + 2)
             if h3 < 0.45: continue
-            y = int(h1 * max(1, min(Ha, yh))); hh = max(1, int((1 + h2 * 5) * Q * 2)); x = int(h2 * Wa); ww = int((0.08 + 0.5 * h3) * Wa)
+            y = int(h1 * max(1, Ha if bas is not None else min(Ha, yh))); hh = max(1, int((1 + h2 * 5) * Q * 2)); x = int(h2 * Wa); ww = int((0.08 + 0.5 * h3) * Wa)
             roi = buf[y:y + hh, x:x + ww]
             if roi.size: roi[:] = cv2.add(roi, np.full_like(roi, (30, 20, int(120 + 100 * h1))))
     return buf
@@ -712,7 +722,7 @@ def _puff(i):
     if p is None:
         n = 96; yy, xx = np.mgrid[0:n, 0:n].astype(F32); dd = np.hypot(xx - n / 2, yy - n / 2) / (n / 2)
         nz = M.bruit(n, n, 600 + i, base=4, octv=4, tile=False)
-        p = np.clip(1.15 - dd - 0.55 * (1 - nz), 0, 1) ** 1.2
+        p = np.clip(1.15 - dd - 0.55 * (1 - nz), 0, 1) ** 1.2 * np.clip((1 - dd) / 0.3, 0, 1)      # (s'annule au bord du carré)
         p = _PUFF[i] = (p / max(1e-6, float(p.max()))).astype(F32)
     return p
 
@@ -981,7 +991,8 @@ def _particules(buf, S, ctx, devant):
         genre = g['g']
         for i in np.where(sel)[0]:
             Xi, Yi = float(X[i]), float(Y[i])
-            if Xi < -40 or Xi > Wb_ + 40 or Yi < -40 or Yi > Hb_ + 40: continue
+            mg = 40 + (g['t'] * float(s[i]) * 1.4 if genre == 'volutes' else 0)
+            if Xi < -mg or Xi > Wb_ + mg or Yi < -mg or Yi > Hb_ + mg: continue
             sg = ctx.sig(float(d[i]))
             tw = 0.6 + 0.4 * math.sin(t * (0.08 + 0.1 * r[i, 3]) + r[i, 5] * 6.283)
             if genre == 'oiseaux':
