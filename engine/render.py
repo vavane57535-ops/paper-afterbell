@@ -370,6 +370,7 @@ def grade(dst, g):
                highlights=(b,g,r) (teinte ajoutée aux hautes lumières, ex. or), floor=(y0, amt, (b,g,r)) (dégradé sombre du bas
                de l'image : y0 fraction de H où il commence, amt opacité au bas))"""
     if not g: return
+    if g.get('rapide'): return look2.etalonne(dst, g)      # film 2 : mêmes réglages appliqués par une table (5 fois plus rapide)
     f = dst
     fl = g.get('floor')
     if fl:

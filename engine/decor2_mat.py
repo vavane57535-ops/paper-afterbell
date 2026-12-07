@@ -119,7 +119,7 @@ def m_dalles(n=1024, seed=31, teinte='#9a9488', L=(-0.6, -0.5), nx=4, ny=4, join
 
 def m_herbe(n=1024, seed=41, teinte='#4d7a2c', sec='#8d8a3c', L=(-0.6, -0.5), seche=0.25):
     g = bruit(n, n, seed, base=4, octv=5)
-    br = bruit(n, n, seed + 1, base=200, octv=2, pers=0.7, stretch=(0.35, 2.2))    # brins (étirés en profondeur)
+    br = bruit(n, n, seed + 1, base=170, octv=2, pers=0.7, stretch=(0.7, 1.25))    # brins (à peine étirés en profondeur)
     f = bruit(n, n, seed + 2, base=60, octv=3)
     t = smoothstep(0.55, 0.85, bruit(n, n, seed + 3, base=5, octv=4)) * seche
     c = col(teinte)[None, None] * (1 - t[..., None]) + col(sec)[None, None] * t[..., None]
@@ -469,7 +469,7 @@ def arbre(hpx=520, seed=1, genre='feuillu', L=(-0.7, -0.6), teintes=('#1f3a1c', 
     return out
 
 
-def bande_herbe(w=2048, h=110, seed=1, teintes=('#274a1c', '#4a7a2a', '#8fb04a'), dens=1.0, haut=1.0):
+def bande_herbe(w=2048, h=110, seed=1, teintes=('#274a1c', '#4a7a2a', '#8fb04a'), dens=1.0, haut=1.0, pied=True):
     """bande de brins d'herbe périodique en x -> RGBA prémultiplié float32 ; base en bas"""
     r = rng(seed)
     im = np.zeros((h, w, 3), np.uint8); al = np.zeros((h, w), np.uint8)
@@ -485,7 +485,7 @@ def bande_herbe(w=2048, h=110, seed=1, teintes=('#274a1c', '#4a7a2a', '#8fb04a')
             cv2.polylines(im, [p[1:]], False, tuple(float(v) for v in ct), 1, cv2.LINE_AA, 4)
             cv2.polylines(al, [p[:2]], False, 255, 2, cv2.LINE_AA, 4); cv2.polylines(al, [p[1:]], False, 255, 1, cv2.LINE_AA, 4)
     a = al.astype(F32) / 255.0
-    a = np.maximum(a, np.linspace(0, 1, h, dtype=F32)[:, None] ** 6)          # pied plein (pas de trou sous les brins)
+    if pied: a = np.maximum(a, np.linspace(0, 1, h, dtype=F32)[:, None] ** 6)          # pied plein (pas de trou sous les brins)
     base = (c0 * 0.8)[None, None] * np.ones((h, w, 1), F32)
     rgb = np.where(al[..., None] > 0, im.astype(F32), base)
     out = np.empty((h, w, 4), F32); out[..., :3] = rgb * a[..., None]; out[..., 3] = a

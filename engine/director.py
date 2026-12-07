@@ -596,6 +596,14 @@ class Director:
         self.fxs.append(e)
         return e
 
+    def fx_set(self, e, **k):
+        """change les paramètres d'un effet EN COURS (rayon qui suit sa cible, boule qui vole…) : nouveau dict, les images déjà
+        construites gardent les leurs ; en temps continu les valeurs numériques glissent entre deux pas (ralenti fluide)."""
+        if e is None: return
+        if e.get('p0s') != self.simclock:
+            e['p0'] = e['p']; e['p0s'] = self.simclock
+        e['p'] = dict(e['p'], **k)
+
     def stop_fx(self, e, fade=0):
         if e is None: return
         if self.warp:
@@ -749,6 +757,10 @@ class Director:
                 keep.append(e)
                 if age < 0: continue
             p = e['p']
+            if self.warp and e.get('p0s') == self.simclock and self._acc < 1.0 - 1e-6:
+                p0 = e['p0']; u_ = self._acc                  # paramètres changés à ce pas (fx_set) : ils glissent, comme les persos
+                num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+                p = {k: (p0[k] + (v - p0[k]) * u_ if (num(v) and num(p0.get(k))) else v) for k, v in p.items()}
             at = e['attach']
             if at is not None:
                 p = dict(p)

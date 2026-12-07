@@ -52,7 +52,7 @@ LUM = {
                        nu=dict(couvert=0.52, sombre='#3d335e', clair='#ff8f5a', bord='#ffd08a'), L=(0.0, -0.25),
                        mur='#c98f86', ombre='#5a4f86', sol_mul='#d79a84', veg='#b98a70', brume='#e58a5c', brume_k=0.40, expo=0.96,
                        nuit=False, allume=0.45, lampes=True, vitre_h='#5a5a9a', vitre_b='#ffa868',
-                       sprite=dict(mul='#f1d6cc', rim='#ffb066', rim_amt=0.75, ombre=(0.0, 0.42, 0.34), ton=(0.10, 0.24)),
+                       sprite=dict(mul='#f1d6cc', rim='#ffb066', rim_amt=0.75, ombre=(0.15, -0.55, 0.36), ton=(0.10, 0.24)),
                        post=dict(grade=dict(curve=0.30, sat=1.10, shadows=(14, 0, 8), highlights=(-8, 4, 14)), bloom=0.55, vignette=0.32), part='poussiere'),
     'nuit': dict(zen='#070b1e', mid='#131c40', hor='#2a3a6a', sol=dict(az=0.66, el=0.50, c='#eef2ff', r=17, halo=0.55, lune=True),
                  nu=dict(couvert=0.30, sombre='#0d1228', clair='#44527e', bord='#8f9cc8'), L=(0.5, -0.8), etoiles=1.0,
@@ -78,7 +78,19 @@ LUM = {
                   nuit=True, allume=0.10, lampes=True, vitre_h='#1c0a12', vitre_b='#5a1a1c', glitch=True,
                   sprite=dict(mul='#e6d2d2', rim='#ff6a50', rim_amt=0.60, ombre=(0.0, 0.26, 0.30), ton=(0.08, 0.20)),
                   post=dict(grade=dict(curve=0.26, sat=1.04, lift=(6, 4, 8)), bloom=0.60, vignette=0.34), part='braises'),
+    'neige': dict(zen='#7f98be', mid='#b9c8dc', hor='#eef2f8', sol=dict(az=0.34, el=0.30, c='#fff6e6', r=12, halo=0.5),
+                  nu=dict(couvert=0.72, sombre='#8a98b4', clair='#f6f8fc', bord='#ffffff'), L=(-0.4, -0.8),
+                  mur='#eef2fb', ombre='#8a98bc', sol_mul='#f2f6ff', veg='#dfe8f2', brume='#dde5f0', brume_k=0.55, expo=1.0,
+                  nuit=False, allume=0.55, lampes=True, vitre_h='#8fa6c8', vitre_b='#dfe6f0',
+                  sprite=dict(mul='#f1f4fb', rim='#ffffff', rim_amt=0.36, ombre=(0.35, 0.20, 0.28), ton=(0.08, 0.14)),
+                  post=dict(grade=dict(curve=0.20, sat=1.02, shadows=(8, 3, 0)), bloom=0.42, vignette=0.24), part='neige'),
     # ---- intérieurs
+    'int_neon': dict(zen='#101418', mid='#1c2228', hor='#2a3238', sol=dict(az=0.5, el=0.9, c='#e8f4ff', r=1, halo=0.0),
+                     nu=dict(couvert=0.0, sombre='#000000', clair='#101418', bord='#202830'), L=(0.0, -1.0),
+                     mur='#dfe8e6', ombre='#5a6670', sol_mul='#d8e2e0', veg='#b8c8c0', brume='#8a98a0', brume_k=0.05, expo=1.0,
+                     nuit=True, allume=0.0, lampes=True, vitre_h='#3a4650', vitre_b='#8a98a0',
+                     sprite=dict(mul='#eef4f2', rim='#e8f6ff', rim_amt=0.40, ombre=(0.0, 0.16, 0.34), ton=(0.06, 0.16)),
+                     post=dict(grade=dict(curve=0.22, sat=1.0, shadows=(6, 4, 0)), bloom=0.50, vignette=0.34), part='poussiere'),
     'int_jour': dict(zen='#3f7cc8', mid='#86b6e4', hor='#dcebf6', sol=dict(az=0.3, el=0.55, c='#fff8e0', r=12, halo=0.5),
                      nu=dict(couvert=0.4, sombre='#93a2bb', clair='#ffffff', bord='#ffffff'), L=(-0.6, -0.7),
                      mur='#f6efe4', ombre='#a9a6b4', sol_mul='#f4ecde', veg='#ffffff', brume='#e6e2d8', brume_k=0.05, expo=1.0,
@@ -133,7 +145,7 @@ class Sc:
         self.nom, self.lum_nom, self.etat = nom, lum, etat
         self.lum = dict(LUM[lum])
         self.cartes = []; self.sol_ = None; self.ciel_ = None; self.plafond_ = None
-        self.part = []; self.fenetres = []; self.flaques = []
+        self.part = []; self.fenetres = []; self.flaques = []; self.fumees = []; self._memo = {}
         self.info = dict(x=(-2500.0, 2500.0), reperes={}, murs=[], poussiere='#b8ab98', sol='dur')
         self.look = {}
 
@@ -176,7 +188,6 @@ class Sc:
         couches = []
         nu = lm['nu']
         if nu['couvert'] > 0.01 and not sans_nuages:
-            n = math.hypot(SKY_W * 0.5 - sx, 1) + 1e-6
             for k, (ech, vit, cov, op) in enumerate(((4, 0.10, nu['couvert'], 1.0), (9, 0.22, nu['couvert'] * 0.8, 0.85))):
                 tx = M.nuages(SKY_W, SKY_H, 300 + k * 7, couvert=cov, L=(-0.6 if s['az'] < 0.5 else 0.6, -0.5), sombre=nu['sombre'],
                               clair=nu['clair'], bord=nu['bord'], echelle=ech)
@@ -203,30 +214,39 @@ class Sc:
             w = src.x1 - src.x0; h = src.y1 - src.y0
         else:
             im = src; h = h or w * im.shape[0] / im.shape[1]
-        im = np.array(im, F32, copy=True)
-        if brume and not attrs.get('add'):
-            a = self.brume_amt(d) * (attrs.pop('brume_k', 1.0))
-            if a > 0.004: im[..., :3] = im[..., :3] * (1 - a) + col(self.lum['brume']) * im[..., 3:] * a
-        if attrs.get('add'):
-            tex = np.clip(im[..., :3] + 0.5, 0, 255).astype(np.uint8)
-        else:
-            im[..., :3] *= self.lum['expo']
-            tex = np.clip(im * np.array([1, 1, 1, 255], F32) + 0.5, 0, 255).astype(np.uint8)
+        bk = attrs.pop('brume_k', 1.0)
+        key = (id(im), round(self.brume_amt(d), 2) if brume else -1, bool(attrs.get('add')), bk)
+        tex = self._memo.get(key)                       # même peinture posée plusieurs fois (arbres, bancs…) : une seule texture
+        if tex is None:
+            src_ = im
+            im = np.array(im, F32, copy=True)
+            if brume and not attrs.get('add'):
+                a = self.brume_amt(d) * bk
+                if a > 0.004: im[..., :3] = im[..., :3] * (1 - a) + col(self.lum['brume']) * im[..., 3:] * a
+            if attrs.get('add'):
+                tex = np.clip(im[..., :3] + 0.5, 0, 255).astype(np.uint8)
+            else:
+                im[..., :3] *= self.lum['expo']
+                tex = np.clip(im * np.array([1, 1, 1, 255], F32) + 0.5, 0, 255).astype(np.uint8)
+            self._memo[key] = tex; self._memo[('src', key)] = src_      # (garde la source en vie : id() stable)
         c = dict(tex=tex, x0=float(x0), y0=float(y0), w=float(w), h=float(h), d=float(d)); c.update(attrs)
         self.cartes.append(c)
         return c
 
-    def sol(self, tuile, tk=3.0, trace=None, reflet=0.0, reflet_d=None, horizon=None, plafond=False):
+    def sol(self, tuile, tk=3.0, trace=None, reflet=0.0, reflet_d=None, horizon=None, plafond=False, a=1.0, h=200.0, mul=None, zones=()):
         """sol en perspective : tuile matière (float BGR), tk texels par unité ; trace = Toile en (x, profondeur) posée
         par-dessus (marquages, autres matières, ombres portées) ; reflet 0..0.6 (sol mouillé / poli)."""
         lm = self.lum
-        t8 = np.clip(tuile * mrgb(lm['sol_mul']) * lm['expo'] + 0.5, 0, 255).astype(np.uint8)
+        sm = mrgb(mul or lm['sol_mul'])
+        t8 = np.clip(tuile * sm * lm['expo'] + 0.5, 0, 255).astype(np.uint8)
         s = dict(tuile=t8, tk=float(tk), reflet=float(reflet), reflet_d=reflet_d, brume=col(horizon or lm['brume']),
-                 brume_k=lm['brume_k'])
+                 brume_k=lm['brume_k'], a=float(a), h=float(h))
         if trace is not None:
-            im = trace.im.copy(); im[..., :3] *= mrgb(lm['sol_mul']) * lm['expo']
+            im = trace.im.copy(); im[..., :3] *= sm * lm['expo']
             s['trace'] = np.clip(im * np.array([1, 1, 1, 255], F32) + 0.5, 0, 255).astype(np.uint8)[::-1].copy()   # ligne 0 = profondeur v0
             s['tr'] = (trace.x0, trace.y0, trace.k)
+        s['zones'] = [dict(v0=float(v0), v1=float(v1), tk=float(k2), tuile=np.clip(tu * sm * lm['expo'] + 0.5, 0, 255).astype(np.uint8))
+                      for (v0, v1, tu, k2) in zones]              # autres matières par bande de profondeur (pelouse, trottoir…)
         if plafond: self.plafond_ = s
         else: self.sol_ = s
         return s
@@ -252,9 +272,17 @@ class Sc:
     def flaque(self, x, d, r, c, g=0.4, puls=None):
         self.flaques.append(dict(x=float(x), d=float(d), r=float(r), c=tuple(float(v) for v in col(c)), g=float(g), puls=puls))
 
-    def particules(self, genre, n=40, x=900.0, y=(0.0, 220.0), d=(-120.0, 500.0), c='#fff2d0', taille=1.0, vit=(0.25, 0.05), a=0.5):
+    def particules(self, genre, n=40, x=900.0, y=(0.0, 220.0), d=(-120.0, 500.0), c='#fff2d0', taille=1.0, vit=(0.25, 0.05), a=0.5, suivi=False):
+        """genre : poussiere | pollen | lucioles | braises | neige (points doux) ; pixels (carrés) ; feuilles | cendres (pétales) ;
+        oiseaux ; volutes (bouffées douces : nuages, brume). x = largeur de la zone (autour de la caméra) ; vit = (vx, vy) par image ;
+        suivi=True : la zone suit aussi la caméra en hauteur (ciel, espace : défilement infini)."""
         self.part.append(dict(g=genre, n=int(n), x=float(x), y=tuple(y), d=tuple(d), c=tuple(float(v) for v in col(c)),
-                              t=float(taille), v=tuple(vit), a=float(a), seed=len(self.part) * 31 + 5))
+                              t=float(taille), v=tuple(vit), a=float(a), seed=len(self.part) * 31 + 5, suivi=bool(suivi)))
+
+    def fumee(self, x, d, y=0.0, h=320.0, r=38.0, c='#2c2a30', a=0.55, n=9, vit=0.006, vent=60.0, feu=None):
+        """colonne de fumée animée (bouffées qui montent, grossissent, dérivent et s'effacent) ; feu = couleur d'une lueur à la base"""
+        self.fumees.append(dict(x=float(x), d=float(d), y=float(y), h=float(h), r=float(r), c=tuple(float(v) for v in col(c)),
+                                a=float(a), n=int(n), v=float(vit), vent=float(vent), feu=(tuple(float(v) for v in col(feu)) if feu else None)))
 
     def fen(self, wins, d, dx=0.0):
         """déclare des fenêtres [(x0, y0, x1, y1, allumée)] d'un mur à la profondeur d (scintillement, tremblement, bris)"""
@@ -264,7 +292,7 @@ class Sc:
         self.cartes.sort(key=lambda c: -c['d'])
         look = dict(self.lum['sprite']); look.update(self.look)
         return dict(nom=self.nom, lum=self.lum_nom, etat=self.etat, ciel=self.ciel_, cartes=self.cartes, sol=self.sol_,
-                    plafond=self.plafond_, part=self.part, fenetres=self.fenetres, flaques=self.flaques, info=self.info,
+                    plafond=self.plafond_, part=self.part, fenetres=self.fenetres, flaques=self.flaques, fumees=self.fumees, info=self.info,
                     look=look, post=self.lum['post'], L=self.lum['L'], glitch=bool(self.lum.get('glitch')),
                     brume=tuple(float(v) for v in col(self.lum['brume'])))
 
@@ -319,11 +347,16 @@ def scene(variant):
         tmp = path + f'.{os.getpid()}.tmp'
         with open(tmp, 'wb') as fh: fh.write(zlib.compress(pickle.dumps(S, protocol=4), 1))
         os.replace(tmp, path)
-    for c in S['cartes']: c['mips'] = _mips(c['tex'])
+    mm = {}
+    for c in S['cartes']:
+        k = id(c['tex'])
+        if k not in mm: mm[k] = _mips(c['tex'])
+        c['mips'] = mm[k]
     for key in ('sol', 'plafond'):
         s = S.get(key)
         if s:
             s['mips'] = _mips(s['tuile'], 6)
+            for zn in s.get('zones', ()): zn['mips'] = _mips(zn['tuile'], 6)
             if 'trace' in s: s['tmips'] = _mips(s['trace'], 4)
     for g in S.get('part', ()):
         r = rng(g['seed']); g['r'] = r.random((g['n'], 6)).astype(F32)
@@ -339,7 +372,7 @@ class Proj:
 
     def __init__(self, cam, Wb, Hb, ox=0.0, oy=0.0):
         z = cam['z']
-        self.z = z; self.cx = cam['cx']; self.hc = max(0.5, cam['hc'])
+        self.z = z; self.cx = cam['cx']; self.cy = cam['cy']; self.hc = max(0.5, cam['hc'])
         self.xc = Wb / 2 + ox; self.yh = Hb / 2 + oy + (cam['cy'] - self.hc) * z
         self.F = z * DCAM; self.Wb, self.Hb = Wb, Hb
 
@@ -356,7 +389,7 @@ class Ctx:
 
     def __init__(self, S, P, t, bg, dl, z, dof):
         self.S, self.P, self.t, self.z = S, P, t, z
-        self.base = (0.85 * z + 2.2) if dof is None else float(dof)
+        self.base = (0.65 * z + 2.0) if dof is None else float(dof)
         ev = bg.get('r2ev', ())
         self.chocs = [e for e in ev if e[0] in ('choc', 'souffle') and 0 <= t - e[1] < 170]
         self.lums = [e for e in ev if e[0] == 'lum' and 0 <= t - e[1] < e[7] + 1]
@@ -364,7 +397,7 @@ class Ctx:
         self.dg = list(bg.get('r2dg', ()))
         for k in bg.get('decals', ()) or ():          # marques du moteur (D.decal) -> dégâts au sol
             ty = {'crater': 'cratere', 'scorch': 'brulure', 'crack': 'fissure', 'dirt': 'brulure'}.get(k[0])
-            if ty: self.dg.append((ty, k[1], -k[2] if False else 0.0, k[3] * 2.0, k[4], -1e9, k[2]))
+            if ty: self.dg.append((ty, k[1], 0.0, k[3] * 2.0, k[4], -1e9, k[2]))
         self.acts = [(a['x'], a['y'], a.get('d', 0.0)) for a in (dl.get('actors', ()) if dl else ())]
 
     def sig(self, d):
@@ -440,10 +473,19 @@ def _carte(buf, Q, c, ctx):
     fl = c.get('flotte')
     if fl: y0c = y0c + fl[0] * math.sin(6.2832 * t / fl[1] + fl[2])
     s = P.s(c['d']); sq = s * Q
-    X0 = (P.xc + (c['x0'] - P.cx) * s) * Q
+    dv = c.get('derive')                                      # dérive lente (nuages, débris) : unités monde par image
+    X0 = (P.xc + (c['x0'] + (dv[0] * t if dv else 0.0) - P.cx) * s) * Q
+    if dv: y0c = y0c + dv[1] * t
     Yb = (P.yh + (P.hc - y0c) * s) * Q
     wp, hp = c['w'] * sq, c['h'] * sq
     Hb_, Wb_ = buf.shape[:2]
+    pery = c.get('pery')
+    if pery:                                                  # répétition verticale (ciel : défilement infini en hauteur)
+        ppy = pery * sq
+        for k in range(int(math.floor((Yb - hp - Hb_) / ppy)) + 1, int(math.floor(Yb / ppy)) + 1):
+            c2 = dict(c); c2['pery'] = None; c2['flotte'] = None; c2['y0'] = y0c + k * pery
+            _carte(buf, Q, c2, ctx)
+        return
     if Yb - hp >= Hb_ or Yb <= 0 or wp < 0.6 or hp < 0.6: return
     gain = 1.0
     if c.get('add'):
@@ -483,9 +525,9 @@ def _carte(buf, Q, c, ctx):
             XW, YW = np.meshgrid(xw, yw)
             if c.get('souple'):                                           # drapeau : onde qui court depuis le mât
                 u = np.clip((XW - c['x0'] - (xo - X0) / sq) / c['w'], 0, 1)
-                ph = 0.55 * (XW - c['x0']) - 0.42 * t
+                ph = 7.5 * u - 0.36 * t
                 dxw = c['souple'] * u * 0.5 * np.sin(ph * 0.7 + 1.0)
-                dyw = c['souple'] * u * (np.sin(ph) + 0.35 * np.sin(ph * 2.3 + t * 0.2))
+                dyw = c['souple'] * u * (np.sin(ph) + 0.30 * np.sin(ph * 2.1 + t * 0.2))
                 for e in ctx.chocs:
                     if t - e[1] < 60: dyw = dyw + u * e[4] * 5.0 * math.exp(-(t - e[1]) / 18.0) * np.sin(ph * 1.7)
                 mapx = ((XW - (xo - X0) / sq - c['x0'] - dxw) * (tk / 2 ** L)).astype(F32)
@@ -506,41 +548,53 @@ def _carte(buf, Q, c, ctx):
 
 # ------------------------------------------------------------------ sol (et plafond)
 def _plan(s, P, Wb_, Hb_, ctx, plafond=False, hp=0.0):
-    """sol en perspective -> (image des lignes y0.., y0). plafond : plan horizontal à la hauteur hp (lignes au-dessus)."""
+    """sol en perspective -> (image des lignes y0.., y0, profondeur de chaque ligne). plafond : plan horizontal à la hauteur hp.
+    Le plan est une homographie de l'écran : cv2.warpPerspective par bande de niveau de détail (mip), tuile périodique."""
     if plafond:
-        hrel = hp - P.hc
-        if hrel <= 1: return None
+        hc = hp - P.hc; sgn = -1.0
+        if hc <= 1: return None
         y1 = min(Hb_, int(math.ceil(P.yh)) - 1)
         if y1 <= 0: return None
-        yy = np.arange(0, y1, dtype=F32) + 0.5
-        rows = np.maximum(P.yh - yy, 0.5); hc = hrel; y0 = 0
+        y0 = 0; rows = np.maximum(P.yh - (np.arange(0, y1, dtype=F32) + 0.5), 0.5)
     else:
+        hc = P.hc; sgn = 1.0
         y0 = max(0, int(math.floor(P.yh)) + 1)
         if y0 >= Hb_: return None
-        rows = np.maximum(np.arange(y0, Hb_, dtype=F32) + 0.5 - P.yh, 0.5); hc = P.hc
+        rows = np.maximum(np.arange(y0, Hb_, dtype=F32) + 0.5 - P.yh, 0.5)
     sr = rows / hc                                           # px par unité monde sur cette ligne
     d = P.F / sr - DCAM
-    xs = np.arange(Wb_, dtype=F32) + 0.5 - P.xc
-    u = P.cx + xs[None, :] / sr[:, None]
-    v = np.broadcast_to(d[:, None], u.shape)
-    tk = s['tk']; mips = s['mips']
-    foot = np.maximum(tk / sr, tk * P.F * hc / (rows * rows)) * 0.55
-    lod = np.clip(np.floor(np.log2(np.maximum(foot, 1.0))), 0, len(mips) - 1).astype(np.int32)
+    sg = np.minimum(22.0, ctx.base * np.abs(d) / np.maximum(1.0, DCAM + d))      # flou de profondeur (px) de chaque ligne
+    foot1 = np.maximum(np.maximum(1.0 / sr, P.F * hc / (rows * rows)) * 0.55, sg * 1.3 / sr)      # unités monde couvertes par un px
     out = np.empty((len(rows), Wb_, 3), np.uint8)
-    for L in np.unique(lod):
-        idx = np.where(lod == L)[0]; a, b = idx[0], idx[-1] + 1
-        mp = mips[L]; n = mp.shape[0]; k = tk / (2 ** L)
-        mu = np.mod(u[a:b] * k, n).astype(F32); mv = np.mod(v[a:b] * k, n).astype(F32)
-        out[a:b] = cv2.remap(mp, mu, mv, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+    FL = cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP
+
+    def Hm(k, dx, v0, ya):                                   # px (x, j) de la bande -> texel (u - x0, v - v0)·k, avec dx = cx - x0
+        A = np.array([[k * hc, sgn * k * dx, 0.0], [0.0, -sgn * k * (DCAM + v0), k * P.F * hc], [0.0, sgn, 0.0]])
+        return A @ np.array([[1, 0, 0.5 - P.xc], [0, 1, y0 + ya + 0.5 - P.yh], [0, 0, 1.0]])
+
+    def bandes(lod):
+        for L in np.unique(lod):
+            idx = np.where(lod == L)[0]
+            yield int(L), int(idx[0]), int(idx[-1]) + 1
+
+    def remplir(a0, b0, mips, tk_):
+        lod = np.clip(np.floor(np.log2(np.maximum(foot1[a0:b0] * tk_, 1.0))), 0, len(mips) - 1).astype(np.int32)
+        per = mips[0].shape[1] / tk_                         # période de la tuile (unités monde)
+        for L, a, b in bandes(lod):
+            out[a0 + a:a0 + b] = cv2.warpPerspective(mips[L], Hm(tk_ / 2 ** L, P.cx % per, 0.0, a0 + a), (Wb_, b - a), flags=FL, borderMode=cv2.BORDER_WRAP)
+    remplir(0, len(rows), s['mips'], s['tk'])
+    for zn in s.get('zones', ()):
+        idx = np.where((d >= zn['v0']) & (d < zn['v1']))[0]
+        if len(idx): remplir(int(idx[0]), int(idx[-1]) + 1, zn['mips'], zn['tk'])
     if 'trace' in s:
         x0, v0, kt = s['tr']; tm = s['tmips']
-        lt = np.clip(np.floor(np.log2(np.maximum(foot * kt / tk, 1.0))), 0, len(tm) - 1).astype(np.int32)
-        for L in np.unique(lt):
-            idx = np.where(lt == L)[0]; a, b = idx[0], idx[-1] + 1
-            k = kt / (2 ** L)
-            mu = ((u[a:b] - x0) * k).astype(F32); mv = ((v[a:b] - v0) * k).astype(F32)
-            tr = cv2.remap(tm[L], mu, mv, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
-            over_pm(out[a:b], tr, 0, 0)
+        idx = np.where((d >= v0) & (d <= v0 + tm[0].shape[0] / kt))[0]
+        if len(idx):
+            a0, b0 = int(idx[0]), int(idx[-1]) + 1
+            lt = np.clip(np.floor(np.log2(np.maximum(foot1[a0:b0] * kt, 1.0))), 0, len(tm) - 1).astype(np.int32)
+            for L, a, b in bandes(lt):
+                tr = cv2.warpPerspective(tm[L], Hm(kt / 2 ** L, P.cx - x0, v0, a0 + a), (Wb_, b - a), flags=FL, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+                over_pm(out[a0 + a:a0 + b], tr, 0, 0)
     # brume vers l'horizon + reflet rasant du ciel
     hz = (1 - np.exp(-np.maximum(d, 0) * s['brume_k'] / 1000.0 * 1.6)) * 0.92 + np.clip(0.18 - sr / (P.z + 1e-6) * 0.6, 0, 0.18)
     hz = np.clip(hz, 0, 1).astype(F32)
@@ -646,7 +700,8 @@ def _puff(i):
     if p is None:
         n = 96; yy, xx = np.mgrid[0:n, 0:n].astype(F32); dd = np.hypot(xx - n / 2, yy - n / 2) / (n / 2)
         nz = M.bruit(n, n, 600 + i, base=4, octv=4, tile=False)
-        p = _PUFF[i] = (np.clip(1.15 - dd - 0.55 * (1 - nz), 0, 1) ** 1.2).astype(F32)
+        p = np.clip(1.15 - dd - 0.55 * (1 - nz), 0, 1) ** 1.2
+        p = _PUFF[i] = (p / max(1e-6, float(p.max()))).astype(F32)
     return p
 
 
@@ -684,6 +739,7 @@ def render(cam, bg, f, dl=None):
     # ---- éléments ordonnés du plus loin au plus près
     items = [(c['d'], 0, c) for c in S['cartes'] if c['d'] >= 0]
     for fq in S['flaques']: items.append((fq['d'] + 1.0, 1, fq))
+    for fu in S.get('fumees', ()): items.append((fu['d'], 3, fu))
     for g in ctx.dg:
         if g[0] in ('mur', 'vitre'): items.append((_dg_prof(S, g) - 0.6, 2, g))
     items.sort(key=lambda it: -it[0])
@@ -691,28 +747,37 @@ def render(cam, bg, f, dl=None):
     A = _ciel(S, P, Q, Wa, Ha, t)
     sol = _plan(S['sol'], P, Wf, Hf, ctx) if S['sol'] else None
     Ys = P.yh + P.hc * P.s(DSPLIT)
+    sa = S['sol'].get('a', 1.0) if S['sol'] else 1.0
     if sol is not None:
         img, y0, dep = sol
         _sol_dyn(img, y0, S, P, ctx)
         n_far = int(min(len(img), max(0, math.ceil(Ys) - y0 + 2)))
         if n_far > 0:
             ya = y0 // 2; hh = (y0 + n_far + 1) // 2 - ya
+            hh = min(hh, Ha - ya)
             if hh > 0:
-                part = cv2.resize(img[:n_far], (Wa, hh), interpolation=cv2.INTER_AREA)
-                A[ya:ya + hh] = part[:max(0, min(hh, Ha - ya))]
-    pl = S.get('plafond')
+                part = cv2.resize(img[:n_far], (Wa, (y0 + n_far + 1) // 2 - ya), interpolation=cv2.INTER_AREA)[:hh]
+                if sa < 0.995: cv2.addWeighted(A[ya:ya + hh], 1 - sa, part, sa, 0, dst=A[ya:ya + hh])
+                else: A[ya:ya + hh] = part
+    pl = S.get('plafond'); plaf = None
     if pl:
         r = _plan(pl, P, Wf, Hf, ctx, plafond=True, hp=pl.get('h', 200.0))
         if r is not None:
             pimg = cv2.resize(r[0], (Wa, max(1, len(r[0]) // 2)), interpolation=cv2.INTER_AREA)
             A[:min(Ha, pimg.shape[0])] = pimg[:min(Ha, pimg.shape[0])]
+            plaf = r[0]
     i = 0
     while i < len(items) and items[i][0] >= DSPLIT:
         _item(A, Q, items[i], S, ctx); i += 1
     buf = cv2.resize(A, (Wf, Hf), interpolation=cv2.INTER_LINEAR)
     if sol is not None:
         ys = int(max(y0, min(Hf, math.floor(Ys))))
-        if ys < Hf: buf[ys:] = img[ys - y0:]
+        if ys < Hf:
+            if sa < 0.995: cv2.addWeighted(buf[ys:], 1 - sa, img[ys - y0:], sa, 0, dst=buf[ys:])
+            else: buf[ys:] = img[ys - y0:]
+    if plaf is not None:                                       # plafond proche : pleine résolution
+        yp = int(min(len(plaf), max(0, math.ceil(P.yh - (pl.get('h', 200.0) - P.hc) * P.s(DSPLIT)))))
+        if yp > 0: buf[:yp] = plaf[:yp]
     refl = S['sol'].get('reflet', 0.0) if S['sol'] else 0.0
     rd = (S['sol'].get('reflet_d') if S['sol'] else None)
     done = refl <= 0.01
@@ -751,6 +816,20 @@ def _item(buf, Q, it, S, ctx):
     P = ctx.P
     if kind == 0:
         _carte(buf, Q, o, ctx)
+    elif kind == 3:                                              # colonne de fumée : bouffées qui montent et dérivent
+        s = P.s(o['d']); t = ctx.t
+        if o['feu']:
+            X, Y = P.pt(o['x'], o['y'], o['d'])
+            _lueur(buf, Q, X, Y - o['r'] * 0.4 * s, o['r'] * 2.4 * s, o['r'] * 1.6 * s, o['feu'], 0.5 + 0.12 * math.sin(t * 0.9 + o['x']) + 0.08 * math.sin(t * 2.3))
+        sg = ctx.sig(o['d'])
+        for i in range(o['n']):
+            ph = (t * o['v'] + i / o['n'] + _hash(i + o['x']) * 0.07) % 1.0
+            x = o['x'] + o['vent'] * ph * ph + 9 * math.sin(ph * 7 + i * 2.1) * (0.3 + ph)
+            for e in ctx.chocs:
+                if e[0] == 'choc' and t - e[1] < 60: x += (1 if o['x'] > e[2] else -1) * e[4] * 30 * ph * math.exp(-(t - e[1]) / 25.0)
+            X, Y = P.pt(x, o['y'] + ph * o['h'], o['d'])
+            a = o['a'] * min(1.0, ph * 6) * (1 - ph) ** 1.3
+            _bouffee(buf, Q, X, Y, (o['r'] * (0.45 + 1.5 * ph)) * s + sg, o['c'], a, i)
     elif kind == 1:                                              # flaque de lumière d'une lampe
         g = o['g']
         pu = o.get('puls')
@@ -822,7 +901,7 @@ def _evenements(buf, S, ctx, devant):
             if env <= 0.01: continue
             X, Yf = P.pt(x, 0, 0); _, Ys = P.pt(x, y, 0)
             k = 1.0 / (1.0 + max(0.0, y) / max(20.0, R))
-            _lueur(buf, 1.0, X, Yf, R * P.z * 1.15, max(3.0, R * P.z * 0.26), c, 0.55 * I * env * k)
+            if S['sol'] is not None: _lueur(buf, 1.0, X, Yf, R * P.z * 1.15, max(3.0, R * P.z * 0.26), c, 0.55 * I * env * k)
             _lueur(buf, 1.0, X, Ys, R * P.z * 1.9, R * P.z * 1.5, c, 0.20 * I * env)
         for (x0, y0, x1, y1, d, on) in S['fenetres']:           # vitres : reflets qui tremblent après un choc
             for e in ctx.chocs:
@@ -876,6 +955,7 @@ def _particules(buf, S, ctx, devant):
         x = P.cx + np.mod(x - P.cx + span / 2, span) - span / 2
         hy = g['y'][1] - g['y'][0]
         y = g['y'][0] + np.mod(r[:, 1] * hy + vy * t * (0.5 + r[:, 4]) + 3 * np.sin(t * 0.05 + r[:, 3] * 6.283), hy)
+        if g.get('suivi'): y = P.cy + np.mod(y - P.cy + hy / 2, hy) - hy / 2
         for e in ctx.chocs:                                      # l'air est chassé par l'onde
             age = t - e[1]
             if e[0] == 'choc' and age < 60:
@@ -889,7 +969,13 @@ def _particules(buf, S, ctx, devant):
             if Xi < -40 or Xi > Wb_ + 40 or Yi < -40 or Yi > Hb_ + 40: continue
             sg = ctx.sig(float(d[i]))
             tw = 0.6 + 0.4 * math.sin(t * (0.08 + 0.1 * r[i, 3]) + r[i, 5] * 6.283)
-            if genre in ('feuilles', 'cendres', 'neige_sombre'):
+            if genre == 'oiseaux':
+                rr = max(1.5, g['t'] * float(s[i]) * 5); fl = math.sin(t * 0.5 + i * 2.0) * rr * 0.6
+                pts = np.array([[Xi - rr, Yi - fl], [Xi, Yi], [Xi + rr, Yi - fl]], np.float32)
+                cv2.polylines(buf, [np.round(pts * 16).astype(np.int32)], False, tuple(int(v) for v in g['c']), max(1, int(rr * 0.3)), cv2.LINE_AA, 4)
+            elif genre == 'volutes':
+                _bouffee(buf, 1.0, Xi, Yi, g['t'] * float(s[i]) * (0.6 + 0.8 * r[i, 4]) + sg, g['c'], g['a'] * (0.6 + 0.4 * tw), i)
+            elif genre in ('feuilles', 'cendres', 'neige_sombre'):
                 rr = max(1.0, g['t'] * float(s[i]) * (0.7 + 0.6 * r[i, 4]))
                 ang = (t * (3 + 6 * r[i, 3]) + r[i, 5] * 360) % 360
                 if sg > 2.5: _bouffee(buf, 1.0, Xi, Yi, rr + sg, g['c'], g['a'] * 0.5, i)
@@ -913,15 +999,8 @@ def render_front(frame, cam, bg, f, dl=None):
     t = float(bg.get('r2t', f))
     fr = [c for c in S['cartes'] if c['d'] < 0]
     if not fr and not S.get('part') and not bg.get('r2ev'): return
-    roll = cam.get('roll', 0.0)
     P = Proj(cam, W, H, cam.get('shx', 0.0), cam.get('shy', 0.0))
     ctx = Ctx(S, P, t, bg, dl, cam['z'], bg.get('dof'))
-    if abs(roll) > 0.01:                                         # rare (chocs) : on dessine droit puis on tourne la couche
-        lay = np.zeros((H, W, 3), np.uint8); ref = frame.copy()
-        tmp = frame
-        for c in sorted(fr, key=lambda c: -c['d']): _carte(tmp, 1.0, c, ctx)
-        _evenements(tmp, S, ctx, devant=True); _particules(tmp, S, ctx, devant=True)
-        return
     for c in sorted(fr, key=lambda c: -c['d']): _carte(frame, 1.0, c, ctx)
     _evenements(frame, S, ctx, devant=True)
     _particules(frame, S, ctx, devant=True)
@@ -963,7 +1042,7 @@ def pose(D, decor='cour', lumiere=None, etat='normal', garde=True, etalonnage=Tr
     D.bg = b
     if etalonnage:
         po = S_lum['post']
-        D.post['grade'] = dict(po.get('grade', {})); D.post['bloom_gain'] = po.get('bloom', 0.4); D.post['vignette'] = po.get('vignette', 0.3)
+        D.post['grade'] = dict(po.get('grade', {}), rapide=True); D.post['bloom_gain'] = po.get('bloom', 0.4); D.post['vignette'] = po.get('vignette', 0.3)
     if not getattr(D, '_r2_veille', None):
         D._r2_veille = D.go(_veille(D), cat='real')
     b['r2t'] = _now(D)

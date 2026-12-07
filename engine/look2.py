@@ -128,3 +128,33 @@ def ombres(dst, cam, a, bg):
         A = np.array([[1, 0, 0], [0, -1, 2 * gy], [0, 0, 1.0]])
         pm = gfx.tint_sprite(fr.rgba, alpha=rf * a.get('alpha', 1.0) / (1.0 + alt / 80.0), mul=lk['mul'])
         gfx.warp_pm(dst, pm, A @ R.actor_matrix(cam, fr, aa), soft=max(1.0, cam.z * 0.45))
+
+
+_LUT = {}
+
+
+def etalonne(dst, g):
+    """étalonnage rapide (post['grade'] avec rapide=True) : mul, con, lift, teinte des ombres (shadows) et des hautes lumières
+    (highlights), courbe en S — le tout dans UNE table par canal — puis la saturation. Mêmes clés que render.grade."""
+    key = (g.get('mul'), g.get('con', 1.0), g.get('lift'), g.get('shadows'), g.get('highlights'), g.get('curve', 0.0), g.get('pivot', 0.5))
+    key = tuple(tuple(k) if isinstance(k, (list, tuple)) else k for k in key)
+    lut = _LUT.get(key)
+    if lut is None:
+        from . import render as R
+        if len(_LUT) > 64: _LUT.clear()
+        v = np.arange(256, dtype=np.float32); t = v / 255.0
+        mul = g.get('mul') or (1, 1, 1); con = g.get('con', 1.0); lift = g.get('lift') or (0, 0, 0)
+        sh_, hl_ = g.get('shadows') or (0, 0, 0), g.get('highlights') or (0, 0, 0)
+        cv_ = R._curve_lut(g['curve'], g.get('pivot', 0.5)).astype(np.float32) if g.get('curve', 0.0) > 0.003 else None
+        lut = np.empty((256, 1, 3), np.uint8)
+        for c in range(3):
+            x = v + (1 - t) ** 2 * sh_[c] + t ** 2 * hl_[c]
+            x = np.clip(x * mul[c] * con + lift[c] - (con - 1) * 110 * mul[c], 0, 255)
+            if cv_ is not None: x = np.interp(x, v, cv_)
+            lut[:, 0, c] = np.clip(x + 0.5, 0, 255)
+        _LUT[key] = lut
+    sat = g.get('sat', 1.0)
+    if abs(sat - 1.0) > 0.01:
+        gray = cv2.cvtColor(dst, cv2.COLOR_BGR2GRAY)
+        cv2.addWeighted(dst, sat, cv2.merge([gray, gray, gray]), 1 - sat, 0, dst=dst)
+    cv2.LUT(dst, lut, dst=dst)

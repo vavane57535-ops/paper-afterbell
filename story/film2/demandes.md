@@ -28,3 +28,14 @@ Musiques de l'utilisateur (assets/music/film2/) et leur place :
 | `chronox_transformation.mp3` | s26 | transformation de Chronox ; la musique contient SA VOIX : pas de sous-titres pendant qu'il parle dans la musique, on anime seulement Chronox qui parle |
 | `evan_sacrifice.mp3` | s29 → s30 | Evan explique son plan à Ashura, il compte se faire exploser |
 | `dont_lose_hope.mp3` | s31 → s32 | le noir, Evan sur le point d'exploser, l'énergie de tous les membres arrive, il comprend qu'il y a une autre solution |
+
+
+## 7 décembre — où Chronox parle dans la musique de transformation (mot pour mot)
+> Il parle à 00:28 jusqu'à 00:43 dans lost chronox transformation
+>
+> Il dit:
+> Qu'est ce que j'adore vous voir essayer de vous battre en sachant pertinemment que vous n'avez aucune chance, vous avez peut être les
+> rôles les plus puissant mais je suis au dessus de cette force, BIEN AU DESSUS QUE NIMPORTE QUELLE AUTRE FONDATEUR!! MOURREZ
+
+→ s26, `chronox_transformation.mp3` : de 0:28 à 0:43 de la musique, pas de sous-titres, pas de blip, pas d'autre réplique ; Chronox est
+animé en train de dire cette phrase (moqueur, puis il hurle, puis il attaque sur « MOUREZ »).

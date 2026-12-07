@@ -125,6 +125,11 @@ def _decor(D, quoi, *a, **k):
         return None
 
 
+def _decor_r2(D):
+    b = getattr(D, 'bg', None)
+    return isinstance(b, dict) and str(b.get('variant', '')).startswith('r2.')
+
+
 def _ressort(x, v, cible, w, dt):
     """ressort critique-amorti (solution exacte sur un pas) -> (x, v)"""
     e = math.exp(-w * dt); d = x - cible
@@ -136,8 +141,9 @@ def _ressort(x, v, cible, w, dt):
 class Rig:
     """caméra-ressort du combat. Tourne à chaque image RÉELLE (même pendant un ralenti) sur les positions affichées."""
 
-    def __init__(self, C, zmin=2.6, zmax=6.2, coupe=True):
+    def __init__(self, C, zmin=3.4, zmax=6.2, coupe=True):
         self.C = C; self.D = C.D
+        self._repli = None
         cam = self.D.cam
         self.zmin, self.zmax = zmin, zmax
         self.padx, self.pady = 44.0, 30.0
@@ -196,11 +202,15 @@ class Rig:
             self._last[a.name] = p
         xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
         minx, maxx, miny, maxy = min(xs), max(xs), min(ys), max(ys)
-        zfit = min(W * 0.66 / (maxx - minx + 2 * self.padx), H * 0.58 / (maxy - miny + 2 * self.pady))
+        zfit = min(W * 0.70 / (maxx - minx + 2 * self.padx), H * 0.58 / (maxy - miny + 2 * self.pady))
         loin = zfit < self.zmin * 0.97
         zt = _clamp(zfit, self.zmin, self.zmax) * self.serre
+        if loin: zt *= 1.0 + 0.25 * _clamp((self.zmin - zfit) / self.zmin * 2.0, 0.0, 1.0)   # poursuite : plus ils sont loin,
+                                                                                            # plus on serre celui qu'on suit
         fx_, fy_ = (minx + maxx) / 2, (miny + maxy) / 2
         m = self.meneur if self.meneur in self.suj else None
+        if m is not None: self._repli = m
+        elif loin: m = self._repli if self._repli in self.suj else self.suj[0]   # trop loin l'un de l'autre : on en suit UN, lisible
         if loin and m is not None:                                           # poursuite : le meneur reste dans le cadre
             mx, my = m.x, m.y + m.mid
             fx_ = mx + _clamp((fx_ - mx) * 0.3, -W * 0.2 / zt, W * 0.2 / zt)
@@ -219,7 +229,7 @@ class Rig:
         zt *= 1.0 + 0.16 * lent                                              # le ralenti resserre (travelling avant)
         if self.calme: zt *= 1.0 + 0.05 * math.sin(self.t * 0.011)
         base = min(a.mid for a in self.suj)
-        return fx_, fy_, zt, base, loin
+        return fx_, fy_, zt, base, loin, m
 
     def _run(self):
         D = self.D; cam = D.cam
@@ -228,7 +238,7 @@ class Rig:
             if self.actif and self.suj:
                 cam.mode = 'free'
                 for k in ('cx', 'cy', 'z', 'roll'): cam.tw.pop(k, None)
-                fx_, fy_, zt, base, loin = self._cible()
+                fx_, fy_, zt, base, loin, men = self._cible()
                 self.t += 1
                 t = self.t
                 # toujours en mouvement : dérive lente + respiration du zoom
@@ -248,7 +258,7 @@ class Rig:
                     self.lz, self.vlz = _ressort(self.lz, self.vlz, math.log(zt), self.w_z * (0.6 if self.calme else 1.0), dt)
                 z = math.exp(self.lz)
                 # garde-fou de lisibilité : les sujets (ou le meneur seul en poursuite) restent dans le cadre
-                keep = [self.meneur] if (loin and self.meneur in self.suj) else self.suj
+                keep = [men] if (loin and men is not None) else self.suj
                 limx = W * 0.5 - W * 0.10
                 for a in keep:
                     sx = (a.x - self.x) * z
@@ -284,11 +294,14 @@ class Combat:
     """C = Combat(D, S, A, B, …) : met la scène en temps continu, lance la caméra de combat, prépare le kit de chacun.
     sol = hauteur du sol ; bornes = (xmin, xmax) que les persos ne dépassent pas ; coupe = la caméra recadre d'un coup."""
 
-    def __init__(self, D, S, *combattants, sol=0.0, bornes=None, zmin=2.6, zmax=6.2, coupe=True):
+    def __init__(self, D, S, *combattants, sol=0.0, bornes=None, zmin=3.4, zmax=6.2, coupe=True):
         self.D, self.S = D, S
         self.sol = float(sol); self.bornes = bornes
         self._si = {}
         self.sons = self._sons_valides()
+        self.realiste = True                 # effets « r_… » (engine/fx2.py) s'ils existent ; False = effets du film 1
+        self.poussiere = 'beton'             # couleur de la poussière du sol : sable | beton | terre | fumee | '#hex'
+        self.matiere = 'beton'               # matière des débris : beton | pierre | terre | metal | bois | cristal
         D.warp_on()
         self.gens = []
         for a in combattants: self.inscrit(a)
@@ -441,7 +454,8 @@ class Combat:
         off = kw.pop('off', (0.0, 0.0)); delay = kw.pop('delay', 0)
         sens = kw.pop('sens', 0); au_sol = kw.pop('sol', False); spread = kw.pop('spread', None); rayon = kw.pop('rayon', None)
         kw.pop('pal', None)
-        fx = lambda d, l, **p: D.fx('r_' + nom, int(dur or d), layer or l, attach=attach, off=off, delay=delay, **dict(p, **kw))
+        def fx(_dur, _couche, **p):
+            return D.fx('r_' + nom, int(dur or _dur), layer or _couche, attach=attach, off=off, delay=delay, **dict(p, **kw))
         if nom == 'choc':
             return fx(10 + 5 * f, 'over', x=x, y=y, force=min(1.0, f), couleur=col, angle=ang, sol=s)
         if nom == 'onde':
@@ -462,7 +476,7 @@ class Combat:
             return fx(36 + 14 * f, 'over', x=x, y=y, r=14 + 30 * f, force=min(1.0, 0.45 + 0.5 * f), sol=s, matiere=self.matiere,
                       couleur=None if sc in ('fire', 'white') else col)
         if nom == 'boule':
-            return fx(30, 'over', x=x, y=y, r=rayon or 6.0, couleur='blanc' if blanc else col, sol=s)
+            return fx(30, 'over', x=x, y=y, r=rayon or 6.0, couleur='blanc' if blanc else col, sol=None)   # sol=y : éclaire le sol
         if nom == 'faisceau':
             return fx(30, 'over', x0=x, y0=y, x1=kw.pop('x2', x + 600.0), y1=kw.pop('y2', y), largeur=kw.pop('largeur', 9.0),
                       couleur=col, sol=s)
@@ -485,7 +499,7 @@ class Combat:
             if f >= 0.6 and layer is None: es.append(D.fx('r_vent', int(dur or 12), 'under', dir=dr, n=0, flou=int(10 + 26 * f)))
             return es
         if nom == 'lueur':
-            return fx(6, 'over', x=x, y=y, r=18 + 40 * f, couleur=col, intensite=0.6 + 0.5 * f, sol=False)
+            return fx(6, 'over', x=x, y=y, r=5 + 10 * f, couleur=col, intensite=0.5 + 0.4 * f, sol=False)
         if nom == 'trainee':
             p = dict(len=kw.pop('len', 8), l=kw.pop('l', 9.0), couleur=col, alpha=kw.pop('alpha', 0.7))
             if attach is None: p.update(x=x, y=y)
@@ -644,9 +658,15 @@ class Combat:
                 yield 1
         return D.go(g(), 'fx')
 
+    def _ruban(self, a, dur):
+        """ruban de vitesse lumineux accroché au perso (effet réaliste seulement) -> liste d'effets"""
+        e = self.effet('trainee', 0, 0, 0.6, a.c2['scheme'], 0.0, attach=a, off=(0.0, a.mid), dur=int(dur), l=a.sh.stand_h * 0.3)
+        return [e] if e else []
+
     def _trainee(self, a, dur, n=4, alpha=0.45):
         D = self.D
         a.trail_n = n; a.trail_alpha = alpha; a.trail_step = 1
+        self._ruban(a, int(dur) + 4)
         def g():
             yield int(dur)
             a.trail_n = 0
@@ -670,6 +690,7 @@ class Combat:
         k = r.get('kind')
         if k in (None, 'aucune'): return None
         p = {kk: vv for kk, vv in r.items() if kk != 'kind'}
+        if k in ('envol', 'loin', 'bas'): self.rig.meneur = V
         gen = dict(recul=self._r_recul, flotte=self._r_flotte, haut=self._r_haut, bas=self._r_bas, envol=self._r_envol,
                    loin=self._r_envol, sol=self._r_sol)[k](V, d, **p)
         return S.act(V, gen)
@@ -702,7 +723,7 @@ class Combat:
             yield 1
         yield from self._au_sol(V, d, 0.5, a_terre=a_terre)
 
-    def _au_sol(self, V, d, force=0.5, a_terre=True, glisse=10.0, releve=True, attente=12):
+    def _au_sol(self, V, d, force=0.5, a_terre=True, glisse=10.0, releve=True, attente=8):
         """V touche le sol : poussière, bruit, glisse un peu, reste à terre puis se relève"""
         V.y = self.sol; V.rot = 0.0
         self.effet('poussiere', V.x - 6, self.sol, force, sens=-1); self.effet('poussiere', V.x + 6, self.sol, force, sens=1)
@@ -756,7 +777,7 @@ class Combat:
         self.effet('debris', x, s + 3, force)
         self.effet('onde', x, s, force, sol=True)
         if cratere:
-            self.effet('cratere', x, s, force)
+            if not _decor_r2(D): self.effet('cratere', x, s, force)
             _decor(D, 'degat', x, 'cratere', 18.0 + 16.0 * force)
         self.rig.coup(0.0, -1.0, min(1.0, force))
         self.son('sol', 1.0, at=x, coup=4 if force >= 0.8 else 3); self.son('debris', 0.6, at=x)
@@ -865,6 +886,7 @@ class Combat:
             self._joue(A, 'run', fps=26, loop='loop', air=False)
         self.son('dash', 0.55, at=A)
         A.trail_n = 4; A.trail_alpha = 0.4; A.trail_step = 1
+        ruban = self._ruban(A, 200)
         d0 = sgn(V.x - A.x)
         self.effet('poussiere', A.x, self.sol, 0.5, sens=-d0)
         _decor(D, 'choc', A.x, self.sol, 0.25)
@@ -884,6 +906,7 @@ class Combat:
             k += 1
             yield 1
         A.trail_n = 0
+        self.stop(ruban, 5)
 
     def saut(self, A, x=None, y=None, h=36.0, dur=12, boule=False, atterrit=True):
         """A saute en arc jusqu'à (x, y) ; y = sol par défaut. boule = en boule (catalogue) pendant le saut."""
@@ -947,7 +970,7 @@ class Combat:
         V.jit = 0.5 + 0.45 * pw
         self.rig.coup(d, 0.12, f)
         if pw >= 3: self.rig.interet(hx, hy, 0.5 + 0.2 * (pw - 3))
-        if pw >= 2: _decor(D, 'choc', hx, hy, f)
+        if pw >= 2: _decor(D, 'choc', hx, hy, 0.7 * f)             # un coup secoue le décor ; les vitres n'éclatent (>= 0.8) qu'à pw 5
         if pw >= 3: _decor(D, 'lumiere', hx, hy, COUL.get(sc, sc), 0.5 * f, 60.0 + 60.0 * f, 6)
         kt = getattr(D, 'kit', None)
         if kt and 'tl' in kt:
@@ -994,6 +1017,13 @@ class Combat:
             A.x, A.y = tx, ty
             hx = A.x + d * (reach - m.get('overlap', 2.0) / 2); hy = A.y + (hy - ty)
             n = S.contact_px(A, an['frames'][m['contact']], an['faces'], A.air, V)
+            if n == 0:                                           # portée mesurée trop courte pour CETTE pose de V : A avance
+                for k in range(1, 19):                           # pixel par pixel jusqu'à toucher vraiment
+                    A.x = tx + d * k
+                    n = S.contact_px(A, an['frames'][m['contact']], an['faces'], A.air, V)
+                    if n: break
+                if n: hx += A.x - tx
+                else: A.x = tx
             if n == 0: _avertir(f'image {D.f} : {A.char}.{mv} ne touche pas {V.char} (0 px en commun)')
             D.mark(f'contact_{A.char}_{mv}_{D.f}')
             if res == 'hit':
@@ -1107,7 +1137,7 @@ class Combat:
         D = self.D
         self._libere(A)
         sc = scheme or A.c2['scheme']
-        self.effet('teleport', A.x, A.y + A.mid, 0.6, sc, 0.0)
+        self.effet('teleport', A.x, A.y + A.mid, 0.6, sc, 0.0, pieds=A.y, h=A.sh.stand_h, sens=1)
         self.son('tp_out', 0.7, at=A)
         A.visible = False
         yield max(1, int(vide))
@@ -1126,7 +1156,7 @@ class Combat:
         if cible is not None: A.look(cible)
         if A.y > self.sol + 6: self._joue(A, 'fly' if A.c2['vole'] else 'jump', air=True)
         else: self._pose(A, 'guard', air=False)
-        self.effet('teleport', A.x, A.y + A.mid, 0.6, sc, 0.0)
+        self.effet('teleport', A.x, A.y + A.mid, 0.6, sc, 0.0, pieds=A.y, h=A.sh.stand_h, sens=-1)
         self.son('tp_in', 0.7, at=A)
 
     def clash(self, A, B, coupA=None, coupB=None, pw=3, ralenti='fort', recul=64.0, vitesse=None):
@@ -1222,7 +1252,8 @@ class Combat:
         for i in range(int(n)):
             der = i == n - 1
             d = sgn(V.x - A.x)
-            yield from self.saut(A, x=V.x - d * 46, y=V.y + 44, h=14.0, dur=6, boule=True, atterrit=False)
+            yield from self.saut(A, x=V.x - d * 46, y=V.y + 44, h=14.0, dur=int(_clamp(abs(V.x - A.x) / 22.0, 6, 16)), boule=True,
+                                 atterrit=False)
             yield from self.frappe(A, V, coup, pw=(pw + 1 if der else pw), vite=1.35, recup=1, glisse=9999.0,
                                    ralenti=ralenti_fin if der else None,
                                    reaction=(fin if der else (dict(kind='flotte', dx=8, dy=2, tenue=10) if V.y > self.sol + 6 else None)))
@@ -1281,10 +1312,8 @@ class Combat:
     def _maj_faisceau(self, e, x, y, x2, y2):
         es = e if isinstance(e, list) else [e]
         ang = math.degrees(math.atan2(y2 - y, x2 - x)); ln = math.hypot(x2 - x, y2 - y)
-        for q in es:
-            p = q['p']
-            p['x'], p['y'], p['x2'], p['y2'] = x, y, x2, y2
-            p['ang'] = p['angle'] = ang; p['ln'] = p['longueur'] = ln
+        for q in es:                                              # clés des deux familles d'effets (film 1 : x, y, ang, ln ; r_ : x0…y1)
+            self.D.fx_set(q, x=x, y=y, x2=x2, y2=y2, x0=x, y0=y, x1=x2, y1=y2, ang=ang, ln=ln)
 
     def rayon(self, A, V=None, dur=40, scheme=None, largeur=9.0, touche=True, pousse=150.0, fin='envol', portee=1500.0, pw=4,
               pose=True, explose=True):
@@ -1356,9 +1385,15 @@ class Combat:
         ax, ay = self._bouche(A); bx, by = self._bouche(B)
         f0 = frac(0.0)
         px, py = ax + (bx - ax) * f0, ay + (by - ay) * f0
-        ea = self.effet('faisceau', ax, ay, 1.0, sa, 0.0, x2=px, y2=py, largeur=largeur, dur=int(dur) + 12)
-        eb = self.effet('faisceau', bx, by, 1.0, sb, 180.0, x2=px, y2=py, largeur=largeur, dur=int(dur) + 12)
-        eo = self.effet('boule', px, py, 1.0, 'white', 0.0, rayon=largeur * 1.6, dur=int(dur) + 12)
+        ed = None
+        if self.realiste and 'r_duel' in _fx.FX:                  # un seul effet : deux rayons + boule de collision
+            ed = D.fx('r_duel', int(dur) + 12, 'over', xa=ax, ya=ay, xb=bx, yb=by, u=f0, couleur_a=COUL.get(sa, sa),
+                      couleur_b=COUL.get(sb, sb), largeur=largeur, sol=self.sol)
+            ea = eb = eo = []
+        else:
+            ea = self.effet('faisceau', ax, ay, 1.0, sa, 0.0, x2=px, y2=py, largeur=largeur, dur=int(dur) + 12)
+            eb = self.effet('faisceau', bx, by, 1.0, sb, 180.0, x2=px, y2=py, largeur=largeur, dur=int(dur) + 12)
+            eo = self.effet('boule', px, py, 1.0, 'white', 0.0, rayon=largeur * 1.6, dur=int(dur) + 12)
         self.son('rayon', 0.9, at=A, dur=dur / FPS + 0.6, fo=0.3); self.son('rayon_arc', 0.6, dur=dur / FPS + 0.5, fo=0.3)
         self.son('grondement', 0.7, dur=dur / FPS + 0.6, fo=0.4); self.son('souffle', 0.8, at=px)
         xa0, xb0 = A.x, B.x
@@ -1374,8 +1409,10 @@ class Combat:
             A.jit = B.jit = 0.8
             ax, ay = self._bouche(A); bx, by = self._bouche(B)
             px, py = ax + (bx - ax) * f, ay + (by - ay) * f
-            self._maj_faisceau(ea, ax, ay, px, py); self._maj_faisceau(eb, bx, by, px, py)
-            for q in (eo if isinstance(eo, list) else [eo]): q['p']['x'], q['p']['y'] = px, py
+            if ed is not None: D.fx_set(ed, xa=ax, ya=ay, xb=bx, yb=by, u=f)
+            else:
+                self._maj_faisceau(ea, ax, ay, px, py); self._maj_faisceau(eb, bx, by, px, py)
+                for q in (eo if isinstance(eo, list) else [eo]): D.fx_set(q, x=px, y=py)
             self.rig.interet(px, py, 0.35)
             if i % 2 == 0: self.effet('etincelles', px, py, 0.8, sa if i % 4 == 0 else sb, 90.0, spread=360)
             if i % 7 == 0:
@@ -1386,7 +1423,7 @@ class Combat:
                 self.effet('eclair', px, py, 0.8, 'white', 0.0); self.effet('debris', px, self.sol + 2, 0.4)
             yield 1
         self.rig.trem = 0.0
-        for e in (ea, eb, eo): self.stop(e if isinstance(e, list) else [e], 3)
+        for e in (ea, eb, eo, [ed] if ed is not None else []): self.stop(e if isinstance(e, list) else [e], 3)
         self.ralenti('moyen', at=0)
         if gagnant is not None:
             perd = B if gagnant is A else A
@@ -1447,16 +1484,16 @@ class Combat:
                 x, y = tx, ty; break
             x += dx / dist * vit; y += dy / dist * vit
             if rate: tx += d * vit                                # la boule manquée continue tout droit
-            for q in es: q['p']['x'], q['p']['y'] = x, y
+            for q in es: D.fx_set(q, x=x, y=y)
             k += 1
             if rate and k > abs(V.x - A.x) / vit + 8: break
             yield 1
         self.stop(es, 0)
         if rate:
-            self.explosion(x, max(self.sol + 4, y - 10), 0.5, sc)
+            self.explosion(x, max(self.sol + 4, y - 10), 0.35, sc)
         else:
             self.effet('choc', x, y, FORCE.get(pw, 0.5), sc, 0.0 if d > 0 else 180.0)
-            self.effet('explosion', x, y, 0.35, sc, 0.0)
+            self.effet('explosion', x, y, 0.3, sc, 0.0, r=2.2 * r, debris=0)   # petite : la cible reste lisible
             self.son('explosion1', 0.8, at=x)
             self.rig.coup(d, 0.0, 0.35)
             _decor(D, 'choc', x, y, 0.4); _decor(D, 'lumiere', x, y, COUL.get(sc, sc), 0.7, 90.0, 5)
@@ -1495,10 +1532,15 @@ class Combat:
             if pose: self._pose(a, 'essouffle', air=False)
         if len(acteurs) >= 2: acteurs[0].look(acteurs[1]); acteurs[1].look(acteurs[0])
         self.rig.calme = True; self.rig.meneur = None; self.rig.serre = 1.08; self.rig.trem = 0.0
+        if acteurs: self.rig._repli = acteurs[0]
         if dur: yield int(dur)
 
     def reprise(self):
         self.rig.calme = False; self.rig.serre = 1.0
+
+    def jusqua(self, image):
+        """attend l'image RÉELLE `image` du film (ex. un temps fort de la musique à 12,4 s : int(12.4 * 30)) avant d'enchaîner"""
+        while self.D.f < int(image): yield 1
 
 
 DUR = dict(choc=12, onde=16, poussiere=26, debris=34, etincelles=14, fissure=1, cratere=1, faisceau=30, boule=30, aura=60, eclair=8,
