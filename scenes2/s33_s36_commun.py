@@ -2,6 +2,7 @@
 qui dure pendant les répliques (C.duel_rayons lancé en tâche), petites briques d'effets."""
 import math
 from engine import kit, combat2, decor2
+from engine.director import ease
 
 FPS = 30
 DEMISE = 'assets/music/libres/08_espoir_remontee/heroic_demise.mp3'
@@ -114,30 +115,86 @@ def blanc(D, dur=24, tenue=8, alpha=1.0):
 
 
 # ------------------------------------------------------------------------------------------------ duel de rayons « tenu »
-class Duel:
-    """C.duel_rayons lancé EN TÂCHE pendant que la scène joue les répliques et ses cadrages : le point de choc suit `profil`
-    ((image, position 0 = sur A … 1 = sur B), …). On l'arrête avant son explosion finale par .stop() (la scène décide de la
-    fin : insert, relance, victoire). L'effet survit aux coupes du kit."""
+def nom(a, *noms):
+    """premier nom d'animation / de pose qui existe sur la planche de a (sinon le dernier : l'erreur dira lequel manque)"""
+    for n in noms:
+        if a.sh.cat.has(n): return n
+    return noms[-1]
 
-    def __init__(self, C, A, B, dur, profil, schemes=None, largeur=10.0, sombre_b=True):
+
+class Duel:
+    """C.duel_rayons lancé EN TÂCHE, sans fin, pendant que la scène joue ses répliques et ses cadrages. Le point de choc
+    (0 = sur A … 1 = sur B) se pilote en direct : .vers(valeur, en_images). .stop() l'arrête (insert long, victoire).
+    L'effet survit aux coupes du kit ; le son du rayon est entretenu par tranches de 5 s et coupé net au .stop()."""
+
+    def __init__(self, C, A, B, u=0.5, schemes=None, largeur=10.0, sombre_b=True, vol=0.5, maxi=9000):
         D = C.D
         self.C, self.D, self.A, self.B = C, D, A, B
-        tot = int(dur) + 60
-        pr = tuple((min(1.0, f / float(tot)), v) for f, v in profil) + ((1.0, profil[-1][1]),)
-        self.u_fin = profil[-1][1]
+        self.tot = int(maxi); self.i = 0; self.vol = vol; self.trem = 0.35; self.ja = self.jb = 1.0
+        self.pr = [(0.0, float(u)), (1.0, float(u))]
+        self.fx = None; self.evs = []
         n0 = len(D.fxs)
-        self.t = kit.maintenant(D, C.duel_rayons(A, B, dur=tot, profil=pr, schemes=schemes, largeur=largeur))
-        self.fx = next((e for e in D.fxs[n0:] if e['kind'] == 'r_duel'), None)
-        if self.fx is not None:
-            self.fx['keep'] = True
-            if sombre_b: D.fx_set(self.fx, sombre_b=True)
-        self.fin = D.f + int(dur)
 
-    def reste(self):
-        return max(0, self.fin - self.D.f)
+        def run():
+            g = C.duel_rayons(A, B, dur=self.tot, profil=self.pr, schemes=schemes, largeur=largeur)
+            C.son = lambda *a, **k: None                      # ses sons de départ (prévus pour un duel court) : remplacés
+            try: v = next(g)
+            finally: del C.son
+            self._sons()
+            self.fx = next((e for e in D.fxs[n0:] if e['kind'] == 'r_duel'), None)
+            if self.fx is not None:
+                self.fx['keep'] = True
+                if sombre_b: D.fx_set(self.fx, sombre_b=True)
+            while True:
+                self.i += 1
+                if self.i % 150 == 0: self._sons()
+                j = min(0.8, 3.0 / max(1.0, D.cam.z))         # tremblement des tireurs : discret en gros plan
+                A.jit = j * self.ja; B.jit = j * self.jb
+                C.rig.trem = self.trem
+                yield v
+                try: v = next(g)
+                except StopIteration: return
+        self.t = kit.maintenant(D, run())
+        if self.t is None: self.t = D.tasks[-1] if getattr(D, 'tasks', None) else None
+
+    def _sons(self):
+        D, C = self.D, self.C
+        evs = []; orig = D.sfx
+        def spy(*a, **k):
+            e = orig(*a, **k); evs.append(e); return e
+        D.sfx = spy
+        try:
+            C.son('rayon', self.vol, dur=5.9, fi=0.4, fo=0.8); C.son('rayon_arc', self.vol * 0.6, dur=5.9, fi=0.4, fo=0.8)
+            C.son('grondement', self.vol * 0.8, dur=5.9, fi=0.4, fo=0.8)
+        finally: del D.sfx
+        self.evs = [e for e in evs if isinstance(e, dict)]
+
+    def val(self):
+        u = self.i / float(self.tot); pts = self.pr
+        for (t0, v0), (t1, v1) in zip(pts, pts[1:]):
+            if u <= t1: return v0 + (v1 - v0) * ease((u - t0) / max(1e-6, t1 - t0), 'io')
+        return pts[-1][1]
+
+    def vers(self, v, en=30):
+        """le point de choc glisse vers v (0 = sur A … 1 = sur B) en `en` images"""
+        u0 = self.i / float(self.tot); v0 = self.val()
+        u1 = min(0.9999, u0 + max(1, int(en)) / float(self.tot))
+        self.pr[:] = [(0.0, v0), (u0, v0), (u1, float(v)), (1.0, float(v))]
+
+    def choc(self):
+        (ax, ay), (bx, by) = self.C._bouche(self.A), self.C._bouche(self.B)
+        u = self.val()
+        return ax + (bx - ax) * u, ay + (by - ay) * u
+
+    def puissance(self, p):
+        if self.fx is not None: self.D.fx_set(self.fx, puissance=float(p))
 
     def stop(self, fondu=2):
-        self.t.alive = False
+        D = self.D
+        if self.t is not None: self.t.alive = False
         if self.fx is not None:
-            self.fx['keep'] = False; self.D.stop_fx(self.fx, fondu)
+            self.fx['keep'] = False; D.stop_fx(self.fx, fondu)
         self.C.rig.trem = 0.0
+        for e in self.evs:                                    # le son du rayon s'arrête avec lui
+            if D.f < e['f'] + e.get('dur', 0.0) * FPS:
+                e['dur'] = max(0.06, (D.f - e['f']) / float(FPS) + 0.3); e['fo'] = min(0.3, e['dur'] / 2); e['fi'] = min(e.get('fi', 0.0), e['dur'] / 2)

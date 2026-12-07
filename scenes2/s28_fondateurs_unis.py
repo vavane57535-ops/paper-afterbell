@@ -839,8 +839,40 @@ def build(duree=185.0):
                 if h is AS: yield from C.teleport(AS, devant=X)
                 yield from C.ruee(h, X, coup, pw=3, reaction=dict(kind='envol', vx=vx, vy=vy))
 
+        def q_riposte():
+            """Chronox rend les coups : il cueille Ashura, bouscule Luna, puis échange à toute vitesse avec Erzo"""
+            eq.mene(AS, LU, net=(AS,)); C.sujets(X, AS, meneur=X)
+            yield from C.teleport(X, derriere=AS)
+            yield from C.frappe(X, AS, 'coup_de_pied_croissant', pw=3, reaction=dict(kind='envol', vx=40, vy=5), recup=2)
+            C.sujets(X, LU, meneur=X)
+            yield from C.ruee(X, LU, 'griffe_ronde', pw=3, res='block')
+            yield from C.combo(X, LU, ['coup_de_poing', 'griffe', 'coup_de_pied_haut'], pw=1, pw_fin=3, blocs=(0,),
+                               fin=dict(kind='envol', vx=36, vy=-4))
+            eq.mene(ER); C.sujets(ER, X)
+            yield from C.ruee(ER, X, 'grand_direct', pw=3, res='block')
+            yield from C.rafale(ER, X, dur=64)
+            yield from C.frappe(ER, X, 'uppercut_enflamme', pw=4, reaction=dict(kind='haut', hauteur=140), recup=2)
+
+        def q_salve():
+            """salve : lances du chaos d'Ashura et boules de feu de Luna en même temps, foudre d'Hanane, Ink le renvoie à Erzo"""
+            eq.mene(AS, LU, HN, net=(AS,)); C.sujets(X, AS, LU, meneur=X)
+            yield from C.attendre(X, maxi=30)
+            S.act(LU, O.vole_vers(LU, X.x + 240, X.y + 30, 9))
+            yield from C.teleport(AS, x=X.x - 240, y=X.y + 16)
+            t2 = kit.maintenant(D, C.boules(LU, X, n=3, scheme='fire', vitesse=20.0, pw=2))
+            yield from C.boules(AS, X, n=4, scheme='gold', intervalle=4, vitesse=22.0, pw=2)
+            yield from D.join(t2)
+            C.sujets(HN, X)
+            yield from O.foudre_hanane(HN, 20)
+            eq.mene(IK, ER); C.sujets(IK, X)
+            yield from C.frappe(IK, X, 'poussee_psychique', pw=3, reaction=dict(kind='envol', vx=44, vy=0))
+            C.sujets(ER, X)
+            yield from C.ruee(ER, X, 'grand_direct_b', pw=4, reaction=dict(kind='envol', vx=50, vy=6))
+
         yield from p_ashura_hanane()
+        print(f'  [calage] p_prison : image {D.f}')
         yield from p_prison_et_poing()
+        print(f'  [calage] p_ping_pong : image {D.f} ; poing = {D.marks.get("poing_erzo")}')
         yield from p_ping_pong()
         # ---- #38 : le serveur entier est illuminé
         D.flash(6, alpha=0.7)
@@ -873,10 +905,13 @@ def build(duree=185.0):
                     decor2.lumiere(D, cx, 120, '#ffd890', 0.7, 400, 8); kit.sfx(D, 'puissance/explosions/explosion_lointaine_02', 0.45)
                 yield 1
         tl = D.go(lumieres((DK.x + SK.x) / 2, 300), 'fx')
-        yield 22
-        yield from F.L(40, pose='bras_ouverts_exaspere', pos='bas')
-        yield from F.L(41, pose='explique_main_tendue', pos='bas')
-        yield from F.L(42, pose='main_tendue', pos='bas')
+        yield 30
+        kit.gros_plan(D, DK)                                                               # gros plans : le sous-titre ne les cache pas
+        yield from F.L(40, pose='bras_ouverts_exaspere')
+        kit.gros_plan(D, SK)
+        yield from F.L(41, pose='explique_main_tendue')
+        kit.gros_plan(D, DK)
+        yield from F.L(42, pose='main_tendue')
         tl.alive = False
         DK.visible = SK.visible = False
 
@@ -905,7 +940,7 @@ def build(duree=185.0):
         O.niveau(-2.5)
         C.camera(True, coupe=True)
         T = im(218.3)
-        for ph in (q_erzo, q_luna, q_ink, q_ashura, q_hanane, q_duo, q_tous):
+        for ph in (q_erzo, q_luna, q_ink, q_riposte, q_ashura, q_hanane, q_duo, q_tous, q_salve):
             if D.f > T - 200: break
             f0 = D.f
             yield from ph()
