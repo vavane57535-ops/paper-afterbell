@@ -11,12 +11,16 @@ blanche ou rose selon la lumière) d'où sortent des pics enneigés ; plus haut,
   - les CERCLES d'entraînement tracés dans la terre (centre x = 260, d = 0 ; rayons 112, 80, 34) ;
   - les ROCHERS à traverser : rocher 1 (x = 455, d = 8, 44 × 40) et rocher 2 (x = 575, d = 12, 54 × 47) + 4 rochers du
     parcours d'obstacles (PARCOURS, tous derrière les persos : d 26 à 50, rien ne masque un perso dans la zone de jeu) ;
-  - herbes rases qui ondulent au vent (bord du plateau, touffes au pied des rochers, touffes floues au premier plan hors de la
-    zone de jeu), cairn et drapeau
-    de tissu qui claque (x = 130, d = 272), deux escarpements rocheux avec des pins tordus de chaque côté (|x| > 720).
+  - HERBES qui ondulent au vent, se couchent aux chocs et s'écartent sous les pieds : touffes d'herbe d'altitude (brins verts
+    et secs, épis, quelques edelweiss) le long du bord et éparses sur le plateau DERRIÈRE la zone de jeu (d 40..300, jamais
+    sur les cercles), au pied de la pierre et des rochers ; bande d'herbe rase au bord ; touffes floues au premier plan hors
+    de la zone de jeu ; cairn et drapeau de tissu qui claque (x = 130, d = 272) ; escarpements rocheux avec des pins tordus
+    de chaque côté (|x| > 720, jusqu'à ±2300 pour les plans très larges).
 Lumières : dore (après-midi doré, défaut), jour, crepuscule (= le COUCHER de soleil, soleil bas droit devant au-dessus des
 nuages). NB : decor2 traduit le nom « coucher » en « dore » (alias général des lumières) ; pour le coucher de soleil de s15,
 passer lumiere='crepuscule'.
+Caméra : z >= 0.9 (en dessous, le ciel du moteur est plus étroit que l'écran) ; plans larges du sommet et des serveurs :
+caméra levée (ex. cx -120, cy 210, z 1.9, hc 58) ; « la caméra s'éloigne » : jusqu'à z 0.9, cy 270, hc 190.
 États (cumulatifs, dans l'ordre du récit) : normal (s14 début) ; dessin (+ le dessin du Maître) ; perce (+ rocher 1 troué de
 part en part) ; brise (+ rocher 2 fendu, éclats au sol).
 
@@ -53,7 +57,8 @@ ETATS = ('normal', 'dessin', 'perce', 'brise')
 POUSSIERE = '#b49a78'
 # escarpements des côtés : (x centre, d, largeur, hauteur, graine)
 _ESCARPS = ((-1420.0, 232.0, 300.0, 140.0, 24), (-1080.0, 262.0, 400.0, 200.0, 21), (-860.0, 176.0, 210.0, 92.0, 22), (-748.0, 96.0, 80.0, 34.0, 23),
-            (1430.0, 242.0, 280.0, 130.0, 34), (1110.0, 252.0, 440.0, 215.0, 31), (880.0, 166.0, 230.0, 100.0, 32), (792.0, 82.0, 76.0, 32.0, 33))
+            (1430.0, 242.0, 280.0, 130.0, 34), (1110.0, 252.0, 440.0, 215.0, 31), (880.0, 166.0, 230.0, 100.0, 32), (792.0, 82.0, 76.0, 32.0, 33),
+            (-2000.0, 150.0, 560.0, 250.0, 25), (-1700.0, 40.0, 300.0, 120.0, 26), (2010.0, 160.0, 580.0, 260.0, 35), (1720.0, 50.0, 320.0, 125.0, 36))
 _PINS = ((-940.0, 236.0, 150.0), (-1240.0, 284.0, 190.0), (1000.0, 216.0, 140.0), (1300.0, 270.0, 175.0))
 _HERBE = ('#4a4a24', '#7a7a36', '#c4b464')          # herbe rase d'altitude, un peu sèche
 
@@ -65,7 +70,7 @@ REPERES = dict(
     cercles=dict(x=CERCLES[0], d=CERCLES[1], rayons=CERCLES[2]),
     rochers=[dict(x=r['x'], d=r['d'], largeur=r['w'], haut=r['h']) for r in ROCHERS],
     parcours=[dict(x=p[0], d=p[1], largeur=p[2], haut=p[3]) for p in PARCOURS],
-    bord=BORD, cairn=CAIRN, escarpements=((-1600.0, -700.0), (740.0, 1600.0)))
+    bord=BORD, cairn=CAIRN, escarpements=((-2300.0, -700.0), (740.0, 2300.0)))
 INFO = dict(x=X_JEU, reperes=REPERES, murs=[], sol='terre', poussiere=POUSSIERE)
 
 
@@ -83,11 +88,19 @@ def _ciel_espace(fond, force, etoiles, seed=31):
         esp = esp + (col('#6a3ad0') * (smoothstep(0.55, 0.95, n1) * 0.24)[..., None] + col('#2a6ae0') * (smoothstep(0.58, 0.95, n2) * 0.22)[..., None]
                      + col('#e04a9a') * (smoothstep(0.35, 0.65, n1 * n2) * 0.12)[..., None])
         r = rng(seed + 2); n = int(1500 * etoiles)
-        xs, ys = r.integers(0, SKY_W, n), (r.random(n) ** 1.5 * SKY_H * 0.86).astype(int)
+        xs, ys = r.integers(0, SKY_W, n), ((0.07 + 0.79 * r.random(n) ** 1.5) * SKY_H).astype(int)   # (aucune étoile tout en haut)
         st = np.zeros((SKY_H, SKY_W), F32); st[ys, xs] = (r.random(n) ** 3 * 210 + 45).astype(F32)
         st = st + cv2.GaussianBlur(st, (0, 0), 1.0) * 2.4
         esp = esp + st[..., None] * np.array([1.0, 0.95, 0.92], F32)
-        return g * (1 - w) + esp * w
+        out = g * (1 - w) + esp * w
+        # au-dessus du haut de la texture, le moteur répète sa 1re ligne (caméra très levée) : on lisse le haut horizontalement
+        # pour que cette répétition reste un dégradé doux (sans stries verticales)
+        nb = int(SKY_H * 0.12); p = 200
+        top = np.pad(out[:nb], ((0, 0), (p, p), (0, 0)), mode='wrap')
+        top = cv2.GaussianBlur(top, (0, 0), 60.0)[:, p:-p]
+        k = smoothstep(0.12, 0.0, v[:nb])[..., None]
+        out[:nb] = out[:nb] * (1 - k) + top * k
+        return out
     return f
 
 
@@ -347,10 +360,18 @@ def _cercle(cx, cv, R, n=None, a0=-math.pi / 2, u=1.0):
 
 
 def _ombre_sol(sc, S_, x, v, w, h, a=0.45, blur=5.0):
-    """ombre portée d'un objet (pied x ± w/2 à la profondeur v, hauteur h) dans le sens de la lumière du lieu"""
+    """ombre portée d'un objet (pied x ± w/2 à la profondeur v, hauteur h) dans le sens de la lumière du lieu ; longueur
+    bornée (soleil bas : pas de longues bandes sombres sur tout le plateau) et bout qui s'efface (4 tronçons dégressifs)"""
     shear, flat, amt = sc.lum['sprite']['ombre']
     dx = shear * h * 0.85; dv = flat * h * 4.0
-    S_.poly([(x - w / 2, v), (x + w / 2, v), (x + w / 2 * 0.7 + dx, v + dv), (x - w / 2 * 0.7 + dx, v + dv)], (18, 12, 22), a * min(1.0, amt / 0.36), blur=blur)
+    ln = math.hypot(dx, dv); lmax = min(170.0, 1.6 * h + 20.0)
+    if ln > lmax: dx, dv = dx * lmax / ln, dv * lmax / ln
+    aa = a * min(1.0, amt / 0.36)
+    for q in range(4):
+        u0, u1 = q / 4.0, (q + 1) / 4.0
+        w0, w1 = w / 2 * (1 - 0.3 * u0), w / 2 * (1 - 0.3 * u1)
+        S_.poly([(x - w0 + dx * u0, v + dv * u0), (x + w0 + dx * u0, v + dv * u0), (x + w1 + dx * u1, v + dv * u1), (x - w1 + dx * u1, v + dv * u1)],
+                (18, 12, 22), aa * (1.0 - 0.22 * q), blur=blur)
     S_.ell(x, v + 1, w * 0.55, max(2.0, w * 0.10), (12, 8, 14), 0.55, blur=2.0)            # contact
 
 
@@ -498,11 +519,11 @@ def sommet(lum, etat):
     S_.ell(CERCLES[0], CERCLES[1] + 4, 150, 130, '#c4a47c', 0.22, blur=14.0)                              # terre battue, plus claire
     S_.ell(-240, -8, 150, 70, '#c4a47c', 0.18, blur=14.0)
     cx_, cv_, Rs = CERCLES
-    for i, R in enumerate(Rs): _sillon(S_, _cercle(cx_, cv_, R), 2.6 if i < 2 else 2.0, 0.62)
+    for i, R in enumerate(Rs): _sillon(S_, _cercle(cx_, cv_, R), 2.6 if i < 2 else 2.0, 0.80)
     for q in range(12):                                                              # rayons et repères du cercle d'entraînement
         a = q * math.pi / 6
-        if q % 3 == 0: _sillon(S_, [(cx_ + 84 * math.cos(a), cv_ + 84 * math.sin(a)), (cx_ + 108 * math.cos(a), cv_ + 108 * math.sin(a))], 1.8, 0.55)
-        else: S_.ell(cx_ + 96 * math.cos(a), cv_ + 96 * math.sin(a), 2.0, 2.0, '#2a1e14', 0.45)
+        if q % 3 == 0: _sillon(S_, [(cx_ + 84 * math.cos(a), cv_ + 84 * math.sin(a)), (cx_ + 108 * math.cos(a), cv_ + 108 * math.sin(a))], 1.8, 0.72)
+        else: S_.ell(cx_ + 96 * math.cos(a), cv_ + 96 * math.sin(a), 2.0, 2.0, '#2a1e14', 0.6)
     S_.ligne(_cercle(cx_, cv_, 128, 120), '#3a2a1c', 9.0, 0.10, blur=3.0)            # anneau usé (on y court en rond)
     r = rng(91)
     for q in range(90):                                                              # traces de pas
@@ -513,10 +534,10 @@ def sommet(lum, etat):
         S_.ell(x, v, 2.4, 1.2, '#2c2016', 0.22)
     if dessin:                                                                       # le dessin du Maître : grand cercle + petits cercles
         dx_, dv_, R0, dist, rp, n = DESSIN
-        _sillon(S_, _cercle(dx_, dv_, R0), 2.3, 0.85, frais=True)
+        _sillon(S_, _cercle(dx_, dv_, R0), 2.3, 0.95, frais=True)
         for k in range(n):
             a = -math.pi / 2 + k * 2 * math.pi / n
-            _sillon(S_, _cercle(dx_ + dist * math.cos(a), dv_ + dist * math.sin(a), rp, 18), 1.5, 0.75, frais=True)
+            _sillon(S_, _cercle(dx_ + dist * math.cos(a), dv_ + dist * math.sin(a), rp, 18), 1.5, 0.90, frais=True)
         for q in range(30):                                                          # terre remuée le long du tracé
             a = r.random() * 6.283; rr = R0 + 1.6 + 1.8 * r.random(); S_.ell(dx_ + rr * math.cos(a), dv_ + rr * math.sin(a), 0.8, 0.5, '#d8bc90', 0.25, blur=0.4)
     for q in range(320):                                                             # cailloux
@@ -539,6 +560,8 @@ def sommet(lum, etat):
     for (x, d, w, h, sd) in PARCOURS: _ombre_sol(sc, S_, x, d + 3, w * 0.9, h, 0.40, 3.5)
     _ombre_sol(sc, S_, CAIRN[0], CAIRN[1] - 2, 36, 30, 0.35, 5.0)
     S_.rect(X0, BORD - 22, X1, V1, (20, 16, 18), 0.30, blur=8.0)                     # le sol s'assombrit avant le bord
+    fx_ = smoothstep(X0, X0 + 260.0, Xg) * smoothstep(X1, X1 - 260.0, Xg) * smoothstep(V0, V0 + 160.0, Vg)
+    S_.im *= fx_[..., None]                                                          # bords de la trace fondus (aucune couture au sol)
     sc.sol(_terre(), tk=3.0, trace=S_, zones=[(BORD + 5.0, 1e9, _mer(sc), 0.5)])
     # ---- premier plan : herbes floues qui ondulent ; air ; vent ; lumière
     for i, (x, d, w, h) in enumerate(((-1120, -120, 60, 9), (-820, -150, 50, 8), (880, -110, 46, 8), (1180, -160, 60, 9))):

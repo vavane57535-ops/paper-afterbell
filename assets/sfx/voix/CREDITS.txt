@@ -2,7 +2,7 @@ CRÉDITS DES BRUITAGES — assets/sfx/voix/
 ========================================================================
 Uniquement de vrais enregistrements téléchargés (aucun son synthétisé par nous).
 Traitement appliqué : découpe, suppression du silence, fondu 5 ms / 10 ms, 48 kHz 16 bits, crête -1 dBFS.
-133 fichiers, 24 sources (+ 43 petites voix du film 2 dans film2/, voir la fin du fichier).
+133 fichiers, 24 sources (+ 44 petites voix du film 2 dans film2/, voir la fin du fichier).
 
 À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
   - « 24 cute fighting game voice recordings » par bart (Bart Kelsey) — voix : sa femme, à l’hélium ; lien opengameart.org demandé — CC-BY 3.0 — https://opengameart.org/content/24-cute-fighting-game-voice-recordings
@@ -163,222 +163,14 @@ Fichiers (24) : cri_attaque_homme_01.wav, cri_attaque_homme_02.wav, cri_attaque_
 Licences : CC0 1.0 = https://creativecommons.org/publicdomain/zero/1.0/
            CC-BY 3.0 = https://creativecommons.org/licenses/by/3.0/ ; CC-BY 4.0 = https://creativecommons.org/licenses/by/4.0/
            Soundimage = https://soundimage.org/ (attribution : « Sound effects: Eric Matyas, www.soundimage.org »)
+
 ========================================================================
 PETITES VOIX DU FILM 2
 (assets/sfx/voix/film2/<cle>_v2_<n>.wav — catalogue : film2/catalog.json ; détails : film2/LISEZ-MOI.txt)
 ========================================================================
 Vrais enregistrements de comédiens téléchargés (aucun son synthétisé par nous, aucune transposition, aucun changement de vitesse).
 Traitement : découpe serrée, passe-haut 40–70 Hz, fondus 3–90 ms, mono 48 kHz 16 bits, crête RMS 50 ms -12,5 dBFS, crête vraie ≤ -1 dBFS.
-43 fichiers, 26 sources.
-
-À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
-  - « Voice Pack │ Universal Spurts » par Alba MacKenna (Alba_Mac) — CC-BY 4.0 — https://opengameart.org/content/voice-pack%E2%94%82universal-spurts
-  - « Grunt 2 » par n3b — CC-BY 3.0 — https://opengameart.org/content/grunt-2
-  - « Doh » par n3b — CC-BY 3.0 — https://opengameart.org/content/doh
-  - « Oh Yeah » par n3b — CC-BY 3.0 — https://opengameart.org/content/oh-yeah
-  - « Hmmm *thinking* voice pack (female, tomboyish low tone) » par Jean Myna (@JeanMyna_VA) — CC-BY 3.0 — https://opengameart.org/content/hmmm-thinking-voice-pack-female-tomboyish-low-tone-voice-over-vocal-sound-for-character
-  - « Aha! voice pack (female fighter) » par Jean Myna (@JeanMyna_VA) — CC-BY 3.0 — https://opengameart.org/content/aha-voice-pack-female-fighter-voice-over-vocal-sound-for-character
-  - Lemmasoft : « Partial Voicing Sample pack (Male) » (compilé sur OpenGameArt par ShatteredReality, « lemmasoft-assets-voice », zip voice_cc_by) par Belgerum — CC-BY — https://lemmasoft.renai.us/forums/viewtopic.php?f=52&t=54042 (via https://opengameart.org/content/lemmasoft-assets-voice)
-  - « LICH's Horror Voicepack » (The Cultist, version « vanilla » non traitée) par LICH_REAPER — CC-BY 3.0 — https://opengameart.org/content/lichs-horror-voicepack
-  - « Male hey » par TaniCorn — CC-BY 4.0 — https://opengameart.org/content/male-hey
-  - « Male gotcha » par TaniCorn — CC-BY 4.0 — https://opengameart.org/content/male-gotcha
-  Pour Belgerum, la version de la licence CC-BY n'est pas précisée (voir le bloc détaillé) : vérifier avant publication.
-  Les sources CC0 ne demandent rien, mais on les remercie aussi : Brandon Song (wolfwoot), Joseph SARDIN et Axeline T. (BigSoundBank),
-  Manuel Senfft (Wyrmsun), AuraVoice, Supergeek, RUOK, xathien, Eugene Loza (eugeneloza), Kenney.nl (voix Jeffrey M. Smith), IgnasD, mujtaba-io.
-
-DÉTAIL PAR SOURCE
-------------------------------------------------------------------------
-Pack    : OpenGameArt : « Voice Clip Pack - Male Adventurer RPG »
-Auteur  : Brandon Song (wolfwoot)
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/voice-clip-pack-male-adventurer-rpg
-Perso   : evan
-Fichiers (4) : evan_v2_1.wav, evan_v2_2.wav, evan_v2_3.wav, evan_v2_4.wav
-
-Pack    : OpenGameArt : « Voice Pack │ Universal Spurts »
-Auteur  : Alba MacKenna (Alba_Mac)
-Licence : CC-BY 4.0
-URL     : https://opengameart.org/content/voice-pack%E2%94%82universal-spurts
-Perso   : ashura
-Fichiers (4) : ashura_v2_1.wav, ashura_v2_2.wav, ashura_v2_3.wav, ashura_v2_4.wav
-
-Pack    : OpenGameArt : « Grunt 2 »
-Auteur  : n3b
-Licence : CC-BY 3.0
-URL     : https://opengameart.org/content/grunt-2
-Perso   : erzo
-Fichiers (1) : erzo_v2_1.wav
-
-Pack    : OpenGameArt : « Doh »
-Auteur  : n3b
-Licence : CC-BY 3.0
-URL     : https://opengameart.org/content/doh
-Perso   : erzo
-Fichiers (1) : erzo_v2_2.wav
-
-Pack    : OpenGameArt : « Oh Yeah »
-Auteur  : n3b
-Licence : CC-BY 3.0
-URL     : https://opengameart.org/content/oh-yeah
-Perso   : erzo
-Fichiers (1) : erzo_v2_3.wav
-
-Pack    : OpenGameArt : « Hmmm *thinking* voice pack (female, tomboyish low tone) »
-Auteur  : Jean Myna (@JeanMyna_VA)
-Licence : CC-BY 3.0
-URL     : https://opengameart.org/content/hmmm-thinking-voice-pack-female-tomboyish-low-tone-voice-over-vocal-sound-for-character
-Perso   : luna
-Fichiers (2) : luna_v2_1.wav, luna_v2_3.wav
-
-Pack    : OpenGameArt : « Aha! voice pack (female fighter) »
-Auteur  : Jean Myna (@JeanMyna_VA)
-Licence : CC-BY 3.0
-URL     : https://opengameart.org/content/aha-voice-pack-female-fighter-voice-over-vocal-sound-for-character
-Perso   : luna
-Fichiers (1) : luna_v2_2.wav
-
-Pack    : Lemmasoft : « Partial Voicing Sample pack (Male) » (compilé sur OpenGameArt par ShatteredReality, « lemmasoft-assets-voice », zip voice_cc_by)
-Auteur  : Belgerum
-Licence : CC-BY (version non précisée) d'après sources_voice_oga.txt de la compilation, qui range Belgerum dans le zip « voice_cc_by » ; la page OpenGameArt de la compilation n'affiche qu'une licence, CC-BY-SA 3.0 (l'autre pack, de dorne, est en CC BY-SA 4.0) — à confirmer sur le fil Lemmasoft avant publication ; au pire, CC-BY-SA 3.0 : créditer de la même façon
-URL     : https://lemmasoft.renai.us/forums/viewtopic.php?f=52&t=54042 (via https://opengameart.org/content/lemmasoft-assets-voice)
-Perso   : ink
-Fichiers (3) : ink_v2_1.wav, ink_v2_2.wav, ink_v2_3.wav
-
-Pack    : BigSoundBank : « Santa Claus, Oh Oh Oh #5 » (#2078)
-Auteur  : Joseph SARDIN (BigSoundBank)
-Licence : CC0 1.0 (domaine public)
-URL     : https://bigsoundbank.com/santa-claus-oh-oh-oh-5-s2078.html
-Perso   : darky
-Fichiers (1) : darky_v2_1.wav
-
-Pack    : BigSoundBank : « Santa Claus, Oh Oh Oh #1 » (#2074)
-Auteur  : Joseph SARDIN (BigSoundBank)
-Licence : CC0 1.0 (domaine public)
-URL     : https://bigsoundbank.com/santa-claus-oh-oh-oh-1-s2074.html
-Perso   : darky
-Fichiers (1) : darky_v2_2.wav
-
-Pack    : BigSoundBank : « Santa Claus, Oh Oh Oh #2 » (#2075)
-Auteur  : Joseph SARDIN (BigSoundBank)
-Licence : CC0 1.0 (domaine public)
-URL     : https://bigsoundbank.com/santa-claus-oh-oh-oh-2-s2075.html
-Perso   : darky
-Fichiers (1) : darky_v2_3.wav
-
-Pack    : BigSoundBank : « Surprise Exclamation » (#3534)
-Auteur  : Axeline T. (voix) et Joseph SARDIN (enregistrement), BigSoundBank
-Licence : CC0 1.0 (domaine public)
-URL     : https://bigsoundbank.com/surprise-exclamation-s3534.html
-Perso   : hanane
-Fichiers (1) : hanane_v2_1.wav
-
-Pack    : OpenGameArt : « LICH's Horror Voicepack » (The Cultist, version « vanilla » non traitée)
-Auteur  : LICH_REAPER
-Licence : CC-BY 3.0
-URL     : https://opengameart.org/content/lichs-horror-voicepack
-Perso   : chronox
-Fichiers (4) : chronox_v2_1.wav, chronox_v2_2.wav, chronox_v2_3.wav, chronox_v2_4.wav
-
-Pack    : OpenGameArt : « German Voices » (voix commandées pour le jeu Wyrmsun)
-Auteur  : Manuel Senfft (comédien), publié par Andrettin
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/german-voices-0
-Perso   : maitre
-Fichiers (2) : maitre_v2_1.wav, maitre_v2_3.wav
-
-Pack    : OpenGameArt : « Proto-Germanic Voices » (voix commandées pour le jeu Wyrmsun)
-Auteur  : Manuel Senfft (comédien), publié par Andrettin
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/proto-germanic-voices
-Perso   : maitre
-Fichiers (1) : maitre_v2_2.wav
-
-Pack    : OpenGameArt : « Do you remember laughter? »
-Auteur  : Supergeek
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/do-you-remember-laughter
-Perso   : admin
-Fichiers (2) : admin_v2_1.wav, admin_v2_2.wav
-
-Pack    : OpenGameArt : « Japanese Female Alien/Robot Vocal SFX »
-Auteur  : RUOK
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/japanese-female-alienrobot-vocal-sfx
-Perso   : itsu
-Fichiers (2) : itsu_v2_1.wav, itsu_v2_2.wav
-
-Pack    : OpenGameArt : « Male hey »
-Auteur  : TaniCorn
-Licence : CC-BY 4.0
-URL     : https://opengameart.org/content/male-hey
-Perso   : fondateur1
-Fichiers (1) : fondateur1_v2_1.wav
-
-Pack    : OpenGameArt : « Male gotcha »
-Auteur  : TaniCorn
-Licence : CC-BY 4.0
-URL     : https://opengameart.org/content/male-gotcha
-Perso   : fondateur1
-Fichiers (1) : fondateur1_v2_2.wav
-
-Pack    : OpenGameArt : « Steampunk Fantasy Voices »
-Auteur  : xathien
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/steampunk-fantasy-voices
-Perso   : fondateur2
-Fichiers (2) : fondateur2_v2_1.wav, fondateur2_v2_2.wav
-
-Pack    : OpenGameArt : « Voice acting sketch [Open Dungeons] » (voix « Hero »)
-Auteur  : Eugene Loza (eugeneloza)
-Licence : CC0 1.0 (domaine public ; pack en double licence CC0 / CC-BY-SA 3.0, utilisé sous CC0)
-URL     : https://opengameart.org/content/voice-acting-sketch-open-dungeons
-Perso   : fondateur
-Fichiers (1) : fondateur_v2_1.wav
-
-Pack    : OpenGameArt : « Voiceover Pack (40+ lines) » (voix masculine)
-Auteur  : Kenney.nl, voix Jeffrey M. Smith
-Licence : CC0 1.0 (domaine public ; crédit « Kenney.nl » apprécié)
-URL     : https://opengameart.org/content/voiceover-pack-40-lines
-Perso   : organisateur
-Fichiers (2) : organisateur_v2_1.wav, organisateur_v2_2.wav
-
-Pack    : OpenGameArt : « Au yeah »
-Auteur  : IgnasD
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/au-yeah
-Perso   : moderateur
-Fichiers (1) : moderateur_v2_1.wav
-
-Pack    : OpenGameArt : « Aggressive NPC sounds "Hey", "I will kill you" »
-Auteur  : mujtaba-io
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/aggressive-npc-sounds-hey-i-will-kill-you
-Perso   : membre
-Fichiers (1) : membre_v2_1.wav
-
-Pack    : OpenGameArt : « oh alright! »
-Auteur  : AuraVoice (Nocturnal_Vanguard)
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/oh-alright
-Perso   : chann
-Fichiers (1) : chann_v2_1.wav
-
-Pack    : OpenGameArt : « Silly me »
-Auteur  : AuraVoice (Nocturnal_Vanguard)
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/silly-me
-Perso   : chann
-Fichiers (1) : chann_v2_2.wav
-
-Anciennes petites voix du film 2 (chann_1.wav, chronox_1.wav, … sans « _v2 ») : copies accélérées / ralenties des voix du pack de
-l'utilisateur, laissées sur le disque mais RETIRÉES du moteur (engine/film2.py, VOIX2) ; elles n'apparaissent plus dans le film.
-========================================================================
-PETITES VOIX DU FILM 2
-(assets/sfx/voix/film2/<cle>_v2_<n>.wav — catalogue : film2/catalog.json ; détails : film2/LISEZ-MOI.txt)
-========================================================================
-Vrais enregistrements de comédiens téléchargés (aucun son synthétisé par nous, aucune transposition, aucun changement de vitesse).
-Traitement : découpe serrée, passe-haut 40–70 Hz, fondus 3–90 ms, mono 48 kHz 16 bits, crête RMS 50 ms -12,5 dBFS, crête vraie ≤ -1 dBFS.
-43 fichiers, 26 sources.
+44 fichiers, 25 sources.
 
 À METTRE DANS LE GÉNÉRIQUE (licences avec attribution obligatoire) :
   - « Voice Pack │ Universal Spurts » par Alba MacKenna (Alba_Mac) — CC-BY 4.0 — https://opengameart.org/content/voice-pack%E2%94%82universal-spurts
@@ -388,12 +180,12 @@ Traitement : découpe serrée, passe-haut 40–70 Hz, fondus 3–90 ms, mono 48 
   - « Hmmm *thinking * voice pack Female tomboyish low-tone voice over | Vocal sound for character » par Jean Myna (@JeanMyna_VA) — CC-BY 3.0 — https://opengameart.org/content/hmmm-thinking-voice-pack-female-tomboyish-low-tone-voice-over-vocal-sound-for-character
   - « Aha! voice pack Female Fighter Voice Over | Vocal sound for character » par Jean Myna (@JeanMyna_VA) — CC-BY 3.0 — https://opengameart.org/content/aha-voice-pack-female-fighter-voice-over-vocal-sound-for-character
   - Lemmasoft : « Partial Voicing Sample pack (Male) » (compilé sur OpenGameArt par ShatteredReality, « lemmasoft-assets-voice », zip voice_cc_by) par Belgerum — CC-BY — https://lemmasoft.renai.us/forums/viewtopic.php?f=52&t=54042 (via https://opengameart.org/content/lemmasoft-assets-voice)
-  - « LICH's Horror Voicepack » (The Cultist, version « vanilla » non traitée) par LICH_REAPER — CC-BY 3.0 — https://opengameart.org/content/lichs-horror-voicepack
   - « Male hey » par TaniCorn — CC-BY 4.0 — https://opengameart.org/content/male-hey
   - « Male gotcha » par TaniCorn — CC-BY 4.0 — https://opengameart.org/content/male-gotcha
+  - « LICH's Horror Voicepack » (The Victim, fichier « relieved ») par LICH_REAPER — CC-BY 3.0 — https://opengameart.org/content/lichs-horror-voicepack
   Pour Belgerum, la version de la licence CC-BY n'est pas précisée (voir le bloc détaillé) : vérifier avant publication.
-  Les sources CC0 ne demandent rien, mais on les remercie aussi : Brandon Song (wolfwoot), Joseph SARDIN et Axeline T. (BigSoundBank),
-  Manuel Senfft (Wyrmsun), AuraVoice, Supergeek, RUOK, xathien, Eugene Loza (eugeneloza), Kenney.nl (voix Jeffrey M. Smith), IgnasD, mujtaba-io.
+  Les sources CC0 ne demandent rien, mais on les remercie aussi : Brandon Song (wolfwoot), Joseph SARDIN (BigSoundBank), qubodup,
+  SkyRae, AuraVoice, Supergeek, RUOK, xathien, Eugene Loza (eugeneloza), Kenney.nl (voix Jeffrey M. Smith), IgnasD, mujtaba-io.
 
 DÉTAIL PAR SOURCE
 ------------------------------------------------------------------------
@@ -474,34 +266,6 @@ URL     : https://bigsoundbank.com/santa-claus-oh-oh-oh-2-s2075.html
 Perso   : darky
 Fichiers (1) : darky_v2_3.wav
 
-Pack    : BigSoundBank : « Surprise Exclamation » (#3534)
-Auteur  : Axeline T. (voix) et Joseph SARDIN (enregistrement), BigSoundBank
-Licence : CC0 1.0 (domaine public)
-URL     : https://bigsoundbank.com/surprise-exclamation-s3534.html
-Perso   : hanane
-Fichiers (1) : hanane_v2_1.wav
-
-Pack    : OpenGameArt : « LICH's Horror Voicepack » (The Cultist, version « vanilla » non traitée)
-Auteur  : LICH_REAPER
-Licence : CC-BY 3.0
-URL     : https://opengameart.org/content/lichs-horror-voicepack
-Perso   : chronox
-Fichiers (4) : chronox_v2_1.wav, chronox_v2_2.wav, chronox_v2_3.wav, chronox_v2_4.wav
-
-Pack    : OpenGameArt : « German Voices » (voix commandées pour le jeu Wyrmsun)
-Auteur  : Manuel Senfft (comédien), publié par Andrettin
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/german-voices-0
-Perso   : maitre
-Fichiers (2) : maitre_v2_1.wav, maitre_v2_3.wav
-
-Pack    : OpenGameArt : « Proto-Germanic Voices » (voix commandées pour le jeu Wyrmsun)
-Auteur  : Manuel Senfft (comédien), publié par Andrettin
-Licence : CC0 1.0 (domaine public)
-URL     : https://opengameart.org/content/proto-germanic-voices
-Perso   : maitre
-Fichiers (1) : maitre_v2_2.wav
-
 Pack    : OpenGameArt : « Do you remember laughter? »
 Auteur  : Supergeek
 Licence : CC0 1.0 (domaine public)
@@ -578,6 +342,43 @@ Licence : CC0 1.0 (domaine public)
 URL     : https://opengameart.org/content/silly-me
 Perso   : chann
 Fichiers (1) : chann_v2_2.wav
+
+Pack    : OpenGameArt : « evil laughter »
+Auteur  : qubodup
+Licence : CC0 1.0 (domaine public)
+URL     : https://opengameart.org/content/evil-laughter
+Perso   : chronox
+Fichiers (3) : chronox_v2_5.wav, chronox_v2_7.wav, chronox_v2_8.wav
+
+Pack    : OpenGameArt : « Female Warrior Cheer »
+Auteur  : SkyRae
+Licence : CC0 1.0 (domaine public ; pack proposé en CC0 / CC-BY 3.0 / CC-BY-SA 3.0 / OGA-BY 3.0 / GPL, utilisé sous CC0 ; autrice créditée quand même)
+URL     : https://opengameart.org/content/female-warrior-cheer
+Perso   : hanane
+Fichiers (3) : hanane_v2_2.wav, hanane_v2_3.wav, hanane_v2_4.wav
+
+Pack    : OpenGameArt : « LICH's Horror Voicepack » (The Victim, fichier « relieved »)
+Auteur  : LICH_REAPER
+Licence : CC-BY 3.0
+URL     : https://opengameart.org/content/lichs-horror-voicepack
+Perso   : maitre
+Fichiers (3) : maitre_v2_8.wav, maitre_v2_9.wav, maitre_v2_10.wav
+
+Petites voix v2 RETIRÉES du film à la relecture du 2026-12-08 (fichiers laissés sur le disque pour les rendus en cours, plus dans VOIX2) :
+  - hanane_v2_1.wav : Axeline T. (voix) et Joseph SARDIN (enregistrement), BigSoundBank — CC0 1.0 — https://bigsoundbank.com/surprise-exclamation-s3534.html — un seul clip, soufflé (HNR ≈ 2,7 dB) et coupé en pleine voyelle
+  - chronox_v2_1.wav : LICH_REAPER — CC-BY 3.0 — https://opengameart.org/content/lichs-horror-voicepack — Chronox change de comédien (registre trop grave, celui de Metallix ; le comédien passe au Maître)
+  - chronox_v2_2.wav : LICH_REAPER — CC-BY 3.0 — https://opengameart.org/content/lichs-horror-voicepack — Chronox change de comédien (le comédien LICH_REAPER passe au Maître : un seul perso par comédien)
+  - chronox_v2_3.wav : LICH_REAPER — CC-BY 3.0 — https://opengameart.org/content/lichs-horror-voicepack — souffle bruité (HNR ≈ 0,5 dB), voix de monstre
+  - chronox_v2_4.wav : LICH_REAPER — CC-BY 3.0 — https://opengameart.org/content/lichs-horror-voicepack — voix craquée, grondement de monstre
+  - maitre_v2_1.wav : Manuel Senfft (comédien), publié par Andrettin — CC0 1.0 — https://opengameart.org/content/german-voices-0 — mot allemand « Ja. »
+  - maitre_v2_2.wav : Manuel Senfft (comédien), publié par Andrettin — CC0 1.0 — https://opengameart.org/content/proto-germanic-voices — mot (« Ja ? »)
+  - maitre_v2_3.wav : Manuel Senfft (comédien), publié par Andrettin — CC0 1.0 — https://opengameart.org/content/german-voices-0 — mot allemand du genre « Jawohl »
+  - chronox_v2_6.wav : qubodup — CC0 1.0 — https://opengameart.org/content/evil-laughter — remplacé par chronox_v2_8 (même rire recoupé d'un creux à l'autre : il ne finit plus dans le souffle)
+  - maitre_v2_4.wav : LICH_REAPER — CC-BY 3.0 — https://opengameart.org/content/lichs-horror-voicepack — murmure de « Cultist » à 77 Hz : registre horreur, pas celui du Maître
+  - maitre_v2_5.wav : LICH_REAPER — CC-BY 3.0 — https://opengameart.org/content/lichs-horror-voicepack — remplacé par maitre_v2_10 (même prise recoupée à la fin de la voix, sans la queue de souffle)
+  - maitre_v2_6.wav : LICH_REAPER — CC-BY 3.0 — https://opengameart.org/content/lichs-horror-voicepack — cri de combat de « Cultist » : autre registre que les soupirs du Maître
+  - maitre_v2_7.wav : LICH_REAPER — CC-BY 3.0 — https://opengameart.org/content/lichs-horror-voicepack — prise la plus soufflée, fin craquée à 77 Hz
+  (si un rendu déjà fait les contient encore, garder ces lignes au générique de ce rendu).
 
 Anciennes petites voix du film 2 (chann_1.wav, chronox_1.wav, … sans « _v2 ») : copies accélérées / ralenties des voix du pack de
 l'utilisateur, laissées sur le disque mais RETIRÉES du moteur (engine/film2.py, VOIX2) ; elles n'apparaissent plus dans le film.

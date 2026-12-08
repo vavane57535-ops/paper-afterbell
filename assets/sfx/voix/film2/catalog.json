@@ -666,9 +666,10 @@
    "petite_voix",
    "hanane",
    "film2",
-   "v2"
+   "v2",
+   "retire"
   ],
-  "description": "Petite voix de Hanane (film 2) : « Wah ! » (début du « Waaah » surpris, avec fondu). À jouer au début d'une réplique. Jeune femme énergique et combative comme Surge ; comédienne utilisée nulle part ailleurs. Seule prise propre et voisée du fichier (le « H! » du début est écrêté à 0 dBFS et soufflé).",
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Hanane (film 2) : « Wah ! » (début du « Waaah » surpris, avec fondu). À jouer au début d'une réplique. Jeune femme énergique et combative comme Surge ; comédienne utilisée nulle part ailleurs. Seule prise propre et voisée du fichier (le « H! » du début est écrêté à 0 dBFS et soufflé).",
   "duree_s": 0.575,
   "intensite": "forte",
   "perso": "hanane",
@@ -690,7 +691,8 @@
    "niveau_10ms_fin_dbfs": -39.8,
    "transposition": "aucune",
    "vitesse": "1.00 (inchangée)"
-  }
+  },
+  "retire_de_voix2": "2026-12-08 : un seul clip, soufflé (HNR ≈ 2,7 dB) et coupé en pleine voyelle"
  },
  {
   "fichier": "voix/film2/chronox_v2_1.wav",
@@ -699,9 +701,10 @@
    "petite_voix",
    "chronox",
    "film2",
-   "v2"
+   "v2",
+   "retire"
   ],
-  "description": "Petite voix de Chronox (film 2) : « Mmm-ah. » murmure grave, bouche fermée qui s'ouvre. À jouer au début d'une réplique. Méchant sombre, froid et maîtrisé : voix d'homme naturellement très grave (F0 ≈ 75 Hz), aucune transposition.",
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Chronox (film 2) : « Mmm-ah. » murmure grave, bouche fermée qui s'ouvre. À jouer au début d'une réplique. Méchant sombre, froid et maîtrisé : voix d'homme naturellement très grave (F0 ≈ 75 Hz), aucune transposition.",
   "duree_s": 0.402,
   "intensite": "faible",
   "perso": "chronox",
@@ -723,7 +726,8 @@
    "niveau_10ms_fin_dbfs": -76.1,
    "transposition": "aucune",
    "vitesse": "1.00 (inchangée)"
-  }
+  },
+  "retire_de_voix2": "2026-12-08 : Chronox change de comédien (registre trop grave, celui de Metallix ; le comédien passe au Maître)"
  },
  {
   "fichier": "voix/film2/chronox_v2_2.wav",
@@ -732,9 +736,10 @@
    "petite_voix",
    "chronox",
    "film2",
-   "v2"
+   "v2",
+   "retire"
   ],
-  "description": "Petite voix de Chronox (film 2) : « Hmm… » sinistre qui retombe. À jouer au début d'une réplique. Le « Hmm… » sinistre de « Intéressant. », « Je vois. ».",
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Chronox (film 2) : « Hmm… » sinistre qui retombe. À jouer au début d'une réplique. Le « Hmm… » sinistre de « Intéressant. », « Je vois. ».",
   "duree_s": 0.435,
   "intensite": "faible",
   "perso": "chronox",
@@ -756,7 +761,8 @@
    "niveau_10ms_fin_dbfs": -78.6,
    "transposition": "aucune",
    "vitesse": "1.00 (inchangée)"
-  }
+  },
+  "retire_de_voix2": "2026-12-08 : Chronox change de comédien (le comédien LICH_REAPER passe au Maître : un seul perso par comédien)"
  },
  {
   "fichier": "voix/film2/chronox_v2_3.wav",
@@ -765,9 +771,10 @@
    "petite_voix",
    "chronox",
    "film2",
-   "v2"
+   "v2",
+   "retire"
   ],
-  "description": "Petite voix de Chronox (film 2) : « Hm-hm… » ricanement de gorge grave et retenu (claquement de lèvres du début retiré). À jouer au début d'une réplique. Le petit ricanement méprisant (« Vous m'amusez. »).",
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Chronox (film 2) : « Hm-hm… » ricanement de gorge grave et retenu (claquement de lèvres du début retiré). À jouer au début d'une réplique. Le petit ricanement méprisant (« Vous m'amusez. »).",
   "duree_s": 0.514,
   "intensite": "faible",
   "perso": "chronox",
@@ -789,7 +796,8 @@
    "niveau_10ms_fin_dbfs": -77.6,
    "transposition": "aucune",
    "vitesse": "1.00 (inchangée)"
-  }
+  },
+  "retire_de_voix2": "2026-12-08 : souffle bruité (HNR ≈ 0,5 dB), voix de monstre"
  },
  {
   "fichier": "voix/film2/chronox_v2_4.wav",
@@ -798,9 +806,10 @@
    "petite_voix",
    "chronox",
    "film2",
-   "v2"
+   "v2",
+   "retire"
   ],
-  "description": "Petite voix de Chronox (film 2) : « Mmmh… » grondement grave, voix craquée. À jouer au début d'une réplique. Menace froide, sans cri.",
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Chronox (film 2) : « Mmmh… » grondement grave, voix craquée. À jouer au début d'une réplique. Menace froide, sans cri.",
   "duree_s": 0.601,
   "intensite": "faible",
   "perso": "chronox",
@@ -822,7 +831,8 @@
    "niveau_10ms_fin_dbfs": -81.5,
    "transposition": "aucune",
    "vitesse": "1.00 (inchangée)"
-  }
+  },
+  "retire_de_voix2": "2026-12-08 : voix craquée, grondement de monstre"
  },
  {
   "fichier": "voix/film2/maitre_v2_1.wav",
@@ -831,9 +841,10 @@
    "petite_voix",
    "maitre",
    "film2",
-   "v2"
+   "v2",
+   "retire"
   ],
-  "description": "Petite voix de Le Maître (film 2) : « Ja. » (« oui », en allemand) calme, une syllabe. À jouer au début d'une réplique. Homme mûr, posé, autorité naturelle ; acquiescement calme (« Bien entendu. », « Oui. »). Comédien professionnel, utilisé nulle part ailleurs.",
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Le Maître (film 2) : « Ja. » (« oui », en allemand) calme, une syllabe. À jouer au début d'une réplique. Homme mûr, posé, autorité naturelle ; acquiescement calme (« Bien entendu. », « Oui. »). Comédien professionnel, utilisé nulle part ailleurs.",
   "duree_s": 0.384,
   "intensite": "faible",
   "perso": "maitre",
@@ -855,7 +866,8 @@
    "niveau_10ms_fin_dbfs": -69.8,
    "transposition": "aucune",
    "vitesse": "1.00 (inchangée)"
-  }
+  },
+  "retire_de_voix2": "2026-12-08 : mot allemand « Ja. »"
  },
  {
   "fichier": "voix/film2/maitre_v2_2.wav",
@@ -864,9 +876,10 @@
    "petite_voix",
    "maitre",
    "film2",
-   "v2"
+   "v2",
+   "retire"
   ],
-  "description": "Petite voix de Le Maître (film 2) : Syllabe brève qui monte (question : « Ja ? »). À jouer au début d'une réplique. Pour ses questions (« Pourquoi ? », « Est-il encore un fondateur ? »).",
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Le Maître (film 2) : Syllabe brève qui monte (question : « Ja ? »). À jouer au début d'une réplique. Pour ses questions (« Pourquoi ? », « Est-il encore un fondateur ? »).",
   "duree_s": 0.416,
   "intensite": "faible",
   "perso": "maitre",
@@ -888,7 +901,8 @@
    "niveau_10ms_fin_dbfs": -70.5,
    "transposition": "aucune",
    "vitesse": "1.00 (inchangée)"
-  }
+  },
+  "retire_de_voix2": "2026-12-08 : mot (« Ja ? »)"
  },
  {
   "fichier": "voix/film2/maitre_v2_3.wav",
@@ -897,9 +911,10 @@
    "petite_voix",
    "maitre",
    "film2",
-   "v2"
+   "v2",
+   "retire"
   ],
-  "description": "Petite voix de Le Maître (film 2) : Deux syllabes posées et douces (mot allemand non identifié, du genre « Jawohl »). À jouer au début d'une réplique. Ton posé et bienveillant.",
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Le Maître (film 2) : Deux syllabes posées et douces (mot allemand non identifié, du genre « Jawohl »). À jouer au début d'une réplique. Ton posé et bienveillant.",
   "duree_s": 0.465,
   "intensite": "faible",
   "perso": "maitre",
@@ -921,7 +936,8 @@
    "niveau_10ms_fin_dbfs": -72.3,
    "transposition": "aucune",
    "vitesse": "1.00 (inchangée)"
-  }
+  },
+  "retire_de_voix2": "2026-12-08 : mot allemand du genre « Jawohl »"
  },
  {
   "fichier": "voix/film2/admin_v2_1.wav",
@@ -1414,6 +1430,478 @@
    "f0_mediane_hz": 235.8,
    "niveau_10ms_debut_dbfs": -54.3,
    "niveau_10ms_fin_dbfs": -67.9,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/chronox_v2_5.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "chronox",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Chronox (film 2) : « Aah… » tenu, satisfait et froid (F0 ≈ 125 Hz). À jouer au début d'une réplique. Méchant sûr de lui : souffle tenu et posé, sans mot ; homme adulte au registre médium-grave naturel, aucune transposition (plus rien de la voix de Darky ni du registre de Metallix).",
+  "duree_s": 0.461,
+  "intensite": "faible",
+  "perso": "chronox",
+  "source": "https://opengameart.org/content/evil-laughter",
+  "pack": "OpenGameArt : « evil laughter »",
+  "auteur": "qubodup",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/evil-laughter/qubodupevillaughter.flac",
+   "traitement": "découpe 3.255–3.716 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 40 ms, mono 48 kHz 16 bits, gain +2.0 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -2.2 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    3.255,
+    3.716
+   ],
+   "f0_mediane_hz": 125.3,
+   "niveau_10ms_debut_dbfs": -53.3,
+   "niveau_10ms_fin_dbfs": -74.8,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/chronox_v2_6.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "chronox",
+   "film2",
+   "v2",
+   "retire"
+  ],
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Chronox (film 2) : « Ha-ha-ha-ha… » petit rire de méchant qui s'éteint. À jouer au début d'une réplique. Le ricanement demandé par la relecture, pour « Vous m'amusez. » ; coupé après la partie écrêtée de la source (à partir de 1,33 s).",
+  "duree_s": 0.47,
+  "intensite": "moyenne",
+  "perso": "chronox",
+  "source": "https://opengameart.org/content/evil-laughter",
+  "pack": "OpenGameArt : « evil laughter »",
+  "auteur": "qubodup",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/evil-laughter/qubodupevillaughter.flac",
+   "traitement": "découpe 1.330–1.800 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 8 ms / de sortie 30 ms, mono 48 kHz 16 bits, gain -3.9 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.0 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    1.33,
+    1.8
+   ],
+   "f0_mediane_hz": null,
+   "niveau_10ms_debut_dbfs": -34.6,
+   "niveau_10ms_fin_dbfs": -46.6,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  },
+  "retire_de_voix2": "2026-12-08 : remplacé par chronox_v2_8 (même rire recoupé d'un creux à l'autre : il ne finit plus dans le souffle)"
+ },
+ {
+  "fichier": "voix/film2/maitre_v2_4.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "maitre",
+   "film2",
+   "v2",
+   "retire"
+  ],
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Le Maître (film 2) : « Hmm… » grave et posé, bouche fermée (F0 ≈ 77 Hz). À jouer au début d'une réplique. Vieux maître calme et exigeant : murmure sans mot (remplace les mots allemands « Ja » / « Jawohl »). Comédien LICH_REAPER, retiré de Chronox : un seul perso par comédien.",
+  "duree_s": 0.558,
+  "intensite": "faible",
+  "perso": "maitre",
+  "source": "https://opengameart.org/content/lichs-horror-voicepack",
+  "pack": "OpenGameArt : « LICH's Horror Voicepack » (The Cultist, version « vanilla » non traitée)",
+  "auteur": "LICH_REAPER",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav",
+   "traitement": "découpe 19.635–20.193 s du fichier d'origine, passe-haut 40 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 40 ms, mono 48 kHz 16 bits, gain +17.6 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.1 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    19.635,
+    20.193
+   ],
+   "f0_mediane_hz": 77.3,
+   "niveau_10ms_debut_dbfs": -54.2,
+   "niveau_10ms_fin_dbfs": -81.0,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  },
+  "retire_de_voix2": "2026-12-08 : murmure de « Cultist » à 77 Hz : registre horreur, pas celui du Maître"
+ },
+ {
+  "fichier": "voix/film2/maitre_v2_5.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "maitre",
+   "film2",
+   "v2",
+   "retire"
+  ],
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Le Maître (film 2) : « Ahh. » doux, soupir posé (F0 ≈ 165 Hz). À jouer au début d'une réplique. Pour « Bien entendu. », « Restez derrière moi. ».",
+  "duree_s": 0.465,
+  "intensite": "faible",
+  "perso": "maitre",
+  "source": "https://opengameart.org/content/lichs-horror-voicepack",
+  "pack": "OpenGameArt : « LICH's Horror Voicepack » (The Victim, fichier « relieved »)",
+  "auteur": "LICH_REAPER",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lichs-horror-voicepack-victim/victim_-_relieved.wav",
+   "traitement": "découpe 9.035–9.500 s du fichier d'origine, passe-haut 40 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 10 ms / de sortie 40 ms, mono 48 kHz 16 bits, gain +8.3 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.8 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    9.035,
+    9.5
+   ],
+   "f0_mediane_hz": 165.8,
+   "niveau_10ms_debut_dbfs": -38.7,
+   "niveau_10ms_fin_dbfs": -65.1,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  },
+  "retire_de_voix2": "2026-12-08 : remplacé par maitre_v2_10 (même prise recoupée à la fin de la voix, sans la queue de souffle)"
+ },
+ {
+  "fichier": "voix/film2/maitre_v2_6.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "maitre",
+   "film2",
+   "v2",
+   "retire"
+  ],
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Le Maître (film 2) : « Hmmh. » tenu qui retombe (F0 ≈ 106 Hz). À jouer au début d'une réplique. Pour ses questions posées (« Pourquoi n'as-tu pas demandé de l'aide ? »).",
+  "duree_s": 0.495,
+  "intensite": "faible",
+  "perso": "maitre",
+  "source": "https://opengameart.org/content/lichs-horror-voicepack",
+  "pack": "OpenGameArt : « LICH's Horror Voicepack » (The Cultist, combat, version « vanilla » non traitée)",
+  "auteur": "LICH_REAPER",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lichs-horror-voicepack/cultist_-_combat_vanilla.wav",
+   "traitement": "découpe 33.655–34.150 s du fichier d'origine, passe-haut 40 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 40 ms, mono 48 kHz 16 bits, gain +5.4 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -6.8 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    33.655,
+    34.15
+   ],
+   "f0_mediane_hz": 98.3,
+   "niveau_10ms_debut_dbfs": -52.9,
+   "niveau_10ms_fin_dbfs": -63.9,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  },
+  "retire_de_voix2": "2026-12-08 : cri de combat de « Cultist » : autre registre que les soupirs du Maître"
+ },
+ {
+  "fichier": "voix/film2/maitre_v2_7.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "maitre",
+   "film2",
+   "v2",
+   "retire"
+  ],
+  "description": "RETIRÉ DU FILM (plus dans VOIX2, fichier gardé pour les rendus en cours) — Petite voix de Le Maître (film 2) : « Hah. » bref, amusé (F0 ≈ 130–160 Hz). À jouer au début d'une réplique. Petit souffle amusé du maître (« Nous verrons combien de temps cette conviction survivra. »).",
+  "duree_s": 0.395,
+  "intensite": "faible",
+  "perso": "maitre",
+  "source": "https://opengameart.org/content/lichs-horror-voicepack",
+  "pack": "OpenGameArt : « LICH's Horror Voicepack » (The Victim, fichier « relieved »)",
+  "auteur": "LICH_REAPER",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lichs-horror-voicepack-victim/victim_-_relieved.wav",
+   "traitement": "découpe 25.775–26.170 s du fichier d'origine, passe-haut 40 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 8 ms / de sortie 40 ms, mono 48 kHz 16 bits, gain +7.1 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -6.3 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    25.775,
+    26.17
+   ],
+   "f0_mediane_hz": 146.0,
+   "niveau_10ms_debut_dbfs": -40.3,
+   "niveau_10ms_fin_dbfs": -72.3,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  },
+  "retire_de_voix2": "2026-12-08 : prise la plus soufflée, fin craquée à 77 Hz"
+ },
+ {
+  "fichier": "voix/film2/hanane_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "hanane",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Hanane (film 2) : « Ha ! » une syllabe, vive et moqueuse. À jouer au début d'une réplique. Jeune femme énergique et crâneuse comme Surge ; autrice utilisée nulle part ailleurs dans le film 2 (dans le film 1, seulement des cris de combat de Hanane elle-même, 0,37–3,99 s du fichier : ces passages ne sont pas repris).",
+  "duree_s": 0.207,
+  "intensite": "moyenne",
+  "perso": "hanane",
+  "source": "https://opengameart.org/content/female-warrior-cheer",
+  "pack": "OpenGameArt : « Female Warrior Cheer »",
+  "auteur": "SkyRae",
+  "licence": "CC0 1.0 (domaine public ; pack proposé en CC0 / CC-BY 3.0 / CC-BY-SA 3.0 / OGA-BY 3.0 / GPL, utilisé sous CC0 ; autrice créditée quand même)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/oga_female-warrior-cheer/weirdwarriornosieslol.mp3",
+   "traitement": "découpe 5.078–5.285 s du fichier d'origine, passe-haut 80 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 5 ms / de sortie 40 ms, mono 48 kHz 16 bits, gain -0.7 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -1.6 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    5.078,
+    5.285
+   ],
+   "f0_mediane_hz": 329.6,
+   "niveau_10ms_debut_dbfs": -44.8,
+   "niveau_10ms_fin_dbfs": -70.1,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/hanane_v2_3.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "hanane",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Hanane (film 2) : « Heh-heh ! » petit rire moqueur en deux temps. À jouer au début d'une réplique. La moquerie de Surge.",
+  "duree_s": 0.322,
+  "intensite": "moyenne",
+  "perso": "hanane",
+  "source": "https://opengameart.org/content/female-warrior-cheer",
+  "pack": "OpenGameArt : « Female Warrior Cheer »",
+  "auteur": "SkyRae",
+  "licence": "CC0 1.0 (domaine public ; pack proposé en CC0 / CC-BY 3.0 / CC-BY-SA 3.0 / OGA-BY 3.0 / GPL, utilisé sous CC0 ; autrice créditée quand même)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/oga_female-warrior-cheer/weirdwarriornosieslol.mp3",
+   "traitement": "découpe 5.298–5.620 s du fichier d'origine, passe-haut 80 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 5 ms / de sortie 30 ms, mono 48 kHz 16 bits, gain +2.6 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -2.3 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    5.298,
+    5.62
+   ],
+   "f0_mediane_hz": 257.9,
+   "niveau_10ms_debut_dbfs": -52.3,
+   "niveau_10ms_fin_dbfs": -62.2,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/hanane_v2_4.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "hanane",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Hanane (film 2) : « Ha-ha-ha ! » rire moqueur bref. À jouer au début d'une réplique. Pour ses répliques de défi.",
+  "duree_s": 0.552,
+  "intensite": "forte",
+  "perso": "hanane",
+  "source": "https://opengameart.org/content/female-warrior-cheer",
+  "pack": "OpenGameArt : « Female Warrior Cheer »",
+  "auteur": "SkyRae",
+  "licence": "CC0 1.0 (domaine public ; pack proposé en CC0 / CC-BY 3.0 / CC-BY-SA 3.0 / OGA-BY 3.0 / GPL, utilisé sous CC0 ; autrice créditée quand même)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/oga_female-warrior-cheer/weirdwarriornosieslol.mp3",
+   "traitement": "découpe 4.468–5.020 s du fichier d'origine, passe-haut 80 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 5 ms / de sortie 30 ms, mono 48 kHz 16 bits, gain -4.9 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.4 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    4.468,
+    5.02
+   ],
+   "f0_mediane_hz": 374.3,
+   "niveau_10ms_debut_dbfs": -40.6,
+   "niveau_10ms_fin_dbfs": -61.3,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/chronox_v2_7.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "chronox",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Chronox (film 2) : « Hmmm… » sinistre et retenu, bouche presque fermée, qui monte (F0 ≈ 100 → 134 Hz). À jouer au début d'une réplique. La prise froide et neutre demandée par la contre-relecture (« Hm… » de « Intéressant. », « Je vois. », « Qu'est-ce que… ? ») ; même comédien que les deux autres clips. Le fichier source commence dans le son : fondu d'entrée de 20 ms.",
+  "duree_s": 0.31,
+  "intensite": "faible",
+  "perso": "chronox",
+  "source": "https://opengameart.org/content/evil-laughter",
+  "pack": "OpenGameArt : « evil laughter »",
+  "auteur": "qubodup",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/evil-laughter/qubodupevillaughter.flac",
+   "traitement": "découpe 0.000–0.310 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 20 ms / de sortie 50 ms, mono 48 kHz 16 bits, gain +1.6 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -3.8 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.0,
+    0.31
+   ],
+   "f0_mediane_hz": 117.9,
+   "niveau_10ms_debut_dbfs": -36.7,
+   "niveau_10ms_fin_dbfs": -28.3,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/chronox_v2_8.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "chronox",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Chronox (film 2) : « Ha-ha-ha… » petit ricanement de méchant en trois temps qui s'éteint. À jouer au début d'une réplique. Remplace chronox_v2_6 : coupé d'un creux à l'autre (1,445–1,765 s), sans la partie écrêtée de la source ni l'attaque de l'impulsion suivante. Réservé aux répliques moqueuses (table VOIX2_REPLIQUE de engine/film2.py).",
+  "duree_s": 0.32,
+  "intensite": "moyenne",
+  "perso": "chronox",
+  "source": "https://opengameart.org/content/evil-laughter",
+  "pack": "OpenGameArt : « evil laughter »",
+  "auteur": "qubodup",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/evil-laughter/qubodupevillaughter.flac",
+   "traitement": "découpe 1.445–1.765 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 8 ms / de sortie 15 ms, mono 48 kHz 16 bits, gain -3.7 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.3 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    1.445,
+    1.765
+   ],
+   "f0_mediane_hz": null,
+   "niveau_10ms_debut_dbfs": -32.3,
+   "niveau_10ms_fin_dbfs": -55.0,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/maitre_v2_8.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "maitre",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Le Maître (film 2) : « Haah. » soupir doux et posé qui descend (F0 ≈ 210 → 150 Hz). À jouer au début d'une réplique. Calme et bienveillant ; même prise de personnage que les deux autres clips du Maître.",
+  "duree_s": 0.295,
+  "intensite": "faible",
+  "perso": "maitre",
+  "source": "https://opengameart.org/content/lichs-horror-voicepack",
+  "pack": "OpenGameArt : « LICH's Horror Voicepack » (The Victim, fichier « relieved »)",
+  "auteur": "LICH_REAPER",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lichs-horror-voicepack-victim/victim_-_relieved.wav",
+   "traitement": "découpe 2.725–3.020 s du fichier d'origine, passe-haut 60 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 10 ms / de sortie 50 ms, mono 48 kHz 16 bits, gain +7.2 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.8 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    2.725,
+    3.02
+   ],
+   "f0_mediane_hz": 176.4,
+   "niveau_10ms_debut_dbfs": -39.2,
+   "niveau_10ms_fin_dbfs": -59.4,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/maitre_v2_9.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "maitre",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Le Maître (film 2) : « Ahh. » soupir apaisé (F0 ≈ 195 → 155 Hz). À jouer au début d'une réplique. Pour ses répliques posées (« Bien entendu. », « Restez derrière moi. »).",
+  "duree_s": 0.355,
+  "intensite": "faible",
+  "perso": "maitre",
+  "source": "https://opengameart.org/content/lichs-horror-voicepack",
+  "pack": "OpenGameArt : « LICH's Horror Voicepack » (The Victim, fichier « relieved »)",
+  "auteur": "LICH_REAPER",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lichs-horror-voicepack-victim/victim_-_relieved.wav",
+   "traitement": "découpe 4.445–4.800 s du fichier d'origine, passe-haut 60 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 10 ms / de sortie 50 ms, mono 48 kHz 16 bits, gain +8.0 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.2 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    4.445,
+    4.8
+   ],
+   "f0_mediane_hz": 177.7,
+   "niveau_10ms_debut_dbfs": -39.0,
+   "niveau_10ms_fin_dbfs": -49.0,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/maitre_v2_10.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "maitre",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Le Maître (film 2) : « Ahh. » doux, soupir posé qui descend (F0 ≈ 198 → 105 Hz). À jouer au début d'une réplique. Même prise que maitre_v2_5, recoupée à la fin de la voix (9,42 s au lieu de 9,50 s) : la traîne de souffle est retirée.",
+  "duree_s": 0.385,
+  "intensite": "faible",
+  "perso": "maitre",
+  "source": "https://opengameart.org/content/lichs-horror-voicepack",
+  "pack": "OpenGameArt : « LICH's Horror Voicepack » (The Victim, fichier « relieved »)",
+  "auteur": "LICH_REAPER",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lichs-horror-voicepack-victim/victim_-_relieved.wav",
+   "traitement": "découpe 9.035–9.420 s du fichier d'origine, passe-haut 60 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 10 ms / de sortie 50 ms, mono 48 kHz 16 bits, gain +8.3 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.8 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    9.035,
+    9.42
+   ],
+   "f0_mediane_hz": 162.9,
+   "niveau_10ms_debut_dbfs": -38.6,
+   "niveau_10ms_fin_dbfs": -57.9,
    "transposition": "aucune",
    "vitesse": "1.00 (inchangée)"
   }

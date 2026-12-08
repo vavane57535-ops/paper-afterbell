@@ -1,29 +1,37 @@
 """Lieu « poppy » du film 2 (décor r2) : le HALL D'UNE USINE DE JOUETS colorée (s03 « Le pire partenariat de l'histoire »).
-Joyeux mais inquiétant : tout est pastel, néons rose et bleu, ballons, fanions… mais les néons grésillent, les peluches géantes
-ont des yeux-boutons qui pendent et des sourires cousus trop larges, il y a des ombres partout. Tout est peint par le code
-(aucune image importée). Les mascottes sont des PELUCHES ORIGINALES inventées ici (aucun personnage de jeu existant).
+Joyeux mais inquiétant : tout est pastel, néons rose et bleu, ballons, fanions, confettis… mais les néons grésillent, les
+peluches géantes ont des yeux-boutons qui pendent et des sourires cousus trop larges, il y a des ombres. Tout est peint par
+le code (aucune image importée). Les mascottes sont des PELUCHES ORIGINALES inventées ici (aucun personnage de jeu existant).
 
-De gauche à droite (x, unités monde ; perso debout ≈ 33 ; sol y = 0 ; plafond y = 300 ; mur du fond d = 460) :
-  x -1000      ENTRÉE : grande porte cintrée dans le mur du fond (portes à hublots, arche de ballons, ampoules qui chassent,
-               néon « BIENVENUE ! » au-dessus) ; c'est là que Luna et Ink arrivent (#0-3)
-  x -560       mascotte OURSON (ours en peluche miel assis sur une boîte cadeau, un œil-bouton qui pend au bout d'un fil)
-  x -200       grande enseigne « LA FABRIQUE À CÂLINS » (néons rose et bleu, ampoules) ; machine « EMBALLAGE » sur le tapis du fond
-  x  150       mascotte DINO (dinosaure en peluche menthe, crête rose, sourire cousu à dents de feutre, yeux qui louchent)
-  x  420       machine « REMBOURRAGE » (trémie pleine de rembourrage) ; horloge-jouet arrêtée au-dessus
-  x  640       mascotte MOUTON-NUAGE (laine blanche et bleue, un œil cousu en croix) ; néon « JOUETS »
-  x  640..820  ESCALIER (vu de profil) qui monte au balcon : y = 0,533·(x − 640)
-  x  840..1200 BALCON DU VOCAL (plancher y = 96) : cabine insonorisée, écran « VOCAL GÉNÉRAL » (avatars, anneau vert de
-               celui qui parle), enceintes, néon vert « VOCAL », micro sur pied (x 880), ballons aux deux bouts
-Tapis roulants (ils défilent) : tapis du fond d = 360 (plateau y = 40, vers la droite), tapis du milieu d = 220 (plateau
-y = 30, vers la gauche), chargés de cartons, de peluches, de balles ; portique « CONTRÔLE » sur le tapis du milieu (x = -560).
-Grue (poutre d = 280, y ≈ 280) : une caisse suspendue (x = -760) et une étoile en peluche pendue au crochet (x = 330) qui se
-balancent (et s'agitent aux chocs). Caisses et palettes d 110..150, coursive le long du mur du fond (y = 160), fanions,
-lampes d'usine, poutres, fenêtres hautes (elles peuvent éclater).
-Lumières : normal (hall éclairé, néons et spots colorés sur les mascottes ; défaut) ; inquietant (lampes presque toutes
-éteintes, néons qui grésillent fort, lettres mortes, yeux des peluches qui luisent, gyrophares rouges, brume sombre).
+De gauche à droite (x, unités monde ; perso debout ≈ 33 ; sol y = 0 ; plafond y = 300) :
+  x < -760     HALL D'ACCUEIL, moins profond : son mur est à d = 190 (DEVANT les tapis roulants, qu'il cache) ;
+  x -1000        PORTE D'ENTRÉE cintrée (d = 190, h 146 ; portes à hublots), arche de ballons, ampoules qui « chassent »,
+                 néon « BIENVENUE ! » (y 166..190, sur plaque sombre) et arc-en-ciel peint au-dessus ; affiches « SOURIEZ ! » (x -1180) et
+                 « SOYEZ SAGES — ON VOUS REGARDE » (x -834), pile de caisses (x -1170, d = 128), paillasson devant la porte.
+                 Un perso qui ENTRE sort de la porte à d ≈ 180 et avance vers d = 0.
+  x -760       PILIER (bord du hall d'accueil, d = 187) : les tapis roulants sortent de derrière lui ; panneau « ATELIER → ».
+  x -760..820  GRAND HALL (mur du fond d = 460, coursive le long du mur à y = 160) :
+  x -540         mascotte OURSON (ours en peluche miel assis sur une boîte cadeau, un œil-bouton qui pend au bout d'un fil)
+  x -160         grande enseigne « LA FABRIQUE À CÂLINS » (néons rose et bleu, ampoules) ; machine « EMBALLAGE » sur le tapis du fond
+  x  190         mascotte DINO (dinosaure en peluche menthe, crête rose, sourire cousu à dents de feutre, yeux qui louchent)
+  x  430         machine « REMBOURRAGE » (trémie de rembourrage) ; horloge-jouet arrêtée au-dessus
+  x  600         mascotte MOUTON-NUAGE (laine blanche et bleue, un œil cousu en croix) ; néon « JOUETS » au-dessus
+  (mascottes : d = 430, hauteur ≈ 240..300, éclairées par des projecteurs colorés)
+  x  640..820  ESCALIER (vu de profil, d = 24) qui monte au balcon : y = 0,533·(x − 640)
+  x  840..1200 BALCON DU VOCAL (plancher y = 96, bord avant d = -12, fond d = 60) : cabine insonorisée, écran « VOCAL GÉNÉRAL »
+               (avatars, anneau vert de celui qui parle), enceintes, néon vert « VOCAL », micro sur pied (x 880), ballons ;
+               dessous : la réserve (étagères de cartons, porte « RÉSERVE »).
+Tapis roulants (ils défilent sans fin, derrière le mur d'accueil) : tapis du fond d = 360 (plateau y = 40, vers la droite),
+tapis du milieu d = 220 (plateau y = 30, vers la gauche), chargés de cartons, de peluches, de canards, de balles ; portique
+« CONTRÔLE » sur le tapis du milieu (x = -600). Grue (poutre jaune d = 280, y ≈ 280) : une caisse suspendue (x = -300) et une
+étoile en peluche pendue au crochet (x = 360) qui se balancent (et s'agitent aux chocs). Caisses, palettes, bac de peluches
+d 110..140, lampes d'usine (d 150 et 330), fanions, fenêtres hautes (elles peuvent éclater), sol en damier pastel poli.
+Lumières : normal (hall éclairé, néons et projecteurs colorés sur les mascottes ; défaut) ; inquietant (presque toutes les
+lampes éteintes, flaques de lumière, néons qui grésillent fort, lettres mortes, yeux des peluches qui luisent en rouge,
+peluches éclairées par en dessous et leur ombre géante sur le mur, gyrophares rouges, brume sombre).
 État : normal.
-PERSOS SUR LE BALCON : y = 96, d 0..40 (d = 0 conseillé), x 850..1190 ; leur couper l'ombre portée au sol (a.shadow = False) ;
-caméra sous le plancher du balcon (hc <= 90 : on les voit d'en bas, plan normal) ou à sa hauteur (hc ≈ 100..115)."""
+PERSOS SUR LE BALCON : y = 96, d = 0 (d 0..40), x 850..1190 ; leur couper l'ombre portée (a.shadow = False : sinon ombre et
+reflet tombent sur le sol du hall) ; caméra sous le plancher (hc <= 90 : on les voit d'en bas) ou à sa hauteur (hc ≈ 100..115)."""
 import math, os
 import numpy as np
 import cv2
@@ -35,51 +43,56 @@ from .decor2_lieux import lieu, _eclaire, _txt, _halo, _sol_bruit, _h
 from .gfx import rng
 
 HC = 300.0                       # plafond
-DW = 460.0                       # mur du fond
+DW = 460.0                       # mur du fond du grand hall
 DPASS = 444.0                    # coursive le long du mur du fond (plancher y = 160)
-ENTREE = -1000.0
-OURSON, DINO, MOUTON = -560.0, 150.0, 640.0
+ENTREE = -1000.0                 # porte d'entrée (dans le mur du hall d'accueil)
+DL = 190.0                       # mur du hall d'accueil (devant les tapis : il les cache)
+XL = -760.0                      # bord droit du hall d'accueil (pilier)
+OURSON, DINO, MOUTON = -540.0, 190.0, 600.0
 D_MASC = 430.0
-ENSEIGNE = -200.0
+ENSEIGNE = -160.0
 TAPIS_A = dict(d=360.0, y=40.0, vx=0.55)       # tapis du fond : vers la droite
 TAPIS_B = dict(d=220.0, y=30.0, vx=-0.65)      # tapis du milieu : vers la gauche
-EMBALLAGE, REMBOURRAGE, CONTROLE = -200.0, 420.0, -560.0
+EMBALLAGE, REMBOURRAGE, CONTROLE = -160.0, 430.0, -600.0
 D_GRUE = 280.0
-GRUE_CAISSE, GRUE_ETOILE = -760.0, 330.0
+GRUE_CAISSE, GRUE_ETOILE = -300.0, 360.0
+CAISSES = [(-1170.0, 128.0, 'pile'), (-690.0, 112.0, 'bac'), (-20.0, 140.0, 'palette'), (470.0, 118.0, 'caisses')]
 BAL_X = (840.0, 1200.0); BAL_Y = 96.0; BAL_DF = 60.0; BAL_DA = -12.0     # balcon : x, plancher, fond (cabine), bord avant
 ESC = (640.0, 820.0)             # escalier : pied (y = 0) -> haut (y = 96)
 MICRO = 880.0
 ECRAN = 1020.0
 
 INFO = dict(
-    x=(-1200.0, 1200.0), sol='dur', plafond=HC,
-    murs=[(-1e5, 1e5, DW, HC), (BAL_X[0] - 20, BAL_X[1] + 20, BAL_DF, 240.0)],
+    x=(-1250.0, 1200.0), sol='dur', plafond=HC,
+    murs=[(-1e5, 1e5, DW, HC), (-1e5, XL, DL, HC), (BAL_X[0] - 20, BAL_X[1] + 20, BAL_DF, 240.0)],
     reperes=dict(
-        entree=ENTREE, entree_d=DW, mascottes=dict(ourson=OURSON, dino=DINO, mouton=MOUTON), mascottes_d=D_MASC,
+        entree=ENTREE, entree_d=DL, porte=dict(x=(ENTREE - 68, ENTREE + 68), h=146.0, d=DL, sortie_d=180.0),
+        accueil=dict(x=(-1e5, XL), mur_d=DL, pilier=XL),
+        mascottes=dict(ourson=OURSON, dino=DINO, mouton=MOUTON), mascottes_d=D_MASC,
         enseigne=ENSEIGNE, emballage=EMBALLAGE, rembourrage=REMBOURRAGE, controle=CONTROLE,
         tapis_fond=dict(d=TAPIS_A['d'], y=TAPIS_A['y'], sens='droite'), tapis_milieu=dict(d=TAPIS_B['d'], y=TAPIS_B['y'], sens='gauche'),
         grue=dict(d=D_GRUE, caisse=GRUE_CAISSE, etoile=GRUE_ETOILE),
-        caisses=[(-1160.0, 130.0), (-760.0, 112.0), (-60.0, 140.0), (520.0, 118.0)],
+        caisses=[(x, d) for (x, d, _) in CAISSES],
         coursive=dict(d=DPASS, y=160.0),
         balcon=dict(x=BAL_X, y=BAL_Y, d=(0.0, 40.0), bord_d=BAL_DA, fond_d=BAL_DF, ecran=ECRAN, micro=MICRO,
                     escalier=dict(x=ESC, y=(0.0, BAL_Y), pente=BAL_Y / (ESC[1] - ESC[0]), d=24.0),
-                    note="persos sur le balcon : y = 96, a.shadow = False ; caméra hc <= 90 (d'en bas) ou ≈ 100..115"),
+                    note="persos sur le balcon : y = 96, d = 0, a.shadow = False ; caméra hc <= 90 (d'en bas) ou ≈ 100..115"),
         allee=(-30.0, 50.0)),
 )
 
 # ------------------------------------------------------------------ lumières propres au lieu
 NORMAL = dict(zen='#16121e', mid='#241c2e', hor='#3a2c44', sol=dict(az=0.5, el=0.9, c='#fff0e8', r=1, halo=0.0),
               nu=dict(couvert=0.0, sombre='#000000', clair='#101418', bord='#202830'), L=(0.0, -1.0),
-              mur='#f8eef4', ombre='#6c5c84', sol_mul='#f4ecf2', veg='#ffffff', brume='#a596bc', brume_k=0.20, expo=1.0,
+              mur='#fbf0f6', ombre='#6c5c84', sol_mul='#f4ecf2', veg='#ffffff', brume='#a596bc', brume_k=0.20, expo=1.0,
               nuit=True, allume=0.0, lampes=True, vitre_h='#6a7ea8', vitre_b='#9aaac6',
               sprite=dict(mul='#fbf4f8', rim='#ffc2ea', rim_amt=0.32, ombre=(0.0, 0.16, 0.32), ton=(0.06, 0.14)),
-              post=dict(grade=dict(curve=0.20, sat=1.06, shadows=(8, 2, 6)), bloom=0.46, vignette=0.30), part='poussiere')
+              post=dict(grade=dict(curve=0.20, sat=1.12, shadows=(8, 2, 6)), bloom=0.34, vignette=0.30), part='poussiere')
 INQUIETANT = dict(zen='#05030a', mid='#0c0814', hor='#1a1226', sol=dict(az=0.5, el=0.9, c='#c8b8ff', r=1, halo=0.0),
                   nu=dict(couvert=0.0, sombre='#000000', clair='#08060c', bord='#141020'), L=(0.0, -1.0),
-                  mur='#9c8ab4', ombre='#2a2040', sol_mul='#9a8cb0', veg='#a898c0', brume='#1c1230', brume_k=0.50, expo=1.0,
-                  nuit=True, allume=0.0, lampes=True, vitre_h='#1a2038', vitre_b='#2c3458',
-                  sprite=dict(mul='#d6cbe4', rim='#ff6ac0', rim_amt=0.52, ombre=(0.0, 0.18, 0.30), ton=(0.06, 0.22)),
-                  post=dict(grade=dict(curve=0.26, sat=1.02, shadows=(10, 0, 10)), bloom=0.58, vignette=0.42), part='poussiere')
+                  mur='#6c5c86', ombre='#22182e', sol_mul='#6a5c7e', veg='#7a6c90', brume='#120a1e', brume_k=0.85, expo=1.0,
+                  nuit=True, allume=0.0, lampes=True, vitre_h='#141a30', vitre_b='#262c4c',
+                  sprite=dict(mul='#d2c8e2', rim='#ff6ac0', rim_amt=0.55, ombre=(0.0, 0.18, 0.34), ton=(0.06, 0.22)),
+                  post=dict(grade=dict(curve=0.26, sat=1.02, shadows=(12, 0, 12)), bloom=0.55, vignette=0.50), part='poussiere')
 _LUMS = dict(normal=NORMAL, inquietant=INQUIETANT)
 for _k, _v in _LUMS.items(): decor2.LUM.setdefault(_k, _v)
 
@@ -114,11 +127,12 @@ def _contour(m, ep):
     return np.clip(m - er, 0, 1)
 
 
-def _neon(sc, Tw, dessin, box, d, c, gain=1.0, flick=0.0, puls=None, k=2.0, contour=None, eteint='#6a5a70', halo=1.0, mort=False):
+def _neon(sc, Tw, dessin, box, d, c, gain=1.0, flick=0.0, puls=None, k=2.0, contour=None, eteint='#6a5a70', halo=1.0, mort=False, morts=()):
     """NÉON : dessin(N) peint la forme (alpha = tube) dans une toile N couvrant box = (x0, y0, x1, y1) ; contour = épaisseur des
     tubes (unités) si on ne garde que le bord des formes pleines (lettres). Le tube éteint est peint sur la toile du mur Tw
-    (visible quand le néon grésille) ; la lumière (cœur blanc, halo coloré, lueur sur le mur) est une carte additive qui
-    respire, grésille (flick) et clignote aux chocs. mort=True : tube éteint seulement (lettre morte)."""
+    (visible quand le néon grésille) ; la lumière (cœur clair teinté, halo coloré, lueur sur le mur) est une carte additive
+    qui respire, grésille (flick) et clignote aux chocs. mort=True : tube éteint seulement ; morts = [(xa, xb)] : plages x
+    (monde) dont les lettres restent éteintes."""
     x0, y0, x1, y1 = box; pad = 26.0
     N = Toile(x0 - pad, x1 + pad, y0 - pad, y1 + pad, k)
     dessin(N)
@@ -126,17 +140,26 @@ def _neon(sc, Tw, dessin, box, d, c, gain=1.0, flick=0.0, puls=None, k=2.0, cont
     if contour: m = _contour(m, contour * k)
     if Tw is not None: _colle_masque(Tw, N, m, eteint, 0.9)
     if mort: return None
+    for (xa, xb) in morts:
+        ia, ib = max(0, int(N.X(xa))), min(N.w, int(math.ceil(N.X(xb))))
+        if ib > ia: m[:, ia:ib] = 0
     cc = col(c)
-    core = m[..., None] * (cc * 0.45 + 255 * 0.55)
-    g1 = cv2.GaussianBlur(m, (0, 0), 1.6 * k)[..., None] * cc * 1.25
-    g2 = cv2.GaussianBlur(m, (0, 0), 6.5 * k)[..., None] * cc * 0.85 * halo
+    core = m[..., None] * (cc * 0.70 + 255 * 0.30)
+    g1 = cv2.GaussianBlur(m, (0, 0), 1.6 * k)[..., None] * cc * 0.95
+    g2 = cv2.GaussianBlur(m, (0, 0), 6.5 * k)[..., None] * cc * 0.55 * halo
     N.im[..., :3] = (core + g1 + g2) * gain; N.im[..., 3] = 1
     return sc.carte(N, d=d - 0.3, add=True, brume=False, puls=puls or (1.0, 0.03, 1.3, x0 * 0.013), flick=flick, choc_flick=True)
 
 
-def _neon_txt(sc, Tw, s, x, y, h, d, c, police='Bangers-Regular.ttf', ep=1.5, **kw):
+def _neon_txt(sc, Tw, s, x, y, h, d, c, police='Bangers-Regular.ttf', ep=1.5, eteintes=(), **kw):
+    """enseigne en lettres-néon centrée sur x ; eteintes = [(i0, i1)] : lettres s[i0:i1] mortes (inquiétant)"""
     w = _txt_l(s, h, police)
-    return _neon(sc, Tw, lambda N: _txt(N, s, x, y, h, '#ffffff', 1.0, police), (x - w / 2, y, x + w / 2, y + h), d, c, contour=ep, **kw)
+    morts = []
+    if eteintes:
+        f = _police(police); l, t, r, b = f.getbbox(s); sk = h / (b - t + 8); xg = x - w / 2 + (4 - l) * sk
+        morts = [(xg + f.getlength(s[:i0]) * sk - 0.5, xg + f.getlength(s[:i1]) * sk + 0.5) for (i0, i1) in eteintes]
+    return _neon(sc, Tw, lambda N: _txt(N, s, x, y, h, '#ffffff', 1.0, police), (x - w / 2, y, x + w / 2, y + h), d, c, contour=ep,
+                 morts=morts, **kw)
 
 
 def _ampoules(sc, Tw, pts, d, c='#ffe2a0', r=2.0, w=0.45, k=2.0, ph=0.0, gain=1.0):
@@ -147,7 +170,7 @@ def _ampoules(sc, Tw, pts, d, c='#ffe2a0', r=2.0, w=0.45, k=2.0, ph=0.0, gain=1.
     for (x, y) in pts:
         Tw.ell(x, y, r * 1.15, r * 1.15, '#3a3038'); Tw.ell(x, y, r, r, '#efe2c4', 0.95); Tw.ell(x - r * 0.3, y + r * 0.3, r * 0.4, r * 0.4, '#ffffff', 0.7)
     for par in (0, 1):
-        N = Toile(*box[::2], *box[1::2], k) if False else Toile(box[0], box[2], box[1], box[3], k)
+        N = Toile(box[0], box[2], box[1], box[3], k)
         for i, (x, y) in enumerate(pts):
             if i % 2 == par:
                 N.lueur(x, y, r * 4.0, r * 4.0, c, 0.9 * gain, libre=True); N.ell(x, y, r * 0.85, r * 0.85, '#fff8e8')
@@ -441,30 +464,126 @@ def _spot(sc, x, d, y_bas, c, gain=0.16, larg=90.0, flick=0.0, depuis_sol=False)
     sc.carte(C, x - larg - 10, y_bas if not depuis_sol else 0.0, d, add=True, brume=False, puls=(1.0, 0.05, 0.3, x * 0.07), flick=flick, choc_flick=True, net=True)
 
 
+# ------------------------------------------------------------------ sol, hall d'accueil
+def _damier(ca='#c6b6d2', cb='#e4bece', n=1024, cases=8):
+    """carrelage poli en damier pastel (2 tons) : dalles de decor2_mat, une case sur deux reteintée"""
+    t = M.matiere('dalles', n, teinte=ca, nx=cases, ny=cases, joint=2, var=0.04, decale=False, poli=0.9)
+    ii = np.arange(n) // (n // cases)
+    m = ((ii[:, None] + ii[None, :]) % 2).astype(F32)[..., None]
+    return (t * (1 - m) + t * (col(cb) / np.maximum(col(ca), 1.0)) * m).astype(F32)
+
+
+def _accueil(sc, peur, bri):
+    """HALL D'ACCUEIL (x < XL) : mur à d = DL, DEVANT les tapis roulants (il les cache : ils sortent de derrière le pilier) ;
+    porte d'entrée cintrée à hublots, arche de ballons, ampoules qui chassent, néon « BIENVENUE ! », arc-en-ciel peint,
+    affiches ; pilier au bord XL avec un tube de néon bleu et le panneau « ATELIER »."""
+    lm = sc.lum; x0, x1 = -2600.0, XL + 2.0; ex = ENTREE
+    T = Toile(x0, x1, 0, HC, 1.5)
+    T.mat(x0, 0, x1, 156, M.matiere('crepi', 1024, teinte='#f7d4e4', grain=0.3, sale=0.12), ech=1.5)          # crépi rose pâle
+    for j, yy in enumerate(np.arange(52, 150, 24.0)):                                                          # papier peint
+        for q, xx in enumerate(np.arange(x0 + 6 + (j % 2) * 13, x1, 26.0)):
+            if (q + j) % 2: T.poly(_etoile_pts(xx, yy, 3.4), '#ffffff', 0.55)
+            else: T.ell(xx, yy, 1.8, 1.8, '#f39cc4', 0.6)
+    T.rect(x0, 0, x1, 34, '#d86aa0'); T.rect(x0, 32, x1, 36, '#fff0f6'); T.rect(x0, 0, x1, 4, '#3a2a36')         # soubassement
+    for q in np.arange(x0, x1, 44.0): T.rect(q, 6, q + 1.0, 30, '#000000', 0.14)
+    T.mat(x0, 156, x1, HC, M.matiere('metal', 512, teinte='#b6a6d6', panneaux=2, rouille=0.04), ech=1.6)          # haut : bardage lilas
+    for q in np.arange(x0, x1, 7.0): T.rect(q, 156, q + 2.6, HC, '#000000', 0.08)
+    T.rect(x0, 150, x1, 158, '#6a5a7a'); T.rect(x0, 156, x1, 158, '#9a8aaa')
+    for i, c in enumerate(('#ff9ab8', '#ffc48a', '#ffe68a', '#a8e8b0', '#9ad0ff', '#c8a8ff')):                  # arc-en-ciel peint
+        rr = 104 - i * 8
+        T.ligne([(ex + rr * math.cos(a), 196 + rr * 0.92 * math.sin(a)) for a in np.linspace(0, math.pi, 44)], c, 8.4)
+    for sx in (-1, 1):                                                                                         # ses deux nuages
+        for (dx, dy, rx) in ((0, 0, 20), (14, 6, 15), (-14, 4, 14), (4, 12, 13)): T.ell(ex + sx * 84 + dx, 198 + dy, rx, rx * 0.72, '#ffffff', 0.95)
+    # porte d'entrée : encadrement rose, imposte vitrée en éventail, deux battants turquoise à hublots, barres roses
+    T.rect(ex - 84, 0, ex + 84, 116, '#e26aa4'); T.ell(ex, 116, 84, 30, '#e26aa4'); T.rect(ex - 84, 0, ex - 78, 116, '#ffffff', 0.15)
+    T.rect(ex - 72, 0, ex + 72, 112, '#16222c'); T.ell(ex, 112, 72, 22, '#16222c')
+    T.ell(ex, 108, 66, 18, lm['vitre_h']); T.rect(ex - 66, 104, ex + 66, 108, lm['vitre_h'])
+    for a in np.linspace(0.4, math.pi - 0.4, 5): T.ligne([(ex, 106), (ex + 66 * math.cos(a), 106 + 18 * math.sin(a))], '#e26aa4', 1.6)
+    acier = M.matiere('metal', 256, teinte='#52b4bc', panneaux=2, rouille=0.05)
+    T.mat(ex - 70, 0, ex - 1.2, 104, acier, ech=2.0); T.mat(ex + 1.2, 0, ex + 70, 104, acier, ech=2.0)
+    T.rect(ex - 70, 102, ex + 70, 105, '#2a3a40'); T.rect(ex - 1.2, 0, ex + 1.2, 104, '#0c1418')
+    wins = [(ex - 60.0, 104.0, ex + 60.0, 122.0, False)]
+    for sx in (-1, 1):
+        hx = ex + sx * 35
+        T.ell(hx, 72, 15, 15, '#2a3a40'); T.ell(hx, 72, 12, 12, lm['vitre_h']); T.ell(hx - 3, 76, 4.5, 3.5, '#ffffff', 0.35)
+        wins.append((hx - 12.0, 60.0, hx + 12.0, 84.0, False))
+        T.rect(hx - 28, 4, hx + 28, 22, '#000000', 0.14)                                                       # plaques de pied
+        T.rect(hx - 26, 44, hx + 26, 48, '#ff7ab8'); T.rect(hx - 26, 47, hx + 26, 48, '#ffffff', 0.35)          # barres anti-panique
+    T.ombre(ex - 72, 0, ex + 72, 8, 0.3, 3.0)
+    # affiches (souriantes… et qui surveillent)
+    for (px, txt, sous, reg) in ((-1180.0, 'SOURIEZ !', 'ON VOUS AIME', 0.0), (-834.0, 'SOYEZ SAGES', 'ON VOUS REGARDE', 2.6)):
+        T.rect(px - 34, 62, px + 34, 134, '#f8f0e0'); T.rect(px - 34, 62, px + 34, 64, '#000000', 0.25)
+        T.ell(px, 109, 17, 17, '#ffd25a'); T.ell(px, 109, 17, 17, '#000000', 0.10, 'atop', blur=3.0)
+        for sx in (-1, 1): T.ell(px + sx * 6, 113, 3.2, 4.2, '#ffffff'); T.ell(px + sx * 6 + reg, 112.5, 2.0, 2.8, '#2a1a14')
+        T.ligne(_courbe(px - 10, 103, px + 10, 103, 6, 10), '#2a1a14', 1.4)
+        _txt(T, txt, px, 79, 8, '#e2408e'); _txt(T, sous, px, 69, 5, '#5a4a60')
+        T.ombre(px - 34, 62, px + 34, 134, 0.18, 6.0); T.ell(px, 131, 2.2, 2.2, '#c84a6a')
+    # néon « BIENVENUE ! » (inquiétant : il grésille fort, deux lettres sont mortes) et ampoules autour de la porte
+    T.rect(ex - 68, 159, ex + 68, 197, '#e2408e'); T.rect(ex - 66, 161, ex + 66, 195, '#2a1838')              # plaque sombre du néon
+    T.ombre(ex - 68, 159, ex + 68, 197, 0.22, 3.0)
+    for sx in (-1, 1): T.ell(ex + sx * 62, 191, 1.4, 1.4, '#c8b8d0'); T.ell(ex + sx * 62, 165, 1.4, 1.4, '#c8b8d0')
+    if not peur: _neon_txt(sc, T, 'BIENVENUE !', ex, 166, 24, DL, JAUNE, gain=0.72, flick=0.06, ep=2.0)
+    else: _neon_txt(sc, T, 'BIENVENUE !', ex, 166, 24, DL, JAUNE, gain=0.62, flick=0.6, ep=2.0, eteintes=[(4, 6)])
+    pts = [(ex + 92, y) for y in np.arange(10, 112, 13.0)] + [(ex + 92 * math.cos(a), 116 + 36 * math.sin(a)) for a in np.linspace(0, math.pi, 15)] + \
+          [(ex - 92, y) for y in np.arange(103, 5, -13.0)]
+    _ampoules(sc, T, pts, DL, '#ffe2a0', 2.3, 0.42, gain=bri)
+    _eclaire(sc, T, 0.90, 0.84, 1.04, 0)
+    if peur: T.degrade(x0, 0, x1, HC, 0.80, 0.50)
+    for (a, b, c, e, _) in wins: T.rect(a, b, c, e, lm['vitre_b'], 0.10)
+    sc.carte(T, d=DL); sc.fen(wins, DL)
+    sc.flaque(ex, DL - 22, 210, JAUNE, 0.16 * bri)
+    # arche de ballons (juste devant le mur)
+    Ba = Toile(ex - 136, ex + 136, 0, 168, 1.6); r = rng(8)
+    for i, a in enumerate(np.linspace(-0.05, math.pi + 0.05, 24)):
+        for q in range(2):
+            x = ex + (106 + 8 * q) * math.cos(a) + (r.random() - 0.5) * 5; y = 110 + (36 + 6 * q) * math.sin(a) + (r.random() - 0.5) * 5
+            rr = 8.5 + 2.0 * r.random(); _boule(Ba, x, y, rr, rr * 1.08, _JOUETS[(i * 2 + q) % 6], 0.72, 1.3)
+    for sx in (-1, 1):
+        for k_ in range(6): _boule(Ba, ex + sx * (110 + 4 * (k_ % 2)), 10 + k_ * 18, 9.5, 10.2, _JOUETS[(k_ + (sx > 0)) % 6], 0.72, 1.3)
+    _eclaire(sc, Ba, 0.95, 0.85, 1.05, 0)
+    if peur: Ba.im[..., :3] *= 0.72
+    sc.carte(Ba, d=DL - 5)
+    # pilier du bord : les tapis roulants sortent de derrière lui
+    Pi = Toile(XL - 28, XL + 12, 0, HC, 2.0)
+    Pi.mat(XL - 24, 0, XL + 8, HC, M.matiere('metal', 256, teinte='#8c6aa8', panneaux=2, rouille=0.04), ech=2.0)
+    Pi.rect(XL - 24, 0, XL - 19, HC, '#ffffff', 0.14); Pi.rect(XL + 3, 0, XL + 8, HC, '#000000', 0.30)
+    Pi.rect(XL - 28, 0, XL + 12, 26, '#e8b830')
+    for q in np.arange(-40.0, 40.0, 9.0): Pi.poly([(XL - 28 + q, 0), (XL - 23.5 + q, 0), (XL - 9.5 + q, 26), (XL - 14 + q, 26)], '#2a2430', 0.85, 'atop')
+    Pi.rect(XL - 28, 25, XL + 12, 27, '#000000', 0.35)
+    Pi.rect(XL - 23, 116, XL + 7, 142, '#f6eef8'); Pi.rect(XL - 23, 116, XL + 7, 117.5, '#000000', 0.25)
+    _txt(Pi, 'ATELIER', XL - 8, 132, 4.4, '#3a2a44')
+    Pi.poly([(XL - 17, 121.5), (XL - 3, 121.5), (XL - 3, 119), (XL + 3, 123.5), (XL - 3, 128), (XL - 3, 125.5), (XL - 17, 125.5)], '#e2408e')
+    _eclaire(sc, Pi, 0.90, 0.84, 1.04, 0)
+    if peur: Pi.degrade(XL - 28, 0, XL + 12, HC, 0.80, 0.50)
+    sc.carte(Pi, d=DL - 3)
+    for (ya, yb) in ((40.0, 108.0), (152.0, 282.0)):
+        _neon(sc, None, lambda N, ya=ya, yb=yb: N.rect(XL - 9.8, ya, XL - 6.8, yb, '#ffffff'), (XL - 12, ya, XL - 4, yb), DL - 3, BLEU,
+              gain=0.8 * bri, flick=0.05 if not peur else 0.5)
+
+
 # ================================================================== LE HALL
 @lieu('poppy', ['normal', 'inquietant'], ('normal',), info=INFO, look=dict(reflet=0.16))
 def poppy(lum, etat):
     sc = Sc('poppy', lum, etat); sc.lum = dict(_LUMS.get(lum, NORMAL)); lm = sc.lum; sc.ciel_ = None
     peur = lum == 'inquietant'
     bri = 0.55 if peur else 1.0                                        # force des lumières colorées
-    # ---------------------------------------------------------------- mur du fond (d = 460)
+    sc.info['reperes'] = dict(INFO['reperes']); sc.info['murs'] = list(INFO['murs'])
+    # ---------------------------------------------------------------- mur du fond du grand hall (d = 460)
     X0, X1 = -2600.0, 2600.0
     Tw = Toile(X0, X1, 0, HC, 1.2)
     brique = M.matiere('brique', 512, teinte='#9ccfc0', joint_c='#d6e8e0', rangs=16, par_rang=6, var=0.12)
     Tw.mat(X0, 0, X1, 156, brique, ech=4.0)
     Tw.rect(X0, 0, X1, 30, '#d47aa6'); Tw.rect(X0, 28, X1, 31, '#f4b6d4'); Tw.rect(X0, 0, X1, 4, '#3a2a36')        # soubassement rose
-    lav = M.matiere('metal', 512, teinte='#b6a6d6', panneaux=2, rouille=0.06)
-    Tw.mat(X0, 156, X1, HC, lav, ech=1.6)
+    Tw.mat(X0, 156, X1, HC, M.matiere('metal', 512, teinte='#b6a6d6', panneaux=2, rouille=0.06), ech=1.6)
     for q in np.arange(X0, X1, 7.0):                                                       # bardage ondulé
         Tw.rect(q, 156, q + 2.6, HC, '#000000', 0.10); Tw.rect(q + 3.2, 156, q + 4.2, HC, '#ffffff', 0.07)
     Tw.rect(X0, 154, X1, 158, '#6a5a7a')
     for q in np.arange(X0 + 100, X1, 400.0):                                               # poteaux métalliques
-        if abs(q - ENTREE) < 130: continue
         Tw.rect(q - 9, 0, q + 9, HC, '#7a5c8a'); Tw.rect(q - 9, 0, q - 5, HC, '#ffffff', 0.12); Tw.rect(q + 5, 0, q + 9, HC, '#000000', 0.22)
         for yy in (40, 120, 200, 270): Tw.rect(q - 11, yy, q + 11, yy + 4, '#5a4268')
     wins = []
     for q in np.arange(X0 + 300, X1, 260.0):                                               # fenêtres hautes (claire-voie)
-        if abs(q - ENSEIGNE) < 300 or abs(q - ENTREE) < 140: continue
+        if abs(q - ENSEIGNE) < 300 or abs(q - MOUTON) < 150: continue
         a, b = q - 70, q + 70
         Tw.rect(a - 4, 218, b + 4, 290, '#4a3e58')
         for i in range(3):
@@ -474,65 +593,32 @@ def poppy(lum, etat):
                 wins.append((float(x0), float(y0), float(x1), float(y1), False))
         Tw.poly([(a + 8, 222), (a + 30, 222), (a + 70, 286), (a + 48, 286)], '#ffffff', 0.08)
         Tw.ombre(a, 214, b, 220, 0.4, 2.0)
-    # entrée : grande porte cintrée
-    ex = ENTREE
-    Tw.rect(ex - 96, 0, ex + 96, 128, '#e26aa4'); Tw.ell(ex, 128, 96, 34, '#e26aa4')
-    Tw.rect(ex - 84, 0, ex + 84, 124, '#203a44'); Tw.ell(ex, 124, 84, 26, '#203a44')
-    acier = M.matiere('metal', 256, teinte='#4a8a92', panneaux=2, rouille=0.1)
-    Tw.mat(ex - 80, 0, ex - 1.5, 120, acier, ech=2.0); Tw.mat(ex + 1.5, 0, ex + 80, 120, acier, ech=2.0)
-    for sx in (-1, 1):
-        Tw.ell(ex + sx * 40, 80, 16, 16, '#2a3a40'); Tw.ell(ex + sx * 40, 80, 13, 13, '#9ec8e0' if not peur else '#2a3a58')
-        Tw.ell(ex + sx * 44, 84, 5, 4, '#ffffff', 0.35)
-        Tw.rect(ex + sx * 8 - 2, 50, ex + sx * 8 + 2, 66, '#d8c8a0')
-        Tw.rect(ex + sx * 40 - 30, 6, ex + sx * 40 + 30, 30, '#000000', 0.12, 'atop')
-    Tw.rect(ex - 52, 136, ex + 52, 150, '#3a2a44'); Tw.rect(ex - 50, 138, ex + 50, 148, '#f6eef8')
-    _txt(Tw, 'ENTRÉE', ex, 139.5, 7.5, '#c23a7e')
-    wins += [(ex - 56.0, 64.0, ex - 24.0, 96.0, False), (ex + 24.0, 64.0, ex + 56.0, 96.0, False)]
-    # affiche « SOURIEZ ! »
-    for (px, txt, sous) in ((-345.0, 'SOURIEZ !', 'ON VOUS AIME'), (905.0, 'SOYEZ SAGES', 'ON VOUS REGARDE')):
-        Tw.rect(px - 32, 66, px + 32, 132, '#f8f0e0'); Tw.rect(px - 32, 66, px + 32, 68, '#000000', 0.25)
-        Tw.ell(px, 108, 16, 16, '#ffd25a'); Tw.ell(px - 6, 112, 2.2, 3.2, '#2a1a14'); Tw.ell(px + 6, 112, 2.2, 3.2, '#2a1a14')
-        Tw.ligne(_courbe(px - 10, 104, px + 10, 104, 6, 10), '#2a1a14', 1.4)
-        _txt(Tw, txt, px, 80, 7, '#e2408e'); _txt(Tw, sous, px, 71, 4, '#5a4a60')
-        Tw.ombre(px - 32, 66, px + 32, 132, 0.18, 6.0)
-    # horloge-jouet arrêtée
-    hx, hy = REMBOURRAGE, 236.0
+    hx, hy = REMBOURRAGE, 236.0                                                            # horloge-jouet arrêtée
     Tw.ell(hx, hy, 27, 27, '#e2408e'); Tw.ell(hx, hy, 23, 23, '#fff8ee')
     for q in range(12): Tw.ell(hx + 18 * math.sin(q * 0.5236), hy + 18 * math.cos(q * 0.5236), 1.6, 1.6, _JOUETS[q % 6])
     Tw.ligne([(hx, hy), (hx - 7, hy + 9)], '#2a1a2a', 2.2); Tw.ligne([(hx, hy), (hx + 1, hy + 15)], '#2a1a2a', 1.4); Tw.ell(hx, hy, 2, 2, '#2a1a2a')
+    # mascottes : peintes AVANT la carte du mur (inquiétant : éclairées par en dessous, leur ombre géante monte sur le mur)
+    masc = [(fn(x), x, c) for (fn, x, c) in ((_ourson, OURSON, ROSE), (_dino, DINO, BLEU), (_mouton, MOUTON, '#c8a0ff'))]
+    if peur:
+        for i_, (T, x, _) in enumerate(masc):
+            dx = (40.0, -40.0, 40.0)[i_]                                     # spot posé au sol, de biais : l'ombre part de côté
+            Tw.lueur(x + dx * 0.6, 40, 250, 330, '#b070ff', 1.5)            # la lumière d'en bas éclaire le mur autour…
+            s_ = 1.25; xc = x + dx
+            N = Toile(xc + (T.x0 - x) * s_, xc + (T.x1 - x) * s_, 10, 10 + T.y1 * s_, T.k / s_)
+            m = cv2.GaussianBlur(np.ascontiguousarray(T.im[:N.h, :N.w, 3]), (0, 0), 2.0)
+            _colle_masque(Tw, N, m, '#0a0612', 0.86)                         # …et l'ombre géante de la peluche y monte
     # néons du mur (tubes éteints peints sur le mur, lumière additive)
-    Tw_neons = []
-    Tw_neons.append(_neon_txt(sc, Tw, 'BIENVENUE !', ex, 196, 24, DW, JAUNE, gain=bri, flick=0.10 if not peur else 0.45))
-    Tw_neons.append(_neon_txt(sc, Tw, 'JOUETS', MOUTON - 20, 228, 26, DW, BLEU, gain=bri, flick=0.06 if not peur else 0.0))
-    if peur:                                                                               # une lettre morte, une qui grésille
-        pass
-    _neon(sc, Tw, lambda N: N.poly(_etoile_pts(-760, 232, 16), '#ffffff'), (-780, 212, -740, 252), DW, ROSE, gain=bri, contour=1.3, flick=0.05 if not peur else 0.6)
-    _neon(sc, Tw, lambda N: N.poly(_coeur_pts(260, 246, 15), '#ffffff'), (240, 228, 280, 264), DW, ROSE, gain=bri, contour=1.3, flick=0.04)
-    _neon(sc, Tw, lambda N: N.poly(_etoile_pts(1060, 240, 14), '#ffffff'), (1040, 222, 1080, 258), DW, BLEU, gain=bri, contour=1.3, flick=0.05)
-    # ampoules autour de la porte
-    arc = [(ex + 102 * math.cos(a), 128 + 38 * math.sin(a)) for a in np.linspace(0.0, math.pi, 15)]
-    arc = [(ex + 102, y) for y in np.arange(14, 128, 14)][::-1][::-1] + arc + [(ex - 102, y) for y in np.arange(114, 0, -14)]
-    _ampoules(sc, Tw, arc, DW, '#ffe2a0', 2.3, 0.42, gain=bri)
+    _neon(sc, Tw, lambda N: N.poly(_coeur_pts(300, 246, 15), '#ffffff'), (280, 228, 320, 264), DW, ROSE, gain=0.85 * bri, contour=1.4, flick=0.04)
+    Tw.rect(MOUTON - 48, 248, MOUTON + 48, 286, '#4ab8ff'); Tw.rect(MOUTON - 46, 250, MOUTON + 46, 284, '#22183a')   # plaque sombre
+    Tw.ombre(MOUTON - 48, 248, MOUTON + 48, 286, 0.22, 3.0)
+    _neon_txt(sc, Tw, 'JOUETS', MOUTON, 254, 26, DW, BLEU, gain=0.8 * bri, ep=2.0, halo=0.7, flick=0.05 if not peur else 0.0,
+              eteintes=[(2, 3)] if peur else ())
+    _neon(sc, Tw, lambda N: N.poly(_etoile_pts(-720, 248, 16), '#ffffff'), (-740, 228, -700, 268), DW, ROSE, gain=0.85 * bri, contour=1.4, flick=0.05 if not peur else 0.6)
+    _neon(sc, Tw, lambda N: N.poly(_etoile_pts(1080, 250, 14), '#ffffff'), (1060, 232, 1100, 268), DW, BLEU, gain=0.85 * bri, contour=1.4, flick=0.05)
     _eclaire(sc, Tw, 0.88, 0.80, 1.04, 0)
     if peur: Tw.degrade(X0, 0, X1, HC, 0.85, 0.60)
-    for (x0, y0, x1, y1, _) in wins[:-2]: Tw.rect(x0, y0, x1, y1, lm['vitre_b'], 0.10)
-    sc.carte(Tw, d=DW); sc.info['murs'] = [(-1e5, 1e5, DW, HC), (BAL_X[0] - 20, BAL_X[1] + 20, BAL_DF, 240.0)]
-    sc.fen(wins, DW)
-    # ballons de l'arche d'entrée (devant le mur)
-    Ba = Toile(ex - 140, ex + 140, 0, 190, 1.6); r = rng(8)
-    for i, a in enumerate(np.linspace(-0.12, math.pi + 0.12, 26)):
-        for q in range(2):
-            x = ex + (118 + 9 * q) * math.cos(a) + (r.random() - 0.5) * 6; y = 132 + 54 * math.sin(a) + (r.random() - 0.5) * 6
-            if a < 0.1 or a > math.pi - 0.1: y = 132 + 54 * math.sin(a) - 8 * q
-            c = _JOUETS[(i * 2 + q) % 6]; rr = 9 + 2.5 * r.random()
-            _boule(Ba, x, y, rr, rr * 1.08, c, 0.72, 1.3)
-    for sx in (-1, 1):
-        for k_ in range(6):
-            x = ex + sx * (124 + 4 * (k_ % 2)); y = 12 + k_ * 20
-            _boule(Ba, x, y, 10, 10.5, _JOUETS[(k_ + (sx > 0)) % 6], 0.72, 1.3)
-    _eclaire(sc, Ba, 0.95, 0.85, 1.05, 0)
-    sc.carte(Ba, d=DW - 6)
-    sc.info['reperes']['entree'] = ex
+    for (x0, y0, x1, y1, _) in wins: Tw.rect(x0, y0, x1, y1, lm['vitre_b'], 0.10)
+    sc.carte(Tw, d=DW); sc.fen(wins, DW)
     # ---------------------------------------------------------------- coursive le long du mur (y = 160) + néon rose dessous
     Co = Toile(0, 200, 140, 192, 2.0)
     Co.rect(0, 152, 200, 162, '#5a4a6a'); Co.rect(0, 160, 200, 162, '#9a8aaa'); Co.rect(0, 152, 200, 153.5, '#2a2030')
@@ -542,48 +628,42 @@ def poppy(lum, etat):
     _eclaire(sc, Co, 0.85, 0.85, 1.02, 0)
     sc.carte(Co, 0, 140, DPASS, per=200)
     Ns = Toile(0, 200, 130, 160, 1.0); Ns.rect(0, 149.5, 200, 151.5, '#ffffff'); Ns.rect(0, 149.5, 200, 151.5, ROSE, 0.6)
-    g = cv2.GaussianBlur(Ns.im[..., 3], (0, 0), 4.0); Ns.im[..., :3] = (Ns.im[..., :3] + g[..., None] * col(ROSE) * 1.6) * bri; Ns.im[..., 3] = 1
+    g = cv2.GaussianBlur(Ns.im[..., 3], (0, 0), 4.0); Ns.im[..., :3] = (Ns.im[..., :3] * 0.8 + g[..., None] * col(ROSE) * 1.3) * bri; Ns.im[..., 3] = 1
     sc.carte(Ns, 0, 130, DPASS - 1, per=200, add=True, brume=False, puls=(1.0, 0.04, 1.1, 0.0), flick=0.05 if not peur else 0.3, choc_flick=True)
     # ---------------------------------------------------------------- grande enseigne « LA FABRIQUE À CÂLINS »
-    E = Toile(ENSEIGNE - 250, ENSEIGNE + 250, 196, 274, 1.8)
-    E.rect(ENSEIGNE - 240, 198, ENSEIGNE + 240, 272, '#2a1838'); E.rect(ENSEIGNE - 234, 204, ENSEIGNE + 234, 266, '#3a2050')
-    E.rect(ENSEIGNE - 240, 198, ENSEIGNE + 240, 200, '#000000', 0.4)
+    E = Toile(ENSEIGNE - 254, ENSEIGNE + 254, 184, 288, 1.8)
+    E.rect(ENSEIGNE - 250, 188, ENSEIGNE + 250, 284, '#2a1838'); E.rect(ENSEIGNE - 244, 194, ENSEIGNE + 244, 278, '#3a2050')
+    E.rect(ENSEIGNE - 250, 188, ENSEIGNE + 250, 190, '#000000', 0.4)
     _eclaire(sc, E, 0.9, 0.9, 1.0, 0)
-    bulbs = [(ENSEIGNE - 236 + i * 472 / 30, 268.5) for i in range(31)] + [(ENSEIGNE + 236, 268.5 - j * 66 / 6) for j in range(1, 6)] + \
-            [(ENSEIGNE + 236 - i * 472 / 30, 202.5) for i in range(31)] + [(ENSEIGNE - 236, 202.5 + j * 66 / 6) for j in range(1, 6)]
+    bulbs = [(ENSEIGNE - 247 + i * 494 / 32, 281.0) for i in range(33)] + [(ENSEIGNE + 247, 281 - j * 90 / 7) for j in range(1, 7)] + \
+            [(ENSEIGNE + 247 - i * 494 / 32, 191.0) for i in range(33)] + [(ENSEIGNE - 247, 191 + j * 90 / 7) for j in range(1, 7)]
     _ampoules(sc, E, bulbs, DW - 10, '#ffe6b0', 1.7, 0.5, ph=1.0, gain=bri)
-    sc.carte(E, d=DW - 10)
-    _neon_txt(sc, None, 'LA FABRIQUE', ENSEIGNE, 236, 27, DW - 10, ROSE, gain=bri * 1.05, flick=0.03 if not peur else 0.0)
-    if peur:                                                                               # « À CÂLINS » : grésille fort, le « À » est mort
-        _neon_txt(sc, None, 'CÂLINS', ENSEIGNE + 22, 208, 23, DW - 10, BLEU, gain=bri, flick=0.75)
-        _neon_txt(sc, E, 'À', ENSEIGNE - 64, 208, 23, DW - 10, BLEU, mort=True)
-        sc.carte(E, d=DW - 10.05)
-    else:
-        _neon_txt(sc, None, 'À CÂLINS', ENSEIGNE, 208, 23, DW - 10, BLEU, gain=bri, flick=0.08)
+    _neon_txt(sc, E, 'LA FABRIQUE', ENSEIGNE, 240, 30, DW - 10, ROSE, gain=0.9 * bri, ep=2.4, flick=0.03 if not peur else 0.0)
+    _neon_txt(sc, E, 'À CÂLINS', ENSEIGNE, 196, 34, DW - 10, BLEU, gain=0.9 * bri, ep=2.4, flick=0.08 if not peur else 0.75,
+              eteintes=[(0, 1)] if peur else ())
     for sx in (-1, 1):
-        _neon(sc, None, lambda N, sx=sx: N.poly(_coeur_pts(ENSEIGNE + sx * 205, 236, 14), '#ffffff'), (ENSEIGNE + sx * 205 - 18, 218, ENSEIGNE + sx * 205 + 18, 254),
-              DW - 10, ROSE if sx < 0 else BLEU, gain=bri, contour=1.2, flick=0.04)
-    sc.flaque(ENSEIGNE, DW - 30, 320, ROSE, 0.22 * bri, puls=(1.0, 0.04, 1.3, 0.0))
-    sc.flaque(ENTREE, DW - 30, 200, JAUNE, 0.20 * bri)
-    sc.flaque(MOUTON - 20, DW - 30, 220, BLEU, 0.18 * bri)
+        _neon(sc, E, lambda N, sx=sx: N.poly(_coeur_pts(ENSEIGNE + sx * 200, 236, 15), '#ffffff'), (ENSEIGNE + sx * 200 - 18, 218, ENSEIGNE + sx * 200 + 18, 256),
+              DW - 10, ROSE if sx < 0 else BLEU, gain=0.85 * bri, contour=1.4, flick=0.04)
+    sc.carte(E, d=DW - 10)
+    sc.flaque(ENSEIGNE, DW - 30, 320, ROSE, 0.20 * bri, puls=(1.0, 0.04, 1.3, 0.0))
+    sc.flaque(MOUTON, DW - 30, 200, BLEU, 0.16 * bri)
     # ---------------------------------------------------------------- les mascottes (d = 430) + projecteurs colorés
-    for fn, x, c in ((_ourson, OURSON, ROSE), (_dino, DINO, BLEU), (_mouton, MOUTON, JAUNE)):
-        T = fn(x)
+    for (T, x, c) in masc:
         _eclaire(sc, T, 0.95, 0.70 if not peur else 0.55, 1.08, 0)
-        if peur: T.degrade(T.x0, T.y0, T.x1, T.y1, 0.75, 0.42)
+        if peur: T.degrade(T.x0, T.y0, T.x1, T.y1, 0.80, 0.40)
         T.ombre(T.x0, 0, T.x1, 12, 0.35, 5.0)
         sc.carte(T, d=D_MASC)
-        sc.flaque(x, D_MASC - 14, 140, '#000000', 0.0)
         if not peur:
-            _spot(sc, x, D_MASC - 2, 0.0, c, 0.10, 120.0)
-            sc.flaque(x, D_MASC - 20, 150, c, 0.30)
+            _spot(sc, x, D_MASC - 2, 0.0, c, 0.08, 120.0)
+            sc.flaque(x, D_MASC - 20, 150, c, 0.26)
         else:
-            _spot(sc, x, D_MASC - 2, 0.0, '#8a5aff', 0.07, 80.0, flick=0.25, depuis_sol=True)
+            _spot(sc, x, D_MASC - 2, 0.0, '#8a5aff', 0.09, 80.0, flick=0.25, depuis_sol=True)
+            sc.flaque(x, D_MASC - 24, 100, '#8a5aff', 0.34)
     yeux = [(OURSON - 25, 241), (OURSON + 29, 214), (DINO - 19.5, 250), (DINO + 19.5, 250), (MOUTON - 14, 122)]
     for i, (x, y) in enumerate(yeux):                                                     # reflets dans les yeux-boutons (rouges : inquiétant)
         if peur: _halo(sc, x, y, D_MASC - 1, 9, '#ff3a4a', 0.9, puls=(0.55, 0.45, 0.035, i * 1.7), flick=0.2)
         else: _halo(sc, x - 2, y + 3, D_MASC - 1, 3.2, '#ffffff', 0.5, puls=(0.9, 0.1, 0.05, i))
-    # ---------------------------------------------------------------- tapis roulant du fond (d = 360) et machines
+    # ---------------------------------------------------------------- tapis roulants (ils défilent) et machines
     def tapis(dd, y, vx, seed, couleur):
         F = Toile(0, 200, 0, y, 2.0)                                                       # châssis (fixe)
         for q in (18, 118): F.rect(q, 0, q + 7, y - 6, '#3a3446'); F.rect(q - 4, 0, q + 11, 3, '#2a2432')
@@ -600,11 +680,9 @@ def poppy(lum, etat):
         _eclaire(sc, C, 0.92, 0.85, 1.04, 0)
         if peur: C.im[..., :3] *= 0.8
         sc.carte(C, 0, y, dd + 0.4, per=640, derive=(vx, 0.0))
-        S = Toile(0, 200, 0, 6, 1.0); S.rect(0, 0, 200, 6, '#000000', 0.0)
     ya, yb = TAPIS_A['y'], TAPIS_B['y']
     tapis(TAPIS_A['d'], ya, TAPIS_A['vx'], 21, '#e86aa8')
-    # machine EMBALLAGE (le tapis la traverse)
-    mx = EMBALLAGE
+    mx = EMBALLAGE                                                                         # machine EMBALLAGE (le tapis la traverse)
     Ma = Toile(mx - 92, mx + 92, 0, 176, 1.8)
     Ma.rect(mx - 84, 0, mx + 84, 112, '#f2cf62'); Ma.degrade(mx - 84, 0, mx + 84, 112, 0.82, 1.06)
     Ma.rect(mx - 88, 108, mx + 88, 118, '#e2408e'); Ma.rect(mx - 84, 0, mx + 84, 6, '#5a4a2a')
@@ -617,15 +695,13 @@ def poppy(lum, etat):
     _eclaire(sc, Ma, 0.9, 0.82, 1.04, 0)
     sc.carte(Ma, d=TAPIS_A['d'] - 4)
     for q in range(3): _halo(sc, mx - 50 + q * 50, 92, TAPIS_A['d'] - 5, 9, ['#ff5ab8', '#43e07a', '#4ab8ff'][q], 0.9 * bri, puls=(0.6, 0.4, 0.21, q * 2.1), choc_flick=True)
-    # machine REMBOURRAGE (trémie de rembourrage)
-    mx = REMBOURRAGE
+    mx = REMBOURRAGE                                                                       # machine REMBOURRAGE (trémie de rembourrage)
     Mr = Toile(mx - 70, mx + 70, 0, 200, 1.8)
     for sx in (-1, 1): Mr.rect(mx + sx * 52 - 5, 0, mx + sx * 52 + 5, 92, '#5a5468')
     Mr.poly([(mx - 52, 150), (mx + 52, 150), (mx + 16, 100), (mx - 16, 100)], '#c8d4e0', 0.55)                   # trémie de verre
     r = rng(31)
     for i in range(22):
-        a = r.random() * 6.283; rad = r.random()
-        x = mx + (r.random() - 0.5) * 80 * (0.4 + 0.6 * (1 - rad)); y = 112 + 34 * r.random() ** 0.7
+        x = mx + (r.random() - 0.5) * 80 * (0.4 + 0.6 * (1 - r.random())); y = 112 + 34 * r.random() ** 0.7
         if abs(x - mx) < 16 + (y - 100) * 0.72: Mr.ell(x, y, 8 + 4 * r.random(), 6 + 3 * r.random(), '#f8f6fc', 0.95, blur=1.0)
     Mr.poly([(mx - 52, 150), (mx + 52, 150), (mx + 16, 100), (mx - 16, 100)], '#ffffff', 0.10)
     Mr.ligne([(mx - 52, 150), (mx - 16, 100), (mx + 16, 100), (mx + 52, 150)], '#6a6478', 1.6)
@@ -645,7 +721,7 @@ def poppy(lum, etat):
     _eclaire(sc, Gb, 0.9, 0.85, 1.0, 0)
     sc.carte(Gb, 0, 270, D_GRUE, per=400)
     for x, fn, yc in ((GRUE_CAISSE, _caisse_pendue, 182.0), (GRUE_ETOILE, _etoile_pendue, 214.0)):
-        Tr = Toile(x - 22, x + 22, 256, 276, 2.0)
+        Tr = Toile(x - 22, x + 22, 256, 276, 2.0)                                          # chariot de la grue
         Tr.rect(x - 20, 258, x + 20, 274, '#4a4458'); Tr.rect(x - 20, 270, x + 20, 274, '#2a2432')
         for sx in (-1, 1): Tr.ell(x + sx * 13, 275, 4, 4, '#1a1820')
         Tr.rect(x - 6, 256, x + 6, 258, '#e8b830'); _eclaire(sc, Tr, 0.9, 0.85, 1.0, 0)
@@ -666,13 +742,12 @@ def poppy(lum, etat):
     cl = '#43e07a' if not peur else '#ff3a3a'
     _halo(sc, mx, 100, TAPIS_B['d'] - 4, 8, cl, 1.0, puls=(0.65, 0.35, 0.12, 0.0), flick=0.0 if not peur else 0.4, choc_flick=True)
     _halo(sc, mx, 60, TAPIS_B['d'] - 4, 40, cl, 0.18 * bri, puls=(0.65, 0.35, 0.12, 0.0), rx=34)
-    # ---------------------------------------------------------------- caisses, palettes, bac de peluches (d 110..150)
-    for (x, dd, kind) in ((-1160.0, 130.0, 'pile'), (-760.0, 112.0, 'bac'), (-60.0, 140.0, 'palette'), (520.0, 118.0, 'caisses')):
+    # ---------------------------------------------------------------- caisses, palettes, bac de peluches (d 110..140)
+    for (x, dd, kind) in CAISSES:
         Cs = Toile(x - 60, x + 60, 0, 90, 2.0)
         if kind == 'pile':
             _caisse(Cs, x - 46, 0, 46, 36, 1, 'FRAGILE'); _caisse(Cs, x + 2, 0, 40, 32, 2, None, fleche=True); _caisse(Cs, x - 30, 36, 44, 34, 4, 'JOUETS')
         elif kind == 'bac':
-            Cs.rect(x - 44, 0, x + 44, 42, '#4a4458')
             r = rng(9)
             for i in range(26):
                 xx, yy = x - 38 + 76 * r.random(), 30 + 22 * r.random(); c = _JOUETS[i % 6]
@@ -693,12 +768,13 @@ def poppy(lum, etat):
         _eclaire(sc, Cs, 0.92, 0.80, 1.04, 0)
         if peur: Cs.im[..., :3] *= 0.8
         sc.carte(Cs, d=dd)
+    # ---------------------------------------------------------------- hall d'accueil (mur d = 190 devant les tapis, porte d'entrée)
+    _accueil(sc, peur, bri)
     # ---------------------------------------------------------------- BALCON DU VOCAL (x 840..1200, plancher y = 96)
     bx0, bx1 = BAL_X[0] - 20, BAL_X[1] + 20
     Bf = Toile(bx0, bx1, 0, 246, 1.8)                                                      # fond (d = 60) : réserve dessous, cabine dessus
     Bf.rect(bx0, 0, bx1, 72, '#3e3448')
-    for yy in (24, 48):
-        Bf.rect(bx0 + 10, yy - 2, bx1 - 10, yy, '#6a6478')
+    for yy in (24, 48): Bf.rect(bx0 + 10, yy - 2, bx1 - 10, yy, '#6a6478')
     r = rng(17)
     for yy in (0, 24, 48):
         x = bx0 + 14
@@ -713,7 +789,9 @@ def poppy(lum, etat):
     Bf.rect(bx0, 97, bx1, 246, '#2c2a5a')                                                  # cabine insonorisée : mousse acoustique
     for i, x in enumerate(np.arange(bx0 + 4, bx1 - 4, 22.0)):
         for j, y in enumerate(np.arange(100, 240, 22.0)):
-            Bf.rect(x, y, x + 20, y + 20, '#34326a'); Bf.poly([(x, y), (x + 20, y), (x + 10, y + 10)], '#26245a', 0.9) if (i + j) % 2 else Bf.poly([(x, y), (x, y + 20), (x + 10, y + 10)], '#26245a', 0.9)
+            Bf.rect(x, y, x + 20, y + 20, '#34326a')
+            if (i + j) % 2: Bf.poly([(x, y), (x + 20, y), (x + 10, y + 10)], '#26245a', 0.9)
+            else: Bf.poly([(x, y), (x, y + 20), (x + 10, y + 10)], '#26245a', 0.9)
     Bf.rect(bx0, 240, bx1, 246, '#1c1a3a')
     for sx in (-1, 1):                                                                     # enceintes
         ex_ = ECRAN + sx * 150
@@ -733,31 +811,30 @@ def poppy(lum, etat):
         if i == 0:
             for q in range(5): Bf.rect(sx0 + 96 + q * 6, yy - 1 - 3 * abs(math.sin(q * 1.7)), sx0 + 99 + q * 6, yy + 1 + 3 * abs(math.sin(q * 1.7)), VERT_VOC)
     Bf.rect(sx0, sy0, sx1, sy0 + 12, '#232428'); Bf.ell(sx1 - 14, sy0 + 6, 4, 4, '#f23f43'); Bf.ell(sx1 - 28, sy0 + 6, 4, 4, '#4e5058')
+    _neon(sc, Bf, lambda N: _txt(N, 'VOCAL', ECRAN + 14, 214, 20, '#ffffff', 1.0, 'Bangers-Regular.ttf'), (ECRAN - 40, 214, ECRAN + 68, 234), BAL_DF, VERT_VOC,
+          gain=0.85 * bri + 0.1, contour=1.2, flick=0.06 if not peur else 0.5)
     sc.carte(Bf, d=BAL_DF); sc.fen([(sx0, sy0, sx1, sy1, True)], BAL_DF)
     _halo(sc, sx0 + 18, sy1 - 30, BAL_DF - 0.5, 12, VERT_VOC, 1.0, puls=(0.55, 0.45, 0.45, 0.0), choc_flick=True)     # anneau vert : quelqu'un parle
     _halo(sc, ECRAN, (sy0 + sy1) / 2, BAL_DF - 0.6, 70, '#7c8cff', 0.20 * bri + 0.08, rx=120, puls=(0.9, 0.1, 0.07, 0.0))
-    _neon(sc, Bf, lambda N: _txt(N, 'VOCAL', ECRAN + 14, 214, 20, '#ffffff', 1.0, 'Bangers-Regular.ttf'), (ECRAN - 40, 214, ECRAN + 68, 234), BAL_DF, VERT_VOC,
-          gain=0.9 * bri + 0.1, contour=1.2, flick=0.06 if not peur else 0.5)
     _neon(sc, None, lambda N: N.ligne([(ECRAN - 46 + 8 * math.cos(a), 224 + 8 * math.sin(a)) for a in np.linspace(0, 6.3, 30)], '#ffffff', 1.6), (ECRAN - 56, 214, ECRAN - 36, 234),
-          BAL_DF, VERT_VOC, gain=0.9 * bri + 0.1, puls=(0.6, 0.4, 0.45, 0.0))
-    # plancher du balcon vu de (un peu) dessus : bandes fines (invisibles d'en bas, cachées par le bord avant)
-    for dd in (40.0, 20.0, 0.0):
+          BAL_DF, VERT_VOC, gain=0.85 * bri + 0.1, puls=(0.6, 0.4, 0.45, 0.0))
+    for dd in (40.0, 20.0, 0.0):                                                           # plancher du balcon (bandes fines)
         Pl = Toile(bx0, bx1, 90, 96, 1.6); Pl.rect(bx0, 90, bx1, 96, '#8a849a')
         for q in np.arange(bx0, bx1, 6.0): Pl.rect(q, 90, q + 1.0, 96, '#000000', 0.25)
         _eclaire(sc, Pl, 0.9, 0.85, 1.0, 0); sc.carte(Pl, d=dd)
-    # micro sur pied + ballons aux deux bouts
-    Mi = Toile(MICRO - 12, MICRO + 12, BAL_Y, BAL_Y + 42, 3.0)
+    Mi = Toile(MICRO - 12, MICRO + 12, BAL_Y, BAL_Y + 42, 3.0)                              # micro sur pied
     Mi.ell(MICRO, BAL_Y + 1, 8, 1.6, '#1a1820'); Mi.rect(MICRO - 0.8, BAL_Y, MICRO + 0.8, BAL_Y + 30, '#2a2832')
     Mi.ligne([(MICRO, BAL_Y + 30), (MICRO + 7, BAL_Y + 35)], '#2a2832', 1.4); Mi.ell(MICRO + 8, BAL_Y + 36.5, 2.6, 3.6, '#4a4656'); Mi.ell(MICRO + 7.4, BAL_Y + 37.5, 1.2, 1.4, '#9a96a8', 0.7)
     _eclaire(sc, Mi, 0.9, 0.85, 1.05, 0); sc.carte(Mi, d=36.0)
-    for i, x in enumerate((BAL_X[0] - 14, BAL_X[1] + 14)):
+    for i, x in enumerate((BAL_X[0] - 4, BAL_X[1] + 4)):                                   # ballons attachés aux coins de la cabine (derrière les persos)
         Bl = Toile(x - 22, x + 22, BAL_Y + 18, BAL_Y + 92, 2.0)
         for q, (dx, h_, c) in enumerate(((-9, 74, '#ff7ab8'), (6, 80, '#7cc8ff'), (0, 66, '#ffd25a'))):
             Bl.ligne([(x, BAL_Y + 24), (x + dx, BAL_Y + h_ - 8)], '#f4f0f8', 0.5)
             _boule(Bl, x + dx, BAL_Y + h_, 8, 9.2, c, 0.72, 1.3); Bl.poly([(x + dx - 1.5, BAL_Y + h_ - 9.5), (x + dx + 1.5, BAL_Y + h_ - 9.5), (x + dx, BAL_Y + h_ - 7.5)], c)
-        _eclaire(sc, Bl, 0.95, 0.9, 1.05, 0); sc.carte(Bl, d=BAL_DA + 2, flotte=(1.6, 90 + 13 * i, i * 2.0), vent=0.5, pied=0.0)
-    # escalier (vu de profil, d = 24) et sa rampe
-    e0, e1 = ESC; n = 12; run = (e1 - e0) / n; rise = BAL_Y / n
+        _eclaire(sc, Bl, 0.95, 0.9, 1.05, 0)
+        if peur: Bl.im[..., :3] *= 0.7
+        sc.carte(Bl, d=BAL_DF - 6, flotte=(1.6, 90 + 13 * i, i * 2.0), vent=0.5, pied=0.0)
+    e0, e1 = ESC; n = 12; run = (e1 - e0) / n; rise = BAL_Y / n                              # escalier (vu de profil, d = 24) et sa rampe
     Es = Toile(e0 - 6, e1 + 8, 0, BAL_Y + 36, 2.0)
     prof = [(e0, 0.0)]
     for i in range(n): prof += [(e0 + i * run, (i + 1) * rise), (e0 + (i + 1) * run, (i + 1) * rise)]
@@ -770,22 +847,20 @@ def poppy(lum, etat):
     Es.ligne([(e0 - 1, 30), (e1 + 1, BAL_Y + 30)], '#e26aa4', 2.2)
     _eclaire(sc, Es, 0.9, 0.82, 1.04, 0)
     sc.carte(Es, d=24.0)
-    sc.info['reperes']['escalier'] = ESC
-    # bord avant du balcon (d = -12, DEVANT les persos du sol) : poutre, poteaux, garde-corps aux deux bouts, néon rose
-    Av = Toile(bx0, bx1, 0, BAL_Y + 30, 2.0)
+    Av = Toile(bx0, bx1, 0, BAL_Y + 30, 2.0)                                               # bord avant (d = -12, DEVANT les persos du sol)
     for x in (BAL_X[0] + 4, BAL_X[1] - 4):
         Av.rect(x - 7, 0, x + 7, 82, '#b85a8e'); Av.rect(x - 7, 0, x - 3, 82, '#ffffff', 0.18); Av.rect(x + 3, 0, x + 7, 82, '#000000', 0.25)
         for q in range(0, 16, 4): Av.poly([(x - 7, q), (x + 7, q + 4), (x + 7, q + 6), (x - 7, q + 2)], '#2a2430', 0.8)
     Av.rect(bx0, 80, bx1, BAL_Y, '#4a3a5a'); Av.rect(bx0, BAL_Y - 3.5, bx1, BAL_Y, '#e8b830')
     for q in np.arange(bx0, bx1, 10.0): Av.poly([(q, BAL_Y - 3.5), (q + 4, BAL_Y - 3.5), (q + 7, BAL_Y), (q + 3, BAL_Y)], '#2a2430', 0.85)
     Av.rect(bx0, 80, bx1, 82, '#000000', 0.35)
-    for (a, b) in ((bx0, bx0 + 50), (bx1 - 50, bx1)):
+    for (a, b) in ((bx0, bx0 + 50), (bx1 - 50, bx1)):                                       # garde-corps aux deux bouts
         for x in (a + 2, b - 2): Av.rect(x - 1.4, BAL_Y, x + 1.4, BAL_Y + 26, '#3a3446')
         Av.rect(a, BAL_Y + 24, b, BAL_Y + 27, '#e26aa4'); Av.rect(a, BAL_Y + 12, b, BAL_Y + 13.4, '#3a3446')
     _eclaire(sc, Av, 0.9, 0.85, 1.04, 0)
     sc.carte(Av, d=BAL_DA)
     Nb = Toile(bx0, bx1, 70, 92, 1.4); Nb.rect(bx0 + 6, 83.2, bx1 - 6, 84.8, '#ffffff')
-    g = cv2.GaussianBlur(Nb.im[..., 3], (0, 0), 3.0); Nb.im[..., :3] = (Nb.im[..., :3] * 0.6 + g[..., None] * col(ROSE) * 1.5 + Nb.im[..., 3:] * col(ROSE) * 0.4) * bri; Nb.im[..., 3] = 1
+    g = cv2.GaussianBlur(Nb.im[..., 3], (0, 0), 3.0); Nb.im[..., :3] = (Nb.im[..., :3] * 0.5 + g[..., None] * col(ROSE) * 1.3 + Nb.im[..., 3:] * col(ROSE) * 0.4) * bri; Nb.im[..., 3] = 1
     sc.carte(Nb, d=BAL_DA - 0.3, add=True, brume=False, puls=(1.0, 0.04, 1.0, 2.0), flick=0.04 if not peur else 0.35, choc_flick=True)
     sc.flaque((BAL_X[0] + BAL_X[1]) / 2, 20, 260, ROSE, 0.16 * bri)
     _spot(sc, ECRAN - 60, 30, BAL_Y, ROSE if not peur else '#8a5aff', 0.07 * bri, 110, flick=0.0 if not peur else 0.3)
@@ -795,9 +870,9 @@ def poppy(lum, etat):
         Tt.rect(0, 294, 240, 300, '#3a3446'); Tt.rect(0, 262, 240, 267, '#3a3446')
         for q in range(0, 240, 30): Tt.ligne([(q, 267), (q + 15, 294), (q + 30, 267)], '#3a3446', 1.8)
         _eclaire(sc, Tt, 0.8, 0.8, 1.0, 0); sc.carte(Tt, 0, 262, dd, per=240)
-    on_k = (lambda k: True) if not peur else (lambda k: k in (-2, 3))
+    on_k = (lambda k: True) if not peur else (lambda k: k in (-3, 0, 3))
     for k in range(-5, 6):
-        _lampe_usine(sc, k * 380.0 + 40, 150.0, on_k(k), flick=(0.0 if not peur else 0.65) if k % 4 else (0.35 if not peur else 0.8), g=0.30)
+        _lampe_usine(sc, k * 380.0 + 40, 150.0, on_k(k), flick=(0.0 if not peur else 0.65) if k % 4 else (0.35 if not peur else 0.8), g=0.30 if not peur else 0.42)
         _lampe_usine(sc, k * 380.0 + 230, 330.0, not peur or k == 0, flick=0.0 if not peur else 0.5, g=0.24, cone=not peur)
     for dd, per, ph in ((200.0, 300.0, 0), (360.0, 260.0, 3)):                           # fanions (ils se balancent)
         Fa = Toile(0, per, 226, 268, 1.8)
@@ -810,51 +885,54 @@ def poppy(lum, etat):
         if peur: Fa.im[..., :3] *= 0.7
         sc.carte(Fa, 0, 226, dd, per=per, vent=0.9, inv=True)
     if peur:                                                                               # gyrophares rouges
-        for (x, dd, y) in ((ENTREE + 120, DW - 2, 170.0), (BAL_X[1] - 10, BAL_DF - 1, 232.0), (-60.0, DPASS - 2, 196.0)):
+        for (x, dd, y) in ((ENTREE + 130, DL - 2, 140.0), (BAL_X[1] - 10, BAL_DF - 1, 232.0), (-60.0, DPASS - 2, 196.0)):
             _halo(sc, x, y, dd, 9, '#ff2a2a', 1.0, puls=(0.5, 0.5, 0.30, x * 0.01), choc_flick=True)
             _halo(sc, x, y - 20, dd - 0.5, 80, '#ff2a2a', 0.22, puls=(0.5, 0.5, 0.30, x * 0.01), rx=140)
     sc.sol(M.matiere('metal', 512, teinte='#3e3850', panneaux=2, rouille=0.05), tk=1.6, plafond=True, h=HC)
-    # ---------------------------------------------------------------- sol : béton peint poli, allée rose, lignes de sécurité, jouets perdus
+    # ---------------------------------------------------------------- sol : damier pastel poli, allée, lignes de sécurité, jouets perdus
     S_ = Toile(-2700, 2700, -290, 470, 0.8)
-    _sol_bruit(S_, 7, 0.16, (40, 30, 50))
-    S_.rect(-2700, 430, 2700, 470, '#000000', 0.42, blur=6.0)                               # pied du mur
-    S_.rect(-2700, -30, 2700, 50, '#f0a0c8', 0.30, blur=1.0)                                # allée rose
-    for v in (-30.0, 50.0):
+    _sol_bruit(S_, 7, 0.14, (40, 30, 50))
+    S_.rect(-2700, 430, 2700, 470, '#000000', 0.42, blur=6.0)                               # pied du mur du fond
+    S_.rect(-2700, DL - 22, XL, DL + 6, '#000000', 0.36, blur=5.0)                          # pied du mur d'accueil
+    for v in (-30.0, 50.0):                                                                # allée (pointillés)
         for q in range(-2700, 2700, 24): S_.rect(q, v - 1.2, q + 13, v + 1.2, '#fff4fa', 0.55)
     for v in (TAPIS_B['d'] - 26, TAPIS_B['d'] + 24, TAPIS_A['d'] - 26):                    # lignes jaunes le long des tapis
-        S_.rect(-2700, v - 2.2, 2700, v + 2.2, '#f2c84a', 0.7)
-        for q in range(-2700, 2700, 30): S_.poly([(q, v - 2.2), (q + 8, v - 2.2), (q + 14, v + 2.2), (q + 6, v + 2.2)], '#2a2430', 0.45)
+        S_.rect(XL, v - 2.2, 2700, v + 2.2, '#f2c84a', 0.7)
+        for q in range(int(XL), 2700, 30): S_.poly([(q, v - 2.2), (q + 8, v - 2.2), (q + 14, v + 2.2), (q + 6, v + 2.2)], '#2a2430', 0.45)
     for dd in (TAPIS_A['d'], TAPIS_B['d']): S_.rect(-2700, dd - 10, 2700, dd + 8, '#000000', 0.35, blur=5.0)
-    for (x, dd) in ((-1160, 130), (-760, 112), (-60, 140), (520, 118)): S_.ell(x, dd - 4, 64, 14, '#000000', 0.35, blur=6.0)
+    for (x, dd, _) in CAISSES: S_.ell(x, dd - 4, 64, 14, '#000000', 0.35, blur=6.0)
     for x in (OURSON, DINO, MOUTON): S_.ell(x, D_MASC - 6, 120, 22, '#000000', 0.40, blur=10.0)
     S_.rect(BAL_X[0] - 20, BAL_DA - 6, BAL_X[1] + 20, BAL_DF + 4, '#000000', 0.48, blur=8.0)   # sous le balcon
-    S_.ell(ENTREE, DW - 50, 110, 40, '#f6c8e0', 0.25, blur=6.0)                             # paillasson d'entrée
-    for (x, dd, c) in ((-180.0, 70.0, '#3a1c24'), (760.0, -120.0, '#2a1c2a')):              # taches (inquiétant)
-        S_.ell(x, dd, 26, 9, c, 0.35, blur=4.0); S_.ell(x + 18, dd - 4, 9, 4, c, 0.3, blur=2.0)
+    S_.rect(ENTREE - 58, DL - 46, ENTREE + 58, DL - 14, '#c84a86', 0.85, blur=0.6)             # paillasson d'entrée
+    S_.rect(ENTREE - 52, DL - 41, ENTREE + 52, DL - 19, '#f6c8e0', 0.55)
+    if peur:                                                                               # taches sombres
+        for (x, dd, c) in ((-180.0, 70.0, '#2a1420'), (980.0, -60.0, '#24141e')):
+            S_.ell(x, dd, 18, 6, c, 0.30, blur=4.0); S_.ell(x + 13, dd - 3, 6, 3, c, 0.25, blur=2.0)
     r = rng(44)
-    for i in range(70):                                                                    # rembourrage, confettis, petits cubes perdus
+    for i in range(80):                                                                    # rembourrage, confettis, petits cubes perdus
         x = -1500 + 3000 * r.random(); dd = -240 + 400 * r.random()
-        if -40 < dd < 56: continue
+        if -40 < dd < 56 or (x < XL and dd > DL - 50): continue
         k_ = r.random()
         if k_ < 0.4: S_.ell(x, dd, 3.5 + 2 * r.random(), 2.2, '#f6f2fa', 0.8, blur=0.8)
         elif k_ < 0.8: S_.rect(x, dd, x + 2.2, dd + 1.6, _JOUETS[i % 6], 0.9)
         else: S_.rect(x, dd, x + 5, dd + 4, _JOUETS[i % 6], 0.95); S_.rect(x, dd, x + 5, dd + 1, '#000000', 0.3)
-    dal = M.matiere('dalles', 1024, teinte='#bab0c0', teinte2='#aea6ba', nx=4, ny=4, joint=2, var=0.05, decale=False, poli=0.9)
-    sc.sol(dal, tk=2.4, trace=S_, reflet=0.24 if not peur else 0.30, reflet_d=DW)
+    sc.sol(_damier(), tk=2.4, trace=S_, reflet=0.22 if not peur else 0.28, reflet_d=DL - 6)
     # ---------------------------------------------------------------- premier plan (flou, BAS : ne cache pas les persos)
     Fp = Toile(-700, -580, 0, 22, 2.0)
-    for (x, s, c) in ((-668, 1.5, '#ff7ab8'), (-646, 1.3, '#7cc8ff'), (-626, 1.1, '#ffd25a')): _jouet(Fp, x, 0, 'cube', c, s)
+    for (x, s_, c) in ((-668, 1.5, '#ff7ab8'), (-646, 1.3, '#7cc8ff'), (-626, 1.1, '#ffd25a')): _jouet(Fp, x, 0, 'cube', c, s_)
     _jouet(Fp, -606, 0, 'balle', '#8ee0b0', 1.2)
     _eclaire(sc, Fp, 0.9, 0.8, 1.05, 0); sc.carte(Fp, d=-110.0)
     Fq = Toile(270, 330, 0, 18, 2.0); _jouet(Fq, 286, 0, 'ours', '#c8a0ff', 0.95); _jouet(Fq, 312, 0, 'canard', '#ffd84a', 1.0)
     _eclaire(sc, Fq, 0.9, 0.8, 1.05, 0); sc.carte(Fq, d=-140.0)
-    Fb = Toile(0, 420, 136, 172, 1.2)                                                      # fanions au premier plan (haut de l'image)
-    pts = [(420 * i / 30, 168 - 14 * math.sin(math.pi * i / 30)) for i in range(31)]; Fb.ligne(pts, '#e8e0f0', 0.9)
-    for i in range(1, 15):
-        x, y = pts[i * 2]; Fb.poly([(x - 8, y), (x + 8, y), (x, y - 18)], _JOUETS[(i + 2) % 6])
+    fx0, fx1 = -1470.0, 690.0                                                              # fanions au premier plan (haut de l'image ; pas devant le balcon)
+    Fb = Toile(fx0, fx1, 136, 172, 1.2)
+    for s0 in np.arange(fx0, fx1 - 1, 360.0):
+        pts = [(s0 + 360 * i / 26, 168 - 14 * math.sin(math.pi * i / 26)) for i in range(27)]; Fb.ligne(pts, '#e8e0f0', 0.9)
+        for i in range(1, 13):
+            x, y = pts[i * 2]; Fb.poly([(x - 8, y), (x + 8, y), (x, y - 18)], _JOUETS[(i + 2) % 6])
     _eclaire(sc, Fb, 0.75, 0.75, 0.95, 0)
     Fb.im[..., :3] *= 0.8 if not peur else 0.5
-    sc.carte(Fb, 0, 136, -110.0, per=420, vent=0.8, inv=True)
+    sc.carte(Fb, d=-110.0, vent=0.8, inv=True)
     # ---------------------------------------------------------------- air : poussière dans la lumière, confettis, brume
     sc.particules('poussiere', 34, 1300, (6, 280), (40, 440), '#fff0f8', 1.0, (0.10, 0.03), 0.32 if not peur else 0.22)
     if not peur:
@@ -862,5 +940,5 @@ def poppy(lum, etat):
         sc.particules('feuilles', 14, 1300, (20, 290), (30, 420), '#7cc8ff', 0.9, (-0.03, -0.18), 0.8)
     else:
         sc.particules('volutes', 12, 1800, (0, 60), (60, 440), '#0c0814', 80.0, (0.10, 0.0), 0.26)
-    sc.info.update(x=(-1200.0, 1200.0), poussiere='#c8bcd0', sol='dur')
+    sc.info.update(x=INFO['x'], poussiere='#c8bcd0', sol='dur')
     return sc.fini()

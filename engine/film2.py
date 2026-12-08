@@ -59,11 +59,20 @@ _V = 'assets/sfx/voix/film2/'
 # petites voix v2 : vrais enregistrements libres (assets/sfx/voix/film2/catalog.json, LISEZ-MOI.txt), y compris pour les
 # persos principaux (les originaux des vidéos contiennent de la musique de fond) ; ordre d'alternance, la plus neutre d'abord
 VOIX2 = {k: [f'{_V}{k}_v2_{n}.wav' for n in ns] for k, ns in {
-    'chann': (1, 2), 'chronox': (2, 1, 3, 4), 'maitre': (1, 3, 2), 'admin': (1, 2), 'itsu': (1, 2), 'fondateur1': (1, 2),
+    'chann': (1, 2), 'chronox': (7, 5, 8), 'maitre': (10, 8, 9), 'admin': (1, 2), 'itsu': (1, 2), 'fondateur1': (1, 2),
     'fondateur2': (1, 2), 'fondateur': (1,), 'organisateur': (2, 1), 'moderateur': (1,), 'membre': (1,),
     'evan': (2, 1, 3, 4), 'ashura': (1, 2, 3, 4), 'erzo': (1, 2, 3), 'luna': (1, 2, 3), 'ink': (1, 2, 3), 'darky': (2, 1, 3),
-    'hanane': (1,)}.items()}
+    'hanane': (2, 3, 4)}.items()}
 kit.VOIX.update(VOIX2)
+# petite voix imposée pour quelques cartons (index dans VOIX2[perso]) : le ricanement de Chronox (2) seulement sur ses répliques
+# moqueuses, son « Hmmm… » neutre (0) sur la surprise, la défaite et les ordres secs ; les autres cartons suivent l'alternance
+VOIX2_REPLIQUE = {('chronox', t): 0 for t in (
+    "Stop.", "Je vois.", "Débarrasse-toi de lui.", "Metallix.", "Qu'est-ce que...?", "Qu'est-ce que...", "Toi...", "...?", "NON !",
+    "IMPOSSIBLE !", "IMPOSSIIIIIBLE !", "Hum ?", "Lâche-moi.", "Tu as détruit mon Metallix...", "VOUS N'ÊTES QUE DES MEMBRES !",
+    "Intéressant.", "Quelle perte de temps.", "Il s'enfuit ?")}
+VOIX2_REPLIQUE.update({('chronox', t): 2 for t in (
+    "Vous m'amusez.", "JE N'AI AUCUNE LIMITE !", "Tu vas disparaître avec ton serveur !", "Félicitations.", "Un fondateur de moins.",
+    "C'est tout ?", "Combien de fois devrai-je vous vaincre ?", "C'est beaucoup mieux.", "Voilà qui devient intéressant.")})
 # couleur des effets par planche
 moves.SCHEME.update({'evan2': 'blue', 'darkevan': 'purple', 'darkashura': 'red', 'chann': 'gold', 'chronox': 'purple',
                      'chronox2': 'purple', 'metallix2': 'red', 'supermetallix': 'gold', 'sans': 'cyan', 'superevan': 'gold',
@@ -246,7 +255,8 @@ class Film:
             tok = a.frames
         for k, c in enumerate(cs):
             d = duree_carton(c, k == 0)
-            kit.replique(D, pk, c, acteur=a, dur=d, pos=pos, vol=vol if k == 0 else vol * 0.7, **kw)
+            kv = kw if 'voix' in kw or (pk, c) not in VOIX2_REPLIQUE else dict(kw, voix=VOIX2_REPLIQUE[(pk, c)])
+            kit.replique(D, pk, c, acteur=a, dur=d, pos=pos, vol=vol if k == 0 else vol * 0.7, **kv)
             yield d + int(kit.PAUSE_DIALOGUE if pause is None or k < len(cs) - 1 else pause)
         if a is not None and (pose or geste or apres) and a.frames is tok:
             if apres: a.pose(apres)

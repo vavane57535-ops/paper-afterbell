@@ -1,13 +1,14 @@
 PETITES VOIX DU FILM 2 — version 2 (fichiers <cle>_v2_<n>.wav)
 ========================================================================
-Une petite voix (interjection de 0,25 à 0,95 s) est jouée au début de chaque réplique du perso qui parle.
+Une petite voix (interjection de 0,2 à 0,95 s) est jouée au début de chaque réplique du perso qui parle.
 
 D'OÙ ELLES VIENNENT
   Uniquement de VRAIS enregistrements de comédiens, libres de droits, téléchargés sur OpenGameArt et BigSoundBank.
   Aucun son synthétisé par nous, aucune transposition, aucun changement de vitesse, aucun effet ajouté.
   La voix robotique d'Itsu est celle du pack de RUOK, telle quelle (l'auteur ne précise pas comment elle a été faite).
   Chaque comédien sert à UN seul perso du film. Aucun clip n'est repris des autres voix de assets/sfx/voix
-  (vérifié par corrélation croisée : au plus 0,67, alors qu'une copie donnerait ≈ 1).
+  (vérifié par corrélation croisée : au plus 0,67, alors qu'une copie donnerait ≈ 1 ; nouveaux clips du 2026-12-08 : au plus 0,60 ;
+   clips de la 2e relecture, chronox_v2_7/8 et maitre_v2_8/9/10 : au plus 0,62, contre les 148 autres voix et les 41 clips v2 des autres persos).
   Les persos principaux ont aussi des voix trouvées : les originaux tirés des vidéos de l'utilisateur
   (pack/references/son/petites_voix) contiennent de la musique de fond, et le nettoyage n'a pas marché
   (essais rangés dans out/voix_casting/_echecs_nettoyage/, non utilisés).
@@ -19,8 +20,16 @@ TRAITEMENT (out/voix_casting/_fabrication_v2/prep_v2.py)
 
 CRÉDITS : film2/catalog.json (auteur, licence, source de chaque fichier) et ../CREDITS.txt (partie « PETITES VOIX DU FILM 2 »).
   Attribution obligatoire : Alba MacKenna, n3b, Jean Myna, Belgerum, LICH_REAPER, TaniCorn.
+  CC0, remerciés quand même : Brandon Song (wolfwoot), Joseph SARDIN (BigSoundBank), qubodup, SkyRae, AuraVoice, Supergeek,
+  RUOK, xathien, Eugene Loza, Kenney.nl (voix Jeffrey M. Smith), IgnasD, mujtaba-io.
 
 ORDRE D'ALTERNANCE : engine/film2.py, dict VOIX2 (la plus neutre d'abord).
+CHOIX PAR RÉPLIQUE : engine/film2.py, dict VOIX2_REPLIQUE (appliqué par Film.L, sauf si la scène passe déjà voix=…).
+  Chronox : son « Hmmm… » neutre (chronox_v2_7) est imposé sur 18 cartons de surprise, de défaite et d'ordres secs
+  (« Stop. », « Qu'est-ce que...? », « NON ! », « IMPOSSIBLE ! », « Tu as détruit mon Metallix... », « Il s'enfuit ? »…) ;
+  son ricanement (chronox_v2_8) seulement sur 10 cartons moqueurs, 9 textes (« Vous m'amusez. », « C'est tout ? », « Félicitations. »,
+  « Un fondateur de moins. »…). Les autres cartons alternent Hmmm / Aah / ricanement ; sur les 84 cartons de Chronox du
+  découpage : 43 « Hmmm… », 17 « Aah… », 24 ricanements, aucun ricanement sur une surprise ou une défaite.
 
 FICHIERS
   Evan (evan) — Brandon Song (wolfwoot) — CC0 1.0 — ordre : evan_v2_2, evan_v2_1, evan_v2_3, evan_v2_4
@@ -69,25 +78,6 @@ FICHIERS
         source : voix_film2/bsb_santa-claus-oh-oh-oh/2074.wav  [0.039–0.319 s]
      darky_v2_3.wav  0.33 s  « Oh ! » sec, une syllabe
         source : voix_film2/bsb_santa-claus-oh-oh-oh/2075.wav  [0.080–0.410 s]
-  Hanane (hanane) — Axeline T. (voix) et Joseph SARDIN (enregistrement), BigSoundBank — CC0 1.0 — ordre : hanane_v2_1
-     hanane_v2_1.wav  0.57 s  « Wah ! » (début du « Waaah » surpris, avec fondu)
-        source : voix_film2/bsb_3534_surprise-exclamation/3534.flac  [0.725–1.300 s]
-  Chronox (chronox) — LICH_REAPER — CC-BY 3.0 — ordre : chronox_v2_2, chronox_v2_1, chronox_v2_3, chronox_v2_4
-     chronox_v2_1.wav  0.40 s  « Mmm-ah. » murmure grave, bouche fermée qui s'ouvre
-        source : voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav  [7.595–7.997 s]
-     chronox_v2_2.wav  0.43 s  « Hmm… » sinistre qui retombe
-        source : voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav  [39.205–39.640 s]
-     chronox_v2_3.wav  0.51 s  « Hm-hm… » ricanement de gorge grave et retenu (claquement de lèvres du début retiré)
-        source : voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav  [11.292–11.806 s]
-     chronox_v2_4.wav  0.60 s  « Mmmh… » grondement grave, voix craquée
-        source : voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav  [17.334–17.935 s]
-  Le Maître (maitre) — Manuel Senfft (comédien), publié par Andrettin — CC0 1.0 — ordre : maitre_v2_1, maitre_v2_3, maitre_v2_2
-     maitre_v2_1.wav  0.38 s  « Ja. » (« oui », en allemand) calme, une syllabe
-        source : voix_film2/german-voices-0/wyrmsun_german-voice_004.wav  [0.046–0.430 s]
-     maitre_v2_2.wav  0.42 s  Syllabe brève qui monte (question : « Ja ? »)
-        source : voix_film2/proto-germanic-voices/selected_01.wav  [0.025–0.441 s]
-     maitre_v2_3.wav  0.47 s  Deux syllabes posées et douces (mot allemand non identifié, du genre « Jawohl »)
-        source : voix_film2/german-voices-0/wyrmsun_german-voice_010.wav  [0.065–0.530 s]
   Administrateur (admin) — Supergeek — CC0 1.0 — ordre : admin_v2_1, admin_v2_2
      admin_v2_1.wav  0.58 s  « Heh heh. » deux petits rires retenus
         source : voix_film2/do-you-remember-laughter/ogalaughter_2.ogg  [15.396–15.980 s]
@@ -127,6 +117,50 @@ FICHIERS
         source : voix_film2/oh-alright/oh_alright.ogg  [0.117–0.555 s]
      chann_v2_2.wav  0.43 s  « Hihi » petit rire gêné (début de « Silly me »)
         source : voix_film2/silly-me/silly_me.ogg  [0.574–1.005 s]
+  Chronox (chronox) — qubodup — CC0 1.0 — ordre : chronox_v2_7, chronox_v2_5, chronox_v2_8
+     chronox_v2_5.wav  0.46 s  « Aah… » tenu, satisfait et froid (F0 ≈ 125 Hz)
+        source : voix_film2/evil-laughter/qubodupevillaughter.flac  [3.255–3.716 s]
+     chronox_v2_7.wav  0.31 s  « Hmmm… » sinistre et retenu, bouche presque fermée, qui monte (F0 ≈ 100 → 134 Hz)
+        source : voix_film2/evil-laughter/qubodupevillaughter.flac  [0.000–0.310 s]
+     chronox_v2_8.wav  0.32 s  « Ha-ha-ha… » petit ricanement de méchant en trois temps qui s'éteint
+        source : voix_film2/evil-laughter/qubodupevillaughter.flac  [1.445–1.765 s]
+  Hanane (hanane) — SkyRae — CC0 1.0 — ordre : hanane_v2_2, hanane_v2_3, hanane_v2_4
+     hanane_v2_2.wav  0.21 s  « Ha ! » une syllabe, vive et moqueuse
+        source : oga_female-warrior-cheer/weirdwarriornosieslol.mp3  [5.078–5.285 s]
+     hanane_v2_3.wav  0.32 s  « Heh-heh ! » petit rire moqueur en deux temps
+        source : oga_female-warrior-cheer/weirdwarriornosieslol.mp3  [5.298–5.620 s]
+     hanane_v2_4.wav  0.55 s  « Ha-ha-ha ! » rire moqueur bref
+        source : oga_female-warrior-cheer/weirdwarriornosieslol.mp3  [4.468–5.020 s]
+  Le Maître (maitre) — LICH_REAPER — CC-BY 3.0 — ordre : maitre_v2_10, maitre_v2_8, maitre_v2_9
+     maitre_v2_8.wav  0.29 s  « Haah. » soupir doux et posé qui descend (F0 ≈ 210 → 150 Hz)
+        source : voix_film2/lichs-horror-voicepack-victim/victim_-_relieved.wav  [2.725–3.020 s]
+     maitre_v2_9.wav  0.35 s  « Ahh. » soupir apaisé (F0 ≈ 195 → 155 Hz)
+        source : voix_film2/lichs-horror-voicepack-victim/victim_-_relieved.wav  [4.445–4.800 s]
+     maitre_v2_10.wav  0.39 s  « Ahh. » doux, soupir posé qui descend (F0 ≈ 198 → 105 Hz)
+        source : voix_film2/lichs-horror-voicepack-victim/victim_-_relieved.wav  [9.035–9.420 s]
+
+RETIRÉS DU FILM AUX DEUX RELECTURES DU 2026-12-08 (fichiers laissés sur le disque pour les rendus en cours, plus dans VOIX2)
+  hanane_v2_1.wav — Axeline T. (voix) et Joseph SARDIN (enregistrement), BigSoundBank — un seul clip, soufflé (HNR ≈ 2,7 dB) et coupé en pleine voyelle
+  chronox_v2_1.wav — LICH_REAPER — Chronox change de comédien (registre trop grave, celui de Metallix ; le comédien passe au Maître)
+  chronox_v2_2.wav — LICH_REAPER — Chronox change de comédien (le comédien LICH_REAPER passe au Maître : un seul perso par comédien)
+  chronox_v2_3.wav — LICH_REAPER — souffle bruité (HNR ≈ 0,5 dB), voix de monstre
+  chronox_v2_4.wav — LICH_REAPER — voix craquée, grondement de monstre
+  maitre_v2_1.wav — Manuel Senfft (comédien), publié par Andrettin — mot allemand « Ja. »
+  maitre_v2_2.wav — Manuel Senfft (comédien), publié par Andrettin — mot (« Ja ? »)
+  maitre_v2_3.wav — Manuel Senfft (comédien), publié par Andrettin — mot allemand du genre « Jawohl »
+  chronox_v2_6.wav — qubodup — remplacé par chronox_v2_8 (même rire recoupé d'un creux à l'autre : il ne finit plus dans le souffle)
+  maitre_v2_4.wav — LICH_REAPER — murmure de « Cultist » à 77 Hz : registre horreur, pas celui du Maître
+  maitre_v2_5.wav — LICH_REAPER — remplacé par maitre_v2_10 (même prise recoupée à la fin de la voix, sans la queue de souffle)
+  maitre_v2_6.wav — LICH_REAPER — cri de combat de « Cultist » : autre registre que les soupirs du Maître
+  maitre_v2_7.wav — LICH_REAPER — prise la plus soufflée, fin craquée à 77 Hz
+  1re relecture : Chronox a changé de comédien (qubodup, médium-grave ≈ 120 Hz) ; LICH_REAPER, retiré de Chronox, double
+  désormais le Maître avec d'autres prises (aucun clip repris) ; Hanane a trois prises de SkyRae (« Ha ! », « Heh-heh ! », « Ha-ha-ha ! »).
+  2e relecture : le Maître garde UN seul registre, les soupirs doux du rôle « The Victim » (fichier « relieved ») de LICH_REAPER
+  (F0 ≈ 170–185 Hz, nettement à part du « Aah… » de Chronox à ≈ 125 Hz) : les prises de « Cultist » (murmure d'horreur, cri de
+  combat) et la prise la plus soufflée sont retirées. Aucun autre comédien adulte, propre et libre (CC0 / CC-BY) n'a été trouvé
+  sur OpenGameArt, BigSoundBank et Soundimage : le Maître n'a que des soupirs (« Haah. », « Ahh. »), pas de « Hmm. » ni de « Oh ? ».
+  Chronox passe à trois clips : « Hmmm… » neutre (nouveau), « Aah… » et le ricanement recoupé d'un creux à l'autre (1,445–1,765 s,
+  il s'arrête dans le creux à -45 dB au lieu de finir dans le souffle). Le fichier source de qubodup ne contient ni « Hmph » ni « Tch ».
 
 ANCIENS FICHIERS (chann_1.wav, chronox_1.wav, maitre_1.wav, admin_1.wav, itsu_1.wav, fondateur1_1.wav, …, sans « _v2 »)
   Copies accélérées / ralenties des voix du pack de l'utilisateur ou de Metallix (refusées : Chronox avait la voix

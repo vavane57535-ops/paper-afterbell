@@ -607,10 +607,11 @@ def _plan(s, P, Wb_, Hb_, ctx, plafond=False, hp=0.0):
         A = np.array([[k * hc, sgn * k * dx, 0.0], [0.0, -sgn * k * (DCAM + v0), k * P.F * hc], [0.0, sgn, 0.0]])
         return A @ np.array([[1, 0, 0.5 - P.xc], [0, 1, y0 + ya + 0.5 - P.yh], [0, 0, 1.0]])
 
-    def bandes(lod):
-        for L in np.unique(lod):
-            idx = np.where(lod == L)[0]
-            yield int(L), int(idx[0]), int(idx[-1]) + 1
+    def bandes(lod):                                         # plages CONTIGUËS de même niveau (le niveau n'est pas monotone : le flou
+        if len(lod) == 0: return                             # de profondeur le remonte près de la caméra ; une plage par niveau
+        cut = np.flatnonzero(np.diff(lod)) + 1               # recouvrait le milieu -> trace du sol composée 2 fois, couture au sol)
+        for a, b in zip(np.concatenate([[0], cut]), np.concatenate([cut, [len(lod)]])):
+            yield int(lod[a]), int(a), int(b)
 
     def remplir(a0, b0, mips, tk_):
         lod = np.clip(np.floor(np.log2(np.maximum(foot1[a0:b0] * tk_, 1.0))), 0, len(mips) - 1).astype(np.int32)
