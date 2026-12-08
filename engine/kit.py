@@ -854,6 +854,15 @@ def run(build_fn, nom, workers=1, fondu=(0, 0), titre=None, argv=None):
         print('  images ->', os.path.relpath(od, paths.ROOT), '| planche ->', os.path.relpath(base + '_planche.jpg', paths.ROOT))
         return D
     wav = base + '_mix.wav'
+    if what == 'remix':   # nouveau son (ex. nouvelles petites voix) sur la vidéo déjà rendue, sans refaire les images
+        video = base + '_video.mp4'
+        n = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries',
+                                'stream=nb_read_packets', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout.strip() or 0)
+        if n != D.N: raise SystemExit(f'{nom} : la vidéo rendue a {n} images, la scène {D.N} : rendu complet nécessaire')
+        mix_et_multiplexe(D, video, wav, base + '.mp4')
+        export_timeline(D, base + '_timeline.json'); ecrire_credits(D, base + '_credits.txt', titre or nom)
+        print('-> remixé :', os.path.relpath(base + '.mp4', paths.ROOT))
+        return D
     if what == 'mix': mix_audio(D, wav)
     if what in ('build', 'mix'):
         export_timeline(D, base + '_timeline.json'); ecrire_credits(D, base + '_credits.txt', titre or nom)
