@@ -16,6 +16,7 @@ from engine import kit, film2, combat2, decor2
 PLAGE = range(51, 79)
 MUSIQUE = 'assets/music/libres/04_arrivee_mechant/dark_descent.mp3'
 ROUGE = (38, 30, 235)                                  # BGR
+CHAUD = (200, 235, 255)                                # BGR : blanc-orangé (lumière du Chaos Blast, peu saturée)
 
 
 def acteurs(D, F, x=0.0):
@@ -154,17 +155,19 @@ def combat(D, S, F, A):
     # ---- #53–56 : Evan se relève au pied de la maison, ouvre son interface : MEMBRE
     C.camera(False); musique(-5.0)
     E.d = 0.0; E.warp(xm + 30, 0); E.face = 1
+    E.trail_n = 0; E.noblur = True                               # gros plan net : ni rémanence ni flou de bougé
     kit.gros_plan(D, E, taille=0.62)
-    D.fx('r_poussiere', 40, 'over', x=E.x - 6, y=0, n=12, taille=12, couleur='blanche')
+    D.fx('r_poussiere', 40, 'under', x=E.x - 6, y=0, n=8, taille=7, couleur='blanche')    # derrière lui : ne voile pas le sprite
     E.play('se_releve_genou', fps=15, loop='once')
     yield 24
     yield from F.L(53, pose='surprise')
     E.pose('tend_la_main_ramasse', 6)                            # #54 : il ouvre son interface
     kit.sfx(D, 'combat/whoosh/whoosh_tres_court_01', 0.4)
     yield F.carte(55, style='role', pos='haut')
-    yield from F.L(56, cadre='gros', pose='nerveux')
+    kit.gros_plan(D, E, taille=0.9, cote=0.24)
+    yield from F.L(56, pose='nerveux')
     # ---- #57–59 : Chronox, tranquille, s'approche en marchant
-    K.warp(E.x + 250, 0); K.look(E); E.look(K); E.pose('garde')
+    K.warp(E.x + 250, 0); K.look(E); E.look(K); E.pose('garde'); E.noblur = False
     yield from F.L(57, cadre='gros', pose='main_hanche')
     C.sujets(K, E, meneur=K)
     yield from C.epuise(K, E, pose=False)
@@ -192,9 +195,11 @@ def combat(D, S, F, A):
     yield from C.epuise(H, K, dur=6, pose=False)
     C._pose(H, 'guard'); K.pose('neutre')
     C.camera(False); musique(-5.0)
-    yield from F.L(61, cadre='gros', pose='garde_prete')
+    kit.gros_plan(D, H, taille=0.66, cote=0.24 if H.face > 0 else 0.76, tete=0.08)
+    yield from F.L(61, pose='garde_prete')
     E.look(K)
-    yield from F.L(62, cadre='gros', pose='nerveux')
+    kit.gros_plan(D, E, taille=0.64, cote=0.18 if E.face > 0 else 0.82, tete=0.08)
+    yield from F.L(62, pose='nerveux', maxw=900)                 # deux cartons qui tiennent à côté de lui
     E.pose('garde'); musique(0.0)
     C.camera(True, coupe=True); C.reprise()
 
@@ -242,22 +247,27 @@ def combat(D, S, F, A):
     D.fx('r_poussiere', 60, 'over', x=bx, y=0, n=30, taille=22, couleur='blanche', vitesse=6.0)
     C.son('explosion3', 1.0, at=bx); C.son('souffle', 0.9, at=bx); C.son('grondement', 0.8, dur=7.0, fo=1.5)
     C.rig.coup(0.0, 0.5, 1.0)
-    blast = [D.fx('r_aura', 100000, 'under', attach=H, h=150, l=95, couleur='rouge', eclairs=3, intensite=1.2),
-             D.fx('r_lueur', 100000, 'under', x=bx, y=0, r=300, couleur='rouge', intensite=0.9, pulsation=0.25),
-             D.fx('r_vent', 100000, 'over', dir=180, n=34, couleur='rouge', alpha=0.55, vitesse=90),
-             D.fx('flash', 100000, 'screen', color=ROUGE, alpha=0.26, curve='hold')]
+    blast = [D.fx('r_aura', 100000, 'under', attach=H, h=120, l=55, couleur='rouge', eclairs=3, intensite=1.0),
+             D.fx('r_lueur', 100000, 'under', x=bx, y=0, r=110, couleur='rouge', intensite=0.5, pulsation=0.25),
+             D.fx('r_vent', 100000, 'over', dir=180, n=30, couleur='#ffe6c8', alpha=0.35, vitesse=90),
+             D.fx('flash', 100000, 'screen', color=CHAUD, alpha=0.12, curve='hold')]
     for e in blast + list(aura or []): e['keep'] = True
     yield 12
-    # ---- #67 : Evan, loin de là, se protège du souffle
-    E.warp(bx - 900, 0); E.d = 0.0; E.face = 1; E.pose('garde_bloque', 2)
-    kit.gros_plan(D, E, taille=0.7)
+    # ---- #67 : Evan, loin de là, se protège du souffle, plaqué contre le mur d'une maison
+    mx = min(decor2.info('snowdin')['reperes']['maisons'], key=lambda m: abs((m[0] + m[1]) / 2 - (bx - 900)))
+    mx = (mx[0] + mx[1]) / 2.0
+    C.camera(False)
+    E.warp(mx, 0); E.d = 0.0; E.face = 1; E.pose('garde_bloque', 2); E.noblur = True
+    kit.gros_plan(D, E, taille=0.5, cote=0.42, tete=0.3)
+    decor2.degat(D, mx + 90, 'mur', 30.0, y=60.0)                     # le souffle arrache des planches de la façade
     D.fx('r_debris', 50, 'over', x=E.x + 150, y=30, n=16, force=8.0, dir=180, ouverture=40, matiere='bois', taille=4)
     D.fx('r_poussiere', 40, 'over', x=E.x + 60, y=0, n=16, taille=14, couleur='blanche', dir=180, vitesse=5.0)
     for _ in range(30):
-        E.x -= 0.7; E.jit = 1.0
+        E.x -= 0.4; E.jit = 1.0
         yield 1
+    E.jit = 0.0; E.noblur = False
     # ---- #68–70 : l'énergie rouge seule (court), puis une silhouette marche à travers
-    voile = D.fx('flash', 48, 'screen', color=ROUGE, alpha=0.84, curve='out', pow=0.6)
+    voile = D.fx('flash', 30, 'screen', color=ROUGE, alpha=0.6, curve='out', pow=0.8)
     voile['keep'] = True
     K.warp(bx - 210, 0); K.look(H); K.sil = (16, 8, 22)
     C.sujets(K, H, meneur=K)
@@ -285,14 +295,26 @@ def combat(D, S, F, A):
         C.son('onde', 0.9, at=H)
     D.go(eteint(), 'fx')
     C.reprise()
-    yield from C.frappe(K, H, 'coup_de_poing', pw=5, ralenti='fort!', reaction=dict(kind='recul', dist=9, dur=10))
+    yield from C.frappe(K, H, 'coup_de_poing', pw=5, ralenti='fort!', reaction=dict(kind='recul', dist=9, dur=10, garde=False))
     yield from C.attendre(H)
-    H.pose('douleur_forte')
-    yield from C.epuise(K, H, dur=14, pose=False)
-    H.pose('atterrit', 0)                                        # il plie les genoux, souffle coupé
+    H.pose('blesse_debout')                                      # tête basse, grimace…
+    yield from C.epuise(K, H, dur=6, pose=False)
+    H.look(K); H.pose('douleur_forte')                           # … puis plié en deux, souffle coupé ; il ne se remet pas en garde
+    halete = [True]
+    def haleine():                                               # il halète : petites bouffées de buée dans le froid
+        k = 0
+        while halete[0] and H.visible:
+            if k % 14 == 0:
+                D.fx('r_poussiere', 22, 'over', x=H.x - H.face * 9, y=H.y + 18, n=3, taille=4, couleur='blanche',
+                     dir=0 if H.face < 0 else 180, ouverture=40, vitesse=0.7, montee=0.35, alpha=0.6)
+            k += 1
+            yield 1
+    D.go(haleine(), 'fx')
     K.pose('neutre')
-    yield 10
+    yield 8
     C.camera(False); musique(-5.0)
+    kit.gros_plan(D, H, taille=0.75)                             # plié en deux, il n'arrive plus à respirer
+    yield 34
     yield from F.L(74, cadre='gros', pose='bras_croises')
     # ---- #75–78 : Evan passe en courant, attrape Ashura ; Chaos Control
     musique(0.0)
@@ -307,7 +329,7 @@ def combat(D, S, F, A):
     while True:
         E.x += v; t += 1
         if pris is None and E.x >= H.x - 8:
-            pris = t
+            pris = t; halete[0] = False
             C._libere(H); H.face = 1; C._pose(H, 'air', air=True); H.d = E.d - 1.0
             C.son('whoosh2', 0.7, at=E)
             K.play('coup_de_poing', fps=14, loop='once')          # le poing de Chronox ne rencontre que le vide
