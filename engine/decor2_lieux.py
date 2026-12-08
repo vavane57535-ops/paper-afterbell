@@ -1076,3 +1076,5 @@ def memoire(lum, etat):
     sc.particules('volutes', 10, 1800, (0, 80), (60, 700), '#1a1c2c', 90.0, (0.2, 0.0), 0.30)
     sc.info.update(x=(-1e6, 1e6), poussiere=None, sol='miroir')
     return sc.fini()
+from . import decor2_lieu_livre  # noqa: E402,F401  (lieu « livre » : engine/decor2_lieu_livre.py)
+from . import decor2_lieu_chambre  # noqa: E402,F401  (lieu « chambre » : engine/decor2_lieu_chambre.py)

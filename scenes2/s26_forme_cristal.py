@@ -10,8 +10,9 @@ il hurle à partir de 0:38,7, « MOUREZ » à 0:42,6) ; le combat part à 0:43 p
   python3 -I scenes2/s26_forme_cristal.py build | png [images…] | (rien = rendu complet -> out/film2/s26.mp4)
 """
 import os, sys, math
+import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from engine import kit, film2, combat2, decor2, ui
+from engine import kit, film2, combat2, decor2, ui, gfx
 
 NOM = 's26'
 MUS = 'assets/music/film2/chronox_transformation.mp3'
@@ -45,6 +46,45 @@ KIT_CH2 = dict(
     course='dash', saut='saute', chute='tombe', atterrit='atterrit', derape=('idle_combat', 0), charge='charge',
     rayon=('tir_rayon_noir', 1), essouffle='bras_croises', vol='dash_vol', vole=True, vitesse=40.0, scheme='purple')
 ERREURS = (('Connexion au serveur instable', 'hg'), ('Permissions illisibles', 'hd'), ('Synchronisation impossible', 'bas'))
+
+
+# ---------------------------------------------------------------------- sous-titre en ITALIQUE (voix intérieure, #11)
+# Pas de police italique dans assets/fonts : même mise en page que ui.subtitle, chaque ligne penchée par cisaillement.
+# Le paramètre `italique` passe par F.L(…, italique=1) -> p du sous-titre ; sans ce module (autre processus), ui.subtitle
+# l'ignore et le texte reste droit (aucune erreur possible).
+_SOUS_TITRE = getattr(ui.UI['subtitle'], 'base', ui.UI['subtitle'])
+
+
+def _sous_titre_s26(dst, f, p):
+    if not p.get('italique'): return _SOUS_TITRE(dst, f, p)
+    W, H = gfx.W, gfx.H
+    who = p['who']
+    name, fill, stroke_col = ui.SUB.get(who, (who.capitalize(), '#ffffff', '#000000'))
+    name = p.get('name', name); fill = p.get('fill', fill); stroke_col = p.get('stroke_fill', stroke_col)
+    txt = f'{name}: {p["text"]}' if name else p['text']
+    fname = p.get('font', ui.SUB_STYLE['font'])
+    lines, size, stroke, pitch, yc = ui.subtitle_layout(txt, p.get('pos', 'bas'), p.get('size'), p.get('cap'), fname, p.get('maxw'))
+    if p.get('yc') is not None: yc = float(p['yc'])
+    capp = size * ui.cap_ratio(fname)
+    base0 = yc - (capp + (len(lines) - 1) * pitch) / 2 + capp
+    lb = ui.CTX.get('letterbox', 0.0)
+    low = base0 + (len(lines) - 1) * pitch + size * 0.21 + stroke
+    if low > H - max(24.0, H * 0.105 * lb + 16): base0 -= low - (H - max(24.0, H * 0.105 * lb + 16))
+    high = base0 - capp - stroke - size * 0.05
+    if high < max(24.0, H * 0.105 * lb + 16): base0 += max(24.0, H * 0.105 * lb + 16) - high
+    fo = ui.font(fname, size)
+    ascent = fo.getmetrics()[0]
+    xc = p.get('x', W / 2); mw = ui.SUB_STYLE['maxw']; k = 0.2           # penche de 0,2 (≈ 11°), autour de la ligne de base
+    for i, ln in enumerate(lines):
+        pm = ui.text_pm(ln, fname, size, fill, stroke, stroke_col)
+        yb = 4 - fo.getbbox(ln, stroke_width=stroke)[1] + ascent
+        y_top = base0 + i * pitch - yb
+        x = min(max(xc - pm.shape[1] / 2, (W - mw) / 2 - 4), (W + mw) / 2 + 4 - pm.shape[1] - k * yb)
+        gfx.warp_pm(dst, pm, np.array([[1.0, -k, x + k * yb], [0.0, 1.0, y_top], [0.0, 0.0, 1.0]]), opacity=0.94, k=1)
+
+
+_sous_titre_s26.base = _SOUS_TITRE
+ui.UI['subtitle'] = _sous_titre_s26
 
 
 def build(duree=128.0):
@@ -140,6 +180,34 @@ def build(duree=128.0):
                 A.pose(anim, ordre[k % len(ordre)]); k += 1
                 yield max(1, min(pas, fin - D.f))
 
+        def joue_suite(A, suite, fin):
+            """suite d'images fixes [(anim ou [ids], n° d'image, durée), …] répétée jusqu'à l'image `fin` (parole, rire)"""
+            k = 0
+            while D.f < fin:
+                spec, i, n = suite[k % len(suite)]; k += 1
+                A.pose(spec, i)
+                yield max(1, min(n, fin - D.f))
+
+        def L(i, lent=1.0, **kw):
+            """F.L(i) + lisibilité en gros plan : le texte y tombe souvent sur le corps du perso cadré, donc le voile clair
+            d'un texte foncé passe AU-DESSUS des persos, et un texte clair reçoit un voile sombre léger ;
+            lent : durée d'affichage × lent (répliques courtes)"""
+            g = F.L(i, **kw)
+            while True:
+                t = kit.TEMPO_DIALOGUE; kit.TEMPO_DIALOGUE = t * lent
+                try: n = next(g)
+                except StopIteration: return
+                finally: kit.TEMPO_DIALOGUE = t
+                if D.kit['plan'] in ('gros', 'champ'):
+                    v = D.kit.get('voile')
+                    u = next((u for u in reversed(D.uis) if u['kind'] == 'subtitle' and u['t0'] == D.f), None)
+                    if v is not None and v['t0'] == D.f: v['layer'] = 'over'
+                    elif u is not None:
+                        q = u['p']
+                        e = kit._voile(D, q['who'], q['text'], q.get('pos', 'bas'), q.get('x'), q.get('maxw'), D.f, u['dur'], 0.4)
+                        e['layer'] = 'over'; e['p'] = dict(e['p'], color=(22, 8, 16))
+                yield n
+
         def bornes_cartons(i):
             b = F.bat(i); nom = ui.SUB.get(film2.PERSO[film2._cle(b['qui'])][0], (b['qui'],))[0]
             t = 0; out = []
@@ -211,7 +279,7 @@ def build(duree=128.0):
         for i in range(6):                                                           # #0 : il commence à rire doucement
             CH.pose('rire', i % 2)
             yield 6
-        yield from F.L(1, pose='bras_croises', apres='bras_croises')                 # « Vous avez compris… Félicitations. »
+        yield from L(1, pose='bras_croises', apres='bras_croises')                 # « Vous avez compris… Félicitations. »
         # #2 : son corps se déforme ; #3 : le ciel s'assombrit, les interfaces affichent des erreurs
         kit.plan_large(D, CH.x - 30, z=4.4)
         CH.play('charge_tension', fps=6, loop='once')
@@ -253,22 +321,36 @@ def build(duree=128.0):
         EV.pose('garde')                                                             # #4 : Evan se remet en garde
         kit.gros_plan(D, EV)
         yield from C.jusqua(765)
-        yield from F.L(5, pose='garde')                                              # « Oh, merde... »
+        yield from L(5, pose='garde')                                              # « Oh, merde... »
         CH.pose('neutre')
         kit.gros_plan(D, CH, taille=1.0)
         yield from C.jusqua(F_VOIX)
 
         # ================================================================== 28–43 s : Chronox parle (AUCUN sous-titre)
         D.mark('m_voix')
-        kit.maintenant(D, parle(CH, 'parle', 1002, pas=9, ordre=(0, 1, 2, 2, 1, 0)))  # 28,2–33,4 s : il se moque
+        # 28,0–34,0 s : il se moque — gestes de discours (bras bas / griffes / bras ouverts) au rythme de sa voix, coupés de
+        # petits rires (tête rejetée en arrière, secoué), un doigt pointé sur « vous n'avez aucune chance », grand rire 33,0 s
+        RIT = [('rire', 0, 4), ('bras_ouverts', 0, 4), (['r31_1'], 0, 4), ('bras_ouverts', 0, 3)]
+        PAR = [('parle', 0, 7), ('parle', 1, 9), ('parle', 2, 8), ('parle', 1, 6), ('parle', 2, 10), ('parle', 0, 6)]
+        kit.maintenant(D, joue_suite(CH, PAR, 888))
+        yield from C.jusqua(888)
+        kit.maintenant(D, joue_suite(CH, RIT, 906))                                  # 29,6 s : petit rire moqueur
+        yield from C.jusqua(906)
+        kit.maintenant(D, joue_suite(CH, PAR[2:] + PAR[:2], 930))
         yield from C.jusqua(930)
         kit.champ(D, CH, EV)
-        yield from C.jusqua(1002)
-        kit.maintenant(D, parle(CH, 'rire', 1020, pas=5, ordre=(0, 1)))               # petit rire
+        kit.maintenant(D, joue_suite(CH, PAR, 952))
+        yield from C.jusqua(952)
+        CH.pose('pointe_du_doigt')                                                   # 31,7 s : il les pointe du doigt
+        yield from C.jusqua(972)
+        kit.maintenant(D, joue_suite(CH, PAR[1:], 990))
+        yield from C.jusqua(990)
+        kit.maintenant(D, joue_suite(CH, RIT, 1020))                                 # 33,0–34,0 s : il éclate de rire
         yield from C.jusqua(1020)
-        kit.gros_plan(D, CH, taille=1.05)                                            # 34,0–37,0 s : plus fort, il s'élève
-        kit.maintenant(D, parle(CH, 'parle_vol', 1112, pas=7, ordre=(0, 1, 2, 1)))
+        kit.gros_plan(D, CH, taille=1.05, tete=0.17)                                 # 34,0–37,0 s : plus fort, il s'élève
+        kit.maintenant(D, joue_suite(CH, [('parle_vol', 0, 7), ('parle_vol', 1, 8), ('parle_vol', 2, 9), ('parle_vol', 1, 6)], 1112))
         kit.maintenant(D, D.move(CH, dy=28.0, dur=70, e='io'))
+        D.cam.to(70, 'io', cy=D.cam.cy + 28.0)                                       # la caméra monte avec lui : visage dans l'image
         aura_set(CH, 1.35, 2.6)
         yield from C.jusqua(1112)
         CH.pose('flotte_neutre')
@@ -340,7 +422,28 @@ def build(duree=128.0):
         yield from file(EV, CH.x + (150 if EV.x < CH.x else -150), vers=CH)          # il le contourne à toute vitesse…
         yield from C.frappe(EV, CH, 'crochet_trainee', pw=3, res='block')            # … déjà paré, bras croisés
         yield from C.frappe(CH, EV, 'coup_de_pied_tournant', pw=3)
-        yield from C.rafale(EV, CH, dur=50, fin='B')
+        # l'échange s'emballe (≈ 6 s, sans ralenti) : Evan accélère encore, Chronox suit et répond à chaque geste (contres en miroir)
+        D.mark('m_echange')
+        yield from C.attendre(EV, maxi=16)
+        yield from C.teleport(CH, x=max(CH.x, EV.x) + 200.0, y=C.sol)                # il reprend ses distances (loin des membres)
+        d = 1 if CH.x > EV.x else -1
+        yield from C.saut(EV, x=CH.x - d * 46, y=CH.y + 44, h=14.0, dur=9, boule=True, atterrit=False)   # homing attack…
+        yield from C.frappe(EV, CH, 'homing_attack', pw=2, res='block', vite=1.35, recup=1, glisse=9999.0)  # … parée, bras croisés
+        yield from C.saut(EV, x=EV.x - d * 58, y=C.sol, h=22.0, dur=10, boule=True)                       # il rebondit en arrière
+        yield from C.esquive(EV, CH, 'griffe_ronde', sens='arriere')                 # Evan évite la griffe…
+        yield from C.contre(EV, CH, 'coup_de_pied_haut', pw=2, res='block')           # … riposte : parée
+        yield from C.esquive(CH, EV, 'coup_de_poing_fort', sens='arriere')           # Chronox recule d'un bond…
+        yield from C.contre(CH, EV, 'coup_court', pw=2, res='block')                  # … revient aussitôt : Evan pare de justesse
+        for k, mv in enumerate(('coup_de_poing', 'coup_de_pied', 'coup_de_poing_2', 'coup_de_pied_haut', 'crochet_trainee')):
+            yield from C.frappe(EV, CH, mv, pw=1, res='block', vite=1.3 + 0.18 * k, recup=1, pousse=4.0)   # de plus en plus vite : tout paré
+        yield from C.esquive(CH, EV, 'coup_de_poing_fort', sens='arriere')
+        for k, mv in enumerate(('coup_de_pied', 'coup_de_poing_fort')):              # il le contourne encore plus vite (vers la droite,
+            yield from file(EV, CH.x + 170.0, v=56.0, vers=CH)                       # loin des membres)…
+            yield from C.teleport(CH, devant=EV, ecart=42)                           # … Chronox est déjà devant lui
+            yield from C.frappe(EV, CH, mv, pw=2, res='block', vite=1.5, recup=1)
+        yield from C.esquive(EV, CH, 'coup_de_pied_tournant', sens='dos')            # Evan passe dans SON dos…
+        yield from C.contre(EV, CH, 'crochet_trainee', pw=2, res='block')             # … paré quand même
+        yield from C.rafale(EV, CH, dur=84, fin='B')
         D.mark('m_rafale')
         yield from C.esquive(CH, EV, 'coup_de_pied_haut', sens='arriere')
         yield from C.contre(CH, EV, 'coup_de_pied_haut', pw=4, reaction=dict(kind='haut', hauteur=110.0, flotte=24))
@@ -364,7 +467,7 @@ def build(duree=128.0):
         yield 22
         kit.plan_large(D, CH.x, z=4.2)
         yield 30
-        yield from F.L(11, cadre='gros', pose='blesse_debout')                       # [dans sa tête] « … Je gagnerai jamais comme ça. »
+        yield from L(11, cadre='gros', pose='blesse_debout', italique=1)                       # [dans sa tête] « … Je gagnerai jamais comme ça. »
         aura_off(EV, 12)
         # #12 : Chronox lance plusieurs projectiles vers les membres ; Evan les bloque de justesse
         D.ts = TS
@@ -417,7 +520,8 @@ def build(duree=128.0):
                 yield b[0]
                 kit.plan_a_deux(D, EM, MA)
         kit.maintenant(D, plans15())
-        yield from F.L(15, cadre='gros', pose='enseigne_main_levee')                 # « Tu veux devenir suffisamment fort… »
+        kit.gros_plan(D, MA, taille=0.9)                                             # barbe au-dessus des sous-titres
+        yield from L(15, pose='enseigne_main_levee')                 # « Tu veux devenir suffisamment fort… »
         D.flash(7, alpha=0.9)
         EM.visible = MA.visible = False
         decor2.pose(D, 'cour', lumiere=LUM, etat='ruine'); ciel(0.4)
@@ -433,7 +537,7 @@ def build(duree=128.0):
             yield 13
         yield 20
         ER.look(EV)
-        yield from F.L(19, cadre='gros', pose='parle_bouche_ouverte', apres='serieux_3_4')   # « Qu'est-ce que tu fais ? »
+        yield from L(19, cadre='gros', pose='parle_bouche_ouverte', apres='serieux_3_4')   # « Qu'est-ce que tu fais ? »
         # #20-22 : la notification au-dessus de chacun ; leurs auras augmentent brutalement
         IK.pose('neutre'); AS.pose('neutre'); LU.pose('neutre_bras_croises'); HN.pose('neutre_poings_sur_hanches')
         kit.plan_groupe(D, AS, LU, ER, IK, HN)
@@ -454,33 +558,33 @@ def build(duree=128.0):
         combat2._decor(D, 'choc', LU.x, C.sol, 0.7)
         yield max(1, n21 - 34)
         for a in CINQ: aura_set(a, 0.75)
-        yield from F.L(23, cadre='gros', pos='cri', pose='parle_bouche_ouverte', apres='poings_entrechoques_fixe')   # « HEIN ?! »
-        yield from F.L(24, cadre='gros', pose='surprise_de_face')                    # « Evan ?! »
+        yield from L(23, cadre='gros', pos='cri', pose='parle_bouche_ouverte', apres='poings_entrechoques_fixe', pause=16)   # « HEIN ?! »
+        yield from L(24, cadre='gros', pose='surprise_de_face', lent=1.3, pause=16)                    # « Evan ?! »
         EV.pose('neutre_profil'); EV.look(LU)
-        yield from F.L(25, cadre='gros', pose='neutre_profil')                       # « Je vous donne toutes les permissions. »
+        yield from L(25, cadre='gros', pose='neutre_profil')                       # « Je vous donne toutes les permissions. »
         kit.champ(D, ER, EV)
-        yield from F.L(26, pose='parle_bouche_ouverte', apres='serieux_3_4')         # « T'es malade ?! »
-        yield from F.L(27, cadre='gros', geste='haussement_epaules', apres='neutre_profil')   # « Probablement. »
+        yield from L(26, pose='parle_bouche_ouverte', apres='serieux_3_4', pause=16)         # « T'es malade ?! »
+        yield from L(27, cadre='gros', geste='haussement_epaules', apres='neutre_profil', lent=1.3)   # « Probablement. »
         EV.look(CH)                                                                  # #28 : Evan regarde Chronox
         CH.pose('flotte_bras_croises')
         kit.gros_plan(D, CH)
         yield 26
-        yield from F.L(29, cadre='gros', pose='neutre_profil')                       # « Vous allez devoir le retenir. »
-        yield from F.L(30, cadre='gros', pose='hesite_main_levee', apres='neutre')   # « Et toi ? »
+        yield from L(29, cadre='gros', pose='neutre_profil')                       # « Vous allez devoir le retenir. »
+        yield from L(30, cadre='gros', pose='hesite_main_levee', apres='neutre')   # « Et toi ? »
         EV.look(LU)
-        yield from F.L(31, cadre='gros', pose='index_en_l_air', apres='neutre_profil')   # « J'ai un plan. »
+        yield from L(31, cadre='gros', pose='index_en_l_air', apres='neutre_profil')   # « J'ai un plan. »
         kit.champ(D, ER, EV)
-        yield from F.L(32, pose='main_a_la_joue_dubitatif', apres='serieux_3_4')     # « Ton dernier plan, c'était quoi déjà ? »
-        yield from F.L(33, cadre='gros', pose='neutre_profil')                       # « Erzo. »
+        yield from L(32, pose='main_a_la_joue_dubitatif', apres='serieux_3_4', pause=16)     # « Ton dernier plan, c'était quoi déjà ? »
+        yield from L(33, cadre='gros', pose='neutre_profil', lent=1.3)                       # « Erzo. »
         yield 18                                                                     # #34 : il le regarde sérieusement
-        yield from F.L(35, pose='neutre_profil')                                     # « Fais-moi confiance. »
+        yield from L(35, pose='neutre_profil')                                     # « Fais-moi confiance. »
         ER.pose('tete_baissee_triste')                                               # #36 : Erzo hésite, puis serre les poings
         kit.gros_plan(D, ER)
         yield 22
         ER.play('poings_entrechoques', loop='once'); C.son('coup2', 0.5, at=ER)
         yield 14
-        yield from F.L(37, pose='poings_entrechoques_fixe')                          # « T'as intérêt à revenir. »
-        yield from F.L(38, cadre='gros', pose='pouce_leve')                          # « Compte sur moi. »
+        yield from L(37, pose='poings_entrechoques_fixe')                          # « T'as intérêt à revenir. »
+        yield from L(38, cadre='gros', pose='pouce_leve')                          # « Compte sur moi. »
         # #39 : Evan disparaît en direction de l'école
         kit.plan_large(D, EV.x + 20, z=4.0)
         D.mark('m_depart')
@@ -508,7 +612,7 @@ def build(duree=128.0):
         D.ts = 1.0
         yield from C.epuise(AS, CH, dur=6, pose=False)
         C.camera(False)
-        yield from F.L(41, cadre='gros', pose='bras_croises', apres='garde_prete')   # « Tu vas rester avec nous, toi. »
+        yield from L(41, cadre='gros', pose='bras_croises', apres='garde_prete')   # « Tu vas rester avec nous, toi. »
         # #42 : tous les défenseurs se placent autour du hacker
         kit.plan_large(D, CH.x, z=3.7)
         D.mark('m_cercle')

@@ -1,9 +1,12 @@
 """s23 — « Le propriétaire contre le hacker » (film 2, combat 8 : Evan contre Chronox de base), battements #0–63.
 La MUSIQUE DE L'UTILISATEUR (assets/music/film2/evan_after_training_vs_chronox.mp3) démarre au battement #8 et dicte la durée :
-  0–10 s face à face · 10 : ils disparaissent (#9) · ~21 : #10 · ~27 : toit · 35 : #15 · 52 : ciel · 58,9 : #18 (-> espace)
-  ~96 : retour dans la cour (#22) · 106 : #26 · 116 : rayon de suppression (#31) · 138 : lumière bleue (#37)
-  156 : flash du Maître · 169 : rayon bleu (#50) · ~177 : explosion à l'horizon (#51), puis la musique s'éteint.
-Lieux : cour -> toit -> ciel -> espace (îles-serveurs) -> cour. Ralentis : #10, #18, un smash, #50 (4 en 3 minutes).
+  0–1,9 s regards (plan à deux) · 1,9–9 : premier échange dans la cour, clash · 9,3 : ils disparaissent (#9, impacts autour de
+  l'école) · ~21 : #10 (Ink et Luna en plans de réaction, le combat continue) · 35 : #15 (dans la cour, au-dessus de l'école)
+  · 47 : toit (poursuite : homing sur Chronox qui s'envole, Evan retombe sur le toit) · 58,9 : #18 (-> espace)
+  ~96 : retour dans la cour (#22, plans de réaction d'Erzo, Hanane, Darky) · 106 : #26 · 116,5 : rayon de suppression (#31)
+  138 : lumière bleue (#37) · 156 : flash du Maître · 169 : rayon bleu (#50) · ~177 : explosion à l'horizon (#51), puis la
+  musique s'éteint lentement (le vent de la cour reste jusqu'au bout).
+Lieux : cour -> toit -> espace (îles-serveurs) -> cour. Ralentis : #10, #18, un smash, #50 (4 en 3 minutes).
 
   python3 -I scenes2/s23_evan_vs_chronox.py [build | png images…]      -> out/film2/s23.mp4
 """
@@ -75,6 +78,19 @@ def _bus_leger(events, n, hp=None, _orig=kit._bus):
 
 kit._bus = _bus_leger            # contournement local (ce fichier seulement) : voir _BusCourt
 
+_REPLIQUE = kit.replique
+
+
+def _replique_nom_une_fois(D, perso, texte, *a, **kw):
+    """réplique longue découpée en plusieurs cartons par F.L : le nom « Ink: » n'est écrit que sur le PREMIER carton (les
+    suivants, qui ne commencent aucune réplique du script, s'affichent sans nom). Contournement local (ce fichier seulement)."""
+    debuts = D.kit.get('s23_repliques') or ()
+    if debuts and not any(t.startswith(texte) for t in debuts): kw.setdefault('name', '')
+    return _REPLIQUE(D, perso, texte, *a, **kw)
+
+
+kit.replique = _replique_nom_une_fois
+
 
 def demi(t):
     """demi-temps de la musique le plus proche de t (s)"""
@@ -89,9 +105,9 @@ def musique(D, mf):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(ROOT, MUS), '-af',
                         f'adelay={int(round(mf * 1000 / 30))}:all=1,apad=pad_dur=30', '-ar', '48000', '-ac', '2', dst], check=True)
     T = lambda t: mf + int(t * 30)
-    cles = [(0, -4), (T(9.5), -4), (T(10.5), -2), (T(105), -2), (T(107), -4), (T(115.5), -3), (T(116.2), -1.5), (T(137), -1.5),
+    cles = [(0, -4), (T(9.5), -4), (T(10.5), -2), (T(105), -2), (T(107), -4), (T(116.0), -3), (T(116.7), -1.5), (T(137), -1.5),
             (T(139), -4), (T(154.6), -4), (T(155.4), -9), (T(162.5), -9), (T(163.5), -4), (T(168.6), -3), (T(169.1), -1),
-            (T(177.5), -1.5), (T(180.5), -6), (T(187.5), -70)]
+            (T(177.5), -1.5), (T(180.5), -6), (T(186.0), -13), (T(196.0), -70)]      # s'éteint lentement (10 s)
     kit.musique(D, dst, debut_s=0.0, db=-2.0, fondu_in=0.05, fondu_out=0.5, cles=cles,
                 credit="musique fournie par l'utilisateur : " + MUS + ' (elle démarre au battement #8)')
 
@@ -99,6 +115,7 @@ def musique(D, mf):
 def build(duree=250.0):
     D, S = kit.scene(duree, vue='r2:cour:' + ETAT, lumiere='crepuscule')
     F = film2.Film(D, 23)
+    D.kit['s23_repliques'] = [b['x'] for b in F.b if b['t'] == 'rep']
     E = F.acteur('Evan', x=120, face=1, pose='neutre_profil')
     X = F.acteur('Chronox', x=186, face=-1, pose='neutre')
     SP = {}
@@ -127,15 +144,24 @@ def build(duree=250.0):
     def suite(*gs):
         for g in gs: yield from g
 
-    def dit(*lignes, attente=0):
-        """répliques des spectateurs EN FOND, l'une après l'autre, sans arrêter le combat"""
+    def reactions(C, *lignes, attente=0):
+        """répliques des spectateurs PENDANT le combat (#12–14, #23–25) : à chaque réplique, plan de réaction de 1,3 à 1,7 s sur
+        celui qui parle (il suit le combat du regard, on entend les coups hors champ), puis retour à la caméra de combat, qui
+        n'a pas cessé de suivre l'action ; sous-titre en haut, au-dessus des têtes. lignes = (n° de battement, persos cadrés,
+        pose de celui qui parle, images du plan de réaction)."""
         def g():
             if attente: yield attente
-            for i, kw in lignes: yield from F.L(i, **kw)
+            for i, qui, pose, n in lignes:
+                C.camera(False); kit.plan_groupe(D, *[SP[q] for q in qui])
+                d = F.bg(i, pos='haut', pose=pose)
+                yield min(n, d)
+                C.camera(True, coupe=True)
+                if d > n: yield d - n
         kit.maintenant(D, g())
 
     def main():
-        for k in range(3): kit.sfx(D, 'ambiance/vent/vent_parc_01', 0.3, f=k * 2400, dur=82.0, fi=1.0, fo=1.5)
+        for k in range(int(D.N / 660) + 1):                            # vent de la cour EN BOUCLE jusqu'au bout (fichier de 25 s,
+            kit.sfx(D, 'ambiance/vent/vent_parc_01', 0.3, f=k * 660, dur=25.0, fi=2.0, fo=2.0)   # fondus enchaînés de 2 s)
         C = combat2.Combat(D, S, E, X, bornes=(-330, 2400))
         C.camera(False)
         jq = C.jusqua
@@ -206,17 +232,28 @@ def build(duree=250.0):
         yield from C.contre(E, X, 'coup_de_poing', pw=3, reaction=dict(kind='recul', dist=140, dur=18, poussiere=True))
         yield from C.attendre(X, maxi=30)
 
-        # ================================================================ #8 : LA MUSIQUE DÉMARRE — face à face (0–10 s)
+        # ================================================================ #8 : LA MUSIQUE DÉMARRE — échange de regards (0–1,9 s)
         st['mf'] = D.f; D.mark('musique'); musique(D, D.f)
         E.look(X); X.look(E)
-        yield from C.epuise(E, X, dur=0, pose=False)
+        C.camera(False); kit.gros_plan(D, X)                            # Chronox se tient le ventre, puis son aura s'embrase
         X.pose('douleur'); E.pose('neutre_profil')
-        yield from jq(T(2.0))
+        yield from jq(T(0.45))
         au = garde_fx(C.aura(X, 'purple', 100000, 1.0)); C.son('aura', 0.5, at=X, dur=4.0, fo=1.0)
-        X.pose('garde'); decor2.choc(D, X.x, 0.0, 0.4)
-        yield from jq(T(6.2))
+        X.pose('garde'); decor2.choc(D, X.x, 0.0, 0.4); C.effet('poussiere', X.x, 0, 1.0, sens=1)
+        yield from jq(T(1.0))
+        kit.gros_plan(D, E)                                              # Evan, lui, se met en garde sans un mot
         E.pose('pret_poings'); C.effet('poussiere', E.x, 0, 0.8, sens=-1)
-        yield from jq(T(10.0) - 2)
+        yield from jq(T(1.9))
+        # ---------------------------------------------------------------- premier échange sur l'intro de la musique (1,9–9 s)
+        C.camera(True, coupe=True)
+        yield from C.ruee(X, E, 'coup_de_pied_lame', pw=3, res='block')
+        yield from C.combo(E, X, coups=['coup_de_poing', 'crochet_trainee', 'coup_de_pied', 'coup_de_poing_fort'], pw=1, pw_fin=2,
+                           blocs=(1, 2), fin='recul')
+        yield from C.teleport(X, derriere=E)
+        yield from C.esquive(E, X, 'paume_choc', sens='arriere')
+        yield from cale(8.3, avance=4, nom='clash avant #9')
+        yield from C.clash(E, X, 'coup_de_poing_fort', 'paume_choc', pw=4, ralenti=None)
+        yield from jq(T(9.3))
 
         # ================================================================ #9 : ils disparaissent — impacts autour de l'école
         C.camera(False); C.stop(au)
@@ -225,12 +262,12 @@ def build(duree=250.0):
             C.effet('poussiere', a.x, 0, 1.2, sens=1 if a is X else -1); a.visible = False
         C.son('tp_out', 0.9, at=E); C.son('dash', 0.8, at=X)
         yield 2
-        point(10.0, '#9 disparition')
-        plans = [(10.0, 60, 1.75), (12.35, 1150, 2.0), (14.05, -1500, 2.0), (15.6, 0, 1.6)]
-        chocs = [(10.6, -260, 150), (11.1, 220, 230), (11.6, -60, 330), (12.1, 430, 190), (12.65, 1000, 150), (13.15, 1330, 250),
-                 (13.65, 1150, 30), (14.3, -1300, 170), (14.8, -1650, 90), (15.3, -1450, 260), (15.9, -380, 200), (16.2, 300, 300),
-                 (16.5, -120, 140), (16.75, 480, 240), (17.0, 60, 340), (17.25, -460, 300), (17.5, 380, 160), (17.75, -200, 260),
-                 (18.0, 180, 200), (18.25, -40, 320), (18.5, 320, 280), (18.75, -300, 180), (19.25, 0, 300)]
+        point(9.3, '#9 disparition')
+        plans = [(9.45, 60, 1.75), (12.35, 1150, 2.8), (14.05, -1500, 2.6), (15.6, 0, 1.6), (17.1, 130, 3.0)]
+        chocs = [(9.9, 330, 210), (10.6, -260, 150), (11.1, 220, 230), (11.6, -60, 330), (12.1, 430, 190), (12.65, 1000, 150),
+                 (13.15, 1330, 250), (13.65, 1150, 30), (14.3, -1300, 170), (14.8, -1650, 90), (15.3, -1450, 260), (15.9, -380, 200),
+                 (16.2, 300, 300), (16.5, -120, 140), (16.75, 480, 240), (17.25, -120, 240), (17.5, 380, 160), (17.75, -90, 250),
+                 (18.0, 180, 200), (18.25, -40, 270), (18.5, 320, 250), (18.75, -150, 180), (19.25, 110, 230)]
         ev = sorted([(t, 'plan', a, b) for t, a, b in plans] + [(demi(t), 'choc', a, b) for t, a, b in chocs])
         for k, (t, quoi, a, b) in enumerate(ev):
             yield from jq(T(t))
@@ -267,24 +304,20 @@ def build(duree=250.0):
         yield from C.frappe(E, X, 'crochet_trainee', pw=4, ralenti='moyen', reaction=dict(kind='envol', vx=34, fin='sol'))
         X.alpha = 1.0
         point(21.0, '#10 frappe')
-        dit((12, dict(pos='haut')), (13, dict(pos='haut')), (14, dict(pos='haut')), attente=14)      # #11–14 : Ink et Luna, en fond
+        reactions(C, (12, ('Ink',), 'bras_croises', 46), (13, ('Ink', 'Luna'), 'bras_croises_regard_de_cote', 40),
+                  (14, ('Ink',), 'pointe_du_doigt', 50), attente=22)                     # #11–14 : Ink suit le combat du regard
         yield from C.attendre(X, maxi=80)
         yield from C.ruee(X, E, 'coup_de_pied_lame', pw=3, res='block')
         yield from C.rafale(E, X, dur=40)
         yield from C.teleport(X, derriere=E)
         yield from C.esquive(E, X, 'griffe', sens='dos')
-        # ---------------------------------------------------------------- LIEU 2 : le toit de l'école
-        yield from C.change_lieu(E, X, 'cour', lumiere='crepuscule', etat='toit', coup='uppercut_pied_montant', x=0.0,
-                                 fin='pieds', bornes=(-1100, 1100))
-        public(False)
-        point(27.0, 'toit')
-        yield from C.attendre(X, maxi=40)
-        yield from C.teleport(E, devant=X)
+        yield from C.contre(E, X, 'coup_de_pied_haut', pw=3)
         yield from C.combo(E, X, n=5, pw=1, pw_fin=2, blocs=(1, 3), fin='recul')
         yield from C.combo(X, E, coups=['coup_de_poing_2', 'griffe', 'coup_de_pied_haut', 'paume_choc'], pw=1, pw_fin=2,
                            blocs=(0, 1, 2), fin='recul')
+        yield from remplit(T(35.0), marge=90)
         yield from cale(35.0, avance=8, nom='#15 vers le ciel')
-        # ================================================================ #15 : frappé vers le ciel, projectiles esquivés / déviés
+        # ================================================================ #15 : frappé vers le ciel (au-dessus de l'école), projectiles
         yield from C.lanceur(E, X, pw=4, hauteur=125.0, suit=False)
         yield 12
         plane()
@@ -293,7 +326,7 @@ def build(duree=250.0):
         C.regle(E, touche=('touche_leger', 1))
         # ================================================================ #16–17 : le projectile vers l'école, intercepté
         s_ = 1 if X.x >= E.x else -1
-        cx_ = max(-900.0, min(900.0, E.x - s_ * 250))
+        cx_ = max(-300.0, min(900.0, E.x - s_ * 250))
         X.look(E); X.play('tir_paume', loop='once'); C.son('tir', 0.9, at=X)
         b0 = (X.x - s_ * 14, X.y + 20)
         bal = garde_fx(D.fx('r_boule', 400, 'over', x=b0[0], y=b0[1], r=11.0, couleur='violet', sombre=True))
@@ -321,20 +354,31 @@ def build(duree=250.0):
         yield from C.retombe(X)
         yield from C.esquive(E, X, 'coup_de_pied_tournant', sens='arriere')
         yield from C.contre(E, X, 'coup_de_pied_haut', pw=3)
-        yield from remplit(T(52.0), marge=90)
-        yield from cale(52.0, avance=8, nom='ciel')
-        # ---------------------------------------------------------------- LIEU 3 : le ciel (Evan ne vole pas : un seul bond)
-        yield from C.change_lieu(E, X, 'ciel', lumiere='crepuscule', coup='uppercut_pied_montant', x=0.0, fin='pieds',
-                                 sol=-3000.0, haut=3000.0)
-        d_ = 1 if X.x >= E.x else -1
-        yield 8
+        yield from remplit(T(47.0), marge=80)
+        yield from cale(47.0, avance=8, nom='toit')
+        # ---------------------------------------------------------------- LIEU 2 : le toit de l'école (projeté par-dessus le mur)
+        yield from C.change_lieu(E, X, 'cour', lumiere='crepuscule', etat='toit', coup='uppercut_pied_montant', x=0.0,
+                                 fin='pieds', bornes=(-1100, 1100))
+        public(False)
+        yield from C.attendre(X, maxi=40)
+        yield from C.teleport(E, devant=X)
+        yield from C.combo(E, X, coups=['coup_de_pied', 'coup_de_poing_2', 'balayette_glissee', 'coup_de_pied_haut'], pw=1,
+                           pw_fin=2, blocs=(1,), fin='recul')
+        # ---- poursuite : Chronox s'envole (lui vole), Evan saute et REBONDIT sur lui (homing x3), puis retombe sur le toit
+        yield from C.lanceur(E, X, pw=3, hauteur=105.0, suit=False)
+        yield 5
         plane()
-        yield from C.teleport(E, x=X.x - d_ * 38, y=X.y)
-        while D.f < T(58.91) - 28: yield from C.combo_aerien(E, X, n=2)
-        yield from jq(T(58.91) - 6)
+        yield from C.homing(E, X, n=3, pw=2, fin=dict(kind='bas', angle=52))
+        C.regle(X, vole=False)
+        yield from C.retombe(E)
+        yield from C.attendre(X, maxi=50)
+        yield from C.ruee(X, E, 'griffe', pw=3, res='block')
+        yield from C.esquive(E, X, 'coup_de_poing', sens='dos')
+        yield from remplit(T(58.91), marge=60)                          # phrases variées (pas une longue rafale)
+        yield from cale(58.91, avance=6, nom='#18')
         # ================================================================ #18 : le coup de pied qui le projette au sol (58,9 s)
         C.regle(X, vole=False)
-        # ---------------------------------------------------------------- LIEU 4 : l'espace des îles-serveurs
+        # ---------------------------------------------------------------- LIEU 3 : l'espace des îles-serveurs
         yield from C.change_lieu(E, X, 'espace', lumiere='espace', etat='normal', coup='coup_de_pied', ralenti='fort!', x=0.0,
                                  fin='sol', sol=0.0, haut=90.0, bornes=(-1600, 1600), vx=46.0)
         point(58.91, '#18 coup de pied')
@@ -378,12 +422,13 @@ def build(duree=250.0):
         yield from C.projection(E, X, 'crochet_trainee', pw=4, vx=44, fin='sol', ralenti=None)
         yield 5
         yield from C.teleport(E, x=X.x - 250, y=X.y)
-        # ---------------------------------------------------------------- LIEU 5 : retour dans la cour
+        # ---------------------------------------------------------------- LIEU 4 : retour dans la cour
         yield from C.change_lieu(E, X, 'cour', lumiere='crepuscule', etat=ETAT, coup='coup_de_pied_haut', x=700.0, fin='sol',
                                  bornes=(-330, 2400), vx=46.0)
         public(True)
         point(96.0, '#22 retour cour')
-        dit((23, dict(pos='haut')), (24, dict(pos='haut')), (25, dict(pos='haut')), attente=16)      # #23–25 : les gags, en fond
+        reactions(C, (23, ('Erzo',), 'explique_bras_ouverts', 44), (24, ('Hanane',), 'main_dans_les_cheveux', 46),
+                  (25, ('Erzo', 'Hanane', 'Darky'), 'main_tendue', 46), attente=30)    # #23–25 : les gags, plans de réaction
         yield from C.attendre(X, maxi=90)
         yield from C.teleport(E, devant=X, ecart=130)
         yield from C.ruee(X, E, 'griffe', pw=3, res='block')
@@ -400,19 +445,30 @@ def build(duree=250.0):
         yield from F.L(27, pose='poing_tendu')
         # ================================================================ #28–30 : l'immense sphère noire
         X.pose('invocation_face', air=True); X.look(E)
-        kit.plan_large(D, (E.x + X.x) / 2, z=3.6, pieds=0.86)
+
+        def large():
+            kit.plan_large(D, (E.x + X.x) / 2, z=3.6, pieds=0.80)
+        large()
         sph = garde_fx(D.fx('r_boule', 100000, 'over', x=X.x, y=X.y + 70, r=3.0, couleur='violet', sombre=True, aspire=1))
         C.son('charge', 0.9, at=X); C.son('grondement', 0.7, at=X)
-        dit((29, dict(pos='bas')), (30, dict(pos='bas')), attente=max(1, T(110.2) - D.f))
-        f0 = D.f
-        n = max(20, T(116.0) - f0)
-        for k in range(1, n + 1):
-            D.fx_set(sph, r=3.0 + 41.0 * (k / n) ** 0.7)
-            if k % 20 == 0: C.effet('eclair', X.x, X.y + 70, 0.8, 'purple', 37.0 * k); D.cam.shake(3 + 6 * k / n, 12)
-            if k % 60 == 30: C.son('eclair', 0.5, at=X)
-            yield 1
-        # ================================================================ #31 : le rayon de suppression, de plein fouet (116 s)
-        yield from jq(T(116.0)); point(116.0, '#31 rayon noir')
+
+        def grossit(f_fin):
+            n = max(20, f_fin - D.f)
+            for k in range(1, n + 1):
+                D.fx_set(sph, r=3.0 + 41.0 * (k / n) ** 0.7)
+                if k % 20 == 0: C.effet('eclair', X.x, X.y + 70, 0.8, 'purple', 37.0 * k); D.cam.shake(3 + 6 * k / n, 12)
+                if k % 60 == 30: C.son('eclair', 0.5, at=X)
+                yield 1
+        kit.maintenant(D, grossit(T(116.5)))
+        yield from jq(T(110.6))
+        # ---- #29–30 : Ashura et Ink, en plans de réaction (la sphère grossit hors champ, on l'entend)
+        kit.plan_groupe(D, SP['Ashura'], SP['Ink'])
+        yield from F.L(29, pose='pointe_du_doigt', pos='haut')
+        kit.gros_plan(D, SP['Ink'])
+        yield from F.L(30, pose='crie', pos='cri', pause=0)
+        large()
+        # ================================================================ #31 : le rayon de suppression, de plein fouet (116,5 s, sur le temps)
+        yield from jq(T(116.5)); point(116.5, '#31 rayon noir')
         C.camera(False)
         ex, sx_, sy_ = E.x, X.x, X.y + 70.0
         mil = (ex + sx_) / 2
@@ -556,8 +612,15 @@ def build(duree=250.0):
         yield from jq(T(176.2))
         D.stop_fx(rf, 6)
         yield from jq(T(176.8)); point(176.8, '#51 explosion')
-        C.explosion(hx_, hy_, 1.8, 'blue'); D.flash(8, alpha=0.9); D.cam.shake(10, 30)
-        C.effet('onde', hx_, hy_, 2.6, 'blue'); C.son('explosion3', 1.0, at=hx_)
+        D.flash(7, alpha=1.0)                                            # éclair plein cadre, bref
+        C.explosion(hx_, hy_, 3.0, 'blue')
+        D.fx('r_explosion', 64, 'over', x=hx_, y=hy_, r=150.0, force=1.0, couleur='bleu', debris=0)
+        D.fx('r_lueur', 80, 'over', x=hx_, y=hy_, r=420.0, couleur='bleu', intensite=1.0, sol=False, fadeout=40)
+        for k, rr in enumerate((260.0, 430.0, 640.0)):                   # trois ondes de choc qui balaient le ciel
+            D.fx('r_onde', 26 + 8 * k, 'under', x=hx_, y=hy_, r=rr, force=1.0, couleur='bleu', delay=3 * k)
+        D.fx('r_poussiere', 110, 'over', x=hx_, y=hy_, n=40, taille=32.0, couleur='blanche', dir=90.0, ouverture=320, vitesse=3.0,
+             montee=0.3, alpha=0.45, delay=10)                            # puis la fumée qui s'étale dans le ciel
+        D.cam.shake(18, 40); C.son('explosion3', 1.0, at=hx_); C.son('grondement', 0.9, at=hx_)
         kit.impact(D, E, X, 5, "explosion à l'horizon")
         yield from jq(T(178.7))
         # ================================================================ #52–54 : cris de victoire
@@ -573,12 +636,21 @@ def build(duree=250.0):
         yield from F.L(54, cadre='gros', pos='cri', pose='crie_bras_tendu')
         # ================================================================ #55 : Evan atterrit lentement (fin d'un grand saut)
         lx = 520.0
-        E.sx = E.sy = 1.0; E.warp(lx, 250.0); E.face = -1; E.visible = True
-        kit.plan_large(D, lx, z=4.4, pieds=0.82)
-        E.play('tombe_bras_ecartes', loop='loop')
-        for k in range(1, 47): E.y = 250.0 * (1 - k / 46.0) ** 2; (yield 1)
+        E.sx = E.sy = 1.0; E.warp(lx, 230.0); E.face = -1; E.visible = True
+        cy_sol = (0.82 - 0.5) * 1080 / 4.4                               # cadre final : plan large, pieds à 82 % de l'image
+        kit._coupe(D, 'large', 'Evan se pose', lx, E.y + 22.0, 4.4, 30.0, None, False, 1.0)
+        E.pose('saute', 7, air=True)                                     # bras écartés, il redescend (image fixe : il plane)
+        kit.sfx(D, 'puissance/vent/souffle_bref_02', 0.45)
+        n = 84
+        for k in range(1, n + 1):                                        # descente lente qui freine ; la caméra descend avec lui
+            u = k / n
+            E.y = 230.0 * (1 - u) ** 1.6
+            D.cam.cy = max(cy_sol, E.y + 22.0); D.cam.cx = lx - 6.0 * u
+            if k % 10 == 0 and E.y < 70: C.effet('poussiere', lx, 0, 0.35 + 0.5 * (1 - E.y / 70.0), sens=0)   # son souffle soulève la poussière
+            yield 1
         E.y = 0.0; E.play('atterrit', loop='once')
-        C.effet('poussiere', lx - 8, 0, 0.8, sens=-1); C.effet('poussiere', lx + 8, 0, 0.8, sens=1); C.son('atterrit', 0.6, at=E)
+        C.effet('poussiere', lx - 8, 0, 1.0, sens=-1); C.effet('poussiere', lx + 8, 0, 1.0, sens=1); C.effet('onde', lx, 0, 0.8, sol=True)
+        C.son('atterrit', 0.6, at=E); kit.sfx(D, 'puissance/vent/souffle_bref_03', 0.4)
         yield 16
         E.pose('neutre_profil')
         # ================================================================ #56–60 : Luna
