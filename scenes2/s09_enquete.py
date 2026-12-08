@@ -1341,8 +1341,8 @@ def build(duree=200.0):
         for k in list(atelier): stop(atelier.pop(k))
         caps_visibles(False)
         stop(tel)
-        P1X, P2X, EXX = -1880.0, -560.0, 260.0
-        PSA, PSB = -1530.0, -1370.0
+        P1X, P2X, EXX = -1880.0, -300.0, 520.0
+        PSA, PSB = -1290.0, -1130.0
         SA = PSB + 60.0                                       # là où Ashura s'arrête pour faire tomber la passerelle
         p1 = porte(P1X, 'B-07'); p2 = porte(P2X, 'B-08')
         murs[:] = [P1X, P2X]
@@ -1365,7 +1365,7 @@ def build(duree=200.0):
             D.go(laser(M1, cible, dur=6, reprend=lambda: suit(M1, R, 230.0, 'court', 24, vmax=12.5)), 'act')
             yield 6
             arrete(A)
-            yield from C.teleport(A, x=R.x + (60.0 if j == 0 else 260.0))
+            yield from C.teleport(A, x=R.x + 60.0 if j == 0 else min(R.x + 260.0, SA - 60.0))
             suit(A, R, -60.0 if j == 0 else -260.0, 'court', 22, vmax=15.0, arret='garde_prete')
             yield 16
         C.sujets(R, A, meneur=R)
@@ -1463,7 +1463,7 @@ def build(duree=200.0):
         M4.pose('garde')
         yield 4
         C.sujets(R, M4, meneur=R)
-        yield from C.projection(R, M4, 'charge_enflammee', pw=5, ralenti='fort!', vx=40.0, fin='sol')
+        yield from C.projection(R, M4, 'charge_enflammee', pw=5, ralenti='fort!', vx=32.0, fin='sol')
         kit.impact(D, R, M4, 5, 'Erzo percute le Metallix devant la sortie')
         C.son('puissance/metal/metal_ecrase_01', 0.8, at=M4)
         yield 22
