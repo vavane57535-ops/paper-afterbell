@@ -4,7 +4,7 @@ Espace profond (duel de rayons tenu) -> ciel (les cinq) -> cour (Darky, Chann) -
 
   python3 -I scenes2/s36_ensemble.py [build | png [images…]]   -> out/film2/s36.mp4
 """
-import os, sys
+import os, sys, math
 import numpy as np
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(ICI)); sys.path.insert(0, ICI)
@@ -16,6 +16,7 @@ import s33_s36_commun as K
 XS, Y = 8000.0, 400.0            # la bataille (espace profond) : loin de la cour, pas de sol
 CX, CY = 3000.0, 300.0           # les cinq, dans le ciel
 MEM = -3000.0                    # souvenirs (décor memoire)
+DVX, DVY, DVR, PLT = 2.0, 0.52, 4.5, 0.72   # dispositif sur la poitrine d'Evan : avance, hauteur (× taille), rayon ; cadre du #36
 BLANC = (255, 255, 255)
 NBSP = ' '
 
@@ -94,6 +95,43 @@ def _fx_desint(dst, cam, age, dur, seed, p):
     gfx.warp_pm(dst, gfx.tint_sprite(cv_, alpha=float(p.get('alpha', 1.0))), Mx)
 
 
+@_fx.fx('s36_dispositif')
+def _fx_dispositif(dst, cam, age, dur, seed, p):
+    """le dispositif anti-raid porté sur la poitrine : boîtier OPAQUE en pixel art (anneau métal sombre, noyau orange) lisible
+    même dans la lueur blanche du Kamehameha. p : x, y (centre, monde), r (rayon monde, 4.5), fissure 0..1 (fissures
+    lumineuses qui gagnent le boîtier), vide 0..1 (le noyau s'éteint)"""
+    R = float(p.get('r', 4.5)); N = int(2 * R + 3)
+    fis = float(_kf(p, 'fissure', float(age), 0.0)); vide = float(_kf(p, 'vide', float(age), 0.0))
+    c0 = (N - 1) / 2.0
+    yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
+    d = np.hypot(xx - c0, yy - c0)
+    im = np.zeros((N, N, 4), np.uint8)
+    pul = 0.85 + 0.15 * math.sin(float(age) * 0.5)
+    core = np.array([255, 150, 40], np.float32) * (1 - vide) + np.array([90, 60, 50], np.float32) * vide
+    hot = np.array([255, 240, 180], np.float32) * (1 - vide) + np.array([120, 90, 70], np.float32) * vide
+    im[d <= R + 0.5] = (20, 22, 30, 255)                                               # contour noir
+    im[d <= R - 0.5] = (62, 68, 84, 255)                                               # boîtier métal
+    im[(d <= R - 0.5) & (xx + yy < 2 * c0 - R * 0.6)] = (104, 112, 132, 255)           # reflet en haut à gauche
+    im[d <= R * 0.62] = (*np.clip(core * pul, 0, 255).astype(np.uint8), 255)            # noyau
+    im[d <= R * 0.25] = (*np.clip(hot, 0, 255).astype(np.uint8), 255)
+    if fis > 0.01:                                                                     # fissures : segments qui partent du noyau
+        rs = np.random.RandomState(int(seed) % (2 ** 31))
+        for k in range(6):
+            if fis < (k + 1) / 7.0: break
+            a0 = rs.rand() * 6.283; L = R * (0.55 + 0.45 * min(1.0, fis * 1.3))
+            px, py = c0, c0
+            for s in range(int(L * 2)):
+                a = a0 + (rs.rand() - 0.5) * 0.9
+                px += 0.5 * math.cos(a); py += 0.5 * math.sin(a)
+                ix, iy = int(round(px)), int(round(py))
+                if 0 <= ix < N and 0 <= iy < N and im[iy, ix, 3]: im[iy, ix] = (255, 246, 210, 255)
+    pm = gfx.tint_sprite(im)
+    x, y = float(_kf(p, 'x', float(age))), float(_kf(p, 'y', float(age)))
+    T = np.array([[1, 0, x - N / 2.0], [0, -1, y + N / 2.0], [0, 0, 1.0]])
+    Mc = np.vstack([np.asarray(cam.M, np.float64)[:2], [0, 0, 1.0]])
+    gfx.warp_pm(dst, pm, Mc @ T)
+
+
 def _insecables(F, nums=(19,)):
     """« EVAN ! LÂCHE PAS ! » : l'espace devant « ! » / « ? » devient insécable (typographie française) pour que la coupe
     des sous-titres ne laisse jamais un « ! » seul en début de ligne ; le texte affiché reste identique. Seulement pour des
@@ -135,8 +173,9 @@ def build(duree=175.0, debut=0.0):
     def main():
         m, p, b = (mk.get(k, 10 ** 6) for k in ('montage', 'push', 'blanc'))
         kit.musique(D, K.MINORITY, debut_s=debut, db=-8.5, fondu_in=1.2, fondu_out=0.1,
-                    cles=[(0, -8.5), (m - 40, -8.5), (m + 20, -1.0), (m + 300, 1.5), (p - 10, 2.5), (p + 50, -2.5), (b - 1, -2.5),
-                          (b + 6, -90.0)] if mk else None)          # #38 : la musique MONTE pendant les souvenirs
+                    cles=[(0, -8.5), (m - 40, -8.5), (m + 20, 4.5), (m + 200, 6.0), (m + 235, 9.5), (m + 390, 9.5), (m + 430, 7.0),
+                          (p - 10, 7.5), (p + 50, -2.5), (b - 1, -2.5), (b + 6, -90.0)] if mk else None)
+        # #38 : la musique MONTE pendant les souvenirs (au-dessus du combat) ; m+235…m+390 compense le creux du morceau (76–82 s)
         C = combat2.Combat(D, S, E, X, bornes=(XS - 3000, XS + 3000), zmin=3.2)
         C.sol = -4000.0                                              # pas de sol : rien ne « retombe », pas d'effet de sol
         K.kit_evan(C, E); K.kit_chronox(C, X); C.inscrit(SA)
@@ -159,6 +198,7 @@ def build(duree=175.0, debut=0.0):
 
         def large(*suj):
             C.camera(True, coupe=True); C.sujets(*suj)
+            D.cam.hc_base = Y + 20    # horizon de l'espace (sinon hérité d'un gros plan dans la cour : ciel étiré en traînées)
 
         # ================= #0–3 : Chronox repousse le Kamehameha =================
         du.vers(0.24, 70)
@@ -264,7 +304,7 @@ def build(duree=175.0, debut=0.0):
                     y1=a.y + a.sh.stand_h * 0.45, largeur=1.3, couleur='cyan', pousse=10, impact=False, eclairs=0, chaleur=0,
                     bulbe=0, sol=None) for a in (ER, AS, LU, HN)]
         # le clash, très haut au-dessus d'eux, dans la trouée du ciel : ils le regardent
-        tk.append(D.fx('r_duel', 99999, 'under', xa=CX - 440, ya=CY + 122, xb=CX + 440, yb=CY + 122, u=0.46, couleur_a='or',
+        tk.append(D.fx('r_duel', 99999, 'under', xa=CX - 440, ya=CY + 112, xb=CX + 440, yb=CY + 112, u=0.46, couleur_a='or',
                        couleur_b='violet', sombre_b=True, largeur=3.2, pousse=1, sol=None))
         K.garde_fx(tk)
         bobs = [K.flotte(D, a, amp=2.0, per=58 + 7 * k) for k, a in enumerate(cinq)]
@@ -275,7 +315,7 @@ def build(duree=175.0, debut=0.0):
         yield from F.L(19, cadre=None, pose=K.nom(AS, 'colere_explose', 'poings_serres'), pause=RESP)
         kit.gros_plan(D, IN, taille=0.74, cote=0.28)
         yield from F.L(20, cadre=None, pause=RESP)
-        HN.pose(K.nom(HN, 'cri_de_puissance', 'victoire_cornes_du_diable'), air=True)
+        HN.pose(K.nom(HN, 'pointe_du_doigt', 'victoire_cornes_du_diable'), air=True)   # debout, désigne Chronox (un ordre)
         kit.gros_plan(D, HN, taille=0.7, cote=0.7)                    # elle regarde à gauche : texte à gauche
         yield from F.L(21, cadre=None, pause=RESP)
         for t in bobs: t.alive = False
@@ -310,10 +350,10 @@ def build(duree=175.0, debut=0.0):
         yield 38
         # le dispositif anti-raid (noyau orange, comme en s28) devant sa poitrine : un filet d'énergie le relie à ses mains
         he = E.sh.stand_h
-        dvx, dvy = E.x + E.face * 6.0, E.y + he * 0.36
+        dvx, dvy = E.x + E.face * DVX, E.y + he * DVY                  # sur la poitrine, au-dessus de la lueur du rayon
         bx_, by_ = C._bouche(E)
         dev = [D.fx('r_lueur', 99999, 'over', x=dvx, y=dvy, r=9.0, couleur='orange', intensite=0.75, sol=False, pulsation=0.5),
-               D.fx('r_boule', 99999, 'over', x=dvx, y=dvy, r=2.1, couleur='orange', eclairs=1)]
+               D.fx('s36_dispositif', 99999, 'over', x=dvx, y=dvy, r=DVR)]               # boîtier opaque (lisible dans le rayon)
         flux = D.fx('r_eclair', 99999, 'over', x=dvx, y=dvy, x2=bx_, y2=by_, couleur='or', branches=1, epaisseur=0.3, alpha=0.8)
         K.garde_fx(dev, flux)
         plan(E, 0.85)                                                 # #26 : il regarde son dispositif
@@ -332,18 +372,24 @@ def build(duree=175.0, debut=0.0):
         F.info('Option', F.texte(31), style='info', pos='hd', dur=n31, slot=0)
         yield 34
         F.carte(32, style='alerte', pos='hd', slot=1, dur=n31 - 34)
-        yield 70
+        yield 30
+        large(E, X)                                                   # insert : le clash tient toujours (l'interface reste affichée)
+        yield 30
+        plan(E, 0.85)                                                 # #33 : retour sur lui
+        yield 10
         yield from F.L(34, cadre=None)
         kit.sfx(D, 'tech/clavier/bouton_interface_09', 0.8); kit.sfx(D, 'tech/notifications/cloche_verre_03', 0.6)   # #35 : il valide
         F.info('Option', F.texte(31), style='ok', pos='hd', dur=46)
         yield 24
         # #36 : le dispositif se fissure (fissures lumineuses), toute l'énergie passe dans ses bras
-        plan(E, 1.05, secoue=2, n=30)
+        C.camera(False); kit.gros_plan(D, E, taille=PLT, cote=0.4, tete=0.14); D.cam.shake(2, 30)   # buste + dispositif dans le cadre
         C.son('puissance/verre/glace_craque_02', 0.9, at=E); C.son('puissance/electricite/decharge_tesla_01', 0.8, at=E)
         D.fx('flash', 6, 'screen', color=(255, 236, 190), alpha=0.35, curve='out')
-        crk = D.fx('r_eclair', 99999, 'over', x=dvx, y=dvy, r=4.0, n=5, couleur='blanc', epaisseur=0.3, rythme=3)
+        crk = D.fx('r_eclair', 99999, 'over', x=dvx, y=dvy, r=DVR * 2.6, n=5, couleur='blanc', epaisseur=0.3, rythme=3)
         D.fx('r_cristal', 34, 'over', mode='eclats', x=dvx, y=dvy, n=7, force=1.4, dir=90, ouverture=170, taille=1, sol=C.sol, lueur='or')
-        D.fx_set(dev[1], couleur='or', r=2.5, eclairs=3); D.fx_set(dev[0], couleur='or', intensite=1.0)
+        K.lache_fx(D, dev[1], fondu=0)                                # redessiné PAR-DESSUS les arcs : les fissures gagnent le boîtier
+        dev[1] = D.fx('s36_dispositif', 99999, 'over', x=dvx, y=dvy, r=DVR, fissure=[(0, 0.0), (24, 1.0), (10 ** 6, 1.0)])
+        K.garde_fx(dev[1]); D.fx_set(dev[0], couleur='or', intensite=1.0)
         K.lache_fx(D, flux, fondu=0)
         flux = D.fx('r_faisceau', 99999, 'over', x0=dvx, y0=dvy, x1=bx_, y1=by_, largeur=2.0, couleur='or', pousse=4, impact=False,
                     eclairs=1, chaleur=0, bulbe=0, sol=None)
@@ -477,7 +523,8 @@ def build(duree=175.0, debut=0.0):
         # #59–60 : toute l'énergie du dispositif dans le Kamehameha (le noyau se vide, ses fissures restent)
         trio()
         D.fx('r_explosion', 22, 'over', x=dvx, y=dvy, r=12, force=0.6, couleur='or', debris=0, sol=C.sol)
-        D.fx_set(dev[1], r=1.5, couleur='blanc', eclairs=1); D.fx_set(dev[0], intensite=0.35)
+        a_ = D.now_s() - dev[1].get('t0s', dev[1]['t0'])                  # le noyau se vide dans le Kamehameha
+        D.fx_set(dev[1], vide=[(a_, 0.0), (a_ + 20, 0.7), (10 ** 6, 0.7)]); D.fx_set(dev[0], intensite=0.35)
         du.puissance(1.6); du.trem = 0.9
         K.lache_fx(D, ae, fondu=4)
         ae = K.aura(D, E, 'or', h=E.sh.stand_h * 3.0, intensite=1.5, eclairs=3) + K.aura(D, E, 'bleu', h=E.sh.stand_h * 2.0, intensite=0.8)
@@ -564,7 +611,7 @@ def build(duree=175.0, debut=0.0):
         X.visible = False
         pos = [X.x]
         dz = D.fx('s36_desint', N2 + 80, 'over', sheet=X.char, gk=X.gk, faces=X.faces, air=X.air, x=X.x, y=X.y, face=X.face,
-                  prog=[(0, 0.0), (N1, 0.4), (N2, 0.8), (N2 + 30, 1.0)], tremble=1.4)
+                  prog=[(0, 0.0), (N1, 0.32), (N2, 0.66), (N2 + 30, 1.0)], tremble=1.4)   # encore à moitié là pendant #75
         K.garde_fx(dz)
 
         def poussiere(n):
@@ -623,7 +670,7 @@ def build(duree=175.0, debut=0.0):
         C.fin()
         E.jit = 0.0; E.pose(K.nom(E, 'epuise', 'vol_immobile'), air=True); SA.pose(K.nom(SA, 'vol_fatigue', 'vol_neutre'), 0, air=True)
         K.aura(D, E, 'or', intensite=0.3)
-        D.fx_set(dev[1], r=1.3, couleur='orange', eclairs=0); D.fx_set(dev[0], intensite=0.25)   # le dispositif, vidé et fissuré
+        D.fx_set(dev[1], vide=0.85, fissure=1.0); D.fx_set(dev[0], intensite=0.25)   # le dispositif, vidé et fissuré
         kit.plan_large(D, XS + 62, z=3.25, pieds=0.5, hc=Y + 48); D.cam.cy = Y + 48
         yield 125                                                     # plusieurs secondes de silence total
         for k, i in enumerate((81, 82, 83, 84)):

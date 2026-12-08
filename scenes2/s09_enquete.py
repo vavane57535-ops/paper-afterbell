@@ -326,8 +326,8 @@ def _video(path):
 SERVEURS = [('UNDERTALE', 'HORS LIGNE', '#ff6a5a'), ('FPE', 'ANALYSE EN COURS — 87 %', '#ffb84a'),
             ('SERVEUR 0412', 'DÉTRUIT', '#ff6a5a'), ('SERVEUR 0388', 'DÉTRUIT', '#ff6a5a'),
             ('SERVEUR 0731', 'PROTECTION : FAIBLE', '#9ff4ff'), ('SERVEUR 0155', 'PROTECTION : MOYENNE', '#9ff4ff')]
-CARTE = [('FPE', 0.70, 0.52, 1), ('UNDERTALE', 0.30, 0.34, -1), ('SERVEUR 0412', 0.18, 0.66, -1), ('SERVEUR 0388', 0.44, 0.78, -1),
-         ('SERVEUR 0731', 0.52, 0.26, 0), ('SERVEUR 0155', 0.86, 0.26, 0), ('SERVEUR 0920', 0.88, 0.80, 0), ('SERVEUR 0264', 0.10, 0.40, 0)]
+CARTE = [('FPE', 0.68, 0.55, 1), ('UNDERTALE', 0.28, 0.20, -1), ('SERVEUR 0412', 0.15, 0.62, -1), ('SERVEUR 0388', 0.42, 0.84, -1),
+         ('SERVEUR 0731', 0.52, 0.30, 0), ('SERVEUR 0155', 0.86, 0.20, 0), ('SERVEUR 0920', 0.88, 0.84, 0), ('SERVEUR 0264', 0.08, 0.38, 0)]
 LIENS = [(0, 4), (0, 5), (0, 6), (0, 3), (1, 4), (1, 7), (2, 7), (2, 3), (4, 5), (3, 6)]
 
 
@@ -346,21 +346,21 @@ def _holo(dst, cam, age, dur, seed, p):
     col = p.get('couleur', '#38d8ff'); c = _c(col)
     rect = _rect(x0, y0, x1, y1)
     X2._sglow(dst, (x0 + x1) / 2, (y0 + y1) / 2, WW * 0.7, HH * 0.9, X2._c3(col), 0.16 * al, p=1.4)
-    fill_poly(dst, rect, _c('#04121a'), 0.55 * al)
+    fill_poly(dst, rect, _c('#04121a'), 0.72 * al)
     fill_poly(dst, rect, c, 0.08 * al, additive=True)
     u = HH / 100.0
     tb = 13 * u
     fill_poly(dst, _rect(x0, y0, x1, y0 + tb), c, 0.22 * al, additive=True)
     mode = p.get('mode', 'liste')
-    titres = dict(liste='SERVEURS ANALYSÉS', stats='STATISTIQUES — SERVEUR FPE', video='ENREGISTREMENT — SERVEUR FPE',
+    titres = dict(liste='SERVEURS ANALYSÉS', stats='STATISTIQUES — SERVEUR FPE', video='ENREGISTREMENT — FPE',
                   limiteur='METALLIX — MODÈLE 02', createur='PROJET METALLIX', replay='ENREGISTREMENT — ATELIER',
                   carte='ESPACE DISCORD — CARTE')
     _txt(dst, titres.get(mode, ''), x0 + 3 * u, y0 + 2.6 * u, 7.5 * u, '#dff8ff', al, spacing=1)
     if mode in ('video', 'replay'):                                                               # voyant REC
         if int(age / 14) % 2 == 0:
-            rr = 2.6 * u; rx_, ry_ = x1 - 16 * u, y0 + tb / 2
+            rr = 2.4 * u; rx_, ry_ = x1 - 22 * u, y0 + tb / 2
             fill_poly(dst, _rect(rx_ - rr, ry_ - rr, rx_ + rr, ry_ + rr), _c('#ff3a2a'), al)
-        _txt(dst, 'REC', x1 - 12 * u, y0 + 2.6 * u, 7.5 * u, '#ff8a7a', al)
+        _txt(dst, 'REC', x1 - 3 * u, y0 + 2.6 * u, 7.5 * u, '#ff8a7a', al, anchor='r')
     if mode == 'liste':
         hi = int(age / 22) % len(SERVEURS)
         for i, (nm, st, cc) in enumerate(SERVEURS):
@@ -376,8 +376,8 @@ def _holo(dst, cam, age, dur, seed, p):
             fill_poly(dst, _rect(xa, by1 - hh, xa + (bx1 - bx0) / 13.0, by1), c, 0.55 * al, additive=True)
         for i, (lab, val) in enumerate((('MEMBRES', '1 204'), ('ACTIFS', '312'), ('PROTECTION', 'ÉLEVÉE'), ('FAILLES', '3'))):
             yy = y0 + tb + 6 * u + i * 19 * u
-            _txt(dst, lab, x0 + WW * 0.54, yy, 7.0 * u, '#9fdcef', al, font='monts')
-            _txt(dst, val, x1 - 4 * u, yy, 9.0 * u, '#ffb84a' if lab == 'FAILLES' else '#e8fbff', al, anchor='r')
+            _txt(dst, lab, x0 + WW * 0.50, yy, 6.5 * u, '#9fdcef', al, font='monts')
+            _txt(dst, val, x1 - 4 * u, yy, 8.0 * u, '#ffb84a' if lab == 'FAILLES' else '#e8fbff', al, anchor='r')
         pts = np.array([(x0 + 4 * u + k * (WW - 8 * u) / 40.0, y1 - 4 * u - 3 * u * (1 + math.sin(age * 0.08 + k * 0.7))) for k in range(41)], np.float32)
         line_mask_draw(dst, [pts], c, width=max(1.0, 0.5 * u), alpha=0.8 * al, blur=0.5)
     elif mode == 'video':
@@ -432,7 +432,7 @@ def _holo(dst, cam, age, dur, seed, p):
         mot = 'CHRONOX.'
         n = max(0, min(len(mot), int((age - tp) / 4.0) + 1)) if age >= tp else 0
         if n:
-            sz = 34 * u; yy = y0 + tb + 32 * u
+            sz = 27 * u; yy = y0 + tb + 34 * u
             if (int(age / 3) % 9) == 0:
                 _txt(dst, mot[:n], (x0 + x1) / 2 - 1.2 * u, yy, sz, '#40e8ff', 0.5 * al, anchor='c', spacing=3)
                 _txt(dst, mot[:n], (x0 + x1) / 2 + 1.2 * u, yy, sz, '#ff40d0', 0.5 * al, anchor='c', spacing=3)
@@ -528,7 +528,16 @@ def _pod(dst, cam, age, dur, seed, p):
         fill_poly(dst, _rect(a0, b1, a1, b0), _c('#2a2e36'), al)
         fill_poly(dst, _rect(a0, b1, a1, b1 + 0.8 * z), _c('#6a727e'), al)
         c0, d0 = W2(x - w / 2, yt); c1, d1 = W2(x + w / 2, yb)
-        fill_poly(dst, _rect(c0, d0, c1, d1), _c('#08202a'), 0.95 * al)
+        fill_poly(dst, _rect(c0, d0, c1, d1), _c('#0c2c38'), 0.95 * al)
+        m0, n0 = W2(x - 2.0, yt - 3.0); m1, n1 = W2(x + 2.0, yb + 3.0)
+        fill_poly(dst, _rect(m0, n0, m1, n1), _c('#2fd0ff'), (0.16 + 0.22 * o) * al, additive=True)
+        X2._sglow(dst, (m0 + m1) / 2, (n0 + n1) / 2, (c1 - c0) * 0.45, (d1 - d0) * 0.55, X2._c3('cyan'), (0.10 + 0.15 * o) * al, p=1.4)
+        ribs = [np.array([W2(x - w / 2, yb + h * q / 6.0), W2(x + w / 2, yb + h * q / 6.0)], np.float32) for q in range(1, 6)]
+        line_mask_draw(dst, ribs, _c('#163a48'), width=max(1.0, 0.4 * z), alpha=0.9 * al, blur=0.0, additive=False)
+        for sx_ in (x - w / 2, x + w / 2):
+            q0, r0 = W2(sx_ - 1.8, yt); q1, r1 = W2(sx_ + 1.8, yb)
+            fill_poly(dst, _rect(q0, r0, q1, r1), _c('#3c434e'), al)
+            fill_poly(dst, _rect(q0, r0, q0 + 0.6 * z, r1), _c('#8a94a4'), 0.8 * al)
         lv = max(0.0, 1.0 - o * 1.6)
         if lv > 0.01:
             ly = yb + (h - 4) * lv
@@ -831,6 +840,13 @@ def build(duree=200.0):
             k += 1
             yield 1
 
+    def net(on):
+        """plans serrés sur le mur du fond : mise au point sur le mur (flou de profondeur du décor réduit)"""
+        b = dict(D.bg)
+        if on: b['dof'] = 2.5
+        else: b.pop('dof', None)
+        D.bg = b
+
     def caps_visibles(on):
         for m in CAPS: m.visible = on
 
@@ -941,9 +957,9 @@ def build(duree=200.0):
         return es
 
     # ---------------------------------------------------------------- décor de l'atelier
-    HOLOS = dict(liste=dict(x=-520.0, y=74.0, d=110.0, w=56.0, h=38.0, mode='liste'),
+    HOLOS = dict(liste=dict(x=-560.0, y=92.0, d=110.0, w=72.0, h=38.0, mode='liste'),
                  stats=dict(x=-430.0, y=108.0, d=230.0, w=70.0, h=42.0, mode='stats'),
-                 limiteur=dict(x=-372.0, y=50.0, d=30.0, w=44.0, h=28.0, mode='limiteur'),
+                 limiteur=dict(x=-470.0, y=46.0, d=30.0, w=44.0, h=28.0, mode='limiteur'),
                  video=dict(x=40.0, y=98.0, d=380.0, w=106.0, h=60.0, mode='video', video=vid, allume=0.0),
                  central=dict(x=-175.0, y=238.0, d=470.0, w=170.0, h=82.0, mode='createur', couleur='#9a7cff', allume=0.0))
     POD = dict(x=150.0, d=70.0, w=34.0, h=62.0)
@@ -953,7 +969,7 @@ def build(duree=200.0):
         decor2.pose(D, 'usine', lumiere=lumiere, etat='capsules', garde=False)
         for k in list(atelier): stop(atelier.pop(k))
         for k, h in HOLOS.items():
-            atelier[k] = garde(D.fx('r_s09_holo', 100000, 'under', **h))
+            atelier[k] = garde(D.fx('r_s09_holo', 100000, 'over', **h))
         atelier['pod_f'] = garde(D.fx('r_s09_pod', 100000, 'under', x=POD['x'], d=POD['d'], w=POD['w'], h=POD['h'], couche='fond', ouv=0.0))
         atelier['pod_v'] = garde(D.fx('r_s09_pod', 100000, 'over', x=POD['x'], d=POD['d'] - 1.0, w=POD['w'], h=POD['h'], couche='verre', ouv=0.0))
 
@@ -1012,16 +1028,21 @@ def build(duree=200.0):
         # ============================================================ #4 : traces d'énergie de Chronox
         D.mark('musA0')
         TR = -30.0
-        trs = [garde(D.fx('r_ombre', 100000, 'under', mode='fumee', x=TR, y=0.0, n=5, taille=7.0, etale=26.0, montee=0.12, couleur='sombre', alpha=0.7)),
-               garde(D.fx('r_lueur', 100000, 'under', x=TR, y=0.0, r=34.0, couleur='violet', intensite=0.55, sol=True, pulsation=0.5)),
-               garde(D.fx('r_eclair', 100000, 'over', x=TR, y=3.0, r=12.0, n=1, couleur='violet', rythme=4, alpha=0.7, epaisseur=0.35))]
+        trs = [garde(D.fx('r_lueur', 100000, 'under', x=TR, y=0.0, r=42.0, couleur='violet', intensite=0.95, sol=True, pulsation=0.5)),
+               garde(D.fx('r_eclair', 100000, 'over', x=TR, y=3.0, r=15.0, n=2, couleur='violet', rythme=4, alpha=0.85, epaisseur=0.4))]
+        for dx_, t_ in ((-17.0, 12.0), (0.0, 17.0), (15.0, 10.0)): decor2.degat(D, TR + dx_, 'brulure', t_)
+
+        def fumee_traces(n=70):
+            D.fx('r_ombre', n, 'under', mode='fumee', x=TR, y=0.0, n=7, taille=7.0, etale=24.0, montee=0.22, couleur='sombre', alpha=0.85)
         A.face = 1; R.face = 1; R.pose('neutre_3_4_calme')
         kit.plan_large(D, -90.0, z=4.6, pieds=0.78, duree=80, label='des traces violettes au sol')
+        fumee_traces(60)
         yield 18
         A.pose('regard_baisse')
         son('tech/glitch/champ_electromagnetique_05', 0.28, at=TR, dur=3.0, fi=0.3, fo=1.0)
         yield 40
-        insert('traces de Chronox', TR, 10.0, 0.0, 9.5, duree=70, pousse=1.05)
+        insert('traces de Chronox', TR, 8.0, 0.0, 10.5, duree=70, pousse=1.05)
+        fumee_traces(66)
         son('puissance/teleportation/magie_resonance_02', 0.30, dur=4.0, fo=2.0)
         yield 62
         # ============================================================ #5 : la plaque, le bras robotique
@@ -1148,24 +1169,28 @@ def build(duree=200.0):
         A.pose('neutre'); R.pose('neutre_3_4_calme')
         kit.plan_large(D, -210.0, z=4.4, pieds=0.78, duree=80, label='les capsules')
         yield 46
-        insert('capsule « PROTOTYPE 01 »', -150.0, 75.0, 494.0, 12.0, duree=130, pousse=1.04, cote=0.36)
+        net(True)
+        insert('capsule « PROTOTYPE 01 »', -150.0, 75.0, 494.0, 10.0, duree=130, pousse=1.04, cote=0.36)
         yield 24
         F.carte(14, style='info', pos='hd', dur=104, slot=0, son='tech/bips/bip_appareil_02')
         yield 26
         F.carte(15, style='alerte', pos='hd', dur=78, slot=1, son='tech/bips/erreur_buzz_jeu_02')
         yield 84
+        net(False)
         R.face = 1
         gp(R, duree=100)
         yield 6
         yield from F.L(16, pose='main_a_la_joue_dubitatif', apres='neutre_3_4_calme')
         # ============================================================ #17–19 : la seconde capsule
-        insert('capsule « MODÈLE 02 »', -150.0, 75.0, 494.0, 12.0, duree=150, pousse=1.02, cote=0.36)
+        net(True)
+        insert('capsule « MODÈLE 02 »', -150.0, 75.0, 494.0, 10.0, duree=150, pousse=1.02, cote=0.36)
         D.cam.to(30, 'io', cx=D.cam.cx + 100.0)
         yield 40
         F.carte(18, style='info', pos='hd', dur=100, slot=0, son='tech/bips/bip_appareil_02')
         yield 26
         F.carte(19, style='ok', pos='hd', dur=74, slot=1, son='tech/bips/bip_appareil_03')
         yield 80
+        net(False)
         # ============================================================ #20–23 : l'enregistrement du combat
         allume('video', 20)
         kit.plan_large(D, -150.0, z=4.0, pieds=0.78, duree=80, label="un écran s'allume")
@@ -1192,10 +1217,10 @@ def build(duree=200.0):
         R.face = -1; R.pose('serieux_3_4')
         gp(R, duree=50, label='Erzo aperçoit autre chose')
         yield 34
-        insert('écran : limiteur', HOLOS['limiteur']['x'], HOLOS['limiteur']['y'], HOLOS['limiteur']['d'], 30.0, duree=120, pousse=1.04)
+        insert('écran : limiteur', HOLOS['limiteur']['x'], HOLOS['limiteur']['y'], HOLOS['limiteur']['d'], 24.0, duree=120, pousse=1.04, cote=0.37)
         son('tech/bips/bip_onduleur_02', 0.35)
         yield 30
-        F.carte(25, style='role', pos='bas', dur=96, son='tech/bips/acces_refuse_buzzer_02', scale=1.15)
+        F.carte(25, style='role', pos='hd', slot=0, dur=96, son='tech/bips/acces_refuse_buzzer_02', scale=1.15)
         yield 96
         R.pose('tete_baissee_de_face')
         gp(R, duree=60, pousse=1.05, label="silence d'Erzo")
@@ -1221,9 +1246,9 @@ def build(duree=200.0):
         noir = garde(D.fx('r_s09_noir', 260, 'under', d=520.0, cx=CX))
         lum.update(etat='revele', t0=D.f, kc=int(round((CX - NOIR['x0']) / NOIR['per'])))
         z0 = 4.4
-        kit._coupe(D, 'large', 'les lumières s\'allument rangée par rangée', CX, (0.82 - 0.5) * ui.H / z0, z0, 30.0, None, False, 1.0)
+        kit._coupe(D, 'large', 'les lumières s\'allument rangée par rangée', CX, 78.0, z0, 30.0, None, False, 1.0)
         yield 6
-        D.cam.to(150, 'io', z=1.75, cy=(0.86 - 0.5) * ui.H / 1.75 + 30.0)
+        D.cam.to(150, 'io', z=3.0, cy=76.0)
         for n in range(0, 9):
             son('tech/machines/gros_interrupteur_industriel_0%d' % (1 + n % 3), 0.55 - 0.03 * n, f=D.f + NOIR['delay'] - 6 + n * NOIR['step'])
         for (kx, yy) in ((-4, 189.0), (1, 189.0), (4, 189.0)):                # soudure des Metallix en construction
@@ -1243,8 +1268,8 @@ def build(duree=200.0):
         yield from F.L(31, apres='regarde_en_haut_fixe', pause=16)
         # ============================================================ #32–33 : l'écran central : CHRONOX.
         R.pose('de_dos'); R.face = -1
-        z1 = 2.6
-        kit._coupe(D, 'large', "l'écran central s'allume", CX, (0.84 - 0.5) * ui.H / z1 + 24.0, z1, 30.0, 90, True, 1.04)
+        z1 = 3.0
+        kit._coupe(D, 'large', "l'écran central s'allume", CX, 100.0, z1, 30.0, 90, True, 1.04)
         allume('central', 22)
         D.fx_set(atelier['central'], tape=D.f - atelier['central']['t0'] + 70.0)
         son('tech/machines/demarrage_serveur_nas_01', 0.35, dur=3.0, fo=0.8); son('tech/glitch/interference_gsm_02', 0.2, dur=1.5, fo=0.5)
@@ -1268,7 +1293,7 @@ def build(duree=200.0):
         yield from F.L(36, pose='neutre', apres='neutre', pause=16)
         # ============================================================ #37 : Ashura copie les données ; une capsule s'ouvre
         A.pose('main_au_menton'); A.face = 1
-        tel = garde(D.fx('r_s09_tel', 220, 'over', attach=A, off=(5.5, 19.5), copie=110.0))
+        tel = garde(D.fx('r_s09_tel', 220, 'over', attach=A, off=(11.4, 20.2), copie=110.0, w=3.4, h=6.0))
         gp(A, duree=100, label='Ashura copie les données')
         son('tech/bips/bip_touche_talkie_02', 0.4, at=A); son('tech/scan/scanner_rapide_01', 0.25, f=D.f + 20)
         yield 60
@@ -1277,7 +1302,7 @@ def build(duree=200.0):
         yield 18
         R.face = 1
         yield 24
-        kit.plan_large(D, POD['x'] - 10.0, z=7.5, pieds=0.72, duree=150, label="une capsule s'ouvre")
+        kit.plan_large(D, POD['x'] - 16.0, z=7.5, pieds=0.72, duree=150, label="une capsule s'ouvre")
         pv, pf = atelier['pod_v'], atelier['pod_f']
         ag = D.f - pv['t0']
         D.fx_set(pv, ouv=[(ag, 0.0), (ag + 34, 1.0)]); D.fx_set(pf, ouv=[(ag, 0.0), (ag + 34, 1.0)])
@@ -1288,12 +1313,12 @@ def build(duree=200.0):
         yield 40
         M1.pose('activation', 0)
         yield 10
-        M1.pose('activation', 1); M1.eyes = dict(YEUX); M1.mul = None
+        M1.face = -1; M1.pose('activation', 1); M1.eyes = dict(YEUX); M1.mul = None
         son('tech/servos/mecanisme_robot_03', 0.5, at=M1); son('tech/bips/bip_appareil_03', 0.4, at=M1)
         decor2.lumiere(D, POD['x'], 40.0, '#ff3a2a', 0.5, 50.0, 30)
         yield 24
         M1.play('decolle', loop='once')
-        tache(D.move(M1, x=POD['x'] + 18.0, y=0.0, dur=10, e='io', arc=6.0))
+        tache(D.move(M1, x=POD['x'] - 22.0, y=0.0, dur=10, e='io', arc=6.0))
         for i in range(10):
             M1.d = POD['d'] - (POD['d'] - 20.0) * (i + 1) / 10.0
             yield 1
@@ -1314,17 +1339,34 @@ def build(duree=200.0):
         yield 4
         yield from F.L(39, pose='serieux_3_4', pause=8)
         etat['alarme'] = 0.35
-        z2 = 2.2
-        kit._coupe(D, 'large', 'les yeux rouges s\'allument en rangée', CX, (0.84 - 0.5) * ui.H / z2 + 22.0, z2, 30.0, 110, True, 1.03)
         A.pose('recul_effraye'); R.pose('de_dos')
-        ordre = sorted(CAPS, key=lambda m: (abs(CAPS[m]['k'] - lum['kc']), CAPS[m]['rang']))
-        for j, m in enumerate(ordre):
-            if CAPS[m]['constr']: continue
-            m.pose('activation', 1); m.eyes = dict(YEUX)
-            if j % 4 == 0: son('tech/servos/mecanisme_robot_0%d' % (1 + (j // 4) % 5), 0.32, at=m)
-            if j % 6 == 0: son('tech/bips/bip_appareil_0%d' % (1 + j % 3), 0.18, at=m)
+        XI = 540.0
+        allumes = set()
+        insert("les yeux rouges s'allument", XI, 141.0, 512.0, 11.0, duree=80, pousse=1.04)
+        proches = sorted([m for m in CAPS if abs(m.x - XI) < 250 and not CAPS[m]['constr']], key=lambda m: (abs(m.x - XI), -CAPS[m]['rang']))
+        for j, m in enumerate(proches):
+            m.pose('activation', 1); m.eyes = dict(YEUX); allumes.add(m)
+            son('tech/servos/mecanisme_robot_0%d' % (1 + j % 5), 0.40, at=m); son('tech/bips/bip_appareil_0%d' % (1 + j % 3), 0.22, at=m)
+            yield 8
+        yield 16
+        z2 = 3.0
+        kit._coupe(D, 'large', "des dizaines de Metallix s'éveillent", CX, 78.0, z2, 30.0, 100, True, 1.03)
+        kd, kp = z2 * 300.0 / 812.0, z2 * 300.0 / 170.0
+
+        def lueur_yeux(m):                                    # halo rouge (lisible en plan large), jamais par-dessus un pilier flou
+            sx_ = ui.W / 2 + (m.x - CX) * kd
+            for kk in range(-4, 5):
+                xp = 380.0 + 760.0 * kk
+                if abs(sx_ - (ui.W / 2 + (xp - CX) * kp)) < 22.0 * kp + 12.0: return
+            D.fx('r_lueur', 110, 'over', x=m.x + 1.0, y=m.y + 47.0, d=511.0, r=6.0, couleur='rouge', intensite=0.75, sol=False, fadein=3)
+        for m in allumes: lueur_yeux(m)
+        reste_ = sorted([m for m in CAPS if m not in allumes and not CAPS[m]['constr']], key=lambda m: (abs(m.x - CX), CAPS[m]['rang']))
+        for j, m in enumerate(reste_):
+            m.pose('activation', 1); m.eyes = dict(YEUX); allumes.add(m); lueur_yeux(m)
+            if j % 4 == 0: son('tech/servos/mecanisme_robot_0%d' % (1 + (j // 4) % 5), 0.30, at=m)
+            if j % 6 == 0: son('tech/bips/bip_appareil_0%d' % (1 + j % 3), 0.16, at=m)
             yield 2
-        yield 30
+        yield 34
         etat['alarme'] = 0.0
         R.pose('colere_garde_face'); R.face = 1
         gp(R, duree=80)
@@ -1374,13 +1416,14 @@ def build(duree=200.0):
         A.play('freine', fps=24, loop='once'); son('combat/chutes/glissade_legere_01', 0.4, at=A)
         yield from D.move(A, x=A.x + 14.0, dur=8, e='out')
         A.face = -1; A.pose('garde_prete')
-        C.sujets(A, M1, meneur=A)
+        C.camera(False)
+        kit.plan_large(D, (PSA + PSB) / 2.0 + 70.0, z=3.4, pieds=0.8, duree=60, label='la passerelle')
         xt = (PSA + PSB) / 2.0 - 6.0
         reste = [5 + 5 + 10 + 8]
 
         def guide():                                          # M1 arrive sous la passerelle quand elle touche le sol
             if reste[0] <= 0 or M1 not in cours: return
-            v = max(5.0, min(16.0, (xt - M1.x) / float(reste[0])))
+            v = max(5.0, min(20.0, (xt - M1.x) / float(reste[0])))
             cours[M1].update(v=v, cible=None)
             reste[0] -= 1
         guide()
@@ -1421,6 +1464,7 @@ def build(duree=200.0):
         arrete(M2); C._libere(M2); M2.pose('garde')                                               # M2 : bloqué derrière
         tache(D.move(M2, x=min(M2.x, PSA - 90.0), dur=10, e='out'))
         yield 14
+        C.sujets(R, A, meneur=R); C.camera(True, coupe=True)
         yield from C.teleport(A, x=R.x - 60.0)
         suit(A, R, 62.0, 'court', 22, vmax=14.0, arret='garde_prete')
         C.sujets(R, A, meneur=R)
@@ -1518,7 +1562,7 @@ def build(duree=200.0):
         for hh, xx in ((HA, -214.0), (HR, -232.0)):
             hh.warp(xx, 2.0); hh.d = 30.0; hh.sx = hh.sy = 0.62; hh.sil = (255, 226, 120); hh.alpha = 0.0; hh.shadow = False
             hh.persp = True                                                   # hologrammes réduits (sx/sy voulus)
-        kit.plan_large(D, -120.0, z=2.7, pieds=0.76, duree=120, pousse=1.04, label="l'atelier, plus tard")
+        kit.plan_large(D, -120.0, z=3.0, pieds=0.72, duree=120, pousse=1.04, label="l'atelier, plus tard")
         yield 40
         kit.plan_large(D, -110.0, z=4.4, pieds=0.78, duree=120, label='Chronox arrive')
         om = garde(D.fx('r_ombre', 50, 'under', mode='fumee', x=X.x, y=0.0, n=6, taille=9.0, etale=24.0, montee=0.4, couleur='sombre', alpha=0.85))
@@ -1554,7 +1598,7 @@ def build(duree=200.0):
         kit.champ(D, X, M5, duree=90, label='champ : Chronox')
         yield 4
         yield from F.L(49, pose='halte_paume', apres='neutre')
-        carte = garde(D.fx('r_s09_holo', 100000, 'under', x=70.0, y=80.0, d=70.0, w=132.0, h=76.0, mode='carte', couleur='#9a7cff',
+        carte = garde(D.fx('r_s09_holo', 100000, 'over', x=70.0, y=80.0, d=70.0, w=132.0, h=76.0, mode='carte', couleur='#9a7cff',
                            allume=[(0, 0.0), (22, 1.0)]))
         son('tech/machines/demarrage_serveur_nas_01', 0.3, dur=2.5, fo=0.8)
         X.pose('presentation'); X.face = 1
