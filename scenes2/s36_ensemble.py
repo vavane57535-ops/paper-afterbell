@@ -308,9 +308,11 @@ def build(duree=175.0, debut=0.0):
                        couleur_b='violet', sombre_b=True, largeur=3.2, pousse=1, sol=None))
         K.garde_fx(tk)
         bobs = [K.flotte(D, a, amp=2.0, per=58 + 7 * k) for k, a in enumerate(cinq)]
-        yield 14
-        yield from F.L(17, cadre=None, pos='haut', pose=K.nom(ER, 'victoire_poing_leve'), pause=RESP)
-        yield from F.L(18, cadre=None, pos='haut', pose=K.nom(LU, 'crie_bras_leve', 'hurle_de_rage'), pause=RESP)
+        yield 40                                                      # plan large : Ink les tient tous en l'air
+        kit.gros_plan(D, ER, taille=0.74, cote=0.28)                  # puis chacun de près (fil de télékinésie dans le cadre)
+        yield from F.L(17, cadre=None, pose=K.nom(ER, 'victoire_poing_leve'), pause=RESP)
+        kit.gros_plan(D, LU, taille=0.72, cote=0.73)                  # elle regarde à gauche : texte à gauche
+        yield from F.L(18, cadre=None, pose=K.nom(LU, 'crie_bras_leve', 'hurle_de_rage'), pause=RESP)
         kit.gros_plan(D, AS, taille=0.74, cote=0.28)                  # perso à gauche, sous-titre à droite (pas sur lui)
         yield from F.L(19, cadre=None, pose=K.nom(AS, 'colere_explose', 'poings_serres'), pause=RESP)
         kit.gros_plan(D, IN, taille=0.74, cote=0.28)
@@ -511,6 +513,8 @@ def build(duree=175.0, debut=0.0):
         D.mark('push')
         decor2.pose(D, 'espace', lumiere='espace', etat='profond')
         du = K.Duel(C, E, X, u=0.30, schemes=sch, largeur=11.0)
+        mv = list(dev)                                                # le dispositif reste dessiné PAR-DESSUS ce nouveau rayon
+        D.fxs[:] = [e for e in D.fxs if all(e is not q for q in mv)] + mv   # (ordre d'affichage = ordre de la liste)
         plan(X, 0.8)                                                  # #56 : retour sur Chronox
         D.fx('flash', 8, 'screen', color=BLANC, alpha=0.7, curve='out')
         yield 36
@@ -520,11 +524,22 @@ def build(duree=175.0, debut=0.0):
         yield 12
         D.cam.shake(4, 80)
         yield from F.L(58, cadre=None, pos='cri')
-        # #59–60 : toute l'énergie du dispositif dans le Kamehameha (le noyau se vide, ses fissures restent)
+        # #59 : il pousse TOUTE l'énergie du dispositif dans son Kamehameha : vu de près, le noyau se vide d'un coup et le
+        # boîtier fissuré vole en éclats sur sa poitrine (« destruction définitive du dispositif », l'option validée au #35)
+        a_ = D.now_s() - dev[1].get('t0s', dev[1]['t0'])
+        D.fx_set(dev[1], vide=[(a_, 0.0), (a_ + 12, 1.0), (10 ** 6, 1.0)]); D.fx_set(dev[0], couleur='blanc', intensite=1.3)
+        C.son('puissance/verre/glace_craque_01', 0.9, at=E); C.son('puissance/charge/descente_puissance_03', 0.6, at=E)
+        yield 14
+        K.lache_fx(D, dev, crk, flux, fondu=0)
+        D.fx('flash', 5, 'screen', color=(255, 236, 190), alpha=0.4, curve='out')
+        D.fx('r_explosion', 18, 'over', x=dvx, y=dvy, r=10, force=0.6, couleur='or', debris=0, sol=C.sol)
+        D.fx('r_debris', 46, 'over', x=dvx, y=dvy, n=7, force=1.8, dir=90, ouverture=300, g=0.04, sol=C.sol, matiere='metal', taille=1.8)
+        D.fx('r_cristal', 34, 'over', mode='eclats', x=dvx, y=dvy, n=8, force=1.8, dir=90, ouverture=300, taille=1, sol=C.sol, lueur='or')
+        C.son('puissance/metal/metal_tordu_03', 0.8, at=E); C.son('explosion1', 0.6, at=E)
+        yield 18
+        # #60 : la puissance du rayon augmente brutalement
         trio()
         D.fx('r_explosion', 22, 'over', x=dvx, y=dvy, r=12, force=0.6, couleur='or', debris=0, sol=C.sol)
-        a_ = D.now_s() - dev[1].get('t0s', dev[1]['t0'])                  # le noyau se vide dans le Kamehameha
-        D.fx_set(dev[1], vide=[(a_, 0.0), (a_ + 20, 0.7), (10 ** 6, 0.7)]); D.fx_set(dev[0], intensite=0.35)
         du.puissance(1.6); du.trem = 0.9
         K.lache_fx(D, ae, fondu=4)
         ae = K.aura(D, E, 'or', h=E.sh.stand_h * 3.0, intensite=1.5, eclairs=3) + K.aura(D, E, 'bleu', h=E.sh.stand_h * 2.0, intensite=0.8)
@@ -666,11 +681,10 @@ def build(duree=175.0, debut=0.0):
         if isinstance(rayon, dict) and D.f < rayon['f'] + rayon.get('dur', 0.0) * 30:   # le son du rayon s'éteint dans le blanc
             rayon['dur'] = max(0.2, (D.f - rayon['f']) / 30.0 + 0.3); rayon['fo'] = 0.3
         yield 9
-        K.lache_fx(D, kame, ae, ax, lum, dz, flux, fondu=0)
+        K.lache_fx(D, kame, ae, ax, lum, dz, fondu=0)
         C.fin()
         E.jit = 0.0; E.pose(K.nom(E, 'epuise', 'vol_immobile'), air=True); SA.pose(K.nom(SA, 'vol_fatigue', 'vol_neutre'), 0, air=True)
         K.aura(D, E, 'or', intensite=0.3)
-        D.fx_set(dev[1], vide=0.85, fissure=1.0); D.fx_set(dev[0], intensite=0.25)   # le dispositif, vidé et fissuré
         kit.plan_large(D, XS + 62, z=3.25, pieds=0.5, hc=Y + 48); D.cam.cy = Y + 48
         yield 125                                                     # plusieurs secondes de silence total
         for k, i in enumerate((81, 82, 83, 84)):

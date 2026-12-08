@@ -7,11 +7,12 @@ import os, sys, math, random
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from engine import kit, film2, combat2, decor2
 from engine.moves import sgn
-from scenes2.s19_s20_commun import kit_ink, kit_ashura, kit_metallix, garde_fx, tir, tk_tient
+from scenes2.s19_s20_commun import kit_ink, kit_ashura, kit_metallix, garde_fx, tir, tk_tient, tk_lance
 
 MUS = 'assets/music/libres/05_bataille_epique/dream_raid_full.mp3'
-ROBOTS = (250.0, 330.0, 640.0, 930.0, 1180.0, 1330.0, 1600.0, 1700.0)
+ROBOTS = (250.0, 330.0, 640.0, 930.0, 1180.0, 1330.0, 1580.0, 1640.0)
 FOND = 1940.0                      # porte blindée du noyau, au bout du couloir
+ZC = 5.0                           # zoom mini de la caméra de combat (persos ≥ 110 px : Ashura ~175 px, Ink ~160 px)
 
 
 def build(duree=90.0, quiet=False):
@@ -20,11 +21,11 @@ def build(duree=90.0, quiet=False):
     I = F.acteur('Ink', x=-90.0, face=1)
     A = F.acteur('Ashura', x=-150.0, face=1)
     R = [kit.acteur(D, 'metallix2', x, face=-1) for x in ROBOTS]
-    K = dict(fin6=False)
+    K = dict(fin6=False, tk=False, ecart=90.0)
 
     def main():
         kit.musique(D, MUS, debut_s=0.0, db=-5.0, fondu_in=1.5, fondu_out=2.5)
-        C = combat2.Combat(D, S, I, A, bornes=(-600.0, FOND))
+        C = combat2.Combat(D, S, I, A, bornes=(-600.0, FOND), zmin=ZC)
         kit_ink(C, I); kit_ashura(C, A)
         for r in R:
             C.inscrit(r); kit_metallix(C, r); C.regle(r, a_terre='a_genoux_eteint')
@@ -74,52 +75,80 @@ def build(duree=90.0, quiet=False):
         decor2.pose(D, 'usine', lumiere='int_neon', etat='couloir')
         I.warp(-80.0, 0.0); A.warp(-10.0, 0.0); I.face = A.face = 1
         for r in R: r.visible = True
-        C.sujets(A, I, R[0], meneur=A); C.camera(True, coupe=True)
+
+        def cadre(*suj, meneur=None, zmin=ZC):
+            """caméra de combat SERRÉE : ce qu'elle suit, et jusqu'où elle a le droit de s'ouvrir (zmin)"""
+            C.rig.zmin = zmin; C.rig.serre = 1.0
+            C.sujets(*suj, meneur=meneur)
+
+        cadre(A, I, meneur=A); C.camera(True, coupe=True)
         C._pose(A, 'guard', air=False)
 
         def ink_avance():
-            """Ink marche derrière Ashura, la main tendue, sans jamais s'arrêter de tenir ses prises"""
-            marche = False
+            """Ink suit Ashura, main tendue (elle court quand il prend de l'avance) ; immobile quand elle tient une prise"""
+            mode, cours = '-', False
             while not K['fin6']:
-                cible = A.x - 96.0
-                if I.x < cible - 5.0:
-                    if not marche: I.play('marche_main_tendue', loop='loop'); marche = True
-                    I.x += min(4.2, cible - I.x)
-                elif marche:
-                    I.pose('main_tendue_psychokinese'); marche = False
+                if K['tk']:
+                    mode = '-'; cours = False; I.face = 1; I.air = False
+                    yield 1
+                    continue
+                ecart = A.x - K['ecart'] - I.x
+                cours = ecart > (25.0 if cours else 85.0)
+                m_ = 'court_aura_legere' if cours else ('marche_main_tendue' if ecart > 5.0 else None)
+                if m_ != mode:
+                    if m_: I.play(m_, loop='loop')
+                    else: I.pose('main_tendue_psychokinese')
+                    mode = m_
+                if m_: I.x += min(11.0 if cours else 4.2, ecart)
                 I.face = 1; I.air = False
                 yield 1
+
+        def ink_saisit(anim='psychokinese_aura'):
+            K['tk'] = True; C._libere(I); I.face = 1; I.play(anim, loop='once')
+
         I.pose('main_tendue_psychokinese')
         D.go(ink_avance(), 'act')
-        D.go(court(R[0], 150.0, 5.0), 'act'); D.go(court(R[1], 215.0, 5.0), 'act')     # deux robots viennent sur eux
-        yield 26
-        tk_tient(C, I, R[0], dur=70, leve=30.0, geste=None)                 # #5 : Ink les immobilise tous les deux…
-        tk_tient(C, I, R[1], dur=70, leve=46.0, geste=None)
+        D.go(court(R[0], 62.0, 7.0), 'act'); D.go(court(R[1], 112.0, 7.0), 'act')      # deux robots foncent sur eux (assez près : tout le monde au cadre)
+        yield 18
+        ink_saisit()                                                        # #5 : Ink tend la main (plan serré sur elle)…
+        cadre(I, A, meneur=I)
+        yield 8
+        tk_tient(C, I, R[0], dur=76, leve=30.0, geste=None)                 # … et les immobilise tous les deux en pleine course
+        tk_tient(C, I, R[1], dur=76, leve=46.0, geste=None)
         C.son('servo' if 'servo' in C.sons else 'metal1', 0.5, at=R[0])
-        yield 20
+        cadre(I, R[0], R[1], zmin=4.3)                                      # la caméra découvre les deux robots figés en l'air
+        yield 22
+        cadre(A, R[0], R[1], meneur=A)
         C._libere(A); A.look(R[0]); A.play('chaos_magic_sol', loop='once')   # … Ashura les traverse de ses Chaos Spears
         yield 5
         t1 = D.go(tir(C, A, R[0], 'lance', dur=6, pw=4, reaction=hors_service(R[0], 1)), 'fx')
         t2 = D.go(tir(C, A, R[1], 'lance', dur=7, pw=4, reaction=hors_service(R[1], 1, 26.0), attente=5), 'fx')
         yield 16
-        C.sujets(A, I, R[2], meneur=A)
+        K['tk'] = False
+        cadre(A, R[2], meneur=A)
         yield from court(A, R[2].x - 70.0)                                  # #6 : ils avancent, méthodiquement
         yield from C.ruee(A, R[2], 'coup_tranchant', pw=2, res='block')
         yield from C.combo(A, R[2], n=3, pw=1, pw_fin=2, fin='recul', blocs=(1,))
         yield from C.esquive(A, R[2], 'coup_de_poing', sens='dos')
         yield from C.contre(A, R[2], 'coup_de_pied_retourne', pw=4, ralenti='moyen', reaction=hors_service(R[2], -1, 30.0))
         A.face = 1
-        C.sujets(A, I, R[3], meneur=A)
-        D.go(court(R[3], A.x + 150.0, 9.0), 'act')                          # un robot se jette sur eux : plaqué au plafond
-        yield 12
+        cadre(A, R[3], meneur=A)
+        D.go(court(R[3], A.x + 120.0, 9.0), 'act')                          # un robot se jette sur eux : plaqué au plafond
+        yield 6
+        ink_saisit('psychokinese_tend_la_main')
+        cadre(I, R[3], meneur=I, zmin=4.3)
+        yield 6
         tk_tient(C, I, R[3], dur=900, leve=112.0, tremble=0.4, geste=None, chute=False)
+        cadre(R[3], meneur=R[3])                                            # gros plan bref : le robot monte s'écraser au plafond
         yield 9
         C.effet('choc', R[3].x, 168.0, 0.8, 'cyan', 90.0); C.effet('etincelles', R[3].x, 166.0, 0.8, 'white', 270.0)
         C.son('metal3', 0.9, at=R[3]); C.rig.coup(0.0, 1.0, 0.5)
         kit.impact(D, I, R[3], 3, 'robot plaqué au plafond (télékinésie)')
-        yield 10
+        yield 12
+        K['tk'] = False
+        cadre(A, I, meneur=A)
         yield from court(A, R[4].x - 150.0)                                 # ils passent dessous sans s'arrêter
-        C.sujets(A, I, R[4], R[5], meneur=A)
+        cadre(A, R[4], R[5], meneur=A)
         yield from C.teleport(A, au_dessus=R[4])                           # Chaos Control : d'en haut, trois lances
         A.play('chaos_magic_air', loop='once', air=True)
         yield 3
@@ -129,10 +158,18 @@ def build(duree=90.0, quiet=False):
         yield 18
         yield from C.frappe(A, R[5], 'plongeon_eagle', pw=4, glisse=9999.0, reaction=hors_service(R[5], 1, 30.0, FOND - 40.0))
         yield from C.retombe(A)
-        C.sujets(A, I, R[6], R[7], meneur=A)
-        yield from court(A, R[6].x - 150.0)
+        K['ecart'] = 45.0                                                  # Ink remonte à hauteur d'Ashura : les deux derniers sont pour elle
+        cadre(A, I, meneur=A)
+        yield from court(A, R[6].x - 120.0)
+        for _ in range(30):                                                # (elle arrive à sa hauteur)
+            if I.x > A.x - 60.0: break
+            yield 1
+        ink_saisit()
+        cadre(I, R[6], R[7], meneur=I, zmin=4.2)
+        yield 6
         tk_tient(C, I, R[6], dur=40, leve=40.0, geste=None); tk_tient(C, I, R[7], dur=40, leve=40.0, geste=None)   # les deux derniers :
         yield 12                                                           # jetés l'un contre l'autre
+        cadre(R[6], R[7], meneur=None)                                     # gros plan bref sur le choc
         C._libere(R[6]); C._libere(R[7])
         x6, x7 = R[6].x, R[7].x; m = (x6 + x7) / 2.0
         for i in range(1, 6):
@@ -142,7 +179,14 @@ def build(duree=90.0, quiet=False):
         C.son('metal4', 1.0, at=m); kit.impact(D, I, R[7], 4, "robots jetés l'un contre l'autre (télékinésie)")
         C._reagit(R[6], -1, 4, dict(kind='envol', vx=9.0, vy=3.0, fin='sol', releve=False))
         C._reagit(R[7], 1, 4, dict(kind='envol', vx=9.0, vy=3.0, fin='sol', releve=False))
-        yield 6
+        yield 10
+        cadre(I, R[7], meneur=I, zmin=4.3)                                 # Ink finit le travail : onde de la paume, le robot file
+        yield from tk_lance(C, I, R[7], vx=42.0, vy=6.0, fin='sol', pw=5)   # jusqu'au bout du couloir
+        yield 4
+        K['tk'] = False
+        cadre(A, R[7], meneur=R[7])
+        yield from C.attendre(R[7], maxi=40)
+        cadre(A, I, meneur=A)
         yield from court(A, FOND - 110.0)                                   # la voie du noyau est libre
         yield 10
         K['fin6'] = True
@@ -227,7 +271,9 @@ def build(duree=90.0, quiet=False):
         decor2.pose(D, 'usine', lumiere='int_cyan', etat='relais')
         I.visible = A.visible = True; I.face = -1; A.face = 1; I.look(A); A.look(I)
         D.cam.shake(7.0, 200); C.son('puissance/grondements/tremblement_01', 0.8)
-        yield from F.L(22, cadre='gros')
+        kit.gros_plan(D, I)                                                 # texte clair d'Ink sur ses piquants clairs :
+        D.fx('shade', 112, 'over', y0=0.56, y1=0.84, amt=0.68, fadein=3, fadeout=6)   # bande sombre derrière le sous-titre
+        yield from F.L(22)
         A.pose('charge_poings_serres', 0)
         yield from F.L(23, cadre='gros', pos='cri')                        # « Chaos Control ! »
         kit.plan_large(D, -115.0, z=5.0)
