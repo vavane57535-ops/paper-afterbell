@@ -28,7 +28,7 @@ def build(duree=130.0):
     IN = kit.acteur(D, 'ink', 100, -1); HN = kit.acteur(D, 'hanane', 150, -1)
     membres = (DK, CH, ER, AS, LU, IN, HN)
     for a, n in ((DK, ('poings_au_ciel_dents_serrees', 'bras_au_ciel')), (CH, ('poing_leve', 'regarde_en_haut')), (ER, ('victoire_poing_leve',)),
-                 (AS, ('bras_leves',)), (LU, ('crie_bras_leve', 'regarde_le_ciel_bras_ecartes')), (IN, ('main_tendue_aura', 'neutre')),
+                 (AS, ('bras_leves',)), (LU, ('regarde_le_ciel_bras_ecartes', 'crie_bras_leve')), (IN, ('main_tendue_aura', 'neutre')),
                  (HN, ('bras_ecartes_paumes_ouvertes',))):
         a.pose(K.nom(a, *n)); a.visible = False
     MF = kit.acteur(D, 'alfa', MEM, 1); MF.visible = False
@@ -142,7 +142,7 @@ def build(duree=130.0):
         yield from F.L(11, cadre=None)
         n13 = F.duree(13)                                             # #12–13 : la caméra tourne lentement autour de lui
         plan(E, 0.66, cote=0.62, tete=0.05)                           # travelling latéral (il glisse vers la droite de
-        D.cam.roll = -3.5                                             # l'image, le texte reste à gauche) + l'horizon qui
+        D.cam.roll = -3.5                                             # l'image, cadré haut : au-dessus du texte) + l'horizon qui
         D.cam.to(n13 + 16, 'io', cx=D.cam.cx - 13.0, roll=3.5, cy=D.cam.cy + 2.0)   # bascule lentement : on tourne autour de lui
         boule(12.0)
         yield 10
