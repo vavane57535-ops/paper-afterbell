@@ -68,6 +68,8 @@ def build(duree=200.0):
     AM = S.add('ashura', x=-9000, face=1, name='ashura_souvenir', visible=False); AM.pose('neutre')
     AL = S.add('alfa', x=-9000, face=-1, name='alfa_souvenir', visible=False); AL.pose('explique_main_tendue')
     LM = S.add('luna', x=-9000, face=-1, name='luna_souvenir', visible=False); LM.pose('explique_main_tendue')
+    # Evan bleu posé SOUS Dark Evan pendant son retour progressif à la normale (#20, fondu enchaîné de ~1,6 s)
+    EVN = S.add('evan2', x=-9000, face=1, name='evan_fondu', visible=False); EVN.pose('neutre_profil')
     CH = F.acteur('Chronox', 150, face=-1, pose='bras_croises')
     DA = F.acteur('Ashura', -105, face=1, cle='darkashura', pose='poing_serre')
     DE = F.acteur('Evan', -190, face=1, cle='darkevan', pose='poings_serres')
@@ -79,7 +81,6 @@ def build(duree=200.0):
     aur = {}
 
     def main():
-        kit.sfx(D, 'ambiance/vent/vent_fort_arbres_01', 0.28, dur=duree, fi=0.4, fo=1.0)
         C = combat2.Combat(D, S, DA, CH, DE, bornes=(-2400.0, 2400.0))
         C.regle(DA, **KIT_DA); C.regle(DE, **KIT_DE); C.regle(CH, **KIT_CH)
 
@@ -146,13 +147,43 @@ def build(duree=200.0):
             if pose: A.pose(pose)
             else: C._pose(A, 'fly' if haut else 'guard', air=haut)
 
-        def filets(A, vers, dur, pas=6):
-            """l'énergie sombre quitte A et file vers Chronox"""
+        def aspiration(srcs, dur, pas=3):
+            """#7 / #11 : particules sombres (fumée noire, étincelles violettes) arrachées à srcs, qui filent vers Chronox"""
             for i in range(0, int(dur), pas):
-                dx = 1 if vers.x > A.x else -1
-                D.fx('r_ombre', 36, 'over', mode='fumee', x=A.x + dx * 5, y=A.y + A.mid + 7 * math.sin(i * 1.7), n=3, taille=2.6,
-                     dir=6 if dx > 0 else 174, ouverture=18, vitesse=3.6, montee=0.04, alpha=0.6)
+                for j, A in enumerate(srcs):
+                    dx = 1 if CH.x > A.x else -1
+                    ang = (4 if dx > 0 else 176) + 7 * math.sin(i * 0.9 + j)
+                    y = A.y + A.mid + 10 * math.sin(i * 1.3 + 2.0 * j)
+                    D.fx('r_ombre', 30, 'over', mode='fumee', x=A.x + dx * 4, y=y, n=6, taille=2.4, dir=ang, ouverture=24,
+                         vitesse=5.5, montee=0.0, alpha=0.95)
+                    D.fx('r_etincelles', 24, 'over', x=A.x, y=y + 4 * math.cos(i * 0.7), n=5, vitesse=6.5, dir=ang, ouverture=28,
+                         g=0.0, couleur='violet', taille=1.1)
                 yield pas
+
+        def converge(dur, pas=3):
+            """les particules arrivent de partout sur Chronox (gros plan) et s'y engouffrent"""
+            for i in range(0, int(dur), pas):
+                for q in range(3):
+                    a = i * 0.37 + q * 2.1
+                    r = 34.0 + 6 * math.sin(i + q)
+                    x0, y0 = CH.x + r * math.cos(a), CH.y + CH.mid + 0.8 * r * math.sin(a)
+                    ang = math.degrees(math.atan2((CH.y + CH.mid) - y0, CH.x - x0))
+                    D.fx('r_etincelles', 16, 'over', x=x0, y=y0, n=4, vitesse=2.4, dir=ang, ouverture=10, g=0.0, couleur='violet',
+                         taille=1.0)
+                    D.fx('r_ombre', 18, 'over', mode='fumee', x=x0, y=y0, n=3, taille=2.0, dir=ang, ouverture=12, vitesse=2.2,
+                         montee=0.0, alpha=0.9)
+                yield pas
+
+        def dissipe(A, dur, pas=4):
+            """l'énergie sombre s'échappe vers le haut et s'éteint"""
+            for i in range(0, int(dur), pas):
+                D.fx('r_ombre', 34, 'over', mode='fumee', x=A.x + 6 * math.sin(i * 1.7), y=A.y + A.mid + 4, n=4, taille=2.4, dir=90,
+                     ouverture=50, vitesse=1.6, montee=0.1, alpha=0.8 * (1.0 - i / float(dur)))
+                yield pas
+
+        def gp_evan(taille=0.85):
+            """gros plan d'Evan un peu plus large (piquants entiers), décalé sur le côté : son sous-titre se pose à côté de lui"""
+            kit.gros_plan(D, DE, taille=taille, tete=0.13, cote=0.76 if DE.face < 0 else 0.24)
 
         def colle(A, B, recouvre=3.0):
             """A vient AU CONTACT de B (leurs images se recouvrent de quelques pixels)"""
@@ -164,10 +195,10 @@ def build(duree=200.0):
                 if not etat['tremble']: return
                 A.jit = 0.9; yield 2
 
-        def bornes_cartons(i):
+        def bornes_cartons(i, maxw=None):
             b = F.bat(i); nom = ui.SUB.get(film2.PERSO[film2._cle(b['qui'])][0], (b['qui'],))[0]
             t = 0; out = []
-            for k, c in enumerate(film2.cartons(nom, b['x'])):
+            for k, c in enumerate(film2.cartons(nom, b['x'], maxw)):
                 t += film2.duree_carton(c, k == 0) + int(kit.PAUSE_DIALOGUE); out.append(t)
             return out
 
@@ -302,22 +333,31 @@ def build(duree=200.0):
         yield from C.attendre(CH, maxi=60)
         yield from C.teleport(DA, x=CH.x - 58, y=0.0)
         S.act(DE, file(DE, CH.x - 250, vers=CH))
-        F.bg(5, pos='cri')                                                          # « JE VAIS TE FAIRE PAYER ! »
+        # « JE VAIS TE FAIRE PAYER ! » : la caméra de combat se resserre sur Ashura (et Chronox qu'il frappe) le temps du cri
+        def plan_cri(n):
+            C.sujets(DA, CH, meneur=DA); C.rig.serre = 1.45
+            yield n
+            C.sujets(DA, CH, DE, meneur=DA); C.rig.serre = 1.0
+        n5 = F.bg(5, pos='cri')
+        fin5 = D.f + n5
+        kit.maintenant(D, plan_cri(n5))
         # ---- #6-8 : il frappe encore et encore ; à chaque impact l'aura de Chronox grandit ; Evan le remarque
+        ins = {}
         def insert_evan():
             C.camera(False)
             DE.pose('neutre'); DE.look(CH)
-            kit.gros_plan(D, DE, taille=1.0)
-            kit.maintenant(D, filets(DE, CH, 30))
+            gp_evan(0.9)
+            kit.maintenant(D, aspiration((DE,), 30))
             yield 34
             C.camera(True, coupe=True)
         coups = ['coup_de_poing', 'coup_de_pied', 'combo_poings', 'griffe', 'coup_de_pied_haut', 'combo_poings_2', 'tranche_chaos']
         k = 0
-        while (D.f < F_EXPLO - 45 and k < 18) or k < 15:
+        while (k < 15 or 'fin' not in ins or D.f < ins['fin'] + 12) and D.f < F_EXPLO - 20:
             yield from C.frappe(DA, CH, coups[k % len(coups)], pw=3 if k % 3 == 2 else 2, vite=1.2, recup=2,
                                 reaction=dict(kind='recul', dist=5, dur=4, garde=False))
             k += 1
-            if k == 10: kit.maintenant(D, insert_evan())
+            if 'fin' not in ins and k >= 10 and D.f >= fin5 + 10:           # l'insert vient APRÈS la fin du cri
+                ins['fin'] = D.f + 34; kit.maintenant(D, insert_evan())
         # ---- #9 : Chronox encaisse un dernier coup puis repousse les deux d'une explosion bien plus puissante
         yield from C.frappe(DA, CH, 'coup_de_poing', pw=3, recup=2, reaction='aucune')
         S.halt(CH); CH.look(DA); CH.play('charge_2', fps=15, loop='once')
@@ -355,31 +395,36 @@ def build(duree=200.0):
         D.mark('m_dialogue')
         kit.plan_a_deux(D, DA, DE)
         DE.look(CH); DE.play('se_releve', fps=9, loop='once')
+        # #7 / #11 : la rage des deux s'échappe en particules sombres qui filent vers Chronox (plan large, puis gros plan d'Evan)
+        kit.maintenant(D, aspiration((DA, DE), 26 + F.duree(10) + 40))
         yield 26
         DE.pose('neutre')
-        yield from F.L(10, cadre='gros', pose='neutre')                             # « Attends... »
+        gp_evan()
+        yield from F.L(10, pose='neutre')                                           # « Attends... »
         # #11 : les particules noires sont attirées vers Chronox
         kit.plan_a_deux(D, DA, DE)
-        kit.maintenant(D, filets(DE, CH, 84)); kit.maintenant(D, filets(DA, CH, 84))
         yield 40
         kit.gros_plan(D, CH, taille=0.95)
         D.fx('r_boule', 46, 'over', x=CH.x - 9, y=CH.y + CH.mid + 2, r=3.2, couleur='sombre', sombre=True, aspire=24, eclairs=0)
+        kit.maintenant(D, converge(42))
         aura_set(CH, 1.5, 2.5)
         yield 44
         DE.look(DA)
-        yield from F.L(12, cadre='gros', pose='main_tendue_stop')                   # « Ashura, arrête ! »
-        # #13-14 : Ashura ne l'écoute pas, il fonce de nouveau ; Evan l'intercepte
+        gp_evan()
+        yield from F.L(12, pose='main_tendue_stop')                                 # « Ashura, arrête ! »
+        # #13-14 : Ashura ne l'écoute pas, il fonce de nouveau VERS CHRONOX ; Evan le rattrape et l'intercepte devant lui
         C.sujets(DA, DE, meneur=DA); C.camera(True, coupe=True); C.reprise()
         DA.look(CH); DA.play('se_releve_genou', fps=12, loop='once')
         yield 18
-        xm = DA.x + 95.0
-        S.act(DE, file(DE, xm + 26, v=40.0, vers=DA, pose='main_tendue_stop'))
-        yield from file(DA, xm - 20, v=15.0, vers=DE, pose='poing_en_avant')
+        xm = CH.x - 200.0
+        C.sujets(DA, DE, CH, meneur=DA)                                              # Chronox entre dans le cadre pendant la ruée
+        S.act(DE, file(DE, xm + 26, v=46.0, vers=DA, pose='main_tendue_stop'))
+        yield from file(DA, xm - 20, v=30.0, vers=CH, pose='poing_en_avant')
         yield from C.attendre(DE)
-        DE.look(DA); colle(DE, DA)
+        DE.look(DA); DA.look(CH); colle(DE, DA)
         C.effet('poussiere', DA.x, C.sol, 0.6, sens=0); C.son('garde', 0.8, at=DA); C.rig.coup(1, 0.0, 0.4)
         D.mark('m_intercepte')
-        yield 10
+        yield 16
         yield from C.epuise(DA, DE, dur=0, pose=False)
         C.camera(False)
         kit.plan_a_deux(D, DA, DE)
@@ -396,22 +441,30 @@ def build(duree=200.0):
         yield from C.attendre(DE)
         D.mark('m_repousse')
         yield from F.L(19, cadre='gros', pos='cri', pose='cri', apres='poing_serre')   # « IL L'A SUPPRIMÉE ! »
-        # #20 : Evan redevient progressivement normal
+        # #20 : Evan redevient progressivement normal (~2 s) : l'aura s'éteint, l'énergie sombre s'échappe, le noir fond en bleu
         DE.look(DA)
-        kit.gros_plan(D, DE, taille=0.95)
-        aura_off(DE, 30)
-        DE.play('retour_forme_normale', fps=5, loop='once')
+        gp_evan(0.9)
+        DE.pose('neutre')
+        aura_off(DE, 62)
+        kit.maintenant(D, dissipe(DE, 56))
         D.mark('m_evan_normal')
-        yield 34
-        D.flash(5, alpha=0.7)
-        C.devient(DE, 'evan2', garde=('garde_bloque', 2)); DE.pose('neutre_profil'); DE.look(DA)
-        yield 16
-        yield from F.L(21, cadre='gros', pose='pret_poings', apres='neutre_profil')  # « Je sais ! »
+        yield 12
+        EVN.warp(DE.x, DE.y); EVN.face = DE.face; EVN.d = DE.d; EVN.pose('neutre_profil'); EVN.alpha = 0.0; EVN.visible = True
+        for i in range(1, 49):                     # Evan bleu apparaît SOUS Dark Evan, puis Dark Evan s'efface (pas de flash)
+            EVN.alpha = min(1.0, i / 24.0); DE.alpha = 1.0 - min(1.0, max(0.0, (i - 12) / 36.0))
+            yield 1
+        C.devient(DE, 'evan2', garde=('garde_bloque', 2)); DE.pose('neutre_profil'); DE.look(DA); DE.alpha = 1.0
+        EVN.visible = False
+        yield 10
+        gp_evan()
+        yield from F.L(21, pose='pret_poings', apres='neutre_profil')                # « Je sais ! »
         yield from F.L(22, cadre='gros', pos='cri', pose='cri', apres='neutre')      # « NON, TU SAIS PAS ! »
+        D.mark('m_silence')
         kit.plan_a_deux(D, DA, DE)                                                   # #23 : silence
         yield 44
+        D.mark('m_soeur')
         yield from F.L(24, cadre='gros', pose='neutre')                              # « C'était ma sœur... »
-        kit.gros_plan(D, DE)                                                         # #25 : Evan baisse la tête
+        gp_evan()                                                                    # #25 : Evan baisse la tête
         yield 8
         DE.pose('tete_baissee')
         yield 22
@@ -419,26 +472,29 @@ def build(duree=200.0):
         aura_set(DA, 0.6)
         kit.gros_plan(D, DA)                                                         # #27 : Ashura s'immobilise
         yield 30
-        # #28 (longue réplique : champ, gros plan, plan à deux — coupes entre deux cartons)
+        # #28 (longue réplique, 5 cartons au même corps que les autres : plan à deux, puis Evan tête basse, cadré assez
+        # large pour que le texte passe sous lui et non sur son corps)
+        MW28 = 1240
         def plans28():
-            b = bornes_cartons(28)
-            if len(b) >= 2:
-                yield b[0]
-                kit.gros_plan(D, DE); DE.pose('tete_baissee')
+            b = bornes_cartons(28, MW28)
             if len(b) >= 3:
-                yield b[1] - b[0]
-                kit.plan_a_deux(D, DA, DE); DE.pose('neutre_profil')
-        kit.champ(D, DE, DA)
+                yield b[1] - 1
+                gp_evan(0.72); DE.pose('tete_baissee')
+        kit.plan_a_deux(D, DA, DE)
         kit.maintenant(D, plans28())
-        yield from F.L(28, pose='abattu')
+        yield from F.L(28, pose='abattu', maxw=MW28)
         DE.pose('neutre_profil'); DE.look(CH)                                        # #29 : Evan regarde Chronox
         kit.gros_plan(D, CH, taille=1.0)
         yield 34
-        yield from F.L(30, cadre='gros', geste='pointe_du_doigt', apres='neutre_profil')   # « … lui arracher la tête ? »
+        gp_evan()                                                                    # colère retenue, tourné vers Chronox
+        yield from F.L(30, pose='pret_poings', apres='neutre_profil', maxw=800)      # « … lui arracher la tête ? »
         DA.look(DE); kit.gros_plan(D, DA)                                            # #31 : Ashura le regarde sans répondre
         yield 30
         DE.look(DA); kit.plan_a_deux(D, DA, DE)
         yield from F.L(32, geste='parle_explique', apres='neutre_profil')            # « Mais regarde ce qu'on est en train de faire… »
+        # les témoins se sont rapprochés pendant la dispute (hors champ depuis l'interception)
+        LU.warp(min(DA.x, DE.x) - 150.0, 0.0)
+        for a, dx in ((ER, 65), (IK, 130), (HN, 190)): a.warp(LU.x - dx, 0.0)
         kit.gros_plan(D, LU)                                                         # #33 : Luna, inquiète
         yield 36
         kit.champ(D, DE, DA)
@@ -448,7 +504,8 @@ def build(duree=200.0):
         yield from D.move(LU, dx=40, dur=24, e='lin')
         LU.pose('mains_devant_visage')
         yield 8
-        yield from F.L(36, cadre='gros', pose='tend_la_main', apres='neutre_profil')  # « … protéger ceux qui sont là. »
+        gp_evan()
+        yield from F.L(36, pose='tend_la_main', apres='neutre_profil', maxw=800)     # « … protéger ceux qui sont là. »
         # #37 : Ashura regarde Luna, son aura sombre vacille
         def vacille(n):
             for i in range(int(n)):
@@ -467,7 +524,7 @@ def build(duree=200.0):
         decor2.pose(D, 'memoire', lumiere='noir')
         AM.warp(-22.0, 0.0); AL.warp(24.0, 0.0); LM.warp(24.0, 0.0)
         AM.visible = AL.visible = True; AM.look(AL)
-        kit.sfx(D, 'ambiance/coeur/battement_coeur_lent_01', 0.5, dur=3.2, fi=0.3, fo=0.6)
+        kit.sfx(D, 'ambiance/coeur/battement_coeur_lent_01', 0.7, dur=3.2, fi=0.3, fo=0.6)
         kit.plan_a_deux(D, AM, AL)
         D.mark('m_souvenir')
         yield 40
@@ -513,6 +570,21 @@ def build(duree=200.0):
         yield 30
         yield from F.L(46, pose='haussement_epaules', apres='bras_croises')          # « Quelle perte de temps. »
         yield 16
+        # fond sonore continu (vrais enregistrements de vent, 25 s chacun, enchaînés en fondu croisé : aucun ne s'arrête sec) ;
+        # silence net seulement pendant « Silence. » (#23, entre la fin de « NON, TU SAIS PAS ! » et « C'était ma sœur... »)
+        def fond(f0, f1, fichiers, db, fi=1.0, fo=1.0, seg=23.0, x=1.5):
+            t, fin, k = f0 / float(kit.FPS), f1 / float(kit.FPS), 0
+            while t < fin - 0.05:
+                nom, moy = fichiers[k % len(fichiers)]
+                d = min(seg, fin - t); der = t + d >= fin - 0.05
+                kit.sfx(D, nom, 10 ** ((db - moy) / 20.0), f=int(round(t * kit.FPS)), align=False, dur=d + (0.0 if der else x),
+                        fi=fi if k == 0 else x, fo=fo if der else x)
+                t += d; k += 1
+        V_FORT = ('ambiance/vent/vent_fort_arbres_01', -26.4)
+        V_FORET = ('ambiance/vent/vent_foret_01', -23.8)
+        V_PARC = ('ambiance/vent/vent_parc_01', -20.1)
+        fond(0, D.marks['m_silence'] + 4, [V_FORT, V_FORET, V_FORT], -37.5, fi=0.4, fo=0.4)
+        fond(D.marks['m_soeur'] - 6, D.N, [V_FORET, V_PARC, V_FORT, V_FORET], -36.0, fi=0.5, fo=1.0)
         fe = D.marks['m_explo']; fi = D.marks['m_intercepte']; fn = D.marks['m_evan_normal']
         kit.musique(D, MUS, debut_s=DEBUT, db=-1.0, fondu_in=0.05, fondu_out=0.5,
                     cles=[(0, 0.0), (fe + 20, 0.0), (fe + 80, -7.0), (fi, -8.0), (fn, -15.0), (fn + 170, -60.0), (D.N, -60.0)])

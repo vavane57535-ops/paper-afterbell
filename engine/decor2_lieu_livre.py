@@ -4,7 +4,7 @@ Cadre du récit (s01 « Être fondateur », s40 « La dernière page »). Tout e
 LE LIVRE EST POSÉ À PLAT : ses pages sont le SOL du décor (y = 0), vues en plongée ou en gros plan rasant.
   dos (reliure) en x = 0 ; page de droite x 14..226, page de gauche x -226..-14 (zones utiles, marges comprises) ;
   profondeur d -24 (bas de la page, côté caméra) .. 136 (haut de la page, au loin). Livre fermé : x 0..246 (dos à gauche).
-  Les persos peuvent se tenir DEBOUT sur les pages (d 0..60 : nets) ou devant le livre, sur le pupitre (d ≈ -70).
+  Les persos peuvent se tenir DEBOUT sur les pages (d 0..60 : nets) ou devant le livre fermé, sur le pupitre (d ≈ -58).
 Lumières : sombre (bougie chaude à l'arrière droite, x = 310, d = 170 ; défaut) ; blanche (la page blanche éclaire tout).
   NB : decor2 traduit le nom « sombre » en « orage » (alias général des lumières) : la variante s'appelle
   r2.livre.orage.<état> et ce lieu la peint comme « sombre » (bougie). « blanche » est une lumière ajoutée par ce module.
@@ -100,7 +100,8 @@ def _eclairage(X, Dg, cle, page=None, etat_ferme=False):
         return I.astype(F32)
     if etat_ferme:                                                      # livre fermé : la lumière ne filtre que par les tranches
         dx = np.maximum(np.maximum(-X, X - CX1), 0); dd = np.maximum(np.maximum(CD0 - 13 - Dg, Dg - CD1), 0)
-        g = 0.55 * np.exp(-np.hypot(dx, dd) / 70.0)
+        dist = np.hypot(dx, dd)
+        g = 0.55 * np.exp(-dist / 70.0) + 0.14 * np.exp(-dist / 300.0)            # + un peu de lumière diffuse dans la pièce
     else:
         dx = np.maximum(np.abs(X) - 236.0, 0); dd = np.maximum(np.maximum(CD0 - Dg, Dg - CD1), 0)
         g = np.exp(-np.hypot(dx, dd) / 150.0)
@@ -352,7 +353,7 @@ def _pile(sc, cle):
     sc.carte(T, d=d)
 
 
-def _fond(sc, cle):
+def _fond(sc, cle, etat='ouvert'):
     """la pièce, très loin dans le noir : boiseries, bibliothèques, fenêtre au clair de lune (profondeur, à peine visible)"""
     T = Toile(-4200, 4200, -1500, 2600, 0.16)
     T.rect(-4200, -1500, 4200, 2600, '#24160e')
@@ -377,6 +378,7 @@ def _fond(sc, cle):
     sl, X, Dg = _grille(T, -4200, -1500, 4200, 2600)
     g = np.exp(-((X - 300) / 2600.0) ** 2 - ((Dg - 300) / 1800.0) ** 2)
     T.im[sl][..., :3] *= (0.30 + 0.75 * g)[..., None] * (mrgb('#ffd0a0') if cle == 'sombre' else mrgb('#fff0e0'))
+    if cle == 'blanche' and etat == 'ferme': T.im[sl][..., :3] *= 0.55                    # livre fermé : la page n'éclaire plus la pièce
     sc.carte(T, d=2600, flou=1.2, brume_k=0.85)
     _halo(sc, (wx0 + wx1) / 2, 900, 2590, 900, '#5a78c8', 0.10 if cle == 'sombre' else 0.06, puls=(1.0, 0.02, 0.01, 0.0), rx=600)
 
@@ -402,9 +404,10 @@ def _plateau_avant(sc, cle):
                              papier_d=(GOUT, PD0, PX1, PD1), papier_g=(-PX1, PD0, -GOUT, PD1),
                              livre_ouvert=(-CX1, CD0, CX1, CD1), livre_ferme=(0.0, CD0, CX1, CD1), centre_ferme=CX1 / 2,
                              rectangles='(x0, d0, x1, d1) au sol (y = 0) ; d grand = haut de la page (loin), d petit = bas (côté caméra)',
-                             persos_sur_page='d 0..60 (nets) ; devant le livre : d ≈ -70 (pupitre)',
+                             persos_sur_page='debout sur les pages : d -12..60 (nets ; -12 = au bord, pour la caméra rasant)',
+                             persos_livre_ferme='debout sur le plat : d 0..100 ; devant le livre fermé : d ≈ -58 (léger flou)',
                              bougie=BOUGIE, encrier=ENCRIER, pile_livres=PILE, plateau=PLATEAU, cameras=CAMERAS),
-                murs=[], sol='papier / bois', plafond=None),
+                murs=[], sol='dur', plafond=None),
       look=_look)
 def livre(lum, etat):
     """le vieux livre sur son pupitre (voir l'en-tête du module) ; lum : sombre (arrive ici sous le nom « orage ») | blanche"""
@@ -412,7 +415,7 @@ def livre(lum, etat):
     if etat not in ('ferme', 'ouvert', 'demi'): etat = 'ouvert'
     sc = Sc('livre', lum, etat); sc.lum = dict(_pal(lum)); sc.ciel_ = None
     bl = cle == 'blanche'
-    _fond(sc, cle)
+    _fond(sc, cle, etat)
     _pile(sc, cle)
     _bougie(sc, cle)
     _encrier(sc, cle)
@@ -426,8 +429,8 @@ def livre(lum, etat):
         L.im[..., 3] = 1
         sc.carte(L, d=CD1 + 2, add=True, brume=False, puls=(0.92, 0.08, 0.035, 0.0), net=True)
         if etat == 'ferme':
-            for q in range(7): sc.flaque(10 + q * 37.0, CD0 - 8, 46.0, '#fff0c8', 0.30, puls=(0.9, 0.12, 0.05, q * 0.4))
-            for q in range(5): sc.flaque(CX1 + 4, CD0 + 10 + q * 40.0, 40.0, '#fff0c8', 0.22, puls=(0.9, 0.12, 0.05, q * 0.5 + 1))
+            for q in range(4): sc.flaque(30 + q * 62.0, CD0 - 24, 85.0, '#fff0c8', 0.17, puls=(0.9, 0.12, 0.05, q * 0.4))
+            for q in range(3): sc.flaque(CX1 + 14, CD0 + 30 + q * 60.0, 70.0, '#fff0c8', 0.12, puls=(0.9, 0.12, 0.05, q * 0.5 + 1))
         sc.particules('poussiere', 46, 700, (2, 230), (-80, 200), '#fff4d8', 1.0, (0.0, 0.14), 0.55)
         sc.particules('lucioles', 18, 600, (4, 120), (-40, 160), '#ffffff', 1.1, (0.0, 0.06), 0.6)
     else:
@@ -1119,6 +1122,10 @@ def fx_page(dst, cam, age, dur, seed, p):
     for i in range(N):
         a = 0.5 * (phi[i] + phi[i + 1]); du = us[i + 1] - us[i]
         xs[i + 1] = xs[i] + math.cos(a) * du; ys[i + 1] = ys[i] + math.sin(a) * du
+    # les 6 premières images, la feuille apparaît en fondu pendant que ce qui était peint sur sa page s'efface : pas de saut
+    ag = min(1.0, (age + 1.0) / 7.0)
+    dst0 = dst
+    if ag < 0.999: dst = dst0.copy()
     pt = _proj(cam)
     # ombre portée de la feuille soulevée sur les pages
     lev = float(np.mean(np.sin(phi)))
@@ -1165,6 +1172,8 @@ def fx_page(dst, cam, age, dur, seed, p):
         sub = sub.copy(); sub[..., :3] *= np.linspace(kv[0], kv[1], sub.shape[1], dtype=F32)[None, :, None]
         Xs, Ys = pt(np.array([xa_, xb_, xb_, xa_]), np.array([ya_, yb_, yb_, ya_]), np.array([PD1, PD1, PD0, PD0]))
         _par_dessus(dst, sub, Xs, Ys)
+    if dst is not dst0:
+        dst0[:] = np.clip(dst0.astype(F32) * (1.0 - ag) + dst.astype(F32) * ag + 0.5, 0, 255).astype(np.uint8)
 
 
 _fx.FX.update(livre_encre=fx_encre, livre_aquarelle=fx_aquarelle, livre_portrait=fx_portrait, livre_volet=fx_volet, livre_page=fx_page)
@@ -1197,14 +1206,18 @@ def _plus_tard(D, n, fn):
 
 
 def encre(D, texte, page='d', ligne=0, debut=0, duree=None, taille=8.0, couleur='#2b1a10', align='gauche', inter=1.5,
-          rect=None, police=None, fo=14, etincelle=True):
+          rect=None, marge=12.0, police=None, fo=14, etincelle=True):
     """l'ENCRE S'ÉCRIT SEULE sur la page : lettre après lettre (de gauche à droite, ligne après ligne, coupure automatique),
     l'encre fraîche bleu-noir sèche en brun sépia, une petite étincelle dorée suit la pointe de la plume invisible.
     page 'd' | 'g' | 'double' (ou rect=(x0, d0, x1, d1) au sol) ; ligne = n° de ligne où commencer (sous un texte déjà
     écrit) ; debut = images avant de commencer ; duree = images pour tout écrire (défaut : 2 images par lettre) ;
     taille = hauteur des majuscules (unités monde ; 8 ≈ lisible en plongée, 5 pour un gros plan) ; align 'gauche' |
-    'centre' | 'droite'. L'écriture reste jusqu'à efface(D, e). -> l'effet (dict)"""
-    r = rect or PAGE[page]
+    'centre' | 'droite' ; marge (unités) autour du texte quand rect n'est pas donné. L'écriture reste jusqu'à efface(D, e).
+    -> l'effet (dict)"""
+    if rect is None:
+        x0, d0, x1, d1 = PAGE[page]; r = (x0 + marge, d0 + marge, x1 - marge, d1 - marge)
+    else:
+        r = rect
     p = dict(texte=str(texte), rect=tuple(float(v) for v in r), ligne=float(ligne), taille=float(taille), couleur=couleur, align=align,
              inter=float(inter), police=police, duree=float(duree if duree is not None else max(12, 2 * len(str(texte)))), fo=fo,
              et=bool(etincelle), lum=_lum_de(D))
@@ -1225,17 +1238,19 @@ def aquarelle(D, motif, page='d', debut=0, duree=54, rect=None, marge=8.0, cadre
     return D.fx('livre_aquarelle', dur=10 ** 7, layer='under', delay=int(debut), **p)
 
 
-def portrait(D, cle, image=None, x=120.0, d=20.0, hauteur=None, regarde='D', k=0, debut=0, duree=40, lumineux=False, fo=14):
+def portrait(D, cle, image=None, x=120.0, d=20.0, hauteur=None, regarde='D', k=0, debut=0, duree=40, lumineux=False, reserve=True,
+             fo=14):
     """un PERSO PEINT À L'AQUARELLE à plat sur la page, d'après son sprite (cle = clé de planche : 'evan', 'ashura'…, image =
     animation / pose du catalogue ou id brut, k = n° d'image dans l'animation ; défaut : sa meilleure pose de dialogue).
     (x, d) = ses pieds sur la page ; hauteur = taille du perso peint en unités (défaut 1,3 × sa taille réelle) ; regarde
     'D' | 'G'. Il se peint des pieds vers la tête (lavis, puis le trait d'encre du contour). lumineux=True : silhouette
-    de lumière dorée (souvenir). Reste jusqu'à efface(D, e). -> l'effet"""
+    de lumière dorée (souvenir). reserve=True : le papier est rendu blanc sous la silhouette avant de peindre (le perso reste
+    lisible posé sur une illustration sombre). Reste jusqu'à efface(D, e). -> l'effet"""
     if hauteur is None:
         from . import sprites
         hauteur = sprites.sheet(cle).stand_h * 1.3
     p = dict(cle=cle, image=image, k=int(k), pos=(float(x), float(d)), hauteur=float(hauteur), regarde='G' if str(regarde).upper().startswith('G') else 'D',
-             duree=float(duree), lumineux=bool(lumineux), fo=fo)
+             duree=float(duree), lumineux=bool(lumineux), reserve=bool(reserve), fo=fo, lum=_lum_de(D))
     return D.fx('livre_portrait', dur=10 ** 7, layer='under', delay=int(debut), **p)
 
 
@@ -1244,6 +1259,27 @@ def efface(D, e, n=14):
     if e is None: return
     D.fx_set(e, fo=max(1, int(n)))
     D.stop_fx(e, fade=max(1, int(n)))
+
+
+_PAGE_FX = ('livre_encre', 'livre_aquarelle', 'livre_portrait')
+
+
+def _effets_page(D, cote=None):
+    """effets posés sur les pages (encre, aquarelle, portraits) ; cote -1 : page de gauche, +1 : de droite, None : toutes"""
+    out = []
+    f = getattr(D, 'f', 0)
+    for e in list(getattr(D, 'fxs', ())):
+        if e.get('kind') not in _PAGE_FX: continue
+        if e.get('t0', 0) > f: continue          # pas encore commencé (posé pour plus tard, ex. debut = duree d'un tourne) : on le garde
+        p = e['p']
+        xm = p['pos'][0] if 'pos' in p else 0.5 * (p['rect'][0] + p['rect'][2])
+        if cote is None or (xm > 0) == (cote > 0): out.append(e)
+    return out
+
+
+def efface_tout(D, n=10, cote=None):
+    """efface en n images tout ce qui est écrit / peint sur les pages (cote -1 : page de gauche, +1 : de droite)"""
+    for e in _effets_page(D, cote): efface(D, e, n)
 
 
 def ouvre(D, duree=44, debut=0):
@@ -1258,14 +1294,18 @@ def ouvre(D, duree=44, debut=0):
 def ferme(D, duree=44, debut=0):
     """le LIVRE SE REFERME (la couverture revient de gauche à droite) : 'ouvert' -> 'demi' -> 'ferme'. -> l'effet"""
     e = D.fx('livre_volet', dur=int(duree) + 3, layer='under', delay=int(debut), sens=-1, duree=float(duree), lum=_lum_de(D))
-    _plus_tard(D, debut, lambda: etat(D, 'demi'))
-    _plus_tard(D, int(debut) + int(duree), lambda: etat(D, 'ferme'))
+    _plus_tard(D, debut, lambda: (efface_tout(D, 4, -1), etat(D, 'demi')))           # la page de gauche part avec la couverture
+    _plus_tard(D, int(debut) + int(duree), lambda: (efface_tout(D, 1), etat(D, 'ferme')))   # le reste disparaît sous le plat
     return e
 
 
-def tourne(D, duree=34, debut=0, sens='avant'):
+def tourne(D, duree=34, debut=0, sens='avant', vide=True):
     """une PAGE SE TOURNE (feuille qui se soulève, s'enroule, se pose) ; sens 'avant' : de droite à gauche, 'arriere' : de
-    gauche à droite. Le décor reste 'ouvert'. Effacer d'abord l'encre / les images de la page qui part (efface), puis
-    poser les nouvelles après (debut = duree). -> l'effet"""
+    gauche à droite. Le décor reste 'ouvert'. Ce qui est écrit / peint sur la page qui part s'efface tout seul au moment
+    où elle se soulève, et ce qui était sur la page d'en face disparaît sous la feuille quand elle s'y pose (vide=False pour
+    l'empêcher) ; poser les nouvelles images dans le même appel avec debut = duree (ou après). -> l'effet"""
     s = -1 if str(sens).startswith('arr') else 1
+    if vide:
+        _plus_tard(D, debut, lambda: efface_tout(D, 6, s))
+        _plus_tard(D, int(debut) + max(1, int(duree) - 2), lambda: efface_tout(D, 1, -s))    # recouvert par la feuille posée
     return D.fx('livre_page', dur=int(duree) + 1, layer='under', delay=int(debut), sens=s, duree=float(duree), lum=_lum_de(D))

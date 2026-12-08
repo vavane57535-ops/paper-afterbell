@@ -157,6 +157,8 @@ def _bouclier(dst, cam, age, dur, seed, p):
     if al <= 0.01 or prog <= 0.01: return
     x0, x1, y1 = float(p.get('x0', -700.0)), float(p.get('x1', 700.0)), float(p.get('y1', 300.0))
     s = float(p.get('s', 36.0)); hs = math.sqrt(3.0) * s
+    al *= min(1.0, max(0.0, (150.0 - s * z) / 50.0))          # gros plans : la façade est floue au loin, le maillage s'efface
+    if al <= 0.01: return
     col = X2._c3(p.get('couleur', 'or')); c = tuple(float(v) for v in col)
     ytop = prog * y1
     al *= 0.82 + 0.18 * math.sin(age * 0.23)

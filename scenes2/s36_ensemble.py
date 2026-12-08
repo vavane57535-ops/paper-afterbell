@@ -5,20 +5,109 @@ Espace profond (duel de rayons tenu) -> ciel (les cinq) -> cour (Darky, Chann) -
   python3 -I scenes2/s36_ensemble.py [build | png [images…]]   -> out/film2/s36.mp4
 """
 import os, sys
+import numpy as np
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(ICI)); sys.path.insert(0, ICI)
-from engine import kit, film2, combat2, decor2
+from engine import kit, film2, combat2, decor2, render, sprites, gfx
+from engine import fx as _fx
+from engine.fx2 import _kf
 import s33_s36_commun as K
 
 XS, Y = 8000.0, 400.0            # la bataille (espace profond) : loin de la cour, pas de sol
 CX, CY = 3000.0, 300.0           # les cinq, dans le ciel
 MEM = -3000.0                    # souvenirs (décor memoire)
 BLANC = (255, 255, 255)
+NBSP = ' '
+
+
+# ------------------------------------------------------------------ effet propre à la scène : Chronox se désintègre
+_DZ = {}
+
+
+def _blocs(nom, fr, B, seed):
+    """morceaux de B×B pixels du sprite (+ position, profondeur dans la silhouette, hasard) ; mis en cache"""
+    k = (nom, fr.key, B, seed)
+    if k in _DZ: return _DZ[k]
+    src = fr.rgba; h, w = src.shape[:2]
+    rs = np.random.RandomState(seed % (2 ** 31))
+    import cv2
+    m = (src[..., 3] > 0).astype(np.uint8)
+    dist = cv2.distanceTransform(np.pad(m, 1), cv2.DIST_L2, 3)[1:-1, 1:-1]
+    dmax = max(1.0, float(dist.max()))
+    out = []
+    for by in range(0, h, B):
+        for bx in range(0, w, B):
+            t = src[by:by + B, bx:bx + B]
+            if not (t[..., 3] > 0).any(): continue
+            g = (bx + B / 2.0) / w                                   # 0 = bord gauche du sprite … 1 = bord droit
+            prof = float(dist[by:by + B, bx:bx + B].max()) / dmax    # 0 = bord de la silhouette … 1 = cœur
+            out.append(dict(by=by, bx=bx, t=t.copy(), g=g, prof=prof, r=rs.rand(), v=0.6 + 0.8 * rs.rand(), vy=rs.rand() - 0.62))
+    _DZ[k] = out
+    return out
+
+
+@_fx.fx('s36_desint')
+def _fx_desint(dst, cam, age, dur, seed, p):
+    """le sprite (sheet, gk, faces, air, x, y, face) se délite en morceaux qui noircissent et s'envolent vers la droite de
+    l'écran (poussés par le rayon) ; prog ⏱ 0 = intact … 1 = disparu ; front de rupture lumineux (fissures) ; tremble"""
+    sh = sprites.sheet(p['sheet'])
+    fr = sh.frame(p['gk'], p.get('faces'), p.get('air', False))
+    u = float(_kf(p, 'prog', float(age), 0.0))
+    if u >= 1.0: return
+    h, w = fr.rgba.shape[:2]
+    B = int(p.get('bloc', 2))
+    face = p.get('face', 1)
+    sens = 1 if face > 0 else -1                                     # +x écran = +x sprite si face > 0
+    bl = _blocs(p['sheet'], fr, B, int(seed))
+    V = 3.2 * w
+    padx, pady = int(V * 0.5) + 4, int(0.25 * V) + 4
+    cv_ = np.zeros((h + 2 * pady, w + 2 * padx, 4), np.uint8)
+    sombre = np.array([46, 22, 70], np.float32)                     # violet presque noir (RGB)
+    clair = np.array([236, 222, 255], np.float32)
+    for b in bl:
+        gs = b['g'] if sens > 0 else 1.0 - b['g']                    # position écran : 0 gauche (côté rayon) … 1 droite
+        thr = 0.08 + 0.5 * b['r'] + 0.22 * (1.0 - gs) + 0.2 * b['prof']
+        t = b['t']; e = u - thr
+        if e < 0:                                                    # encore attaché ; front de rupture qui s'allume
+            k = max(0.0, 1.0 - (-e) / 0.07) * 0.75
+            if k > 0.01:
+                t = t.copy(); c = t[..., :3].astype(np.float32); t[..., :3] = (c * (1 - k) + clair * k).astype(np.uint8)
+            y0, x0 = pady + b['by'], padx + b['bx']
+        else:
+            a = 1.0 - e * 3.2
+            if a <= 0.02: continue
+            mm = min(1.0, e * 7.0)
+            t = t.copy(); c = t[..., :3].astype(np.float32); t[..., :3] = (c * (1 - mm) + sombre * mm).astype(np.uint8)
+            t[..., 3] = (t[..., 3].astype(np.float32) * a).astype(np.uint8)
+            dxs = e * V * b['v']; dys = e * V * 0.45 * b['vy']
+            x0 = padx + b['bx'] + int(round(dxs * sens)); y0 = pady + b['by'] + int(round(dys))
+        th, tw = t.shape[:2]
+        if x0 < 0 or y0 < 0 or x0 + tw > cv_.shape[1] or y0 + th > cv_.shape[0]: continue
+        reg = cv_[y0:y0 + th, x0:x0 + tw]
+        msk = t[..., 3:4] > reg[..., 3:4]
+        np.copyto(reg, t, where=msk)
+    am = float(p.get('tremble', 0.0)) * max(0.0, 1.0 - u)
+    rs = np.random.RandomState((int(seed) * 7919 + int(float(age) * 2.0)) % (2 ** 31))
+    jx, jy = (rs.rand() - 0.5) * 2 * am, (rs.rand() - 0.5) * am
+    a = dict(x=float(_kf(p, 'x', float(age))) + jx, y=float(p['y']) + jy, face=face, sx=sh.scale, sy=sh.scale)
+    Mx = render.actor_matrix(cam, fr, a) @ np.array([[1, 0, -padx], [0, 1, -pady], [0, 0, 1.0]])
+    gfx.warp_pm(dst, gfx.tint_sprite(cv_, alpha=float(p.get('alpha', 1.0))), Mx)
+
+
+def _insecables(F, nums=(19,)):
+    """« EVAN ! LÂCHE PAS ! » : l'espace devant « ! » / « ? » devient insécable (typographie française) pour que la coupe
+    des sous-titres ne laisse jamais un « ! » seul en début de ligne ; le texte affiché reste identique. Seulement pour des
+    répliques qui tiennent en un carton (le découpage en cartons compare le texte espace pour espace)."""
+    for i in nums:
+        b = F.b[i]
+        if b.get('t') == 'rep' and isinstance(b.get('x'), str):
+            b['x'] = b['x'].replace(' !', NBSP + '!').replace(' ?', NBSP + '?')
 
 
 def build(duree=175.0, debut=0.0):
     D, S = kit.scene(duree, vue='r2:espace:profond', lumiere='espace')
     F = film2.Film(D, 36)
+    _insecables(F)
     E = F.acteur('Evan', x=XS - 150, face=1, cle='superevan')
     X = F.acteur('Chronox', x=XS + 90, face=-1, cle='chronox2')
     SA = F.acteur('Sasaki', x=XS + 275, face=-1, cle='sasaki')
@@ -30,7 +119,7 @@ def build(duree=175.0, debut=0.0):
     LU = F.acteur('Luna', x=CX + 95, face=-1, cle='luna')
     HN = F.acteur('Hanane', x=CX + 190, face=-1, cle='hanane')
     cinq = (ER, AS, IN, LU, HN)
-    for a, n, dy in ((ER, ('regarde_en_haut_fixe',), 0), (AS, ('regarde_en_haut',), 8), (IN, ('levitation_aura', 'levitation_calme'), 30),
+    for a, n, dy in ((ER, ('regarde_en_haut_fixe',), 0), (AS, ('regarde_en_haut',), 8), (IN, ('levitation_aura', 'levitation_calme'), 14),
                      (LU, ('regarde_en_haut_fixe', 'regarde_le_ciel_de_face'), 6), (HN, ('leve_la_tete', 'neutre_poings_sur_hanches'), -4)):
         a.y = CY + dy; a.pose(K.nom(a, *n), air=True); a.visible = False
     DK = F.acteur('Darky', x=-60, face=1, cle='darky'); DK.pose(K.nom(DK, 'poings_au_ciel_dents_serrees', 'bras_au_ciel'))
@@ -46,7 +135,8 @@ def build(duree=175.0, debut=0.0):
     def main():
         m, p, b = (mk.get(k, 10 ** 6) for k in ('montage', 'push', 'blanc'))
         kit.musique(D, K.MINORITY, debut_s=debut, db=-8.5, fondu_in=1.2, fondu_out=0.1,
-                    cles=[(0, -8.5), (m - 40, -8.5), (m + 20, -4.0), (p, -4.0), (p + 60, -2.5), (b - 1, -2.5), (b + 6, -90.0)] if mk else None)
+                    cles=[(0, -8.5), (m - 40, -8.5), (m + 20, -1.0), (m + 300, 1.5), (p - 10, 2.5), (p + 50, -2.5), (b - 1, -2.5),
+                          (b + 6, -90.0)] if mk else None)          # #38 : la musique MONTE pendant les souvenirs
         C = combat2.Combat(D, S, E, X, bornes=(XS - 3000, XS + 3000), zmin=3.2)
         C.sol = -4000.0                                              # pas de sol : rien ne « retombe », pas d'effet de sol
         K.kit_evan(C, E); K.kit_chronox(C, X); C.inscrit(SA)
@@ -162,31 +252,50 @@ def build(duree=175.0, debut=0.0):
         for a in cinq: a.visible = True
         C.camera(False)
         kit.plan_large(D, CX, z=3.6, pieds=0.5, hc=CY + 30); D.cam.cy = CY + 30
-        kit.sfx(D, 'puissance/vent/vent_continu_02', 0.35, dur=sum(F.duree(i) for i in range(17, 22)) / 30.0 + 1.2, fi=0.2, fo=0.8)
-        tk = [D.fx('r_aura', 99999, 'under', attach=a, h=a.sh.stand_h * 1.5, l=a.sh.stand_h * 0.5, couleur='cyan', intensite=0.5,
-                   etincelles=2) for a in (ER, AS, LU, HN)] + K.aura(D, IN, 'cyan', intensite=0.9)
-        tk += [D.fx('r_lueur', 99999, 'under', x=CX + 30 + 50 * k, y=CY + 158, r=[(0, 30), (40, 46), (80, 30), (120, 48), (99999, 38)],
-                    couleur=c, intensite=0.9, sol=False) for k, c in enumerate(('bleu', 'violet'))]
+        RESP = 12                                                     # respiration entre deux encouragements
+        kit.sfx(D, 'puissance/vent/vent_continu_02', 0.35, dur=sum(F.duree(i) + RESP for i in range(17, 22)) / 30.0 + 1.2, fi=0.2, fo=0.8)
+        # Ils ne volent pas : la télékinésie d'Ink les tient en l'air (s35 #28–30, Erzo redevenu normal tombait et Ink l'a
+        # rattrapé). Lisible à l'image : Ink au centre, tout illuminé, bras écartés ; un fil d'énergie cyan part de ses mains
+        # vers chacun ; chacun porte le liseré cyan de sa télékinésie (pas de lueur sous les pieds).
+        for a in (ER, AS, LU, HN): S.rim(a, '#5ff4ff', amt=1.0, light=None, halo=0.8)
+        tk = K.aura(D, IN, 'cyan', intensite=0.9)
+        ih = IN.sh.stand_h
+        tk += [D.fx('r_faisceau', 99999, 'under', x0=IN.x + (9.0 if a.x > IN.x else -9.0), y0=IN.y + ih * 0.5, x1=a.x,
+                    y1=a.y + a.sh.stand_h * 0.45, largeur=1.3, couleur='cyan', pousse=10, impact=False, eclairs=0, chaleur=0,
+                    bulbe=0, sol=None) for a in (ER, AS, LU, HN)]
+        # le clash, très haut au-dessus d'eux, dans la trouée du ciel : ils le regardent
+        tk.append(D.fx('r_duel', 99999, 'under', xa=CX - 440, ya=CY + 122, xb=CX + 440, yb=CY + 122, u=0.46, couleur_a='or',
+                       couleur_b='violet', sombre_b=True, largeur=3.2, pousse=1, sol=None))
         K.garde_fx(tk)
         bobs = [K.flotte(D, a, amp=2.0, per=58 + 7 * k) for k, a in enumerate(cinq)]
         yield 14
-        yield from F.L(17, cadre=None, pos='haut', pose=K.nom(ER, 'victoire_poing_leve'))
-        yield from F.L(18, cadre=None, pos='haut', pose=K.nom(LU, 'crie_bras_leve', 'hurle_de_rage'))
-        kit.gros_plan(D, AS, taille=0.8)
-        yield from F.L(19, cadre=None, pose=K.nom(AS, 'colere_explose', 'poings_serres'))
-        kit.gros_plan(D, IN, taille=0.8)
-        yield from F.L(20, cadre=None)
-        kit.gros_plan(D, HN, taille=0.8)
-        yield from F.L(21, cadre=None, pos='cri', pose=K.nom(HN, 'crie_bras_tendu', 'cri_de_puissance', 'victoire_cornes_du_diable'))
+        yield from F.L(17, cadre=None, pos='haut', pose=K.nom(ER, 'victoire_poing_leve'), pause=RESP)
+        yield from F.L(18, cadre=None, pos='haut', pose=K.nom(LU, 'crie_bras_leve', 'hurle_de_rage'), pause=RESP)
+        kit.gros_plan(D, AS, taille=0.74, cote=0.28)                  # perso à gauche, sous-titre à droite (pas sur lui)
+        yield from F.L(19, cadre=None, pose=K.nom(AS, 'colere_explose', 'poings_serres'), pause=RESP)
+        kit.gros_plan(D, IN, taille=0.74, cote=0.28)
+        yield from F.L(20, cadre=None, pause=RESP)
+        HN.pose(K.nom(HN, 'cri_de_puissance', 'victoire_cornes_du_diable'), air=True)
+        kit.gros_plan(D, HN, taille=0.7, cote=0.7)                    # elle regarde à gauche : texte à gauche
+        yield from F.L(21, cadre=None, pause=RESP)
         for t in bobs: t.alive = False
         K.lache_fx(D, tk, fondu=0)
-        for a in cinq: a.visible = False
+        for a in cinq: a.visible = False; a.rim = None
+        # ---- insert : le clash, toujours là (Chronox se régénère, le canon de Sasaki chauffe au rouge)
+        D.mark('clash1')
+        decor2.pose(D, 'espace', lumiere='espace', etat='profond')
+        trio(2, 40)
+        D.fx('r_onde', 18, 'under', x=X.x, y=X.y + 20, r=110, force=0.7, couleur='violet'); C.son('aura', 0.6, at=X)
+        D.fx('r_etincelles', 34, 'over', x=gx, y=gy, n=16, vitesse=2.4, dir=90, ouverture=140, couleur='rouge', g=0.0, sol=None)
+        C.son('puissance/metal/metal_tordu_01', 0.5, at=SA)
+        du.vers(0.30, 40)
+        yield 42
         # ================= #22–25 : dans le serveur =================
         D.mark('cour')
         decor2.pose(D, 'cour', lumiere='crepuscule', etat='ruine')
         DK.visible = CH.visible = True
-        kit.gros_plan(D, DK, taille=0.8)
-        yield from F.L(23, cadre=None, geste=K.nom(DK, 'crie_poings_leves', 'crie_bras_ouverts'))
+        kit.gros_plan(D, DK, taille=0.7, cote=0.27)
+        yield from F.L(23, cadre=None, geste=K.nom(DK, 'crie_poings_leves', 'crie_bras_ouverts'), maxw=900, pause=RESP)
         kit.gros_plan(D, CH, taille=0.8)                              # #24 : Chann surveille les mesures
         F.info('Réserve restante', '31 %.', style='alerte', pos='hd', dur=70); kit.sfx(D, 'tech/bips/bip_appareil_01', 0.6)
         yield 44
@@ -196,11 +305,28 @@ def build(duree=175.0, debut=0.0):
         # ================= #26–37 : le dispositif =================
         D.mark('reserve')
         decor2.pose(D, 'espace', lumiere='espace', etat='profond')
-        plan(E, 0.85)
+        large(E, X)                                                   # insert : la réserve baisse, le rayon noir regagne du terrain
+        du.vers(0.26, 40)
+        yield 38
+        # le dispositif anti-raid (noyau orange, comme en s28) devant sa poitrine : un filet d'énergie le relie à ses mains
+        he = E.sh.stand_h
+        dvx, dvy = E.x + E.face * 6.0, E.y + he * 0.36
+        bx_, by_ = C._bouche(E)
+        dev = [D.fx('r_lueur', 99999, 'over', x=dvx, y=dvy, r=9.0, couleur='orange', intensite=0.75, sol=False, pulsation=0.5),
+               D.fx('r_boule', 99999, 'over', x=dvx, y=dvy, r=2.1, couleur='orange', eclairs=1)]
+        flux = D.fx('r_eclair', 99999, 'over', x=dvx, y=dvy, x2=bx_, y2=by_, couleur='or', branches=1, epaisseur=0.3, alpha=0.8)
+        K.garde_fx(dev, flux)
+        plan(E, 0.85)                                                 # #26 : il regarde son dispositif
         yield 16
         d = F.carte(27, style='alerte', pos='hd', son='tech/bips/bip_appareil_03')
         yield d - 24
         yield from F.L(29, cadre=None)
+        plan(SA, 0.8, secoue=2, n=36)                                 # insert : le canon de Sasaki surchauffe
+        D.fx('r_etincelles', 30, 'over', x=gx, y=gy, n=14, vitesse=2.2, dir=100, ouverture=120, couleur='rouge', g=0.0, sol=None)
+        D.fx('r_feu', 34, 'over', mode='braises', x=gx, y=gy, l=8, h=14, n=8)
+        C.son('tech/bips/bip_appareil_02', 0.5, at=SA)
+        yield 36
+        plan(E, 0.85)
         kit.sfx(D, 'tech/clavier/bouton_interface_04', 0.6)           # #30–32 : l'interface du projet, une option
         n31 = 34 + 70 + F.duree(34)
         F.info('Option', F.texte(31), style='info', pos='hd', dur=n31, slot=0)
@@ -211,15 +337,25 @@ def build(duree=175.0, debut=0.0):
         kit.sfx(D, 'tech/clavier/bouton_interface_09', 0.8); kit.sfx(D, 'tech/notifications/cloche_verre_03', 0.6)   # #35 : il valide
         F.info('Option', F.texte(31), style='ok', pos='hd', dur=46)
         yield 24
-        # #36 : le dispositif se fissure, toute l'énergie passe dans ses bras
-        trio()
+        # #36 : le dispositif se fissure (fissures lumineuses), toute l'énergie passe dans ses bras
+        plan(E, 1.05, secoue=2, n=30)
         C.son('puissance/verre/glace_craque_02', 0.9, at=E); C.son('puissance/electricite/decharge_tesla_01', 0.8, at=E)
+        D.fx('flash', 6, 'screen', color=(255, 236, 190), alpha=0.35, curve='out')
+        crk = D.fx('r_eclair', 99999, 'over', x=dvx, y=dvy, r=4.0, n=5, couleur='blanc', epaisseur=0.3, rythme=3)
+        D.fx('r_cristal', 34, 'over', mode='eclats', x=dvx, y=dvy, n=7, force=1.4, dir=90, ouverture=170, taille=1, sol=C.sol, lueur='or')
+        D.fx_set(dev[1], couleur='or', r=2.5, eclairs=3); D.fx_set(dev[0], couleur='or', intensite=1.0)
+        K.lache_fx(D, flux, fondu=0)
+        flux = D.fx('r_faisceau', 99999, 'over', x0=dvx, y0=dvy, x1=bx_, y1=by_, largeur=2.0, couleur='or', pousse=4, impact=False,
+                    eclairs=1, chaleur=0, bulbe=0, sol=None)
+        K.garde_fx(crk, flux)
+        yield 32
+        trio()
         D.fx('r_eclair', 40, 'over', attach=E, off=(6, 18), r=22, n=6, couleur='or')
         D.fx('r_etincelles', 30, 'over', x=E.x + 4, y=E.y + 16, n=20, vitesse=3.0, couleur='or', g=0.0, sol=None)
         K.lache_fx(D, ae, fondu=8)
         ae = K.aura(D, E, 'or', h=E.sh.stand_h * 2.3, intensite=[(0, 0.8), (30, 1.4), (99999, 1.2)], eclairs=2)
         du.vers(0.30, 45)
-        yield 50
+        yield 46
         # #37–38 : le temps semble ralentir
         plan(E, 0.9)
         C.son('puissance/charge/descente_puissance_03', 0.7); C.son('ambiance/coeur/battement_coeur_lent_01', 0.7, dur=3.0, fo=0.5)
@@ -295,26 +431,26 @@ def build(duree=175.0, debut=0.0):
         J, N_ = 'jour', 'normal'
         for v in (
             ('cour', 'aube', N_, 0, [(ME, -34, 1, ('s_etire', 9)), (IN, 34, -1, 'neutre')]),                                         # 39
-            ('cour', J, N_, 0, [(ME, -100, 1, ('leve_l_index_explique', 6)), (AS, -10, -1, 'bras_croises'),
-                                (LU, 45, -1, 'neutre_bras_croises'), (ER, 100, -1, 'neutre_3_4_calme|neutre_garde_profil')]),        # 40
-            ('cour', J, N_, 0, [(ME, -115, 1, ('nerveux_goutte_proteste', 10)), (LU, -55, -1, 'hurle_de_rage'),
+            ('reunion', 'int_jour', N_, 0, [(ME, -100, 1, ('leve_l_index_explique', 6)), (AS, -10, -1, 'bras_croises'),         # 40 : devant
+                                (LU, 45, -1, 'neutre_bras_croises'), (ER, 100, -1, 'neutre_3_4_calme|neutre_garde_profil')]),   # l'écran géant
+            ('reunion', 'int_soir', N_, 0, [(ME, -115, 1, ('nerveux_goutte_proteste', 10)), (LU, -55, -1, 'hurle_de_rage'),
                                 (AS, 10, -1, 'yeux_fermes_tete_basse|bras_croises'), (IN, 65, -1, 'bras_croises'),
                                 (ER, 120, -1, ('gene_puis_facepalm', 12))]),                                                        # 41
-            ('memoire', 'espace', N_, MEM, [(ME, -80, 1, 'assis_sol'), (LU, -28, 1, 'assise_jambes_tendues'),
+            ('reunion', 'int_soir', N_, 0, [(ME, -80, 1, 'assis_sol'), (LU, -28, 1, 'assise_jambes_tendues'),
                                             (MS, 28, -1, 'assis_detendu'), (DK, 88, -1, 'assis_poings_leves|assis_par_terre')]),    # 42
             ('cour', 'dore', N_, 0, [(HN, -70, 1, 'victoire_cornes_du_diable'), (DK, -10, 1, 'neutre'), (CH, 80, -1, 'joie_face')],
              42, None, j_rp),                                                                                                       # 43
             ('cour', J, N_, 0, [(ME, -32, 1, ('shadow_boxing_impatient', 10)), (ER, 32, -1, 'neutre_garde_profil')], 42, None, j_spar),  # 44
             ('cour', J, N_, 0, [(AS, -80, 1, 'neutre'), (LU, 110, -1, 'facepalm')], 42, None, j_tp),                                # 45
             ('cour', 'crepuscule', N_, 0, [(DK, 0, 1, 'assis_par_terre')], 42, 4.6, j_raid),                                        # 46
-            ('memoire', 'espace', N_, MEM, [(MS, 0, 1, ('accroupi_main_levee', 8))], 42, None, j_repare),                           # 47
-            ('memoire', 'espace', N_, MEM, [(CH, 0, 1, ('tient_emeraude', 10))], 42, None, j_protege),                              # 48
+            ('ecole_int', 'int_cyan', 'salle', 0, [(MS, 340, 1, ('accroupi_main_levee', 8))], 42, 4.6, j_repare),                  # 47 relais
+            ('ecole_int', 'int_neon', 'salle', 0, [(CH, -40, 1, ('tient_emeraude', 10))], 42, 4.6, j_protege),                     # 48 caisson
             ('cour', J, N_, 0, [(LU, -36, 1, ('engueule_en_pointant', 8)), (ME, 36, -1, ('gene_main_derriere_tete', 8))]),          # 49
             ('cour', 'crepuscule', N_, 0, [(IN, -90, 1, ('psychokinese_tend_la_main', 8)), (ER, 30, -1, 'chute_bras_ecartes'),
                                            (HN, 95, -1, 'bras_ecartes_paumes_ouvertes')], 42, None, j_tk),                         # 50
-            ('cour', J, N_, 0, [(LU, -115, 1, 'rire_tete_renversee'), (ME, -60, 1, 'rire'), (MT, 0, 1, 'neutre'),
+            ('memoire', 'espace', N_, MEM, [(LU, -115, 1, 'rire_tete_renversee'), (ME, -60, 1, 'rire'), (MT, 0, 1, 'neutre'),
                                 (MS, 55, -1, 'de_face_joie|saute_de_joie'), (DK, 115, -1, 'rire_fixe'), (CH, 165, -1, 'joie_face')]),  # 51
-            ('cour', 'dore', N_, 0, [(ME, -50, 1, 'rire'), (MF, 0, -1, ('rire', 6)), (AS, 50, -1, 'neutre_tete_haute')]),           # 52
+            ('memoire', 'espace', N_, MEM, [(ME, -50, 1, 'rire'), (MF, 0, -1, ('rire', 6)), (AS, 50, -1, 'neutre_tete_haute')]),    # 52
             ('cour', 'dore', N_, 0, [(ME, -138, 1, 'v_victoire'), (ER, -92, 1, 'victoire_poing_leve'), (HN, -46, 1, 'victoire_cornes_du_diable'),
                                      (MS, 0, 1, 'victoire_poing_en_l_air'), (CH, 46, -1, 'victoire|joie_face'),
                                      (LU, 92, -1, 'rire_tete_renversee'), (AS, 138, -1, 'bras_croises')]),                          # 53
@@ -338,8 +474,10 @@ def build(duree=175.0, debut=0.0):
         yield 12
         D.cam.shake(4, 80)
         yield from F.L(58, cadre=None, pos='cri')
-        # #59–60 : toute l'énergie du dispositif dans le Kamehameha
+        # #59–60 : toute l'énergie du dispositif dans le Kamehameha (le noyau se vide, ses fissures restent)
         trio()
+        D.fx('r_explosion', 22, 'over', x=dvx, y=dvy, r=12, force=0.6, couleur='or', debris=0, sol=C.sol)
+        D.fx_set(dev[1], r=1.5, couleur='blanc', eclairs=1); D.fx_set(dev[0], intensite=0.35)
         du.puissance(1.6); du.trem = 0.9
         K.lache_fx(D, ae, fondu=4)
         ae = K.aura(D, E, 'or', h=E.sh.stand_h * 3.0, intensite=1.5, eclairs=3) + K.aura(D, E, 'bleu', h=E.sh.stand_h * 2.0, intensite=0.8)
@@ -353,14 +491,22 @@ def build(duree=175.0, debut=0.0):
         yield from F.L(62, cadre=None, pos='cri')
         plan(E, 0.85, secoue=3)
         yield from F.L(63, cadre=None, pos='cri')
-        # #64 : Sasaki vide son canon, des pièces s'en détachent
-        trio()
+        # #64 : Sasaki vide son canon, des pièces s'en détachent (vu de près, puis de loin)
+        plan(SA, 0.8, secoue=4, n=40)
         for q in bs: D.fx_set(q, largeur=5.5)
-        D.fx('r_debris', 60, 'over', x=gx + 6, y=gy, n=9, force=3.0, dir=30, ouverture=140, g=0.0, sol=C.sol, matiere='metal', taille=3)
+        for k in range(3):
+            D.fx('r_debris', 70, 'over', x=gx + 3.0 * SA.face * -1, y=gy + 3 - 3 * k, n=1, force=1.3 + 0.4 * k, dir=70 + 35 * k,
+                 ouverture=20, g=0.04, sol=C.sol, matiere='metal', taille=2.6, delay=7 * k)
+            C.son('puissance/metal/metal_tordu_0%d' % (1 + 2 * (k % 2)), 0.6, at=SA, f=D.f + 7 * k)
+        D.fx('r_explosion', 20, 'over', x=gx, y=gy, r=7, force=0.5, couleur='blanc', debris=0, sol=C.sol)
+        C.son('explosion1', 0.7, at=SA)
+        yield 32
+        trio()
+        D.fx('r_debris', 60, 'over', x=gx + 6, y=gy, n=6, force=3.0, dir=30, ouverture=140, g=0.0, sol=C.sol, matiere='metal', taille=3)
         D.fx('r_explosion', 24, 'over', x=gx, y=gy, r=16, force=0.6, couleur='blanc', debris=0, sol=C.sol)
-        C.son('puissance/metal/metal_tordu_03', 0.9, at=SA); C.son('explosion1', 0.8, at=SA)
+        C.son('puissance/metal/metal_tordu_03', 0.9, at=SA)
         du.vers(0.68, 40)
-        yield 34
+        yield 30
         # #65 : Chronox perd le contrôle, son rayon noir se fissure
         large(E, X)
         px, py = du.choc()
@@ -380,7 +526,7 @@ def build(duree=175.0, debut=0.0):
         du.vers(0.88, 30)
         yield 22
         plan(X, 0.8, secoue=4, n=70)
-        yield from F.L(68, cadre=None, pos='cri')
+        yield from F.L(68, cadre=None, pos='haut')                   # en haut, sur le noir de l'espace (pas sur le halo blanc)
         plan(E, 0.85, secoue=5, n=60)
         yield from F.L(70, cadre=None, pos='cri')
         # ================= #71–76 : le rayon noir cède — Chronox se désintègre =================
@@ -396,52 +542,88 @@ def build(duree=175.0, debut=0.0):
         K.tremble(D, E, 400, 0.6)
         X.look(E); X.pose(K.nom(X, 'douleur'), air=True)
         D.fx('r_explosion', 30, 'over', x=X.x, y=X.y + 20, r=40, force=1.0, couleur='bleu', debris=0, sol=C.sol)
-        C.son('explosion3', 1.0, at=X); C.son('rayon', 0.9, at=E, dur=6.0, fo=1.5); C.son('onde', 0.9)
+        rayon = C.son('rayon', 0.9, at=E, dur=14.0, fo=0.4)
+        C.son('explosion3', 1.0, at=X); C.son('onde', 0.9)
         C.rig.coup(1.0, 0.0, 1.0)
         C.ralenti('fort!')                                            # LE coup décisif du film : le seul ralenti de la scène
+        yield 22
+        # #72–73 : plan moyen sur Chronox cristal ; les rayons passent DERRIÈRE lui (contre-jour) : on le voit se déliter
+        # en morceaux qui noircissent et s'envolent (effet « s36_desint » défini en tête de fichier), particules sombres
+        n73, n75 = F.duree(73), F.duree(75)
+        N1 = 14 + n73 + 4                                             # durée du plan #73
+        N2 = N1 + 22 + n75 + 6                                        # + plan #74–75
+        tir['on'] = False
+        C.camera(False)
+        X.jit = 0.0
+        kit.gros_plan(D, X, taille=0.56, cote=0.36, tete=0.12)
+        D.cam.shake(2, 50)
+        for q in kame + bs: q['layer'] = 'under'
+        D.fx_set(kame[0], largeur=10.0); D.fx_set(kame[1], largeur=6.0)
+        for q in bs: D.fx_set(q, largeur=1.8)
+        K.lache_fx(D, ax, fondu=N1)
+        X.visible = False
+        pos = [X.x]
+        dz = D.fx('s36_desint', N2 + 80, 'over', sheet=X.char, gk=X.gk, faces=X.faces, air=X.air, x=X.x, y=X.y, face=X.face,
+                  prog=[(0, 0.0), (N1, 0.4), (N2, 0.8), (N2 + 30, 1.0)], tremble=1.4)
+        K.garde_fx(dz)
 
-        def desintegre():
-            n = 170
+        def poussiere(n):
             for i in range(n):
-                X.alpha = max(0.0, 1.0 - i / float(n)); X.jit = 1.5
+                xx = pos[0]
                 if i % 3 == 0:
-                    D.fx('r_etincelles', 26, 'over', x=X.x + 6, y=X.y + 6 + (i * 7) % 30, n=4, vitesse=5.0, dir=0, ouverture=50,
-                         couleur='sombre', g=0.0, sol=None)
-                if i % 14 == 0:
-                    D.fx('r_cristal', 40, 'over', mode='eclats', x=X.x, y=X.y + 20, n=5, force=4.0, dir=0, ouverture=70, taille=2, sol=C.sol)
-                if i % 24 == 0: C.son('puissance/verre/glace_craque_0%d' % (1 + (i // 24) % 2), 0.6, at=X)
+                    D.fx('r_etincelles', 30, 'over', x=xx - 8 + (i * 11) % 18, y=X.y + 6 + (i * 7) % 28, n=3, vitesse=3.5, dir=0,
+                         ouverture=40, couleur='sombre', g=0.0, sol=None)
+                if i % 10 == 0:
+                    D.fx('r_ombre', 40, 'over', mode='fumee', x=xx + 4, y=X.y + 10 + (i * 5) % 20, n=4, taille=4, dir=10, ouverture=40,
+                         vitesse=1.6, alpha=0.55)
+                if i % 16 == 0:
+                    D.fx('r_cristal', 40, 'over', mode='eclats', x=xx, y=X.y + 18, n=4, force=2.6, dir=0, ouverture=60, taille=1, sol=C.sol)
+                if i % 24 == 0: C.son('puissance/verre/glace_craque_0%d' % (1 + (i // 24) % 2), 0.55, at=X)
                 yield 1
-        D.go(desintegre(), 'fx')
-        yield 30
-        C.camera(False)                                               # plan moyen : il se défait dans le rayon
-        kit.plan_large(D, X.x - 24, z=6.4, pieds=0.5, hc=Y + 26); D.cam.cy = Y + 26; D.cam.shake(4, 60)
+        D.go(poussiere(N2 + 26), 'fx')
+        yield 14
         yield from F.L(73, cadre=None, pos='cri')
-        # #74–75 : la lumière monte
-        trio(3, 140)
-        n75 = F.duree(75)
-        lum = D.fx('flash', n75 + 70, 'screen', color=(255, 252, 240), alpha=0.55, curve='in'); K.garde_fx(lum)
-        yield 20
+        yield 4
+        # #74–75 : plus près ; l'écran se remplit progressivement de lumière ; il continue de se défaire
+        kit.gros_plan(D, X, taille=0.66, cote=0.42, tete=0.1)
+        D.cam.shake(3, 60)
+        lum = D.fx('flash', 22 + n75 + 6 + 34, 'screen', color=(255, 252, 240), alpha=0.62, curve='in'); K.garde_fx(lum)
+        yield 22
         F.bg(75, pos='cri')
-        yield n75
-        # #76 : le Kamehameha l'emporte loin de tous les serveurs ; immense explosion silencieuse
-        tir['on'] = False; K.lache_fx(D, bs, surch, gl, fondu=6)
+        yield n75 + 6
+        # #76 : plan large : le Kamehameha emporte ses derniers morceaux loin de tous les serveurs ; explosion silencieuse
+        K.lache_fx(D, bs, surch, gl, fondu=6)
+        for q in kame: q['layer'] = 'over'
+        D.fx_set(kame[0], largeur=24.0); D.fx_set(kame[1], largeur=15.0)
         C.camera(False)
         kit.plan_large(D, XS + 110, z=3.2, pieds=0.5, hc=Y + 45); D.cam.cy = Y + 45
-        X.trail_n = 5
-        D.go(D.move(X, x=X.x + 560, dur=24, e='in'), 'fx')
+        x0 = X.x
+
+        def emporte():
+            for i in range(25):
+                pos[0] = x0 + 560.0 * (i / 24.0) ** 2
+                D.fx_set(dz, x=pos[0])
+                yield 1
+        D.go(emporte(), 'fx')
         yield 26
-        X.visible = False
-        D.fx('r_explosion', 44, 'over', x=XS + 385, y=Y + 22, r=120, force=1.0, couleur='blanc', debris=0, sol=C.sol)
-        D.fx('r_onde', 30, 'under', x=XS + 385, y=Y + 22, r=420, force=1.0, couleur='blanc')
-        yield 24
-        # ================= #77–84 : écran blanc, la musique s'interrompt, silence, l'interface =================
+        D.fx('r_explosion', 50, 'over', x=XS + 385, y=Y + 22, r=170, force=1.0, couleur='blanc', debris=0, sol=C.sol)
+        D.fx('r_onde', 34, 'under', x=XS + 385, y=Y + 22, r=520, force=1.0, couleur='blanc')
+        yield 8
+        # ================= #77–84 : écran blanc (≈ 1,8 s plein cadre, puis fondu vers les étoiles), la musique s'interrompt,
+        # silence, l'interface =================
         D.mark('blanc')
-        K.blanc(D, 34, 14)
-        yield 5
-        K.lache_fx(D, kame, ae, ax, lum, fondu=0)
+        wh = [D.fx('flash', 7, 'screen', color=BLANC, alpha=1.0, curve='in'),
+              D.fx('flash', 46, 'screen', color=BLANC, alpha=1.0, curve='hold', delay=7),
+              D.fx('flash', 30, 'screen', color=BLANC, alpha=1.0, curve='out', pow=1.2, delay=53)]
+        K.garde_fx(wh)
+        if isinstance(rayon, dict) and D.f < rayon['f'] + rayon.get('dur', 0.0) * 30:   # le son du rayon s'éteint dans le blanc
+            rayon['dur'] = max(0.2, (D.f - rayon['f']) / 30.0 + 0.3); rayon['fo'] = 0.3
+        yield 9
+        K.lache_fx(D, kame, ae, ax, lum, dz, flux, fondu=0)
         C.fin()
         E.jit = 0.0; E.pose(K.nom(E, 'epuise', 'vol_immobile'), air=True); SA.pose(K.nom(SA, 'vol_fatigue', 'vol_neutre'), 0, air=True)
         K.aura(D, E, 'or', intensite=0.3)
+        D.fx_set(dev[1], r=1.3, couleur='orange', eclairs=0); D.fx_set(dev[0], intensite=0.25)   # le dispositif, vidé et fissuré
         kit.plan_large(D, XS + 62, z=3.25, pieds=0.5, hc=Y + 48); D.cam.cy = Y + 48
         yield 125                                                     # plusieurs secondes de silence total
         for k, i in enumerate((81, 82, 83, 84)):

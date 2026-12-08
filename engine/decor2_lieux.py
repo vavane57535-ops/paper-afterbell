@@ -1078,3 +1078,4 @@ def memoire(lum, etat):
     return sc.fini()
 from . import decor2_lieu_livre  # noqa: E402,F401  (lieu « livre » : engine/decor2_lieu_livre.py)
 from . import decor2_lieu_chambre  # noqa: E402,F401  (lieu « chambre » : engine/decor2_lieu_chambre.py)
+from . import decor2_lieu_sommet  # noqa: E402,F401  (lieu « sommet » : engine/decor2_lieu_sommet.py)

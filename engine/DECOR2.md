@@ -47,7 +47,9 @@ que le moteur, distance 300) ; un étage ≈ 95. Les persos peuvent être envoy�
 | `memoire` | noir, espace | normal ; vide (sans cadres) | infinie | miroir noir au sol, cadres de souvenirs flous au loin, petites lumières |
 | `reunion` | int_jour, int_soir, int_alarme | normal | ±700 | mur du fond d = 400 (plafond 250) ; table x −200..200 (d 150..270), chaises devant x −150, −50, 150 (d = 128) + chaise vide repoussée x = 60 (d = 95), 4 au fond (d = 285) ; écran géant mural x = 0 (y 80..214) ; poste de Chann x = −540, coin d'Itsu (borne + voyant) x = 540 (d = 300) ; baies vitrées x ±300..±1180 sur la cour |
 | `chambre` | matin, nuit (une autre lumière est acceptée : jour → soleil, nuit → lune) | normal (téléphone posé, éteint) ; sonne (écran allumé qui pulse, lueur sur le mur) ; en_main (plus de téléphone sur la table ; la nuit, son écran éclaire l'oreiller) | −780..985 (caméra : centre cx −560..770 à z ≈ 4, sinon on voit le noir hors de la coupe) | maison d'Evan en COUPE latérale, sol commun y = 0, plafond 130 ; murs perpendiculaires (coupe d = −14 devant les persos ; passages y 0..84) ; chambre x −800..−186 (fond d = 60) : commode −758, guitare −709, bureau −615, table de nuit −526..−498 + téléphone (x −503, y 27, d = 34), lit −494..−382 (matelas y = 24 ; couché : x −452, y 22, d = 30 ; chute du lit : x −440, d = 0), fenêtre −470..−370 (y 40..104), armoire −320 ; cloison A x = −179 ; salle de bain −172..128 (fond d = 54) : lavabo −88, miroir −106..−70 (y 38..76), HORLOGE x −40, y 60, r 11 (11 h 50 ; gros plan cx −40, cy 60, z 24), baignoire 8..120 ; cloison B x = 135 ; couloir 142..500 (fond d = 110) : console 200, escalier 270..430 ; entrée 500..1000 : chaussures 629, PORTE x 680..722 (h 86), FENÊTRE juste à côté x 736..806 (appui y 24), portemanteau 870, plante 968 |
-`livre`, `poppy`, `sommet` : pas encore faits (voir § 6).
+| `livre` | sombre (bougie dans le noir ; défaut — decor2 la renomme « orage » : variante `r2.livre.orage.<état>`), blanche (la page blanche éclaire tout, s40) | ferme ; ouvert ; demi (page de droite seule, pendant `ouvre` / `ferme`) | ±560 (le pupitre) | LIVRE POSÉ À PLAT : les pages sont le sol y = 0, dos (reliure) x = 0 ; rectangles au sol (x0, d0, x1, d1), d petit = bas de page côté caméra : `page_d` (14, −24, 226, 136), `page_g` (−226, −24, −14, 136), `double_page` (−226, −24, 226, 136) ; livre fermé x 0..246, d −40..152 (centre x 123) ; persos debout sur les pages d −12..60 (nets), sur le plat fermé d 0..100, devant le livre fermé d ≈ −58 ; bougie (x 310, d 170, flamme h 108), encrier (−305, 60), pile de livres (−430, 205) ; caméras conseillées `reperes['cameras']` / `decor2_lieu_livre.CAMERAS` : plongee, plongee_fermee, page_d, page_g, rasant (à hauteur des persos), large ; encre, aquarelles, portraits, couverture, page qui tourne : § 7 |
+
+`poppy`, `sommet` : pas encore faits (voir § 6).
 
 ## 4. L'image (look2) et le coût
 - Sprites nets (pixel art) + teinte d'ambiance, contour éclairé côté lumière (garde le trait noir), léger dégradé face éclairée /
@@ -79,3 +81,36 @@ def sommet(lum, etat):
 ```
 Matières : bitume, beton, dalles, herbe, terre, bois, brique, crepi, metal, roche, tech (+ `m_neige`). Une nouvelle lumière =
 une entrée de `decor2.LUM`. Augmenter `decor2_lieux.VERSION` quand la peinture d'un lieu existant change (cache refait).
+
+## 7. Le livre (s01, s40) : faire apparaître une illustration, écrire l'encre, ouvrir / tourner / fermer
+Fichier `engine/decor2_lieu_livre.py` (importé par `decor2_lieux.py`).
+```python
+from engine import decor2_lieu_livre as LV
+decor2.pose(D, 'livre', 'sombre', 'ferme')                 # ou 'blanche' ; états ferme | ouvert | demi
+D.cam.cut(**LV.CAMERAS['plongee_fermee'], auto_hc=False)  # caméras conseillées (aussi decor2.info('livre')['reperes']['cameras'])
+c = LV.CAMERAS['plongee']; D.cam.to(60, cx=c['cx'], cy=c['cy'], z=c['z'], hc_base=c['hc'])   # glisser (hc_base, pas hc)
+LV.ouvre(D, duree=44)                     # la couverture pivote sur le dos : ferme -> demi -> ouvert
+e1 = LV.aquarelle(D, 'ecole', page='g', duree=60, cadre=True)                   # se peint d'elle-même en 60 images
+e2 = LV.encre(D, "Un fondateur peut créer un serveur.", page='d', debut=20)    # lettre après lettre (2 images / lettre)
+e3 = LV.portrait(D, 'evan', x=120, d=8, hauteur=44, debut=60, duree=34)        # son sprite peint à plat, des pieds à la tête
+LV.efface(D, e2, n=14)                    # ou LV.efface_tout(D, n=10, cote=-1 | +1 | None)
+LV.tourne(D, duree=34)                    # une page tourne (sens='arriere' : gauche -> droite), les 2 pages se vident ;
+                                          # la suite peut être posée dans le même appel avec debut=34
+LV.ferme(D, duree=44)                     # ouvert -> demi -> ferme ; efface tout ce qui est sur les pages
+LV.etat(D, 'ouvert')                      # changer d'état sans animation (garde la lumière)
+```
+- Ce sont des effets `D.fx` de la couche 'under' : posés SUR la page, en perspective, éclairés par la lumière du lieu, SOUS les
+  persos et leurs ombres (un perso marche sur l'illustration) ; chaque image est une fonction pure de l'âge de l'effet. Tous
+  renvoient l'effet (dict) ; `debut` = images de retard ; ils restent jusqu'à `efface` (ou `ferme` / `tourne`, qui vident).
+- `encre(D, texte, page='d', ligne=0, debut=0, duree=None, taille=8, couleur, align='gauche', marge=12, rect=None)` : coupure
+  automatique à la largeur de la page ; `ligne` = n° de la ligne de départ (écrire sous un texte déjà là) ; `taille` = hauteur des
+  majuscules (8 en plongée, 5 en gros plan) ; encre fraîche bleu-noir qui sèche en sépia, étincelle dorée au bout de la plume
+  invisible (`etincelle=False` pour l'ôter).
+- `aquarelle(D, motif, page='d', debut=0, duree=54, cadre=False, graine=1, force=1.0, rect=None)` : motifs `ecole`, `calme`,
+  `combat`, `chronox`, `reconstruction`, `serveur`, `souvenirs` (6 cadres où poser des portraits), `nuit`, `ciel`, `vide` ;
+  page 'd' | 'g' | 'double' ou `rect=(x0, d0, x1, d1)` ; ordre : fond, formes, détails, traits d'encre ; pigment au front mouillé.
+- `portrait(D, cle, image=None, x, d, hauteur=None, regarde='D', k=0, lumineux=False, reserve=True)` : `cle` = planche (evan, ink,
+  ashura, luna, erzo, hanane, sasaki, darky, metallix), `image` = anim. ou pose du catalogue (défaut : meilleure pose de dialogue) ;
+  `lumineux=True` : silhouette de lumière dorée (souvenir) ; `reserve=True` : papier blanchi dessous (lisible sur `chronox`).
+- Persos : debout sur les pages d −12..60 ; caméra `rasant` avec les persos à d ≈ −12 (bord de page) ; livre fermé : sur le plat
+  d 0..100 ou devant, d ≈ −58. Contrôle : `out/film2/decors/livre_*.png`, démo `out/film2/decors/livre_demo.mp4`.
