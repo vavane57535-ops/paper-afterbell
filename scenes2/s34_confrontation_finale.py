@@ -14,6 +14,7 @@ XS, Y = 8000.0, 400.0            # la bataille (espace profond) : loin de la cou
 MEM = -3000.0
 BLANC = (255, 255, 255)
 DEBUT = 44.9                     # la musique reprend où s33 s'arrête (s33 = 1347 images)
+SX = '#0c0018'                   # contour des sous-titres de Chronox : violet presque noir (son #2a0050 se perd sur ses halos violets)
 
 
 def build(duree=130.0):
@@ -26,8 +27,8 @@ def build(duree=130.0):
     ER = kit.acteur(D, 'erzo', -50, 1); AS = kit.acteur(D, 'ashura', 0, 1); LU = kit.acteur(D, 'luna', 50, -1)
     IN = kit.acteur(D, 'ink', 100, -1); HN = kit.acteur(D, 'hanane', 150, -1)
     membres = (DK, CH, ER, AS, LU, IN, HN)
-    for a, n in ((DK, ('bras_au_ciel', 'poings_au_ciel_dents_serrees')), (CH, ('poing_leve', 'regarde_en_haut')), (ER, ('victoire_poing_leve',)),
-                 (AS, ('bras_leves',)), (LU, ('regarde_le_ciel_bras_ecartes', 'crie_bras_leve')), (IN, ('main_tendue_aura', 'neutre')),
+    for a, n in ((DK, ('poings_au_ciel_dents_serrees', 'bras_au_ciel')), (CH, ('poing_leve', 'regarde_en_haut')), (ER, ('victoire_poing_leve',)),
+                 (AS, ('bras_leves',)), (LU, ('crie_bras_leve', 'regarde_le_ciel_bras_ecartes')), (IN, ('main_tendue_aura', 'neutre')),
                  (HN, ('bras_ecartes_paumes_ouvertes',))):
         a.pose(K.nom(a, *n)); a.visible = False
     MF = kit.acteur(D, 'alfa', MEM, 1); MF.visible = False
@@ -71,6 +72,32 @@ def build(duree=130.0):
         def large(*suj):
             C.camera(True, coupe=True); C.sujets(*suj)
 
+        def large_duel(z=4.2, n=0, dx=0.0, dx2=None, z2=None, secoue=2):
+            """plan large du clash, serré sur les deux tireurs (bouches à ~0,27 et ~0,73 de la largeur : le point de choc
+            parcourt presque tout l'écran) ; travelling `dx` -> `dx2` / zoom `z` -> `z2` en n images"""
+            C.camera(False)
+            mx = (E.x + X.x) / 2
+            kit.plan_large(D, mx + dx, z=z, pieds=0.5, hc=Y + 20); D.cam.cy = Y + 20
+            if n: D.cam.to(n, 'io', cx=mx + (dx if dx2 is None else dx2), z=z2 or z)
+            if secoue: D.cam.shake(secoue, max(20, n))
+
+        rec = dict(a=0.0, b=0.0, f0=0, n=1)                         # recul d'Evan pendant le clash (unités monde)
+
+        def rec_v():
+            t = min(1.0, max(0.0, (D.f - rec['f0']) / float(rec['n']))); t = t * t * (3 - 2 * t)
+            return rec['a'] + (rec['b'] - rec['a']) * t
+
+        def recul(v, n):
+            rec.update(a=rec_v(), b=float(v), f0=D.f, n=max(1, int(n)))
+
+        def recul_tache(du):                                         # après la tâche du duel (même catégorie) : elle
+            while True:                                              # remet E.x chaque image ; on le décale et on recolle
+                v = rec_v()                                          # le départ du rayon sur ses mains
+                if v and du.fx is not None:
+                    E.x -= E.face * v
+                    ax_, ay_ = C._bouche(E); D.fx_set(du.fx, xa=ax_, ya=ay_)
+                yield 1
+
         # ================= #0–4 : Chronox réapparaît =================
         kit.plan_large(D, XS + 90, z=4.6, pieds=0.5, hc=Y + 20); D.cam.cy = Y + 20
         yield 18
@@ -81,7 +108,7 @@ def build(duree=130.0):
         X.visible = True; X.pose(K.nom(X, 'surpris'), air=True)
         yield 34
         plan(X, 0.8)
-        yield from F.L(1, cadre=None, pose=K.nom(X, 'flotte_neutre', 'neutre'))
+        yield from F.L(1, cadre=None, stroke_fill=SX, pose=K.nom(X, 'flotte_neutre', 'neutre'))
         # #2 : une lumière bleue éclaire son corps
         D.fx('r_lueur', 60, 'under', x=X.x - 34, y=X.y + 20, r=[(0, 4), (36, 44)], couleur='bleu', intensite=[(0, 0.0), (36, 0.85)], sol=False)
         decor2.lumiere(D, X.x - 20, X.y + 20, '#4aa8ff', 1.0, 220, 50)
@@ -92,7 +119,7 @@ def build(duree=130.0):
         large(E, X)
         yield 64
         plan(X, 0.8)
-        yield from F.L(4, cadre=None, pose=K.nom(X, 'colere', 'flotte_neutre'))
+        yield from F.L(4, cadre=None, stroke_fill=SX, pose=K.nom(X, 'colere', 'flotte_neutre'))
         # ================= #5–15 : le discours d'Evan =================
         plan(E, 0.85)
         yield from F.L(5, cadre=None)
@@ -114,11 +141,13 @@ def build(duree=130.0):
         plan(E, 0.75)
         yield from F.L(11, cadre=None)
         n13 = F.duree(13)                                             # #12–13 : la caméra tourne lentement autour de lui
-        plan(E, 0.7, cote=0.66)
-        D.cam.to(n13 + 16, 'io', cx=D.cam.cx + 13.0)
+        plan(E, 0.66, cote=0.62, tete=0.05)                           # travelling latéral (il glisse vers la droite de
+        D.cam.roll = -3.5                                             # l'image, le texte reste à gauche) + l'horizon qui
+        D.cam.to(n13 + 16, 'io', cx=D.cam.cx - 13.0, roll=3.5, cy=D.cam.cy + 2.0)   # bascule lentement : on tourne autour de lui
         boule(12.0)
         yield 10
         yield from F.L(13, cadre=None)
+        D.cam.tw.pop('roll', None); D.cam.roll = 0.0
         # #14 : son aura s'étend brutalement
         large(E, X)
         K.lache_fx(D, ae, fondu=4)
@@ -134,17 +163,27 @@ def build(duree=130.0):
         plan(E, 0.7, secoue=2, n=60)
         boule(14.0); C.son('charge', 0.8, at=E)
         yield from F.L(17, cadre=None, pos='cri')
-        # #18 : dans la cour, les membres lèvent les mains vers le ciel
+        # #18 : dans la cour, les membres lèvent les mains vers le ciel — plan moyen sur 4 d'entre eux (~2 s), bras levés,
+        # leurs petites lumières montent vers le ciel (vers Evan) et la caméra les suit en montant
         decor2.pose(D, 'cour', lumiere='crepuscule', etat='ruine')
-        for a in membres: a.visible = True
-        kit.plan_groupe(D, *membres)
-        kit.sfx(D, 'ambiance/foule_reactions/acclamations_foule_01', 0.35, dur=2.6, fi=0.2, fo=0.6)
-        kit.sfx(D, 'puissance/teleportation/magie_scintille_07', 0.4)
+        grp = (DK, ER, AS, CH)
+        for a, x, fc in ((DK, -78.0, 1), (ER, -28.0, 1), (AS, 24.0, -1), (CH, 72.0, -1)):
+            a.warp(x, 0.0); a.face = fc; a.visible = True
+        kit.plan_groupe(D, *grp, marge=0.09)
+        D.cam.to(58, 'io', cy=D.cam.cy + 22.0)
+        kit.sfx(D, 'ambiance/foule_reactions/acclamations_foule_01', 0.35, dur=2.0, fi=0.15, fo=0.5)
+        kit.sfx(D, 'puissance/teleportation/magie_scintille_07', 0.45)
         cs = ('cyan', 'or', 'vert', 'rose', 'blanc', 'bleu', 'or')
-        for k in range(20):
-            a = membres[(k * 3) % 7]; h = a.sh.stand_h
-            D.fx('r_lueur', 36, 'over', x=a.x, y=[(0, h + 4), (36, h + 170)], r=2.6, couleur=cs[k % 7], intensite=0.9, sol=False)
-            yield 3
+        mains = []
+        for k, a in enumerate(grp):                                   # une lueur dans leurs mains levées
+            x0, x1, y0, y1 = kit.bbox(a); mains.append(((x0 + x1) / 2, y1))
+            D.fx('r_lueur', 58, 'over', x=(x0 + x1) / 2, y=y1 - 2, r=[(0, 2.0), (12, 6.5)], couleur=cs[k], intensite=[(0, 0.0), (10, 0.8), (58, 0.6)], sol=False)
+        for k in range(28):
+            xm, ym = mains[k % 4]; xm += rnd.uniform(-4.0, 4.0)
+            D.fx('r_lueur', 30, 'over', x=[(0, xm), (30, xm + rnd.uniform(-12.0, 12.0))], y=[(0, ym), (30, ym + 110.0)],
+                 r=[(0, 3.0), (8, 6.0), (30, 4.5)], couleur=cs[k % 7], intensite=1.0, sol=False)
+            if k % 2: yield 4
+        yield 2
         for a in membres: a.visible = False
         decor2.pose(D, 'espace', lumiere='espace', etat='profond')
         plan(E, 0.9, secoue=3, n=60)
@@ -190,6 +229,7 @@ def build(duree=130.0):
         D.mark('clash')
         luc['on'] = False; K.lache_fx(D, sph, sn, fondu=2)
         du = K.Duel(C, E, X, u=0.5, schemes=sch, largeur=11.0, vol=0.55)
+        kit.maintenant(D, recul_tache(du))
         C.camera(False); kit.plan_large(D, XS - 30, z=3.4, pieds=0.5, hc=Y + 20); D.cam.cy = Y + 20
         C.son('tir', 1.0, at=E)
         yield 6
@@ -202,20 +242,20 @@ def build(duree=130.0):
         C.ralenti('fort')                                             # le seul ralenti de la scène : la collision
         yield max(44, n - 20)
         # ================= #27–42 : le clash =================
-        large(E, X); du.trem = 0.7                                    # #27–29 : bloqués au milieu, chacun force
-        du.vers(0.45, 30)
+        large_duel(4.0, n=92, z2=4.3); du.trem = 0.7                 # #27–29 : bloqués au milieu, chacun force
+        du.vers(0.36, 30)
         yield 34
-        du.vers(0.55, 30)
+        du.vers(0.64, 30)
         yield 34
         du.vers(0.5, 20)
         yield 24
         plan(X, 0.82, secoue=3, n=90)
-        yield from F.L(30, cadre=None)
+        yield from F.L(30, cadre=None, stroke_fill=SX)
         plan(E, 0.85, secoue=4, n=50)
         yield from F.L(31, cadre=None, pos='cri')
-        large(E, X)                                                   # #32 : le Kamehameha repousse le rayon noir
+        large_duel(4.1, n=84, dx=-10.0, dx2=25.0, z2=4.4)            # #32 : le Kamehameha repousse le rayon noir
         D.fx('r_onde', 18, 'under', x=E.x, y=E.y + 18, r=160, force=0.8, couleur='or'); C.son('aura', 0.8, at=E)
-        du.vers(0.70, 70)
+        du.vers(0.86, 70)                                             # (la caméra suit le point de choc vers Chronox)
         yield 84
         # #33–35 : retour au serveur
         decor2.pose(D, 'cour', lumiere='crepuscule', etat='ruine')
@@ -232,25 +272,26 @@ def build(duree=130.0):
         ax = K.aura(D, X, 'violet', sombre=True, h=X.sh.stand_h * 2.8, intensite=[(0, 0.9), (10, 1.8), (99999, 1.4)], eclairs=3)
         D.fx('r_onde', 20, 'under', x=X.x, y=X.y + 20, r=200, force=1.0, couleur='violet')
         C.son('explosion2', 0.9, at=X); C.son('aura', 1.0, at=X)
-        du.vers(0.62, 24)
+        du.vers(0.78, 24)
         yield 36
-        large(E, X)                                                   # #37 : Evan cède du terrain
-        du.vers(0.42, 70); du.ja = 2.0; du.trem = 0.9
+        large_duel(4.2, n=76, z2=4.4)                                # #37 : Evan recule (caméra fixe : on le voit glisser
+        du.vers(0.38, 70); du.ja = 2.0; du.trem = 0.9; recul(16.0, 60)  # en arrière), il cède du terrain
+        C.son('souffle', 0.8, at=E)
         yield 76
         plan(E, 0.7, secoue=3)
         yield from F.L(38, cadre=None)
-        large(E, X)                                                   # #39–40 : il donne tout, Chronox monte encore
+        large_duel(4.0, n=118, dx=0.0, dx2=-30.0, z2=4.8, secoue=3)  # #39–40 : il donne tout, Chronox monte encore ;
         D.fx('r_onde', 18, 'under', x=E.x, y=E.y + 18, r=160, force=0.8, couleur='or'); C.son('aura', 0.8, at=E)
-        du.vers(0.46, 22)
-        yield 26
-        du.vers(0.2, 84)
+        du.vers(0.47, 22)                                             # le rayon noir arrive presque sur ses mains et la
+        yield 26                                                      # caméra se resserre sur lui
+        du.vers(0.10, 84); recul(28.0, 84)
         yield 92
         plan(X, 0.82, secoue=5, n=70)
-        yield from F.L(41, cadre=None, pos='cri')
+        yield from F.L(41, cadre=None, pos='cri', stroke_fill=SX)
         K.lache_fx(D, ae, fondu=6)
         ae = K.aura(D, E, 'or', intensite=[(0, 0.9), (20, 0.5), (40, 0.8), (60, 0.45), (99999, 0.6)])   # son aura vacille
         plan(E, 0.5, secoue=4, n=90)                                  # #42 : il serre les dents, ses bras tremblent
-        du.ja = 4.0; du.vers(0.15, 40)
+        du.ja = 4.0; du.vers(0.07, 40); recul(31.0, 40)
         C.son('ambiance/coeur/battement_coeur_lent_01', 0.7, dur=2.4, fo=0.5)
         yield 74
         for e in du.evs:                                              # le son du duel s'éteint avec l'image
