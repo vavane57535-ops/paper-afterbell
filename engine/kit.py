@@ -601,7 +601,10 @@ def mix_audio(D, out_wav, lufs=-15.0, ceil_db=-2.0, verbose=True):
     ms = D.kit.get('musique')
     if ms:
         x, _ = sf.read(_musique_48k(ms['fichier']), dtype='float32', always_2d=True)
-        s0 = int(round(ms['debut_s'] * SR)); seg = x[s0:s0 + n]
+        s0 = int(round(ms['debut_s'] * SR))
+        if s0 < 0:                                   # debut_s < 0 : la musique commence -debut_s secondes après l'image 0
+            x = np.vstack([np.zeros((-s0, x.shape[1]), np.float32), x]); s0 = 0
+        seg = x[s0:s0 + n]
         if len(seg) < n:
             avertir(D, f'musique trop courte : {len(seg) / SR:.1f} s pour {n / SR:.1f} s de scène')
             seg = np.vstack([seg, np.zeros((n - len(seg), 2), np.float32)])

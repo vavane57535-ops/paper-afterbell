@@ -32,9 +32,9 @@ def archives_ui(dst, f, p):
     if k <= 0.01: return
     foc = p.get('focus', 0.0); sup = p.get('suppr', 0.0)
     x0, y0, x1, y1 = W * 0.20, H * 0.05, W * 0.80, H * 0.47
-    gfx.fill_poly(dst, ui.rrect(x0 + 8, y0 + 10, x1 + 8, y1 + 10, 22), (0, 0, 0), 0.35 * k)
-    gfx.fill_poly(dst, ui.rrect(x0, y0, x1, y1, 22), gfx.hexc('#1a1030'), 0.86 * k)
-    gfx.fill_poly(dst, ui.rrect(x0, y0, x1, y0 + 8, 4), gfx.hexc('#9b6cff'), k)
+    gfx.fill_poly(dst, np.array(ui.rrect(x0 + 8, y0 + 10, x1 + 8, y1 + 10, 22), np.float32), (0, 0, 0), 0.35 * k)
+    gfx.fill_poly(dst, np.array(ui.rrect(x0, y0, x1, y1, 22), np.float32), gfx.hexc('#1a1030'), 0.86 * k)
+    gfx.fill_poly(dst, np.array(ui.rrect(x0, y0, x1, y0 + 8, 4), np.float32), gfx.hexc('#9b6cff'), k)
     _txt(dst, 'ARCHIVES', x0 + 34, y0 + 26, 34, '#b59cff', k, 'montbold')
     cols = ['#5b8cff', '#23a55a', '#f0b232', '#e05fa8', '#3fb6c9', '#9b6cff', '#c8743c', '#7a8597', '#d24d4d', '#4dbf8a']
     lettres = 'KNVSHAMTRL'
@@ -47,8 +47,8 @@ def archives_ui(dst, f, p):
         if a <= 0.01: continue
         ui.cv2_disc(dst, cx, cy, r, gfx.hexc(cols[i]), 0.55 * a)
         _txt(dst, lettres[i], cx, cy - 26, 50, '#e8e8f0', 0.8 * a, 'montbold', 'c')
-        gfx.fill_poly(dst, [(cx - r * 0.8, cy - r * 0.7), (cx - r * 0.6, cy - r * 0.9), (cx + r * 0.8, cy + r * 0.7),
-                            (cx + r * 0.6, cy + r * 0.9)], gfx.hexc('#f23f43'), 0.85 * a)
+        gfx.fill_poly(dst, np.array([(cx - r * 0.8, cy - r * 0.7), (cx - r * 0.6, cy - r * 0.9), (cx + r * 0.8, cy + r * 0.7),
+                            (cx + r * 0.6, cy + r * 0.9)], np.float32), gfx.hexc('#f23f43'), 0.85 * a)
     # icône d'Alfa (index 5) : grandit et vient au centre
     u = foc * foc * (3 - 2 * foc)
     cx0 = x0 + (x1 - x0) * 0.12; cy0 = y0 + (y1 - y0) * 0.76
@@ -64,9 +64,9 @@ def archives_ui(dst, f, p):
     if sup > 0.01:
         ui.cv2_disc(dst, cx, cy, rr, gfx.hexc('#000000'), 0.55 * k * sup)
         q = rr * 0.9
-        gfx.fill_poly(dst, [(cx - q, cy - q * 0.8), (cx - q * 0.8, cy - q), (cx + q, cy + q * 0.8), (cx + q * 0.8, cy + q)],
+        gfx.fill_poly(dst, np.array([(cx - q, cy - q * 0.8), (cx - q * 0.8, cy - q), (cx + q, cy + q * 0.8), (cx + q * 0.8, cy + q)], np.float32),
                       gfx.hexc('#f23f43'), 0.95 * k * sup)
-        gfx.fill_poly(dst, [(cx + q, cy - q * 0.8), (cx + q * 0.8, cy - q), (cx - q, cy + q * 0.8), (cx - q * 0.8, cy + q)],
+        gfx.fill_poly(dst, np.array([(cx + q, cy - q * 0.8), (cx + q * 0.8, cy - q), (cx - q, cy + q * 0.8), (cx - q * 0.8, cy + q)], np.float32),
                       gfx.hexc('#f23f43'), 0.95 * k * sup)
 
 
@@ -75,8 +75,8 @@ def vocal_ui(dst, f, p):
     t = p['t']; dur = p.get('dur') or 99999
     k = min(1.0, (t + 1) / 12.0) * min(1.0, max(0.0, (dur - t) / 10.0)) * 0.92
     if k <= 0.01: return
-    x0, y0, x1, y1 = W * 0.30, H * 0.05, W * 0.70, H * 0.36
-    gfx.fill_poly(dst, ui.rrect(x0, y0, x1, y1, 22), gfx.hexc('#232428'), 0.85 * k)
+    x0, y0, x1, y1 = W * 0.50, H * 0.22, W * 0.92, H * 0.62
+    gfx.fill_poly(dst, np.array(ui.rrect(x0, y0, x1, y1, 22), np.float32), gfx.hexc('#232428'), 0.97 * k)
     _txt(dst, 'SALON VOCAL', x0 + 30, y0 + 22, 32, '#9aa0a8', k, 'montbold')
     _txt(dst, p.get('heure', '02:47'), x1 - 30, y0 + 22, 32, '#9aa0a8', k, 'montbold', 'r')
     qui = p.get('qui', ('ashura', 'alfa')); noms = p.get('noms', ('Ashura', 'Alfa'))
@@ -84,10 +84,10 @@ def vocal_ui(dst, f, p):
     for j in range(2):
         cx = x0 + (x1 - x0) * (0.28 + 0.44 * j); cy = y0 + (y1 - y0) * 0.52
         if j == parle:
-            ui.cv2_disc(dst, cx, cy, 82, gfx.hexc('#23a55a'), k)
-        ui.cv2_disc(dst, cx, cy, 76, gfx.hexc('#232428'), k)
-        gfx.over_pm(dst, ui.avatar_pm(qui[j], 144, '#2b2d31'), int(cx - 72), int(cy - 72), k)
-        _txt(dst, noms[j], cx, cy + 90, 38, '#f0f0f5', k, 'montbold', 'c')
+            ui.cv2_disc(dst, cx, cy, 98, gfx.hexc('#23a55a'), k)
+        ui.cv2_disc(dst, cx, cy, 91, gfx.hexc('#232428'), k)
+        gfx.over_pm(dst, ui.avatar_pm(qui[j], 176, '#2b2d31'), int(cx - 88), int(cy - 88), k)
+        _txt(dst, noms[j], cx, cy + 108, 40, '#f0f0f5', k, 'montbold', 'c')
 
 
 def messages_ui(dst, f, p):
@@ -95,8 +95,8 @@ def messages_ui(dst, f, p):
     t = p['t']; dur = p.get('dur') or 99999
     k = min(1.0, (t + 1) / 8.0) * min(1.0, max(0.0, (dur - t) / 10.0)) * 0.92
     if k <= 0.01: return
-    x0, y0, x1, y1 = W * 0.28, H * 0.05, W * 0.72, H * 0.42
-    gfx.fill_poly(dst, ui.rrect(x0, y0, x1, y1, 22), gfx.hexc('#313338'), 0.88 * k)
+    x0, y0, x1, y1 = W * 0.50, H * 0.22, W * 0.92, H * 0.62
+    gfx.fill_poly(dst, np.array(ui.rrect(x0, y0, x1, y1, 22), np.float32), gfx.hexc('#313338'), 0.97 * k)
     bul = p.get('bulles', [])
     yy = y0 + 30
     for i, (qui, larg, col) in enumerate(bul):
@@ -105,7 +105,7 @@ def messages_ui(dst, f, p):
         gfx.over_pm(dst, ui.avatar_pm(qui, 64, '#313338'), int(x0 + 26), int(yy), a)
         for ln in range(2):
             w = (x1 - x0 - 150) * (larg if ln == 0 else larg * 0.6)
-            gfx.fill_poly(dst, ui.rrect(x0 + 110, yy + 8 + ln * 30, x0 + 110 + w, yy + 28 + ln * 30, 9), gfx.hexc(col), 0.8 * a)
+            gfx.fill_poly(dst, np.array(ui.rrect(x0 + 110, yy + 8 + ln * 30, x0 + 110 + w, yy + 28 + ln * 30, 9), np.float32), gfx.hexc(col), 0.8 * a)
         yy += 86
     if p.get('tape'):
         tt = p.get('tape_stop', 99999)
@@ -311,39 +311,36 @@ def build(duree=150.0, final=False):
         aura_set('ch', 0.0)
         decor2.pose(D, 'memoire', lumiere='espace')
         AM.warp(-26.0, 0.0); AL.warp(26.0, 0.0); AM.face = 1; AL.face = -1
-        AM.visible = AL.visible = True
-        AM.pose('explique_main_tendue'); AL.pose('rire_tete_renversee')
+        AM.visible = True                                    # Alfa : jamais de sprite, seulement son avatar (vocal, messages)
+        AM.pose('explique_main_tendue')
         voc = D.ui('s24_vocal', 170, qui=('ashura', 'alfa'), noms=('Ashura', 'Alfa'), heure='02:47')
         kit.plan_a_deux(D, AM, AL)
         for i in range(5):                                   # #32 : rires, discussions tardives
             yield 34
             AM.pose('neutre_tete_haute' if i % 2 == 0 else 'explique_main_tendue')
-            AL.pose('explique_main_tendue' if i % 2 == 0 else 'rire_tete_renversee')
         # #33 : Evan et Alfa
         D.flash(5, alpha=0.6)
         AM.visible = False
         EM.warp(-26.0, 0.0); EM.face = 1; EM.visible = True; EM.pose('rire')
-        AL.pose('explique_main_tendue')
         D.ui('s24_vocal', 120, qui=('evan2', 'alfa'), noms=('Evan', 'Alfa'), heure='21:15')
         kit.plan_a_deux(D, EM, AL)
         yield 60
-        EM.pose('pouce_leve'); AL.pose('rire_tete_renversee')
+        EM.pose('pouce_leve')
         yield 60
         # messages de dispute
         kit.sfx(D, 'tech/bips/bip_touche_talkie_01', 0.4)
         D.ui('s24_messages', 90, bulles=[('evan2', 0.9, '#c9504c'), ('alfa', 0.8, '#c9504c'), ('evan2', 0.7, '#c9504c')])
-        EM.pose('bras_croises'); AL.pose('parle_bras_croises')
+        EM.pose('bras_croises')
         yield 54
-        EM.face = -1; AL.face = 1                            # dos tournés
-        EM.pose('bras_croises'); AL.pose('neutre_bras_croises')
+        EM.face = -1; EM.pose('bras_croises')               # il tourne le dos à la conversation
         kit.plan_a_deux(D, EM, AL)
         yield 50
         # #34 : conversation interrompue
-        AL.visible = False
         EM.face = 1; EM.pose('tete_baissee')
         D.ui('s24_messages', 130, bulles=[('evan2', 0.55, '#6d7480')], tape='alfa', tape_stop=48)
-        kit.gros_plan(D, EM, taille=1.0)
+        kit.plan_a_deux(D, EM, AL)
         yield 80
+        kit.gros_plan(D, EM, taille=0.8)
         yield from F.L(35, acteur=EM, pose='tete_baissee')   # #35 « Non... » à voix basse
         yield 12
         # ================================================================ #36 : retour à la réalité
@@ -381,7 +378,7 @@ def build(duree=150.0, final=False):
         aura_on(DA, 'chaos', 0.9, 1.6, cle='da')
         yield 54
         DA.pose('poing_serre'); DA.look(CH)
-        D.ui('big_text', 62, text=F.texte(40).rstrip('.'), y=kit.H * 0.80, size=124, fill='#ff3c46', stroke=9)
+        D.ui('big_text', 40, text=F.texte(40).rstrip('.'), y=kit.H * 0.16, size=124, fill='#ff3c46', stroke=9)
         yield 40
         # #41 : Evan baisse la tête -> DARK EVAN
         kit.gros_plan(D, E, taille=1.15); E.pose('tete_baissee')
@@ -402,7 +399,7 @@ def build(duree=150.0, final=False):
         aura_on(DE, 'violet', 0.9, 1.6, cle='de')
         yield 22
         DE.pose('poings_serres'); DE.look(CH)
-        D.ui('big_text', 66, text=F.texte(42).rstrip('.'), y=kit.H * 0.80, size=124, fill='#b48cff', stroke=9)
+        D.ui('big_text', 40, text=F.texte(42).rstrip('.'), y=kit.H * 0.16, size=124, fill='#b48cff', stroke=9)
         yield 40
         # #43–45 : Chronox sourit
         kit.gros_plan(D, CH, taille=1.1)
@@ -412,9 +409,9 @@ def build(duree=150.0, final=False):
         yield from F.L(45, pose='ricane_main_visage', apres='bras_croises', pause=6)
         kit.plan_groupe(D, DE, DA, CH)
         reste = mt + int(INTRO_C * 30) - D.f
-        if reste < 10:
-            kit.avertir(D, f's24 : les transformations dépassent l\'intro du morceau de {(10 - reste) / 30:.1f} s')
-        yield max(10, reste)
+        if reste < 6:
+            kit.avertir(D, f's24 : les transformations dépassent l\'intro du morceau de {(6 - reste) / 30:.1f} s')
+        yield max(6, reste)
         D.mark('fin'); F.fin()
         yield D.N
 

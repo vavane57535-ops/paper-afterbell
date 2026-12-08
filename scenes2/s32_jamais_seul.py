@@ -32,7 +32,7 @@ MUS = 'assets/music/film2/dont_lose_hope.mp3'
 # (mots de l'utilisateur, demandes.md) = s31 #28 : #28 noir 2,0 s + #29 « Merci d'avoir été là. » 2,3 s + #30 silence
 # 4 s + #31 lumière de Chann 3 s + #32 « ...Chann ? » 1,8 s + #33–35 trois lumières 4,5 s + #36 visages 4 s + #37 2 s
 # + #38 l'obscurité se dissipe 3 s ≈ 26,6 s.  -> À AJUSTER À L'ASSEMBLAGE si s31 s'arrête ailleurs.
-MUS_DEBUT_S = 26.5
+MUS_DEBUT_S = 27.0
 FORT_S = 48.0                   # début du « très fort » de dont_lose_hope (beats.json) -> sur #6
 XC = -560.0                     # cour : Chann devant l'aile gauche de l'école (école x −700..700, d = 560)
 XA, XX = -40.0, 120.0           # cour : Ashura et Chronox (même endroit qu'au début de s33)
