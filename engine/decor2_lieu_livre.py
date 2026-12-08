@@ -951,12 +951,16 @@ def _portrait_tex(cle, image, k, regarde, lumineux):
         tt = np.clip(0.10 + 0.55 * A.vv + 0.30 * A.nt, 0, 1)                         # des pieds vers la tête
         A.Tm[0] = np.where(halo > 0.01, tt * 0.8, 9).astype(F32); A.Tm[1] = np.where(mn > 0.02, tt, 9).astype(F32)
         A.Tm[3] = np.where(ti > 0.02, np.clip(tt + 0.15, 0, 1), 9).astype(F32)
-    return A.fini(bord=False), (w0 * sh.scale, h0 * sh.scale), (fr.ax + pad) / w0 if regarde != 'G' else 1 - (fr.ax + pad) / w0, pad / h0
+    res = cv2.GaussianBlur(al, (0, 0), KP * 0.35)                                     # réserve : le papier est « épargné » sous le perso
+    res_t = np.where(res > 0.02, np.clip(0.10 + 0.55 * A.vv + 0.30 * A.nt, 0, 1), 9).astype(F32)
+    reserve = (np.clip(res * 255 + 0.5, 0, 255).astype(np.uint8), np.clip(res_t * 200, 0, 255).astype(np.uint8))
+    return (A.fini(bord=False), (w0 * sh.scale, h0 * sh.scale), (fr.ax + pad) / w0 if regarde != 'G' else 1 - (fr.ax + pad) / w0,
+            pad / h0, reserve)
 
 
 def fx_portrait(dst, cam, age, dur, seed, p):
     key = ('pt', p['cle'], p.get('image'), p.get('k', 0), p.get('regarde', 'D'), bool(p.get('lumineux')))
-    couches, (wu, hu), ax, ay = _memo(key, lambda: _portrait_tex(p['cle'], p.get('image'), p.get('k', 0), p.get('regarde', 'D'), p.get('lumineux')))
+    couches, (wu, hu), ax, ay, reserve = _memo(key, lambda: _portrait_tex(p['cle'], p.get('image'), p.get('k', 0), p.get('regarde', 'D'), p.get('lumineux')))
     a = _fondu(age, dur, p)
     if a <= 0.003: return
     prog = age / max(1.0, float(p['duree']))
@@ -967,10 +971,36 @@ def fx_portrait(dst, cam, age, dur, seed, p):
     w_, h_ = wu * sc, hu * sc
     rect = (x - ax * w_, dp - ay * h_, x - ax * w_ + w_, dp - ay * h_ + h_)
     pt = _proj(cam)
-    _multiplie(dst, T, *_sol(pt, rect), a=a)
+    Xs, Ys = _sol(pt, rect)
+    if p.get('reserve', True) and not p.get('lumineux'):
+        _reserve(dst, reserve, prog, Xs, Ys, _papier_eclaire(p.get('lum', 'sombre'), x, dp + h_ * 0.3), 0.94 * a)
+    _multiplie(dst, T, Xs, Ys, a=a)
     if p.get('lumineux'):
         X, Y = pt(x, 0.0, dp + h_ * 0.4)
         gfx.glow(dst, float(X), float(Y), w_ * pt.z * 0.9, h_ * pt.z * 0.6, color=tuple(float(v) for v in col('#ffe8b0')), gain=0.35 * a * min(1.0, prog))
+
+
+def _papier_eclaire(lum, x, dp):
+    """couleur (BGR 0..255) du papier nu, éclairé, au point (x, dp) d'une page"""
+    cle = _cle(lum)
+    I = _eclairage(np.array([[float(x)]], F32), np.array([[float(dp)]], F32), cle, np.array([[True]]))[0, 0]
+    return col('#fbf7ee' if cle == 'blanche' else PAPIER) * 0.97 * I
+
+
+def _reserve(dst, reserve, prog, Xs, Ys, P, k):
+    """rend au papier sa couleur sous la silhouette (comme une réserve en aquarelle) : le portrait reste lisible même posé sur
+    une illustration sombre"""
+    m8, t8 = reserve
+    m = m8.astype(F32) / 255.0
+    if prog < 1.14:
+        r = smoothstep(0.0, 1.0, (prog * 1.14 - t8.astype(F32) / 200.0) / 0.14)
+        m = m * r
+    xa, xb, ya, yb = _bbox(Xs, Ys)
+    if xb - xa < 2 or yb - ya < 2: return
+    w = _warp(m.astype(F32), Xs, Ys, xa, xb, ya, yb, 0.0)
+    roi = dst[ya:yb, xa:xb].astype(F32)
+    roi += (np.asarray(P, F32)[None, None] - roi) * (w * k)[..., None]
+    dst[ya:yb, xa:xb] = np.clip(roi + 0.5, 0, 255).astype(np.uint8)
 
 
 # ------------------------------------------------------------------ la couverture qui s'ouvre / se ferme ; la page qui tourne
