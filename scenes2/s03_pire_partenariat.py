@@ -583,7 +583,7 @@ def build(duree=150.0, final=False):
         return kit.gros_plan(D, a, z=z, tete=tete - (a.y + h - top) * z / H, hc=a.y + 0.8 * hp, cote=cote, duree=duree,
                              pousse=1.0 if fixe else pousse, label=label)
 
-    def tete(a, nom, taille=0.66, duree=None, pousse=1.02, fixe=False, tete_=0.17, label=None):
+    def tete(a, nom, taille=0.82, duree=None, pousse=1.02, fixe=False, tete_=0.20, label=None):
         """très gros plan sur une TÊTE seule (poses « tete_* » de Luna) : la tête est remontée à sa hauteur debout (sans ombre)
         et cadrée, sous-titre à l'écart"""
         retablir()
@@ -591,8 +591,8 @@ def build(duree=150.0, final=False):
         h = kit.hauteur_debout(a)
         x0, x1, y0, y1 = kit.bbox(a); hp = y1 - y0
         st['leve'].append((a, a.y, a.shadow))
-        a.y = a.y + (h - (y1 - a.y)); a.shadow = False
-        top = a.y + hp
+        a.y = a.y + max(0.0, h - y1); a.shadow = False       # (la pose « tête » est déjà ancrée à hauteur de tête)
+        x0, x1, y0, y1 = kit.bbox(a); top = y1
         z = taille * H / hp
         seul(*[b for b in TOUS if b.d >= a.d - 2.0])
         sx = 0.36 if a.face > 0 else 0.64
