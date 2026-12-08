@@ -1,10 +1,133 @@
-Petites voix des NOUVEAUX personnages du film 2 (ils n'ont pas de petite voix dans les vidéos de l'utilisateur).
-Aucun son synthétisé : ce sont les VRAIS enregistrements du pack (pack/references/son/petites_voix) ou de
-assets/sfx/voix/metallix (voir assets/sfx/voix/CREDITS.txt), simplement lus plus vite ou plus lentement
-(changement de vitesse/hauteur) pour distinguer les personnages.
-  chann_1/2       = luna_2 / luna_1 x1.24          chronox_1/2   = darky_0603_2 / darky_1 x0.70
-  maitre_1/2      = ashura_1 x0.78 / erzo_1 x0.76   admin_1       = raven_1 x0.82
-  fondateur1_1    = erzo_1 x1.14                    fondateur2_1  = ashura_1 x1.16
-  fondateur_1     = evan_2 x0.88                    organisateur_1 = darky_0603_3 x1.12
-  moderateur_1    = raven_1 x1.12                   membre_1      = hanane_1 x0.88
-  itsu_1/2        = metallix_voix_02 / 03 x1.18
+PETITES VOIX DU FILM 2 — version 2 (fichiers <cle>_v2_<n>.wav)
+========================================================================
+Une petite voix (interjection de 0,25 à 0,95 s) est jouée au début de chaque réplique du perso qui parle.
+
+D'OÙ ELLES VIENNENT
+  Uniquement de VRAIS enregistrements de comédiens, libres de droits, téléchargés sur OpenGameArt et BigSoundBank.
+  Aucun son synthétisé par nous, aucune transposition, aucun changement de vitesse, aucun effet ajouté.
+  La voix robotique d'Itsu est celle du pack de RUOK, telle quelle (l'auteur ne précise pas comment elle a été faite).
+  Chaque comédien sert à UN seul perso du film. Aucun clip n'est repris des autres voix de assets/sfx/voix
+  (vérifié par corrélation croisée : au plus 0,67, alors qu'une copie donnerait ≈ 1).
+  Les persos principaux ont aussi des voix trouvées : les originaux tirés des vidéos de l'utilisateur
+  (pack/references/son/petites_voix) contiennent de la musique de fond, et le nettoyage n'a pas marché
+  (essais rangés dans out/voix_casting/_echecs_nettoyage/, non utilisés).
+
+TRAITEMENT (out/voix_casting/_fabrication_v2/prep_v2.py)
+  décodage mono 48 kHz -> passe-haut 40–70 Hz (Butterworth ordre 2, sans déphasage) -> coupe serrée
+  (8 ms avant l'attaque, 30 ms après la fin, ou coupe exacte quand il faut éviter un souffle, un claquement
+  de lèvres ou un autre mot) -> fondus 3–90 ms -> crête RMS 50 ms à -12,5 dBFS, crête vraie ≤ -1 dBFS -> PCM 16 bits.
+
+CRÉDITS : film2/catalog.json (auteur, licence, source de chaque fichier) et ../CREDITS.txt (partie « PETITES VOIX DU FILM 2 »).
+  Attribution obligatoire : Alba MacKenna, n3b, Jean Myna, Belgerum, LICH_REAPER, TaniCorn.
+
+ORDRE D'ALTERNANCE : engine/film2.py, dict VOIX2 (la plus neutre d'abord).
+
+FICHIERS
+  Evan (evan) — Brandon Song (wolfwoot) — CC0 1.0 — ordre : evan_v2_2, evan_v2_1, evan_v2_3, evan_v2_4
+     evan_v2_1.wav  0.39 s  « Hah ! » bref et tonique
+        source : voix_film2/voice-clip-pack-male-adventurer-rpg/x_RPG Male Adventurer/RPG Male Adventurer/attack3.wav  [0.011–0.400 s]
+     evan_v2_2.wav  0.26 s  « Hup ! » court et léger (élan de saut)
+        source : voix_film2/voice-clip-pack-male-adventurer-rpg/x_RPG Male Adventurer/RPG Male Adventurer/jump1.wav  [0.000–0.264 s]
+     evan_v2_3.wav  0.26 s  « Hop ! » vif (élan de saut, un peu plus aigu)
+        source : voix_film2/voice-clip-pack-male-adventurer-rpg/x_RPG Male Adventurer/RPG Male Adventurer/jump0.wav  [0.000–0.255 s]
+     evan_v2_4.wav  0.27 s  « Ha ! » bref, médium
+        source : voix_film2/voice-clip-pack-male-adventurer-rpg/x_RPG Male Adventurer/RPG Male Adventurer/attack1.wav  [0.000–0.272 s]
+  Ashura (ashura) — Alba MacKenna (Alba_Mac) — CC-BY 4.0 — ordre : ashura_v2_1, ashura_v2_2, ashura_v2_3, ashura_v2_4
+     ashura_v2_1.wav  0.46 s  « Hm. » bouche fermée, grave, distant
+        source : oga_voice-pack-universal-spurts/x/Hmm_03.wav  [0.101–0.560 s]
+     ashura_v2_2.wav  0.35 s  « Hmph. » grave, méprisant
+        source : oga_voice-pack-universal-spurts/x/Hmph_05.wav  [0.040–0.390 s]
+     ashura_v2_3.wav  0.35 s  « Hmph. » (variante un peu moins grave)
+        source : oga_voice-pack-universal-spurts/x/Hmph_03.wav  [0.032–0.378 s]
+     ashura_v2_4.wav  0.35 s  « Hmph. » grave et froid
+        source : oga_voice-pack-universal-spurts/x/Hmph_01.wav  [0.004–0.350 s]
+  Erzo (erzo) — n3b — CC-BY 3.0 — ordre : erzo_v2_1, erzo_v2_2, erzo_v2_3
+     erzo_v2_1.wav  0.30 s  « Hngh ! » grognement bourru
+        source : voix_film2/grunt-2/cut_grunt2.wav  [0.000–0.300 s]
+     erzo_v2_2.wav  0.44 s  « D'oh ! » grave et bref
+        source : voix_film2/doh/doh_wav_cut.wav  [0.029–0.469 s]
+     erzo_v2_3.wav  0.75 s  « Yeah ! » grave et crâneur (le « yeah » seul de « oh yeah »)
+        source : voix_film2/oh-yeah/oh_yeah_wav_cut.wav  [0.655–1.407 s]
+  Luna (luna) — Jean Myna (@JeanMyna_VA) — CC-BY 3.0 — ordre : luna_v2_1, luna_v2_2, luna_v2_3
+     luna_v2_1.wav  0.56 s  « Hm. » bref et posé
+        source : voix_film2/hmmm-thinking-voice-pack-female-tomboyish-low-tone-voice-over-vocal-sound-for-ch/x_6_thinking_vocal_sound/6 THINKING VOCAL SOUND/wav/6 THINKING.wav  [0.206–0.764 s]
+     luna_v2_2.wav  0.61 s  « Ah. » calme, digne
+        source : voix_film2/aha-voice-pack-female-fighter-voice-over-vocal-sound-for-character/x_6_aha_vocal_sound/6 AHA VOCAL SOUND/wav/2 AHA.wav  [0.017–0.623 s]
+     luna_v2_3.wav  0.46 s  « Hmm. » réflexion sérieuse, bouche fermée
+        source : voix_film2/hmmm-thinking-voice-pack-female-tomboyish-low-tone-voice-over-vocal-sound-for-ch/x_6_thinking_vocal_sound/6 THINKING VOCAL SOUND/wav/1 THINKING.wav  [0.062–0.520 s]
+  Ink (ink) — Belgerum — CC-BY — ordre : ink_v2_1, ink_v2_2, ink_v2_3
+     ink_v2_1.wav  0.30 s  « Hm ! » déterminé
+        source : voix_film2/lemmasoft-assets-voice/x/voice_cc_by/voice CC BY/Belgerum - Partial Voicing Sample pack (Male)/Belgerum Partial VA Samples/Noises - Hmph.ogg  [0.166–0.465 s]
+     ink_v2_2.wav  0.40 s  « Huh ? » étonné, sincère
+        source : voix_film2/lemmasoft-assets-voice/x/voice_cc_by/voice CC BY/Belgerum - Partial Voicing Sample pack (Male)/Belgerum Partial VA Samples/Questions - Huh.ogg  [0.012–0.410 s]
+     ink_v2_3.wav  0.39 s  « Oh ? » surpris, naïf
+        source : voix_film2/lemmasoft-assets-voice/x/voice_cc_by/voice CC BY/Belgerum - Partial Voicing Sample pack (Male)/Belgerum Partial VA Samples/Surprise - Oh.ogg  [0.002–0.389 s]
+  Darky (darky) — Joseph SARDIN (BigSoundBank) — CC0 1.0 — ordre : darky_v2_2, darky_v2_1, darky_v2_3
+     darky_v2_1.wav  0.56 s  « Ho ho ! » grave, théâtral
+        source : voix_film2/bsb_santa-claus-oh-oh-oh/2078.wav  [0.134–0.694 s]
+     darky_v2_2.wav  0.28 s  « Ho ! » grave, une syllabe, autoritaire
+        source : voix_film2/bsb_santa-claus-oh-oh-oh/2074.wav  [0.039–0.319 s]
+     darky_v2_3.wav  0.33 s  « Oh ! » sec, une syllabe
+        source : voix_film2/bsb_santa-claus-oh-oh-oh/2075.wav  [0.080–0.410 s]
+  Hanane (hanane) — Axeline T. (voix) et Joseph SARDIN (enregistrement), BigSoundBank — CC0 1.0 — ordre : hanane_v2_1
+     hanane_v2_1.wav  0.57 s  « Wah ! » (début du « Waaah » surpris, avec fondu)
+        source : voix_film2/bsb_3534_surprise-exclamation/3534.flac  [0.725–1.300 s]
+  Chronox (chronox) — LICH_REAPER — CC-BY 3.0 — ordre : chronox_v2_2, chronox_v2_1, chronox_v2_3, chronox_v2_4
+     chronox_v2_1.wav  0.40 s  « Mmm-ah. » murmure grave, bouche fermée qui s'ouvre
+        source : voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav  [7.595–7.997 s]
+     chronox_v2_2.wav  0.43 s  « Hmm… » sinistre qui retombe
+        source : voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav  [39.205–39.640 s]
+     chronox_v2_3.wav  0.51 s  « Hm-hm… » ricanement de gorge grave et retenu (claquement de lèvres du début retiré)
+        source : voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav  [11.292–11.806 s]
+     chronox_v2_4.wav  0.60 s  « Mmmh… » grondement grave, voix craquée
+        source : voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav  [17.334–17.935 s]
+  Le Maître (maitre) — Manuel Senfft (comédien), publié par Andrettin — CC0 1.0 — ordre : maitre_v2_1, maitre_v2_3, maitre_v2_2
+     maitre_v2_1.wav  0.38 s  « Ja. » (« oui », en allemand) calme, une syllabe
+        source : voix_film2/german-voices-0/wyrmsun_german-voice_004.wav  [0.046–0.430 s]
+     maitre_v2_2.wav  0.42 s  Syllabe brève qui monte (question : « Ja ? »)
+        source : voix_film2/proto-germanic-voices/selected_01.wav  [0.025–0.441 s]
+     maitre_v2_3.wav  0.47 s  Deux syllabes posées et douces (mot allemand non identifié, du genre « Jawohl »)
+        source : voix_film2/german-voices-0/wyrmsun_german-voice_010.wav  [0.065–0.530 s]
+  Administrateur (admin) — Supergeek — CC0 1.0 — ordre : admin_v2_1, admin_v2_2
+     admin_v2_1.wav  0.58 s  « Heh heh. » deux petits rires retenus
+        source : voix_film2/do-you-remember-laughter/ogalaughter_2.ogg  [15.396–15.980 s]
+     admin_v2_2.wav  0.67 s  « Haah… » un rire tenu qui retombe
+        source : voix_film2/do-you-remember-laughter/ogalaughter_2.ogg  [16.409–17.080 s]
+  Itsu (itsu) — RUOK — CC0 1.0 — ordre : itsu_v2_1, itsu_v2_2
+     itsu_v2_1.wav  0.84 s  Courte phrase de voix robotique féminine (japonais, 3 syllabes, mots non identifiés)
+        source : voix_film2/japanese-female-alienrobot-vocal-sfx/japanesefemalealienrobotvocalsfxpack.wav  [11.980–12.820 s]
+     itsu_v2_2.wav  0.63 s  Petit « bip » vocal suivi d'une syllabe (même voix robotique)
+        source : voix_film2/japanese-female-alienrobot-vocal-sfx/japanesefemalealienrobotvocalsfxpack.wav  [26.167–26.800 s]
+  Fondateur 1 (fondateur1) — TaniCorn — CC-BY 4.0 — ordre : fondateur1_v2_1, fondateur1_v2_2
+     fondateur1_v2_1.wav  0.45 s  « Hey ! » franc
+        source : voix_film2/male-hey/hey.mp3  [0.089–0.537 s]
+     fondateur1_v2_2.wav  0.45 s  « Gotcha ! » vif
+        source : voix_film2/male-gotcha/gotcha_0.mp3  [0.053–0.500 s]
+  Fondateur 2 (fondateur2) — xathien — CC0 1.0 — ordre : fondateur2_v2_1, fondateur2_v2_2
+     fondateur2_v2_1.wav  0.32 s  Cri bref et bourru d'un garde qui repère quelqu'un (du genre « Hé ! »)
+        source : voix_film2/steampunk-fantasy-voices/Guard_See_001_0.wav  [0.118–0.436 s]
+     fondateur2_v2_2.wav  0.73 s  Exclamation bourrue en deux temps (même garde)
+        source : voix_film2/steampunk-fantasy-voices/Guard_Kill_001_0.wav  [0.004–0.733 s]
+  Fondateur (fondateur) — Eugene Loza (eugeneloza) — CC0 1.0 — ordre : fondateur_v2_1
+     fondateur_v2_1.wav  0.75 s  Exclamation de victoire, ton fier et satisfait (mots non identifiés)
+        source : voix_film2/voice-acting-sketch-open-dungeons/x_OD_VOICE_HERO_WAV/HERO/OD_voice_hero_victory5.wav  [0.050–0.803 s]
+  Organisateur (organisateur) — Kenney.nl, voix Jeffrey M. Smith — CC0 1.0 — ordre : organisateur_v2_2, organisateur_v2_1
+     organisateur_v2_1.wav  0.68 s  « Ready ? » (annonceur, neutre)
+        source : voix_film2/voiceover-pack-40-lines/x/Voiceover Pack/Male/ready.ogg  [0.010–0.688 s]
+     organisateur_v2_2.wav  0.64 s  « Correct. » (même annonceur)
+        source : voix_film2/voiceover-pack-40-lines/x/Voiceover Pack/Male/correct.ogg  [0.013–0.657 s]
+  Modérateur (moderateur) — IgnasD — CC0 1.0 — ordre : moderateur_v2_1
+     moderateur_v2_1.wav  0.93 s  « Au yeah ! » enjoué
+        source : voix_film2/au-yeah/x_auye/auye/Auye1.ogg  [0.021–0.955 s]
+  Membre inconnu (membre) — mujtaba-io — CC0 1.0 — ordre : membre_v2_1
+     membre_v2_1.wav  0.55 s  « Hey ! » indigné
+        source : voix_film2/aggressive-npc-sounds-hey-i-will-kill-you/hey_aggressive_mujtaba.wav  [0.010–0.560 s]
+  Chann (chann) — AuraVoice (Nocturnal_Vanguard) — CC0 1.0 — ordre : chann_v2_1, chann_v2_2
+     chann_v2_1.wav  0.44 s  « Oh… » (premier mot de « Oh, alright »)
+        source : voix_film2/oh-alright/oh_alright.ogg  [0.117–0.555 s]
+     chann_v2_2.wav  0.43 s  « Hihi » petit rire gêné (début de « Silly me »)
+        source : voix_film2/silly-me/silly_me.ogg  [0.574–1.005 s]
+
+ANCIENS FICHIERS (chann_1.wav, chronox_1.wav, maitre_1.wav, admin_1.wav, itsu_1.wav, fondateur1_1.wav, …, sans « _v2 »)
+  Copies accélérées / ralenties des voix du pack de l'utilisateur ou de Metallix (refusées : Chronox avait la voix
+  d'Eggman en grave). Laissés sur le disque, mais RETIRÉS de VOIX2 : le moteur ne les joue plus.

@@ -3869,5 +3869,1424 @@
    "morceau": null,
    "conditions": "Studio, Realistic, SoundDevices MixPre-3 + Rode NT5"
   }
+ },
+ {
+  "fichier": "voix/film2/evan_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "evan",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Evan (film 2) : « Hah ! » bref et tonique. À jouer au début d'une réplique. Jeune homme sûr de lui (élan à la Sonic). Gardé du lot précédent.",
+  "duree_s": 0.389,
+  "intensite": "moyenne",
+  "perso": "evan",
+  "source": "https://opengameart.org/content/voice-clip-pack-male-adventurer-rpg",
+  "pack": "OpenGameArt : « Voice Clip Pack - Male Adventurer RPG »",
+  "auteur": "Brandon Song (wolfwoot)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/voice-clip-pack-male-adventurer-rpg/x_RPG Male Adventurer/RPG Male Adventurer/attack3.wav",
+   "traitement": "découpe 0.011–0.400 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain -4.2 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.5 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.011,
+    0.4
+   ],
+   "f0_mediane_hz": 343.2,
+   "niveau_10ms_debut_dbfs": -66.8,
+   "niveau_10ms_fin_dbfs": -57.1,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/evan_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "evan",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Evan (film 2) : « Hup ! » court et léger (élan de saut). À jouer au début d'une réplique. Plus court et moins agressif qu'un cri d'attaque : passe sur une réplique normale.",
+  "duree_s": 0.264,
+  "intensite": "faible",
+  "perso": "evan",
+  "source": "https://opengameart.org/content/voice-clip-pack-male-adventurer-rpg",
+  "pack": "OpenGameArt : « Voice Clip Pack - Male Adventurer RPG »",
+  "auteur": "Brandon Song (wolfwoot)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/voice-clip-pack-male-adventurer-rpg/x_RPG Male Adventurer/RPG Male Adventurer/jump1.wav",
+   "traitement": "découpe 0.000–0.264 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 15 ms, mono 48 kHz 16 bits, gain +0.9 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.9 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.0,
+    0.264
+   ],
+   "f0_mediane_hz": 204.1,
+   "niveau_10ms_debut_dbfs": -39.8,
+   "niveau_10ms_fin_dbfs": -60.6,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/evan_v2_3.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "evan",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Evan (film 2) : « Hop ! » vif (élan de saut, un peu plus aigu). À jouer au début d'une réplique. Énergique sans être un coup porté.",
+  "duree_s": 0.255,
+  "intensite": "moyenne",
+  "perso": "evan",
+  "source": "https://opengameart.org/content/voice-clip-pack-male-adventurer-rpg",
+  "pack": "OpenGameArt : « Voice Clip Pack - Male Adventurer RPG »",
+  "auteur": "Brandon Song (wolfwoot)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/voice-clip-pack-male-adventurer-rpg/x_RPG Male Adventurer/RPG Male Adventurer/jump0.wav",
+   "traitement": "découpe 0.000–0.255 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 15 ms, mono 48 kHz 16 bits, gain +0.1 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -1.7 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.0,
+    0.255
+   ],
+   "f0_mediane_hz": 267.0,
+   "niveau_10ms_debut_dbfs": -43.6,
+   "niveau_10ms_fin_dbfs": -62.1,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/evan_v2_4.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "evan",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Evan (film 2) : « Ha ! » bref, médium. À jouer au début d'une réplique. Remplace l'ancien evan_4 (couinement à 590 Hz) ; même comédien pour garder une seule voix.",
+  "duree_s": 0.272,
+  "intensite": "moyenne",
+  "perso": "evan",
+  "source": "https://opengameart.org/content/voice-clip-pack-male-adventurer-rpg",
+  "pack": "OpenGameArt : « Voice Clip Pack - Male Adventurer RPG »",
+  "auteur": "Brandon Song (wolfwoot)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/voice-clip-pack-male-adventurer-rpg/x_RPG Male Adventurer/RPG Male Adventurer/attack1.wav",
+   "traitement": "découpe 0.000–0.272 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 15 ms, mono 48 kHz 16 bits, gain -4.6 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.5 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.0,
+    0.272
+   ],
+   "f0_mediane_hz": 249.1,
+   "niveau_10ms_debut_dbfs": -49.3,
+   "niveau_10ms_fin_dbfs": -64.2,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/ashura_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "ashura",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Ashura (film 2) : « Hm. » bouche fermée, grave, distant. À jouer au début d'une réplique. Froid et distant comme Shadow ; le plus neutre en premier.",
+  "duree_s": 0.459,
+  "intensite": "faible",
+  "perso": "ashura",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/oga_voice-pack-universal-spurts/x/Hmm_03.wav",
+   "traitement": "découpe 0.101–0.560 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 60 ms, mono 48 kHz 16 bits, gain -2.1 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -7.6 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.101,
+    0.56
+   ],
+   "f0_mediane_hz": 180.8,
+   "niveau_10ms_debut_dbfs": -52.7,
+   "niveau_10ms_fin_dbfs": -39.7,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/ashura_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "ashura",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Ashura (film 2) : « Hmph. » grave, méprisant. À jouer au début d'une réplique. Le « Hmph » de Shadow.",
+  "duree_s": 0.351,
+  "intensite": "faible",
+  "perso": "ashura",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/oga_voice-pack-universal-spurts/x/Hmph_05.wav",
+   "traitement": "découpe 0.040–0.390 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain -0.9 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -6.5 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.04,
+    0.39
+   ],
+   "f0_mediane_hz": 139.8,
+   "niveau_10ms_debut_dbfs": -47.2,
+   "niveau_10ms_fin_dbfs": -62.6,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/ashura_v2_3.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "ashura",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Ashura (film 2) : « Hmph. » (variante un peu moins grave). À jouer au début d'une réplique. Variante du « Hmph ».",
+  "duree_s": 0.346,
+  "intensite": "faible",
+  "perso": "ashura",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/oga_voice-pack-universal-spurts/x/Hmph_03.wav",
+   "traitement": "découpe 0.032–0.378 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain +0.5 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.6 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.032,
+    0.378
+   ],
+   "f0_mediane_hz": 223.8,
+   "niveau_10ms_debut_dbfs": -46.7,
+   "niveau_10ms_fin_dbfs": -64.8,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/ashura_v2_4.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "ashura",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Ashura (film 2) : « Hmph. » grave et froid. À jouer au début d'une réplique. Remplace le « Tch » (Tut_01, 0,1 s, trop court) comme demandé par la relecture.",
+  "duree_s": 0.346,
+  "intensite": "faible",
+  "perso": "ashura",
+  "source": "https://opengameart.org/content/voice-pack%E2%94%82universal-spurts",
+  "pack": "OpenGameArt : « Voice Pack │ Universal Spurts »",
+  "auteur": "Alba MacKenna (Alba_Mac)",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/oga_voice-pack-universal-spurts/x/Hmph_01.wav",
+   "traitement": "découpe 0.004–0.350 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain -2.4 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -7.7 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.004,
+    0.35
+   ],
+   "f0_mediane_hz": 228.4,
+   "niveau_10ms_debut_dbfs": -49.9,
+   "niveau_10ms_fin_dbfs": -63.4,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/erzo_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "erzo",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Erzo (film 2) : « Hngh ! » grognement bourru. À jouer au début d'une réplique. Costaud et bagarreur comme Knuckles.",
+  "duree_s": 0.3,
+  "intensite": "moyenne",
+  "perso": "erzo",
+  "source": "https://opengameart.org/content/grunt-2",
+  "pack": "OpenGameArt : « Grunt 2 »",
+  "auteur": "n3b",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/grunt-2/cut_grunt2.wav",
+   "traitement": "découpe 0.000–0.300 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 4 ms / de sortie 15 ms, mono 48 kHz 16 bits, gain -1.5 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -1.6 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.0,
+    0.3
+   ],
+   "f0_mediane_hz": null,
+   "niveau_10ms_debut_dbfs": -32.6,
+   "niveau_10ms_fin_dbfs": -68.1,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/erzo_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "erzo",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Erzo (film 2) : « D'oh ! » grave et bref. À jouer au début d'une réplique. Franc et bourrin.",
+  "duree_s": 0.44,
+  "intensite": "moyenne",
+  "perso": "erzo",
+  "source": "https://opengameart.org/content/doh",
+  "pack": "OpenGameArt : « Doh! »",
+  "auteur": "n3b",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/doh/doh_wav_cut.wav",
+   "traitement": "découpe 0.029–0.469 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain -1.7 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -1.8 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.029,
+    0.469
+   ],
+   "f0_mediane_hz": 123.5,
+   "niveau_10ms_debut_dbfs": -69.7,
+   "niveau_10ms_fin_dbfs": -68.7,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/erzo_v2_3.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "erzo",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Erzo (film 2) : « Yeah ! » grave et crâneur (le « yeah » seul de « oh yeah »). À jouer au début d'une réplique. Recoupé dans le creux entre « oh » et « yeah » (0,655 s) : plus de bout de « oh ».",
+  "duree_s": 0.752,
+  "intensite": "forte",
+  "perso": "erzo",
+  "source": "https://opengameart.org/content/oh-yeah",
+  "pack": "OpenGameArt : « Oh Yeah »",
+  "auteur": "n3b",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/oh-yeah/oh_yeah_wav_cut.wav",
+   "traitement": "découpe 0.655–1.407 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 12 ms / de sortie 30 ms, mono 48 kHz 16 bits, gain -1.1 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -2.9 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.655,
+    1.407
+   ],
+   "f0_mediane_hz": 554.4,
+   "niveau_10ms_debut_dbfs": -41.9,
+   "niveau_10ms_fin_dbfs": -74.4,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/luna_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "luna",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Luna (film 2) : « Hm. » bref et posé. À jouer au début d'une réplique. Jeune femme posée et digne comme Blaze.",
+  "duree_s": 0.558,
+  "intensite": "faible",
+  "perso": "luna",
+  "source": "https://opengameart.org/content/hmmm-thinking-voice-pack-female-tomboyish-low-tone-voice-over-vocal-sound-for-character",
+  "pack": "OpenGameArt : « Hmmm *thinking * voice pack Female tomboyish low-tone voice over | Vocal sound for character »",
+  "auteur": "Jean Myna (@JeanMyna_VA)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/hmmm-thinking-voice-pack-female-tomboyish-low-tone-voice-over-vocal-sound-for-ch/x_6_thinking_vocal_sound/6 THINKING VOCAL SOUND/wav/6 THINKING.wav",
+   "traitement": "découpe 0.206–0.764 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 15 ms, mono 48 kHz 16 bits, gain +7.6 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.7 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.206,
+    0.764
+   ],
+   "f0_mediane_hz": 209.5,
+   "niveau_10ms_debut_dbfs": -51.1,
+   "niveau_10ms_fin_dbfs": -65.9,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/luna_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "luna",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Luna (film 2) : « Ah. » calme, digne. À jouer au début d'une réplique. Calme et sérieuse.",
+  "duree_s": 0.606,
+  "intensite": "faible",
+  "perso": "luna",
+  "source": "https://opengameart.org/content/aha-voice-pack-female-fighter-voice-over-vocal-sound-for-character",
+  "pack": "OpenGameArt : « Aha! voice pack Female Fighter Voice Over | Vocal sound for character »",
+  "auteur": "Jean Myna (@JeanMyna_VA)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/aha-voice-pack-female-fighter-voice-over-vocal-sound-for-character/x_6_aha_vocal_sound/6 AHA VOCAL SOUND/wav/2 AHA.wav",
+   "traitement": "découpe 0.017–0.623 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 15 ms, mono 48 kHz 16 bits, gain +6.2 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.1 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.017,
+    0.623
+   ],
+   "f0_mediane_hz": 183.4,
+   "niveau_10ms_debut_dbfs": -55.0,
+   "niveau_10ms_fin_dbfs": -72.2,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/luna_v2_3.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "luna",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Luna (film 2) : « Hmm. » réflexion sérieuse, bouche fermée. À jouer au début d'une réplique. Réflexion posée.",
+  "duree_s": 0.458,
+  "intensite": "faible",
+  "perso": "luna",
+  "source": "https://opengameart.org/content/hmmm-thinking-voice-pack-female-tomboyish-low-tone-voice-over-vocal-sound-for-character",
+  "pack": "OpenGameArt : « Hmmm *thinking * voice pack Female tomboyish low-tone voice over | Vocal sound for character »",
+  "auteur": "Jean Myna (@JeanMyna_VA)",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/hmmm-thinking-voice-pack-female-tomboyish-low-tone-voice-over-vocal-sound-for-ch/x_6_thinking_vocal_sound/6 THINKING VOCAL SOUND/wav/1 THINKING.wav",
+   "traitement": "découpe 0.062–0.520 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 60 ms, mono 48 kHz 16 bits, gain -0.8 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -8.2 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.062,
+    0.52
+   ],
+   "f0_mediane_hz": 284.5,
+   "niveau_10ms_debut_dbfs": -52.1,
+   "niveau_10ms_fin_dbfs": -41.0,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/ink_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "ink",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Ink (film 2) : « Hm ! » déterminé. À jouer au début d'une réplique. Recoupé à 0,165 s : la respiration d'avant (110 ms) est retirée.",
+  "duree_s": 0.299,
+  "intensite": "moyenne",
+  "perso": "ink",
+  "source": "https://lemmasoft.renai.us/forums/viewtopic.php?f=52&t=54042 (via https://opengameart.org/content/lemmasoft-assets-voice)",
+  "pack": "Lemmasoft : « Partial Voicing Sample pack (Male) » (compilé sur OpenGameArt par ShatteredReality, « lemmasoft-assets-voice », zip voice_cc_by)",
+  "auteur": "Belgerum",
+  "licence": "CC-BY (version non précisée) d'après sources_voice_oga.txt de la compilation, qui range Belgerum dans le zip « voice_cc_by » ; la page OpenGameArt de la compilation n'affiche qu'une licence, CC-BY-SA 3.0 (l'autre pack, de dorne, est en CC BY-SA 4.0) — à confirmer sur le fil Lemmasoft avant publication ; au pire, CC-BY-SA 3.0 : créditer de la même façon",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lemmasoft-assets-voice/x/voice_cc_by/voice CC BY/Belgerum - Partial Voicing Sample pack (Male)/Belgerum Partial VA Samples/Noises - Hmph.ogg",
+   "traitement": "découpe 0.166–0.465 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain +5.6 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.0 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.166,
+    0.465
+   ],
+   "f0_mediane_hz": 277.2,
+   "niveau_10ms_debut_dbfs": -51.5,
+   "niveau_10ms_fin_dbfs": -65.7,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/ink_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "ink",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Ink (film 2) : « Huh ? » étonné, sincère. À jouer au début d'une réplique. Le côté sincère et un peu naïf de Silver.",
+  "duree_s": 0.398,
+  "intensite": "faible",
+  "perso": "ink",
+  "source": "https://lemmasoft.renai.us/forums/viewtopic.php?f=52&t=54042 (via https://opengameart.org/content/lemmasoft-assets-voice)",
+  "pack": "Lemmasoft : « Partial Voicing Sample pack (Male) » (compilé sur OpenGameArt par ShatteredReality, « lemmasoft-assets-voice », zip voice_cc_by)",
+  "auteur": "Belgerum",
+  "licence": "CC-BY (version non précisée) d'après sources_voice_oga.txt de la compilation, qui range Belgerum dans le zip « voice_cc_by » ; la page OpenGameArt de la compilation n'affiche qu'une licence, CC-BY-SA 3.0 (l'autre pack, de dorne, est en CC BY-SA 4.0) — à confirmer sur le fil Lemmasoft avant publication ; au pire, CC-BY-SA 3.0 : créditer de la même façon",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lemmasoft-assets-voice/x/voice_cc_by/voice CC BY/Belgerum - Partial Voicing Sample pack (Male)/Belgerum Partial VA Samples/Questions - Huh.ogg",
+   "traitement": "découpe 0.012–0.410 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain +10.1 dB (crête RMS 50 ms -12.6 dBFS, crête vraie -1.0 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.012,
+    0.41
+   ],
+   "f0_mediane_hz": 141.0,
+   "niveau_10ms_debut_dbfs": -52.4,
+   "niveau_10ms_fin_dbfs": -67.4,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/ink_v2_3.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "ink",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Ink (film 2) : « Oh ? » surpris, naïf. À jouer au début d'une réplique. Remplace le cri de combat « Hiyah » (0,59 s, ≈ 770 Hz) joué aussi devant « Compris. ».",
+  "duree_s": 0.388,
+  "intensite": "moyenne",
+  "perso": "ink",
+  "source": "https://lemmasoft.renai.us/forums/viewtopic.php?f=52&t=54042 (via https://opengameart.org/content/lemmasoft-assets-voice)",
+  "pack": "Lemmasoft : « Partial Voicing Sample pack (Male) » (compilé sur OpenGameArt par ShatteredReality, « lemmasoft-assets-voice », zip voice_cc_by)",
+  "auteur": "Belgerum",
+  "licence": "CC-BY (version non précisée) d'après sources_voice_oga.txt de la compilation, qui range Belgerum dans le zip « voice_cc_by » ; la page OpenGameArt de la compilation n'affiche qu'une licence, CC-BY-SA 3.0 (l'autre pack, de dorne, est en CC BY-SA 4.0) — à confirmer sur le fil Lemmasoft avant publication ; au pire, CC-BY-SA 3.0 : créditer de la même façon",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lemmasoft-assets-voice/x/voice_cc_by/voice CC BY/Belgerum - Partial Voicing Sample pack (Male)/Belgerum Partial VA Samples/Surprise - Oh.ogg",
+   "traitement": "découpe 0.002–0.389 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 20 ms, mono 48 kHz 16 bits, gain +1.0 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -3.7 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.002,
+    0.389
+   ],
+   "f0_mediane_hz": null,
+   "niveau_10ms_debut_dbfs": -68.5,
+   "niveau_10ms_fin_dbfs": -75.0,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/darky_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "darky",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Darky (film 2) : « Ho ho ! » grave, théâtral. À jouer au début d'une réplique. Le « Ho ho » d'Eggman (homme mûr, théâtral).",
+  "duree_s": 0.561,
+  "intensite": "moyenne",
+  "perso": "darky",
+  "source": "https://bigsoundbank.com/santa-claus-oh-oh-oh-5-s2078.html",
+  "pack": "BigSoundBank : « Santa Claus, Oh Oh Oh #5 » (#2078)",
+  "auteur": "Joseph SARDIN (BigSoundBank)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/bsb_santa-claus-oh-oh-oh/2078.wav",
+   "traitement": "découpe 0.134–0.694 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 15 ms, mono 48 kHz 16 bits, gain -4.9 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -6.4 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.134,
+    0.694
+   ],
+   "f0_mediane_hz": 165.8,
+   "niveau_10ms_debut_dbfs": -57.8,
+   "niveau_10ms_fin_dbfs": -67.8,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/darky_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "darky",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Darky (film 2) : « Ho ! » grave, une syllabe, autoritaire. À jouer au début d'une réplique. Exclamation autoritaire.",
+  "duree_s": 0.28,
+  "intensite": "moyenne",
+  "perso": "darky",
+  "source": "https://bigsoundbank.com/santa-claus-oh-oh-oh-1-s2074.html",
+  "pack": "BigSoundBank : « Santa Claus, Oh Oh Oh #1 » (#2074)",
+  "auteur": "Joseph SARDIN (BigSoundBank)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/bsb_santa-claus-oh-oh-oh/2074.wav",
+   "traitement": "découpe 0.039–0.319 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 15 ms, mono 48 kHz 16 bits, gain -2.8 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.9 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.039,
+    0.319
+   ],
+   "f0_mediane_hz": 177.2,
+   "niveau_10ms_debut_dbfs": -50.2,
+   "niveau_10ms_fin_dbfs": -78.2,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/darky_v2_3.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "darky",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Darky (film 2) : « Oh ! » sec, une syllabe. À jouer au début d'une réplique. Remplace le rire d'ogre : deux exclamations pour un seul rire, pour ses répliques agacées.",
+  "duree_s": 0.33,
+  "intensite": "moyenne",
+  "perso": "darky",
+  "source": "https://bigsoundbank.com/santa-claus-oh-oh-oh-2-s2075.html",
+  "pack": "BigSoundBank : « Santa Claus, Oh Oh Oh #2 » (#2075)",
+  "auteur": "Joseph SARDIN (BigSoundBank)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/bsb_santa-claus-oh-oh-oh/2075.wav",
+   "traitement": "découpe 0.080–0.410 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 20 ms, mono 48 kHz 16 bits, gain -2.2 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.6 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.08,
+    0.41
+   ],
+   "f0_mediane_hz": 425.0,
+   "niveau_10ms_debut_dbfs": -51.5,
+   "niveau_10ms_fin_dbfs": -64.9,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/hanane_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "hanane",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Hanane (film 2) : « Wah ! » (début du « Waaah » surpris, avec fondu). À jouer au début d'une réplique. Jeune femme énergique et combative comme Surge ; comédienne utilisée nulle part ailleurs. Seule prise propre et voisée du fichier (le « H! » du début est écrêté à 0 dBFS et soufflé).",
+  "duree_s": 0.575,
+  "intensite": "forte",
+  "perso": "hanane",
+  "source": "https://bigsoundbank.com/surprise-exclamation-s3534.html",
+  "pack": "BigSoundBank : « Surprise Exclamation » (#3534)",
+  "auteur": "Axeline T. (voix) et Joseph SARDIN (enregistrement), BigSoundBank",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/bsb_3534_surprise-exclamation/3534.flac",
+   "traitement": "découpe 0.725–1.300 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 90 ms, mono 48 kHz 16 bits, gain +0.5 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -1.9 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.725,
+    1.3
+   ],
+   "f0_mediane_hz": 367.9,
+   "niveau_10ms_debut_dbfs": -56.0,
+   "niveau_10ms_fin_dbfs": -39.8,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/chronox_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "chronox",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Chronox (film 2) : « Mmm-ah. » murmure grave, bouche fermée qui s'ouvre. À jouer au début d'une réplique. Méchant sombre, froid et maîtrisé : voix d'homme naturellement très grave (F0 ≈ 75 Hz), aucune transposition.",
+  "duree_s": 0.402,
+  "intensite": "faible",
+  "perso": "chronox",
+  "source": "https://opengameart.org/content/lichs-horror-voicepack",
+  "pack": "OpenGameArt : « LICH's Horror Voicepack » (The Cultist, version « vanilla » non traitée)",
+  "auteur": "LICH_REAPER",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav",
+   "traitement": "découpe 7.595–7.997 s du fichier d'origine, passe-haut 40 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain +20.9 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -3.1 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    7.595,
+    7.997
+   ],
+   "f0_mediane_hz": 73.0,
+   "niveau_10ms_debut_dbfs": -49.2,
+   "niveau_10ms_fin_dbfs": -76.1,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/chronox_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "chronox",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Chronox (film 2) : « Hmm… » sinistre qui retombe. À jouer au début d'une réplique. Le « Hmm… » sinistre de « Intéressant. », « Je vois. ».",
+  "duree_s": 0.435,
+  "intensite": "faible",
+  "perso": "chronox",
+  "source": "https://opengameart.org/content/lichs-horror-voicepack",
+  "pack": "OpenGameArt : « LICH's Horror Voicepack » (The Cultist, version « vanilla » non traitée)",
+  "auteur": "LICH_REAPER",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav",
+   "traitement": "découpe 39.205–39.640 s du fichier d'origine, passe-haut 40 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 6 ms / de sortie 30 ms, mono 48 kHz 16 bits, gain +11.0 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -6.8 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    39.205,
+    39.64
+   ],
+   "f0_mediane_hz": 75.6,
+   "niveau_10ms_debut_dbfs": -34.8,
+   "niveau_10ms_fin_dbfs": -78.6,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/chronox_v2_3.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "chronox",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Chronox (film 2) : « Hm-hm… » ricanement de gorge grave et retenu (claquement de lèvres du début retiré). À jouer au début d'une réplique. Le petit ricanement méprisant (« Vous m'amusez. »).",
+  "duree_s": 0.514,
+  "intensite": "faible",
+  "perso": "chronox",
+  "source": "https://opengameart.org/content/lichs-horror-voicepack",
+  "pack": "OpenGameArt : « LICH's Horror Voicepack » (The Cultist, version « vanilla » non traitée)",
+  "auteur": "LICH_REAPER",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav",
+   "traitement": "découpe 11.292–11.806 s du fichier d'origine, passe-haut 40 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 5 ms / de sortie 30 ms, mono 48 kHz 16 bits, gain +21.6 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -3.0 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    11.292,
+    11.806
+   ],
+   "f0_mediane_hz": 77.1,
+   "niveau_10ms_debut_dbfs": -30.0,
+   "niveau_10ms_fin_dbfs": -77.6,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/chronox_v2_4.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "chronox",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Chronox (film 2) : « Mmmh… » grondement grave, voix craquée. À jouer au début d'une réplique. Menace froide, sans cri.",
+  "duree_s": 0.601,
+  "intensite": "faible",
+  "perso": "chronox",
+  "source": "https://opengameart.org/content/lichs-horror-voicepack",
+  "pack": "OpenGameArt : « LICH's Horror Voicepack » (The Cultist, version « vanilla » non traitée)",
+  "auteur": "LICH_REAPER",
+  "licence": "CC-BY 3.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/lichs-horror-voicepack/cultist_-_idle_vanilla.wav",
+   "traitement": "découpe 17.334–17.935 s du fichier d'origine, passe-haut 40 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 30 ms, mono 48 kHz 16 bits, gain +20.6 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -3.9 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    17.334,
+    17.935
+   ],
+   "f0_mediane_hz": 76.5,
+   "niveau_10ms_debut_dbfs": -50.3,
+   "niveau_10ms_fin_dbfs": -81.5,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/maitre_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "maitre",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Le Maître (film 2) : « Ja. » (« oui », en allemand) calme, une syllabe. À jouer au début d'une réplique. Homme mûr, posé, autorité naturelle ; acquiescement calme (« Bien entendu. », « Oui. »). Comédien professionnel, utilisé nulle part ailleurs.",
+  "duree_s": 0.384,
+  "intensite": "faible",
+  "perso": "maitre",
+  "source": "https://opengameart.org/content/german-voices-0",
+  "pack": "OpenGameArt : « German Voices » (voix commandées pour le jeu Wyrmsun)",
+  "auteur": "Manuel Senfft (comédien), publié par Andrettin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/german-voices-0/wyrmsun_german-voice_004.wav",
+   "traitement": "découpe 0.046–0.430 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 30 ms, mono 48 kHz 16 bits, gain +8.9 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -3.7 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.046,
+    0.43
+   ],
+   "f0_mediane_hz": 135.4,
+   "niveau_10ms_debut_dbfs": -75.5,
+   "niveau_10ms_fin_dbfs": -69.8,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/maitre_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "maitre",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Le Maître (film 2) : Syllabe brève qui monte (question : « Ja ? »). À jouer au début d'une réplique. Pour ses questions (« Pourquoi ? », « Est-il encore un fondateur ? »).",
+  "duree_s": 0.416,
+  "intensite": "faible",
+  "perso": "maitre",
+  "source": "https://opengameart.org/content/proto-germanic-voices",
+  "pack": "OpenGameArt : « Proto-Germanic Voices » (voix commandées pour le jeu Wyrmsun)",
+  "auteur": "Manuel Senfft (comédien), publié par Andrettin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/proto-germanic-voices/selected_01.wav",
+   "traitement": "découpe 0.025–0.441 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 30 ms, mono 48 kHz 16 bits, gain -1.0 dB (crête RMS 50 ms -13.3 dBFS, crête vraie -1.0 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.025,
+    0.441
+   ],
+   "f0_mediane_hz": 132.3,
+   "niveau_10ms_debut_dbfs": -52.0,
+   "niveau_10ms_fin_dbfs": -70.5,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/maitre_v2_3.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "maitre",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Le Maître (film 2) : Deux syllabes posées et douces (mot allemand non identifié, du genre « Jawohl »). À jouer au début d'une réplique. Ton posé et bienveillant.",
+  "duree_s": 0.465,
+  "intensite": "faible",
+  "perso": "maitre",
+  "source": "https://opengameart.org/content/german-voices-0",
+  "pack": "OpenGameArt : « German Voices » (voix commandées pour le jeu Wyrmsun)",
+  "auteur": "Manuel Senfft (comédien), publié par Andrettin",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/german-voices-0/wyrmsun_german-voice_010.wav",
+   "traitement": "découpe 0.065–0.530 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 30 ms, mono 48 kHz 16 bits, gain +8.4 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.7 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.065,
+    0.53
+   ],
+   "f0_mediane_hz": 146.0,
+   "niveau_10ms_debut_dbfs": -48.2,
+   "niveau_10ms_fin_dbfs": -72.3,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/admin_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "admin",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Administrateur (film 2) : « Heh heh. » deux petits rires retenus. À jouer au début d'une réplique. Le rire de Sans : nonchalant et blagueur. Rires libérés par Chronox (qui change de comédien).",
+  "duree_s": 0.584,
+  "intensite": "faible",
+  "perso": "admin",
+  "source": "https://opengameart.org/content/do-you-remember-laughter",
+  "pack": "OpenGameArt : « Do you remember laughter? »",
+  "auteur": "Supergeek",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/do-you-remember-laughter/ogalaughter_2.ogg",
+   "traitement": "découpe 15.396–15.980 s du fichier d'origine, passe-haut 55 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain +9.1 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -3.2 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    15.396,
+    15.98
+   ],
+   "f0_mediane_hz": 207.7,
+   "niveau_10ms_debut_dbfs": -54.6,
+   "niveau_10ms_fin_dbfs": -53.4,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/admin_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "admin",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Administrateur (film 2) : « Haah… » un rire tenu qui retombe. À jouer au début d'une réplique. Décontracté, pour « Encore un raid, probablement. ».",
+  "duree_s": 0.671,
+  "intensite": "faible",
+  "perso": "admin",
+  "source": "https://opengameart.org/content/do-you-remember-laughter",
+  "pack": "OpenGameArt : « Do you remember laughter? »",
+  "auteur": "Supergeek",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/do-you-remember-laughter/ogalaughter_2.ogg",
+   "traitement": "découpe 16.409–17.080 s du fichier d'origine, passe-haut 55 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 20 ms, mono 48 kHz 16 bits, gain +13.9 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.1 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    16.409,
+    17.08
+   ],
+   "f0_mediane_hz": 151.1,
+   "niveau_10ms_debut_dbfs": -50.3,
+   "niveau_10ms_fin_dbfs": -62.1,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/itsu_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "itsu",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Itsu (film 2) : Courte phrase de voix robotique féminine (japonais, 3 syllabes, mots non identifiés). À jouer au début d'une réplique. Assistante IA serviable et neutre ; distincte des clips masculins et menaçants de Metallix. Provenance de la voix (enregistrée puis robotisée, ou synthèse + effet) non précisée par l'auteur.",
+  "duree_s": 0.84,
+  "intensite": "faible",
+  "perso": "itsu",
+  "source": "https://opengameart.org/content/japanese-female-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Japanese Female Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/japanese-female-alienrobot-vocal-sfx/japanesefemalealienrobotvocalsfxpack.wav",
+   "traitement": "découpe 11.980–12.820 s du fichier d'origine, passe-haut 70 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain +8.9 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.5 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    11.98,
+    12.82
+   ],
+   "f0_mediane_hz": 257.1,
+   "niveau_10ms_debut_dbfs": -49.6,
+   "niveau_10ms_fin_dbfs": -60.6,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/itsu_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "itsu",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Itsu (film 2) : Petit « bip » vocal suivi d'une syllabe (même voix robotique). À jouer au début d'une réplique. Pour ses questions courtes.",
+  "duree_s": 0.633,
+  "intensite": "faible",
+  "perso": "itsu",
+  "source": "https://opengameart.org/content/japanese-female-alienrobot-vocal-sfx",
+  "pack": "OpenGameArt : « Japanese Female Alien/Robot Vocal SFX »",
+  "auteur": "RUOK",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/japanese-female-alienrobot-vocal-sfx/japanesefemalealienrobotvocalsfxpack.wav",
+   "traitement": "découpe 26.167–26.800 s du fichier d'origine, passe-haut 70 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain +7.4 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -7.2 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    26.167,
+    26.8
+   ],
+   "f0_mediane_hz": 238.5,
+   "niveau_10ms_debut_dbfs": -57.9,
+   "niveau_10ms_fin_dbfs": -47.7,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/fondateur1_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "fondateur1",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Fondateur 1 (film 2) : « Hey ! » franc. À jouer au début d'une réplique. Jeune homme adulte, assuré, énergique.",
+  "duree_s": 0.448,
+  "intensite": "moyenne",
+  "perso": "fondateur1",
+  "source": "https://opengameart.org/content/male-hey",
+  "pack": "OpenGameArt : « Male hey »",
+  "auteur": "TaniCorn",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/male-hey/hey.mp3",
+   "traitement": "découpe 0.089–0.537 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain +1.7 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.3 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.089,
+    0.537
+   ],
+   "f0_mediane_hz": 141.0,
+   "niveau_10ms_debut_dbfs": -54.8,
+   "niveau_10ms_fin_dbfs": -65.1,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/fondateur1_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "fondateur1",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Fondateur 1 (film 2) : « Gotcha ! » vif. À jouer au début d'une réplique. Même comédien ; fondu de sortie allongé à 35 ms (le fichier source s'arrête pendant le son).",
+  "duree_s": 0.447,
+  "intensite": "moyenne",
+  "perso": "fondateur1",
+  "source": "https://opengameart.org/content/male-gotcha",
+  "pack": "OpenGameArt : « Male gotcha »",
+  "auteur": "TaniCorn",
+  "licence": "CC-BY 4.0",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/male-gotcha/gotcha_0.mp3",
+   "traitement": "découpe 0.053–0.500 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 35 ms, mono 48 kHz 16 bits, gain +6.3 dB (crête RMS 50 ms -12.6 dBFS, crête vraie -1.0 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.053,
+    0.5
+   ],
+   "f0_mediane_hz": null,
+   "niveau_10ms_debut_dbfs": -53.5,
+   "niveau_10ms_fin_dbfs": -61.5,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/fondateur2_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "fondateur2",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Fondateur 2 (film 2) : Cri bref et bourru d'un garde qui repère quelqu'un (du genre « Hé ! »). À jouer au début d'une réplique. Costaud et bourru, pour ses répliques comiques.",
+  "duree_s": 0.318,
+  "intensite": "forte",
+  "perso": "fondateur2",
+  "source": "https://opengameart.org/content/steampunk-fantasy-voices",
+  "pack": "OpenGameArt : « Steampunk Fantasy Voices »",
+  "auteur": "xathien",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/steampunk-fantasy-voices/Guard_See_001_0.wav",
+   "traitement": "découpe 0.118–0.436 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain +5.4 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -3.7 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.118,
+    0.436
+   ],
+   "f0_mediane_hz": null,
+   "niveau_10ms_debut_dbfs": -48.7,
+   "niveau_10ms_fin_dbfs": -75.7,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/fondateur2_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "fondateur2",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Fondateur 2 (film 2) : Exclamation bourrue en deux temps (même garde). À jouer au début d'une réplique. Pour « Frérot… » et « ÇA MARCHE PAS ! ».",
+  "duree_s": 0.729,
+  "intensite": "forte",
+  "perso": "fondateur2",
+  "source": "https://opengameart.org/content/steampunk-fantasy-voices",
+  "pack": "OpenGameArt : « Steampunk Fantasy Voices »",
+  "auteur": "xathien",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/steampunk-fantasy-voices/Guard_Kill_001_0.wav",
+   "traitement": "découpe 0.004–0.733 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain +0.6 dB (crête RMS 50 ms -13.0 dBFS, crête vraie -1.0 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.004,
+    0.733
+   ],
+   "f0_mediane_hz": null,
+   "niveau_10ms_debut_dbfs": -54.3,
+   "niveau_10ms_fin_dbfs": -68.0,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/fondateur_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "fondateur",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Fondateur (film 2) : Exclamation de victoire, ton fier et satisfait (mots non identifiés). À jouer au début d'une réplique. Ton suffisant pour « Ah, c'est petit. ».",
+  "duree_s": 0.753,
+  "intensite": "moyenne",
+  "perso": "fondateur",
+  "source": "https://opengameart.org/content/voice-acting-sketch-open-dungeons",
+  "pack": "OpenGameArt : « Voice acting sketch [Open Dungeons] » (voix « Hero »)",
+  "auteur": "Eugene Loza (eugeneloza)",
+  "licence": "CC0 1.0 (domaine public ; pack en double licence CC0 / CC-BY-SA 3.0, utilisé sous CC0)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/voice-acting-sketch-open-dungeons/x_OD_VOICE_HERO_WAV/HERO/OD_voice_hero_victory5.wav",
+   "traitement": "découpe 0.050–0.803 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain -7.0 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -7.1 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.05,
+    0.803
+   ],
+   "f0_mediane_hz": 201.8,
+   "niveau_10ms_debut_dbfs": -57.8,
+   "niveau_10ms_fin_dbfs": -64.4,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/organisateur_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "organisateur",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Organisateur (film 2) : « Ready ? » (annonceur, neutre). À jouer au début d'une réplique. Officiel du tournoi derrière son comptoir.",
+  "duree_s": 0.677,
+  "intensite": "moyenne",
+  "perso": "organisateur",
+  "source": "https://opengameart.org/content/voiceover-pack-40-lines",
+  "pack": "OpenGameArt : « Voiceover Pack (40+ lines) » (voix masculine)",
+  "auteur": "Kenney.nl, voix Jeffrey M. Smith",
+  "licence": "CC0 1.0 (domaine public ; crédit « Kenney.nl » apprécié)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/voiceover-pack-40-lines/x/Voiceover Pack/Male/ready.ogg",
+   "traitement": "découpe 0.010–0.688 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain -2.7 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.6 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.01,
+    0.688
+   ],
+   "f0_mediane_hz": 169.6,
+   "niveau_10ms_debut_dbfs": -52.6,
+   "niveau_10ms_fin_dbfs": -69.2,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/organisateur_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "organisateur",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Organisateur (film 2) : « Correct. » (même annonceur). À jouer au début d'une réplique. Il valide le formulaire, ton plat et administratif.",
+  "duree_s": 0.644,
+  "intensite": "faible",
+  "perso": "organisateur",
+  "source": "https://opengameart.org/content/voiceover-pack-40-lines",
+  "pack": "OpenGameArt : « Voiceover Pack (40+ lines) » (voix masculine)",
+  "auteur": "Kenney.nl, voix Jeffrey M. Smith",
+  "licence": "CC0 1.0 (domaine public ; crédit « Kenney.nl » apprécié)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/voiceover-pack-40-lines/x/Voiceover Pack/Male/correct.ogg",
+   "traitement": "découpe 0.013–0.657 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain -3.1 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -4.4 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.013,
+    0.657
+   ],
+   "f0_mediane_hz": 288.6,
+   "niveau_10ms_debut_dbfs": -60.6,
+   "niveau_10ms_fin_dbfs": -75.0,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/moderateur_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "moderateur",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Modérateur (film 2) : « Au yeah ! » enjoué. À jouer au début d'une réplique. Accueil enthousiaste ; arrêté à 0,955 s, avant les craquements de fin.",
+  "duree_s": 0.934,
+  "intensite": "moyenne",
+  "perso": "moderateur",
+  "source": "https://opengameart.org/content/au-yeah",
+  "pack": "OpenGameArt : « Au yeah! »",
+  "auteur": "IgnasD",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/au-yeah/x_auye/auye/Auye1.ogg",
+   "traitement": "découpe 0.021–0.955 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 45 ms, mono 48 kHz 16 bits, gain +7.4 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -1.2 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.021,
+    0.955
+   ],
+   "f0_mediane_hz": 120.3,
+   "niveau_10ms_debut_dbfs": -58.9,
+   "niveau_10ms_fin_dbfs": -40.4,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/membre_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "membre",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Membre inconnu (film 2) : « Hey ! » indigné. À jouer au début d'une réplique. Interpellation forte ; coupé à 0,56 s avec fondu de 30 ms (queue de pièce retirée).",
+  "duree_s": 0.55,
+  "intensite": "forte",
+  "perso": "membre",
+  "source": "https://opengameart.org/content/aggressive-npc-sounds-hey-i-will-kill-you",
+  "pack": "OpenGameArt : « Aggressive NPC sounds \"Hey\", \"I will kill you\" »",
+  "auteur": "mujtaba-io",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/aggressive-npc-sounds-hey-i-will-kill-you/hey_aggressive_mujtaba.wav",
+   "traitement": "découpe 0.010–0.560 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 30 ms, mono 48 kHz 16 bits, gain +2.8 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -2.5 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.01,
+    0.56
+   ],
+   "f0_mediane_hz": 115.2,
+   "niveau_10ms_debut_dbfs": -47.5,
+   "niveau_10ms_fin_dbfs": -48.3,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/chann_v2_1.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "chann",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Chann (film 2) : « Oh… » (premier mot de « Oh, alright »). À jouer au début d'une réplique. Jeune fille douce et polie.",
+  "duree_s": 0.438,
+  "intensite": "faible",
+  "perso": "chann",
+  "source": "https://opengameart.org/content/oh-alright",
+  "pack": "OpenGameArt : « oh alright! »",
+  "auteur": "AuraVoice (Nocturnal_Vanguard)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/oh-alright/oh_alright.ogg",
+   "traitement": "découpe 0.117–0.555 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 25 ms, mono 48 kHz 16 bits, gain +0.9 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.2 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.117,
+    0.555
+   ],
+   "f0_mediane_hz": 282.0,
+   "niveau_10ms_debut_dbfs": -56.1,
+   "niveau_10ms_fin_dbfs": -45.7,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
+ },
+ {
+  "fichier": "voix/film2/chann_v2_2.wav",
+  "categorie": "voix/film2",
+  "tags": [
+   "petite_voix",
+   "chann",
+   "film2",
+   "v2"
+  ],
+  "description": "Petite voix de Chann (film 2) : « Hihi » petit rire gêné (début de « Silly me »). À jouer au début d'une réplique. Gentille et un peu timide.",
+  "duree_s": 0.432,
+  "intensite": "faible",
+  "perso": "chann",
+  "source": "https://opengameart.org/content/silly-me",
+  "pack": "OpenGameArt : « Silly me »",
+  "auteur": "AuraVoice (Nocturnal_Vanguard)",
+  "licence": "CC0 1.0 (domaine public)",
+  "enregistrement_reel": true,
+  "canaux": 1,
+  "_controle": {
+   "fichier_origine": "assets/sfx/_raw/voix_film2/silly-me/silly_me.ogg",
+   "traitement": "découpe 0.574–1.005 s du fichier d'origine, passe-haut 50 Hz (Butterworth ordre 2, sans déphasage), fondu d'entrée 3 ms / de sortie 10 ms, mono 48 kHz 16 bits, gain +3.1 dB (crête RMS 50 ms -12.5 dBFS, crête vraie -5.1 dBFS) ; aucune transposition, aucun changement de vitesse, aucun effet",
+   "coupe_source_s": [
+    0.574,
+    1.005
+   ],
+   "f0_mediane_hz": 235.8,
+   "niveau_10ms_debut_dbfs": -54.3,
+   "niveau_10ms_fin_dbfs": -67.9,
+   "transposition": "aucune",
+   "vitesse": "1.00 (inchangée)"
+  }
  }
 ]

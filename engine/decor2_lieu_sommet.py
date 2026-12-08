@@ -289,6 +289,51 @@ def _touffe(sc, x, d, w=40.0, h=8.0, seed=1, vent=1.6):
     sc.carte(im, x - w / 2, 0, d, w=w, h=h, vent=vent, herbe=True)
 
 
+def _plumet(sc, v, w=20.0, h=13.0, k=9.0):
+    """touffe d'HERBE D'ALTITUDE (variante v) : brins qui partent d'un pied serré et s'ouvrent en éventail, courbés par le
+    vent dominant, verts et secs dorés mêlés, quelques épis et une ou deux petites fleurs blanches -> RGBA prémultiplié
+    (base en bas). Posée en carte souple (vent=…, herbe=True) : elle ondule, se couche aux chocs, s'écarte sous les pieds."""
+    def f():
+        r = rng(400 + v); Wp, Hp = int(w * k), int(h * k)
+        im = np.zeros((Hp, Wp, 3), np.uint8); al = np.zeros((Hp, Wp), np.uint8)
+        verts = [col(c) for c in ('#2e3a1a', '#5c6a2c', '#93944a')]; secs = [col(c) for c in ('#5a4c28', '#9a8444', '#d6c27c')]
+        n = int(46 + 20 * r.random())
+        for q in range(n):
+            sec = r.random() < 0.38; c0, c1, c2 = secs if sec else verts
+            bx = Wp / 2 + r.normal(0, Wp * 0.07); hh = Hp * (0.40 + 0.58 * r.random() ** 0.8)
+            ouv = (bx - Wp / 2) / (Wp * 0.07 + 1e-3)                      # éventail : les brins du bord penchent plus
+            lean = (ouv * 0.18 + r.normal(0.10, 0.16)) * hh                # (vent dominant vers la droite)
+            pts = [(bx, Hp + 1), (bx + lean * 0.15, Hp - hh * 0.45), (bx + lean * 0.55, Hp - hh * 0.82), (bx + lean, Hp - hh)]
+            t = r.random(); cb = c0 * (1 - t) + c1 * t; ct = c1 * (1 - t) + c2 * t
+            P = np.array([[px * 16, py * 16] for px, py in pts], np.int32)
+            ep = 2 if hh > Hp * 0.6 else 1
+            cv2.polylines(im, [P[:3]], False, tuple(float(x) for x in cb), ep + 1, cv2.LINE_AA, 4); cv2.polylines(al, [P[:3]], False, 255, ep + 1, cv2.LINE_AA, 4)
+            cv2.polylines(im, [P[2:]], False, tuple(float(x) for x in ct), ep, cv2.LINE_AA, 4); cv2.polylines(al, [P[2:]], False, 255, ep, cv2.LINE_AA, 4)
+            if sec and r.random() < 0.45:                                  # épi au bout d'un brin sec
+                ex, ey = pts[-1]; a_ = math.atan2(-hh, lean)
+                cv2.ellipse(im, (int(ex * 16), int(ey * 16)), (int(2.0 * 16), int(5.5 * 16)), math.degrees(a_) + 90, 0, 360,
+                            tuple(float(x) for x in col('#e2d08e')), -1, cv2.LINE_AA, 4)
+                cv2.ellipse(al, (int(ex * 16), int(ey * 16)), (int(2.0 * 16), int(5.5 * 16)), math.degrees(a_) + 90, 0, 360, 255, -1, cv2.LINE_AA, 4)
+        for q in range(int(r.random() * 2.4)):                            # petites fleurs blanches (edelweiss)
+            fx, fy = Wp / 2 + r.normal(0, Wp * 0.16), Hp * (0.45 + 0.3 * r.random())
+            for a_ in range(6):
+                px, py = fx + 3.0 * math.cos(a_ * 1.047), fy + 3.0 * math.sin(a_ * 1.047)
+                cv2.circle(im, (int(px * 16), int(py * 16)), 38, (230, 236, 236), -1, cv2.LINE_AA, 4); cv2.circle(al, (int(px * 16), int(py * 16)), 38, 255, -1, cv2.LINE_AA, 4)
+            cv2.circle(im, (int(fx * 16), int(fy * 16)), 30, tuple(float(x) for x in col('#d8b040')), -1, cv2.LINE_AA, 4)
+        a = al.astype(F32) / 255.0
+        rgb = im.astype(F32) * (0.62 + 0.38 * (1 - np.linspace(1, 0, Hp, dtype=F32) ** 1.6))[:, None, None]     # pied à l'ombre
+        out = np.empty((Hp, Wp, 4), F32); out[..., :3] = rgb * a[..., None]; out[..., 3] = a
+        return out
+    return _peint(sc, ('plumet', v, w, h), f, veg=True)
+
+
+def _plumets(sc, pts, w=20.0, h=13.0, vent=1.9):
+    """pose des touffes d'herbe d'altitude [(x, d, échelle)] (variantes tournantes)"""
+    for i, (x, d, e) in enumerate(pts):
+        im = _plumet(sc, i % 6, w, h)
+        sc.carte(im, x - w * e / 2, 0, d, w=w * e, h=h * e, vent=vent * e, herbe=True)
+
+
 def _sillon(T, pts, w=2.2, a=0.6, frais=False):
     """sillon tracé dans la terre (vu d'en haut, dans la trace du sol) : creux sombre + lèvre claire du côté de la lumière"""
     T.ligne(pts, '#2a1e14', w, a)
@@ -320,6 +365,7 @@ def sommet(lum, etat):
     jour, couchant = lum == 'jour', lum == 'crepuscule'
     # ---- ciel : peu de nuages au-dessus du sommet, l'espace en haut, vent
     lm['nu'] = dict(lm['nu'], couvert=lm['nu']['couvert'] * 0.62)
+    if lum == 'dore': lm['sol'] = dict(lm['sol'], halo=0.85)                       # (copie : decor2.LUM reste intact)
     fond, fo, et = _ESP.get(lum, ('#140c30', 0.9, 0.7))
     sc.ciel(etoiles=0, vitesse=1.8, extra=_ciel_espace(fond, fo, et))
     _nuages_bas(sc, fo)
@@ -368,6 +414,19 @@ def sommet(lum, etat):
     Rm.colle(hb, 0, 0, P_, 9)
     sc.carte(Rm, 0, -2, BORD, per=P_)
     _herbe(sc, BORD - 4, 7.0, 520.0, 9, _HERBE, vent=1.6, dens=0.7)
+    # ---- herbes d'altitude en touffes (elles ondulent au vent) : le long du bord, éparses sur le plateau derrière la zone de
+    #      jeu (jamais sur les cercles ni devant la pierre), au pied des escarpements
+    r = rng(44); pl = []
+    x = -1560.0
+    while x < 1560.0:
+        pl.append((x + 30 * r.random(), BORD - 12 - 40 * r.random(), 0.8 + 0.5 * r.random())); x += 70 + 70 * r.random()
+    for q in range(70):
+        x, d = -1500 + 3000 * r.random(), 40 + 200 * r.random() ** 0.8
+        if math.hypot((x - CERCLES[0]) / 175.0, (d - CERCLES[1]) / 150.0) < 1.0: continue           # cercles d'entraînement
+        if abs(x - CAIRN[0]) < 40 and d > 240: continue
+        if abs(x) < 380 and d < 90 and r.random() < 0.6: continue                                     # plateau dégagé au centre
+        pl.append((x, d, 0.7 + 0.5 * r.random()))
+    _plumets(sc, pl)
     # ---- escarpements rocheux des côtés, pins tordus par le vent
     for (x, d, w, h, sd) in _ESCARPS:
         B = _bloc(sc, w, h, sd, teinte='#857f76', ex=0.85, mousse=0.35, neige=(0.6 if h > 150 else 0.0), k=(1.2 if w > 200 else 1.6), lichen=0.6)
@@ -393,11 +452,13 @@ def sommet(lum, etat):
     sc.carte(_pierre_plate(sc), xp - wp / 2 - 4, -1, dp)
     B = _bloc(sc, 30, 12, 401, ex=0.45, mousse=0.3, k=2.0); sc.carte(B, xp - 72 - 18, -1, 46)
     _touffe(sc, xp + wp / 2 + 6, dp - 2, 24, 6.0, 4, 1.8); _touffe(sc, xp - wp / 2 - 4, dp - 1, 20, 5.5, 2, 1.8)
+    _plumets(sc, [(xp + wp / 2 + 2, dp - 1.5, 0.66), (xp - wp / 2 - 10, 30.0, 0.8)])
     # ---- rochers à traverser (s15) et parcours d'obstacles
     for i, R in enumerate(ROCHERS):
         B = _bloc(sc, R['w'], R['h'], R['seed'], teinte='#8c8478', ex=0.66, mousse=0.12, k=2.4, perce=(perce and i == 0), fendu=(brise and i == 1))
         sc.carte(B, R['x'] - R['w'] / 2 - 3, -1, R['d'])
         _touffe(sc, R['x'] - R['w'] * 0.45, R['d'] - 3, 16, 5.0, 10 + i, 1.8)
+        _plumets(sc, [(R['x'] + R['w'] * 0.40, R['d'] - 2, 0.62)])
     if perce:                                                                          # éclats au pied du rocher troué (projetés vers la droite)
         E = Toile(ROCHERS[0]['x'] - 30, ROCHERS[0]['x'] + 70, -1, 10, 2.4); r2 = rng(61)
         for q in range(9):
@@ -584,12 +645,16 @@ def fx_trait(dst, cam, age, dur, seed, p):
         ya, yb = max(0, int(np.min(Y) - ep * 3) - 2), min(H, int(np.max(Y) + ep * 3) + 3)
         if xb - xa < 2 or yb - ya < 2: continue
         P = np.stack([X - xa, Y - ya], 1)
-        m = np.zeros((yb - ya, xb - xa), np.uint8); lip = np.zeros_like(m)
+        m = np.zeros((yb - ya, xb - xa), np.uint8); lip = np.zeros_like(m); lip2 = np.zeros_like(m)
         cv2.polylines(m, [np.round(P * 16).astype(np.int32)], False, 255, max(1, int(round(ep))), cv2.LINE_AA, 4)
-        cv2.polylines(lip, [np.round((P - [0, ep * 0.8]) * 16).astype(np.int32)], False, 255, max(1, int(round(ep * 0.5))), cv2.LINE_AA, 4)
-        mf = m.astype(F32)[..., None] / 255.0; lf = lip.astype(F32)[..., None] / 255.0 * (1 - mf)
+        cv2.polylines(lip, [np.round((P - [0, ep * 0.75]) * 16).astype(np.int32)], False, 255, max(1, int(round(ep * 0.5))), cv2.LINE_AA, 4)
+        cv2.polylines(lip2, [np.round((P + [0, ep * 0.8]) * 16).astype(np.int32)], False, 255, max(1, int(round(ep * 0.4))), cv2.LINE_AA, 4)
+        sb = max(0.6, ep * 0.32)                                                     # bords doux (terre creusée, pas un trait)
+        mf = cv2.GaussianBlur(m.astype(F32) / 255.0, (0, 0), sb)[..., None]
+        lf = cv2.GaussianBlur(lip.astype(F32) / 255.0, (0, 0), sb)[..., None] * (1 - mf)
+        lf2 = cv2.GaussianBlur(lip2.astype(F32) / 255.0, (0, 0), sb)[..., None] * (1 - mf)
         roi = dst[ya:yb, xa:xb].astype(F32)
-        roi = roi * (1 - 0.58 * mf) * (1 + 0.22 * lf)
+        roi = roi * (1 - 0.50 * mf) * (1 + 0.20 * lf + 0.10 * lf2)
         dst[ya:yb, xa:xb] = np.clip(roi + 0.5, 0, 255).astype(np.uint8)
 
 

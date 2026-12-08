@@ -56,11 +56,13 @@ SUB2 = {
 ui.SUB.update(SUB2)
 kit.PERSOS = tuple(kit.PERSOS) + tuple(k for k in SUB2 if k not in kit.PERSOS)
 _V = 'assets/sfx/voix/film2/'
-VOIX2 = {'chann': [_V + 'chann_1.wav', _V + 'chann_2.wav'], 'chronox': [_V + 'chronox_1.wav', _V + 'chronox_2.wav'],
-         'maitre': [_V + 'maitre_1.wav', _V + 'maitre_2.wav'], 'admin': [_V + 'admin_1.wav'],
-         'itsu': [_V + 'itsu_1.wav', _V + 'itsu_2.wav'], 'fondateur1': [_V + 'fondateur1_1.wav'],
-         'fondateur2': [_V + 'fondateur2_1.wav'], 'fondateur': [_V + 'fondateur_1.wav'],
-         'organisateur': [_V + 'organisateur_1.wav'], 'moderateur': [_V + 'moderateur_1.wav'], 'membre': [_V + 'membre_1.wav']}
+# petites voix v2 : vrais enregistrements libres (assets/sfx/voix/film2/catalog.json, LISEZ-MOI.txt), y compris pour les
+# persos principaux (les originaux des vidéos contiennent de la musique de fond) ; ordre d'alternance, la plus neutre d'abord
+VOIX2 = {k: [f'{_V}{k}_v2_{n}.wav' for n in ns] for k, ns in {
+    'chann': (1, 2), 'chronox': (2, 1, 3, 4), 'maitre': (1, 3, 2), 'admin': (1, 2), 'itsu': (1, 2), 'fondateur1': (1, 2),
+    'fondateur2': (1, 2), 'fondateur': (1,), 'organisateur': (2, 1), 'moderateur': (1,), 'membre': (1,),
+    'evan': (2, 1, 3, 4), 'ashura': (1, 2, 3, 4), 'erzo': (1, 2, 3), 'luna': (1, 2, 3), 'ink': (1, 2, 3), 'darky': (2, 1, 3),
+    'hanane': (1,)}.items()}
 kit.VOIX.update(VOIX2)
 # couleur des effets par planche
 moves.SCHEME.update({'evan2': 'blue', 'darkevan': 'purple', 'darkashura': 'red', 'chann': 'gold', 'chronox': 'purple',
