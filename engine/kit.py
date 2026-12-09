@@ -407,16 +407,42 @@ def _musique_48k(rel):
 # ------------------------------------------------------------------------------------------- mixage (outils de l'essai)
 SR = 48000
 HIT_CATS = ('combat/coups', 'combat/parades', 'puissance/explosions')
-HIT_TARGET = {2: -14.5, 3: -12.5, 4: -10.5}    # sonie 100 ms (LUFS) visée dans le mix final selon la puissance
+HIT_TARGET = {2: -18.0, 3: -16.5, 4: -15.0}    # (retour utilisateur : les coups « pètent les oreilles » -> -3,5 à -4,5 dB)    # sonie 100 ms (LUFS) visée dans le mix final selon la puissance
 VOICE_DB = -18.5             # crête RMS 50 ms des petites voix ; répliques criées + CRI_DB
 CRI_DB = 2.0
 VOICE_OVER_MUSIC = 8.0       # voix >= musique + 8 dB (300-3400 Hz)
 VOICE_OVER_FX = 6.0          # voix >= bruitages + 6 dB (300-3400 Hz)
-MUSIC_DUCK_VOICE = -12.0     # side-chain : la musique baisse sous les petites voix SEULEMENT
-FX_DUCK_VOICE = -10.0        # bruitages hors coups baissés aussi sous les petites voix
+MUSIC_DUCK_VOICE = -7.0      # side-chain : la musique baisse sous les petites voix SEULEMENT
+FX_DUCK_VOICE = -12.0        # bruitages hors coups baissés aussi sous les petites voix
 HIT_COMP = dict(thr_db=-4.0, ratio=2.0, rel=0.008)   # pré-mixage des coups (seuil relatif au plafond) + écrêteur doux au plafond
-FX_COMP = dict(thr_db=-12.0, ratio=2.5, rel=0.08, clip_db=-5.0)
-A_MUS = 0.52
+FX_COMP = dict(thr_db=-17.0, ratio=4.0, rel=0.08, clip_db=-10.0)
+FX_GAIN = 10 ** (-4.0 / 20)  # bruitages hors coups baissés de 4 dB : on entend plus la musique que les bruitages
+A_MUS = 0.80
+# ambiances de fond (oiseaux, vent, foule, pièce, ronron de machines) : JAMAIS sous une musique (soit l'une, soit l'autre)
+AMB_LIT = ('ambiance/foule/', 'ambiance/interieur/', 'ambiance/matin/', 'ambiance/nuit/', 'ambiance/vent/', 'ambiance/soiree/',
+           'ambiance/ville/', 'ambiance/portes/porte_grincement', 'tech/machines/ventilateur_ordinateur', 'tech/machines/serveur_nas_en_marche',
+           'puissance/vent/vent_continu')
+# bruitages qui grincent / font « ressort » : remplacés par de vrais sons d'énergie ou de métal qui claque
+SUBST = (('tech/lasers/blaster_ressort_', 'puissance/feu/souffle_flamme_0', 5),
+         ('tech/lasers/grand_ressort_tension_', 'puissance/electricite/arc_electrique_0', 4),
+         ('tech/lasers/ressort_slinky_', 'puissance/electricite/arc_electrique_0', 4),
+         ('puissance/metal/metal_tordu_', 'puissance/metal/metal_fracas_0', 9),
+         ('puissance/metal/metal_crissement_', 'puissance/metal/metal_fracas_0', 9),
+         ('puissance/charge/montee_puissance_04', 'puissance/charge/montee_puissance_07', 0),
+         ('puissance/charge/montee_puissance_05', 'puissance/charge/montee_puissance_08', 0),
+         ('puissance/charge/montee_puissance_06', 'puissance/charge/montee_puissance_09', 0))
+
+
+def _substitue(e, rel):
+    for a, b, k in SUBST:
+        if rel.startswith(a):
+            if k:
+                i = int(''.join(c for c in rel[len(a):] if c.isdigit())[:2] or 1)
+                nom = b + str((i - 1) % k + 1)
+            else:
+                nom = b
+            e['name'] = nom          # en place : les crédits citent le son vraiment entendu
+    return e
 
 
 def _kweight(x):
@@ -567,11 +593,13 @@ def mix_audio(D, out_wav, lufs=-15.0, ceil_db=-2.0, verbose=True):
     cat = catalogue_sons()
     ev = list(D.audio)
     voices = [e for e in ev if _is_voice(e)]
-    hits_ev, fx_ev = [], []
+    hits_ev, fx_ev, amb_ev = [], [], []
     for e in ev:
         if _is_voice(e): continue
         p = audio.resolve(e['name'])
         rel = os.path.relpath(p, paths.SFX) if p else ''
+        e = _substitue(e, rel)
+        if rel.startswith(AMB_LIT): amb_ev.append(e); continue
         (hits_ev if (e.get('coup') or rel.startswith(HIT_CATS)) else fx_ev).append(e)
     groups = []                                            # coups regroupés : transitoire à moins de 3 images
     for e in sorted(hits_ev, key=lambda e: e['f']):
@@ -581,7 +609,8 @@ def mix_audio(D, out_wav, lufs=-15.0, ceil_db=-2.0, verbose=True):
         else: groups.append(dict(f=fx_, p=int(e.get('coup') or 3), evs=[e]))
     hp = butter(4, 40, 'high', fs=SR, output='sos')
     bp_v = butter(4, [300, 3400], 'band', fs=SR, output='sos')
-    bus_fx = _bus(fx_ev, n, hp)
+    bus_fx = _bus(fx_ev, n, hp) * FX_GAIN
+    bus_amb = _bus(amb_ev, n, hp) * FX_GAIN
     bus_h = [_bus(g['evs'], n, hp) for g in groups]
     vinfo = []
     for e in voices:
@@ -616,6 +645,12 @@ def mix_audio(D, out_wav, lufs=-15.0, ceil_db=-2.0, verbose=True):
         if fi_ > 0: g = g * np.clip(i_ / fi_, 0, 1)
         if fo_ > 0: g = g * np.clip((n - i_) / fo_, 0, 1)
         mus = mus * (A_MUS * g).astype(np.float32)[:, None]
+        # soit ambiance, soit musique : l'ambiance s'efface (fondu 0,5 s) partout où la musique s'entend
+        from scipy.ndimage import maximum_filter1d, uniform_filter1d
+        on = maximum_filter1d((g > 10 ** (-30 / 20)).astype(np.float32), int(1.0 * SR))
+        lis = uniform_filter1d(on, int(0.5 * SR))
+        bus_amb = bus_amb * (1.0 - np.clip(lis, 0, 1))[:, None]
+    bus_fx = bus_fx + bus_amb
     master = np.ones(n, np.float32)                       # fondus au noir de run() (image et son ensemble)
     fn_in, fn_out = D.kit.get('fondu', (0, 0))
     if fn_in: master *= np.clip(T / fn_in, 0, 1).astype(np.float32)
