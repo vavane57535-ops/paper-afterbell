@@ -78,9 +78,9 @@ def font(nom, taille):
 _TC = {}
 
 
-def texte(s, taille, coul=(255, 255, 255), contour=(0, 0, 0), ep=None, nom='Montserrat-ExtraBold.ttf', larg=None):
+def texte(s, taille, coul=(255, 255, 255), contour=(0, 0, 0), ep=None, nom='Montserrat-ExtraBold.ttf', larg=None, maxl=3):
     """-> image RGBA (numpy) du texte, contour extérieur, retour à la ligne si plus large que larg (jamais rogné)"""
-    k = (s, taille, coul, contour, ep, nom, larg)
+    k = (s, taille, coul, contour, ep, nom, larg, maxl)
     if k in _TC: return _TC[k]
     ep = max(2, int(taille * 0.11)) if ep is None else ep
     while True:
@@ -94,7 +94,7 @@ def texte(s, taille, coul=(255, 255, 255), contour=(0, 0, 0), ep=None, nom='Mont
                 else: lignes.append(cur); cur = m
             lignes.append(cur)
         wmax = max(f.getlength(l) for l in lignes) + 2 * ep
-        if larg and (wmax > larg or len(lignes) > 3) and taille > 14:
+        if larg and (wmax > larg or len(lignes) > maxl) and taille > 14:
             taille = int(taille * 0.92); ep = max(2, int(taille * 0.11)); continue
         break
     asc, desc = f.getmetrics(); lh = int((asc + desc) * 1.02)
@@ -236,8 +236,9 @@ def nombre_img(v):
 
 
 def etiquette(p):
-    l1 = texte(f"{p['perso']} [{p['forme']}]", 38, larg=620)
-    l2 = texte(f"( {p['moment']} )", 26, coul=(30, 30, 40), contour=(255, 255, 255), ep=3, nom='Montserrat-Bold.ttf', larg=640)
+    forme = p['forme'].strip().strip('[]').strip()
+    l1 = texte(f"{p['perso']} [{forme}]", 38, larg=620, maxl=2)
+    l2 = texte(f"( {p['moment']} )", 26, coul=(30, 30, 40), contour=(255, 255, 255), ep=3, nom='Montserrat-Bold.ttf', larg=640, maxl=2)
     return l1, l2
 
 
@@ -323,7 +324,7 @@ def rendu_classement(img, sg, t):
         spi = cv2.resize(sp, (max(1, int(sp.shape[1] * s)), max(1, int(sp.shape[0] * s))), interpolation=cv2.INTER_AREA)
         coller(img, spi, x_ + 70, y, k)
         lw = colw * (0.30 if ncol == 2 else 0.27)
-        coller(img, texte(f"{rang}. {p['perso']} [{p['forme']}]", fs, larg=int(lw)), x_ + 140 + lw / 2, y, k)
+        coller(img, texte(f"{rang}. {p['perso']} [{p['forme'].strip().strip('[]')}]", fs, larg=int(lw)), x_ + 140 + lw / 2, y, k)
         x0 = int(x_ + 150 + lw); wmax = int(colw - (x0 - x_) - (150 if ncol == 2 else 260))
         ww = int(wmax * (0.08 + 0.92 * math.log10(p['pl'] + 1) / lmax) * k)
         yb0, yb1 = int(y - rowh * 0.30), int(y + rowh * 0.30)
