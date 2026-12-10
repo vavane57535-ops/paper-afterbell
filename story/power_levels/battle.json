@@ -9,7 +9,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r14_12",
       "regarde": "G",
       "forme": "Fondateur (débuts)",
       "moment": "Film 1 — flash-back : Evan reçoit le rôle Fondateur",
@@ -30,7 +30,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r14_12",
       "regarde": "G",
       "forme": "Fondateur (débuts)",
       "moment": "Film 1 — flash-back : Evan reçoit le rôle Fondateur",
@@ -43,14 +43,14 @@
       "regarde": "D",
       "forme": "Fondateur (débuts) [psychokinésie]",
       "moment": "Film 1 — flash-back : Ink écrit « RÈGLE N° 1 » par psychokinésie",
-      "pl": 6500
+      "pl": 7500
      }
     },
     {
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r14_12",
       "regarde": "G",
       "forme": "Fondateur (débuts)",
       "moment": "Film 1 — flash-back : Evan reçoit le rôle Fondateur",
@@ -70,7 +70,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r14_12",
       "regarde": "G",
       "forme": "Fondateur (débuts)",
       "moment": "Film 1 — flash-back : Evan reçoit le rôle Fondateur",
@@ -91,7 +91,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r13_21",
       "regarde": "G",
       "forme": "Fondateur [Combo + coup de pied final]",
       "moment": "Film 1 — flash-back : Evan envoie Erzo dans le mur",
@@ -112,7 +112,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r13_21",
       "regarde": "G",
       "forme": "Fondateur [Combo + coup de pied final]",
       "moment": "Film 1 — flash-back : Evan envoie Erzo dans le mur",
@@ -123,16 +123,16 @@
       "cle": "ashura",
       "image": "r6_0",
       "regarde": "D",
-      "forme": "Base [arrive en se téléportant]",
+      "forme": "Arrivée (pas encore staff) [se téléporte]",
       "moment": "Film 1 — flash-back : le serveur se remplit",
-      "pl": 7000
+      "pl": 5000
      }
     },
     {
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r13_21",
       "regarde": "G",
       "forme": "Fondateur [Combo + coup de pied final]",
       "moment": "Film 1 — flash-back : Evan envoie Erzo dans le mur",
@@ -143,16 +143,16 @@
       "cle": "luna",
       "image": "r25_7",
       "regarde": "D",
-      "forme": "Base (arrivée)",
+      "forme": "Arrivée (pas encore staff)",
       "moment": "Film 1 — flash-back : le serveur se remplit",
-      "pl": 6000
+      "pl": 4500
      }
     },
     {
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r13_21",
       "regarde": "G",
       "forme": "Fondateur [Combo + coup de pied final]",
       "moment": "Film 1 — flash-back : Evan envoie Erzo dans le mur",
@@ -172,7 +172,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r13_21",
       "regarde": "G",
       "forme": "Fondateur [Combo + coup de pied final]",
       "moment": "Film 1 — flash-back : Evan envoie Erzo dans le mur",
@@ -192,7 +192,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r32_2",
       "regarde": "G",
       "forme": "Fondateur — aura qui grandit (300 membres)",
       "moment": "Film 1 — flash-back : le compteur monte 8 → 37 → 300",
@@ -244,7 +244,7 @@
       "cle": "hanane",
       "image": "r0_0",
       "regarde": "D",
-      "forme": "Ancienne propriétaire (cède la couronne)",
+      "forme": "Créatrice du serveur (cède le serveur à Evan)",
       "moment": "Film 1 — flash-back : « Il lui faut quelqu'un qui est là tous les soirs. »",
       "pl": 15000
      }
@@ -253,7 +253,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r13_18",
       "regarde": "G",
       "forme": "PROPRIÉTAIRE (1 024 membres)",
       "moment": "Film 1 — flash-back : « Personne y touchera. Jamais. »",
@@ -264,7 +264,7 @@
       "cle": "hanane",
       "image": "r0_0",
       "regarde": "D",
-      "forme": "Ancienne propriétaire (cède la couronne)",
+      "forme": "Créatrice du serveur (cède le serveur à Evan)",
       "moment": "Film 1 — flash-back : « Il lui faut quelqu'un qui est là tous les soirs. »",
       "pl": 15000
      },
@@ -280,7 +280,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r13_18",
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — le soir de l'anniversaire du serveur",
@@ -300,7 +300,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r13_18",
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — le soir de l'anniversaire du serveur",
@@ -321,7 +321,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r13_18",
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — le soir de l'anniversaire du serveur",
@@ -341,7 +341,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r13_18",
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — le soir de l'anniversaire du serveur",
@@ -362,7 +362,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r13_18",
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — le soir de l'anniversaire du serveur",
@@ -375,15 +375,15 @@
       "regarde": "G",
       "forme": "FORCE CACHÉE QUI AFFLEURE [le coup trop fort]",
       "moment": "Film 1 — le match : la garde d'Evan vole en éclats",
-      "pl": 26000
+      "pl": 16000
      },
-     "info": "3 images d'aura orange. « Depuis quand tu tapes comme ça ? » / « …J'sais pas. »"
+     "info": "Un éclair de force cachée (3 images d'aura orange), pas sa puissance normale. « Depuis quand tu tapes comme ça ? » / « …J'sais pas. »"
     },
     {
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "Propriétaire [Rafale + Homing attack]",
       "moment": "Film 1 — fin du match : « Ok. Fini de jouer. »",
@@ -396,7 +396,7 @@
       "regarde": "G",
       "forme": "FORCE CACHÉE QUI AFFLEURE [le coup trop fort]",
       "moment": "Film 1 — le match : la garde d'Evan vole en éclats",
-      "pl": 26000
+      "pl": 16000
      },
      "info": "Victoire d'Evan. « Demain, peut-être. »"
     },
@@ -404,7 +404,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "Propriétaire [Rafale + Homing attack]",
       "moment": "Film 1 — fin du match : « Ok. Fini de jouer. »",
@@ -424,7 +424,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "Propriétaire [Rafale + Homing attack]",
       "moment": "Film 1 — fin du match : « Ok. Fini de jouer. »",
@@ -444,7 +444,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "Propriétaire [Rafale + Homing attack]",
       "moment": "Film 1 — fin du match : « Ok. Fini de jouer. »",
@@ -465,7 +465,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "Propriétaire [Rafale + Homing attack]",
       "moment": "Film 1 — fin du match : « Ok. Fini de jouer. »",
@@ -485,7 +485,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "Propriétaire [Rafale + Homing attack]",
       "moment": "Film 1 — fin du match : « Ok. Fini de jouer. »",
@@ -505,7 +505,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "Propriétaire [Rafale + Homing attack]",
       "moment": "Film 1 — fin du match : « Ok. Fini de jouer. »",
@@ -525,7 +525,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "Propriétaire [Rafale + Homing attack]",
       "moment": "Film 1 — fin du match : « Ok. Fini de jouer. »",
@@ -546,11 +546,32 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r13_21",
       "regarde": "G",
-      "forme": "Propriétaire [Rafale + Homing attack]",
-      "moment": "Film 1 — fin du match : « Ok. Fini de jouer. »",
-      "pl": 40000
+      "forme": "Propriétaire [coup de pied sauté : le mur pété]",
+      "moment": "Film 1 — sc. 3 le best-of : « T'as pété le mur, abruti. »",
+      "pl": 32000
+     },
+     "droite": {
+      "perso": "Hanane",
+      "cle": "hanane",
+      "image": "r0_8",
+      "regarde": "D",
+      "forme": "[Étincelle électrique involontaire]",
+      "moment": "Film 1 — soirée best-of : « …J'sens plus ma main. »",
+      "pl": 3500
+     },
+     "info": "Il retient sa force : même puissance."
+    },
+    {
+     "gauche": {
+      "perso": "Evan",
+      "cle": "evan",
+      "image": "r13_18",
+      "regarde": "G",
+      "forme": "Propriétaire (1 024 membres)",
+      "moment": "Film 1 — sc. 3 le best-of : « Et moi j'suis proprio. »",
+      "pl": 32000
      },
      "droite": {
       "perso": "Ashura",
@@ -567,11 +588,11 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r13_18",
       "regarde": "G",
-      "forme": "Propriétaire [Rafale + Homing attack]",
-      "moment": "Film 1 — fin du match : « Ok. Fini de jouer. »",
-      "pl": 40000
+      "forme": "Propriétaire (1 024 membres)",
+      "moment": "Film 1 — sc. 3 le best-of : « Et moi j'suis proprio. »",
+      "pl": 32000
      },
      "droite": {
       "perso": "Sasaki",
@@ -594,7 +615,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r34_18",
       "regarde": "G",
       "forme": "Propriétaire qui faiblit (612 membres)",
       "moment": "Film 1 — les expulsions en masse",
@@ -614,7 +635,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r8_20",
       "regarde": "G",
       "forme": "Propriétaire (8 membres)",
       "moment": "Film 1 — « Wesh… j'me sens lourd. »",
@@ -635,7 +656,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r8_20",
       "regarde": "G",
       "forme": "Propriétaire (8 membres)",
       "moment": "Film 1 — « Wesh… j'me sens lourd. »",
@@ -756,7 +777,7 @@
      "gauche": {
       "perso": "Darky",
       "cle": "darky",
-      "image": "r2_1",
+      "image": "r4_1",
       "regarde": "D",
       "forme": "[Charge : « GRILLE-PAIN DE WISH ! »]",
       "moment": "Film 1 — le scan : POIDS : EXCESSIF",
@@ -828,7 +849,7 @@
       "cle": "metallix",
       "image": "r7_18",
       "regarde": "D",
-      "forme": "COPIE 1/8 : LANCE DU CHAOS (×5)",
+      "forme": "COPIE n° 1 : LANCE DU CHAOS (×5)",
       "moment": "Film 1 — Ashura traverse la fenêtre",
       "pl": 16000
      },
@@ -841,7 +862,7 @@
       "image": "r29_2",
       "regarde": "D",
       "forme": "[Comète de feu + combo enflammé]",
-      "moment": "Film 1 — Luna attaque",
+      "moment": "Film 1 — sc. 6 « Frappez-moi » : Luna attaque après la défaite d'Ashura",
       "pl": 10500
      },
      "droite": {
@@ -849,7 +870,7 @@
       "cle": "metallix",
       "image": "r7_18",
       "regarde": "D",
-      "forme": "COPIE 1/8 : LANCE DU CHAOS (×5)",
+      "forme": "COPIE n° 1 : LANCE DU CHAOS (×5)",
       "moment": "Film 1 — Ashura traverse la fenêtre",
       "pl": 16000
      }
@@ -869,7 +890,7 @@
       "cle": "metallix",
       "image": "r7_18",
       "regarde": "D",
-      "forme": "COPIE 1/8 : LANCE DU CHAOS (×5)",
+      "forme": "COPIE n° 1 : LANCE DU CHAOS (×5)",
       "moment": "Film 1 — Ashura traverse la fenêtre",
       "pl": 16000
      }
@@ -889,7 +910,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "COPIE 2/8 : FEU",
+      "forme": "COPIE n° 2 : FEU",
       "moment": "Film 1 — « …C'est mon feu. »",
       "pl": 18000
      },
@@ -910,7 +931,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "COPIE 2/8 : FEU",
+      "forme": "COPIE n° 2 : FEU",
       "moment": "Film 1 — « …C'est mon feu. »",
       "pl": 18000
      },
@@ -920,7 +941,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r3_14",
       "regarde": "G",
       "forme": "Propriétaire (8 membres) [Sprint + rafale]",
       "moment": "Film 1 — Evan contre Metallix, duel de vitesse",
@@ -931,7 +952,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "COPIE 2/8 : FEU",
+      "forme": "COPIE n° 2 : FEU",
       "moment": "Film 1 — « …C'est mon feu. »",
       "pl": 18000
      },
@@ -941,7 +962,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "[Spin dash + double Homing attack]",
       "moment": "Film 1 — Metallix encastré dans le pied de la tour",
@@ -952,7 +973,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "COPIE 2/8 : FEU",
+      "forme": "COPIE n° 2 : FEU",
       "moment": "Film 1 — « …C'est mon feu. »",
       "pl": 18000
      },
@@ -962,7 +983,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "[Spin dash + double Homing attack]",
       "moment": "Film 1 — Metallix encastré dans le pied de la tour",
@@ -973,7 +994,7 @@
       "cle": "metallix",
       "image": "r2_10",
       "regarde": "D",
-      "forme": "COPIE 3/8 : VITESSE DU PROPRIÉTAIRE",
+      "forme": "COPIE n° 3 : VITESSE DU PROPRIÉTAIRE",
       "moment": "Film 1 — « Merci pour la vitesse. »",
       "pl": 30000
      },
@@ -983,7 +1004,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "[Spin dash + double Homing attack]",
       "moment": "Film 1 — Metallix encastré dans le pied de la tour",
@@ -1007,7 +1028,7 @@
       "regarde": "D",
       "forme": "[Champ psychokinétique : arrête la lance]",
       "moment": "Film 1 — la lance déviée : « Courez. »",
-      "pl": 22000
+      "pl": 32000
      },
      "droite": {
       "perso": "Metallix",
@@ -1076,7 +1097,7 @@
       "cle": "metallix",
       "image": "r7_18",
       "regarde": "D",
-      "forme": "COPIE 4/8 : PSYCHOKINÉSIE",
+      "forme": "COPIE n° 4 : PSYCHOKINÉSIE",
       "moment": "Film 1 — « Tu aurais dû courir. »",
       "pl": 42000
      }
@@ -1096,7 +1117,7 @@
       "cle": "metallix",
       "image": "r7_18",
       "regarde": "D",
-      "forme": "COPIE 4/8 : PSYCHOKINÉSIE",
+      "forme": "COPIE n° 4 : PSYCHOKINÉSIE",
       "moment": "Film 1 — « Tu aurais dû courir. »",
       "pl": 42000
      },
@@ -1112,11 +1133,52 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
+      "image": "r34_20",
+      "regarde": "D",
+      "forme": "Propriétaire (8 membres) [coup de poing dans le mur : « PUTAIN ! »]",
+      "moment": "Film 1 — sc. 8 #bienvenue, après le bannissement d'Ink",
+      "pl": 19000
+     },
+     "droite": {
+      "perso": "Darky",
+      "cle": "darky",
+      "image": "r4_1",
+      "regarde": "D",
+      "forme": "Base (membre) [nez à nez avec Evan]",
+      "moment": "Film 1 — sc. 8 : « MOI j'ai le droit de lui crier dessus. Toi non. »",
+      "pl": 800
+     },
+     "info": "La rage sans cible : un cratère dans le mur."
+    },
+    {
+     "gauche": {
+      "perso": "Evan",
+      "cle": "evan",
       "image": "r14_6",
       "regarde": "G",
       "forme": "Propriétaire (8 membres)",
       "moment": "Film 1 — le plan dans #bienvenue",
       "pl": 19000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix",
+      "image": "r5_5",
+      "regarde": "D",
+      "forme": "4 copies [plie le salon comme une feuille]",
+      "moment": "Film 1 — « J'ai lu le plan. Il est mignon. »",
+      "pl": 42000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r7_19",
+      "regarde": "G",
+      "forme": "Base [plongeon poing en avant : la vitre défoncée]",
+      "moment": "Film 1 — sc. 10 le plan : la sortie de #bienvenue par la vitre",
+      "pl": 5000
      },
      "droite": {
       "perso": "Metallix",
@@ -1211,6 +1273,26 @@
     },
     {
      "gauche": {
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r1_14",
+      "regarde": "G",
+      "forme": "Base [Grand direct : un mur de sentinelles défoncé]",
+      "moment": "Film 1 — sc. 11 la traversée : il ouvre le passage",
+      "pl": 6500
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix",
+      "image": "r0_0",
+      "regarde": "D",
+      "forme": "[Armée de sentinelles]",
+      "moment": "Film 1 — la traversée de la cour : « Collés, hein ? »",
+      "pl": 44000
+     }
+    },
+    {
+     "gauche": {
       "perso": "Hanane",
       "cle": "hanane",
       "image": "r0_8",
@@ -1274,7 +1356,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "[Homing attack en chaîne]",
       "moment": "Film 1 — la traversée : « Trop lents, les boules de Noël. »",
@@ -1294,7 +1376,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "[Homing attack en chaîne]",
       "moment": "Film 1 — la traversée : « Trop lents, les boules de Noël. »",
@@ -1305,7 +1387,7 @@
       "cle": "metallix",
       "image": "r2_10",
       "regarde": "D",
-      "forme": "[Vitesse recopiée + poing aérien]",
+      "forme": "COPIE n° 3 recopiée : VITESSE + poing aérien",
       "moment": "Film 1 — séparés : Evan contre Metallix",
       "pl": 45000
      },
@@ -1326,32 +1408,115 @@
       "cle": "metallix",
       "image": "r2_10",
       "regarde": "D",
-      "forme": "[Vitesse recopiée + poing aérien]",
-      "moment": "Film 1 — séparés : Evan contre Metallix",
+      "forme": "COPIE n° 2 recopiée : FEU (STAFF), renvoyé",
+      "moment": "Film 1 — séparés : Luna contre Metallix",
       "pl": 45000
      },
      "info": "FEU (STAFF) copié et renvoyé : Luna perd."
     },
     {
      "gauche": {
-      "perso": "Luna",
-      "cle": "luna",
-      "image": "r29_2",
+      "perso": "Ashura",
+      "cle": "ashura",
+      "image": "r16_3",
       "regarde": "D",
-      "forme": "[Boule de feu]",
+      "forme": "Base (staff) [Coup de pied retourné / Chaos Control]",
+      "moment": "Film 1 — séparés : Ashura contre Metallix",
+      "pl": 12000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix",
+      "image": "r2_10",
+      "regarde": "D",
+      "forme": "COPIE n° 2 recopiée : FEU (STAFF), renvoyé",
       "moment": "Film 1 — séparés : Luna contre Metallix",
-      "pl": 10000
+      "pl": 45000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Ashura",
+      "cle": "ashura",
+      "image": "r16_3",
+      "regarde": "D",
+      "forme": "Base (staff) [Coup de pied retourné / Chaos Control]",
+      "moment": "Film 1 — séparés : Ashura contre Metallix",
+      "pl": 12000
      },
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
       "image": "r7_18",
       "regarde": "D",
-      "forme": "COPIE : CHAOS CONTROL",
+      "forme": "COPIE n° 5 : CHAOS CONTROL",
       "moment": "Film 1 — séparés : il frappe là où Ashura ne regarde pas",
       "pl": 47000
      },
      "info": "Ashura perd."
+    },
+    {
+     "gauche": {
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r1_14",
+      "regarde": "G",
+      "forme": "Base (membre) [Grand direct]",
+      "moment": "Film 1 — séparés : Erzo contre Metallix (« Même pas une égratignure ?! »)",
+      "pl": 6000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix",
+      "image": "r7_18",
+      "regarde": "D",
+      "forme": "COPIE n° 5 : CHAOS CONTROL",
+      "moment": "Film 1 — séparés : il frappe là où Ashura ne regarde pas",
+      "pl": 47000
+     },
+     "info": "DONNÉES INCOMPLÈTES — IGNORÉ : rien à copier, sa force dort encore."
+    },
+    {
+     "gauche": {
+      "perso": "Hanane",
+      "cle": "hanane",
+      "image": "r0_8",
+      "regarde": "D",
+      "forme": "Base (membre) [petite étincelle]",
+      "moment": "Film 1 — séparés : Hanane contre Metallix",
+      "pl": 1500
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix",
+      "image": "r7_18",
+      "regarde": "D",
+      "forme": "COPIE n° 5 : CHAOS CONTROL",
+      "moment": "Film 1 — séparés : il frappe là où Ashura ne regarde pas",
+      "pl": 47000
+     },
+     "info": "MENACE : NÉGLIGEABLE — projetée."
+    },
+    {
+     "gauche": {
+      "perso": "Darky",
+      "cle": "darky",
+      "image": "r14_1",
+      "regarde": "D",
+      "forme": "Darkymobile [boule de démolition rattrapée d'une main]",
+      "moment": "Film 1 — séparés : Darky contre Metallix",
+      "pl": 3500
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix",
+      "image": "r7_18",
+      "regarde": "D",
+      "forme": "COPIE n° 5 : CHAOS CONTROL",
+      "moment": "Film 1 — séparés : il frappe là où Ashura ne regarde pas",
+      "pl": 47000
+     },
+     "info": "La Darkymobile écrasée : « MA CAISSE !!! ENFOIRÉ !!! »"
     },
     {
      "gauche": {
@@ -1368,7 +1533,7 @@
       "cle": "metallix",
       "image": "r7_18",
       "regarde": "D",
-      "forme": "COPIE : CHAOS CONTROL",
+      "forme": "COPIE n° 5 : CHAOS CONTROL",
       "moment": "Film 1 — séparés : il frappe là où Ashura ne regarde pas",
       "pl": 47000
      }
@@ -1388,7 +1553,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "COPIE : CHAOS + FEU (renvoyée plus grosse)",
+      "forme": "COPIE n° 6 : CHAOS + FEU (renvoyée plus grosse)",
       "moment": "Film 1 — toute la bande projetée",
       "pl": 50000
      }
@@ -1408,7 +1573,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "COPIE : CHAOS + FEU (renvoyée plus grosse)",
+      "forme": "COPIE n° 6 : CHAOS + FEU (renvoyée plus grosse)",
       "moment": "Film 1 — toute la bande projetée",
       "pl": 50000
      },
@@ -1429,7 +1594,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "COPIE : CHAOS + FEU (renvoyée plus grosse)",
+      "forme": "COPIE n° 6 : CHAOS + FEU (renvoyée plus grosse)",
       "moment": "Film 1 — toute la bande projetée",
       "pl": 50000
      }
@@ -1449,7 +1614,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "COPIE : CHAOS + FEU (renvoyée plus grosse)",
+      "forme": "COPIE n° 6 : CHAOS + FEU (renvoyée plus grosse)",
       "moment": "Film 1 — toute la bande projetée",
       "pl": 50000
      },
@@ -1470,7 +1635,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "COPIE : CHAOS + FEU (renvoyée plus grosse)",
+      "forme": "COPIE n° 6 : CHAOS + FEU (renvoyée plus grosse)",
       "moment": "Film 1 — toute la bande projetée",
       "pl": 50000
      }
@@ -1479,7 +1644,7 @@
      "gauche": {
       "perso": "Darky",
       "cle": "darky",
-      "image": "r2_1",
+      "image": "r2_0",
       "regarde": "D",
       "forme": "Banni du serveur",
       "moment": "Film 1 — « C'est pas ta faute, gamin. »",
@@ -1490,7 +1655,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "COPIE : CHAOS + FEU (renvoyée plus grosse)",
+      "forme": "COPIE n° 6 : CHAOS + FEU (renvoyée plus grosse)",
       "moment": "Film 1 — toute la bande projetée",
       "pl": 50000
      }
@@ -1505,7 +1670,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r0_21",
       "regarde": "G",
       "forme": "Propriétaire (6 membres) — aura qui crachote",
       "moment": "Film 1 — à genou après le sacrifice de Darky",
@@ -1516,7 +1681,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "Toutes ses copies",
+      "forme": "Toutes ses copies (6)",
       "moment": "Film 1 — « Ta vitesse m'appartient. »",
       "pl": 50000
      }
@@ -1525,7 +1690,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r34_23",
       "regarde": "G",
       "forme": "RAGE [cri de puissance]",
       "moment": "Film 1 — « Restez derrière. Il est à moi. »",
@@ -1536,7 +1701,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "Toutes ses copies",
+      "forme": "Toutes ses copies (6)",
       "moment": "Film 1 — « Ta vitesse m'appartient. »",
       "pl": 50000
      },
@@ -1546,7 +1711,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r7_12",
       "regarde": "G",
       "forme": "RAGE [Homing attack : cratère]",
       "moment": "Film 1 — la rage dans la cour : « T'as toujours un coup de retard. »",
@@ -1557,7 +1722,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "Toutes ses copies",
+      "forme": "Toutes ses copies (6)",
       "moment": "Film 1 — « Ta vitesse m'appartient. »",
       "pl": 50000
      }
@@ -1566,7 +1731,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r5_0",
       "regarde": "G",
       "forme": "RAGE [Spin dash : la lame se brise]",
       "moment": "Film 1 — les toits : « Assez joué. »",
@@ -1577,7 +1742,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "Toutes ses copies",
+      "forme": "Toutes ses copies (6)",
       "moment": "Film 1 — « Ta vitesse m'appartient. »",
       "pl": 50000
      }
@@ -1586,7 +1751,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r13_21",
       "regarde": "G",
       "forme": "RAGE AU SOMMET [rafale + Homing attack finale]",
       "moment": "Film 1 — NOYAU : SURCHAUFFE — « C'est pour Darky. »",
@@ -1597,7 +1762,7 @@
       "cle": "metallix",
       "image": "r5_5",
       "regarde": "D",
-      "forme": "Toutes ses copies",
+      "forme": "Toutes ses copies (6)",
       "moment": "Film 1 — « Ta vitesse m'appartient. »",
       "pl": 50000
      },
@@ -1607,7 +1772,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r7_16",
+      "image": "r13_21",
       "regarde": "G",
       "forme": "RAGE AU SOMMET [rafale + Homing attack finale]",
       "moment": "Film 1 — NOYAU : SURCHAUFFE — « C'est pour Darky. »",
@@ -1628,7 +1793,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r1_20",
       "regarde": "G",
       "forme": "Ex-propriétaire (aura morte)",
       "moment": "Film 1 — « Confirmer » : « …Pardon, Hanane. »",
@@ -1648,7 +1813,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r1_20",
       "regarde": "G",
       "forme": "Ex-propriétaire (aura morte)",
       "moment": "Film 1 — « Confirmer » : « …Pardon, Hanane. »",
@@ -1729,7 +1894,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r3_6",
       "regarde": "G",
       "forme": "Sans rôle, sans aura [course en cercles]",
       "moment": "Film 1 — le toit : « Par ici, la boîte de conserve ! »",
@@ -1821,7 +1986,7 @@
       "cle": "metallix",
       "image": "r2_10",
       "regarde": "D",
-      "forme": "Toutes ses copies [arrache la dalle du toit]",
+      "forme": "Toutes ses copies (6) [arrache la dalle du toit]",
       "moment": "Film 1 — « Illisibles. Pas incassables. »",
       "pl": 85000
      },
@@ -1842,7 +2007,7 @@
       "cle": "metallix",
       "image": "r2_10",
       "regarde": "D",
-      "forme": "Toutes ses copies [arrache la dalle du toit]",
+      "forme": "Toutes ses copies (6) [arrache la dalle du toit]",
       "moment": "Film 1 — « Illisibles. Pas incassables. »",
       "pl": 85000
      }
@@ -1862,7 +2027,7 @@
       "cle": "metallix",
       "image": "r2_10",
       "regarde": "D",
-      "forme": "Toutes ses copies [arrache la dalle du toit]",
+      "forme": "Toutes ses copies (6) [arrache la dalle du toit]",
       "moment": "Film 1 — « Illisibles. Pas incassables. »",
       "pl": 85000
      }
@@ -1882,7 +2047,7 @@
       "cle": "metallix",
       "image": "r2_10",
       "regarde": "D",
-      "forme": "Toutes ses copies [arrache la dalle du toit]",
+      "forme": "Toutes ses copies (6) [arrache la dalle du toit]",
       "moment": "Film 1 — « Illisibles. Pas incassables. »",
       "pl": 85000
      }
@@ -1902,7 +2067,7 @@
       "cle": "metallix",
       "image": "r2_10",
       "regarde": "D",
-      "forme": "Toutes ses copies [arrache la dalle du toit]",
+      "forme": "Toutes ses copies (6) [arrache la dalle du toit]",
       "moment": "Film 1 — « Illisibles. Pas incassables. »",
       "pl": 85000
      },
@@ -1927,7 +2092,7 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r2_11",
       "regarde": "D",
       "forme": "Sans permissions",
       "moment": "Film 1 — « Il lui reste trois minutes. »",
@@ -1947,7 +2112,7 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r2_11",
       "regarde": "D",
       "forme": "Sans permissions",
       "moment": "Film 1 — « Il lui reste trois minutes. »",
@@ -1967,7 +2132,7 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r2_11",
       "regarde": "D",
       "forme": "Sans permissions",
       "moment": "Film 1 — « Il lui reste trois minutes. »",
@@ -1987,12 +2152,33 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r2_11",
       "regarde": "D",
       "forme": "Sans permissions",
       "moment": "Film 1 — « Il lui reste trois minutes. »",
       "pl": 60000
      }
+    },
+    {
+     "gauche": {
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r26_16",
+      "regarde": "G",
+      "forme": "Force cachée (refuse son rôle pour l'instant)",
+      "moment": "Film 1 — sc. 19 : « Après. Là, j'ai besoin qu'il me lise pas. »",
+      "pl": 65000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix",
+      "image": "r2_11",
+      "regarde": "D",
+      "forme": "Sans permissions",
+      "moment": "Film 1 — « Il lui reste trois minutes. »",
+      "pl": 60000
+     },
+     "info": "« Mais tu me le redonnes après, hein ? »"
     },
     {
      "gauche": {
@@ -2007,7 +2193,7 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r2_11",
       "regarde": "D",
       "forme": "Sans permissions",
       "moment": "Film 1 — « Il lui reste trois minutes. »",
@@ -2027,7 +2213,7 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r2_11",
       "regarde": "D",
       "forme": "Sans permissions",
       "moment": "Film 1 — « Il lui reste trois minutes. »",
@@ -2051,7 +2237,7 @@
       "image": "r7_18",
       "regarde": "D",
       "forme": "[Toutes ses copies lâchées]",
-      "moment": "Film 1 — le final",
+      "moment": "Film 1 — sc. 20 le final sur le toit : Metallix lâche toutes ses copies",
       "pl": 62000
      },
      "info": "COPIE IMPOSSIBLE — 1 024 SOURCES. « Bonne chance. »"
@@ -2063,7 +2249,7 @@
       "image": "r1_11",
       "regarde": "D",
       "forme": "Evan doré [Homing attack + rafales]",
-      "moment": "Film 1 — le final : il le prend de face",
+      "moment": "Film 1 — sc. 20 le final : Evan doré le prend de face (rebonds, homing attacks)",
       "pl": 260000
      },
      "droite": {
@@ -2072,7 +2258,7 @@
       "image": "r7_18",
       "regarde": "D",
       "forme": "[Toutes ses copies lâchées]",
-      "moment": "Film 1 — le final",
+      "moment": "Film 1 — sc. 20 le final sur le toit : Metallix lâche toutes ses copies",
       "pl": 62000
      }
     },
@@ -2092,10 +2278,50 @@
       "image": "r7_18",
       "regarde": "D",
       "forme": "[Toutes ses copies lâchées]",
-      "moment": "Film 1 — le final",
+      "moment": "Film 1 — sc. 20 le final sur le toit : Metallix lâche toutes ses copies",
       "pl": 62000
      },
      "info": "Il bat sa propre psychokinésie copiée : il sait où elle lâche."
+    },
+    {
+     "gauche": {
+      "perso": "Ashura",
+      "cle": "ashura",
+      "image": "r23_1",
+      "regarde": "D",
+      "forme": "Staff rendu [vrille coup de pied aérien]",
+      "moment": "Film 1 — sc. 20 la poursuite dans le ciel : vrille aérienne",
+      "pl": 12000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix",
+      "image": "r7_18",
+      "regarde": "D",
+      "forme": "[Toutes ses copies lâchées]",
+      "moment": "Film 1 — sc. 20 le final sur le toit : Metallix lâche toutes ses copies",
+      "pl": 62000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Hanane",
+      "cle": "hanane",
+      "image": "r0_8",
+      "regarde": "D",
+      "forme": "Force cachée [éclair vert du doigt]",
+      "moment": "Film 1 — sc. 20 : l'éclair vert touche Metallix en l'air",
+      "pl": 58000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix",
+      "image": "r7_18",
+      "regarde": "D",
+      "forme": "[Toutes ses copies lâchées]",
+      "moment": "Film 1 — sc. 20 le final sur le toit : Metallix lâche toutes ses copies",
+      "pl": 62000
+     }
     },
     {
      "gauche": {
@@ -2104,7 +2330,7 @@
       "image": "r16_12",
       "regarde": "G",
       "forme": "[Tornade de queues]",
-      "moment": "Film 1 — la poursuite dans le ciel",
+      "moment": "Film 1 — sc. 20 la poursuite dans le ciel : tornade de queues",
       "pl": 1500
      },
      "droite": {
@@ -2113,7 +2339,7 @@
       "image": "r7_18",
       "regarde": "D",
       "forme": "[Toutes ses copies lâchées]",
-      "moment": "Film 1 — le final",
+      "moment": "Film 1 — sc. 20 le final sur le toit : Metallix lâche toutes ses copies",
       "pl": 62000
      }
     },
@@ -2124,7 +2350,7 @@
       "image": "r29_2",
       "regarde": "D",
       "forme": "[Dash enflammé : propulseurs brûlés]",
-      "moment": "Film 1 — « Plus de propulseurs, boîte de conserve. »",
+      "moment": "Film 1 — sc. 20 : Luna brûle ses propulseurs (« Plus de propulseurs, boîte de conserve. »)",
       "pl": 13000
      },
      "droite": {
@@ -2133,7 +2359,7 @@
       "image": "r7_18",
       "regarde": "D",
       "forme": "[Toutes ses copies lâchées]",
-      "moment": "Film 1 — le final",
+      "moment": "Film 1 — sc. 20 le final sur le toit : Metallix lâche toutes ses copies",
       "pl": 62000
      }
     },
@@ -2153,7 +2379,7 @@
       "image": "r7_18",
       "regarde": "D",
       "forme": "[Toutes ses copies lâchées]",
-      "moment": "Film 1 — le final",
+      "moment": "Film 1 — sc. 20 le final sur le toit : Metallix lâche toutes ses copies",
       "pl": 62000
      }
     },
@@ -2172,7 +2398,7 @@
       "cle": "metallix",
       "image": "r2_10",
       "regarde": "D",
-      "forme": "Ancré — recopie PSYCHOKINÉSIE, FEU, CHAOS CONTROL",
+      "forme": "Ancré — recopie n° 4, 2 et 5 : PSYCHOKINÉSIE, FEU, CHAOS CONTROL",
       "moment": "Film 1 — « Il nous prend un par un… »",
       "pl": 66000
      }
@@ -2192,7 +2418,7 @@
       "cle": "metallix",
       "image": "r2_10",
       "regarde": "D",
-      "forme": "Ancré — recopie PSYCHOKINÉSIE, FEU, CHAOS CONTROL",
+      "forme": "Ancré — recopie n° 4, 2 et 5 : PSYCHOKINÉSIE, FEU, CHAOS CONTROL",
       "moment": "Film 1 — « Il nous prend un par un… »",
       "pl": 66000
      },
@@ -2211,7 +2437,7 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r8_2",
       "regarde": "D",
       "forme": "Sans copies",
       "moment": "Film 1 — « Sans tes copies, t'es qu'un grille-pain. »",
@@ -2231,7 +2457,7 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r8_2",
       "regarde": "D",
       "forme": "Sans copies",
       "moment": "Film 1 — « Sans tes copies, t'es qu'un grille-pain. »",
@@ -2251,7 +2477,7 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r8_2",
       "regarde": "D",
       "forme": "Sans copies",
       "moment": "Film 1 — « Sans tes copies, t'es qu'un grille-pain. »",
@@ -2272,7 +2498,47 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r8_2",
+      "regarde": "D",
+      "forme": "Sans copies",
+      "moment": "Film 1 — « Sans tes copies, t'es qu'un grille-pain. »",
+      "pl": 14000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r25_13",
+      "regarde": "D",
+      "forme": "Staff rendu [anneau de feu]",
+      "moment": "Film 1 — sc. 20 la montée vers l'escalier de débris : l'anneau de feu l'enferme",
+      "pl": 14000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix",
+      "image": "r8_2",
+      "regarde": "D",
+      "forme": "Sans copies",
+      "moment": "Film 1 — « Sans tes copies, t'es qu'un grille-pain. »",
+      "pl": 14000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Hanane",
+      "cle": "hanane",
+      "image": "r0_8",
+      "regarde": "D",
+      "forme": "Force cachée [éclairs : le cloue sur place]",
+      "moment": "Film 1 — sc. 20 pendant l'escalier de débris",
+      "pl": 60000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix",
+      "image": "r8_2",
       "regarde": "D",
       "forme": "Sans copies",
       "moment": "Film 1 — « Sans tes copies, t'es qu'un grille-pain. »",
@@ -2292,7 +2558,7 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r8_2",
       "regarde": "D",
       "forme": "Sans copies",
       "moment": "Film 1 — « Sans tes copies, t'es qu'un grille-pain. »",
@@ -2303,7 +2569,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "superevan",
-      "image": "r40_30",
+      "image": "r1_11",
       "regarde": "D",
       "forme": "EVAN DORÉ [Homing attack dorée en spirale]",
       "moment": "Film 1 — le dernier coup, à 00:03",
@@ -2312,7 +2578,7 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r8_2",
       "regarde": "D",
       "forme": "Sans copies",
       "moment": "Film 1 — « Sans tes copies, t'es qu'un grille-pain. »",
@@ -2324,7 +2590,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "superevan",
-      "image": "r40_30",
+      "image": "r1_11",
       "regarde": "D",
       "forme": "EVAN DORÉ [Homing attack dorée en spirale]",
       "moment": "Film 1 — le dernier coup, à 00:03",
@@ -2333,10 +2599,10 @@
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r7_17",
       "regarde": "D",
       "forme": "Vaincu (noyau éteint)",
-      "moment": "Film 1 — /ban : MENACE : NÉGLIGEABLE",
+      "moment": "Film 1 — sc. 21 /ban : le scan bleu affiche MENACE : NÉGLIGEABLE",
       "pl": 50
      },
      "info": "Erzo : « Négligeable. »"
@@ -2345,19 +2611,19 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r28_9",
       "regarde": "G",
       "forme": "Propriétaire (redevient bleu)",
-      "moment": "Film 1 — le lendemain",
+      "moment": "Film 1 — sc. 22 le lendemain : l'aura redevient bleue",
       "pl": 32000
      },
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r5_5",
+      "image": "r7_17",
       "regarde": "D",
       "forme": "Vaincu (noyau éteint)",
-      "moment": "Film 1 — /ban : MENACE : NÉGLIGEABLE",
+      "moment": "Film 1 — sc. 21 /ban : le scan bleu affiche MENACE : NÉGLIGEABLE",
       "pl": 50
      }
     },
@@ -2365,10 +2631,10 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r28_9",
       "regarde": "G",
       "forme": "Propriétaire (redevient bleu)",
-      "moment": "Film 1 — le lendemain",
+      "moment": "Film 1 — sc. 22 le lendemain : l'aura redevient bleue",
       "pl": 32000
      },
      "droite": {
@@ -2385,19 +2651,19 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan",
-      "image": "r14_6",
+      "image": "r28_9",
       "regarde": "G",
       "forme": "Propriétaire (redevient bleu)",
-      "moment": "Film 1 — le lendemain",
+      "moment": "Film 1 — sc. 22 le lendemain : l'aura redevient bleue",
       "pl": 32000
      },
      "droite": {
       "perso": "Metallix",
       "cle": "metallix",
-      "image": "r7_18",
+      "image": "r7_17",
       "regarde": "D",
       "forme": "Tête dans la corbeille (un œil rouge)",
-      "moment": "Film 1 — post-générique : « Metallix est en train d'écrire… »",
+      "moment": "Film 1 — post-générique : dans la corbeille, « Metallix est en train d'écrire… »",
       "pl": 10
      }
     }
@@ -2425,7 +2691,8 @@
       "forme": "Base (fondateur)",
       "moment": "Film 2 — appel vidéo : il pose un +4 au Uno",
       "pl": 30000
-     }
+     },
+     "info": "Film 2 : échelle recalibrée — les chiffres ne se comparent pas à ceux du film 1. Erzo et Hanane : force cachée en sommeil."
     },
     {
      "gauche": {
@@ -2482,9 +2749,9 @@
       "cle": "erzo",
       "image": "r27_19",
       "regarde": "G",
-      "forme": "Base (n'est plus staff)",
+      "forme": "Base (n'est plus staff — force cachée en sommeil)",
       "moment": "Film 2 — générique : il s'entraîne",
-      "pl": 20000
+      "pl": 14000
      }
     },
     {
@@ -2529,23 +2796,86 @@
     },
     {
      "gauche": {
-      "perso": "Evan",
-      "cle": "evan2",
-      "image": "r2_0",
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r13_0",
       "regarde": "D",
-      "forme": "Base (propriétaire, 106 membres)",
-      "moment": "Film 2 — réveil en retard : super-vitesse jusqu'à la réunion staff",
-      "pl": 45000
+      "forme": "Base (staff) [présente le serveur FPE]",
+      "moment": "Film 2 — sc. 3 le partenariat Poppy Playtime",
+      "pl": 15000
      },
      "droite": {
+      "perso": "Modérateur Poppy",
+      "cle": "fond3",
+      "image": "r1_15",
+      "regarde": "G",
+      "forme": "Modérateur (serveur Poppy Playtime)",
+      "moment": "Film 2 — sc. 3 : « Fiche de personnage, trois entretiens… »",
+      "pl": 1500
+     },
+     "info": "« Pour un partenariat ? » / « Oui. »"
+    },
+    {
+     "gauche": {
       "perso": "Ink",
       "cle": "ink",
       "image": "r4_1",
       "regarde": "D",
-      "forme": "[Télékinésie]",
-      "moment": "Film 2 — le partenariat raté du serveur Poppy Playtime",
+      "forme": "Base (fondateur) [Télékinésie : le dragueur déposé à l'autre bout de la salle]",
+      "moment": "Film 2 — sc. 3 : « T'es Silver ? Tu veux faire un RP couple ? » / « Très sûr. »",
       "pl": 32000
+     },
+     "droite": {
+      "perso": "Modérateur Poppy",
+      "cle": "fond3",
+      "image": "r1_15",
+      "regarde": "G",
+      "forme": "Modérateur (serveur Poppy Playtime)",
+      "moment": "Film 2 — sc. 3 : « Fiche de personnage, trois entretiens… »",
+      "pl": 1500
      }
+    },
+    {
+     "gauche": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r15_17",
+      "regarde": "D",
+      "forme": "Base (staff) [« On va réfléchir. »]",
+      "moment": "Film 2 — sc. 3 : « Un peu plus de cent. »",
+      "pl": 15000
+     },
+     "droite": {
+      "perso": "Fondateur Poppy",
+      "cle": "evan_alt",
+      "image": "r1_0",
+      "regarde": "D",
+      "forme": "Fondateur (serveur de 3 000 membres, 7 actifs)",
+      "moment": "Film 2 — sc. 3 : « Trois mille. » / « Y en a combien d'actifs ? » / « Sept. »",
+      "pl": 7000
+     },
+     "info": "Il ne se bat pas : trois mille inscrits, sept actifs."
+    },
+    {
+     "gauche": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r15_17",
+      "regarde": "D",
+      "forme": "Base (staff) [« On va réfléchir. »]",
+      "moment": "Film 2 — sc. 3 : « Un peu plus de cent. »",
+      "pl": 15000
+     },
+     "droite": {
+      "perso": "Modérateur Poppy",
+      "cle": "fond3",
+      "image": "r23_18",
+      "regarde": "G",
+      "forme": "Modérateur [marteau de bannissement]",
+      "moment": "Film 2 — sc. 3 : la dispute d'emote, le marteau sort",
+      "pl": 3000
+     },
+     "info": "Ink : « On a suffisamment réfléchi. » — portail, retour. « À ne jamais revisiter. »"
     }
    ]
   },
@@ -2555,13 +2885,13 @@
    "etapes": [
     {
      "gauche": {
-      "perso": "Fondateur",
-      "cle": "fond3",
-      "image": "r14_16",
-      "regarde": "G",
-      "forme": "Fondateur (3 000 membres)",
-      "moment": "Film 2 — le « petit » serveur : « Trois mille »",
-      "pl": 20000
+      "perso": "Evan",
+      "cle": "evan2",
+      "image": "r83_5",
+      "regarde": "D",
+      "forme": "Visiteur hors de son serveur",
+      "moment": "Film 2 — sc. 4 Snowdin : « Evan, fondateur. Et lui, c'est mon garde du corps. »",
+      "pl": 10000
      },
      "droite": {
       "perso": "Administrateur",
@@ -2569,29 +2899,31 @@
       "image": "r0_0",
       "regarde": "D",
       "forme": "Administrateur (8 421 membres)",
-      "moment": "Film 2 — le serveur Undertale",
+      "moment": "Film 2 — sc. 4 le serveur Undertale, la visite de Snowdin",
       "pl": 40000
-     }
+     },
+     "info": "Hors de chez lui, Evan n'a que le rôle MEMBRE (il ne le sait pas encore)."
     },
     {
      "gauche": {
-      "perso": "Fondateur",
-      "cle": "fond3",
-      "image": "r14_16",
-      "regarde": "G",
-      "forme": "Fondateur (3 000 membres)",
-      "moment": "Film 2 — le « petit » serveur : « Trois mille »",
-      "pl": 20000
+      "perso": "Evan",
+      "cle": "evan2",
+      "image": "r83_5",
+      "regarde": "D",
+      "forme": "Visiteur hors de son serveur",
+      "moment": "Film 2 — sc. 4 Snowdin : « Evan, fondateur. Et lui, c'est mon garde du corps. »",
+      "pl": 10000
      },
      "droite": {
       "perso": "Administrateur",
       "cle": "sans",
       "image": "r2_145",
       "regarde": "D",
-      "forme": "[Interface de modération / magie bleue]",
-      "moment": "Film 2 — ses bots tombent, ses commandes sont annulées",
-      "pl": 45000
-     }
+      "forme": "Administrateur [Interface de modération : commandes annulées]",
+      "moment": "Film 2 — sc. 4 : bots hors ligne, compteur 8 421 → 3 847",
+      "pl": 25000
+     },
+     "info": "Ses membres partent : sa puissance fond."
     },
     {
      "gauche": {
@@ -2600,7 +2932,7 @@
       "image": "r4_0",
       "regarde": "D",
       "forme": "Base (le vrai hacker)",
-      "moment": "Film 2 — arrivée de Chronox au serveur Undertale",
+      "moment": "Film 2 — sc. 4 : l'ombre derrière l'administrateur",
       "pl": 300000
      },
      "droite": {
@@ -2608,9 +2940,9 @@
       "cle": "sans",
       "image": "r2_145",
       "regarde": "D",
-      "forme": "[Interface de modération / magie bleue]",
-      "moment": "Film 2 — ses bots tombent, ses commandes sont annulées",
-      "pl": 45000
+      "forme": "Administrateur [Interface de modération : commandes annulées]",
+      "moment": "Film 2 — sc. 4 : bots hors ligne, compteur 8 421 → 3 847",
+      "pl": 25000
      }
     },
     {
@@ -2620,7 +2952,7 @@
       "image": "r4_0",
       "regarde": "D",
       "forme": "Base (le vrai hacker)",
-      "moment": "Film 2 — arrivée de Chronox au serveur Undertale",
+      "moment": "Film 2 — sc. 4 : l'ombre derrière l'administrateur",
       "pl": 300000
      },
      "droite": {
@@ -2666,11 +2998,11 @@
      "droite": {
       "perso": "Evan",
       "cle": "evan2",
-      "image": "r2_0",
+      "image": "r28_16",
       "regarde": "D",
-      "forme": "Hors de son serveur : rôle MEMBRE",
-      "moment": "Film 2 — Chronox bloque son coup de pied d'une main",
-      "pl": 20000
+      "forme": "Rôle MEMBRE (hors de son serveur) [coup de pied bloqué d'une main]",
+      "moment": "Film 2 — sc. 4 : « Rôle actuel : MEMBRE. » — « Ah… Merde. »",
+      "pl": 10000
      }
     },
     {
@@ -2691,6 +3023,26 @@
       "forme": "[Chaos Spear]",
       "moment": "Film 2 — Chronox en arrête une à main nue",
       "pl": 22000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Chronox",
+      "cle": "chronox",
+      "image": "r8_31",
+      "regarde": "D",
+      "forme": "[Suppression d'utilisateur]",
+      "moment": "Film 2 — un simple mouvement de tête : « Utilisateur déconnecté. »",
+      "pl": 300000
+     },
+     "droite": {
+      "perso": "Ashura",
+      "cle": "ashura",
+      "image": "r16_3",
+      "regarde": "D",
+      "forme": "Base (staff) [Chaos Control : téléporté derrière, coup de pied]",
+      "moment": "Film 2 — sc. 4 : Chronox recule légèrement",
+      "pl": 23000
      }
     },
     {
@@ -2765,13 +3117,74 @@
       "pl": 300000
      },
      "droite": {
+      "perso": "Ashura",
+      "cle": "ashura",
+      "image": "r6_2",
+      "regarde": "D",
+      "forme": "Base (staff) [Chaos Control : fuite avec Evan]",
+      "moment": "Film 2 — sc. 4 : une fraction de seconde avant l'effondrement du serveur",
+      "pl": 25000
+     },
+     "info": "Frappé au ventre, il s'enfuit avec Evan."
+    },
+    {
+     "gauche": {
+      "perso": "Chronox",
+      "cle": "chronox",
+      "image": "r8_31",
+      "regarde": "D",
+      "forme": "[Suppression d'utilisateur]",
+      "moment": "Film 2 — un simple mouvement de tête : « Utilisateur déconnecté. »",
+      "pl": 300000
+     },
+     "droite": {
       "perso": "Hanane",
       "cle": "hanane",
       "image": "r0_0",
       "regarde": "D",
-      "forme": "Base (ancienne fondatrice)",
-      "moment": "Film 2 — arrivée à la réunion staff",
-      "pl": 16000
+      "forme": "Base (ancienne fondatrice — force cachée en sommeil)",
+      "moment": "Film 2 — sc. 5 : elle arrive après Darky et Sasaki (« Evan a essayé de conduire ? »)",
+      "pl": 13000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Chronox",
+      "cle": "chronox",
+      "image": "r8_31",
+      "regarde": "D",
+      "forme": "[Suppression d'utilisateur]",
+      "moment": "Film 2 — un simple mouvement de tête : « Utilisateur déconnecté. »",
+      "pl": 300000
+     },
+     "droite": {
+      "perso": "Darky",
+      "cle": "darky",
+      "image": "r2_1",
+      "regarde": "D",
+      "forme": "Base (membre)",
+      "moment": "Film 2 — sc. 5 : « Y a quoi encore ? »",
+      "pl": 1500
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Chronox",
+      "cle": "chronox",
+      "image": "r8_31",
+      "regarde": "D",
+      "forme": "[Suppression d'utilisateur]",
+      "moment": "Film 2 — un simple mouvement de tête : « Utilisateur déconnecté. »",
+      "pl": 300000
+     },
+     "droite": {
+      "perso": "Sasaki",
+      "cle": "sasaki",
+      "image": "r0_0",
+      "regarde": "G",
+      "forme": "Base (membre, canon)",
+      "moment": "Film 2 — sc. 5 : « Pourquoi Ashura est dans cet état ? »",
+      "pl": 3000
      }
     },
     {
@@ -2785,13 +3198,13 @@
       "pl": 120000
      },
      "droite": {
-      "perso": "Hanane",
-      "cle": "hanane",
+      "perso": "Sasaki",
+      "cle": "sasaki",
       "image": "r0_0",
-      "regarde": "D",
-      "forme": "Base (ancienne fondatrice)",
-      "moment": "Film 2 — arrivée à la réunion staff",
-      "pl": 16000
+      "regarde": "G",
+      "forme": "Base (membre, canon)",
+      "moment": "Film 2 — sc. 5 : « Pourquoi Ashura est dans cet état ? »",
+      "pl": 3000
      },
      "info": "Son énergie n'a rien à voir avec le prototype du film 1."
     },
@@ -2813,6 +3226,26 @@
       "forme": "Base [envoyé contre le mur de l'école]",
       "moment": "Film 2 — le revenant : avant même la fin de sa phrase",
       "pl": 45000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Metallix",
+      "cle": "metallix2",
+      "image": "r2_1",
+      "regarde": "D",
+      "forme": "ULTIMATE METALLIX (modèle 02, bridé à 50 %)",
+      "moment": "Film 2 — le revenant : « Données du prototype chargées. »",
+      "pl": 120000
+     },
+     "droite": {
+      "perso": "Ashura",
+      "cle": "ashura",
+      "image": "r14_2",
+      "regarde": "D",
+      "forme": "Base (staff) [coups rapides — tous contrés]",
+      "moment": "Film 2 — sc. 6 : Metallix analyse chacun de ses mouvements",
+      "pl": 20000
      }
     },
     {
@@ -2853,6 +3286,26 @@
       "forme": "[Coup de poing qui fait trembler les vitres]",
       "moment": "Film 2 — le revenant : bloqué, projeté sur Darky",
       "pl": 30000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Metallix",
+      "cle": "metallix2",
+      "image": "r2_1",
+      "regarde": "D",
+      "forme": "ULTIMATE METALLIX (modèle 02, bridé à 50 %)",
+      "moment": "Film 2 — le revenant : « Données du prototype chargées. »",
+      "pl": 120000
+     },
+     "droite": {
+      "perso": "Sasaki",
+      "cle": "sasaki",
+      "image": "r14_2",
+      "regarde": "G",
+      "forme": "Base [tirs de canon]",
+      "moment": "Film 2 — sc. 6 : la diversion",
+      "pl": 4000
      }
     },
     {
@@ -2967,6 +3420,26 @@
       "pl": 120000
      },
      "droite": {
+      "perso": "Ashura",
+      "cle": "ashura",
+      "image": "r6_2",
+      "regarde": "D",
+      "forme": "Base (staff) [Chaos Control très court : il l'empêche de s'échapper]",
+      "moment": "Film 2 — sc. 6 l'assaut coordonné",
+      "pl": 22000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Metallix",
+      "cle": "metallix2",
+      "image": "r2_1",
+      "regarde": "D",
+      "forme": "ULTIMATE METALLIX (modèle 02, bridé à 50 %)",
+      "moment": "Film 2 — le revenant : « Données du prototype chargées. »",
+      "pl": 120000
+     },
+     "droite": {
       "perso": "Darky",
       "cle": "darky",
       "image": "r14_0",
@@ -3015,6 +3488,26 @@
       "forme": "Le propriétaire inutile (101 membres)",
       "moment": "Film 2 — « J'ai couru vers lui, je me suis fait défoncer… »",
       "pl": 44000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Metallix",
+      "cle": "metallix2",
+      "image": "r2_1",
+      "regarde": "D",
+      "forme": "ULTIMATE METALLIX (modèle 02, bridé à 50 %)",
+      "moment": "Film 2 — le revenant : « Données du prototype chargées. »",
+      "pl": 120000
+     },
+     "droite": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r24_4",
+      "regarde": "D",
+      "forme": "Base (staff) [soins]",
+      "moment": "Film 2 — sc. 7 : elle soigne les blessures d'Ashura",
+      "pl": 15000
      }
     },
     {
@@ -3077,6 +3570,26 @@
       "moment": "Film 2 — la course-poursuite : il ouvre la sortie",
       "pl": 35000
      }
+    },
+    {
+     "gauche": {
+      "perso": "Metallix",
+      "cle": "metallix2",
+      "image": "r3_5",
+      "regarde": "D",
+      "forme": "Metallix en série (unités incomplètes)",
+      "moment": "Film 2 — l'usine : des dizaines de capsules, créateur CHRONOX",
+      "pl": 25000
+     },
+     "droite": {
+      "perso": "Ashura",
+      "cle": "ashura",
+      "image": "r6_2",
+      "regarde": "D",
+      "forme": "Base (staff) [téléportations entre les tirs + Chaos Control de fuite]",
+      "moment": "Film 2 — sc. 9 la course-poursuite dans l'usine",
+      "pl": 20000
+     }
     }
    ]
   },
@@ -3095,7 +3608,7 @@
       "pl": 44000
      },
      "droite": {
-      "perso": "Fondateur 1",
+      "perso": "Fondateur du camp n° 1",
       "cle": "fond1",
       "image": "r14_6",
       "regarde": "G",
@@ -3115,7 +3628,7 @@
       "pl": 44000
      },
      "droite": {
-      "perso": "Fondateur 2",
+      "perso": "Fondateur du camp n° 2",
       "cle": "fond2",
       "image": "r24_6",
       "regarde": "G",
@@ -3135,7 +3648,7 @@
       "pl": 44000
      },
      "droite": {
-      "perso": "Fondateur du camp",
+      "perso": "Fondateur du camp n° 4",
       "cle": "fond4",
       "image": "r14_6",
       "regarde": "G",
@@ -3155,7 +3668,7 @@
       "pl": 44000
      },
      "droite": {
-      "perso": "Fondateur du camp",
+      "perso": "Fondateur du camp n° 4",
       "cle": "fond4",
       "image": "r14_6",
       "regarde": "G",
@@ -3170,12 +3683,12 @@
       "cle": "evan2",
       "image": "r62_2",
       "regarde": "D",
-      "forme": "RÔLE TEMPORAIRE (même énergie pour tous) [super-vitesse]",
+      "forme": "2e exercice : contrôle de puissance — ÉCHEC (parcours détruit) [rôle temporaire]",
       "moment": "Film 2 — 2e exercice : contrôle de puissance",
       "pl": 150000
      },
      "droite": {
-      "perso": "Fondateur du camp",
+      "perso": "Fondateur du camp n° 5",
       "cle": "fond5",
       "image": "r24_6",
       "regarde": "G",
@@ -3183,7 +3696,7 @@
       "moment": "Film 2 — 2e exercice : contrôle de puissance",
       "pl": 150000
      },
-     "info": "Evan finit premier… à travers un mur : ÉCHEC. La puissance sans contrôle."
+     "info": "Même énergie pour tous. Il finit premier… à travers un mur : la puissance sans contrôle."
     },
     {
      "gauche": {
@@ -3196,7 +3709,7 @@
       "pl": 44000
      },
      "droite": {
-      "perso": "Fondateur du camp",
+      "perso": "Fondateur du camp n° 6",
       "cle": "fond6",
       "image": "r14_16",
       "regarde": "G",
@@ -3216,14 +3729,15 @@
       "pl": 150000
      },
      "droite": {
-      "perso": "Fondateur 1",
+      "perso": "Fondateur du camp n° 1",
       "cle": "fond1",
       "image": "r14_6",
       "regarde": "G",
       "forme": "Rôle temporaire : fondateur",
       "moment": "Film 2 — dernière épreuve",
       "pl": 150000
-     }
+     },
+     "info": "Puissance prêtée par le camp à tous : elle disparaît après l'épreuve."
     },
     {
      "gauche": {
@@ -3249,11 +3763,11 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan2",
-      "image": "r2_0",
+      "image": "r16_3",
       "regarde": "D",
-      "forme": "Rôle temporaire [double Homing, balayette, sphère renvoyée]",
+      "forme": "Rôle temporaire [protège les bâtiments, éloigne Chronox]",
       "moment": "Film 2 — dernière épreuve : il éloigne Chronox des membres cachés",
-      "pl": 160000
+      "pl": 150000
      },
      "droite": {
       "perso": "Chronox",
@@ -3263,7 +3777,8 @@
       "forme": "Chronox simulé [rayon noir sur le Maître]",
       "moment": "Film 2 — dernière épreuve : « UTILISATEUR SUPPRIMÉ. »",
       "pl": 300000
-     }
+     },
+     "info": "Chronox le domine complètement : projeté, il se relève, encore."
     },
     {
      "gauche": {
@@ -3290,11 +3805,11 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan2",
-      "image": "r62_2",
+      "image": "r6_27",
       "regarde": "D",
-      "forme": "[Bras écartés : encaisse le rayon noir]",
-      "moment": "Film 2 — dernière épreuve : écran blanc",
-      "pl": 150000
+      "forme": "Base (rôle temporaire rendu)",
+      "moment": "Film 2 — sc. 14 le sommet : « Pourquoi es-tu venu ici ? »",
+      "pl": 44000
      },
      "droite": {
       "perso": "Le Maître",
@@ -3311,11 +3826,11 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan2",
-      "image": "r62_2",
+      "image": "r60_2",
       "regarde": "D",
       "forme": "APRÈS L'ENTRAÎNEMENT 1 : concentration d'énergie",
-      "moment": "Film 2 — le véritable entraînement : il traverse un rocher",
-      "pl": 160000
+      "moment": "Film 2 — sc. 15 premier essai : il traverse un rocher (« JE MAÎTRISE ! »)",
+      "pl": 90000
      },
      "droite": {
       "perso": "Le Maître",
@@ -3332,10 +3847,30 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan2",
-      "image": "r2_0",
+      "image": "r16_3",
       "regarde": "D",
-      "forme": "APRÈS L'ENTRAÎNEMENT 2-3 : contrôle + déviation de projectiles",
-      "moment": "Film 2 — il ne touche plus rien, dévie tout sans bouger",
+      "forme": "APRÈS L'ENTRAÎNEMENT 2 : contrôle (parcours sans rien toucher)",
+      "moment": "Film 2 — sc. 15 deuxième essai : le parcours d'obstacles traversé sans rien toucher",
+      "pl": 150000
+     },
+     "droite": {
+      "perso": "Le Maître",
+      "cle": "maitre",
+      "image": "r6_0",
+      "regarde": "D",
+      "forme": "Le Maître",
+      "moment": "Film 2 — le sommet : ce qu'est un fondateur",
+      "pl": 2000000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Evan",
+      "cle": "evan2",
+      "image": "r45_3",
+      "regarde": "D",
+      "forme": "APRÈS L'ENTRAÎNEMENT 3 : déviation de projectiles en protégeant un point",
+      "moment": "Film 2 — sc. 15 troisième essai : il dévie chaque projectile sans quitter sa position",
       "pl": 250000
      },
      "droite": {
@@ -3352,10 +3887,10 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan2",
-      "image": "r2_0",
+      "image": "r45_3",
       "regarde": "D",
-      "forme": "APRÈS L'ENTRAÎNEMENT 2-3 : contrôle + déviation de projectiles",
-      "moment": "Film 2 — il ne touche plus rien, dévie tout sans bouger",
+      "forme": "APRÈS L'ENTRAÎNEMENT 3 : déviation de projectiles en protégeant un point",
+      "moment": "Film 2 — sc. 15 troisième essai : il dévie chaque projectile sans quitter sa position",
       "pl": 250000
      },
      "droite": {
@@ -3372,11 +3907,11 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan2",
-      "image": "r1_0",
+      "image": "r20_4",
       "regarde": "D",
       "forme": "APRÈS L'ENTRAÎNEMENT 4 : accélérations extrêmement courtes",
-      "moment": "Film 2 — il attrape la feuille, déjà derrière le Maître",
-      "pl": 400000
+      "moment": "Film 2 — sc. 15 quatrième essai : la feuille attrapée, son image résiduelle",
+      "pl": 450000
      },
      "droite": {
       "perso": "Le Maître",
@@ -3393,11 +3928,11 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan2",
-      "image": "r1_0",
+      "image": "r20_4",
       "regarde": "D",
       "forme": "APRÈS L'ENTRAÎNEMENT 4 : accélérations extrêmement courtes",
-      "moment": "Film 2 — il attrape la feuille, déjà derrière le Maître",
-      "pl": 400000
+      "moment": "Film 2 — sc. 15 quatrième essai : la feuille attrapée, son image résiduelle",
+      "pl": 450000
      },
      "droite": {
       "perso": "Le Maître",
@@ -3417,8 +3952,8 @@
       "image": "r62_2",
       "regarde": "D",
       "forme": "APRÈS L'ENTRAÎNEMENT 5 : ANTI-CHEAT + aura bleue STABLE",
-      "moment": "Film 2 — fin de l'entraînement avec le Maître",
-      "pl": 700000
+      "moment": "Film 2 — sc. 15 dernier entraînement : le dispositif se fixe à son rôle",
+      "pl": 1000000
      },
      "droite": {
       "perso": "Le Maître",
@@ -3442,9 +3977,9 @@
       "cle": "erzo",
       "image": "r0_0",
       "regarde": "G",
-      "forme": "Base",
+      "forme": "Base (force cachée en sommeil)",
       "moment": "Film 2 — deuxième intrusion : la quarantaine percée",
-      "pl": 20000
+      "pl": 14000
      },
      "droite": {
       "perso": "Metallix",
@@ -3598,9 +4133,69 @@
     },
     {
      "gauche": {
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r14_5",
+      "regarde": "G",
+      "forme": "Base [s'accroche au bras : l'empêche de charger]",
+      "moment": "Film 2 — sc. 16 : Metallix détruit les machines",
+      "pl": 25000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix2",
+      "image": "r2_1",
+      "regarde": "D",
+      "forme": "Modèle 02 (50 %) [percée de quarantaine]",
+      "moment": "Film 2 — « Séquences de combat précédentes disponibles »",
+      "pl": 120000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r24_11",
+      "regarde": "D",
+      "forme": "Base (staff) [brûle les articulations exposées]",
+      "moment": "Film 2 — sc. 16 : pendant qu'Erzo le retient",
+      "pl": 22000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix2",
+      "image": "r2_1",
+      "regarde": "D",
+      "forme": "Modèle 02 (50 %) [percée de quarantaine]",
+      "moment": "Film 2 — « Séquences de combat précédentes disponibles »",
+      "pl": 120000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Hanane",
+      "cle": "hanane",
+      "image": "r0_8",
+      "regarde": "D",
+      "forme": "Base [décharge directement dans le torse]",
+      "moment": "Film 2 — sc. 16 : juste avant le tir de Sasaki",
+      "pl": 25000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix2",
+      "image": "r2_1",
+      "regarde": "D",
+      "forme": "Modèle 02 (50 %) [percée de quarantaine]",
+      "moment": "Film 2 — « Séquences de combat précédentes disponibles »",
+      "pl": 120000
+     }
+    },
+    {
+     "gauche": {
       "perso": "Sasaki",
       "cle": "sasaki",
-      "image": "r47_9",
+      "image": "r14_2",
       "regarde": "G",
       "forme": "[TIR DANS LE NOYAU]",
       "moment": "Film 2 — Erzo lâche le bras au dernier moment",
@@ -3619,13 +4214,13 @@
     },
     {
      "gauche": {
-      "perso": "Luna",
+      "perso": "Luna + Hanane",
       "cle": "luna",
       "image": "r29_2",
       "regarde": "D",
-      "forme": "[Feu + éclair vert — avec Hanane]",
-      "moment": "Film 2 — la dernière attaque combinée",
-      "pl": 130000
+      "forme": "Attaque combinée [feu + éclair vert]",
+      "moment": "Film 2 — sc. 16 : la dernière attaque, sur un robot au noyau brisé",
+      "pl": 50000
      },
      "droite": {
       "perso": "Metallix",
@@ -3640,13 +4235,13 @@
     },
     {
      "gauche": {
-      "perso": "Luna",
+      "perso": "Luna + Hanane",
       "cle": "luna",
       "image": "r29_2",
       "regarde": "D",
-      "forme": "[Feu + éclair vert — avec Hanane]",
-      "moment": "Film 2 — la dernière attaque combinée",
-      "pl": 130000
+      "forme": "Attaque combinée [feu + éclair vert]",
+      "moment": "Film 2 — sc. 16 : la dernière attaque, sur un robot au noyau brisé",
+      "pl": 50000
      },
      "droite": {
       "perso": "Metallix",
@@ -3662,11 +4257,11 @@
      "gauche": {
       "perso": "Luna",
       "cle": "luna",
-      "image": "r29_2",
+      "image": "r13_0",
       "regarde": "D",
-      "forme": "[Feu + éclair vert — avec Hanane]",
-      "moment": "Film 2 — la dernière attaque combinée",
-      "pl": 130000
+      "forme": "Base (staff)",
+      "moment": "Film 2 — sc. 17 : Chronox applaudit, debout sur un lampadaire",
+      "pl": 15000
      },
      "droite": {
       "perso": "Chronox",
@@ -3682,14 +4277,14 @@
      "gauche": {
       "perso": "Luna",
       "cle": "luna",
-      "image": "r29_2",
+      "image": "r13_0",
       "regarde": "D",
-      "forme": "[Feu + éclair vert — avec Hanane]",
-      "moment": "Film 2 — la dernière attaque combinée",
-      "pl": 130000
+      "forme": "Base (staff)",
+      "moment": "Film 2 — sc. 17 : Chronox applaudit, debout sur un lampadaire",
+      "pl": 15000
      },
      "droite": {
-      "perso": "Super Metallix",
+      "perso": "Metallix",
       "cle": "supermetallix",
       "image": "r5_5",
       "regarde": "D",
@@ -3701,16 +4296,96 @@
     },
     {
      "gauche": {
-      "perso": "Chann",
-      "cle": "chann",
-      "image": "r0_0",
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r3_15",
       "regarde": "G",
-      "forme": "[Protection de l'école]",
-      "moment": "Film 2 — le bâtiment ne s'effondre pas",
-      "pl": 10000
+      "forme": "Base [fonce — frappé dès son élan]",
+      "moment": "Film 2 — sc. 17 : Super Metallix apparaît devant lui",
+      "pl": 25000
      },
      "droite": {
-      "perso": "Super Metallix",
+      "perso": "Metallix",
+      "cle": "supermetallix",
+      "image": "r5_5",
+      "regarde": "D",
+      "forme": "MODE SUPER METALLIX (100 %)",
+      "moment": "Film 2 — LIMITEUR DÉSACTIVÉ : une gigantesque aura dorée",
+      "pl": 250000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r23_7",
+      "regarde": "D",
+      "forme": "Base (staff) [tente de l'intercepter — esquivée]",
+      "moment": "Film 2 — sc. 17",
+      "pl": 20000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "supermetallix",
+      "image": "r5_5",
+      "regarde": "D",
+      "forme": "MODE SUPER METALLIX (100 %)",
+      "moment": "Film 2 — LIMITEUR DÉSACTIVÉ : une gigantesque aura dorée",
+      "pl": 250000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Hanane",
+      "cle": "hanane",
+      "image": "r0_8",
+      "regarde": "D",
+      "forme": "Base [éclairs dispersés par son aura]",
+      "moment": "Film 2 — sc. 17",
+      "pl": 25000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "supermetallix",
+      "image": "r5_5",
+      "regarde": "D",
+      "forme": "MODE SUPER METALLIX (100 %)",
+      "moment": "Film 2 — LIMITEUR DÉSACTIVÉ : une gigantesque aura dorée",
+      "pl": 250000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Darky",
+      "cle": "darky",
+      "image": "r9_6",
+      "regarde": "D",
+      "forme": "Base — projeté dans l'école",
+      "moment": "Film 2 — sc. 17",
+      "pl": 1500
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "supermetallix",
+      "image": "r5_5",
+      "regarde": "D",
+      "forme": "MODE SUPER METALLIX (100 %)",
+      "moment": "Film 2 — LIMITEUR DÉSACTIVÉ : une gigantesque aura dorée",
+      "pl": 250000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Sasaki",
+      "cle": "sasaki",
+      "image": "r29_5",
+      "regarde": "G",
+      "forme": "Base — projeté dans l'école",
+      "moment": "Film 2 — sc. 17",
+      "pl": 3000
+     },
+     "droite": {
+      "perso": "Metallix",
       "cle": "supermetallix",
       "image": "r5_5",
       "regarde": "D",
@@ -3730,11 +4405,31 @@
       "pl": 10000
      },
      "droite": {
-      "perso": "Super Metallix",
+      "perso": "Metallix",
+      "cle": "supermetallix",
+      "image": "r5_5",
+      "regarde": "D",
+      "forme": "MODE SUPER METALLIX (100 %)",
+      "moment": "Film 2 — LIMITEUR DÉSACTIVÉ : une gigantesque aura dorée",
+      "pl": 250000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Chann",
+      "cle": "chann",
+      "image": "r0_0",
+      "regarde": "G",
+      "forme": "[Protection de l'école]",
+      "moment": "Film 2 — le bâtiment ne s'effondre pas",
+      "pl": 10000
+     },
+     "droite": {
+      "perso": "Metallix",
       "cle": "supermetallix",
       "image": "r4_3",
       "regarde": "D",
-      "forme": "[Charge qui peut détruire le serveur]",
+      "forme": "Super Metallix [Charge qui peut détruire le serveur]",
       "moment": "Film 2 — Chronox : « Stop. »",
       "pl": 280000
      }
@@ -3786,7 +4481,27 @@
       "image": "r24_6",
       "regarde": "G",
       "forme": "[Seul : détruit le sol]",
-      "moment": "Film 2 — 01:00 → 00:36 : « ÇA FAIT DOUZE SECONDES ! »",
+      "moment": "Film 2 — sc. 18 01:00 → 00:48 : il détruit le sol pour gêner Chronox",
+      "pl": 25000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox",
+      "image": "r4_0",
+      "regarde": "D",
+      "forme": "Base",
+      "moment": "Film 2 — il veut finir le serveur lui-même",
+      "pl": 300000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r27_19",
+      "regarde": "G",
+      "forme": "Base [projeté à travers un bâtiment — revient aussitôt]",
+      "moment": "Film 2 — sc. 18 00:48 → 00:36 : « ÇA FAIT DOUZE SECONDES ! »",
       "pl": 25000
      },
      "droite": {
@@ -3806,7 +4521,7 @@
       "image": "r27_15",
       "regarde": "D",
       "forme": "[Colonne de flammes — avec Erzo]",
-      "moment": "Film 2 — 00:36 → 00:09",
+      "moment": "Film 2 — sc. 18 00:36 → 00:20 : la colonne de flammes s'interpose, attaque à deux avec Erzo",
       "pl": 24000
      },
      "droite": {
@@ -3821,12 +4536,33 @@
     },
     {
      "gauche": {
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r24_8",
+      "regarde": "G",
+      "forme": "Base [percute le bras de Chronox pour libérer Luna]",
+      "moment": "Film 2 — sc. 18 00:20 → 00:09 : Luna saisie au poignet",
+      "pl": 27000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox",
+      "image": "r4_0",
+      "regarde": "D",
+      "forme": "Base",
+      "moment": "Film 2 — il veut finir le serveur lui-même",
+      "pl": 300000
+     },
+     "info": "Les deux sont projetés en arrière."
+    },
+    {
+     "gauche": {
       "perso": "Hanane",
       "cle": "hanane",
       "image": "r7_4",
       "regarde": "D",
       "forme": "IMMENSE AURA VERTE [rayon géant à deux mains]",
-      "moment": "Film 2 — 00:00 : le rayon engloutit Chronox",
+      "moment": "Film 2 — sc. 18 00:00 : le rayon engloutit Chronox",
       "pl": 90000
      },
      "droite": {
@@ -3908,11 +4644,11 @@
     },
     {
      "gauche": {
-      "perso": "Ashura",
+      "perso": "Ashura + Ink",
       "cle": "ashura",
       "image": "r26_5",
       "regarde": "D",
-      "forme": "[Chaos Spears redirigées par Ink]",
+      "forme": "Attaque combinée [Chaos Spears redirigées par la télékinésie]",
       "moment": "Film 2 — pour la première fois, Chronox doit se défendre",
       "pl": 70000
      },
@@ -3926,6 +4662,27 @@
       "pl": 300000
      },
      "info": "Ink + Ashura ensemble : il recule de plusieurs mètres."
+    },
+    {
+     "gauche": {
+      "perso": "Ashura",
+      "cle": "ashura",
+      "image": "r23_1",
+      "regarde": "D",
+      "forme": "Base (staff) [appuis sur les plateformes de terrain soulevées par Ink]",
+      "moment": "Film 2 — sc. 20 : le combat s'intensifie",
+      "pl": 30000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox",
+      "image": "r9_0",
+      "regarde": "D",
+      "forme": "Base",
+      "moment": "Film 2 — les derniers défenseurs",
+      "pl": 300000
+     },
+     "info": "Chronox s'adapte : il neutralise la télékinésie un instant et frappe Ashura ; Ink projeté vers l'école."
     },
     {
      "gauche": {
@@ -3986,6 +4743,27 @@
       "moment": "Film 2 — CONTACT DIRECT : FATAL",
       "pl": 450000
      }
+    },
+    {
+     "gauche": {
+      "perso": "Ink",
+      "cle": "ink",
+      "image": "r4_7",
+      "regarde": "D",
+      "forme": "Sans limites [attaque frontale : clash télékinésie contre rayon noir]",
+      "moment": "Film 2 — sc. 20 : il tient, puis le rayon dévore son énergie",
+      "pl": 300000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox",
+      "image": "r14_6",
+      "regarde": "D",
+      "forme": "[Puissance augmentée : sphère noire]",
+      "moment": "Film 2 — CONTACT DIRECT : FATAL",
+      "pl": 450000
+     },
+     "info": "ATTAQUE DE SUPPRESSION DÉTECTÉE."
     },
     {
      "gauche": {
@@ -4051,11 +4829,11 @@
      "gauche": {
       "perso": "Evan",
       "cle": "evan2",
-      "image": "r1_0",
+      "image": "r7_2",
       "regarde": "D",
-      "forme": "FIN DE L'ENTRAÎNEMENT",
-      "moment": "Film 2 — au camp, quelques minutes plus tôt : « Ton véritable entraînement commence maintenant. »",
-      "pl": 900000
+      "forme": "Départ du camp (« Mais j'ai pas terminé. »)",
+      "moment": "Film 2 — sc. 21 au camp, quelques minutes plus tôt : « Ton véritable entraînement commence maintenant. »",
+      "pl": 1000000
      },
      "droite": {
       "perso": "Chronox",
@@ -4073,9 +4851,9 @@
       "cle": "evan2",
       "image": "r62_2",
       "regarde": "D",
-      "forme": "Entraîné + dispositif anti-cheat",
-      "moment": "Film 2 — adieux au Maître : « Rappelle-toi ce que tu as appris. »",
-      "pl": 950000
+      "forme": "Entraînement interrompu — le Maître réactive le dispositif",
+      "moment": "Film 2 — sc. 21 les adieux : « Rappelle-toi ce que tu as appris. »",
+      "pl": 1000000
      },
      "droite": {
       "perso": "Chronox",
@@ -4125,7 +4903,7 @@
       "pl": 1000000
      },
      "droite": {
-      "perso": "Super Metallix",
+      "perso": "Metallix",
       "cle": "supermetallix",
       "image": "r5_7",
       "regarde": "D",
@@ -4145,11 +4923,11 @@
       "pl": 1000000
      },
      "droite": {
-      "perso": "Super Metallix",
+      "perso": "Metallix",
       "cle": "supermetallix",
       "image": "r5_16",
       "regarde": "D",
-      "forme": "[Ruée à vitesse extrême]",
+      "forme": "Super Metallix [Ruée à vitesse extrême]",
       "moment": "Film 2 — « Erreur de collision. Cible non touchée. »",
       "pl": 260000
      }
@@ -4162,14 +4940,14 @@
       "regarde": "D",
       "forme": "[Frappes invisibles, sans s'arrêter de marcher]",
       "moment": "Film 2 — Super Metallix explose derrière lui",
-      "pl": 1100000
+      "pl": 1000000
      },
      "droite": {
-      "perso": "Super Metallix",
+      "perso": "Metallix",
       "cle": "supermetallix",
       "image": "r5_16",
       "regarde": "D",
-      "forme": "[Ruée à vitesse extrême]",
+      "forme": "Super Metallix [Ruée à vitesse extrême]",
       "moment": "Film 2 — « Erreur de collision. Cible non touchée. »",
       "pl": 260000
      },
@@ -4183,35 +4961,35 @@
       "regarde": "D",
       "forme": "[Frappes invisibles, sans s'arrêter de marcher]",
       "moment": "Film 2 — Super Metallix explose derrière lui",
-      "pl": 1100000
+      "pl": 1000000
      },
      "droite": {
       "perso": "Chronox",
       "cle": "chronox",
       "image": "r9_0",
       "regarde": "D",
-      "forme": "Base",
-      "moment": "Film 2 — Evan contre Chronox : il bloque son poing d'une main",
+      "forme": "Puissance augmentée [poing bloqué d'une main]",
+      "moment": "Film 2 — sc. 23 : Evan bloque son poing et le frappe au ventre",
       "pl": 450000
      }
     },
     {
      "gauche": {
       "perso": "Evan",
-      "cle": "evan",
-      "image": "r7_16",
-      "regarde": "G",
-      "forme": "Entraîné [Homing attack ×3]",
-      "moment": "Film 2 — la poursuite sur le toit",
-      "pl": 1050000
+      "cle": "evan2",
+      "image": "r28_16",
+      "regarde": "D",
+      "forme": "Entraîné [frappe avant la fin de sa téléportation, coup de pied]",
+      "moment": "Film 2 — sc. 23 : les impacts autour de l'école",
+      "pl": 1000000
      },
      "droite": {
       "perso": "Chronox",
       "cle": "chronox",
       "image": "r9_0",
       "regarde": "D",
-      "forme": "Base",
-      "moment": "Film 2 — Evan contre Chronox : il bloque son poing d'une main",
+      "forme": "Puissance augmentée [poing bloqué d'une main]",
+      "moment": "Film 2 — sc. 23 : Evan bloque son poing et le frappe au ventre",
       "pl": 450000
      },
      "info": "Ink : « Il gaspille presque plus d'énergie. »"
@@ -4219,12 +4997,54 @@
     {
      "gauche": {
       "perso": "Evan",
-      "cle": "evan",
-      "image": "r7_16",
-      "regarde": "G",
-      "forme": "Entraîné [Homing attack ×3]",
-      "moment": "Film 2 — la poursuite sur le toit",
-      "pl": 1050000
+      "cle": "evan2",
+      "image": "r28_16",
+      "regarde": "D",
+      "forme": "Entraîné [frappe avant la fin de sa téléportation, coup de pied]",
+      "moment": "Film 2 — sc. 23 : les impacts autour de l'école",
+      "pl": 1000000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox",
+      "image": "r9_0",
+      "regarde": "D",
+      "forme": "Accélère ses attaques",
+      "moment": "Film 2 — sc. 23 : les échanges d'abord équilibrés",
+      "pl": 900000
+     },
+     "info": "D'abord équilibrés…"
+    },
+    {
+     "gauche": {
+      "perso": "Evan",
+      "cle": "evan2",
+      "image": "r37_3",
+      "regarde": "D",
+      "forme": "Entraîné [suit le rythme, puis le dépasse]",
+      "moment": "Film 2 — sc. 23 : chaque coup manqué, une ouverture",
+      "pl": 1000000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox",
+      "image": "r9_0",
+      "regarde": "D",
+      "forme": "Accélère ses attaques",
+      "moment": "Film 2 — sc. 23 : les échanges d'abord équilibrés",
+      "pl": 900000
+     },
+     "info": "…puis de plus en plus favorables à Evan. Hanane : « Il est parti combien de temps, au juste ? »"
+    },
+    {
+     "gauche": {
+      "perso": "Evan",
+      "cle": "evan2",
+      "image": "r37_3",
+      "regarde": "D",
+      "forme": "Entraîné [suit le rythme, puis le dépasse]",
+      "moment": "Film 2 — sc. 23 : chaque coup manqué, une ouverture",
+      "pl": 1000000
      },
      "droite": {
       "perso": "Chronox",
@@ -4232,8 +5052,8 @@
       "image": "r14_6",
       "regarde": "D",
       "forme": "[Rayon de suppression]",
-      "moment": "Film 2 — « Utilisateur introuvable. »",
-      "pl": 700000
+      "moment": "Film 2 — sc. 23 : « Utilisateur introuvable. »",
+      "pl": 950000
      }
     },
     {
@@ -4244,7 +5064,7 @@
       "regarde": "D",
       "forme": "[Absorption du rayon : sphère bleue]",
       "moment": "Film 2 — « Tentative de suppression bloquée. Protection externe active. »",
-      "pl": 1700000
+      "pl": 1900000
      },
      "droite": {
       "perso": "Chronox",
@@ -4252,9 +5072,10 @@
       "image": "r14_6",
       "regarde": "D",
       "forme": "[Rayon de suppression]",
-      "moment": "Film 2 — « Utilisateur introuvable. »",
-      "pl": 700000
-     }
+      "moment": "Film 2 — sc. 23 : « Utilisateur introuvable. »",
+      "pl": 950000
+     },
+     "info": "Sa puissance + l'énergie du rayon absorbé."
     },
     {
      "gauche": {
@@ -4264,7 +5085,7 @@
       "regarde": "D",
       "forme": "[Rayon bleu renvoyé]",
       "moment": "Film 2 — « Je crois que c'est à toi. »",
-      "pl": 1700000
+      "pl": 1900000
      },
      "droite": {
       "perso": "Chronox",
@@ -4272,8 +5093,8 @@
       "image": "r14_6",
       "regarde": "D",
       "forme": "[Rayon de suppression]",
-      "moment": "Film 2 — « Utilisateur introuvable. »",
-      "pl": 700000
+      "moment": "Film 2 — sc. 23 : « Utilisateur introuvable. »",
+      "pl": 950000
      },
      "info": "Evan entraîné bat Chronox base."
     },
@@ -4285,27 +5106,7 @@
       "regarde": "D",
       "forme": "[Rayon bleu renvoyé]",
       "moment": "Film 2 — « Je crois que c'est à toi. »",
-      "pl": 1700000
-     },
-     "droite": {
-      "perso": "Chronox",
-      "cle": "chronox",
-      "image": "r8_31",
-      "regarde": "D",
-      "forme": "Endommagé — l'aura grandit",
-      "moment": "Film 2 — il ouvre les archives des serveurs supprimés",
-      "pl": 600000
-     }
-    },
-    {
-     "gauche": {
-      "perso": "Alfa",
-      "cle": "alfa",
-      "image": "r25_7",
-      "regarde": "D",
-      "forme": "Alfa (souvenir)",
-      "moment": "Film 2 — SERVEUR SUPPRIMÉ — PROPRIÉTAIRE : COMPTE INTROUVABLE",
-      "pl": 30000
+      "pl": 1900000
      },
      "droite": {
       "perso": "Chronox",
@@ -4316,27 +5117,7 @@
       "moment": "Film 2 — il ouvre les archives des serveurs supprimés",
       "pl": 600000
      },
-     "info": "« Elle n'existe plus. »"
-    },
-    {
-     "gauche": {
-      "perso": "Alfa",
-      "cle": "alfa",
-      "image": "r29_2",
-      "regarde": "D",
-      "forme": "Alfa [flamme] (souvenir)",
-      "moment": "Film 2 — les souvenirs d'Evan et d'Ashura",
-      "pl": 32000
-     },
-     "droite": {
-      "perso": "Chronox",
-      "cle": "chronox",
-      "image": "r8_31",
-      "regarde": "D",
-      "forme": "Endommagé — l'aura grandit",
-      "moment": "Film 2 — il ouvre les archives des serveurs supprimés",
-      "pl": 600000
-     }
+     "info": "Archives : SERVEUR SUPPRIMÉ — PROPRIÉTAIRE : COMPTE INTROUVABLE. Alfa (souvenir, avatar rond, puissance inconnue) : « Elle n'existe plus. »"
     },
     {
      "gauche": {
@@ -4382,7 +5163,7 @@
      "gauche": {
       "perso": "Evan",
       "cle": "darkevan",
-      "image": "r40_30",
+      "image": "r43_8",
       "regarde": "D",
       "forme": "DARK EVAN [explosion d'aura sombre]",
       "moment": "Film 2 — les couleurs s'assombrissent",
@@ -4406,7 +5187,7 @@
       "image": "r9_9",
       "regarde": "D",
       "forme": "DARK EVAN",
-      "moment": "Film 2 — le ping-pong avec Dark Ashura",
+      "moment": "Film 2 — sc. 25 le ping-pong : Chronox renvoyé de Dark Evan à Dark Ashura",
       "pl": 1500000
      },
      "droite": {
@@ -4426,7 +5207,7 @@
       "image": "r14_14",
       "regarde": "D",
       "forme": "Dark Ashura [Lances du chaos rouges]",
-      "moment": "Film 2 — le ping-pong",
+      "moment": "Film 2 — sc. 25 le ping-pong : lances du chaos rouges",
       "pl": 420000
      },
      "droite": {
@@ -4527,7 +5308,7 @@
       "image": "r19_4",
       "regarde": "D",
       "forme": "Calmé, redevenu normal",
-      "moment": "Film 2 — il pense à Luna",
+      "moment": "Film 2 — sc. 25 : le souvenir d'Alfa laisse place à Luna, sa main sur son bras",
       "pl": 18000
      },
      "droite": {
@@ -4542,13 +5323,13 @@
     },
     {
      "gauche": {
-      "perso": "Ashura",
-      "cle": "ashura",
-      "image": "r19_4",
+      "perso": "Evan",
+      "cle": "evan2",
+      "image": "r2_0",
       "regarde": "D",
-      "forme": "Calmé, redevenu normal",
-      "moment": "Film 2 — il pense à Luna",
-      "pl": 18000
+      "forme": "Entraîné [se remet en garde]",
+      "moment": "Film 2 — sc. 26 : la forme cristal, ciel noir",
+      "pl": 1000000
      },
      "droite": {
       "perso": "Chronox",
@@ -4556,10 +5337,31 @@
       "image": "r3_0",
       "regarde": "D",
       "forme": "FORME CRISTAL (véritable forme)",
-      "moment": "Film 2 — ciel noir, interfaces en erreur",
+      "moment": "Film 2 — sc. 26 : il ne change pas de taille, seule son énergie se densifie",
       "pl": 2000000
      },
      "info": "Deux fois Evan entraîné — et ça grandit encore."
+    },
+    {
+     "gauche": {
+      "perso": "Evan",
+      "cle": "evan2",
+      "image": "r57_10",
+      "regarde": "D",
+      "forme": "Entraîné — dominé [frappé avant de réagir, forcé de reculer]",
+      "moment": "Film 2 — sc. 26 : chaque déplacement anticipé",
+      "pl": 1000000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r32_0",
+      "regarde": "D",
+      "forme": "Cristal [anticipe et contre chaque mouvement]",
+      "moment": "Film 2 — sc. 26 : environ deux fois la puissance d'Evan",
+      "pl": 2000000
+     },
+     "info": "« Même si je tiens un moment… Je gagnerai jamais comme ça. »"
     },
     {
      "gauche": {
@@ -4567,8 +5369,8 @@
       "cle": "ashura",
       "image": "r19_4",
       "regarde": "D",
-      "forme": "Calmé, redevenu normal",
-      "moment": "Film 2 — il pense à Luna",
+      "forme": "Calmé [intervient — écarté aussitôt]",
+      "moment": "Film 2 — sc. 26",
       "pl": 18000
      },
      "droite": {
@@ -4576,8 +5378,68 @@
       "cle": "chronox2",
       "image": "r32_0",
       "regarde": "D",
-      "forme": "Cristal [menace]",
-      "moment": "Film 2 — il anticipe et contre chaque mouvement",
+      "forme": "Cristal [anticipe et contre chaque mouvement]",
+      "moment": "Film 2 — sc. 26 : environ deux fois la puissance d'Evan",
+      "pl": 2000000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Ink",
+      "cle": "ink",
+      "image": "r4_1",
+      "regarde": "D",
+      "forme": "Base (fondateur) [télékinésie brisée au contact de l'aura]",
+      "moment": "Film 2 — sc. 26",
+      "pl": 32000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r32_0",
+      "regarde": "D",
+      "forme": "Cristal [anticipe et contre chaque mouvement]",
+      "moment": "Film 2 — sc. 26 : environ deux fois la puissance d'Evan",
+      "pl": 2000000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Evan",
+      "cle": "evan2",
+      "image": "r45_3",
+      "regarde": "D",
+      "forme": "Entraîné [bloque de justesse les projectiles lancés vers les membres]",
+      "moment": "Film 2 — sc. 26",
+      "pl": 1000000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r32_0",
+      "regarde": "D",
+      "forme": "Cristal [anticipe et contre chaque mouvement]",
+      "moment": "Film 2 — sc. 26 : environ deux fois la puissance d'Evan",
+      "pl": 2000000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Evan",
+      "cle": "evan2",
+      "image": "r82_10",
+      "regarde": "D",
+      "forme": "Propriétaire [ouvre la gestion des rôles]",
+      "moment": "Film 2 — sc. 26 : flash du Maître, « Voilà pourquoi tu échoues. »",
+      "pl": 1000000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r32_0",
+      "regarde": "D",
+      "forme": "Cristal [l'aura grandit encore]",
+      "moment": "Film 2 — sc. 26 : il observe, amusé",
       "pl": 2100000
      }
     },
@@ -4596,8 +5458,8 @@
       "cle": "chronox2",
       "image": "r32_0",
       "regarde": "D",
-      "forme": "Cristal [menace]",
-      "moment": "Film 2 — il anticipe et contre chaque mouvement",
+      "forme": "Cristal [l'aura grandit encore]",
+      "moment": "Film 2 — sc. 26 : il observe, amusé",
       "pl": 2100000
      },
      "info": "« Tu vas rester avec nous, toi. »"
@@ -4617,8 +5479,8 @@
       "cle": "chronox2",
       "image": "r32_0",
       "regarde": "D",
-      "forme": "Cristal [menace]",
-      "moment": "Film 2 — il anticipe et contre chaque mouvement",
+      "forme": "Cristal [l'aura grandit encore]",
+      "moment": "Film 2 — sc. 26 : il observe, amusé",
       "pl": 2100000
      }
     },
@@ -4629,7 +5491,7 @@
       "image": "r0_11",
       "regarde": "G",
       "forme": "RÔLE FONDATEUR",
-      "moment": "Film 2 — « HEIN ?! »",
+      "moment": "Film 2 — sc. 26 « RÔLE ATTRIBUÉ : FONDATEUR. » : Erzo hésite, puis serre les poings",
       "pl": 130000
      },
      "droite": {
@@ -4637,8 +5499,8 @@
       "cle": "chronox2",
       "image": "r32_0",
       "regarde": "D",
-      "forme": "Cristal [menace]",
-      "moment": "Film 2 — il anticipe et contre chaque mouvement",
+      "forme": "Cristal [l'aura grandit encore]",
+      "moment": "Film 2 — sc. 26 : il observe, amusé",
       "pl": 2100000
      }
     },
@@ -4657,8 +5519,8 @@
       "cle": "chronox2",
       "image": "r32_0",
       "regarde": "D",
-      "forme": "Cristal [menace]",
-      "moment": "Film 2 — il anticipe et contre chaque mouvement",
+      "forme": "Cristal [l'aura grandit encore]",
+      "moment": "Film 2 — sc. 26 : il observe, amusé",
       "pl": 2100000
      }
     },
@@ -4677,8 +5539,8 @@
       "cle": "chronox2",
       "image": "r32_0",
       "regarde": "D",
-      "forme": "Cristal [menace]",
-      "moment": "Film 2 — il anticipe et contre chaque mouvement",
+      "forme": "Cristal [l'aura grandit encore]",
+      "moment": "Film 2 — sc. 26 : il observe, amusé",
       "pl": 2100000
      }
     }
@@ -4692,7 +5554,7 @@
      "gauche": {
       "perso": "Sasaki",
       "cle": "sasaki",
-      "image": "r14_16",
+      "image": "r14_2",
       "regarde": "G",
       "forme": "[Canon : repousse un Metallix]",
       "moment": "Film 2 — les couloirs de l'école : « Ils sont trop forts ! »",
@@ -4732,10 +5594,30 @@
      "gauche": {
       "perso": "Chann",
       "cle": "chann",
-      "image": "r14_7",
+      "image": "r0_0",
       "regarde": "G",
-      "forme": "[Marteau]",
-      "moment": "Film 2 — projetée contre le mur : installation à 91 %",
+      "forme": "Sécurité [installation de l'anti-raid — projetée contre le mur]",
+      "moment": "Film 2 — sc. 27 : un Metallix traverse la porte, installation interrompue à 91 %",
+      "pl": 2000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix2",
+      "image": "r3_5",
+      "regarde": "D",
+      "forme": "Metallix en série (opérationnels)",
+      "moment": "Film 2 — les couloirs de l'école",
+      "pl": 100000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Sasaki",
+      "cle": "sasaki",
+      "image": "r46_25",
+      "regarde": "G",
+      "forme": "Base [canon endommagé]",
+      "moment": "Film 2 — sc. 27 : il tente d'arrêter le robot",
       "pl": 3000
      },
      "droite": {
@@ -4796,12 +5678,92 @@
    "etapes": [
     {
      "gauche": {
+      "perso": "Ink",
+      "cle": "ink",
+      "image": "r4_4",
+      "regarde": "D",
+      "forme": "Rôle Fondateur [tente d'immobiliser Chronox]",
+      "moment": "Film 2 — sc. 28 : les cinq fondateurs contre la forme cristal",
+      "pl": 150000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r3_0",
+      "regarde": "D",
+      "forme": "Cristal",
+      "moment": "Film 2 — « Vous n'avez pas changé votre nature. »",
+      "pl": 2200000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r24_8",
+      "regarde": "G",
+      "forme": "Rôle Fondateur [attaque par un côté]",
+      "moment": "Film 2 — sc. 28",
+      "pl": 130000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r3_0",
+      "regarde": "D",
+      "forme": "Cristal",
+      "moment": "Film 2 — « Vous n'avez pas changé votre nature. »",
+      "pl": 2200000
+     }
+    },
+    {
+     "gauche": {
       "perso": "Ashura",
       "cle": "ashura",
       "image": "r19_4",
       "regarde": "D",
-      "forme": "Rôle Fondateur",
-      "moment": "Film 2 — les cinq fondateurs contre la forme cristal",
+      "forme": "Rôle Fondateur [attaque de l'autre côté]",
+      "moment": "Film 2 — sc. 28 : les cinq fondateurs contre la forme cristal",
+      "pl": 120000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r3_0",
+      "regarde": "D",
+      "forme": "Cristal",
+      "moment": "Film 2 — « Vous n'avez pas changé votre nature. »",
+      "pl": 2200000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r24_16",
+      "regarde": "D",
+      "forme": "Rôle Fondateur [barrières de flammes pour protéger les autres]",
+      "moment": "Film 2 — sc. 28",
+      "pl": 100000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r3_0",
+      "regarde": "D",
+      "forme": "Cristal",
+      "moment": "Film 2 — « Vous n'avez pas changé votre nature. »",
+      "pl": 2200000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Hanane",
+      "cle": "hanane",
+      "image": "r2_2",
+      "regarde": "D",
+      "forme": "Rôle Fondateur [parcourt le champ de bataille à grande vitesse]",
+      "moment": "Film 2 — sc. 28",
       "pl": 120000
      },
      "droite": {
@@ -4813,7 +5775,7 @@
       "moment": "Film 2 — « Vous n'avez pas changé votre nature. »",
       "pl": 2200000
      },
-     "info": "Vague d'énergie noire : tout le groupe au sol."
+     "info": "Vague d'énergie noire : tout le groupe projeté au sol."
     },
     {
      "gauche": {
@@ -4861,7 +5823,7 @@
       "perso": "Luna",
       "cle": "luna",
       "image": "r18_14",
-      "regarde": "G",
+      "regarde": "F",
       "forme": "BURNING LUNA",
       "moment": "Film 2 — ses flammes changent de couleur",
       "pl": 450000
@@ -4923,7 +5885,7 @@
       "image": "r5_8",
       "regarde": "D",
       "forme": "Super Ashura [Chaos Control + Chaos Spears dorées]",
-      "moment": "Film 2 — le combat aérien",
+      "moment": "Film 2 — sc. 28 combat aérien : Chaos Control autour de lui, Chaos Spears dorées",
       "pl": 620000
      },
      "droite": {
@@ -4943,7 +5905,7 @@
       "image": "r7_4",
       "regarde": "D",
       "forme": "Super Hanane [vitesse + éclairs verts]",
-      "moment": "Film 2 — Chronox ne peut plus anticiper",
+      "moment": "Film 2 — sc. 28 combat aérien : sa vitesse empêche Chronox d'anticiper",
       "pl": 620000
      },
      "droite": {
@@ -4961,9 +5923,9 @@
       "perso": "Luna",
       "cle": "luna",
       "image": "r18_14",
-      "regarde": "G",
+      "regarde": "F",
       "forme": "Burning Luna [tourbillons de flammes]",
-      "moment": "Film 2 — le combat aérien",
+      "moment": "Film 2 — sc. 28 combat aérien : les tourbillons de flammes enferment Chronox",
       "pl": 460000
      },
      "droite": {
@@ -4983,7 +5945,7 @@
       "image": "r3_12",
       "regarde": "D",
       "forme": "Super Ink [tous les débris écrasés sur lui]",
-      "moment": "Film 2 — le combat aérien",
+      "moment": "Film 2 — sc. 28 combat aérien : tous les débris écrasés d'un coup sur Chronox",
       "pl": 660000
      },
      "droite": {
@@ -5003,7 +5965,7 @@
       "image": "r24_8",
       "regarde": "G",
       "forme": "Hyper Erzo [coup monstrueux qui perce l'aura]",
-      "moment": "Film 2 — le combat aérien, au ralenti",
+      "moment": "Film 2 — sc. 28 combat aérien : par le dessus, le poing traverse les barrières de son aura",
       "pl": 800000
      },
      "droite": {
@@ -5023,7 +5985,7 @@
       "image": "r24_8",
       "regarde": "G",
       "forme": "Hyper Erzo [coup monstrueux qui perce l'aura]",
-      "moment": "Film 2 — le combat aérien, au ralenti",
+      "moment": "Film 2 — sc. 28 combat aérien : par le dessus, le poing traverse les barrières de son aura",
       "pl": 800000
      },
      "droite": {
@@ -5044,7 +6006,7 @@
       "image": "r24_8",
       "regarde": "G",
       "forme": "Hyper Erzo [coup monstrueux qui perce l'aura]",
-      "moment": "Film 2 — le combat aérien, au ralenti",
+      "moment": "Film 2 — sc. 28 combat aérien : par le dessus, le poing traverse les barrières de son aura",
       "pl": 800000
      },
      "droite": {
@@ -5080,9 +6042,91 @@
     },
     {
      "gauche": {
+      "perso": "Erzo",
+      "cle": "hypererzo",
+      "image": "r24_8",
+      "regarde": "G",
+      "forme": "Hyper Erzo [fonce — bloqué, renvoyé vers le sol]",
+      "moment": "Film 2 — sc. 30 jusqu'au dernier",
+      "pl": 800000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r30_7",
+      "regarde": "D",
+      "forme": "Cristal [évolution sans fin]",
+      "moment": "Film 2 — « IL EST ENCORE PLUS FORT ! »",
+      "pl": 3500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Ink",
+      "cle": "superink",
+      "image": "r4_1",
+      "regarde": "D",
+      "forme": "Super Ink [tente de rattraper Erzo — frappé à son tour]",
+      "moment": "Film 2 — sc. 30",
+      "pl": 650000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r30_7",
+      "regarde": "D",
+      "forme": "Cristal [évolution sans fin]",
+      "moment": "Film 2 — « IL EST ENCORE PLUS FORT ! »",
+      "pl": 3500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Luna + Hanane",
+      "cle": "luna",
+      "image": "r18_14",
+      "regarde": "F",
+      "forme": "Burning Luna + Super Hanane [attaques combinées — traversées]",
+      "moment": "Film 2 — sc. 30",
+      "pl": 1080000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r30_7",
+      "regarde": "D",
+      "forme": "Cristal [évolution sans fin]",
+      "moment": "Film 2 — « IL EST ENCORE PLUS FORT ! »",
+      "pl": 3500000
+     },
+     "info": "Chronox traverse leur énergie et les projette dans des directions opposées."
+    },
+    {
+     "gauche": {
+      "perso": "Ashura",
+      "cle": "superashura",
+      "image": "r21_2",
+      "regarde": "D",
+      "forme": "Super Ashura [plusieurs coups — saisi au cou, projeté au sol]",
+      "moment": "Film 2 — sc. 30 : il repense au serveur Undertale",
+      "pl": 600000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r30_7",
+      "regarde": "D",
+      "forme": "Cristal [évolution sans fin]",
+      "moment": "Film 2 — « IL EST ENCORE PLUS FORT ! »",
+      "pl": 3500000
+     },
+     "info": "Cette fois, il refuse de tomber."
+    },
+    {
+     "gauche": {
       "perso": "Evan",
       "cle": "superevan",
-      "image": "r40_30",
+      "image": "r43_10",
       "regarde": "D",
       "forme": "Super Evan [surcharge, aura qui blanchit]",
       "moment": "Film 2 — seul dans l'espace : « Limite recommandée dépassée. »",
@@ -5120,6 +6164,46 @@
     },
     {
      "gauche": {
+      "perso": "Darky",
+      "cle": "darky",
+      "image": "r5_3",
+      "regarde": "D",
+      "forme": "Base [lève la main vers le ciel]",
+      "moment": "Film 2 — sc. 32 : à côté de Chann, le dispositif secondaire actif",
+      "pl": 1500
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r30_7",
+      "regarde": "D",
+      "forme": "Cristal [évolution sans fin]",
+      "moment": "Film 2 — « IL EST ENCORE PLUS FORT ! »",
+      "pl": 3500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Sasaki",
+      "cle": "sasaki",
+      "image": "r42_12",
+      "regarde": "F",
+      "forme": "Base [lève la main, surveille les mesures d'énergie]",
+      "moment": "Film 2 — sc. 32 : devant l'école",
+      "pl": 3000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r30_7",
+      "regarde": "D",
+      "forme": "Cristal [évolution sans fin]",
+      "moment": "Film 2 — « IL EST ENCORE PLUS FORT ! »",
+      "pl": 3500000
+     }
+    },
+    {
+     "gauche": {
       "perso": "Evan",
       "cle": "superevan",
       "image": "r43_11",
@@ -5127,6 +6211,86 @@
       "forme": "SUPER EVAN + ÉNERGIE COLLECTIVE",
       "moment": "Film 2 — « Autodestruction interrompue. » — « Je rentre après ça. »",
       "pl": 6000000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r30_7",
+      "regarde": "D",
+      "forme": "Cristal [évolution sans fin]",
+      "moment": "Film 2 — « IL EST ENCORE PLUS FORT ! »",
+      "pl": 3500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Ink",
+      "cle": "superink",
+      "image": "r4_4",
+      "regarde": "D",
+      "forme": "Super Ink [immobilise brièvement Chronox]",
+      "moment": "Film 2 — sc. 33 : « J'ai besoin d'une dernière ouverture. »",
+      "pl": 650000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r30_7",
+      "regarde": "D",
+      "forme": "Cristal [évolution sans fin]",
+      "moment": "Film 2 — « IL EST ENCORE PLUS FORT ! »",
+      "pl": 3500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Hanane",
+      "cle": "superhanane",
+      "image": "r7_4",
+      "regarde": "D",
+      "forme": "Super Hanane [fonce, attaque électrique]",
+      "moment": "Film 2 — sc. 33",
+      "pl": 620000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r30_7",
+      "regarde": "D",
+      "forme": "Cristal [évolution sans fin]",
+      "moment": "Film 2 — « IL EST ENCORE PLUS FORT ! »",
+      "pl": 3500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Erzo",
+      "cle": "hypererzo",
+      "image": "r11_10",
+      "regarde": "G",
+      "forme": "Hyper Erzo [arrive par-dessous, le projette en l'air]",
+      "moment": "Film 2 — sc. 33",
+      "pl": 800000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r30_7",
+      "regarde": "D",
+      "forme": "Cristal [évolution sans fin]",
+      "moment": "Film 2 — « IL EST ENCORE PLUS FORT ! »",
+      "pl": 3500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r18_14",
+      "regarde": "F",
+      "forme": "Burning Luna [tourbillon de flammes]",
+      "moment": "Film 2 — sc. 33",
+      "pl": 460000
      },
      "droite": {
       "perso": "Chronox",
@@ -5201,12 +6365,192 @@
     },
     {
      "gauche": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r18_14",
+      "regarde": "F",
+      "forme": "Burning Luna [boules de feu — détruites au contact de l'aura]",
+      "moment": "Film 2 — sc. 35 : au-dessus du serveur, face au clash",
+      "pl": 460000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Hanane",
+      "cle": "superhanane",
+      "image": "r7_4",
+      "regarde": "D",
+      "forme": "Super Hanane [éclairs — détruits au contact de l'aura]",
+      "moment": "Film 2 — sc. 35",
+      "pl": 620000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
       "perso": "Sasaki",
       "cle": "sasaki",
-      "image": "r47_9",
+      "image": "r16_12",
       "regarde": "G",
-      "forme": "[CANON chargé de l'énergie des cinq — 220 %]",
-      "moment": "Film 2 — « TIENS, C'EST POUR LE SERVEUR ! »",
+      "forme": "Base [vol à deux queues, canon partiellement réparé]",
+      "moment": "Film 2 — sc. 35 : « Si vous me donnez tous votre énergie… »",
+      "pl": 6000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Ashura",
+      "cle": "superashura",
+      "image": "r1_8",
+      "regarde": "D",
+      "forme": "Super Ashura [transfère son énergie au canon — le premier]",
+      "moment": "Film 2 — sc. 35",
+      "pl": 500000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r18_14",
+      "regarde": "F",
+      "forme": "Burning Luna [transfère son énergie au canon]",
+      "moment": "Film 2 — sc. 35",
+      "pl": 460000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Erzo",
+      "cle": "hypererzo",
+      "image": "r24_6",
+      "regarde": "G",
+      "forme": "Hyper Erzo [transfère son énergie au canon]",
+      "moment": "Film 2 — sc. 35",
+      "pl": 800000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Hanane",
+      "cle": "superhanane",
+      "image": "r8_1",
+      "regarde": "D",
+      "forme": "Super Hanane [transfère son énergie au canon]",
+      "moment": "Film 2 — sc. 35",
+      "pl": 620000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Ink",
+      "cle": "superink",
+      "image": "r5_0",
+      "regarde": "D",
+      "forme": "Super Ink [transfère son énergie au canon]",
+      "moment": "Film 2 — sc. 35",
+      "pl": 650000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Canon de Sasaki",
+      "cle": "sasaki",
+      "image": "r14_2",
+      "regarde": "G",
+      "forme": "Canon [150 %]",
+      "moment": "Film 2 — sc. 35 : le canon brille de plusieurs couleurs",
+      "pl": 2000000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Canon de Sasaki",
+      "cle": "sasaki",
+      "image": "r14_2",
+      "regarde": "G",
+      "forme": "Canon chargé de l'énergie des cinq [220 % — limite dépassée]",
+      "moment": "Film 2 — sc. 35 : des éclairs parcourent sa structure",
       "pl": 3000000
      },
      "droite": {
@@ -5221,12 +6565,92 @@
     },
     {
      "gauche": {
+      "perso": "Ashura",
+      "cle": "ashura",
+      "image": "r19_4",
+      "regarde": "D",
+      "forme": "Redevenu normal (énergie donnée au canon)",
+      "moment": "Film 2 — sc. 35",
+      "pl": 18000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r13_0",
+      "regarde": "D",
+      "forme": "Redevenue normale (énergie donnée au canon)",
+      "moment": "Film 2 — sc. 35",
+      "pl": 15000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r25_14",
+      "regarde": "G",
+      "forme": "Redevenu normal — tombe aussitôt",
+      "moment": "Film 2 — sc. 35 : rattrapé par Ink",
+      "pl": 14000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Hanane",
+      "cle": "hanane",
+      "image": "r0_0",
+      "regarde": "D",
+      "forme": "Redevenue normale (énergie donnée au canon)",
+      "moment": "Film 2 — sc. 35",
+      "pl": 13000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r25_3",
+      "regarde": "D",
+      "forme": "[Rayon noir]",
+      "moment": "Film 2 — « JE N'AI AUCUNE LIMITE ! »",
+      "pl": 7500000
+     }
+    },
+    {
+     "gauche": {
       "perso": "Ink",
       "cle": "ink",
       "image": "r6_5",
       "regarde": "D",
       "forme": "Redevenu normal [tient les quatre en l'air]",
-      "moment": "Film 2 — les cinq ont tout donné au canon",
+      "moment": "Film 2 — sc. 35 : les cinq ont tout donné au canon ; il retient les quatre en l'air",
       "pl": 30000
      },
      "droite": {
@@ -5246,8 +6670,29 @@
       "image": "r6_5",
       "regarde": "D",
       "forme": "Redevenu normal [tient les quatre en l'air]",
-      "moment": "Film 2 — les cinq ont tout donné au canon",
+      "moment": "Film 2 — sc. 35 : les cinq ont tout donné au canon ; il retient les quatre en l'air",
       "pl": 30000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r30_7",
+      "regarde": "D",
+      "forme": "Cristal [régénération]",
+      "moment": "Film 2 — les fissures se referment",
+      "pl": 9000000
+     },
+     "info": "Sasaki tire : le rayon multicolore frappe Chronox de côté (« TIENS, C'EST POUR LE SERVEUR ! »)… puis les fissures se referment."
+    },
+    {
+     "gauche": {
+      "perso": "Darky",
+      "cle": "darky",
+      "image": "r4_1",
+      "regarde": "D",
+      "forme": "Base [encouragements]",
+      "moment": "Film 2 — sc. 36 : « ALLEZ, LES DEUX CONS ! ON Y EST PRESQUE ! »",
+      "pl": 1500
      },
      "droite": {
       "perso": "Chronox",
@@ -5266,7 +6711,7 @@
       "image": "r3_16",
       "regarde": "D",
       "forme": "SUPER EVAN [LIBÉRATION INTÉGRALE + canon de Sasaki]",
-      "moment": "Film 2 — « VOUS N'ÊTES QUE DES MEMBRES ! » / « JUSTEMENT ! »",
+      "moment": "Film 2 — sc. 36 : « Libération intégrale des réserves » — « J'AI PAS L'INTENTION DE PERDRE TOUT ÇA ! »",
       "pl": 12000000
      },
      "droite": {
@@ -5287,28 +6732,68 @@
       "image": "r3_16",
       "regarde": "D",
       "forme": "SUPER EVAN [LIBÉRATION INTÉGRALE + canon de Sasaki]",
-      "moment": "Film 2 — « VOUS N'ÊTES QUE DES MEMBRES ! » / « JUSTEMENT ! »",
+      "moment": "Film 2 — sc. 36 : « Libération intégrale des réserves » — « J'AI PAS L'INTENTION DE PERDRE TOUT ÇA ! »",
       "pl": 12000000
      },
      "droite": {
       "perso": "Chronox",
       "cle": "chronox2",
-      "image": "r32_0",
+      "image": "r38_0",
       "regarde": "D",
-      "forme": "Désintégré",
-      "moment": "Film 2 — « IMPOSSIIIIIBLE ! »",
+      "forme": "Désintégré (dernier instant)",
+      "moment": "Film 2 — sc. 36 : le Kamehameha l'emporte loin de tous les serveurs",
       "pl": 0
      }
     },
     {
      "gauche": {
       "perso": "Evan",
-      "cle": "superevan",
-      "image": "r3_16",
+      "cle": "evan2",
+      "image": "r1_0",
       "regarde": "D",
-      "forme": "SUPER EVAN [LIBÉRATION INTÉGRALE + canon de Sasaki]",
-      "moment": "Film 2 — « VOUS N'ÊTES QUE DES MEMBRES ! » / « JUSTEMENT ! »",
-      "pl": 12000000
+      "forme": "Retour à la normale (dispositif anti-raid désintégré)",
+      "moment": "Film 2 — sc. 37 : il flotte au milieu des dernières particules",
+      "pl": 1000000
+     },
+     "droite": {
+      "perso": "Chronox",
+      "cle": "chronox2",
+      "image": "r38_0",
+      "regarde": "D",
+      "forme": "Désintégré (dernier instant)",
+      "moment": "Film 2 — sc. 36 : le Kamehameha l'emporte loin de tous les serveurs",
+      "pl": 0
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Evan",
+      "cle": "evan2",
+      "image": "r1_0",
+      "regarde": "D",
+      "forme": "Retour à la normale (dispositif anti-raid désintégré)",
+      "moment": "Film 2 — sc. 37 : il flotte au milieu des dernières particules",
+      "pl": 1000000
+     },
+     "droite": {
+      "perso": "Sasaki",
+      "cle": "sasaki",
+      "image": "r17_1",
+      "regarde": "G",
+      "forme": "Base [vole difficilement, canon complètement détruit]",
+      "moment": "Film 2 — sc. 37 : il ramène Evan au serveur",
+      "pl": 3000
+     }
+    },
+    {
+     "gauche": {
+      "perso": "Evan",
+      "cle": "evan2",
+      "image": "r1_0",
+      "regarde": "D",
+      "forme": "Retour à la normale (dispositif anti-raid désintégré)",
+      "moment": "Film 2 — sc. 37 : il flotte au milieu des dernières particules",
+      "pl": 1000000
      },
      "droite": {
       "perso": "Erzo",
@@ -5317,18 +6802,18 @@
       "regarde": "G",
       "forme": "Rôle Fondateur retiré",
       "moment": "Film 2 — « Rôle retiré : Fondateur. »",
-      "pl": 20000
+      "pl": 14000
      }
     },
     {
      "gauche": {
       "perso": "Evan",
-      "cle": "superevan",
-      "image": "r3_16",
+      "cle": "evan2",
+      "image": "r1_0",
       "regarde": "D",
-      "forme": "SUPER EVAN [LIBÉRATION INTÉGRALE + canon de Sasaki]",
-      "moment": "Film 2 — « VOUS N'ÊTES QUE DES MEMBRES ! » / « JUSTEMENT ! »",
-      "pl": 12000000
+      "forme": "Retour à la normale (dispositif anti-raid désintégré)",
+      "moment": "Film 2 — sc. 37 : il flotte au milieu des dernières particules",
+      "pl": 1000000
      },
      "droite": {
       "perso": "Itsu",
@@ -5343,11 +6828,11 @@
     {
      "gauche": {
       "perso": "Evan",
-      "cle": "evan",
-      "image": "r14_6",
-      "regarde": "G",
+      "cle": "evan2",
+      "image": "r1_0",
+      "regarde": "D",
       "forme": "Sans aura — simplement avec eux",
-      "moment": "Film 2 — la dernière page du livre",
+      "moment": "Film 2 — sc. 40 : la dernière page du livre",
       "pl": 1000000
      },
      "droite": {
@@ -5370,7 +6855,7 @@
    "image": "r3_16",
    "regarde": "D",
    "forme": "Super Evan [libération intégrale + canon de Sasaki]",
-   "moment": "Film 2 — la poussée finale",
+   "moment": "Film 2 — sc. 36 : le Kamehameha emporte Chronox loin de tous les serveurs",
    "pl": 12000000
   },
   {
@@ -5379,25 +6864,25 @@
    "image": "r30_7",
    "regarde": "D",
    "forme": "Cristal [régénération]",
-   "moment": "Film 2 — le clash final",
+   "moment": "Film 2 — sc. 36 : ses fissures se referment sous le Kamehameha et le canon",
    "pl": 9000000
   },
   {
-   "perso": "Sasaki",
+   "perso": "Canon de Sasaki (énergie des cinq)",
    "cle": "sasaki",
-   "image": "r47_9",
+   "image": "r14_2",
    "regarde": "G",
-   "forme": "Canon chargé de l'énergie des cinq",
-   "moment": "Film 2 — le clash final",
+   "forme": "Canon chargé à 220 % (puissance empruntée)",
+   "moment": "Film 2 — sc. 35-36 : « TIENS, C'EST POUR LE SERVEUR ! »",
    "pl": 3000000
   },
   {
    "perso": "Le Maître",
    "cle": "maitre",
-   "image": "r6_0",
+   "image": "r4_1",
    "regarde": "D",
-   "forme": "Le Maître",
-   "moment": "Film 2 — le camp des fondateurs",
+   "forme": "Le Maître [rayon noir d'entraînement]",
+   "moment": "Film 2 — sc. 15 le sommet : le dernier entraînement",
    "pl": 2000000
   },
   {
@@ -5405,8 +6890,8 @@
    "cle": "hypererzo",
    "image": "r24_8",
    "regarde": "G",
-   "forme": "Hyper Erzo [coup monstrueux]",
-   "moment": "Film 2 — le combat aérien",
+   "forme": "Hyper Erzo [coup monstrueux qui perce l'aura]",
+   "moment": "Film 2 — sc. 28 combat aérien : par le dessus, le poing traverse les barrières de son aura",
    "pl": 800000
   },
   {
@@ -5414,8 +6899,8 @@
    "cle": "superink",
    "image": "r3_12",
    "regarde": "D",
-   "forme": "Super Ink",
-   "moment": "Film 2 — le combat aérien",
+   "forme": "Super Ink [tous les débris écrasés sur lui]",
+   "moment": "Film 2 — sc. 28 combat aérien : tous les débris écrasés d'un coup sur Chronox",
    "pl": 660000
   },
   {
@@ -5423,8 +6908,8 @@
    "cle": "superashura",
    "image": "r5_8",
    "regarde": "D",
-   "forme": "Super Ashura",
-   "moment": "Film 2 — le combat aérien",
+   "forme": "Super Ashura [Chaos Control + Chaos Spears dorées]",
+   "moment": "Film 2 — sc. 28 combat aérien : Chaos Control autour de lui, Chaos Spears dorées",
    "pl": 620000
   },
   {
@@ -5432,72 +6917,63 @@
    "cle": "superhanane",
    "image": "r7_4",
    "regarde": "D",
-   "forme": "Super Hanane",
-   "moment": "Film 2 — le combat aérien",
+   "forme": "Super Hanane [vitesse + éclairs verts]",
+   "moment": "Film 2 — sc. 28 combat aérien : sa vitesse empêche Chronox d'anticiper",
    "pl": 620000
   },
   {
    "perso": "Luna",
    "cle": "luna",
    "image": "r18_14",
-   "regarde": "G",
-   "forme": "Burning Luna",
-   "moment": "Film 2 — le combat aérien",
+   "regarde": "F",
+   "forme": "Burning Luna [tourbillons de flammes]",
+   "moment": "Film 2 — sc. 28 combat aérien : les tourbillons de flammes enferment Chronox",
    "pl": 460000
   },
   {
-   "perso": "Super Metallix",
+   "perso": "Metallix (3e unité)",
    "cle": "supermetallix",
    "image": "r4_3",
    "regarde": "D",
-   "forme": "Super Metallix [charge]",
-   "moment": "Film 2 — cinquante pour cent",
+   "forme": "Mode Super Metallix [charge qui peut détruire le serveur]",
+   "moment": "Film 2 — sc. 17 : Chronox l'arrête d'un « Stop. »",
    "pl": 280000
   },
   {
-   "perso": "Fondateur 1",
+   "perso": "Fondateur du camp n° 1",
    "cle": "fond1",
    "image": "r14_6",
    "regarde": "G",
-   "forme": "Rôle temporaire : fondateur",
-   "moment": "Film 2 — le camp",
+   "forme": "Rôle temporaire : fondateur (puissance prêtée)",
+   "moment": "Film 2 — sc. 13 : la dernière épreuve du camp",
    "pl": 150000
   },
   {
    "perso": "Metallix",
-   "cle": "metallix",
-   "image": "r2_10",
+   "cle": "metallix2",
+   "image": "r19_3",
    "regarde": "D",
-   "forme": "Toutes ses copies (film 1)",
-   "moment": "Film 1 — le toit",
-   "pl": 85000
+   "forme": "Modèle 02 [brise le temps figé]",
+   "moment": "Film 2 — sc. 20 les derniers défenseurs : ANOMALIE TEMPORELLE DÉTECTÉE — ADAPTATION",
+   "pl": 130000
   },
   {
    "perso": "Itsu",
    "cle": "itsu",
    "image": "r8_4",
    "regarde": "D",
-   "forme": "Réactivé",
-   "moment": "Film 2 — plusieurs semaines plus tard",
+   "forme": "Réactivé (voyant vert)",
+   "moment": "Film 2 — sc. 39, plusieurs semaines plus tard : « Redémarrage terminé. »",
    "pl": 60000
   },
   {
    "perso": "Administrateur",
    "cle": "sans",
-   "image": "r2_145",
+   "image": "r0_0",
    "regarde": "D",
-   "forme": "Administrateur",
-   "moment": "Film 2 — le serveur Undertale",
-   "pl": 45000
-  },
-  {
-   "perso": "Alfa",
-   "cle": "alfa",
-   "image": "r29_2",
-   "regarde": "D",
-   "forme": "Alfa [flamme]",
-   "moment": "Film 2 — souvenirs",
-   "pl": 32000
+   "forme": "Administrateur (8 421 membres)",
+   "moment": "Film 2 — sc. 4 : à la tête de Snowdin, avant le raid",
+   "pl": 40000
   },
   {
    "perso": "Chann",
@@ -5505,16 +6981,25 @@
    "image": "r0_0",
    "regarde": "G",
    "forme": "Protection de l'école",
-   "moment": "Film 2 — cinquante pour cent",
+   "moment": "Film 2 — sc. 17 : l'école ne s'effondre pas",
    "pl": 10000
+  },
+  {
+   "perso": "Sasaki",
+   "cle": "sasaki",
+   "image": "r14_2",
+   "regarde": "G",
+   "forme": "Tir dans le noyau",
+   "moment": "Film 2 — sc. 16 : Erzo lâche le bras au dernier moment, le tir touche le noyau",
+   "pl": 6000
   },
   {
    "perso": "Darky",
    "cle": "darky",
    "image": "r14_0",
    "regarde": "D",
-   "forme": "Machines de combat",
-   "moment": "Film 2 — deuxième intrusion",
+   "forme": "Machines brouilleuses",
+   "moment": "Film 2 — sc. 16 : ses machines encerclent Metallix et perturbent ses capteurs",
    "pl": 4500
   }
  ]

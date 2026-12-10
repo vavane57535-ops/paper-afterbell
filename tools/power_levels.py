@@ -235,10 +235,16 @@ def nombre_img(v):
     return out
 
 
+def nettoie_moment(m):
+    import re
+    m = re.sub(r'\b(sc\.|scène|scene)\s*\d+\s*(bis)?\s*[:,—-]?\s*', '', m, flags=re.I)
+    return re.sub(r'\s{2,}', ' ', m).replace('— :', '—').strip(' ,')
+
+
 def etiquette(p):
-    forme = p['forme'].strip().strip('[]').strip()
+    forme = p['forme'].strip().strip('[]').strip().replace('[', '(').replace(']', ')')
     l1 = texte(f"{p['perso']} [{forme}]", 38, larg=620, maxl=2)
-    l2 = texte(f"( {p['moment']} )", 26, coul=(30, 30, 40), contour=(255, 255, 255), ep=3, nom='Montserrat-Bold.ttf', larg=640, maxl=2)
+    l2 = texte(f"( {nettoie_moment(p['moment'])} )", 26, coul=(30, 30, 40), contour=(255, 255, 255), ep=3, nom='Montserrat-Bold.ttf', larg=640, maxl=2)
     return l1, l2
 
 
@@ -324,7 +330,7 @@ def rendu_classement(img, sg, t):
         spi = cv2.resize(sp, (max(1, int(sp.shape[1] * s)), max(1, int(sp.shape[0] * s))), interpolation=cv2.INTER_AREA)
         coller(img, spi, x_ + 70, y, k)
         lw = colw * (0.30 if ncol == 2 else 0.27)
-        coller(img, texte(f"{rang}. {p['perso']} [{p['forme'].strip().strip('[]')}]", fs, larg=int(lw)), x_ + 140 + lw / 2, y, k)
+        coller(img, texte(f"{rang}. {p['perso']} [{p['forme'].strip().strip('[]').split('[')[0].split('(')[0].strip()}]", fs, larg=int(lw)), x_ + 140 + lw / 2, y, k)
         x0 = int(x_ + 150 + lw); wmax = int(colw - (x0 - x_) - (150 if ncol == 2 else 260))
         ww = int(wmax * (0.08 + 0.92 * math.log10(p['pl'] + 1) / lmax) * k)
         yb0, yb1 = int(y - rowh * 0.30), int(y + rowh * 0.30)
