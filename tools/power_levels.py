@@ -372,9 +372,12 @@ def rendu(img_bg, segs, T, t, credits):
         a = ease(u / 0.8) * (1 - ease((u - sg['d'] + 0.6) / 0.6))
         coller(img, texte('FPE', 150, coul=(255, 210, 40), contour=(40, 20, 0), nom='Montserrat-Black.ttf'), W / 2, 380, a)
         coller(img, texte('TOUS LES POWER LEVELS', 84, coul=(255, 255, 255), contour=(20, 20, 60), nom='Montserrat-Black.ttf'), W / 2, 540, a)
-        coller(img, texte('Film 1 « Le Grand Raid » + Film 2 « Le Dernier Fondateur » — toutes les formes, techniques et '
-                          'entraînements, dans l\'ordre de l\'histoire', 34, coul=(30, 30, 50), contour=(255, 255, 255), ep=4,
+        coller(img, texte('Film 1 « Le Grand Raid » + Film 2 « Le Dernier Fondateur » — rôles, transformations, entraînements et grosses '
+                          'attaques, dans l\'ordre de l\'histoire', 34, coul=(30, 30, 50), contour=(255, 255, 255), ep=4,
                           nom='Montserrat-Bold.ttf', larg=1500), W / 2, 680, a)
+        coller(img, texte('Règle : le rôle dans le serveur où l\'on se trouve fait la force — membre ×1 · staff ×5 · '
+                          'fondateur ×12 · propriétaire ×30 (plus il y a de membres, plus il est fort)', 32, coul=(255, 255, 255),
+                          contour=(20, 20, 60), nom='Montserrat-Bold.ttf', larg=1600), W / 2, 820, a)
     elif sg['type'] == 'chapitre':
         a = ease(u / 0.5) * (1 - ease((u - sg['d'] + 0.4) / 0.4))
         img *= 1 - 0.35 * a
