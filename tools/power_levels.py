@@ -20,7 +20,7 @@ OUT = os.environ.get('PL_OUT') or os.path.join(ROOT, 'out', 'power_levels')
 DATA = os.environ.get('PL_DATA') or os.path.join(ROOT, 'story', 'power_levels', 'battle.json')
 FONT = os.path.join(ROOT, 'assets', 'fonts')
 STEP_S, FIRST_S, CARD_S = 3.6, 4.2, 3.2
-RANK_EACH_S, RANK_HOLD_S, OUTRO_S, INTRO_S = 1.1, 7.0, 9.0, 5.0
+RANK_EACH_S, RANK_HOLD_S, OUTRO_S, INTRO_S = 1.1, 7.0, 9.0, 8.0
 
 # couleur de chaque perso (sous-titres des films) : remplissage, contour
 COL = {'evan': '#2f6bff', 'erzo': '#fd3a1a', 'ashura': '#f71f22', 'hanane': '#19c219', 'luna': '#c9a3e0', 'darky': '#ec4c1c',
@@ -375,8 +375,8 @@ def rendu(img_bg, segs, T, t, credits):
         coller(img, texte('Film 1 « Le Grand Raid » + Film 2 « Le Dernier Fondateur » — rôles, transformations, entraînements et grosses '
                           'attaques, dans l\'ordre de l\'histoire', 34, coul=(30, 30, 50), contour=(255, 255, 255), ep=4,
                           nom='Montserrat-Bold.ttf', larg=1500), W / 2, 680, a)
-        coller(img, texte('Règle : le rôle dans le serveur où l\'on se trouve fait la force — membre ×1 · staff ×5 · '
-                          'fondateur ×12 · propriétaire ×30 (plus il y a de membres, plus il est fort)', 32, coul=(255, 255, 255),
+        coller(img, texte('Règle : le rôle dans le serveur où l\'on se trouve fait la force — membre ×1 · staff ×3,5 · '
+                          'fondateur ×5 · propriétaire ×6 (plus il y a de membres, plus il est fort)', 32, coul=(255, 255, 255),
                           contour=(20, 20, 60), nom='Montserrat-Bold.ttf', larg=1600), W / 2, 820, a)
     elif sg['type'] == 'chapitre':
         a = ease(u / 0.5) * (1 - ease((u - sg['d'] + 0.4) / 0.4))

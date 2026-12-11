@@ -14,7 +14,7 @@
       "regarde": "D",
       "forme": "Créatrice du serveur (propriétaire)",
       "moment": "Film 1 — les débuts du serveur",
-      "pl": 19600
+      "pl": 40700
      },
      "droite": {
       "perso": "Erzo",
@@ -23,7 +23,7 @@
       "regarde": "G",
       "forme": "Membre",
       "moment": "Film 1 — les débuts du serveur",
-      "pl": 2500
+      "pl": 6000
      }
     },
     {
@@ -34,7 +34,7 @@
       "regarde": "G",
       "forme": "Fondateur",
       "moment": "Film 1 — les débuts du serveur",
-      "pl": 18000
+      "pl": 35000
      },
      "droite": {
       "perso": "Erzo",
@@ -43,7 +43,7 @@
       "regarde": "G",
       "forme": "Membre",
       "moment": "Film 1 — les débuts du serveur",
-      "pl": 2500
+      "pl": 6000
      }
     },
     {
@@ -54,7 +54,7 @@
       "regarde": "G",
       "forme": "Fondateur",
       "moment": "Film 1 — les débuts du serveur",
-      "pl": 18000
+      "pl": 35000
      },
      "droite": {
       "perso": "Ink",
@@ -63,7 +63,7 @@
       "regarde": "D",
       "forme": "Fondateur",
       "moment": "Film 1 — les débuts du serveur",
-      "pl": 16800
+      "pl": 32500
      }
     },
     {
@@ -74,7 +74,7 @@
       "regarde": "G",
       "forme": "Fondateur",
       "moment": "Film 1 — les débuts du serveur",
-      "pl": 18000
+      "pl": 35000
      },
      "droite": {
       "perso": "Ashura",
@@ -83,7 +83,7 @@
       "regarde": "D",
       "forme": "Membre (pas encore staff)",
       "moment": "Film 1 — il rejoint le serveur",
-      "pl": 1800
+      "pl": 6000
      }
     },
     {
@@ -94,7 +94,7 @@
       "regarde": "G",
       "forme": "Fondateur",
       "moment": "Film 1 — les débuts du serveur",
-      "pl": 18000
+      "pl": 35000
      },
      "droite": {
       "perso": "Luna",
@@ -103,7 +103,7 @@
       "regarde": "D",
       "forme": "Membre (pas encore staff)",
       "moment": "Film 1 — elle rejoint le serveur",
-      "pl": 1700
+      "pl": 5800
      }
     },
     {
@@ -114,7 +114,7 @@
       "regarde": "D",
       "forme": "Membre (cède le serveur à Evan)",
       "moment": "Film 1 — la couronne transmise",
-      "pl": 1000
+      "pl": 4000
      },
      "droite": {
       "perso": "Luna",
@@ -123,7 +123,7 @@
       "regarde": "D",
       "forme": "Membre (pas encore staff)",
       "moment": "Film 1 — elle rejoint le serveur",
-      "pl": 1700
+      "pl": 5800
      },
      "info": "sans son rôle, elle redevient une simple membre… en apparence"
     },
@@ -135,7 +135,7 @@
       "regarde": "G",
       "forme": "PROPRIÉTAIRE (1 024 membres)",
       "moment": "Film 1 — la couronne transmise",
-      "pl": 45000
+      "pl": 42000
      },
      "droite": {
       "perso": "Luna",
@@ -144,7 +144,7 @@
       "regarde": "D",
       "forme": "Membre (pas encore staff)",
       "moment": "Film 1 — elle rejoint le serveur",
-      "pl": 1700
+      "pl": 5800
      }
     },
     {
@@ -155,7 +155,7 @@
       "regarde": "G",
       "forme": "PROPRIÉTAIRE (1 024 membres)",
       "moment": "Film 1 — la couronne transmise",
-      "pl": 45000
+      "pl": 42000
      },
      "droite": {
       "perso": "Darky",
@@ -164,7 +164,7 @@
       "regarde": "D",
       "forme": "Membre",
       "moment": "Film 1 — les débuts du serveur",
-      "pl": 500
+      "pl": 1800
      }
     },
     {
@@ -175,7 +175,7 @@
       "regarde": "G",
       "forme": "PROPRIÉTAIRE (1 024 membres)",
       "moment": "Film 1 — la couronne transmise",
-      "pl": 45000
+      "pl": 42000
      },
      "droite": {
       "perso": "Sasaki",
@@ -184,7 +184,7 @@
       "regarde": "G",
       "forme": "Membre",
       "moment": "Film 1 — les débuts du serveur",
-      "pl": 400
+      "pl": 1500
      }
     }
    ]
@@ -201,7 +201,7 @@
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 45000
+      "pl": 42000
      },
      "droite": {
       "perso": "Ink",
@@ -210,7 +210,7 @@
       "regarde": "D",
       "forme": "Fondateur",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 16800
+      "pl": 32500
      }
     },
     {
@@ -221,7 +221,7 @@
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 45000
+      "pl": 42000
      },
      "droite": {
       "perso": "Ashura",
@@ -230,7 +230,7 @@
       "regarde": "D",
       "forme": "Staff",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 9000
+      "pl": 21000
      }
     },
     {
@@ -241,7 +241,7 @@
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 45000
+      "pl": 42000
      },
      "droite": {
       "perso": "Luna",
@@ -250,7 +250,7 @@
       "regarde": "D",
       "forme": "Staff",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 8500
+      "pl": 20300
      }
     },
     {
@@ -261,7 +261,7 @@
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 45000
+      "pl": 42000
      },
      "droite": {
       "perso": "Erzo",
@@ -270,7 +270,7 @@
       "regarde": "G",
       "forme": "Membre (ancien staff)",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 2500
+      "pl": 6000
      }
     },
     {
@@ -281,7 +281,7 @@
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 45000
+      "pl": 42000
      },
      "droite": {
       "perso": "Hanane",
@@ -290,7 +290,7 @@
       "regarde": "D",
       "forme": "Membre (force cachée)",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 1000
+      "pl": 4000
      }
     },
     {
@@ -301,7 +301,7 @@
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 45000
+      "pl": 42000
      },
      "droite": {
       "perso": "Darky",
@@ -310,7 +310,7 @@
       "regarde": "D",
       "forme": "Membre",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 500
+      "pl": 1800
      }
     },
     {
@@ -321,7 +321,7 @@
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 45000
+      "pl": 42000
      },
      "droite": {
       "perso": "Sasaki",
@@ -330,7 +330,7 @@
       "regarde": "G",
       "forme": "Membre",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 400
+      "pl": 1500
      }
     },
     {
@@ -341,7 +341,7 @@
       "regarde": "G",
       "forme": "Propriétaire (1 024 membres)",
       "moment": "Film 1 — l'anniversaire du serveur",
-      "pl": 45000
+      "pl": 42000
      },
      "droite": {
       "perso": "Metallix",
@@ -350,7 +350,7 @@
       "regarde": "D",
       "forme": "Le hacker (dans l'ombre)",
       "moment": "Film 1 — l'appli piégée",
-      "pl": 13000
+      "pl": 22000
      }
     }
    ]
@@ -367,7 +367,7 @@
       "regarde": "G",
       "forme": "Propriétaire (612 membres)",
       "moment": "Film 1 — le raid commence",
-      "pl": 42500
+      "pl": 39700
      },
      "droite": {
       "perso": "Metallix",
@@ -376,7 +376,7 @@
       "regarde": "D",
       "forme": "Robot complet",
       "moment": "Film 1 — le raid commence",
-      "pl": 14000
+      "pl": 25000
      }
     },
     {
@@ -387,7 +387,7 @@
       "regarde": "G",
       "forme": "Propriétaire (8 membres)",
       "moment": "Film 1 — le serveur s'est vidé",
-      "pl": 21900
+      "pl": 20500
      },
      "droite": {
       "perso": "Metallix",
@@ -396,7 +396,7 @@
       "regarde": "D",
       "forme": "Robot complet",
       "moment": "Film 1 — le raid commence",
-      "pl": 14000
+      "pl": 25000
      }
     },
     {
@@ -407,7 +407,7 @@
       "regarde": "G",
       "forme": "Propriétaire (8 membres)",
       "moment": "Film 1 — le serveur s'est vidé",
-      "pl": 21900
+      "pl": 20500
      },
      "droite": {
       "perso": "Metallix",
@@ -416,7 +416,7 @@
       "regarde": "D",
       "forme": "COPIE n° 1 : Lance du chaos",
       "moment": "Film 1 — il copie Ashura",
-      "pl": 16000
+      "pl": 28000
      }
     },
     {
@@ -427,7 +427,7 @@
       "regarde": "G",
       "forme": "Propriétaire (8 membres)",
       "moment": "Film 1 — le serveur s'est vidé",
-      "pl": 21900
+      "pl": 20500
      },
      "droite": {
       "perso": "Metallix",
@@ -436,7 +436,7 @@
       "regarde": "D",
       "forme": "COPIE n° 2 : Feu",
       "moment": "Film 1 — il copie Luna",
-      "pl": 18000
+      "pl": 32000
      }
     },
     {
@@ -447,7 +447,7 @@
       "regarde": "G",
       "forme": "Propriétaire (8 membres)",
       "moment": "Film 1 — le serveur s'est vidé",
-      "pl": 21900
+      "pl": 20500
      },
      "droite": {
       "perso": "Metallix",
@@ -456,7 +456,7 @@
       "regarde": "D",
       "forme": "COPIE n° 3 : Vitesse du propriétaire",
       "moment": "Film 1 — il copie Evan",
-      "pl": 30000
+      "pl": 45000
      }
     },
     {
@@ -467,7 +467,7 @@
       "regarde": "D",
       "forme": "Fondateur — PLEINE PUISSANCE",
       "moment": "Film 1 — il arrête la lance du chaos",
-      "pl": 33600
+      "pl": 52000
      },
      "droite": {
       "perso": "Metallix",
@@ -476,7 +476,7 @@
       "regarde": "D",
       "forme": "COPIE n° 3 : Vitesse du propriétaire",
       "moment": "Film 1 — il copie Evan",
-      "pl": 30000
+      "pl": 45000
      }
     },
     {
@@ -487,7 +487,7 @@
       "regarde": "D",
       "forme": "Fondateur — PLEINE PUISSANCE",
       "moment": "Film 1 — il arrête la lance du chaos",
-      "pl": 33600
+      "pl": 52000
      },
      "droite": {
       "perso": "Metallix",
@@ -496,7 +496,7 @@
       "regarde": "D",
       "forme": "COPIE n° 4 : Psychokinésie",
       "moment": "Film 1 — il copie Ink",
-      "pl": 42000
+      "pl": 60000
      }
     },
     {
@@ -507,7 +507,7 @@
       "regarde": "D",
       "forme": "Rôle Fondateur RETIRÉ — banni",
       "moment": "Film 1 — Metallix le bannit",
-      "pl": 1400
+      "pl": 6500
      },
      "droite": {
       "perso": "Metallix",
@@ -516,7 +516,7 @@
       "regarde": "D",
       "forme": "COPIE n° 4 : Psychokinésie",
       "moment": "Film 1 — il copie Ink",
-      "pl": 42000
+      "pl": 60000
      },
      "info": "plus de rôle : il ne lui reste que sa puissance propre"
     }
@@ -534,7 +534,7 @@
       "regarde": "D",
       "forme": "Staff",
       "moment": "Film 1 — la traversée du serveur",
-      "pl": 9000
+      "pl": 21000
      },
      "droite": {
       "perso": "Metallix",
@@ -543,7 +543,7 @@
       "regarde": "D",
       "forme": "COPIE n° 5 : Chaos Control",
       "moment": "Film 1 — il copie Ashura",
-      "pl": 47000
+      "pl": 64000
      }
     },
     {
@@ -554,7 +554,7 @@
       "regarde": "D",
       "forme": "CHAOS… ET FEU ! (avec Luna)",
       "moment": "Film 1 — la grosse attaque combinée du staff",
-      "pl": 26200
+      "pl": 62000
      },
      "droite": {
       "perso": "Metallix",
@@ -563,7 +563,7 @@
       "regarde": "D",
       "forme": "COPIE n° 5 : Chaos Control",
       "moment": "Film 1 — il copie Ashura",
-      "pl": 47000
+      "pl": 64000
      }
     },
     {
@@ -574,7 +574,7 @@
       "regarde": "D",
       "forme": "CHAOS… ET FEU ! (avec Luna)",
       "moment": "Film 1 — la grosse attaque combinée du staff",
-      "pl": 26200
+      "pl": 62000
      },
      "droite": {
       "perso": "Metallix",
@@ -583,7 +583,7 @@
       "regarde": "D",
       "forme": "COPIE n° 6 : Chaos + Feu",
       "moment": "Film 1 — il la renvoie plus grosse",
-      "pl": 50000
+      "pl": 70000
      }
     },
     {
@@ -594,7 +594,7 @@
       "regarde": "D",
       "forme": "Rôle Staff RETIRÉ",
       "moment": "Film 1 — en plein saut",
-      "pl": 1800
+      "pl": 6000
      },
      "droite": {
       "perso": "Metallix",
@@ -603,7 +603,7 @@
       "regarde": "D",
       "forme": "COPIE n° 6 : Chaos + Feu",
       "moment": "Film 1 — il la renvoie plus grosse",
-      "pl": 50000
+      "pl": 70000
      }
     },
     {
@@ -614,7 +614,7 @@
       "regarde": "D",
       "forme": "Rôle Staff RETIRÉ",
       "moment": "Film 1 — la flamme meurt",
-      "pl": 1700
+      "pl": 5800
      },
      "droite": {
       "perso": "Metallix",
@@ -623,7 +623,7 @@
       "regarde": "D",
       "forme": "COPIE n° 6 : Chaos + Feu",
       "moment": "Film 1 — il la renvoie plus grosse",
-      "pl": 50000
+      "pl": 70000
      }
     },
     {
@@ -634,7 +634,7 @@
       "regarde": "D",
       "forme": "Darkymobile",
       "moment": "Film 1 — sa machine de combat",
-      "pl": 3500
+      "pl": 7200
      },
      "droite": {
       "perso": "Metallix",
@@ -643,7 +643,7 @@
       "regarde": "D",
       "forme": "COPIE n° 6 : Chaos + Feu",
       "moment": "Film 1 — il la renvoie plus grosse",
-      "pl": 50000
+      "pl": 70000
      }
     },
     {
@@ -654,7 +654,7 @@
       "regarde": "D",
       "forme": "Banni du serveur",
       "moment": "Film 1 — « PAS LE GAMIN !!! »",
-      "pl": 500
+      "pl": 1800
      },
      "droite": {
       "perso": "Metallix",
@@ -663,7 +663,7 @@
       "regarde": "D",
       "forme": "COPIE n° 6 : Chaos + Feu",
       "moment": "Film 1 — il la renvoie plus grosse",
-      "pl": 50000
+      "pl": 70000
      }
     }
    ]
@@ -680,7 +680,7 @@
       "regarde": "G",
       "forme": "Propriétaire (6 membres)",
       "moment": "Film 1 — seul face à Metallix",
-      "pl": 20700
+      "pl": 19300
      },
      "droite": {
       "perso": "Metallix",
@@ -689,7 +689,7 @@
       "regarde": "D",
       "forme": "Toutes ses copies",
       "moment": "Film 1 — seul face à Evan",
-      "pl": 60000
+      "pl": 75000
      }
     },
     {
@@ -700,7 +700,7 @@
       "regarde": "G",
       "forme": "RAGE",
       "moment": "Film 1 — il explose de colère",
-      "pl": 62200
+      "pl": 69600
      },
      "droite": {
       "perso": "Metallix",
@@ -709,7 +709,7 @@
       "regarde": "D",
       "forme": "Toutes ses copies",
       "moment": "Film 1 — seul face à Evan",
-      "pl": 60000
+      "pl": 75000
      }
     },
     {
@@ -720,7 +720,7 @@
       "regarde": "G",
       "forme": "RAGE",
       "moment": "Film 1 — il explose de colère",
-      "pl": 62200
+      "pl": 69600
      },
      "droite": {
       "perso": "Metallix",
@@ -729,7 +729,7 @@
       "regarde": "D",
       "forme": "PROPRIÉTAIRE du serveur (vol)",
       "moment": "Film 1 — il prend le serveur",
-      "pl": 65000
+      "pl": 90000
      }
     },
     {
@@ -740,7 +740,7 @@
       "regarde": "G",
       "forme": "Ex-propriétaire (plus aucun rôle)",
       "moment": "Film 1 — son aura s'éteint",
-      "pl": 1500
+      "pl": 7000
      },
      "droite": {
       "perso": "Metallix",
@@ -749,7 +749,7 @@
       "regarde": "D",
       "forme": "PROPRIÉTAIRE du serveur (vol)",
       "moment": "Film 1 — il prend le serveur",
-      "pl": 65000
+      "pl": 90000
      },
      "info": "sans son rôle de propriétaire, Evan retombe à sa puissance propre"
     },
@@ -761,7 +761,7 @@
       "regarde": "G",
       "forme": "FORCE CACHÉE RÉVEILLÉE",
       "moment": "Film 1 — sur le toit",
-      "pl": 50000
+      "pl": 36000
      },
      "droite": {
       "perso": "Metallix",
@@ -770,7 +770,7 @@
       "regarde": "D",
       "forme": "PROPRIÉTAIRE du serveur (vol)",
       "moment": "Film 1 — il prend le serveur",
-      "pl": 65000
+      "pl": 90000
      }
     },
     {
@@ -781,7 +781,7 @@
       "regarde": "D",
       "forme": "FORCE CACHÉE RÉVEILLÉE",
       "moment": "Film 1 — sur le toit, éclairs verts",
-      "pl": 50000
+      "pl": 36000
      },
      "droite": {
       "perso": "Metallix",
@@ -790,7 +790,7 @@
       "regarde": "D",
       "forme": "PROPRIÉTAIRE du serveur (vol)",
       "moment": "Film 1 — il prend le serveur",
-      "pl": 65000
+      "pl": 90000
      }
     },
     {
@@ -801,7 +801,7 @@
       "regarde": "D",
       "forme": "FORCE CACHÉE RÉVEILLÉE",
       "moment": "Film 1 — sur le toit, éclairs verts",
-      "pl": 50000
+      "pl": 36000
      },
      "droite": {
       "perso": "Metallix",
@@ -810,7 +810,7 @@
       "regarde": "D",
       "forme": "Propriétaire + toutes ses copies",
       "moment": "Film 1 — il arrache la dalle du toit",
-      "pl": 85000
+      "pl": 110000
      }
     }
    ]
@@ -827,7 +827,7 @@
       "regarde": "G",
       "forme": "Redevenu PROPRIÉTAIRE (8 membres)",
       "moment": "Film 1 — le serveur récupéré",
-      "pl": 21900
+      "pl": 20500
      },
      "droite": {
       "perso": "Metallix",
@@ -836,7 +836,7 @@
       "regarde": "D",
       "forme": "Toutes ses copies",
       "moment": "Film 1 — le dernier combat",
-      "pl": 85000
+      "pl": 100000
      }
     },
     {
@@ -847,7 +847,7 @@
       "regarde": "D",
       "forme": "Débanni — Fondateur rendu",
       "moment": "Film 1 — le dernier combat",
-      "pl": 16800
+      "pl": 32500
      },
      "droite": {
       "perso": "Metallix",
@@ -856,7 +856,7 @@
       "regarde": "D",
       "forme": "Toutes ses copies",
       "moment": "Film 1 — le dernier combat",
-      "pl": 85000
+      "pl": 100000
      }
     },
     {
@@ -867,7 +867,7 @@
       "regarde": "D",
       "forme": "Staff rendu",
       "moment": "Film 1 — le dernier combat",
-      "pl": 9000
+      "pl": 21000
      },
      "droite": {
       "perso": "Metallix",
@@ -876,7 +876,7 @@
       "regarde": "D",
       "forme": "Toutes ses copies",
       "moment": "Film 1 — le dernier combat",
-      "pl": 85000
+      "pl": 100000
      }
     },
     {
@@ -887,7 +887,7 @@
       "regarde": "D",
       "forme": "Staff rendu",
       "moment": "Film 1 — la flamme se rallume",
-      "pl": 8500
+      "pl": 20300
      },
      "droite": {
       "perso": "Metallix",
@@ -896,7 +896,7 @@
       "regarde": "D",
       "forme": "Toutes ses copies",
       "moment": "Film 1 — le dernier combat",
-      "pl": 85000
+      "pl": 100000
      }
     },
     {
@@ -907,7 +907,7 @@
       "regarde": "G",
       "forme": "LANCE-ERZO !!! (lancé par Darky)",
       "moment": "Film 1 — la grosse attaque du final",
-      "pl": 90000
+      "pl": 101000
      },
      "droite": {
       "perso": "Metallix",
@@ -916,7 +916,7 @@
       "regarde": "D",
       "forme": "Toutes ses copies",
       "moment": "Film 1 — le dernier combat",
-      "pl": 85000
+      "pl": 100000
      }
     },
     {
@@ -927,7 +927,7 @@
       "regarde": "D",
       "forme": "EVAN DORÉ (les 1 024 membres reviennent)",
       "moment": "Film 1 — le serveur plein",
-      "pl": 360000
+      "pl": 336000
      },
      "droite": {
       "perso": "Metallix",
@@ -936,7 +936,7 @@
       "regarde": "D",
       "forme": "Toutes ses copies",
       "moment": "Film 1 — le dernier combat",
-      "pl": 85000
+      "pl": 100000
      }
     },
     {
@@ -947,7 +947,7 @@
       "regarde": "D",
       "forme": "Homing attack dorée en spirale",
       "moment": "Film 1 — l'attaque finale",
-      "pl": 450000
+      "pl": 420000
      },
      "droite": {
       "perso": "Metallix",
@@ -956,7 +956,7 @@
       "regarde": "D",
       "forme": "Toutes ses copies",
       "moment": "Film 1 — le dernier combat",
-      "pl": 85000
+      "pl": 100000
      }
     },
     {
@@ -967,7 +967,7 @@
       "regarde": "D",
       "forme": "Homing attack dorée en spirale",
       "moment": "Film 1 — l'attaque finale",
-      "pl": 450000
+      "pl": 420000
      },
      "droite": {
       "perso": "Metallix",
@@ -983,7 +983,7 @@
   },
   {
    "titre": "FILM 2 — Le Dernier Fondateur · I. Le serveur se vide",
-   "sous_titre": "puissances au début du film 2",
+   "sous_titre": "avant l'entraînement : ça reste serré",
    "etapes": [
     {
      "gauche": {
@@ -993,7 +993,7 @@
       "regarde": "D",
       "forme": "Propriétaire (106 membres)",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 45300
+      "pl": 40800
      },
      "droite": {
       "perso": "Ink",
@@ -1002,7 +1002,7 @@
       "regarde": "D",
       "forme": "Fondateur",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 21600
+      "pl": 40000
      }
     },
     {
@@ -1013,7 +1013,7 @@
       "regarde": "D",
       "forme": "Propriétaire (106 membres)",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 45300
+      "pl": 40800
      },
      "droite": {
       "perso": "Ashura",
@@ -1022,7 +1022,7 @@
       "regarde": "D",
       "forme": "Staff",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 12000
+      "pl": 29800
      }
     },
     {
@@ -1033,7 +1033,7 @@
       "regarde": "D",
       "forme": "Propriétaire (106 membres)",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 45300
+      "pl": 40800
      },
      "droite": {
       "perso": "Luna",
@@ -1042,7 +1042,7 @@
       "regarde": "D",
       "forme": "Staff",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 11000
+      "pl": 28000
      }
     },
     {
@@ -1053,7 +1053,7 @@
       "regarde": "D",
       "forme": "Propriétaire (106 membres)",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 45300
+      "pl": 40800
      },
      "droite": {
       "perso": "Erzo",
@@ -1062,7 +1062,7 @@
       "regarde": "G",
       "forme": "Membre (n'est plus staff)",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 3500
+      "pl": 9000
      },
      "info": "sa force cachée est en sommeil"
     },
@@ -1074,7 +1074,7 @@
       "regarde": "D",
       "forme": "Propriétaire (106 membres)",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 45300
+      "pl": 40800
      },
      "droite": {
       "perso": "Hanane",
@@ -1083,7 +1083,7 @@
       "regarde": "D",
       "forme": "Membre (force cachée en sommeil)",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 1600
+      "pl": 6000
      }
     },
     {
@@ -1094,7 +1094,7 @@
       "regarde": "D",
       "forme": "Propriétaire (106 membres)",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 45300
+      "pl": 40800
      },
      "droite": {
       "perso": "Sasaki",
@@ -1103,7 +1103,7 @@
       "regarde": "G",
       "forme": "Membre",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 600
+      "pl": 2000
      }
     },
     {
@@ -1114,7 +1114,7 @@
       "regarde": "D",
       "forme": "Propriétaire (106 membres)",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 45300
+      "pl": 40800
      },
      "droite": {
       "perso": "Darky",
@@ -1123,7 +1123,7 @@
       "regarde": "D",
       "forme": "Membre",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 600
+      "pl": 2200
      }
     },
     {
@@ -1134,7 +1134,7 @@
       "regarde": "D",
       "forme": "Propriétaire (106 membres)",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 45300
+      "pl": 40800
      },
      "droite": {
       "perso": "Chann",
@@ -1143,7 +1143,7 @@
       "regarde": "G",
       "forme": "Membre (sécurité)",
       "moment": "Film 2 — le serveur FPE",
-      "pl": 2000
+      "pl": 5000
      }
     }
    ]
@@ -1160,7 +1160,7 @@
       "regarde": "D",
       "forme": "Simple membre (serveur Undertale)",
       "moment": "Film 2 — en visite chez l'Administrateur",
-      "pl": 2000
+      "pl": 9000
      },
      "droite": {
       "perso": "Administrateur",
@@ -1180,7 +1180,7 @@
       "regarde": "D",
       "forme": "Simple membre (serveur Undertale)",
       "moment": "Film 2 — en visite chez l'Administrateur",
-      "pl": 2400
+      "pl": 8500
      },
      "droite": {
       "perso": "Administrateur",
@@ -1201,7 +1201,7 @@
       "regarde": "D",
       "forme": "Simple membre (serveur Undertale)",
       "moment": "Film 2 — en visite chez l'Administrateur",
-      "pl": 2400
+      "pl": 8500
      },
      "droite": {
       "perso": "Chronox",
@@ -1210,7 +1210,7 @@
       "regarde": "D",
       "forme": "Base (le vrai hacker)",
       "moment": "Film 2 — il apparaît dans le serveur Undertale",
-      "pl": 300000
+      "pl": 400000
      }
     },
     {
@@ -1221,7 +1221,7 @@
       "regarde": "D",
       "forme": "Simple membre (serveur Undertale)",
       "moment": "Film 2 — en visite chez l'Administrateur",
-      "pl": 2400
+      "pl": 8500
      },
      "droite": {
       "perso": "Administrateur",
@@ -1230,7 +1230,7 @@
       "regarde": "D",
       "forme": "Rétrogradé MEMBRE",
       "moment": "Film 2 — Chronox lui retire ses rôles",
-      "pl": 1200
+      "pl": 6000
      }
     },
     {
@@ -1241,7 +1241,7 @@
       "regarde": "D",
       "forme": "CHAOS BLAST ! (en simple membre)",
       "moment": "Film 2 — contre Chronox, serveur Undertale",
-      "pl": 9600
+      "pl": 25500
      },
      "droite": {
       "perso": "Administrateur",
@@ -1250,7 +1250,7 @@
       "regarde": "D",
       "forme": "Rétrogradé MEMBRE",
       "moment": "Film 2 — Chronox lui retire ses rôles",
-      "pl": 1200
+      "pl": 6000
      },
      "info": "même sa plus grosse attaque, en simple membre, reste sous sa force de staff"
     },
@@ -1262,7 +1262,7 @@
       "regarde": "D",
       "forme": "CHAOS BLAST ! (en simple membre)",
       "moment": "Film 2 — contre Chronox, serveur Undertale",
-      "pl": 9600
+      "pl": 25500
      },
      "droite": {
       "perso": "Chronox",
@@ -1271,7 +1271,7 @@
       "regarde": "D",
       "forme": "Suppression d'utilisateur",
       "moment": "Film 2 — l'attaque qui efface un membre",
-      "pl": 400000
+      "pl": 500000
      }
     },
     {
@@ -1282,7 +1282,7 @@
       "regarde": "D",
       "forme": "Propriétaire chez lui (aura bleue)",
       "moment": "Film 2 — retour sur FPE",
-      "pl": 45000
+      "pl": 40800
      },
      "droite": {
       "perso": "Chronox",
@@ -1291,7 +1291,7 @@
       "regarde": "D",
       "forme": "Suppression d'utilisateur",
       "moment": "Film 2 — l'attaque qui efface un membre",
-      "pl": 400000
+      "pl": 500000
      }
     },
     {
@@ -1302,7 +1302,7 @@
       "regarde": "D",
       "forme": "Propriétaire chez lui (aura bleue)",
       "moment": "Film 2 — retour sur FPE",
-      "pl": 45000
+      "pl": 40800
      },
      "droite": {
       "perso": "Metallix",
@@ -1311,7 +1311,7 @@
       "regarde": "D",
       "forme": "ULTIMATE METALLIX (bridé à 50 %)",
       "moment": "Film 2 — l'attaque de l'école",
-      "pl": 120000
+      "pl": 150000
      }
     },
     {
@@ -1322,7 +1322,7 @@
       "regarde": "D",
       "forme": "Staff (de retour chez lui)",
       "moment": "Film 2 — retour sur FPE",
-      "pl": 12000
+      "pl": 29800
      },
      "droite": {
       "perso": "Metallix",
@@ -1331,9 +1331,9 @@
       "regarde": "D",
       "forme": "ULTIMATE METALLIX (bridé à 50 %)",
       "moment": "Film 2 — l'attaque de l'école",
-      "pl": 120000
+      "pl": 150000
      },
-     "info": "de retour sur FPE, il retrouve son rôle de staff : 5 fois plus fort"
+     "info": "de retour sur FPE, il retrouve son rôle de staff"
     },
     {
      "gauche": {
@@ -1343,7 +1343,7 @@
       "regarde": "D",
       "forme": "Staff (de retour chez lui)",
       "moment": "Film 2 — retour sur FPE",
-      "pl": 12000
+      "pl": 29800
      },
      "droite": {
       "perso": "Metallix",
@@ -1352,7 +1352,7 @@
       "regarde": "D",
       "forme": "Metallix en série",
       "moment": "Film 2 — l'armée de copies",
-      "pl": 25000
+      "pl": 40000
      }
     }
    ]
@@ -1369,7 +1369,7 @@
       "regarde": "D",
       "forme": "Visiteur du camp (membre)",
       "moment": "Film 2 — l'arrivée au camp",
-      "pl": 2000
+      "pl": 9000
      },
      "droite": {
       "perso": "Fondateur du camp",
@@ -1378,7 +1378,7 @@
       "regarde": "G",
       "forme": "Fondateur (serveur de 10 000+ membres)",
       "moment": "Film 2 — le camp des fondateurs",
-      "pl": 84200
+      "pl": 65000
      }
     },
     {
@@ -1389,7 +1389,7 @@
       "regarde": "D",
       "forme": "Visiteur du camp (membre)",
       "moment": "Film 2 — l'arrivée au camp",
-      "pl": 2000
+      "pl": 9000
      },
      "droite": {
       "perso": "Le Maître",
@@ -1398,7 +1398,7 @@
       "regarde": "D",
       "forme": "Le Maître du camp",
       "moment": "Film 2 — le camp des fondateurs",
-      "pl": 2000000
+      "pl": 2500000
      }
     },
     {
@@ -1409,7 +1409,7 @@
       "regarde": "D",
       "forme": "RÔLE TEMPORAIRE : FONDATEUR",
       "moment": "Film 2 — l'épreuve du camp",
-      "pl": 25900
+      "pl": 45000
      },
      "droite": {
       "perso": "Le Maître",
@@ -1418,7 +1418,7 @@
       "regarde": "D",
       "forme": "Le Maître du camp",
       "moment": "Film 2 — le camp des fondateurs",
-      "pl": 2000000
+      "pl": 2500000
      }
     },
     {
@@ -1429,7 +1429,7 @@
       "regarde": "D",
       "forme": "RÔLE TEMPORAIRE : FONDATEUR",
       "moment": "Film 2 — l'épreuve du camp",
-      "pl": 25900
+      "pl": 45000
      },
      "droite": {
       "perso": "Chronox",
@@ -1438,7 +1438,7 @@
       "regarde": "D",
       "forme": "Chronox simulé",
       "moment": "Film 2 — dernière épreuve",
-      "pl": 300000
+      "pl": 400000
      }
     },
     {
@@ -1449,7 +1449,7 @@
       "regarde": "D",
       "forme": "APRÈS L'ENTRAÎNEMENT 1",
       "moment": "Film 2 — le camp : concentration d'énergie",
-      "pl": 67500
+      "pl": 68000
      },
      "droite": {
       "perso": "Chronox",
@@ -1458,7 +1458,7 @@
       "regarde": "D",
       "forme": "Chronox simulé",
       "moment": "Film 2 — dernière épreuve",
-      "pl": 300000
+      "pl": 400000
      },
      "info": "puissance une fois rentré chez lui, avec son rôle de propriétaire"
     },
@@ -1470,7 +1470,7 @@
       "regarde": "D",
       "forme": "APRÈS L'ENTRAÎNEMENT 2",
       "moment": "Film 2 — le camp : contrôle de la puissance",
-      "pl": 135000
+      "pl": 118000
      },
      "droite": {
       "perso": "Chronox",
@@ -1479,7 +1479,7 @@
       "regarde": "D",
       "forme": "Chronox simulé",
       "moment": "Film 2 — dernière épreuve",
-      "pl": 300000
+      "pl": 400000
      }
     },
     {
@@ -1490,7 +1490,7 @@
       "regarde": "D",
       "forme": "APRÈS L'ENTRAÎNEMENT 3",
       "moment": "Film 2 — le camp : déviation de projectiles",
-      "pl": 248000
+      "pl": 204000
      },
      "droite": {
       "perso": "Chronox",
@@ -1499,7 +1499,7 @@
       "regarde": "D",
       "forme": "Chronox simulé",
       "moment": "Film 2 — dernière épreuve",
-      "pl": 300000
+      "pl": 400000
      }
     },
     {
@@ -1510,7 +1510,7 @@
       "regarde": "D",
       "forme": "APRÈS L'ENTRAÎNEMENT 4",
       "moment": "Film 2 — le camp : accélérations éclair",
-      "pl": 450000
+      "pl": 363000
      },
      "droite": {
       "perso": "Chronox",
@@ -1519,7 +1519,7 @@
       "regarde": "D",
       "forme": "Chronox simulé",
       "moment": "Film 2 — dernière épreuve",
-      "pl": 300000
+      "pl": 400000
      }
     },
     {
@@ -1530,7 +1530,7 @@
       "regarde": "D",
       "forme": "APRÈS L'ENTRAÎNEMENT 5",
       "moment": "Film 2 — le camp : aura bleue stable",
-      "pl": 1010000
+      "pl": 771000
      },
      "droite": {
       "perso": "Chronox",
@@ -1539,8 +1539,9 @@
       "regarde": "D",
       "forme": "Chronox simulé",
       "moment": "Film 2 — dernière épreuve",
-      "pl": 300000
-     }
+      "pl": 400000
+     },
+     "info": "c'est l'entraînement qui le met loin devant les autres"
     }
    ]
   },
@@ -1550,13 +1551,33 @@
    "etapes": [
     {
      "gauche": {
+      "perso": "Luna",
+      "cle": "luna",
+      "image": "r13_0",
+      "regarde": "D",
+      "forme": "Staff",
+      "moment": "Film 2 — l'école attaquée",
+      "pl": 28000
+     },
+     "droite": {
+      "perso": "Metallix",
+      "cle": "metallix2",
+      "image": "r2_1",
+      "regarde": "D",
+      "forme": "Modèle 02 (bridé à 50 %)",
+      "moment": "Film 2 — l'école attaquée",
+      "pl": 150000
+     }
+    },
+    {
+     "gauche": {
       "perso": "Erzo",
       "cle": "erzo",
       "image": "r27_19",
       "regarde": "G",
       "forme": "Membre",
       "moment": "Film 2 — l'école attaquée",
-      "pl": 3500
+      "pl": 9000
      },
      "droite": {
       "perso": "Metallix",
@@ -1565,38 +1586,19 @@
       "regarde": "D",
       "forme": "Modèle 02 (bridé à 50 %)",
       "moment": "Film 2 — l'école attaquée",
-      "pl": 120000
-     }
-    },
-    {
-     "gauche": {
-      "perso": "Luna",
-      "cle": "luna",
-      "image": "r13_0",
-      "regarde": "D",
-      "forme": "Staff",
-      "moment": "Film 2 — l'école attaquée",
-      "pl": 11000
+      "pl": 150000
      },
-     "droite": {
-      "perso": "Metallix",
-      "cle": "metallix2",
-      "image": "r2_1",
-      "regarde": "D",
-      "forme": "Modèle 02 (bridé à 50 %)",
-      "moment": "Film 2 — l'école attaquée",
-      "pl": 120000
-     }
+     "info": "à plusieurs, en visant le noyau, ils le mettent hors service"
     },
     {
      "gauche": {
-      "perso": "Luna",
-      "cle": "luna",
-      "image": "r13_0",
-      "regarde": "D",
-      "forme": "Staff",
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r27_19",
+      "regarde": "G",
+      "forme": "Membre",
       "moment": "Film 2 — l'école attaquée",
-      "pl": 11000
+      "pl": 9000
      },
      "droite": {
       "perso": "Metallix",
@@ -1605,18 +1607,18 @@
       "regarde": "D",
       "forme": "MODE SUPER METALLIX (100 %)",
       "moment": "Film 2 — le limiteur saute",
-      "pl": 250000
+      "pl": 300000
      }
     },
     {
      "gauche": {
-      "perso": "Luna",
-      "cle": "luna",
-      "image": "r13_0",
-      "regarde": "D",
-      "forme": "Staff",
+      "perso": "Erzo",
+      "cle": "erzo",
+      "image": "r27_19",
+      "regarde": "G",
+      "forme": "Membre",
       "moment": "Film 2 — l'école attaquée",
-      "pl": 11000
+      "pl": 9000
      },
      "droite": {
       "perso": "Metallix",
@@ -1625,7 +1627,7 @@
       "regarde": "D",
       "forme": "Charge qui peut détruire le serveur",
       "moment": "Film 2 — sa plus grosse attaque",
-      "pl": 280000
+      "pl": 340000
      }
     },
     {
@@ -1636,7 +1638,7 @@
       "regarde": "D",
       "forme": "LA CHARGE D'UNE MINUTE",
       "moment": "Film 2 — contre Chronox",
-      "pl": 144000
+      "pl": 216000
      },
      "droite": {
       "perso": "Metallix",
@@ -1645,7 +1647,7 @@
       "regarde": "D",
       "forme": "Charge qui peut détruire le serveur",
       "moment": "Film 2 — sa plus grosse attaque",
-      "pl": 280000
+      "pl": 340000
      },
      "info": "une minute de charge : sa force cachée d'un coup, dans un rayon géant"
     },
@@ -1657,7 +1659,7 @@
       "regarde": "D",
       "forme": "LA CHARGE D'UNE MINUTE",
       "moment": "Film 2 — contre Chronox",
-      "pl": 144000
+      "pl": 216000
      },
      "droite": {
       "perso": "Chronox",
@@ -1666,7 +1668,7 @@
       "regarde": "D",
       "forme": "Base",
       "moment": "Film 2 — face à Hanane",
-      "pl": 300000
+      "pl": 400000
      }
     }
    ]
@@ -1683,7 +1685,7 @@
       "regarde": "D",
       "forme": "Fondateur",
       "moment": "Film 2 — la mission au relais",
-      "pl": 21600
+      "pl": 40000
      },
      "droite": {
       "perso": "Chronox",
@@ -1692,7 +1694,7 @@
       "regarde": "D",
       "forme": "Puissance augmentée",
       "moment": "Film 2 — au relais",
-      "pl": 450000
+      "pl": 600000
      }
     },
     {
@@ -1702,8 +1704,8 @@
       "image": "r4_7",
       "regarde": "D",
       "forme": "SANS LIMITES",
-      "moment": "Film 2 — l'aura cyan",
-      "pl": 281000
+      "moment": "Film 2 — l'aura cyan : il le tient un moment",
+      "pl": 480000
      },
      "droite": {
       "perso": "Chronox",
@@ -1712,7 +1714,7 @@
       "regarde": "D",
       "forme": "Puissance augmentée",
       "moment": "Film 2 — au relais",
-      "pl": 450000
+      "pl": 600000
      }
     },
     {
@@ -1723,7 +1725,7 @@
       "regarde": "D",
       "forme": "Englouti par le rayon noir",
       "moment": "Film 2 — au relais",
-      "pl": 1000
+      "pl": 2000
      },
      "droite": {
       "perso": "Chronox",
@@ -1732,7 +1734,7 @@
       "regarde": "D",
       "forme": "Puissance augmentée",
       "moment": "Film 2 — au relais",
-      "pl": 450000
+      "pl": 600000
      }
     },
     {
@@ -1743,7 +1745,7 @@
       "regarde": "D",
       "forme": "Entraîné — propriétaire",
       "moment": "Film 2 — il quitte le camp",
-      "pl": 1010000
+      "pl": 771000
      },
      "droite": {
       "perso": "Chronox",
@@ -1752,7 +1754,7 @@
       "regarde": "D",
       "forme": "Puissance augmentée",
       "moment": "Film 2 — au relais",
-      "pl": 450000
+      "pl": 600000
      }
     }
    ]
@@ -1769,7 +1771,7 @@
       "regarde": "D",
       "forme": "Entraîné — propriétaire",
       "moment": "Film 2 — le retour d'Evan",
-      "pl": 1010000
+      "pl": 771000
      },
      "droite": {
       "perso": "Metallix",
@@ -1778,7 +1780,7 @@
       "regarde": "D",
       "forme": "Super Metallix",
       "moment": "Film 2 — le retour d'Evan",
-      "pl": 260000
+      "pl": 310000
      }
     },
     {
@@ -1789,7 +1791,7 @@
       "regarde": "D",
       "forme": "Entraîné — propriétaire",
       "moment": "Film 2 — le retour d'Evan",
-      "pl": 1010000
+      "pl": 771000
      },
      "droite": {
       "perso": "Chronox",
@@ -1798,7 +1800,7 @@
       "regarde": "D",
       "forme": "Accélère ses attaques",
       "moment": "Film 2 — le duel",
-      "pl": 900000
+      "pl": 800000
      }
     },
     {
@@ -1809,7 +1811,7 @@
       "regarde": "D",
       "forme": "Entraîné — propriétaire",
       "moment": "Film 2 — le retour d'Evan",
-      "pl": 1010000
+      "pl": 771000
      },
      "droite": {
       "perso": "Chronox",
@@ -1818,7 +1820,7 @@
       "regarde": "D",
       "forme": "RAYON DE SUPPRESSION",
       "moment": "Film 2 — sa grosse attaque",
-      "pl": 950000
+      "pl": 900000
      }
     },
     {
@@ -1829,7 +1831,7 @@
       "regarde": "D",
       "forme": "RAYON BLEU RENVOYÉ",
       "moment": "Film 2 — il absorbe et renvoie le rayon",
-      "pl": 1920000
+      "pl": 1460000
      },
      "droite": {
       "perso": "Chronox",
@@ -1838,7 +1840,7 @@
       "regarde": "D",
       "forme": "RAYON DE SUPPRESSION",
       "moment": "Film 2 — sa grosse attaque",
-      "pl": 950000
+      "pl": 900000
      }
     },
     {
@@ -1849,7 +1851,7 @@
       "regarde": "D",
       "forme": "DARK ASHURA",
       "moment": "Film 2 — la colère prend le dessus",
-      "pl": 396000
+      "pl": 357000
      },
      "droite": {
       "perso": "Chronox",
@@ -1858,7 +1860,7 @@
       "regarde": "D",
       "forme": "RAYON DE SUPPRESSION",
       "moment": "Film 2 — sa grosse attaque",
-      "pl": 950000
+      "pl": 900000
      }
     },
     {
@@ -1869,7 +1871,7 @@
       "regarde": "D",
       "forme": "CHAOS BLAST SOMBRE",
       "moment": "Film 2 — sa plus grosse attaque",
-      "pl": 600000
+      "pl": 536000
      },
      "droite": {
       "perso": "Chronox",
@@ -1878,7 +1880,7 @@
       "regarde": "D",
       "forme": "RAYON DE SUPPRESSION",
       "moment": "Film 2 — sa grosse attaque",
-      "pl": 950000
+      "pl": 900000
      }
     },
     {
@@ -1889,7 +1891,7 @@
       "regarde": "D",
       "forme": "DARK EVAN",
       "moment": "Film 2 — la colère prend le dessus",
-      "pl": 1520000
+      "pl": 1080000
      },
      "droite": {
       "perso": "Chronox",
@@ -1898,7 +1900,7 @@
       "regarde": "D",
       "forme": "RAYON DE SUPPRESSION",
       "moment": "Film 2 — sa grosse attaque",
-      "pl": 950000
+      "pl": 900000
      }
     },
     {
@@ -1909,7 +1911,7 @@
       "regarde": "D",
       "forme": "DARK EVAN",
       "moment": "Film 2 — la colère prend le dessus",
-      "pl": 1520000
+      "pl": 1080000
      },
      "droite": {
       "perso": "Chronox",
@@ -1918,7 +1920,7 @@
       "regarde": "D",
       "forme": "FORME CRISTAL (nourri par la rage)",
       "moment": "Film 2 — sa vraie forme",
-      "pl": 2000000
+      "pl": 1500000
      }
     },
     {
@@ -1929,7 +1931,7 @@
       "regarde": "D",
       "forme": "Propriétaire — il distribue les rôles",
       "moment": "Film 2 — « je vous donne le rôle Fondateur »",
-      "pl": 1010000
+      "pl": 771000
      },
      "droite": {
       "perso": "Chronox",
@@ -1938,7 +1940,7 @@
       "regarde": "D",
       "forme": "FORME CRISTAL (nourri par la rage)",
       "moment": "Film 2 — sa vraie forme",
-      "pl": 2000000
+      "pl": 1500000
      }
     },
     {
@@ -1949,7 +1951,7 @@
       "regarde": "D",
       "forme": "RÔLE FONDATEUR (donné par Evan)",
       "moment": "Film 2 — staff → fondateur",
-      "pl": 28800
+      "pl": 235000
      },
      "droite": {
       "perso": "Chronox",
@@ -1958,8 +1960,9 @@
       "regarde": "D",
       "forme": "FORME CRISTAL (nourri par la rage)",
       "moment": "Film 2 — sa vraie forme",
-      "pl": 2000000
-     }
+      "pl": 1500000
+     },
+     "info": "un rôle donné par un propriétaire entraîné porte une part de sa puissance"
     },
     {
      "gauche": {
@@ -1969,7 +1972,7 @@
       "regarde": "D",
       "forme": "RÔLE FONDATEUR",
       "moment": "Film 2 — staff → fondateur",
-      "pl": 26400
+      "pl": 233000
      },
      "droite": {
       "perso": "Chronox",
@@ -1978,7 +1981,7 @@
       "regarde": "D",
       "forme": "FORME CRISTAL (nourri par la rage)",
       "moment": "Film 2 — sa vraie forme",
-      "pl": 2000000
+      "pl": 1500000
      }
     },
     {
@@ -1989,7 +1992,7 @@
       "regarde": "G",
       "forme": "RÔLE FONDATEUR",
       "moment": "Film 2 — membre → fondateur",
-      "pl": 42000
+      "pl": 238000
      },
      "droite": {
       "perso": "Chronox",
@@ -1998,7 +2001,7 @@
       "regarde": "D",
       "forme": "FORME CRISTAL (nourri par la rage)",
       "moment": "Film 2 — sa vraie forme",
-      "pl": 2000000
+      "pl": 1500000
      }
     },
     {
@@ -2009,7 +2012,7 @@
       "regarde": "D",
       "forme": "RÔLE FONDATEUR",
       "moment": "Film 2 — membre → fondateur",
-      "pl": 19200
+      "pl": 223000
      },
      "droite": {
       "perso": "Chronox",
@@ -2018,7 +2021,7 @@
       "regarde": "D",
       "forme": "FORME CRISTAL (nourri par la rage)",
       "moment": "Film 2 — sa vraie forme",
-      "pl": 2000000
+      "pl": 1500000
      }
     },
     {
@@ -2027,9 +2030,9 @@
       "cle": "ink",
       "image": "r4_4",
       "regarde": "D",
-      "forme": "Fondateur — surcharge",
-      "moment": "Film 2 — le rôle renforcé",
-      "pl": 43200
+      "forme": "Fondateur renforcé par Evan",
+      "moment": "Film 2 — le rôle surchargé",
+      "pl": 233000
      },
      "droite": {
       "perso": "Chronox",
@@ -2038,7 +2041,7 @@
       "regarde": "D",
       "forme": "FORME CRISTAL (nourri par la rage)",
       "moment": "Film 2 — sa vraie forme",
-      "pl": 2000000
+      "pl": 1500000
      }
     }
    ]
@@ -2055,7 +2058,7 @@
       "regarde": "D",
       "forme": "Entraîné + DISPOSITIF ANTI-RAID",
       "moment": "Film 2 — l'anti-raid installé",
-      "pl": 1520000
+      "pl": 886000
      },
      "droite": {
       "perso": "Chronox",
@@ -2064,7 +2067,7 @@
       "regarde": "D",
       "forme": "Cristal (évolution sans fin)",
       "moment": "Film 2 — le dernier combat",
-      "pl": 3500000
+      "pl": 3000000
      }
     },
     {
@@ -2075,7 +2078,7 @@
       "regarde": "D",
       "forme": "SUPER ASHURA",
       "moment": "Film 2 — fondateur + transformation",
-      "pl": 576000
+      "pl": 823000
      },
      "droite": {
       "perso": "Chronox",
@@ -2084,7 +2087,7 @@
       "regarde": "D",
       "forme": "Cristal (évolution sans fin)",
       "moment": "Film 2 — le dernier combat",
-      "pl": 3500000
+      "pl": 3000000
      }
     },
     {
@@ -2095,7 +2098,7 @@
       "regarde": "G",
       "forme": "HYPER ERZO",
       "moment": "Film 2 — fondateur + force cachée",
-      "pl": 840000
+      "pl": 951000
      },
      "droite": {
       "perso": "Chronox",
@@ -2104,7 +2107,7 @@
       "regarde": "D",
       "forme": "Cristal (évolution sans fin)",
       "moment": "Film 2 — le dernier combat",
-      "pl": 3500000
+      "pl": 3000000
      }
     },
     {
@@ -2115,7 +2118,7 @@
       "regarde": "D",
       "forme": "BURNING LUNA",
       "moment": "Film 2 — fondateur + transformation",
-      "pl": 528000
+      "pl": 698000
      },
      "droite": {
       "perso": "Chronox",
@@ -2124,7 +2127,7 @@
       "regarde": "D",
       "forme": "Cristal (évolution sans fin)",
       "moment": "Film 2 — le dernier combat",
-      "pl": 3500000
+      "pl": 3000000
      }
     },
     {
@@ -2135,7 +2138,7 @@
       "regarde": "D",
       "forme": "SUPER INK",
       "moment": "Film 2 — fondateur + transformation",
-      "pl": 648000
+      "pl": 814000
      },
      "droite": {
       "perso": "Chronox",
@@ -2144,7 +2147,7 @@
       "regarde": "D",
       "forme": "Cristal (évolution sans fin)",
       "moment": "Film 2 — le dernier combat",
-      "pl": 3500000
+      "pl": 3000000
      }
     },
     {
@@ -2155,7 +2158,7 @@
       "regarde": "D",
       "forme": "SUPER HANANE",
       "moment": "Film 2 — fondateur + force cachée",
-      "pl": 614000
+      "pl": 846000
      },
      "droite": {
       "perso": "Chronox",
@@ -2164,8 +2167,9 @@
       "regarde": "D",
       "forme": "Cristal (évolution sans fin)",
       "moment": "Film 2 — le dernier combat",
-      "pl": 3500000
-     }
+      "pl": 3000000
+     },
+     "info": "à cinq transformés, ils tiennent Chronox"
     },
     {
      "gauche": {
@@ -2184,7 +2188,7 @@
       "regarde": "D",
       "forme": "Cristal (évolution sans fin)",
       "moment": "Film 2 — le dernier combat",
-      "pl": 3500000
+      "pl": 3000000
      }
     },
     {
@@ -2195,7 +2199,7 @@
       "regarde": "D",
       "forme": "SUPER EVAN + ÉNERGIE DES MEMBRES",
       "moment": "Film 2 — tout le serveur lui donne son énergie",
-      "pl": 6000000
+      "pl": 5000000
      },
      "droite": {
       "perso": "Chronox",
@@ -2204,7 +2208,7 @@
       "regarde": "D",
       "forme": "Cristal (évolution sans fin)",
       "moment": "Film 2 — le dernier combat",
-      "pl": 3500000
+      "pl": 3000000
      }
     },
     {
@@ -2215,7 +2219,7 @@
       "regarde": "D",
       "forme": "KAMEHAMEHA",
       "moment": "Film 2 — sa plus grosse attaque",
-      "pl": 7000000
+      "pl": 6000000
      },
      "droite": {
       "perso": "Chronox",
@@ -2224,7 +2228,7 @@
       "regarde": "D",
       "forme": "Cristal (évolution sans fin)",
       "moment": "Film 2 — le dernier combat",
-      "pl": 3500000
+      "pl": 3000000
      }
     },
     {
@@ -2244,7 +2248,7 @@
       "regarde": "D",
       "forme": "Cristal (évolution sans fin)",
       "moment": "Film 2 — le dernier combat",
-      "pl": 3500000
+      "pl": 3000000
      },
      "info": "la puissance vient des cinq transformés, pas de Sasaki"
     },
@@ -2265,7 +2269,7 @@
       "regarde": "D",
       "forme": "Cristal (régénération)",
       "moment": "Film 2 — il se reforme",
-      "pl": 9000000
+      "pl": 8000000
      }
     },
     {
@@ -2276,7 +2280,7 @@
       "regarde": "D",
       "forme": "SUPER EVAN — LIBÉRATION INTÉGRALE",
       "moment": "Film 2 — avec le canon de Sasaki",
-      "pl": 12000000
+      "pl": 10000000
      },
      "droite": {
       "perso": "Chronox",
@@ -2285,7 +2289,7 @@
       "regarde": "D",
       "forme": "Cristal (régénération)",
       "moment": "Film 2 — il se reforme",
-      "pl": 9000000
+      "pl": 8000000
      }
     },
     {
@@ -2296,7 +2300,7 @@
       "regarde": "D",
       "forme": "SUPER EVAN — LIBÉRATION INTÉGRALE",
       "moment": "Film 2 — avec le canon de Sasaki",
-      "pl": 12000000
+      "pl": 10000000
      },
      "droite": {
       "perso": "Chronox",
@@ -2319,7 +2323,7 @@
    "regarde": "D",
    "forme": "SUPER EVAN — LIBÉRATION INTÉGRALE",
    "moment": "Film 2 — avec le canon de Sasaki",
-   "pl": 12000000
+   "pl": 10000000
   },
   {
    "perso": "Chronox",
@@ -2328,7 +2332,7 @@
    "regarde": "D",
    "forme": "Cristal (régénération)",
    "moment": "Film 2 — il se reforme",
-   "pl": 9000000
+   "pl": 8000000
   },
   {
    "perso": "Le Maître",
@@ -2337,7 +2341,7 @@
    "regarde": "D",
    "forme": "Le Maître du camp",
    "moment": "Film 2 — le camp des fondateurs",
-   "pl": 2000000
+   "pl": 2500000
   },
   {
    "perso": "Erzo",
@@ -2346,16 +2350,7 @@
    "regarde": "G",
    "forme": "HYPER ERZO",
    "moment": "Film 2 — fondateur + force cachée",
-   "pl": 840000
-  },
-  {
-   "perso": "Ink",
-   "cle": "superink",
-   "image": "r5_0",
-   "regarde": "D",
-   "forme": "SUPER INK",
-   "moment": "Film 2 — fondateur + transformation",
-   "pl": 648000
+   "pl": 951000
   },
   {
    "perso": "Hanane",
@@ -2364,16 +2359,25 @@
    "regarde": "D",
    "forme": "SUPER HANANE",
    "moment": "Film 2 — fondateur + force cachée",
-   "pl": 614000
+   "pl": 846000
   },
   {
    "perso": "Ashura",
-   "cle": "darkashura",
-   "image": "r10_26",
+   "cle": "superashura",
+   "image": "r1_8",
    "regarde": "D",
-   "forme": "CHAOS BLAST SOMBRE",
-   "moment": "Film 2 — sa plus grosse attaque",
-   "pl": 600000
+   "forme": "SUPER ASHURA",
+   "moment": "Film 2 — fondateur + transformation",
+   "pl": 823000
+  },
+  {
+   "perso": "Ink",
+   "cle": "superink",
+   "image": "r5_0",
+   "regarde": "D",
+   "forme": "SUPER INK",
+   "moment": "Film 2 — fondateur + transformation",
+   "pl": 814000
   },
   {
    "perso": "Luna",
@@ -2382,7 +2386,7 @@
    "regarde": "D",
    "forme": "BURNING LUNA",
    "moment": "Film 2 — fondateur + transformation",
-   "pl": 528000
+   "pl": 698000
   },
   {
    "perso": "Metallix",
@@ -2391,7 +2395,7 @@
    "regarde": "D",
    "forme": "Charge qui peut détruire le serveur",
    "moment": "Film 2 — sa plus grosse attaque",
-   "pl": 280000
+   "pl": 340000
   },
   {
    "perso": "Administrateur",
@@ -2409,7 +2413,7 @@
    "regarde": "D",
    "forme": "Darkymobile",
    "moment": "Film 1 — sa machine de combat",
-   "pl": 3500
+   "pl": 7200
   },
   {
    "perso": "Chann",
@@ -2418,7 +2422,7 @@
    "regarde": "G",
    "forme": "Membre (sécurité)",
    "moment": "Film 2 — le serveur FPE",
-   "pl": 2000
+   "pl": 5000
   },
   {
    "perso": "Sasaki",
@@ -2427,7 +2431,7 @@
    "regarde": "G",
    "forme": "Membre",
    "moment": "Film 2 — le serveur FPE",
-   "pl": 600
+   "pl": 2000
   }
  ]
 }
