@@ -1,0 +1,170 @@
+{
+"n": 32,
+"titre": "TANGO VEUT ENCORE EVAN",
+"acte": "ACTE V / ERZO CONTRE TANGO",
+"lieu": "EXT. FPE, BORD DU SERVEUR · CONTINU",
+"minutage": "50:08 à 51:46",
+"b": [
+{
+"t": "dir",
+"x": "Super Tango se dirige vers l’un des écrans de surveillance.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "EH, EVAN ! Tu regardes toujours ?",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Evan prend le micro. Il apparaît sur un petit écran.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Maintenant, j’ai toute ta puissance et ton petit dispositif. Tu vas enfin sortir de ta cachette ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Les gars sont en train de s’occuper de toi.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Tu rigoles ? Regarde-les !",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Il projette Erzo au sol. Erzo se redresse et lui adresse un doigt d’honneur. Tango perd légèrement patience.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Moi, je suis toujours là.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Tu me casses les couilles depuis le début, toi !",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "T’es au courant que t’as déjà passé une demi-heure à te battre contre nous pour faire venir un autre mec ?",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "C’était lui qui m’avait humilié !",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "J’étais là aussi. J’ai rigolé quand il a pris la photo. Je vais pas faire comme si j’avais rien fait.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Tango s’arrête.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Franchement, c’était con. T’avais déjà perdu ton combat, on avait pas besoin d’en rajouter. Désolé.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Vous vous rendez compte que ça fait des mois qu’on se fout de moi à cause de cette photo ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais. Je comprends que t’aies le seum.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Tu comprends rien du tout. À chaque fois que je voulais parler dans un autre serveur, y avait quelqu’un qui envoyait ce putain de sticker.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Erzo baisse les poings quelques secondes.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Je savais pas que c’était allé aussi loin.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Maintenant tu sais.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais. Mais j’vais pas te laisser détruire le serveur pour ça.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Tango reprend une position de combat.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Dans ce cas, on va continuer jusqu’à ce qu’il vienne.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Il saisit Erzo et l’emporte au-dessus du vide, loin de l’école.",
+"i": 24
+}
+]
+}

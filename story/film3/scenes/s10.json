@@ -1,0 +1,226 @@
+{
+"n": 10,
+"titre": "DEUX FOIS LE MÊME COMBAT",
+"acte": "ACTE II / UN NOUVEL ADVERSAIRE",
+"lieu": "EXT. FPE, COUR ET TOITS · CONTINU",
+"minutage": "14:28 à 16:23",
+"b": [
+{
+"t": "dir",
+"x": "Evan et Tango se regardent. Evan recule légèrement pour se remettre en garde.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Tango fait exactement le même mouvement.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah, c’est bizarre, ça.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Quoi ? Ça te plaît pas ?",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Ils foncent l’un sur l’autre. Evan esquive un direct, tente un coup de pied. Tango utilise le même déplacement et les deux se percutent.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "AÏE !",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "PUTAIN !",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "au sol",
+"x": "On dirait deux débiles.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Les deux hérissons disparaissent. Plusieurs impacts apparaissent sur les toits. Tango suit exactement les accélérations qu’Evan utilise depuis son entraînement.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Evan tente de le contourner. Tango le devance. Evan lève son bras au dernier moment et bloque une attaque qui aurait touché son visage.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Attends... Tu fais exprès ?",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "À ton avis ?",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Tango enchaîne plusieurs coups. Evan réplique, saisit son adversaire et le projette vers le toit de l’école. Tango se redresse en plein vol et revient immédiatement.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Sur une série de plans alternés, les deux adversaires effectuent les mêmes mouvements. Leur vitesse est presque identique.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Erzo se rapproche d’Ink.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "T’as vu comment il bouge ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Ouais. Il fait les mêmes enchaînements qu’Evan.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Regarde ses pieds. Juste avant d’accélérer, il fait exactement le même petit saut que lui.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Ils regardent de nouveau le combat. Evan et Tango esquivent chacun vers la gauche au même instant.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Evan recule jusqu’à la limite de la cour.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bon, attends. T’as copié mes pouvoirs ou quoi ?",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "J’ai trouvé un truc plutôt intéressant chez notre ami Chronox.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah, bien sûr. Il fallait que ce soit lui, encore.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Tango fonce de nouveau. Evan bloque son poing.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Alors ? C’est moins drôle quand t’as pas une grosse différence de puissance, hein ?",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Evan regarde ses amis blessés derrière lui. Il relâche Tango et active l’anneau dans son gant.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais, sauf que là, t’es en train de faire chier tout le monde.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Une aura dorée se déploie autour d’Evan. Il se transforme en Super Sonic sans laisser à Tango le temps de comprendre.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "ATTENDS, QUOI ?!",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Evan lui assène un seul coup monumental. Tango traverse la cour, franchit la limite du serveur et disparaît dans l’espace Discord.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Evan, t’as utilisé le nouvel anti-raid ?",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "redevenant normal",
+"x": "Ouais.",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Et ?",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Il marche très bien.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "assis dans les débris",
+"x": "Tu pouvais pas faire ça dès le début, abruti ?",
+"i": 34
+}
+]
+}

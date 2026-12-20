@@ -1,0 +1,679 @@
+{
+ "fichier": "assets/music/film3/reason_gods_can_die.mp3",
+ "duree_s": 289.2,
+ "bpm": 112.3,
+ "mesures": [
+  0.139,
+  2.136,
+  4.226,
+  6.246,
+  8.359,
+  10.519,
+  12.632,
+  14.768,
+  16.904,
+  19.04,
+  21.153,
+  23.15,
+  25.263,
+  27.423,
+  29.559,
+  31.695,
+  33.831,
+  35.968,
+  38.104,
+  40.24,
+  42.376,
+  44.513,
+  46.649,
+  48.785,
+  50.921,
+  53.058,
+  55.194,
+  57.33,
+  59.466,
+  61.603,
+  63.739,
+  65.875,
+  68.011,
+  70.147,
+  72.284,
+  74.42,
+  76.556,
+  78.692,
+  80.829,
+  82.965,
+  85.101,
+  87.237,
+  89.374,
+  91.51,
+  93.646,
+  95.782,
+  97.919,
+  100.055,
+  102.191,
+  104.327,
+  106.463,
+  108.6,
+  110.736,
+  112.872,
+  115.008,
+  117.145,
+  119.095,
+  121.231,
+  123.391,
+  125.504,
+  127.663,
+  129.823,
+  131.936,
+  134.072,
+  136.231,
+  138.368,
+  140.504,
+  142.64,
+  144.8,
+  146.936,
+  149.072,
+  151.208,
+  153.368,
+  155.504,
+  157.663,
+  159.8,
+  161.959,
+  164.095,
+  166.255,
+  168.414,
+  170.574,
+  172.71,
+  174.846,
+  177.006,
+  179.142,
+  181.278,
+  183.414,
+  185.574,
+  187.617,
+  189.823,
+  191.959,
+  194.142,
+  196.348,
+  198.531,
+  200.713,
+  202.919,
+  205.102,
+  207.285,
+  209.305,
+  211.441,
+  213.6,
+  215.737,
+  217.896,
+  220.056,
+  222.052,
+  224.165,
+  226.325,
+  228.484,
+  230.621,
+  232.78,
+  234.94,
+  237.076,
+  239.189,
+  241.371,
+  243.531,
+  245.667,
+  247.803,
+  249.963,
+  252.099,
+  254.259,
+  256.395,
+  258.554,
+  260.69,
+  262.85,
+  264.986,
+  267.146,
+  269.351,
+  271.581,
+  273.833,
+  275.969,
+  278.245,
+  280.404,
+  282.633,
+  284.816,
+  287.045
+ ],
+ "downbeat_note": "1er temps de mesure = 1 beat sur 4 à partir du premier coup (0,139 s) ; la phase exacte du temps 1 est incertaine (appuis forts sur les temps 2 et 4)",
+ "sections": [
+  {
+   "debut_s": 0,
+   "fin_s": 10,
+   "nom": "intro_chants",
+   "energie": 0.35,
+   "confiance": 0.7,
+   "indices": "énergie moyenne-basse (rms 4-5 entre 2 et 5 s), 1er coup fort à 0,14 s ; voix seules/chœurs entre 2-5 s ; similarité chroma 0,97 avec 10-24"
+  },
+  {
+   "debut_s": 10,
+   "fin_s": 24,
+   "nom": "couplet1",
+   "energie": 0.5,
+   "confiance": 0.5,
+   "indices": "voix en avant, bande légère (rms 7-9) ; très proche du début (sim 0,97) donc intro prolongée / début de couplet"
+  },
+  {
+   "debut_s": 24,
+   "fin_s": 70,
+   "nom": "couplet1",
+   "energie": 0.65,
+   "confiance": 0.7,
+   "indices": "le groupe entre (rms ~10 stable) ; famille « couplet » : sim 0,97 avec 134-157 et 0,96 avec 202-225"
+  },
+  {
+   "debut_s": 70,
+   "fin_s": 79,
+   "nom": "pre_refrain1",
+   "energie": 0.6,
+   "confiance": 0.75,
+   "indices": "léger creux à 70 s puis montée ; se répète 88 s plus tard (158-166) avec sim 0,81-0,83"
+  },
+  {
+   "debut_s": 79,
+   "fin_s": 108,
+   "nom": "refrain1",
+   "energie": 0.8,
+   "confiance": 0.8,
+   "indices": "palier plus haut (rms 12) ; sim 0,98 avec refrain 166-186 ; répétition à +88 s"
+  },
+  {
+   "debut_s": 108,
+   "fin_s": 111,
+   "nom": "refrain1_pause",
+   "energie": 0.3,
+   "confiance": 0.7,
+   "indices": "creux net 108,4-111 (rms 5) : respiration/break au milieu du refrain"
+  },
+  {
+   "debut_s": 111,
+   "fin_s": 124,
+   "nom": "refrain1",
+   "energie": 0.9,
+   "confiance": 0.6,
+   "indices": "reprise plus forte (rms 14) = suite/tag du refrain 1"
+  },
+  {
+   "debut_s": 124,
+   "fin_s": 134,
+   "nom": "transition_chants",
+   "energie": 0.25,
+   "confiance": 0.85,
+   "indices": "rms ~5 de 123 à 134 s (chants/voix + percus légères) ; reprise franche à 134"
+  },
+  {
+   "debut_s": 134,
+   "fin_s": 158,
+   "nom": "couplet2",
+   "energie": 0.85,
+   "confiance": 0.7,
+   "indices": "plein volume (rms 13) ; même famille que le couplet 1 (sim 0,97)"
+  },
+  {
+   "debut_s": 158,
+   "fin_s": 166,
+   "nom": "pre_refrain2",
+   "energie": 0.55,
+   "confiance": 0.85,
+   "indices": "creux de voix (rms 7-10) ; équivalent de 70-79 (+88 s)"
+  },
+  {
+   "debut_s": 166,
+   "fin_s": 186,
+   "nom": "refrain2",
+   "energie": 0.9,
+   "confiance": 0.85,
+   "indices": "rms 13-14 ; sim 0,98 avec refrain 1 ; coupe nette à 185,8"
+  },
+  {
+   "debut_s": 186,
+   "fin_s": 191,
+   "nom": "arret",
+   "energie": 0.1,
+   "confiance": 0.9,
+   "indices": "rms 4 : arrêt net de la bande à 185,8 s, voix seule"
+  },
+  {
+   "debut_s": 191,
+   "fin_s": 202,
+   "nom": "retour_chants",
+   "energie": 0.4,
+   "confiance": 0.6,
+   "indices": "rms 7-10, sim 0,92 avec l'intro : les chants reviennent"
+  },
+  {
+   "debut_s": 202,
+   "fin_s": 226,
+   "nom": "pont",
+   "energie": 0.75,
+   "confiance": 0.5,
+   "indices": "remontée (rms 11-15), texture de couplet (sim 0,95-0,97 avec couplets)"
+  },
+  {
+   "debut_s": 226,
+   "fin_s": 234,
+   "nom": "pre_refrain3",
+   "energie": 0.6,
+   "confiance": 0.55,
+   "indices": "rms 9-11 en dents de scie, creux 238"
+  },
+  {
+   "debut_s": 234,
+   "fin_s": 268,
+   "nom": "refrain_final",
+   "energie": 0.95,
+   "confiance": 0.75,
+   "indices": "rms 13-16, sim 0,96 avec refrain 2 ; décalage +68 s"
+  },
+  {
+   "debut_s": 268,
+   "fin_s": 273.3,
+   "nom": "break",
+   "energie": 0.5,
+   "confiance": 0.7,
+   "indices": "chute à 6-8 (267-268) puis remontée courte à 17 (271-272) puis chute"
+  },
+  {
+   "debut_s": 273.3,
+   "fin_s": 280,
+   "nom": "creux_avant_coda",
+   "energie": 0.1,
+   "confiance": 0.95,
+   "indices": "quasi silence : rms 4-6, minimum 1-2 entre 276,09 et 277,64 s (1,5 s), puis coup à 279,5-280"
+  },
+  {
+   "debut_s": 280,
+   "fin_s": 288.4,
+   "nom": "coda_finale",
+   "energie": 1.0,
+   "confiance": 0.9,
+   "indices": "le plus fort du morceau (rms 15 → 21), attaque 280,0 puis 281,5, s'éteint en 0,5 s"
+  },
+  {
+   "debut_s": 288.4,
+   "fin_s": 289.2,
+   "nom": "fin",
+   "energie": 0.0,
+   "confiance": 0.95,
+   "indices": "rms tombe de 19 à 0 entre 288,3 et 288,9 s : extinction quasi instantanée"
+  }
+ ],
+ "accents": [
+  {
+   "t": 0.139,
+   "force": 0.7799999713897705
+  },
+  {
+   "t": 43.259,
+   "force": 0.27000001072883606
+  },
+  {
+   "t": 44.675,
+   "force": 0.30000001192092896
+  },
+  {
+   "t": 46.463,
+   "force": 0.25999999046325684
+  },
+  {
+   "t": 47.531,
+   "force": 0.28999999165534973
+  },
+  {
+   "t": 48.948,
+   "force": 0.25999999046325684
+  },
+  {
+   "t": 50.016,
+   "force": 0.23000000417232513
+  },
+  {
+   "t": 51.804,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 54.637,
+   "force": 0.25
+  },
+  {
+   "t": 64.621,
+   "force": 0.25999999046325684
+  },
+  {
+   "t": 65.689,
+   "force": 0.25
+  },
+  {
+   "t": 67.106,
+   "force": 0.3199999928474426
+  },
+  {
+   "t": 72.632,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 83.847,
+   "force": 0.3499999940395355
+  },
+  {
+   "t": 86.703,
+   "force": 0.28999999165534973
+  },
+  {
+   "t": 89.188,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 90.604,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 104.49,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 106.278,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 107.717,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 111.27,
+   "force": 0.4099999964237213
+  },
+  {
+   "t": 115.891,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 147.632,
+   "force": 0.27000001072883606
+  },
+  {
+   "t": 150.14,
+   "force": 0.27000001072883606
+  },
+  {
+   "t": 152.648,
+   "force": 0.25
+  },
+  {
+   "t": 155.504,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 158.012,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 159.8,
+   "force": 0.25999999046325684
+  },
+  {
+   "t": 161.239,
+   "force": 0.3400000035762787
+  },
+  {
+   "t": 164.095,
+   "force": 0.25
+  },
+  {
+   "t": 165.535,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 169.482,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 188.082,
+   "force": 0.33000001311302185
+  },
+  {
+   "t": 190.613,
+   "force": 0.3100000023841858
+  },
+  {
+   "t": 195.791,
+   "force": 0.25
+  },
+  {
+   "t": 196.882,
+   "force": 0.3100000023841858
+  },
+  {
+   "t": 199.784,
+   "force": 0.28999999165534973
+  },
+  {
+   "t": 202.71,
+   "force": 0.33000001311302185
+  },
+  {
+   "t": 204.545,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 205.636,
+   "force": 0.25999999046325684
+  },
+  {
+   "t": 215.737,
+   "force": 0.27000001072883606
+  },
+  {
+   "t": 216.805,
+   "force": 0.25
+  },
+  {
+   "t": 218.244,
+   "force": 0.33000001311302185
+  },
+  {
+   "t": 220.032,
+   "force": 0.25999999046325684
+  },
+  {
+   "t": 221.472,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 224.7,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 238.306,
+   "force": 0.3199999928474426
+  },
+  {
+   "t": 239.7,
+   "force": 0.28999999165534973
+  },
+  {
+   "t": 241.534,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 244.042,
+   "force": 0.2800000011920929
+  },
+  {
+   "t": 245.11,
+   "force": 0.30000001192092896
+  },
+  {
+   "t": 248.337,
+   "force": 0.3100000023841858
+  },
+  {
+   "t": 249.754,
+   "force": 0.30000001192092896
+  },
+  {
+   "t": 251.913,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 253.701,
+   "force": 0.25999999046325684
+  },
+  {
+   "t": 255.489,
+   "force": 0.27000001072883606
+  },
+  {
+   "t": 257.277,
+   "force": 0.36000001430511475
+  },
+  {
+   "t": 258.345,
+   "force": 0.25999999046325684
+  },
+  {
+   "t": 260.133,
+   "force": 0.3100000023841858
+  },
+  {
+   "t": 264.8,
+   "force": 0.2800000011920929
+  },
+  {
+   "t": 265.868,
+   "force": 0.3799999952316284
+  },
+  {
+   "t": 268.794,
+   "force": 0.3700000047683716
+  },
+  {
+   "t": 271.929,
+   "force": 0.2800000011920929
+  },
+  {
+   "t": 275.458,
+   "force": 0.28999999165534973
+  },
+  {
+   "t": 278.245,
+   "force": 0.23999999463558197
+  },
+  {
+   "t": 280.033,
+   "force": 0.36000001430511475
+  },
+  {
+   "t": 281.496,
+   "force": 1.0
+  },
+  {
+   "t": 283.353,
+   "force": 0.38999998569488525
+  },
+  {
+   "t": 285.187,
+   "force": 0.5099999904632568
+  },
+  {
+   "t": 287.045,
+   "force": 0.5099999904632568
+  }
+ ],
+ "ruptures": [
+  {
+   "t": 69.8,
+   "type": "break"
+  },
+  {
+   "t": 77.5,
+   "type": "montee"
+  },
+  {
+   "t": 108.4,
+   "type": "break"
+  },
+  {
+   "t": 111.0,
+   "type": "reprise"
+  },
+  {
+   "t": 123.0,
+   "type": "break"
+  },
+  {
+   "t": 134.0,
+   "type": "reprise"
+  },
+  {
+   "t": 157.0,
+   "type": "montee"
+  },
+  {
+   "t": 185.8,
+   "type": "arret"
+  },
+  {
+   "t": 191.3,
+   "type": "reprise"
+  },
+  {
+   "t": 200.5,
+   "type": "montee"
+  },
+  {
+   "t": 237.8,
+   "type": "arret"
+  },
+  {
+   "t": 239.6,
+   "type": "reprise"
+  },
+  {
+   "t": 267.2,
+   "type": "arret"
+  },
+  {
+   "t": 268.4,
+   "type": "reprise"
+  },
+  {
+   "t": 273.3,
+   "type": "arret"
+  },
+  {
+   "t": 273.8,
+   "type": "reprise"
+  },
+  {
+   "t": 276.0,
+   "type": "arret"
+  },
+  {
+   "t": 277.7,
+   "type": "reprise"
+  },
+  {
+   "t": 279.0,
+   "type": "montee"
+  },
+  {
+   "t": 280.0,
+   "type": "reprise"
+  },
+  {
+   "t": 288.4,
+   "type": "arret"
+  }
+ ],
+ "arret_brutal": {
+  "candidat_principal_s": 276.09,
+  "silence_jusqu_a_s": 277.64,
+  "reprise_coda_s": 280.0,
+  "fin_reelle_s": 288.4
+ }
+}

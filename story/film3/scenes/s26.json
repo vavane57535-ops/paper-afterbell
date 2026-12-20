@@ -1,0 +1,94 @@
+{
+"n": 26,
+"titre": "TOUT LE MONDE À TERRE",
+"acte": "ACTE IV / LE RETOUR DE TANGO",
+"lieu": "EXT. FPE, DEVANT L’ÉCOLE · CONTINU",
+"minutage": "40:42 à 41:58",
+"b": [
+{
+"t": "dir",
+"x": "Erzo active rapidement l’anneau. Son aura Hyper repousse Tango. Il parvient à le frapper et l’envoie dans la façade de l’école.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Tango se relève et feint une nouvelle attaque. Il contourne Erzo et frappe les piliers déjà endommagés par le combat.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Le bâtiment commence à s’effondrer sur le groupe. Erzo utilise sa puissance pour soulever une énorme poutre. Il réussit à la caler sur deux morceaux de béton, puis reprend sa forme normale pour économiser son énergie.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "INK ! TU PEUX TENIR L’AUTRE CÔTÉ ?!",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Ink tente de stabiliser les débris. Tango le frappe au ventre avant qu’il puisse le faire. Ink s’écroule.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Ashura tente de téléporter Luna derrière Erzo. Tango l’intercepte. Hanane se jette vers Tango, reçoit un coup de pied et percute le mur. Luna se relève, mais son aura faiblit.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Vous commenciez pourtant à vous débrouiller.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Il s’approche d’Erzo. L’échidné ne peut plus lâcher la poutre sans risquer d’écraser ses amis. Chann tente de les rejoindre.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Alors ? Vous appelez pas votre sauveur ?",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ferme ta gueule.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Tango sourit. Il lève le poing en direction de Luna. La poussière devient si épaisse que les autres ne le voient presque plus.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Vue rapide sur une main gantée de blanc, au poste de sécurité. Il empoigne le levier du portail. Son regard se tourne vers Chann, dont l’image disparaît de nouveau.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Retour dans la cour.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Luna ! ATTENTION !",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Une explosion bleue illumine l’écran.",
+"i": 14
+}
+]
+}

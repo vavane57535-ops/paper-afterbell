@@ -1,0 +1,216 @@
+{
+"n": 19,
+"titre": "LE RETOUR DU COUP",
+"acte": "ACTE III / LE CAMP DES FONDATEURS",
+"lieu": "INT. CAMP, DOJO · JOUR 5",
+"minutage": "29:10 à 31:05",
+"b": [
+{
+"t": "dir",
+"x": "Erzo s’entraîne avec Ashura. Le sol est couvert de marques. Le Maître observe depuis le bord de la pièce.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Ashura lance un direct. Erzo tente de le renvoyer en frappant à son tour, mais son mouvement arrive trop tard. Il tombe sur les fesses.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Mais c’est impossible, ton truc. Le temps de prendre le coup, j’ai déjà mal au bras !",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Tu attends de sentir l’impact pour réagir. Essaie de commencer ton mouvement juste avant.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Et si je me trompe ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Tu vas te manger ma main.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Merci, j’avais compris.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Ils recommencent. Ashura change la vitesse de ses coups. Erzo recule, puis apprend à conserver son talon au sol. Il dévie plusieurs attaques, mais ne parvient pas encore à renvoyer leur force.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Pause. Les deux s’assoient sur les marches du dojo.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "T’as l’air de prendre ce truc beaucoup trop à cœur.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Bah ouais. J’ai pas envie de me refaire défoncer pendant deux minutes en attendant Evan.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "On est tous arrivés ici pour ça.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Toi, t’es encore staff. Si je fais de la merde, la seule chose que je peux faire pour vous aider, c’est me battre. J’ai même plus les permissions pour régler les problèmes.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Frère, tu passes tes journées à aider les nouveaux. Ils viennent te voir parce qu’ils te font confiance.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais, mais j’ai fait une grosse connerie quand j’étais staff. Je sais pourquoi j’ai perdu mon rôle.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Et on t’a pas viré du serveur. Ça veut bien dire quelque chose, non ?",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Erzo le regarde.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "T’aurais pu te casser après ça. T’es resté. Et quand on s’est fait attaquer par Chronox, t’étais là.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "C’est quand même moi qui vais finir avec le bras en compote à cause de toi.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Bah relève-toi.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Erzo se remet en position.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Ashura repart à pleine vitesse. Erzo remarque le mouvement de son épaule. Il intercepte le coup avant que son bras soit complètement tendu, pivote sur le talon et redirige l’impact.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Ashura est projeté en arrière. Il traverse les protections de la salle et atterrit sur un tapis.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Silence.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "OH !",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "PUTAIN !",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Erzo court le rejoindre.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ça va ?!",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "en riant",
+"x": "Ouais. MAIS T’AS RÉUSSI, CONNARD !",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Erzo se met à rire. Le Maître s’approche et regarde la longue trace laissée par Ashura.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Maintenant, il faudra apprendre à le faire face à quelqu’un de bien plus rapide.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Erzo sourit.",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "On a encore un jour ?",
+"i": 32
+}
+]
+}

@@ -1,0 +1,219 @@
+{
+"n": 39,
+"titre": "LE PARTENARIAT RÉUSSI",
+"acte": "ACTE VI / APRÈS LE COMBAT",
+"lieu": "INT. TERMINUS, WAGON DE FPE · SOIR",
+"minutage": "61:47 à 63:25",
+"b": [
+{
+"t": "dir",
+"x": "Une semaine après l’attaque de Tango, les organisateurs de Terminus relancent la soirée des partenaires. Le wagon de FPE est terminé. De nouveaux membres visitent l’école, découvrent les RP et discutent avec le staff.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "La nouvelle, derrière le guichet, accueille plusieurs invités sans aucune hésitation.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Alors, ça se passe bien ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "La nouvelle",
+"mode": "",
+"x": "Ouais ! On a déjà vendu tous les billets de la première partie.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ah bah, tu vois. Je t’avais dit que tu pouvais le faire.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Evan, Luna, Ashura, Ink, Hanane, Chann, Itsu, Darky et Sasaki se rassemblent devant le wagon pour une photo.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Un nouveau membre s’approche d’Evan.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Membre",
+"mode": "",
+"x": "C’est toi qui as battu Chronox ?",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais. Mais ils étaient tous avec moi.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Le membre regarde le groupe.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Membre",
+"mode": "",
+"x": "Et c’est qui qui a battu Tango ?",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Erzo lève la main en souriant.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "C’est moi.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Luna le regarde.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Mais eux aussi, ils étaient là. Sans eux, j’étais clairement dans la merde.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "ET CETTE FOIS, ON A FILMÉ TOUT LE COMBAT !",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "C’est bon, frère. On a compris.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Evan laisse Erzo se placer au milieu pour la photo. Erzo fait aussitôt signe à Sasaki de venir à côté de lui.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Allez, viens. On va pas recouper ton coude encore une fois.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Tous les membres se réunissent dans le cadre. Le flash retentit. La photo montre tout le monde, sans recadrage.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Transition vers le livre des deux premiers films. Une illustration du groupe apparaît sur une nouvelle page.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Après Chronox, je pensais qu’il suffisait que je sois assez fort pour que le serveur soit en sécurité. J’avais un peu oublié que les autres aussi pouvaient devenir plus forts.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Le livre montre les cinq au camp, puis le combat dans les airs.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "narration",
+"x": "Et franchement, quand je vois ce qu’ils ont réussi à faire sans moi, je me dis que je peux peut-être partir une journée sans retrouver mon école en morceaux.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Retour au groupe.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "EVAN ! T’as préparé la réunion de demain ?",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Comment ça, « ah » ?",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Evan se tourne vers Erzo.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Au fait, t’es libre demain ?",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "MÊME PAS EN RÊVE !",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Écran noir. Rires.",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "FPE III · HORS CHAMP · FIN",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "SON",
+"mode": "",
+"x": "Générique sur la version instrumentale du thème d’Erzo.",
+"i": 33
+}
+]
+}

@@ -1,0 +1,153 @@
+{
+"n": 27,
+"titre": "IL EST LÀ",
+"acte": "ACTE IV / LE RETOUR DE TANGO",
+"lieu": "EXT. FPE, RUINES DE L’ÉCOLE · CONTINU",
+"minutage": "41:58 à 43:03",
+"b": [
+{
+"t": "rep",
+"qui": "SON",
+"mode": "",
+"x": "Le thème héroïque du retour d’Evan dans le deuxième film commence.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Une silhouette bleue traverse la poussière à pleine vitesse. Tango reçoit un coup de pied et traverse la façade d’un bâtiment.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Evan revient immédiatement vers le groupe. Il replace plusieurs morceaux de béton sous les débris pour éviter qu’ils ne leur tombent dessus, puis aide Chann, qui était coincée derrière une poutre.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Luna ouvre lentement les yeux.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Evan...?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais. Ça va ?",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Putain, enfin.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Ashura pousse un soupir de soulagement. Hanane reste à terre, blessée, mais sourit en voyant Evan.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Evan se tourne vers Erzo. Celui-ci est toujours à genoux sous la grande poutre, dont l’une des cales vient de céder.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bon, t’as fait ce que t’as pu.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais. Tu peux prendre l’autre côté ? Je vais lâcher.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Evan s’accroupit face à lui. Il lui tend la main droite.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "T’inquiète, je suis là.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Erzo s’apprête à tendre sa propre main. L’anneau doré, toujours sur son gant, s’allume légèrement.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Evan approche sa paume.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Attends. Prends la poutre d’abord.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "T’inquiète, donne-moi ta main.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Erzo regarde la poutre, puis Evan. Il se souvient du premier raid, quand Evan avait soulevé l’autre côté de la façade avant même de lui demander si ça allait.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Evan insiste.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Allez, Erzo.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Erzo ferme lentement sa main.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Pourquoi tu veux mon gant ?",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Le sourire d’Evan disparaît un instant.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "SON",
+"mode": "",
+"x": "La musique s’interrompt.",
+"i": 23
+}
+]
+}

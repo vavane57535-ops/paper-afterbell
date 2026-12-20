@@ -1,0 +1,203 @@
+{
+"n": 34,
+"titre": "LES CINQ CONTRE UN",
+"acte": "ACTE V / ERZO CONTRE TANGO",
+"lieu": "EXT. FPE, AU-DESSUS DU VIDE · CONTINU",
+"minutage": "53:21 à 55:26",
+"b": [
+{
+"t": "rep",
+"qui": "SON",
+"mode": "",
+"x": "Thème héroïque du groupe. Les premières notes reprennent les thèmes individuels des cinq personnages.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Luna chauffe une conduite d’eau brisée et fait apparaître un grand nuage de vapeur. La traînée de Tango devient visible dans le nuage.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ashura ! Il redescend vers la gauche !",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Ink soulève les rails et la plateforme de chantier. Hanane se branche au système moteur et envoie une première décharge contrôlée. La plateforme vient s’enclencher entre les rails.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Hanane ! Le verrou, maintenant !",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Elle envoie une deuxième décharge. Les verrous se ferment sur les rails. Ink maintient l’ensemble en place avec sa télékinésie.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Ashura repère Erzo qui tombe.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "CHAOS CONTROL !",
+"i": 7
+},
+{
+"t": "dir",
+"x": "La plateforme apparaît sous les pieds d’Erzo. Il atterrit lourdement. Son pied droit glisse sur l’acier.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "PUTAIN !",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Chann voit le problème.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "INK ! BLOQUE SON PIED !",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Ink déplace une petite butée métallique avec sa télékinésie. Le talon d’Erzo s’y cale.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Tango sort de la vapeur, le poing droit armé. Son aura violette est immense.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "TU VAS ARRÊTER DE TE RELEVER ?!",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Erzo se remet en garde. Cette fois, il garde ses deux pieds bien en place.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Vue sur le Maître qui observe l’écran, debout à côté d’Evan.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Maintenant.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Tango frappe. Au moment exact de l’impact, Erzo dévie son poing de quelques centimètres avec son avant-bras, tourne le bassin et renvoie la force de l’attaque vers le bras de Tango.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Une onde de choc brise les nuages. Le choc remonte dans le bras du hérisson. Tango hurle et ouvre involontairement la main droite.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Erzo pose aussitôt sa paume sur la sienne.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "TRANSFERT VALIDÉ · ERZO",
+"i": 21
+},
+{
+"t": "dir",
+"x": "L’aura violette de Tango disparaît. Il reprend sa forme verte. Erzo se transforme en Hyper Knuckles. La plateforme explose sous leurs pieds.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Erzo saisit Tango par le blouson avant qu’il tombe dans le vide. Il plonge ensuite vers Luna.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "LUNA !",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Elle récupère l’anneau et passe en Burning Blaze. Son immense colonne de flammes repousse Tango vers le haut et protège Erzo de la chute.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Luna tend la paume à Ashura. Super Ashura effectue un Chaos Control pour ramener tout le groupe dans la cour.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Ashura passe le dispositif à Ink. Super Ink immobilise tous les débris suspendus et les éloigne des membres.",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Ink le passe à Hanane. Super Hanane fonce vers le portail, détruit les dernières pièces de Metallix qui bloquaient le passage, puis rend le dispositif à Chann.",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Chann ferme sa main.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "C’est bon ! Je l’ai !",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Tout le monde reprend sa forme normale. Tango se rétablit au milieu de la cour. Il n’a plus l’anti-raid, mais il dispose toujours de la puissance qu’il a copiée sur Evan.",
+"i": 31
+},
+{
+"t": "dir",
+"x": "Erzo le regarde.",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Bon. Cette fois, t’as plus ton truc violet.",
+"i": 33
+}
+]
+}

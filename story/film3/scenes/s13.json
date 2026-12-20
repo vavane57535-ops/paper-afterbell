@@ -1,0 +1,194 @@
+{
+"n": 13,
+"titre": "C’EST PARTI",
+"acte": "ACTE III / LE CAMP DES FONDATEURS",
+"lieu": "EXT. CAMP DU MAÎTRE · JOUR 1",
+"minutage": "19:59 à 21:31",
+"b": [
+{
+"t": "dir",
+"x": "Les cinq arrivent devant le temple du Maître. Ashura regarde l’immense escalier à gravir.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Evan est monté jusqu’en haut à pied ?",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Normalement, oui.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Ashura prépare un Chaos Control.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "en haut de l'escalier",
+"x": "Tu peux utiliser ta téléportation si tu souhaites recommencer depuis tout en bas.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Ashura lève la tête.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "J’ai rien fait.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Alors monte.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Erzo le dépasse.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Allez, bouge tes grosses fesses.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Une fois en haut, tout le monde est essoufflé, à l’exception d’Ink qui a discrètement utilisé sa télékinésie pour les dernières marches.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Attends. Pourquoi lui il peut voler ?",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Parce que j’ai pas utilisé de téléportation.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Et parce que vous devez apprendre à économiser votre énergie. Il a fait ça intelligemment.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Ashura regarde Ink.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "J’aurais dû le laisser me porter.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Le Maître les fait entrer dans le dojo. Une vidéo du dernier combat contre Tango est affichée sur l’écran.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Evan m’a envoyé ceci. J’aimerais que vous me disiez pourquoi vous avez perdu.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Parce qu’il est beaucoup trop rapide. Même à plusieurs, on n’arrivait pas à le toucher.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Il avait littéralement les pouvoirs d’Evan.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Je suis au courant. Mais regardez vos déplacements.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "La vidéo repasse le moment où chacun a tenté d’attaquer Tango à son tour.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Combien étiez-vous ?",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Cinq, sans compter les autres.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Alors pourquoi votre adversaire n’a-t-il jamais eu à affronter plus de deux personnes en même temps ?",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Les cinq se regardent. Le Maître fait défiler les dernières images.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Vous êtes déjà de bons combattants. Vous avez affronté Chronox. Ce que vous allez apprendre ici, c’est à utiliser vos capacités ensemble et à décider par vous-mêmes.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Donc on va apprendre à le défoncer à cinq.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "C’est une manière de le dire.",
+"i": 28
+}
+]
+}

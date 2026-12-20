@@ -1,0 +1,204 @@
+{
+"n": 18,
+"titre": "INK ET HANANE",
+"acte": "ACTE III / LE CAMP DES FONDATEURS",
+"lieu": "INT. CAMP, SALLE D’ENTRAÎNEMENT · JOUR 4",
+"minutage": "27:47 à 29:10",
+"b": [
+{
+"t": "dir",
+"x": "Des projectiles automatiques traversent la salle. Au milieu, cinq petites cibles. Ink doit les déplacer pendant que Hanane les frappe dans un ordre défini.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Chaque cible doit rester intacte. Votre attaque doit uniquement la toucher assez fort pour allumer la lumière.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Hanane fonce vers les cinq cibles sans attendre le signal d’Ink. Trois explosent. Le Maître éteint la machine.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Mais elles sont toutes fragiles, vos merdes !",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Tu pourrais essayer de mettre un peu moins de puissance.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Essaye toi-même !",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Ink prend une cible. Il la maintient suspendue en l’air. Hanane envoie un petit éclair. La lumière s’allume.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Ah. OK.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Le Maître réactive les projectiles. Ink dévie chacun d’eux, mais il ralentit rapidement.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Putain... C’est trop de trucs en même temps.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Tu n’es pas obligé d’arrêter tous les projectiles. Hanane est capable d’en esquiver certains.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Si elle en esquive un, il va peut-être me toucher.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Bah dis-moi où il arrive !",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Ink examine le terrain.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "OK, je m’occupe des cibles et de ce qui arrive à droite. Tu prends ce qui vient à gauche ?",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Ça marche.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Deuxième essai. Hanane esquive les attaques pendant qu’Ink déplace les cibles au bon endroit. Chaque fois qu’il la voit ralentir, il indique la prochaine direction.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "La quatrième, monte-la !",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Je te la mets à ta droite !",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Hanane se retourne, charge légèrement sa main et touche la cible. La cinquième se trouve dans son dos. Ink la fait passer au-dessus de sa tête pendant qu’elle prend son élan.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Les cinq lumières s’allument. Les projectiles s’arrêtent.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "ET VOILÀ !",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Ink lui tend la main pour un check.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "En vrai, on aurait dû faire ça contre Chronox.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "On avait un peu d’autres problèmes.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Ils aperçoivent Erzo à la fenêtre du dojo. Il est projeté par la porte et retombe dehors.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "AÏE, PUTAIN !",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "T’en es où, toi ?",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "J’AI PRESQUE COMPRIS !",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Courage.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Il referme la fenêtre.",
+"i": 30
+}
+]
+}

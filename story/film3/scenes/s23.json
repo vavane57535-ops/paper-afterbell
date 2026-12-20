@@ -1,0 +1,109 @@
+{
+"n": 23,
+"titre": "LA SOIRÉE",
+"acte": "ACTE IV / LE RETOUR DE TANGO",
+"lieu": "INT. TERMINUS, GRANDE GARE / EXT. FPE · VENDREDI",
+"minutage": "36:33 à 37:37",
+"b": [
+{
+"t": "dir",
+"x": "La soirée des partenaires commence. Plusieurs wagons décorés présentent les univers de chaque serveur. Des membres de FPE tiennent un petit guichet et organisent déjà des RP avec des invités.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Darky et Sasaki installent une caméra sur le guichet pour transmettre le début de l’événement à FPE. Sasaki vérifie aussi la liaison avec les caméras de la cour de FPE. La nouvelle, désormais beaucoup plus à l’aise, vend des billets dans son RP.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "La nouvelle",
+"mode": "",
+"x": "Bienvenue à Terminus ! Vous voulez visiter quel univers ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Oh, elle parle ! Elle a même pas quitté le vocal.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Bah, c’est le but, non ?",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Evan et le Maître arrivent au poste de sécurité. Un écran montre la cour de FPE. Un portail permet de rejoindre directement le serveur.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Alors ? Tes élèves sont-ils prêts ?",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mes élèves ? C’est vous qui leur avez fait prendre des patates pendant une semaine.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Et pourtant ils sont revenus.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Evan rigole. Il consulte le nombre de membres encore présents à FPE.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "FPE · ÉVACUATION DES PARTICIPANTS TERMINÉE · ÉQUIPE DE DÉFENSE SUR PLACE",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Chann appelle Evan.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "On a transféré les membres. Il reste que nous et Itsu.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ça marche. Si vous avez besoin de moi, je suis juste à côté.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Va à ta réunion, on gère.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Evan regarde une dernière fois l’écran avant de rejoindre les responsables.",
+"i": 15
+}
+]
+}

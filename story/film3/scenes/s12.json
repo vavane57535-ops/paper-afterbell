@@ -1,0 +1,242 @@
+{
+"n": 12,
+"titre": "UNE DÉCISION",
+"acte": "ACTE II / UN NOUVEL ADVERSAIRE",
+"lieu": "INT. FPE, SALLE DU STAFF · LENDEMAIN",
+"minutage": "18:01 à 19:59",
+"b": [
+{
+"t": "dir",
+"x": "Evan a demandé à tout le monde de venir. Erzo arrive le dernier avec Sasaki.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Pourquoi t’es en retard ?",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "J’suis même plus staff, laisse-moi tranquille.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Assieds-toi quand même. C’est aussi pour toi.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Chann affiche les dégâts du premier raid puis ceux de l’attaque de Tango.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bon. Ça fait deux fois qu’on se fait attaquer. La première fois, j’étais pas là. La deuxième, j’ai encore dû régler le problème tout seul avec l’anti-raid.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "On avait essayé avant que tu débarques, je te rappelle.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Justement. Je veux pas que ça continue comme ça.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Tu veux faire quoi ?",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Vous vous souvenez du camp où je suis parti avant Chronox ?",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Ouais.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je vais demander au Maître de vous entraîner.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Silence.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Qui ça, nous ?",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Toi, Luna, Ashura, Ink... Et Erzo.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Attends. Moi aussi ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah oui. T’es là à chaque fois qu’on se fait attaquer. Ça changera pas parce que t’as perdu ton rôle.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Et toi, tu fais quoi pendant qu’on se fait torturer ?",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je garde le serveur. Avec Chann, Itsu, Darky et Sasaki.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Tu vas devoir gérer les réunions, les demandes de partenariat, les dramas, les plaintes, les événements...",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Oui, ça va, j’ai compris.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Et les demandes de RP.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "PUTAIN, MAIS PARTEZ PAS TOUS !",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Tout le monde rigole. Chann lui tend son agenda.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Moi, je viendrai vous rejoindre vers la fin du stage pour tester l’anti-raid avec vous.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Evan appelle le Maître. Celui-ci apparaît sur l’écran.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Evan. Tu as encore des problèmes ?",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bon, pourquoi vous partez directement sur ça ?",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Parce que je te connais.",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Evan sourit, puis lui explique la situation.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Très bien. Envoyez-moi vos cinq combattants. Je vous propose six jours pour commencer. Ensuite, nous verrons ce dont chacun est capable.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Six jours avec lui... Il est comment, ton Maître ?",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Très sympa.",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Tu mens.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah ouais.",
+"i": 34
+}
+]
+}

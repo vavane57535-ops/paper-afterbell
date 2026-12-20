@@ -1,0 +1,146 @@
+{
+"n": 25,
+"titre": "LE COMBAT S’INTENSIFIE",
+"acte": "ACTE IV / LE RETOUR DE TANGO",
+"lieu": "EXT. FPE, COUR ET INTÉRIEUR DE L’ÉCOLE · CONTINU",
+"minutage": "39:09 à 40:42",
+"b": [
+{
+"t": "dir",
+"x": "Tango change de stratégie. Au lieu de charger les cinq directement, il se sert de sa vitesse pour les séparer.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Il frappe Ink par surprise. Hanane intervient, mais le hacker l’entraîne dans une cage d’escalier. Ashura doit utiliser plusieurs Chaos Controls de suite pour récupérer ses amis et ramener le combat dans la cour.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Arrêtez de le poursuivre chacun de votre côté !",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Erzo recule vers elle. Tango arrive à pleine vitesse. Erzo bloque le premier direct sur son avant-bras. Il pivote, renvoie une partie de l’impact et atteint le torse de Tango avec l’autre poing.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Tango recule. Il regarde son bras.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "C’était quoi, ça ?",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Tu veux que je recommence ?",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Tango réplique avec un coup beaucoup plus rapide. Erzo essaie de le renvoyer, mais sa main arrive trop tard. Il traverse une fenêtre.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ah, merde !",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Hanane l’aide à se relever. Luna fait signe à Chann de se mettre à l’abri.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Ink soulève plusieurs plaques de terrain pour bloquer Tango. Le hérisson vert saute entre elles et atteint Ink avant même que les autres puissent intervenir.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Vous êtes plus forts. Mais vous êtes toujours beaucoup trop lents.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Il projette Ink sur les autres, puis lance une attaque dans la direction de Chann. Ashura s’interpose.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Je vais rouvrir le passage vers Terminus ! Ashura, tiens encore un peu !",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Tango remarque son mouvement. Il jette une ancienne tête de Metallix derrière une pile de gravats. Un projecteur s’allume dans l’œil de la carcasse.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "À l’écran du poste de sécurité, l’image s’interrompt quelques secondes. Sasaki et Darky voient la dernière explosion.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Evan ! Ils ont un problème !",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Evan revient avec le Maître. L’image se rétablit. Le véritable Evan ouvre sa liaison vocale.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Luna ? Qu’est-ce qui se passe ?",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Tango. On le tient encore, mais Chann prépare une sortie.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je reviens.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Attends. Le portail est pas prêt. Reste de l’autre côté pour les blessés.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Evan serre le poing, regarde le Maître et s’arrête devant l’ouverture.",
+"i": 22
+}
+]
+}

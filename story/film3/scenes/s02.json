@@ -1,0 +1,207 @@
+{
+"n": 2,
+"titre": "LES DÉFIS",
+"acte": "ACTE I / LA POPULARITÉ DE FPE",
+"lieu": "EXT. FPE, COUR DE L’ÉCOLE · MATIN",
+"minutage": "01:55 à 03:01",
+"b": [
+{
+"t": "dir",
+"x": "Plusieurs dizaines de membres se sont réunis autour d’un hacker qui attend au milieu du terrain. Le hacker porte une énorme faux et possède une aura rouge.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Hacker",
+"mode": "",
+"x": "Evan ! Aujourd’hui, tout Discord va découvrir que tu n’es qu’un imposteur !",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Erzo sort de l’école et s’arrête devant lui.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "T’es sérieux, toi ? Tu viens d’arriver y a deux minutes.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Hacker",
+"mode": "",
+"x": "Je veux affronter le vainqueur de Chronox.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Bah t’en as plusieurs devant toi.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Le hacker regarde Erzo, puis le reste du staff.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Hacker",
+"mode": "",
+"x": "Je parle d’Evan.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais, d’accord.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Evan arrive par derrière.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bon, vas-y. On a une réunion, fais vite.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Le hacker déploie son aura. Il commence un long discours sur sa puissance.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Evan disparaît. Il réapparaît derrière lui et lui assène un coup de pied dans le dos. Le hacker traverse le panier de basket et reste coincé dans le filet.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "C’est bon ?",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Hacker",
+"mode": "",
+"x": "LÂCHE-MOI !",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "T’aurais pu le laisser finir sa phrase quand même.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Elle durait trois minutes, sa phrase !",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Montage musical. Un premier hacker se téléporte devant Evan et se fait immédiatement mettre à terre. Un deuxième envoie des boules de feu. Evan les dévie vers le ciel, puis l’expulse du serveur. Un troisième attend à la sortie du vocal. Evan tente de l’ignorer, finit par se retourner et l’envoie contre un mur.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "À chaque victoire, les nouveaux membres applaudissent Evan.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Ink regarde le spectacle depuis le toit, bras croisés. Ashura le rejoint.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ça fait combien aujourd’hui ?",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Quatre.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Tu crois qu’on devrait l’aider ?",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Il a l’air de s’amuser.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "À côté du terrain, Luna tente de réunir les élèves pour un RP. La moitié du groupe est partie regarder Evan.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "LES GARS ! ON EST CENSÉS FAIRE DU RP !",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Evan se tourne vers les membres.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Allez, écoutez-la. Le spectacle est fini !",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Les membres reviennent vers Luna. Un d’entre eux demande encore une photo avec Evan.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Evan.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Oui, oui, j’arrive.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Il prend tout de même la photo.",
+"i": 31
+}
+]
+}

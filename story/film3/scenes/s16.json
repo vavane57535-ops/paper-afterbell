@@ -1,0 +1,199 @@
+{
+"n": 16,
+"titre": "PENDANT CE TEMPS",
+"acte": "ACTE III / LE CAMP DES FONDATEURS",
+"lieu": "INT. FPE, SALLE DU STAFF · JOUR 2",
+"minutage": "24:51 à 26:13",
+"b": [
+{
+"t": "dir",
+"x": "Evan s’est assis devant l’ordinateur de Luna. Trois notifications apparaissent en même temps.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "DEMANDE DE PARTENARIAT · PLAINTE · NOUVELLE FICHE RP",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Tranquille, ça, ça va.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Quelques secondes plus tard, quinze autres notifications apparaissent. La caméra fait un zoom progressif sur son visage.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Darky entre avec un paquet de chips.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Ça va ?",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Non.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "T’en as combien ?",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Trente-six. Comment Luna fait pour aller aussi vite ?",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Chann travaille à côté de lui.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Parce qu’elle répond aux messages au fur et à mesure. Et Ink s’occupe des conflits. Hanane vérifie les fiches avec moi.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Et Erzo ?",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Il aide les nouveaux à faire leur RP. Regarde, y en a une qui l’attend depuis ce matin.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Au salon d’accueil, une nouvelle explique à Chann qu’Erzo l’aidait à préparer son premier RP. Elle ne sait pas comment commencer.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah, on peut commencer ensemble.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "La nouvelle",
+"mode": "",
+"x": "D’habitude Erzo me laisse choisir. J’ai peur de bloquer.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah. OK. Tu veux faire quoi ?",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Elle explique qu’elle aimerait jouer une guichetière pour l’événement de Terminus. Evan connaît mal son personnage. Il propose d’appeler Erzo après son entraînement. Elle accepte.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Plus tard, Evan écoute Erzo lui expliquer une situation très simple par appel vidéo.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Vas-y. Je viens acheter un billet. Toi, tu fais la guichetière, d’accord ?",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "La nouvelle",
+"mode": "",
+"x": "D’accord. Bonjour, vous allez où ?",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Je sais pas. Y a quoi comme destination ?",
+"i": 21
+},
+{
+"t": "dir",
+"x": "La nouvelle lui présente les douze serveurs partenaires. Elle commence à inventer des destinations et répond de plus en plus vite.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Voilà, c’est ça. Continue.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Evan sourit en regardant le compteur des participants au salon.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "à Darky",
+"x": "Je savais même pas qu’il faisait ça.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Il l’a fait avec moi quand j’ai commencé, aussi.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah bah putain. Je lui ai déjà dit merci pour ça ?",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Demande-lui.",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Evan envoie simplement à Erzo un message de remerciement. Erzo lève un pouce devant la caméra et continue le RP.",
+"i": 29
+}
+]
+}

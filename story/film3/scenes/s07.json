@@ -1,0 +1,99 @@
+{
+"n": 7,
+"titre": "L’ANCIEN LABORATOIRE",
+"acte": "ACTE II / UN NOUVEL ADVERSAIRE",
+"lieu": "EXT. RUINES DU LABORATOIRE DE CHRONOX · NUIT",
+"minutage": "10:23 à 11:43",
+"b": [
+{
+"t": "dir",
+"x": "Tango quitte FPE. Il est frustré par l’échec des trois hackers. Même s’il a obtenu les images qu’il cherchait, il sait qu’il n’a aucune chance face à Evan en combat singulier.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Il consulte d’anciens avertissements publiés après la défaite de Chronox. Dans l’un d’eux se trouvent les images du laboratoire qu’Ashura et Erzo avaient découvert.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Attends...",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Il agrandit le document. Il remarque plusieurs zones du laboratoire qui n’ont visiblement pas été touchées par l’explosion du relais extérieur.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Vue sur les ruines de l’usine. Tango arrive devant une ouverture dans le mur. Il entre.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Les capsules de Metallix sont brisées. Des pièces métalliques jonchent le sol. La majeure partie du bâtiment est dans le noir.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Tango découvre un écran encore allumé. Il le touche. Une série d’archives se lance.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "METALLIX · PROTOTYPE 01 · DÉTRUIT",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "METALLIX · MODÈLE 02 · ARCHIVES DE COMBAT",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Une vidéo montre Metallix affrontant Ashura. Le robot enregistre une téléportation et analyse les données de l’attaque. Dans la vidéo suivante, il utilise une technique similaire pour surprendre son adversaire.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Tango regarde une machine au centre de la salle. Un câble relie les anciens enregistrements à une cabine de transfert.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "C’est comme ça qu’il apprenait leurs attaques...",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Il cherche parmi les données. Il trouve les archives d’Ink, Hanane, Ashura et plusieurs autres membres.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Une dernière ligne apparaît.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "EVAN · DERNIER PROFIL ENREGISTRÉ",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Tango ouvre le dossier.",
+"i": 15
+}
+]
+}

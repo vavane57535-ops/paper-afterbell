@@ -1,0 +1,201 @@
+{
+"n": 35,
+"titre": "LE DERNIER ÉCHANGE",
+"acte": "ACTE V / ERZO CONTRE TANGO",
+"lieu": "EXT. FPE, COUR DE L’ÉCOLE · NUIT",
+"minutage": "55:26 à 57:11",
+"b": [
+{
+"t": "dir",
+"x": "Tango se relève difficilement. Il est furieux et blessé. Erzo s’approche, son bras droit tremble.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Erzo, tu veux l’anneau ?",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Dis à Chann de le garder pour protéger les autres. Si je me transforme, il va encore essayer de le récupérer.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "On peut venir avec toi.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Vous m’avez déjà sauvé le cul. Restez derrière, je vais essayer de le finir.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Ink se tient prêt à intervenir. Chann garde la main fermée.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Tango essaie de provoquer Erzo en reprenant brièvement le visage d’Evan. Son déguisement abîmé se déforme et disparaît.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Il est toujours pas là ?",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Arrête un peu de chercher Evan. Là, c’est moi en face de toi.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Tango fonce. Il feint le petit saut qu’Erzo reconnaissait depuis le début et change soudainement de côté.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Erzo déclenche sa technique trop tôt. Tango lui assène un crochet violent.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "AÏE !",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Tu croyais que j’allais refaire la même chose jusqu’à la fin ?",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Erzo essuie le sang à sa bouche.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Nan. Elle était bien, celle-là.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Ils échangent plusieurs coups très rapprochés. Tango essaie de garder de la distance et d’accélérer, mais ses blessures ralentissent ses mouvements. Erzo s’accroche à sa veste et l’oblige à rester près de lui.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Le véritable Evan se penche vers le Maître.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Oh, le mouvement qu’il vient de faire... J’utilise même pas celui-là.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Il commence à combattre avec ses propres techniques.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Retour dans la cour. Tango envoie de nouveau son crochet. Erzo le bloque cette fois avec son coude. Il attend que Tango tente de terminer son enchaînement.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Un direct part. Erzo le dévie, pivote sur sa jambe droite et renvoie l’impact dans le torse de Tango. Le hérisson perd sa garde.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Erzo lance une dernière droite, extrêmement puissante. Impact frame. Tango est projeté contre le sol. Son aura disparaît.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Erzo reste debout quelques secondes, puis tombe à genoux.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Le communicateur grésille.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "ERZO ! ERZO ! ERZO !",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "ON L’A EU !",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Luna et Ashura s’approchent rapidement. Ink immobilise les mains de Tango avec sa télékinésie pour empêcher une nouvelle attaque.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "C’est bon... Il est KO ?",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Tango ouvre un œil.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Va te faire foutre.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Erzo lâche un rire épuisé.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais, il est encore vivant.",
+"i": 31
+}
+]
+}

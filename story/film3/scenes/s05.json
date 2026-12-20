@@ -1,0 +1,207 @@
+{
+"n": 5,
+"titre": "LE PIÈGE",
+"acte": "ACTE I / LA POPULARITÉ DE FPE",
+"lieu": "INT. TERMINUS / EXT. FPE · LENDEMAIN MIDI",
+"minutage": "06:43 à 08:33",
+"b": [
+{
+"t": "dir",
+"x": "Evan passe le portail de Terminus. La grande gare est remplie de membres. Chaque quai mène à un autre univers. Des affiches annoncent la soirée des partenaires.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Evan est accueilli par le propriétaire du serveur. Celui-ci le félicite pour son combat contre Chronox.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Le propriétaire",
+"mode": "",
+"x": "C’est un plaisir de t’avoir ici. Je dois t’avouer que je ne connaissais pas FPE avant ce qui s’est passé.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah, on était beaucoup moins nombreux aussi. Mais on fait essentiellement du RP. Et j’avais un staff avec moi contre Chronox, au passage.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Le propriétaire",
+"mode": "",
+"x": "Luna nous a envoyé votre dossier. D’ailleurs, je voulais vous proposer de préparer un wagon aux couleurs de votre univers pour l’événement.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah, ça, ça va leur plaire.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Pendant ce temps, à FPE, Luna et Ink organisent la prochaine activité. Ashura et Hanane surveillent la cour. Erzo aide Darky et Sasaki à installer une décoration pour le futur partenariat.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "À l’extérieur du serveur, Tango observe une carte des déplacements d’Evan. Trois anciens hackers humiliés dans la cour attendent derrière lui.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Il est parti. On rentre maintenant.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Hacker",
+"mode": "",
+"x": "Et si le staff arrive à nous arrêter ?",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Ils vont surtout chercher à le faire revenir. Dépêchez-vous.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Les quatre traversent une brèche provoquée par les hackers. Les premières explosions retentissent.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "ALERTE · INTRUSION",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ashura ! Hanane ! Vous m’entendez ?",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ouais ! Y en a trois dans la cour !",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Ink soulève plusieurs membres pour les mettre à l’abri. Hanane charge une attaque électrique en direction d’un hacker. Luna utilise ses flammes pour repousser le deuxième. Ashura se confronte au troisième.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Tango reste en arrière, caché. Il déclenche une coupure de la liaison entre FPE et Terminus.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "J’arrive plus à contacter Evan !",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Continue d’essayer ! Ink, tu peux m’aider ?",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Attends, je tiens le bâtiment !",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Un hacker frappe le pied de la structure. Le toit s’affaisse. Plusieurs membres crient à l’intérieur.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Je vais les sortir. Luna, tu peux retenir les deux autres ?",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "J’en ai déjà un sur moi !",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Sasaki tente de viser l’un des hackers, mais Ink et Hanane se trouvent sur sa trajectoire.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "DÉCALEZ-VOUS !",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "JE PEUX PAS !",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Erzo se jette devant l’école au moment où une partie de la façade s’effondre. Il retient les débris au-dessus de Darky et de plusieurs membres.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "DARKY ! SORS-LES DE LÀ !",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Darky prend les membres et les entraîne hors de la zone. La poutre s’enfonce contre l’épaule d’Erzo. Il pivote légèrement le pied et le poids est transmis au sol. Une dalle se fissure.",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Ashura effectue un Chaos Control et ramène les derniers membres en sécurité. Luna et Hanane combinent finalement leurs attaques pour mettre en fuite les hackers. Tango les regarde partir.",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Putain, vous êtes vraiment nuls.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Il récupère les images des défenseurs en difficulté et disparaît à son tour.",
+"i": 31
+}
+]
+}

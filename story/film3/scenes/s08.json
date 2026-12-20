@@ -1,0 +1,140 @@
+{
+"n": 8,
+"titre": "À ARMES ÉGALES",
+"acte": "ACTE II / UN NOUVEL ADVERSAIRE",
+"lieu": "INT. LABORATOIRE, SALLE DE TRANSFERT · NUIT",
+"minutage": "11:43 à 13:08",
+"b": [
+{
+"t": "dir",
+"x": "L’enregistrement montre la défaite de Super Metallix. Evan marche calmement vers Chronox et détruit le robot sans même s’arrêter. Tango ralentit la vidéo.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Il voit les dizaines de frappes exécutées par Evan en une fraction de seconde.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Putain...",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Un autre enregistrement montre Evan face à Chronox après son entraînement. Les données de sa vitesse, de sa force et de son contrôle d’énergie sont complètes. Son anti-cheat et ses transformations ne font pas partie du profil normal.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Tango regarde sa propre silhouette dans le reflet de la cabine. Il pense à la photo qui circule partout.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Donc si j’arrive à récupérer ça... je peux devenir aussi fort que lui ?",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Il approche une ancienne pièce de Metallix de la machine. Elle s’active, puis un éclair bleu fait exploser la pièce.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "ATTENTION · SUPPORT INCOMPATIBLE",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Tango recule. Il reste quelques secondes sans bouger. Il ouvre son téléphone pour regarder une dernière fois son combat contre Evan.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "enregistrement",
+"x": "Allez, souris un peu !",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Tango éteint son téléphone.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Nan. J’en ai marre.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Il entre dans la cabine et lance le transfert. Une lumière bleue se répand à travers son corps. La machine se met à trembler. Tango hurle sous l’effet de l’énergie.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Plusieurs câbles se détachent. Les écrans clignotent. La porte de la cabine explose.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Silence.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Un hérisson vert sort de la machine. Ses piquants, ses yeux et sa morphologie ressemblent désormais à ceux de Scourge. Il enfile son ancien blouson noir, récupère ses lunettes rouges et serre les poings.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Il tend la main vers une pièce métallique à l’autre bout de la pièce.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Un éclair vert traverse l’image. La pièce se retrouve instantanément dans sa main.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Oh... Oh, putain !",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Il tourne autour du laboratoire à une vitesse impossible à suivre. Il freine devant l’écran, sans toucher un seul obstacle.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Tango se met à rire.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Vas-y, Evan. On va refaire notre petit combat.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "TANGO · PROFIL DE COMBAT TRANSMIS",
+"i": 22
+}
+]
+}

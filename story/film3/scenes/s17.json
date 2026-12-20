@@ -1,0 +1,185 @@
+{
+"n": 17,
+"titre": "ASHURA ET LUNA",
+"acte": "ACTE III / LE CAMP DES FONDATEURS",
+"lieu": "EXT. CAMP, PARCOURS D’OBSTACLES · JOUR 3",
+"minutage": "26:13 à 27:47",
+"b": [
+{
+"t": "dir",
+"x": "Le Maître a préparé un exercice pour Ashura et Luna. Le terrain est composé de plusieurs plateformes séparées par des obstacles. Luna doit conduire des mannequins représentant des membres vers des zones sûres. Ashura doit les téléporter dans le bon ordre.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Au départ, Luna ouvre un passage avec ses flammes. Ashura téléporte le premier mannequin, puis le deuxième.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "C’est bon, la salle est vide !",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Ashura revient tout de même la vérifier. Quand il rejoint Luna, une plateforme a déjà basculé. Deux mannequins tombent dans le vide. Le Maître les récupère.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Pourquoi es-tu revenu ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Je voulais être sûr qu’il restait personne.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Je venais de te le dire.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ouais, je sais.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Ils s’assoient quelques minutes près du bord du terrain.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ça fait plusieurs fois que tu fais ça. Même au serveur, tout à l’heure avec Tango, tu m’as cherchée alors que je t’avais dit que j’étais sortie.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "J’ai pas envie que tu te retrouves toute seule avec un mec comme Chronox.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Luna comprend. Elle s’assoit à côté de lui.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ashura... Je sais que depuis Alfa, t’es un peu comme ça.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Ashura baisse les yeux.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ouais.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Mais si je te dis que je suis en sécurité, il faut que tu me croies. Sinon, tu risques de laisser les autres en danger juste pour revenir me chercher.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ça me fait chier de pas savoir, c’est tout.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Alors on fait un signe. Même si tu me vois pas, je tape deux fois sur le communicateur. Comme ça, tu sais que je suis OK.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "D’accord.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Luna pose sa main sur son épaule.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Je suis toujours là, t’inquiète.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Ashura sourit légèrement.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ouais, mais évite de te foutre dans des situations de merde.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "C’est toi qui me dis ça ?",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Ils rigolent. Le Maître leur donne le signal du deuxième essai.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Cette fois, Ashura respecte les indications de Luna. Il entend les deux coups lorsque celle-ci termine le sauvetage et téléporte directement les mannequins restants. L’exercice se termine sans perte.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Très bien. Recommencez, mais plus vite.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Bon... Allez, grand frère.",
+"i": 27
+}
+]
+}

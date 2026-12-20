@@ -1,0 +1,7 @@
+Bruitages du dossier assets/sfx/dbz/
+Source : compilation « Dragon Ball Z Sound Effects With Some Bonus Ones » (MP3 de 5 min 45) FOURNIE PAR L'UTILISATEUR
+(assets/sfx/_raw/dbz/dbz_source_utilisateur.mp3), découpée en 144 sons.
+Auteur des sons : Toei Animation (série Dragon Ball Z) ; certains « bonus » de la compilation peuvent venir d'autres sources (inconnues).
+Licence : NON LIBRE DE DROITS. Utilisés uniquement parce que l'utilisateur les a fournis et demandés pour son film non commercial.
+Ce ne sont pas des enregistrements réels libres (enregistrement_reel: false dans catalog.json) : à créditer à part au générique :
+« Bruitages Dragon Ball Z © Toei Animation — fournis par l'utilisateur ».

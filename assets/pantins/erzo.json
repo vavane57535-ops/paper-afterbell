@@ -1,0 +1,32 @@
+{
+  "cle": "erzo", "planche": "erzo", "tete_suit": 0.5, "limite_torse": 75,
+  "parts": {
+    "tete": {"image": "r0_0", "rects": [[0,0,22,15],[0,15,7,6]], "pivot": [9,15]},
+    "tete_profil": {"image": "r1_15", "rects": [[0,0,24,15],[0,15,10,6]], "pivot": [13,15]},
+    "torse": {"pixels": ["..KKK..", ".KRRRK.", "KDRRRRK", "KDRRWWK", "KDRWWRK", "KDRRRRK", ".KDRRK.", ".KDRRK.", "..KKK.."],
+              "palette": {"K": "#101010", "R": "#f82000", "D": "#b80000", "W": "#f8f8f8"},
+              "pivot": [3.5,8.5],
+              "points": {"cou": [3.5,0.5], "epaule_av": [4.5,2.5], "epaule_ar": [2.5,2.5], "hanche_av": [4.5,8], "hanche_ar": [2.5,8]}},
+    "poing": {"image": "r1_15", "rects": [[24,12,14,9]], "pivot": [25,16.5]},
+    "poing_garde": {"image": "r0_0", "rects": [[19,15,8,7]], "pivot": [20,19]},
+    "main_ouverte": {"image": "r5_2", "rects": [[26,11,11,9]], "pivot": [26.5,15]},
+    "pied": {"image": "r1_15", "rects": [[12,27,13,8]], "pivot": [15.5,35], "points": {"cheville": [15.5,28.5]}}
+  },
+  "membres": {
+    "bras": {"l1": 6, "l2": 6, "ep": 2, "couleur": "#f82000", "ombre": "#b80000", "contour": "#101010"},
+    "jambe": {"l1": 4.5, "l2": 4.5, "ep": 2, "couleur": "#f82000", "ombre": "#b80000", "contour": "#101010"}
+  },
+  "defaut": {"bassin": [0,11], "pied_av": [3,0], "pied_ar": [-3,0], "genou_av": 0, "genou_ar": 0,
+             "main_av": [7,0], "main_ar": [5,-2], "main_av_img": "poing_garde", "main_ar_img": "poing_garde", "coude_av": 1, "coude_ar": 1},
+  "poses": {
+    "garde": {},
+    "arme": {"bassin": [-1,10], "torse": -10, "tete_img": "tete_profil", "main_av": [-4,1], "main_av_img": "poing", "main_ar": [7,1], "pied_av": [4,0], "pied_ar": [-4,0]},
+    "direct": {"bassin": [3,10], "torse": 14, "tete_img": "tete_profil", "main_av": [12,0], "main_av_img": "poing", "main_ar": [-3,-2], "pied_av": [7,0], "pied_ar": [-5,0], "genou_av": 1},
+    "crochet_corps": {"bassin": [3,8], "torse": 24, "tete_img": "tete_profil", "main_av": [9,-6], "main_av_img": "poing", "main_av_rot": 15, "main_ar": [2,3], "pied_av": [7,0], "pied_ar": [-5,0], "genou_av": 1, "genou_ar": 1},
+    "uppercut": {"bassin": [2,12], "torse": -12, "tete": -10, "tete_img": "tete_profil", "main_av": [5,10], "main_av_img": "poing", "main_av_rot": -75, "main_ar": [-2,-3], "pied_av": [4,1], "pied_ar": [-3,0]},
+    "balayage": {"bassin": [-2,6], "torse": -20, "main_av": [3,2], "main_ar": [-6,-1], "pied_av": [12,1], "pied_av_rot": -10, "pied_ar": [-4,0], "genou_ar": 1},
+    "saisie": {"bassin": [2,10], "torse": 10, "main_av": [10,2], "main_av_img": "main_ouverte", "main_ar": [9,-2], "main_ar_img": "main_ouverte", "pied_av": [6,0], "pied_ar": [-5,0], "genou_av": 1},
+    "pied_haut": {"bassin": [-1,12], "torse": -25, "tete": 10, "main_av": [-3,-3], "main_ar": [5,2], "pied_av": [10,15], "pied_av_rot": -60, "pied_ar": [-1,0], "libre": false}
+  },
+  "anims": {}
+}

@@ -1,0 +1,2143 @@
+FPE III   /   HORS CHAMP
+Le Grand Raid III
+Scénario intégral, version révisée • 6 actes / 39 scènes / environ 63 min
+
+DISTRIBUTION ET REPÈRES DE JEU
+
+Décors en pixel art et personnages en sprites, dans le style du Grand Raid II. Dialogues en français naturel, dans l’ordre indiqué. Garder les échanges et réactions entre personnages, même sans combat. Les minutages sont indicatifs.
+
+Erzo (Knuckles) — Ancien staff. Direct, moqueur, il assume ses erreurs. Il aide les nouveaux en RP et reste très loyal à ses amis. Son entraînement l’amène à rediriger la force d’un impact.
+Evan (Sonic) — Propriétaire et fondateur, toujours sarcastique et parfois flemmard. Il prend naturellement les combats à sa charge et devra apprendre à laisser ses amis agir seuls.
+Luna (Blaze) — Staff, exigeante et franche. Elle organise et donne les consignes. Elle connaît bien Evan et Ashura, son frère de cœur.
+Ashura (Shadow) — Staff, sérieux en combat, sarcastique avec ses proches. Protecteur envers Luna, surtout après la disparition d’Alfa.
+Ink (Silver) — Fondateur. Plutôt calme, pragmatique, il privilégie la coordination et les solutions simples. Il utilise sa télékinésie.
+Hanane (Surge) — Créatrice originelle de FPE, elle en a transmis la propriété à Evan. Impulsive, taquine et énergique, elle maîtrise l’électricité.
+Chann (Cream the Rabbit) — Staff et spécialiste technique. Avec Evan et Erzo, elle a reconstruit l’anti-raid. Elle surveille son fonctionnement.
+Tango (Scourge) — Hacker humilié par Evan et les autres. Il récupère les données de combat d’Evan. Provocateur, rancunier, il veut sa revanche.
+Sasaki (Tails) — Membre, technicien et tireur au canon. Il règle les liaisons et conserve la vidéo intégrale du combat contre Chronox.
+Darky (Membre) — Proche du groupe, il participe à la défense et aux activités du serveur. Réactions spontanées et humour pendant les moments calmes.
+Itsu (Metal Sonic) — De nouveau opérationnel depuis la fin du film précédent. Il détecte les intrusions et analyse les enregistrements.
+Le Maître (Camp des fondateurs) — Mentor d’Evan. Posé, patient, exigeant. Il adapte ses exercices à chacun et les laisse apprendre par eux-mêmes.
+La nouvelle (Membre de FPE) — Débutante en RP, guidée par Erzo. Elle participe à la soirée de Terminus dans le rôle de guichetière.
+
+DÉCOUPAGE
+
+00:00   ACTE I   /   LA POPULARITÉ DE FPE
+        00:00   01   Le héros de Discord
+        01:55   02   Les défis
+        03:01   03   Une mauvaise blague
+        04:33   04   Le plus gros partenariat
+        06:43   05   Le piège
+        08:33   06   Quand Evan n’est pas là
+
+10:23   ACTE II   /   UN NOUVEL ADVERSAIRE
+        10:23   07   L’ancien laboratoire
+        11:43   08   À armes égales
+        13:08   09   Il revient
+        14:28   10   Deux fois le même combat
+        16:23   11   On va en parler
+        18:01   12   Une décision
+
+19:59   ACTE III   /   LE CAMP DES FONDATEURS
+        19:59   13   C’est parti
+        21:31   14   Première épreuve
+        23:06   15   Le potentiel d’Erzo
+        24:51   16   Pendant ce temps
+        26:13   17   Ashura et Luna
+        27:47   18   Ink et Hanane
+        29:10   19   Le retour du coup
+        31:05   20   L’anti-raid en équipe
+        32:50   21   L’appel de Tango
+
+34:25   ACTE IV   /   LE RETOUR DE TANGO
+        34:25   22   On est de retour
+        36:33   23   La soirée
+        37:37   24   La deuxième intrusion
+        39:09   25   Le combat s’intensifie
+        40:42   26   Tout le monde à terre
+        41:58   27   Il est là
+        43:03   28   C’est pas lui
+
+44:18   ACTE V   /   ERZO CONTRE TANGO
+        44:18   29   Go Erzo !
+        47:03   30   Pendant ce temps
+        48:28   31   Super Tango
+        50:08   32   Tango veut encore Evan
+        51:46   33   Le plan du staff
+        53:21   34   Les cinq contre un
+        55:26   35   Le dernier échange
+
+57:11   ACTE VI   /   APRÈS LE COMBAT
+        57:11   36   Le vrai Evan
+        58:41   37   On règle ça
+        60:11   38   La vraie équipe
+        61:47   39   Le partenariat réussi
+
+
+ACTE I   /   LA POPULARITÉ DE FPE
+
+SCÈNE 01   /   LE HÉROS DE DISCORD
+INT. FPE, SALLE DU STAFF · MATIN
+00:00 à 01:55
+
+Écran noir. On entend la fin du combat contre Chronox. Le rayon d’Evan repousse celui de Chronox et une explosion illumine l’espace.
+
+L’image se réduit soudain à l’écran d’un téléphone. Il s’agit d’une vidéo publiée sur Discord.
+
+[ÉCRAN] EVAN, LE FONDATEUR QUI A VAINCU CHRONOX !
+
+Le compteur de vues augmente rapidement. Evan est assis dans la salle du staff, son téléphone à la main. Il regarde la vidéo pour la troisième fois.
+
+Evan — Putain, les gars, on est presque à 20 000 vues.
+Erzo — On ?
+Evan — Bah ouais, pourquoi ?
+Erzo — Regarde le titre.
+
+Evan relit le titre.
+
+Evan — Ah.
+Erzo — Je savais pas que t’avais combattu tout seul.
+Ink — Visiblement, on était en vacances.
+
+Sasaki entre dans la salle avec Darky. Erzo lui montre la vidéo.
+
+Erzo — Eh, regarde. Apparemment, ton canon servait à rien.
+Sasaki — Quoi ?
+
+Sasaki prend le téléphone. La vidéo a été recadrée de manière à ce qu’on ne voie plus le rayon de son canon.
+
+Sasaki — Mais ils ont carrément coupé ma partie !
+Darky — Attends, attends. Mets pause.
+
+Darky agrandit l’image. On voit une petite partie du bras de Sasaki sur le côté.
+
+Darky — T’es là, frère. Regarde.
+Sasaki — C’est mon coude, abruti !
+
+Evan éclate de rire.
+
+Luna entre dans la salle, suivie de Hanane et d’Ashura.
+
+Luna — Vous avez bientôt fini ? Ça fait dix minutes que je vous attends dans le vocal.
+Evan — Attends deux secondes, princesse. Je suis célèbre.
+Luna — Et tu vas surtout être célèbre pour être le premier fondateur banni de son propre serveur.
+
+Evan range son téléphone.
+
+Evan — Bon, on commence la réunion ?
+
+Chann affiche les statistiques sur l’écran.
+
+[ÉCRAN] 3 MOIS APRÈS LA DÉFAITE DE CHRONOX · 417 MEMBRES
+
+Chann — On a gagné plus de trois cents membres depuis le raid.
+Ashura — Ils viennent tous pour faire du RP ?
+Chann — Pas vraiment. La moitié des messages que je reçois, c’est pour savoir où est Evan.
+Hanane — Bah super. J’ai créé un serveur FPE et maintenant c’est son fan-club.
+Evan — Fallait pas me donner le serveur.
+Hanane — Je peux encore te le reprendre, hein.
+
+Evan se tourne vers Chann.
+
+Evan — Plus sérieusement, on leur explique qu’on était plusieurs pour Chronox ?
+Sasaki — Oui, ça serait sympa.
+Evan — Vas-y. Envoie la vidéo entière dans les annonces.
+Chann — Je le ferai après la réunion. Pour le moment, y a encore quelqu’un qui veut te combattre dans la cour.
+Luna — Encore ?!
+
+[SON] Générique rock sur plusieurs scènes de la vie quotidienne du staff. Le titre apparaît au dernier plan.
+
+[ÉCRAN] FPE III · HORS CHAMP
+
+
+SCÈNE 02   /   LES DÉFIS
+EXT. FPE, COUR DE L’ÉCOLE · MATIN
+01:55 à 03:01
+
+Plusieurs dizaines de membres se sont réunis autour d’un hacker qui attend au milieu du terrain. Le hacker porte une énorme faux et possède une aura rouge.
+
+Hacker — Evan ! Aujourd’hui, tout Discord va découvrir que tu n’es qu’un imposteur !
+
+Erzo sort de l’école et s’arrête devant lui.
+
+Erzo — T’es sérieux, toi ? Tu viens d’arriver y a deux minutes.
+Hacker — Je veux affronter le vainqueur de Chronox.
+Erzo — Bah t’en as plusieurs devant toi.
+
+Le hacker regarde Erzo, puis le reste du staff.
+
+Hacker — Je parle d’Evan.
+Erzo — Ouais, d’accord.
+
+Evan arrive par derrière.
+
+Evan — Bon, vas-y. On a une réunion, fais vite.
+
+Le hacker déploie son aura. Il commence un long discours sur sa puissance.
+
+Evan disparaît. Il réapparaît derrière lui et lui assène un coup de pied dans le dos. Le hacker traverse le panier de basket et reste coincé dans le filet.
+
+Evan — C’est bon ?
+Hacker — LÂCHE-MOI !
+Ashura — T’aurais pu le laisser finir sa phrase quand même.
+Evan — Elle durait trois minutes, sa phrase !
+
+Montage musical. Un premier hacker se téléporte devant Evan et se fait immédiatement mettre à terre. Un deuxième envoie des boules de feu. Evan les dévie vers le ciel, puis l’expulse du serveur. Un troisième attend à la sortie du vocal. Evan tente de l’ignorer, finit par se retourner et l’envoie contre un mur.
+
+À chaque victoire, les nouveaux membres applaudissent Evan.
+
+Ink regarde le spectacle depuis le toit, bras croisés. Ashura le rejoint.
+
+Ashura — Ça fait combien aujourd’hui ?
+Ink — Quatre.
+Ashura — Tu crois qu’on devrait l’aider ?
+Ink — Il a l’air de s’amuser.
+
+À côté du terrain, Luna tente de réunir les élèves pour un RP. La moitié du groupe est partie regarder Evan.
+
+Luna — LES GARS ! ON EST CENSÉS FAIRE DU RP !
+
+Evan se tourne vers les membres.
+
+Evan — Allez, écoutez-la. Le spectacle est fini !
+
+Les membres reviennent vers Luna. Un d’entre eux demande encore une photo avec Evan.
+
+Luna — Evan.
+Evan — Oui, oui, j’arrive.
+
+Il prend tout de même la photo.
+
+
+SCÈNE 03   /   UNE MAUVAISE BLAGUE
+EXT. FPE, COUR DE L’ÉCOLE · FLASHBACK
+03:01 à 04:33
+
+Six semaines plus tôt. Un hacker en blouson noir arrive dans le serveur. Il s’appelle Tango. Il a entendu parler de la victoire contre Chronox et veut prouver qu’Evan est surestimé.
+
+Tango — C’est toi, Evan ?
+Evan — Ça dépend. C’est pour quoi ?
+Tango — Je suis venu te montrer que t’as eu de la chance contre Chronox.
+
+Erzo se tourne vers Ashura.
+
+Erzo — Oh non, c’est encore un champion.
+Ashura — Laisse-le, on va voir.
+
+Tango lance plusieurs attaques. Il est beaucoup plus rapide que les hackers habituels et parvient même à frôler le visage d’Evan. Celui-ci devient un peu plus sérieux. Il évite une chaîne métallique, saisit Tango par le bras et le plaque au sol.
+
+Tango tente de se dégager, mais Evan l’immobilise sans difficulté.
+
+Tango — OK ! OK ! C’est bon, j’ai compris.
+Evan — Déjà ? Mais t’étais chaud y a trente secondes !
+
+Erzo se met à rire. Plusieurs membres sortent leurs téléphones.
+
+Membre — Attends, Evan, fais une photo avec lui !
+
+Evan s’accroupit derrière Tango et lui attrape les joues pour lui faire un sourire.
+
+Tango — Arrête. Sérieusement, lâche-moi.
+Evan — Allez, souris un peu !
+
+Flash. Erzo éclate de rire en voyant la photo. Ashura secoue la tête.
+
+Ashura — Vous allez lui foutre le seum à vie.
+
+Evan relâche Tango. Celui-ci se relève et récupère sa chaîne.
+
+Tango — Vous vous croyez drôles ?
+Erzo — Bah un peu, ouais.
+
+Tango les regarde, puis ouvre un portail et quitte le serveur.
+
+Retour au présent. Darky entre dans le salon général et envoie un autocollant avec la tête de Tango. Erzo répond par un rire.
+
+Darky — Y a un mec qui a ajouté le sticker sur un serveur où je suis. Il est partout.
+Erzo — Ah bon ? Qui c’est déjà, lui ?
+Darky — Aucune idée. Un des mecs qu’Evan a tabassés.
+
+Transition vers un petit serveur à moitié vide. Tango regarde le même autocollant dans une conversation. Les gens rient. Il fait défiler les messages. Certains ont remplacé son pseudo par celui de l’autocollant. Il quitte le vocal.
+
+Tango — Bande de fils de pute.
+
+Il retrouve le clip du combat. Il le regarde jusqu’au moment où Evan lui demande de sourire. Il coupe la vidéo.
+
+Tango — On verra si vous rigolez encore la prochaine fois.
+
+
+SCÈNE 04   /   LE PLUS GROS PARTENARIAT
+INT. FPE, SALLE DU STAFF · JOUR
+04:33 à 06:43
+
+Chann démontre le nouvel anti-raid devant Evan et Erzo. L’ancien dispositif avait été entièrement détruit pendant le combat contre Chronox. Tous les trois ont passé les derniers mois à en reconstruire un.
+
+Le nouvel appareil est beaucoup plus petit. Chann place un anneau lumineux dans le gant droit d’Evan.
+
+Chann — Cette fois, vous avez interdiction de le faire exploser.
+Evan — Mais j’avais pas le choix, la dernière fois !
+Erzo — T’es le seul mec que je connais qui peut prendre un objet et le rendre en poussière.
+Evan — Et grâce à qui on a encore un serveur, je te rappelle ?
+Erzo — Grâce à l’objet que t’as détruit !
+Chann — BON. Vous pouvez me laisser finir ?
+
+Les deux se taisent immédiatement.
+
+Chann — Pour l’instant, le dispositif permet de transformer une seule personne à la fois. Je l’ai réglé sur toi, Evan. On pourra le transmettre aux autres quand j’aurai terminé les essais. Et contrairement à l’ancien, on ne peut pas récupérer l’énergie de tous les membres à volonté.
+Erzo — Donc, si on se refait attaquer par un Chronox, on pourra pas refaire exactement la même chose ?
+Chann — Non. C’était justement beaucoup trop dangereux. Cette version est plus stable.
+
+Evan referme son gant. L’anneau disparaît.
+
+Luna arrive avec Ink. Elle pose un dossier sur la table.
+
+Luna — J’ai une bonne nouvelle. Terminus a accepté notre demande de partenariat.
+Evan — Terminus ? Le gros serveur avec tous les univers de RP ?
+Ink — Ouais. Quarante mille membres.
+Erzo — AH OUAIS.
+
+Luna affiche le serveur sur une carte de Discord. Terminus relie plusieurs communautés grâce à une grande gare où les membres peuvent visiter les différents univers.
+
+Luna — Ils organisent une grosse soirée avec douze serveurs partenaires la semaine prochaine. Si ça se passe bien, FPE fera partie du réseau.
+Hanane — Ça pourrait nous ramener des vrais membres, cette fois. Des gens qui viennent pour le RP.
+Luna — Exactement. Mais demain, ils veulent rencontrer tous les propriétaires. Evan, faut absolument que tu y ailles.
+Evan — Tu veux pas venir avec moi ?
+Luna — J’ai déjà discuté avec les organisateurs. C’est la validation de ton côté qu’ils attendent.
+Ashura — Essaie de pas te faire virer en cinq minutes.
+Evan — Pourquoi tu dis ça ?
+Ashura — Je préfère prévenir.
+
+Evan prend l’invitation et commence à la lire dans le mauvais sens. Luna la retourne.
+
+Luna — Déjà, commence par ça.
+
+
+SCÈNE 05   /   LE PIÈGE
+INT. TERMINUS / EXT. FPE · LENDEMAIN MIDI
+06:43 à 08:33
+
+Evan passe le portail de Terminus. La grande gare est remplie de membres. Chaque quai mène à un autre univers. Des affiches annoncent la soirée des partenaires.
+
+Evan est accueilli par le propriétaire du serveur. Celui-ci le félicite pour son combat contre Chronox.
+
+Le propriétaire — C’est un plaisir de t’avoir ici. Je dois t’avouer que je ne connaissais pas FPE avant ce qui s’est passé.
+Evan — Bah, on était beaucoup moins nombreux aussi. Mais on fait essentiellement du RP. Et j’avais un staff avec moi contre Chronox, au passage.
+Le propriétaire — Luna nous a envoyé votre dossier. D’ailleurs, je voulais vous proposer de préparer un wagon aux couleurs de votre univers pour l’événement.
+Evan — Ah, ça, ça va leur plaire.
+
+Pendant ce temps, à FPE, Luna et Ink organisent la prochaine activité. Ashura et Hanane surveillent la cour. Erzo aide Darky et Sasaki à installer une décoration pour le futur partenariat.
+
+À l’extérieur du serveur, Tango observe une carte des déplacements d’Evan. Trois anciens hackers humiliés dans la cour attendent derrière lui.
+
+Tango — Il est parti. On rentre maintenant.
+Hacker — Et si le staff arrive à nous arrêter ?
+Tango — Ils vont surtout chercher à le faire revenir. Dépêchez-vous.
+
+Les quatre traversent une brèche provoquée par les hackers. Les premières explosions retentissent.
+
+[ÉCRAN] ALERTE · INTRUSION
+
+Luna — Ashura ! Hanane ! Vous m’entendez ?
+Ashura — Ouais ! Y en a trois dans la cour !
+
+Ink soulève plusieurs membres pour les mettre à l’abri. Hanane charge une attaque électrique en direction d’un hacker. Luna utilise ses flammes pour repousser le deuxième. Ashura se confronte au troisième.
+
+Tango reste en arrière, caché. Il déclenche une coupure de la liaison entre FPE et Terminus.
+
+Chann — J’arrive plus à contacter Evan !
+Luna — Continue d’essayer ! Ink, tu peux m’aider ?
+Ink — Attends, je tiens le bâtiment !
+
+Un hacker frappe le pied de la structure. Le toit s’affaisse. Plusieurs membres crient à l’intérieur.
+
+Ashura — Je vais les sortir. Luna, tu peux retenir les deux autres ?
+Luna — J’en ai déjà un sur moi !
+
+Sasaki tente de viser l’un des hackers, mais Ink et Hanane se trouvent sur sa trajectoire.
+
+Sasaki — DÉCALEZ-VOUS !
+Hanane — JE PEUX PAS !
+
+Erzo se jette devant l’école au moment où une partie de la façade s’effondre. Il retient les débris au-dessus de Darky et de plusieurs membres.
+
+Erzo — DARKY ! SORS-LES DE LÀ !
+
+Darky prend les membres et les entraîne hors de la zone. La poutre s’enfonce contre l’épaule d’Erzo. Il pivote légèrement le pied et le poids est transmis au sol. Une dalle se fissure.
+
+Ashura effectue un Chaos Control et ramène les derniers membres en sécurité. Luna et Hanane combinent finalement leurs attaques pour mettre en fuite les hackers. Tango les regarde partir.
+
+Tango — Putain, vous êtes vraiment nuls.
+
+Il récupère les images des défenseurs en difficulté et disparaît à son tour.
+
+
+SCÈNE 06   /   QUAND EVAN N’EST PAS LÀ
+EXT. FPE, COUR DÉTRUITE · APRÈS-MIDI
+08:33 à 10:23
+
+Evan revient du partenariat, un badge autour du cou. Il s’arrête net devant la cour dévastée.
+
+Evan — C’est quoi, ce bordel ?!
+
+Luna est assise contre un mur. Hanane l’aide à se relever. Ink déplace les gravats pendant que Chann soigne plusieurs membres.
+
+Luna — Encore des hackers.
+Evan — Pourquoi personne m’a appelé ?
+Chann — Ils ont coupé la liaison. On a essayé.
+
+Evan entend Erzo crier sous la façade.
+
+Erzo — HÉ ! Si y a quelqu’un qui veut venir m’aider, je dis pas non !
+
+Evan fonce vers lui et soulève l’autre côté de la poutre. Ink les rejoint et retire les derniers débris. Erzo sort de dessous, épuisé.
+
+Evan — Ça va ?
+Erzo — Ouais. J’ai juste porté la moitié de l’école pendant dix minutes. Tranquille.
+
+Evan regarde la cour. Itsu lui montre les images de l’attaque. Evan reconnaît les trois hackers.
+
+Evan — Attends. C’est pas des mecs que vous pouvez battre ?
+Ashura — Si. Le souci, c’est qu’ils ont attaqué les bâtiments en même temps que nous.
+Luna — Et qu’on a passé les premières secondes à essayer de savoir où t’étais.
+Ink — On a perdu du temps à attendre qu’une personne prenne une décision. Pendant ce temps-là, tout s’écroulait.
+Evan — Mais vous avez déjà géré des raids bien pires sans moi.
+Hanane — C’était avant que tu prennes tous les combats pour toi.
+
+Evan s’apprête à protester, puis s’interrompt.
+
+Hanane — Je dis pas que c’est entièrement ta faute. Mais depuis que t’es revenu du camp, dès qu’un mec nous attaque, tu fais tout.
+Erzo — Et nous, on te laisse faire. Des fois c’est bien pratique, je vais pas te mentir.
+Evan — Bah merde. J’essayais juste de vous éviter de vous faire défoncer.
+Ashura — On sait. Mais tu seras pas là à chaque fois.
+
+Luna s’approche d’Evan.
+
+Luna — Le partenariat s’est bien passé, au moins ?
+Evan — Ouais. Ils nous ont acceptés.
+Luna — Alors on va pas l’annuler pour ces trois cons. Aide-nous à réparer la cour et on en reparle en réunion.
+
+Evan pose son badge. Il rejoint Ink et aide le groupe à déblayer les ruines. Le regard d’Evan reste fixé sur le bâtiment endommagé.
+
+[SON] Le thème d’Evan entendu au générique revient au piano, sur les images de l’école détruite.
+
+
+ACTE II   /   UN NOUVEL ADVERSAIRE
+
+SCÈNE 07   /   L’ANCIEN LABORATOIRE
+EXT. RUINES DU LABORATOIRE DE CHRONOX · NUIT
+10:23 à 11:43
+
+Tango quitte FPE. Il est frustré par l’échec des trois hackers. Même s’il a obtenu les images qu’il cherchait, il sait qu’il n’a aucune chance face à Evan en combat singulier.
+
+Il consulte d’anciens avertissements publiés après la défaite de Chronox. Dans l’un d’eux se trouvent les images du laboratoire qu’Ashura et Erzo avaient découvert.
+
+Tango — Attends...
+
+Il agrandit le document. Il remarque plusieurs zones du laboratoire qui n’ont visiblement pas été touchées par l’explosion du relais extérieur.
+
+Vue sur les ruines de l’usine. Tango arrive devant une ouverture dans le mur. Il entre.
+
+Les capsules de Metallix sont brisées. Des pièces métalliques jonchent le sol. La majeure partie du bâtiment est dans le noir.
+
+Tango découvre un écran encore allumé. Il le touche. Une série d’archives se lance.
+
+[ÉCRAN] METALLIX · PROTOTYPE 01 · DÉTRUIT
+
+[ÉCRAN] METALLIX · MODÈLE 02 · ARCHIVES DE COMBAT
+
+Une vidéo montre Metallix affrontant Ashura. Le robot enregistre une téléportation et analyse les données de l’attaque. Dans la vidéo suivante, il utilise une technique similaire pour surprendre son adversaire.
+
+Tango regarde une machine au centre de la salle. Un câble relie les anciens enregistrements à une cabine de transfert.
+
+Tango — C’est comme ça qu’il apprenait leurs attaques...
+
+Il cherche parmi les données. Il trouve les archives d’Ink, Hanane, Ashura et plusieurs autres membres.
+
+Une dernière ligne apparaît.
+
+[ÉCRAN] EVAN · DERNIER PROFIL ENREGISTRÉ
+
+Tango ouvre le dossier.
+
+
+SCÈNE 08   /   À ARMES ÉGALES
+INT. LABORATOIRE, SALLE DE TRANSFERT · NUIT
+11:43 à 13:08
+
+L’enregistrement montre la défaite de Super Metallix. Evan marche calmement vers Chronox et détruit le robot sans même s’arrêter. Tango ralentit la vidéo.
+
+Il voit les dizaines de frappes exécutées par Evan en une fraction de seconde.
+
+Tango — Putain...
+
+Un autre enregistrement montre Evan face à Chronox après son entraînement. Les données de sa vitesse, de sa force et de son contrôle d’énergie sont complètes. Son anti-cheat et ses transformations ne font pas partie du profil normal.
+
+Tango regarde sa propre silhouette dans le reflet de la cabine. Il pense à la photo qui circule partout.
+
+Tango — Donc si j’arrive à récupérer ça... je peux devenir aussi fort que lui ?
+
+Il approche une ancienne pièce de Metallix de la machine. Elle s’active, puis un éclair bleu fait exploser la pièce.
+
+[ÉCRAN] ATTENTION · SUPPORT INCOMPATIBLE
+
+Tango recule. Il reste quelques secondes sans bouger. Il ouvre son téléphone pour regarder une dernière fois son combat contre Evan.
+
+Evan (enregistrement) — Allez, souris un peu !
+
+Tango éteint son téléphone.
+
+Tango — Nan. J’en ai marre.
+
+Il entre dans la cabine et lance le transfert. Une lumière bleue se répand à travers son corps. La machine se met à trembler. Tango hurle sous l’effet de l’énergie.
+
+Plusieurs câbles se détachent. Les écrans clignotent. La porte de la cabine explose.
+
+Silence.
+
+Un hérisson vert sort de la machine. Ses piquants, ses yeux et sa morphologie ressemblent désormais à ceux de Scourge. Il enfile son ancien blouson noir, récupère ses lunettes rouges et serre les poings.
+
+Il tend la main vers une pièce métallique à l’autre bout de la pièce.
+
+Un éclair vert traverse l’image. La pièce se retrouve instantanément dans sa main.
+
+Tango — Oh... Oh, putain !
+
+Il tourne autour du laboratoire à une vitesse impossible à suivre. Il freine devant l’écran, sans toucher un seul obstacle.
+
+Tango se met à rire.
+
+Tango — Vas-y, Evan. On va refaire notre petit combat.
+
+[ÉCRAN] TANGO · PROFIL DE COMBAT TRANSMIS
+
+
+SCÈNE 09   /   IL REVIENT
+EXT. FPE, COUR DE L’ÉCOLE · UNE SEMAINE PLUS TARD
+13:08 à 14:28
+
+La cour a été réparée. Erzo installe un panier neuf pendant qu’Ashura et Ink jouent au Uno sur un banc.
+
+Ashura — Si tu me remets un +4, je te jure...
+
+Ink pose une carte.
+
+Ashura — T’ES VRAIMENT UN BÂTARD.
+
+Le ballon que Darky vient de lancer s’arrête en l’air. Un hérisson vert le récupère et le fait tourner sur un doigt.
+
+Tango — Il est où, votre fondateur ?
+
+Luna regarde le nouveau venu.
+
+Luna — Sérieusement ? Encore un ?
+Tango — Appelle-le.
+
+Erzo descend de l’échelle.
+
+Erzo — Non. Tu vas attendre, frère. On vient de réparer la cour, fais pas le con.
+
+Tango jette le ballon vers lui. Erzo le rattrape, mais l’impact le fait reculer de plusieurs mètres.
+
+Erzo — Hein ?!
+
+Tango fonce sur lui. Erzo bloque le premier coup. Le deuxième le frappe en plein ventre et le projette contre le mur.
+
+Hanane — ERZO !
+
+Ashura lance plusieurs Chaos Spears. Tango les dévie presque toutes. Ink l’immobilise dans un champ télékinétique, mais Tango accélère brutalement et se libère avant qu’Ink puisse concentrer sa puissance.
+
+Ink — Comment il a fait ça ?
+
+Hanane se place devant lui. Elle tente de le surprendre avec plusieurs attaques électriques, mais Tango esquive exactement comme Evan et la frappe sur le côté.
+
+Luna et Ashura attaquent ensemble. Luna crée un cercle de flammes, Ashura tente de le téléporter au centre. Tango attrape Ashura durant son déplacement et le projette à travers les flammes.
+
+Sasaki tire avec son canon. Itsu se lance à pleine vitesse pour bloquer la trajectoire de Tango. Celui-ci passe entre les deux et les met à terre.
+
+Chann — Evan ! Tu peux venir ?! On a un problème !
+
+Evan arrive à pleine vitesse. Tango abandonne immédiatement les autres et fonce sur lui. Les deux bloquent simultanément le coup de l’autre.
+
+Une onde de choc traverse la cour.
+
+Evan — Putain... C’est qui, lui ?
+Tango — T’as déjà oublié ?
+
+
+SCÈNE 10   /   DEUX FOIS LE MÊME COMBAT
+EXT. FPE, COUR ET TOITS · CONTINU
+14:28 à 16:23
+
+Evan et Tango se regardent. Evan recule légèrement pour se remettre en garde.
+
+Tango fait exactement le même mouvement.
+
+Evan — Ah, c’est bizarre, ça.
+Tango — Quoi ? Ça te plaît pas ?
+
+Ils foncent l’un sur l’autre. Evan esquive un direct, tente un coup de pied. Tango utilise le même déplacement et les deux se percutent.
+
+Evan — AÏE !
+Tango — PUTAIN !
+Ashura (au sol) — On dirait deux débiles.
+
+Les deux hérissons disparaissent. Plusieurs impacts apparaissent sur les toits. Tango suit exactement les accélérations qu’Evan utilise depuis son entraînement.
+
+Evan tente de le contourner. Tango le devance. Evan lève son bras au dernier moment et bloque une attaque qui aurait touché son visage.
+
+Evan — Attends... Tu fais exprès ?
+Tango — À ton avis ?
+
+Tango enchaîne plusieurs coups. Evan réplique, saisit son adversaire et le projette vers le toit de l’école. Tango se redresse en plein vol et revient immédiatement.
+
+Sur une série de plans alternés, les deux adversaires effectuent les mêmes mouvements. Leur vitesse est presque identique.
+
+Erzo se rapproche d’Ink.
+
+Erzo — T’as vu comment il bouge ?
+Ink — Ouais. Il fait les mêmes enchaînements qu’Evan.
+Erzo — Regarde ses pieds. Juste avant d’accélérer, il fait exactement le même petit saut que lui.
+
+Ils regardent de nouveau le combat. Evan et Tango esquivent chacun vers la gauche au même instant.
+
+Evan recule jusqu’à la limite de la cour.
+
+Evan — Bon, attends. T’as copié mes pouvoirs ou quoi ?
+Tango — J’ai trouvé un truc plutôt intéressant chez notre ami Chronox.
+Evan — Ah, bien sûr. Il fallait que ce soit lui, encore.
+
+Tango fonce de nouveau. Evan bloque son poing.
+
+Tango — Alors ? C’est moins drôle quand t’as pas une grosse différence de puissance, hein ?
+
+Evan regarde ses amis blessés derrière lui. Il relâche Tango et active l’anneau dans son gant.
+
+Evan — Ouais, sauf que là, t’es en train de faire chier tout le monde.
+
+Une aura dorée se déploie autour d’Evan. Il se transforme en Super Sonic sans laisser à Tango le temps de comprendre.
+
+Tango — ATTENDS, QUOI ?!
+
+Evan lui assène un seul coup monumental. Tango traverse la cour, franchit la limite du serveur et disparaît dans l’espace Discord.
+
+Chann — Evan, t’as utilisé le nouvel anti-raid ?
+Evan (redevenant normal) — Ouais.
+Chann — Et ?
+Evan — Il marche très bien.
+Erzo (assis dans les débris) — Tu pouvais pas faire ça dès le début, abruti ?
+
+
+SCÈNE 11   /   ON VA EN PARLER
+INT. FPE, INFIRMERIE · SOIR
+16:23 à 18:01
+
+Chann termine de soigner Hanane. Itsu repasse les images du combat sur un écran. Erzo observe le visage de Tango.
+
+Erzo — Attends. Mets pause.
+
+Itsu immobilise l’image.
+
+Erzo — Le blouson. C’est le même que le mec de la photo.
+
+Ashura ouvre la conversation où l’autocollant circule. Il compare.
+
+Ashura — Ah ouais. Tango, je crois.
+Evan — Le gars qu’on avait pris en photo ?
+Erzo — Ouais. Apparemment il l’a vraiment mal pris.
+Luna — Bah s’il vous avait dit d’arrêter, vous auriez dû arrêter.
+
+Evan baisse la tête.
+
+Evan — Ouais. Là-dessus, j’ai rien à dire.
+Hanane — Ça répond pas à un truc. Pourquoi il avait tes pouvoirs ?
+Evan — Il a parlé de Chronox. Il a dû récupérer un truc de Metallix.
+Ink — On avait détruit le relais qui envoyait les robots. On n’a jamais vérifié si le laboratoire entier avait été détruit.
+Chann — Et si la machine a enregistré Evan après son entraînement, Tango peut maintenant reproduire tout ce qu’il faisait.
+Erzo — Super. Donc quelqu’un peut copier le mec le plus fort du serveur et venir nous défoncer avec ses propres pouvoirs.
+Evan — En gros, ouais.
+Luna — Et t’as encore utilisé l’anti-raid pour le faire partir.
+Evan — Bah, vous étiez tous blessés. Je voulais pas continuer le combat pendant une heure.
+Luna — Je comprends. Mais imagine qu’il revienne en pouvant se transformer lui aussi.
+
+Evan ouvre l’interface de Tango. Il est déjà introuvable.
+
+Chann — Il a vu le dispositif. Je pense qu’il va s’y intéresser.
+
+Vue extérieure. Tango flotte loin de FPE. Ses vêtements sont déchirés, son corps est couvert de marques. Il se redresse avec difficulté.
+
+Il regarde au ralenti le moment où l’anneau du gant d’Evan s’est illuminé.
+
+Tango — Putain. Même en ayant sa vitesse, y avait encore ça.
+
+Il fixe l’anneau doré sur l’image.
+
+Tango — D’accord. On va régler ce problème aussi.
+
+
+SCÈNE 12   /   UNE DÉCISION
+INT. FPE, SALLE DU STAFF · LENDEMAIN
+18:01 à 19:59
+
+Evan a demandé à tout le monde de venir. Erzo arrive le dernier avec Sasaki.
+
+Luna — Pourquoi t’es en retard ?
+Erzo — J’suis même plus staff, laisse-moi tranquille.
+Evan — Assieds-toi quand même. C’est aussi pour toi.
+
+Chann affiche les dégâts du premier raid puis ceux de l’attaque de Tango.
+
+Evan — Bon. Ça fait deux fois qu’on se fait attaquer. La première fois, j’étais pas là. La deuxième, j’ai encore dû régler le problème tout seul avec l’anti-raid.
+Ashura — On avait essayé avant que tu débarques, je te rappelle.
+Evan — Justement. Je veux pas que ça continue comme ça.
+Erzo — Tu veux faire quoi ?
+Evan — Vous vous souvenez du camp où je suis parti avant Chronox ?
+Ink — Ouais.
+Evan — Je vais demander au Maître de vous entraîner.
+
+Silence.
+
+Hanane — Qui ça, nous ?
+Evan — Toi, Luna, Ashura, Ink... Et Erzo.
+Erzo — Attends. Moi aussi ?
+Evan — Bah oui. T’es là à chaque fois qu’on se fait attaquer. Ça changera pas parce que t’as perdu ton rôle.
+Ashura — Et toi, tu fais quoi pendant qu’on se fait torturer ?
+Evan — Je garde le serveur. Avec Chann, Itsu, Darky et Sasaki.
+Luna — Tu vas devoir gérer les réunions, les demandes de partenariat, les dramas, les plaintes, les événements...
+Evan — Oui, ça va, j’ai compris.
+Luna — Et les demandes de RP.
+Evan — PUTAIN, MAIS PARTEZ PAS TOUS !
+
+Tout le monde rigole. Chann lui tend son agenda.
+
+Chann — Moi, je viendrai vous rejoindre vers la fin du stage pour tester l’anti-raid avec vous.
+
+Evan appelle le Maître. Celui-ci apparaît sur l’écran.
+
+Le Maître — Evan. Tu as encore des problèmes ?
+Evan — Bon, pourquoi vous partez directement sur ça ?
+Le Maître — Parce que je te connais.
+
+Evan sourit, puis lui explique la situation.
+
+Le Maître — Très bien. Envoyez-moi vos cinq combattants. Je vous propose six jours pour commencer. Ensuite, nous verrons ce dont chacun est capable.
+Erzo — Six jours avec lui... Il est comment, ton Maître ?
+Evan — Très sympa.
+Ashura — Tu mens.
+Evan — Bah ouais.
+
+
+ACTE III   /   LE CAMP DES FONDATEURS
+
+SCÈNE 13   /   C’EST PARTI
+EXT. CAMP DU MAÎTRE · JOUR 1
+19:59 à 21:31
+
+Les cinq arrivent devant le temple du Maître. Ashura regarde l’immense escalier à gravir.
+
+Ashura — Evan est monté jusqu’en haut à pied ?
+Ink — Normalement, oui.
+
+Ashura prépare un Chaos Control.
+
+Le Maître (en haut de l'escalier) — Tu peux utiliser ta téléportation si tu souhaites recommencer depuis tout en bas.
+
+Ashura lève la tête.
+
+Ashura — J’ai rien fait.
+Le Maître — Alors monte.
+
+Erzo le dépasse.
+
+Erzo — Allez, bouge tes grosses fesses.
+
+Une fois en haut, tout le monde est essoufflé, à l’exception d’Ink qui a discrètement utilisé sa télékinésie pour les dernières marches.
+
+Hanane — Attends. Pourquoi lui il peut voler ?
+Ink — Parce que j’ai pas utilisé de téléportation.
+Le Maître — Et parce que vous devez apprendre à économiser votre énergie. Il a fait ça intelligemment.
+
+Ashura regarde Ink.
+
+Ashura — J’aurais dû le laisser me porter.
+
+Le Maître les fait entrer dans le dojo. Une vidéo du dernier combat contre Tango est affichée sur l’écran.
+
+Le Maître — Evan m’a envoyé ceci. J’aimerais que vous me disiez pourquoi vous avez perdu.
+Luna — Parce qu’il est beaucoup trop rapide. Même à plusieurs, on n’arrivait pas à le toucher.
+Erzo — Il avait littéralement les pouvoirs d’Evan.
+Le Maître — Je suis au courant. Mais regardez vos déplacements.
+
+La vidéo repasse le moment où chacun a tenté d’attaquer Tango à son tour.
+
+Le Maître — Combien étiez-vous ?
+Ink — Cinq, sans compter les autres.
+Le Maître — Alors pourquoi votre adversaire n’a-t-il jamais eu à affronter plus de deux personnes en même temps ?
+
+Les cinq se regardent. Le Maître fait défiler les dernières images.
+
+Le Maître — Vous êtes déjà de bons combattants. Vous avez affronté Chronox. Ce que vous allez apprendre ici, c’est à utiliser vos capacités ensemble et à décider par vous-mêmes.
+Erzo — Donc on va apprendre à le défoncer à cinq.
+Le Maître — C’est une manière de le dire.
+
+
+SCÈNE 14   /   PREMIÈRE ÉPREUVE
+EXT. CAMP, TERRAIN D’ENTRAÎNEMENT · JOUR 1
+21:31 à 23:06
+
+Le Maître se tient face aux cinq combattants. Derrière lui, une cloche pend au-dessus d’un poteau.
+
+Le Maître — Vous devez faire sonner cette cloche. Je vous en empêcherai.
+Hanane — On peut y aller tous ensemble ?
+Le Maître — Bien entendu.
+
+Erzo craque ses poings.
+
+Erzo — C’est vous qui l’avez demandé.
+
+Erzo et Ashura foncent en premier. Hanane prend le Maître par le côté. Le Maître évite leurs attaques à la dernière seconde. Erzo frappe accidentellement le sol devant Ashura, qui trébuche.
+
+Ashura — MAIS ERZO !
+Erzo — PUTAIN, MAIS BOUGE !
+
+Ink tente de récupérer directement la cloche avec sa télékinésie. Le Maître déplace le poteau et le place devant les flammes de Luna. Ink doit immédiatement lâcher sa prise pour protéger la cloche de la chaleur.
+
+Le Maître repousse Hanane, esquive Ashura et fait tomber Erzo.
+
+Le Maître — Recommencez.
+Luna — Attendez. Si on fonce tous en même temps, on se gêne.
+Hanane — Bah comment tu veux qu’on fasse ?
+Luna — Ashura, tu peux téléporter Ink derrière lui ?
+Ashura — Oui, mais le Maître risque de me suivre.
+Ink — Alors je vais rester à distance. Téléporte la cloche à côté de moi au moment où Luna nous couvre.
+Erzo — Et moi, je fais quoi ?
+Hanane — Tu viens avec moi pour l’empêcher de les atteindre.
+Erzo — OK.
+
+Deuxième essai. Hanane lance une décharge électrique vers le sol. Le Maître bondit pour l’esquiver, Erzo le force à lever sa garde. Luna entoure la zone d’un mur de flammes. Ashura effectue son Chaos Control. La cloche apparaît dans la main d’Ink.
+
+Ink la fait sonner.
+
+Ashura — AH BAH VOILÀ !
+
+Tout le monde commence à célébrer.
+
+Le Maître tourne la tête vers Hanane. Une petite flamme monte de sa manche.
+
+Hanane — AÏE ! LUNA !
+
+Luna éteint immédiatement ses flammes.
+
+Luna — Pardon !
+
+Le Maître sourit.
+
+Le Maître — Vous en avez discuté pendant trente secondes. Vous avez réussi en cinq. Souvenez-vous-en.
+
+
+SCÈNE 15   /   LE POTENTIEL D’ERZO
+INT. CAMP, DOJO · JOUR 2
+23:06 à 24:51
+
+Le Maître demande à Erzo de venir seul avant l’entraînement. Il lui montre un enregistrement du premier raid, précisément le moment où Erzo a retenu la façade de l’école.
+
+Erzo — Oh, c’est ça ? Je pensais que vous vouliez me parler de la cloche.
+Le Maître — Regarde ton pied droit.
+
+Il ralentit la vidéo. Au moment où la poutre s’enfonce contre son épaule, Erzo tourne légèrement le talon. Le sol derrière lui se fissure.
+
+Erzo — Ouais. Je cherchais juste à tenir debout.
+Le Maître — Pourtant, tu as arrêté une structure beaucoup plus lourde que ce que ta force te permet normalement de soulever.
+
+Erzo regarde de nouveau l’enregistrement.
+
+Erzo — Comment ça ?
+Le Maître — Tu as transmis une partie de la force de la chute au sol. Je pense que tu l’as fait instinctivement.
+
+Il installe Erzo devant une rangée de tuiles. Il lui tend un petit bâton de bois.
+
+Le Maître — Tiens-le dans ta main et reste bien sur tes appuis.
+
+Le Maître frappe doucement le bâton. Une tuile se fissure sous le pied d’Erzo.
+
+Erzo — Ah merde, j’ai cassé le sol.
+Le Maître — C’est ce que je voulais.
+
+Le Maître récupère le bâton et lui fait répéter le mouvement. Erzo comprend progressivement comment diriger la force d’un impact dans sa jambe, puis dans le sol. Au bout de quelques essais, les tuiles situées derrière lui se brisent sans qu’il perde l’équilibre.
+
+Erzo — Donc, en gros, je peux prendre un gros coup et le faire passer ailleurs ?
+Le Maître — Une partie du coup, oui. Et si tu apprends à rediriger cette force vers ton adversaire, tu pourras retourner ses attaques contre lui.
+Erzo — Même celles d’Evan ?
+
+Le Maître réfléchit.
+
+Le Maître — À une condition. Il faudra réussir à toucher son bras exactement au moment de l’impact. Et maintenir tes appuis. Si tu es en l’air ou trop en retard, tu prendras le coup.
+Erzo — Bon. On commence quand ?
+
+Le Maître lui balaie les jambes, puis le pousse. Erzo tombe par terre.
+
+Le Maître — Maintenant.
+Erzo — Ah, vous êtes comme ça, vous.
+
+
+SCÈNE 16   /   PENDANT CE TEMPS
+INT. FPE, SALLE DU STAFF · JOUR 2
+24:51 à 26:13
+
+Evan s’est assis devant l’ordinateur de Luna. Trois notifications apparaissent en même temps.
+
+[ÉCRAN] DEMANDE DE PARTENARIAT · PLAINTE · NOUVELLE FICHE RP
+
+Evan — Tranquille, ça, ça va.
+
+Quelques secondes plus tard, quinze autres notifications apparaissent. La caméra fait un zoom progressif sur son visage.
+
+Darky entre avec un paquet de chips.
+
+Darky — Ça va ?
+Evan — Non.
+Darky — T’en as combien ?
+Evan — Trente-six. Comment Luna fait pour aller aussi vite ?
+
+Chann travaille à côté de lui.
+
+Chann — Parce qu’elle répond aux messages au fur et à mesure. Et Ink s’occupe des conflits. Hanane vérifie les fiches avec moi.
+Evan — Et Erzo ?
+Darky — Il aide les nouveaux à faire leur RP. Regarde, y en a une qui l’attend depuis ce matin.
+
+Au salon d’accueil, une nouvelle explique à Chann qu’Erzo l’aidait à préparer son premier RP. Elle ne sait pas comment commencer.
+
+Evan — Bah, on peut commencer ensemble.
+La nouvelle — D’habitude Erzo me laisse choisir. J’ai peur de bloquer.
+Evan — Ah. OK. Tu veux faire quoi ?
+
+Elle explique qu’elle aimerait jouer une guichetière pour l’événement de Terminus. Evan connaît mal son personnage. Il propose d’appeler Erzo après son entraînement. Elle accepte.
+
+Plus tard, Evan écoute Erzo lui expliquer une situation très simple par appel vidéo.
+
+Erzo — Vas-y. Je viens acheter un billet. Toi, tu fais la guichetière, d’accord ?
+La nouvelle — D’accord. Bonjour, vous allez où ?
+Erzo — Je sais pas. Y a quoi comme destination ?
+
+La nouvelle lui présente les douze serveurs partenaires. Elle commence à inventer des destinations et répond de plus en plus vite.
+
+Erzo — Voilà, c’est ça. Continue.
+
+Evan sourit en regardant le compteur des participants au salon.
+
+Evan (à Darky) — Je savais même pas qu’il faisait ça.
+Darky — Il l’a fait avec moi quand j’ai commencé, aussi.
+Evan — Ah bah putain. Je lui ai déjà dit merci pour ça ?
+Darky — Demande-lui.
+
+Evan envoie simplement à Erzo un message de remerciement. Erzo lève un pouce devant la caméra et continue le RP.
+
+
+SCÈNE 17   /   ASHURA ET LUNA
+EXT. CAMP, PARCOURS D’OBSTACLES · JOUR 3
+26:13 à 27:47
+
+Le Maître a préparé un exercice pour Ashura et Luna. Le terrain est composé de plusieurs plateformes séparées par des obstacles. Luna doit conduire des mannequins représentant des membres vers des zones sûres. Ashura doit les téléporter dans le bon ordre.
+
+Au départ, Luna ouvre un passage avec ses flammes. Ashura téléporte le premier mannequin, puis le deuxième.
+
+Luna — C’est bon, la salle est vide !
+
+Ashura revient tout de même la vérifier. Quand il rejoint Luna, une plateforme a déjà basculé. Deux mannequins tombent dans le vide. Le Maître les récupère.
+
+Le Maître — Pourquoi es-tu revenu ?
+Ashura — Je voulais être sûr qu’il restait personne.
+Luna — Je venais de te le dire.
+Ashura — Ouais, je sais.
+
+Ils s’assoient quelques minutes près du bord du terrain.
+
+Luna — Ça fait plusieurs fois que tu fais ça. Même au serveur, tout à l’heure avec Tango, tu m’as cherchée alors que je t’avais dit que j’étais sortie.
+Ashura — J’ai pas envie que tu te retrouves toute seule avec un mec comme Chronox.
+
+Luna comprend. Elle s’assoit à côté de lui.
+
+Luna — Ashura... Je sais que depuis Alfa, t’es un peu comme ça.
+
+Ashura baisse les yeux.
+
+Ashura — Ouais.
+Luna — Mais si je te dis que je suis en sécurité, il faut que tu me croies. Sinon, tu risques de laisser les autres en danger juste pour revenir me chercher.
+Ashura — Ça me fait chier de pas savoir, c’est tout.
+Luna — Alors on fait un signe. Même si tu me vois pas, je tape deux fois sur le communicateur. Comme ça, tu sais que je suis OK.
+Ashura — D’accord.
+
+Luna pose sa main sur son épaule.
+
+Luna — Je suis toujours là, t’inquiète.
+
+Ashura sourit légèrement.
+
+Ashura — Ouais, mais évite de te foutre dans des situations de merde.
+Luna — C’est toi qui me dis ça ?
+
+Ils rigolent. Le Maître leur donne le signal du deuxième essai.
+
+Cette fois, Ashura respecte les indications de Luna. Il entend les deux coups lorsque celle-ci termine le sauvetage et téléporte directement les mannequins restants. L’exercice se termine sans perte.
+
+Le Maître — Très bien. Recommencez, mais plus vite.
+Luna — Bon... Allez, grand frère.
+
+
+SCÈNE 18   /   INK ET HANANE
+INT. CAMP, SALLE D’ENTRAÎNEMENT · JOUR 4
+27:47 à 29:10
+
+Des projectiles automatiques traversent la salle. Au milieu, cinq petites cibles. Ink doit les déplacer pendant que Hanane les frappe dans un ordre défini.
+
+Le Maître — Chaque cible doit rester intacte. Votre attaque doit uniquement la toucher assez fort pour allumer la lumière.
+
+Hanane fonce vers les cinq cibles sans attendre le signal d’Ink. Trois explosent. Le Maître éteint la machine.
+
+Hanane — Mais elles sont toutes fragiles, vos merdes !
+Ink — Tu pourrais essayer de mettre un peu moins de puissance.
+Hanane — Essaye toi-même !
+
+Ink prend une cible. Il la maintient suspendue en l’air. Hanane envoie un petit éclair. La lumière s’allume.
+
+Hanane — Ah. OK.
+
+Le Maître réactive les projectiles. Ink dévie chacun d’eux, mais il ralentit rapidement.
+
+Ink — Putain... C’est trop de trucs en même temps.
+Le Maître — Tu n’es pas obligé d’arrêter tous les projectiles. Hanane est capable d’en esquiver certains.
+Ink — Si elle en esquive un, il va peut-être me toucher.
+Hanane — Bah dis-moi où il arrive !
+
+Ink examine le terrain.
+
+Ink — OK, je m’occupe des cibles et de ce qui arrive à droite. Tu prends ce qui vient à gauche ?
+Hanane — Ça marche.
+
+Deuxième essai. Hanane esquive les attaques pendant qu’Ink déplace les cibles au bon endroit. Chaque fois qu’il la voit ralentir, il indique la prochaine direction.
+
+Hanane — La quatrième, monte-la !
+Ink — Je te la mets à ta droite !
+
+Hanane se retourne, charge légèrement sa main et touche la cible. La cinquième se trouve dans son dos. Ink la fait passer au-dessus de sa tête pendant qu’elle prend son élan.
+
+Les cinq lumières s’allument. Les projectiles s’arrêtent.
+
+Hanane — ET VOILÀ !
+
+Ink lui tend la main pour un check.
+
+Hanane — En vrai, on aurait dû faire ça contre Chronox.
+Ink — On avait un peu d’autres problèmes.
+
+Ils aperçoivent Erzo à la fenêtre du dojo. Il est projeté par la porte et retombe dehors.
+
+Erzo — AÏE, PUTAIN !
+Hanane — T’en es où, toi ?
+Erzo — J’AI PRESQUE COMPRIS !
+Ink — Courage.
+
+Il referme la fenêtre.
+
+
+SCÈNE 19   /   LE RETOUR DU COUP
+INT. CAMP, DOJO · JOUR 5
+29:10 à 31:05
+
+Erzo s’entraîne avec Ashura. Le sol est couvert de marques. Le Maître observe depuis le bord de la pièce.
+
+Ashura lance un direct. Erzo tente de le renvoyer en frappant à son tour, mais son mouvement arrive trop tard. Il tombe sur les fesses.
+
+Erzo — Mais c’est impossible, ton truc. Le temps de prendre le coup, j’ai déjà mal au bras !
+Le Maître — Tu attends de sentir l’impact pour réagir. Essaie de commencer ton mouvement juste avant.
+Erzo — Et si je me trompe ?
+Ashura — Tu vas te manger ma main.
+Erzo — Merci, j’avais compris.
+
+Ils recommencent. Ashura change la vitesse de ses coups. Erzo recule, puis apprend à conserver son talon au sol. Il dévie plusieurs attaques, mais ne parvient pas encore à renvoyer leur force.
+
+Pause. Les deux s’assoient sur les marches du dojo.
+
+Ashura — T’as l’air de prendre ce truc beaucoup trop à cœur.
+Erzo — Bah ouais. J’ai pas envie de me refaire défoncer pendant deux minutes en attendant Evan.
+Ashura — On est tous arrivés ici pour ça.
+Erzo — Toi, t’es encore staff. Si je fais de la merde, la seule chose que je peux faire pour vous aider, c’est me battre. J’ai même plus les permissions pour régler les problèmes.
+Ashura — Frère, tu passes tes journées à aider les nouveaux. Ils viennent te voir parce qu’ils te font confiance.
+Erzo — Ouais, mais j’ai fait une grosse connerie quand j’étais staff. Je sais pourquoi j’ai perdu mon rôle.
+Ashura — Et on t’a pas viré du serveur. Ça veut bien dire quelque chose, non ?
+
+Erzo le regarde.
+
+Ashura — T’aurais pu te casser après ça. T’es resté. Et quand on s’est fait attaquer par Chronox, t’étais là.
+Erzo — C’est quand même moi qui vais finir avec le bras en compote à cause de toi.
+Ashura — Bah relève-toi.
+
+Erzo se remet en position.
+
+Ashura repart à pleine vitesse. Erzo remarque le mouvement de son épaule. Il intercepte le coup avant que son bras soit complètement tendu, pivote sur le talon et redirige l’impact.
+
+Ashura est projeté en arrière. Il traverse les protections de la salle et atterrit sur un tapis.
+
+Silence.
+
+Erzo — OH !
+Ashura — PUTAIN !
+
+Erzo court le rejoindre.
+
+Erzo — Ça va ?!
+Ashura (en riant) — Ouais. MAIS T’AS RÉUSSI, CONNARD !
+
+Erzo se met à rire. Le Maître s’approche et regarde la longue trace laissée par Ashura.
+
+Le Maître — Maintenant, il faudra apprendre à le faire face à quelqu’un de bien plus rapide.
+
+Erzo sourit.
+
+Erzo — On a encore un jour ?
+
+
+SCÈNE 20   /   L’ANTI-RAID EN ÉQUIPE
+EXT. CAMP, COUR DU TEMPLE · JOUR 6
+31:05 à 32:50
+
+Chann arrive au camp avec Sasaki. Elle présente la version terminée du nouvel anti-raid.
+
+Chann — Bon, j’ai terminé le système de transfert. On peut utiliser le dispositif sans Evan maintenant.
+Erzo — Enfin.
+
+Chann place l’anneau dans son propre gant et tend la paume à Luna. Luna pose sa main contre celle de Chann. L’anneau change de propriétaire.
+
+[ÉCRAN] TRANSFERT VALIDÉ · LUNA
+
+Luna active la transformation. Une aura de feu l’entoure, ses couleurs changent. Burning Luna s’élève au-dessus du terrain.
+
+Luna — Oh, ça marche !
+Chann — Maintenant, passe-le à Ink. Paume contre paume. Tu vas perdre ta transformation dès qu’il récupère l’anneau.
+
+Luna tend la main à Ink. Hanane glisse la sienne entre eux. La lumière passe dans son gant. Luna reprend instantanément sa forme normale.
+
+Hanane — OH, PUTAIN !
+
+Super Hanane accélère et manque de foncer dans le temple. Ashura la rattrape par la taille avec un Chaos Control.
+
+Ashura — Doucement, débile !
+Hanane — Pardon ! J’AVAIS OUBLIÉ LA VITESSE !
+Chann — Voilà. Vous venez de trouver le défaut. Tant que vous avez la main ouverte, quelqu’un d’autre peut récupérer le dispositif. Alors faites attention à qui vous le donnez.
+
+Sasaki enregistre cette démonstration pour les archives du staff, puis filme un court passage des transformations pour la publicité de l’événement de Terminus.
+
+Lorsque vient le tour d’Erzo, il se transforme en Hyper Knuckles. Il tente de répéter la technique du Maître. Il flotte légèrement au-dessus du sol.
+
+Erzo — Ah. On a un souci.
+Ink — Quoi ?
+Erzo — J’arrive plus à avoir de vrais appuis en Hyper.
+Le Maître — Alors désactive temporairement la transformation. Garde l’anneau. Tu peux te battre sans l’utiliser et le réactiver quand tu en as besoin.
+
+Ink fait flotter une dalle sous Erzo.
+
+Ink — Ou je peux essayer de te maintenir quelque chose sous les pieds.
+
+Erzo se pose sur la dalle et renvoie un coup du Maître. La dalle se fend, mais le mouvement fonctionne.
+
+Erzo — Ah ouais. Ça, c’est bien.
+Le Maître — Vous commencez à comprendre. Ce sera utile si votre adversaire apprend lui aussi à utiliser ce dispositif.
+
+Le groupe reprend l’exercice. Les cinq se transmettent l’anneau de plus en plus vite. Le Maître observe, satisfait.
+
+
+SCÈNE 21   /   L’APPEL DE TANGO
+INT. FPE, LOCAL VIDÉO / INT. ANCIEN LABORATOIRE · NUIT
+32:50 à 34:25
+
+Evan regarde la dernière vidéo envoyée par Luna depuis le camp. Sasaki lui a trouvé l’enregistrement complet du combat contre Chronox pour le diffuser lors de l’événement.
+
+Sasaki — Cette fois, personne va pouvoir dire que mon canon a servi à rien.
+Evan — T’as raison. On la mettra en entier sur l’écran de Terminus.
+
+Une demande d’appel apparaît. Le nom de Tango est affiché.
+
+Evan — Ah... Lui.
+
+Il répond. Tango apparaît à l’écran sous son apparence verte.
+
+Tango — Salut, champion.
+Evan — Qu’est-ce que tu veux ?
+Tango — Je veux qu’on se batte. Toi et moi. Sans l’espèce de triche que t’avais dans ton gant.
+Evan — Mec, le dispositif, c’est nous qui l’avons créé. Et ta puissance, tu l’as littéralement volée.
+Tango — Ça change rien. J’ai enfin les moyens de te battre.
+Evan — Écoute. Pour la photo, j’ai été con. T’avais demandé que j’arrête et je t’ai pas écouté. Je suis désolé, vraiment. Mais arrête de venir frapper mes membres pour ça.
+
+Tango se tait. Il avait visiblement préparé une autre réponse.
+
+Tango — Désolé ? C’est tout ?
+Evan — Bah, tu veux que je fasse quoi de plus ?
+Tango — Demande pardon devant tous ceux qui rigolaient.
+Evan — Je peux le faire.
+Tango — À genoux. Comme moi.
+Evan — Non. Là, tu cherches juste à te venger.
+Tango — Alors à la prochaine.
+
+Il coupe l’appel.
+
+Sasaki — On l’annonce au staff ?
+Evan — Ouais, tout de suite.
+
+Vue sur Tango, dans le laboratoire. Il ouvre la publicité de Terminus. La vidéo montre brièvement le transfert de l’anti-raid entre les mains de Luna et d’Hanane. Tango remet ce passage trois fois.
+
+Tango — Donc maintenant, vous pouvez vous le passer.
+
+À côté de lui se trouve une tête de Metallix. Il lance un enregistrement du retour d’Evan face à Super Metallix. Grâce aux données de la machine, une lumière bleue se dessine autour de son corps et prend l’apparence exacte d’Evan.
+
+Tango (avec la voix d'Evan) — T’inquiète. Je suis là.
+
+Il redevient vert et sourit.
+
+Tango — Oh... Ça, ça va être marrant.
+
+
+ACTE IV   /   LE RETOUR DE TANGO
+
+SCÈNE 22   /   ON EST DE RETOUR
+INT. FPE, SALLE DU STAFF · JEUDI SOIR
+34:25 à 36:33
+
+La porte de la salle de réunion s’ouvre. Ashura, Hanane, Ink, Luna et Erzo entrent. Evan se lève immédiatement.
+
+Evan — ENFIN ! Luna, je te jure, je veux plus jamais faire ton boulot.
+Luna — Ah, t’as tenu six jours quand même ?
+Evan — Je comprends pourquoi tu me menaces tout le temps.
+Luna — Ça t’empêchera d’arriver en retard ?
+Evan — Faut pas abuser non plus.
+
+Erzo aperçoit une chaise supplémentaire. Son prénom est écrit sur le dossier.
+
+Erzo — C’est quoi, ça ?
+Ashura — Ta chaise. T’arrêteras de rester debout à chaque réunion.
+Erzo — J’ai récupéré mon rôle ?
+Evan — Non. Mais on peut quand même te laisser t’asseoir, abruti.
+
+Erzo tire la chaise vers lui.
+
+Erzo — Putain, merci pour ce cadeau incroyable.
+
+Il s’assoit et sourit.
+
+Evan lance l’enregistrement de son appel avec Tango.
+
+Evan — Le souci, c’est qu’il veut clairement revenir. Et je pense qu’il a compris comment fonctionne l’anti-raid.
+Chann — On peut annuler la soirée de demain et garder la quarantaine active.
+Luna — Je pense qu’il faut surtout arrêter de laisser entrer des inconnus ici. On transfère notre activité dans la grande gare de Terminus. On pourra envoyer les membres là-bas avant l’ouverture.
+Ink — Et on reste à FPE pour garder l’entrée ?
+Luna — Ouais. Si Tango tente de revenir, au moins la majorité des membres sera en sécurité.
+Evan — Vous voulez que je reste avec vous ?
+Erzo — En vrai, on a passé six jours à s’entraîner pour ça. Laisse-nous essayer de gérer.
+Ashura — S’il revient aussi fort que la dernière fois, on pourra au moins le contenir le temps d’appeler du renfort.
+
+Evan hésite, puis regarde le Maître sur son téléphone.
+
+Evan — Demain, le Maître m’a proposé de venir à Terminus avec lui. On doit discuter d’une protection commune avec les autres fondateurs. Je peux rester au poste de sécurité et surveiller FPE à distance.
+Luna — Parfait. Tu gardes la sortie de notre serveur. Si ça part en couilles, tu pourras faire revenir les autres avec toi.
+
+Chann sort l’anneau doré et le passe à Erzo.
+
+Chann — Tu le gardes sur toi en forme normale. Si vous devez le transmettre, faites-le seulement quand vous êtes sûrs que Tango est loin.
+Erzo — Compris.
+
+
+SCÈNE 23   /   LA SOIRÉE
+INT. TERMINUS, GRANDE GARE / EXT. FPE · VENDREDI
+36:33 à 37:37
+
+La soirée des partenaires commence. Plusieurs wagons décorés présentent les univers de chaque serveur. Des membres de FPE tiennent un petit guichet et organisent déjà des RP avec des invités.
+
+Darky et Sasaki installent une caméra sur le guichet pour transmettre le début de l’événement à FPE. Sasaki vérifie aussi la liaison avec les caméras de la cour de FPE. La nouvelle, désormais beaucoup plus à l’aise, vend des billets dans son RP.
+
+La nouvelle — Bienvenue à Terminus ! Vous voulez visiter quel univers ?
+Darky — Oh, elle parle ! Elle a même pas quitté le vocal.
+Sasaki — Bah, c’est le but, non ?
+
+Evan et le Maître arrivent au poste de sécurité. Un écran montre la cour de FPE. Un portail permet de rejoindre directement le serveur.
+
+Le Maître — Alors ? Tes élèves sont-ils prêts ?
+Evan — Mes élèves ? C’est vous qui leur avez fait prendre des patates pendant une semaine.
+Le Maître — Et pourtant ils sont revenus.
+
+Evan rigole. Il consulte le nombre de membres encore présents à FPE.
+
+[ÉCRAN] FPE · ÉVACUATION DES PARTICIPANTS TERMINÉE · ÉQUIPE DE DÉFENSE SUR PLACE
+
+Chann appelle Evan.
+
+Chann — On a transféré les membres. Il reste que nous et Itsu.
+Evan — Ça marche. Si vous avez besoin de moi, je suis juste à côté.
+Luna — Va à ta réunion, on gère.
+
+Evan regarde une dernière fois l’écran avant de rejoindre les responsables.
+
+
+SCÈNE 24   /   LA DEUXIÈME INTRUSION
+EXT. FPE, COUR DE L’ÉCOLE · SOIR
+37:37 à 39:09
+
+Tout le groupe est assis près de l’école. Erzo commence une partie de Uno avec Ashura, sous le regard d’Ink.
+
+Une explosion détruit la barrière extérieure. Itsu détecte une présence.
+
+[ÉCRAN] INTRUSION · FPE
+
+Ashura pose immédiatement ses cartes.
+
+Ashura — Putain. Ça fait même pas dix minutes.
+
+Tango apparaît dans la poussière. Un sac contenant plusieurs anciennes pièces de Metallix est accroché à sa ceinture.
+
+Tango — Bon. Il est où ?
+
+Erzo se lève.
+
+Erzo — On t’a déjà demandé de partir.
+Tango — Je suis pas venu pour toi.
+Luna — Et lui, il est pas ici. Donc si tu pouvais arrêter de nous casser les couilles...
+
+Tango fonce sur Luna. Ink dévie légèrement son mouvement avec sa télékinésie. Hanane surgit de l’autre côté et l’envoie contre le sol.
+
+Tango se relève, surpris.
+
+Hanane — Quoi ? On a plus le droit de s’entraîner ?
+
+Il lance une attaque vers Hanane. Ashura téléporte sa cible hors de portée. Luna fait apparaître un mur de flammes derrière lui. Tango saute, mais Erzo l’attend au-dessus.
+
+Erzo le frappe violemment au visage. Tango retombe dans la cour.
+
+Tango — Attends...
+
+Il observe les cinq. Ils ont changé leur manière de se battre. Ils se déplacent plus rapidement, recouvrent leurs angles morts et s’indiquent leurs intentions.
+
+Ink — Ashura, à gauche !
+
+Ashura le téléporte dans le dos de Tango. Ink le retient brièvement. Luna et Hanane combinent leurs attaques. Tango est traversé par la déflagration.
+
+Chann — Vous l’avez touché !
+Erzo — OH, ON AVANCE !
+
+Tango repousse les flammes d’une explosion. Plusieurs blessures sont visibles sur son corps.
+
+Tango — Bon... Vous vous êtes améliorés.
+Erzo — Merci, on a payé le trajet pour ça.
+
+Tango hausse les épaules.
+
+Tango — Et vous l’avez, votre petit truc jaune ?
+
+Erzo referme immédiatement sa main droite.
+
+
+SCÈNE 25   /   LE COMBAT S’INTENSIFIE
+EXT. FPE, COUR ET INTÉRIEUR DE L’ÉCOLE · CONTINU
+39:09 à 40:42
+
+Tango change de stratégie. Au lieu de charger les cinq directement, il se sert de sa vitesse pour les séparer.
+
+Il frappe Ink par surprise. Hanane intervient, mais le hacker l’entraîne dans une cage d’escalier. Ashura doit utiliser plusieurs Chaos Controls de suite pour récupérer ses amis et ramener le combat dans la cour.
+
+Luna — Arrêtez de le poursuivre chacun de votre côté !
+
+Erzo recule vers elle. Tango arrive à pleine vitesse. Erzo bloque le premier direct sur son avant-bras. Il pivote, renvoie une partie de l’impact et atteint le torse de Tango avec l’autre poing.
+
+Tango recule. Il regarde son bras.
+
+Tango — C’était quoi, ça ?
+Erzo — Tu veux que je recommence ?
+
+Tango réplique avec un coup beaucoup plus rapide. Erzo essaie de le renvoyer, mais sa main arrive trop tard. Il traverse une fenêtre.
+
+Erzo — Ah, merde !
+
+Hanane l’aide à se relever. Luna fait signe à Chann de se mettre à l’abri.
+
+Ink soulève plusieurs plaques de terrain pour bloquer Tango. Le hérisson vert saute entre elles et atteint Ink avant même que les autres puissent intervenir.
+
+Tango — Vous êtes plus forts. Mais vous êtes toujours beaucoup trop lents.
+
+Il projette Ink sur les autres, puis lance une attaque dans la direction de Chann. Ashura s’interpose.
+
+Chann — Je vais rouvrir le passage vers Terminus ! Ashura, tiens encore un peu !
+
+Tango remarque son mouvement. Il jette une ancienne tête de Metallix derrière une pile de gravats. Un projecteur s’allume dans l’œil de la carcasse.
+
+À l’écran du poste de sécurité, l’image s’interrompt quelques secondes. Sasaki et Darky voient la dernière explosion.
+
+Sasaki — Evan ! Ils ont un problème !
+
+Evan revient avec le Maître. L’image se rétablit. Le véritable Evan ouvre sa liaison vocale.
+
+Evan — Luna ? Qu’est-ce qui se passe ?
+Luna — Tango. On le tient encore, mais Chann prépare une sortie.
+Evan — Je reviens.
+Luna — Attends. Le portail est pas prêt. Reste de l’autre côté pour les blessés.
+
+Evan serre le poing, regarde le Maître et s’arrête devant l’ouverture.
+
+
+SCÈNE 26   /   TOUT LE MONDE À TERRE
+EXT. FPE, DEVANT L’ÉCOLE · CONTINU
+40:42 à 41:58
+
+Erzo active rapidement l’anneau. Son aura Hyper repousse Tango. Il parvient à le frapper et l’envoie dans la façade de l’école.
+
+Tango se relève et feint une nouvelle attaque. Il contourne Erzo et frappe les piliers déjà endommagés par le combat.
+
+Le bâtiment commence à s’effondrer sur le groupe. Erzo utilise sa puissance pour soulever une énorme poutre. Il réussit à la caler sur deux morceaux de béton, puis reprend sa forme normale pour économiser son énergie.
+
+Erzo — INK ! TU PEUX TENIR L’AUTRE CÔTÉ ?!
+
+Ink tente de stabiliser les débris. Tango le frappe au ventre avant qu’il puisse le faire. Ink s’écroule.
+
+Ashura tente de téléporter Luna derrière Erzo. Tango l’intercepte. Hanane se jette vers Tango, reçoit un coup de pied et percute le mur. Luna se relève, mais son aura faiblit.
+
+Tango — Vous commenciez pourtant à vous débrouiller.
+
+Il s’approche d’Erzo. L’échidné ne peut plus lâcher la poutre sans risquer d’écraser ses amis. Chann tente de les rejoindre.
+
+Tango — Alors ? Vous appelez pas votre sauveur ?
+Erzo — Ferme ta gueule.
+
+Tango sourit. Il lève le poing en direction de Luna. La poussière devient si épaisse que les autres ne le voient presque plus.
+
+Vue rapide sur une main gantée de blanc, au poste de sécurité. Il empoigne le levier du portail. Son regard se tourne vers Chann, dont l’image disparaît de nouveau.
+
+Retour dans la cour.
+
+Chann — Luna ! ATTENTION !
+
+Une explosion bleue illumine l’écran.
+
+
+SCÈNE 27   /   IL EST LÀ
+EXT. FPE, RUINES DE L’ÉCOLE · CONTINU
+41:58 à 43:03
+
+[SON] Le thème héroïque du retour d’Evan dans le deuxième film commence.
+
+Une silhouette bleue traverse la poussière à pleine vitesse. Tango reçoit un coup de pied et traverse la façade d’un bâtiment.
+
+Evan revient immédiatement vers le groupe. Il replace plusieurs morceaux de béton sous les débris pour éviter qu’ils ne leur tombent dessus, puis aide Chann, qui était coincée derrière une poutre.
+
+Luna ouvre lentement les yeux.
+
+Luna — Evan...?
+Evan — Ouais. Ça va ?
+Luna — Putain, enfin.
+
+Ashura pousse un soupir de soulagement. Hanane reste à terre, blessée, mais sourit en voyant Evan.
+
+Evan se tourne vers Erzo. Celui-ci est toujours à genoux sous la grande poutre, dont l’une des cales vient de céder.
+
+Evan — Bon, t’as fait ce que t’as pu.
+Erzo — Ouais. Tu peux prendre l’autre côté ? Je vais lâcher.
+
+Evan s’accroupit face à lui. Il lui tend la main droite.
+
+Evan — T’inquiète, je suis là.
+
+Erzo s’apprête à tendre sa propre main. L’anneau doré, toujours sur son gant, s’allume légèrement.
+
+Evan approche sa paume.
+
+Erzo — Attends. Prends la poutre d’abord.
+Evan — T’inquiète, donne-moi ta main.
+
+Erzo regarde la poutre, puis Evan. Il se souvient du premier raid, quand Evan avait soulevé l’autre côté de la façade avant même de lui demander si ça allait.
+
+Evan insiste.
+
+Evan — Allez, Erzo.
+
+Erzo ferme lentement sa main.
+
+Erzo — Pourquoi tu veux mon gant ?
+
+Le sourire d’Evan disparaît un instant.
+
+[SON] La musique s’interrompt.
+
+
+SCÈNE 28   /   C’EST PAS LUI
+EXT. FPE, RUINES DE L’ÉCOLE · CONTINU
+43:03 à 44:18
+
+Erzo pousse une cale sous la poutre d’un dernier coup de talon.
+
+Erzo — INK ! ATTRAPE ÇA !
+
+Ink lève son bras par réflexe et immobilise la poutre. Erzo se libère, saisit Evan par le col et lui assène une énorme droite.
+
+Luna — ERZO, MAIS T’ES MALADE ?!
+
+Erzo le plaque au sol et commence à le frapper. Ashura tente de se relever pour les séparer.
+
+Ashura — FRÈRE, ARRÊTE ! C’EST EVAN !
+Erzo — NON, C’EST PAS EVAN !
+
+Le troisième coup d’Erzo est arrêté par une main bleue.
+
+Evan — Putain...
+
+Une fissure lumineuse traverse ses piquants. Pendant une seconde, son pelage devient vert. Puis le bleu revient.
+
+Hanane — C’est Tango !
+
+Itsu arrache la tête de Metallix des décombres. L’image d’un Tango écrasé dans le bâtiment disparaît instantanément. Le robot ne diffusait qu’une fausse image. Le hérisson qui est devant Erzo est le véritable Tango déguisé.
+
+Tango (avec sa propre voix) — T’aurais pu me donner l’anti-raid et on aurait évité tout ça.
+Erzo — Enlève sa gueule.
+
+Tango se relève. Il fait disparaître son déguisement, puis regarde Erzo, énervé.
+
+Tango — Je voulais voir sa tête quand vous lui auriez dit que vous m’aviez donné le dispositif. Fallait que tu fasses chier.
+Erzo — Frère, tu croyais vraiment qu’Evan allait me demander de le prendre par la main pendant que je me faisais écraser ?
+
+Tango ne répond pas. Il reprend volontairement l’apparence d’Evan. Cette fois, son sourire devient inquiétant et des distorsions rouges apparaissent autour de ses yeux.
+
+Tango (avec la voix d'Evan) — Et si je te demandais gentiment ?
+
+Erzo serre les poings.
+
+Erzo — J’T’AI DIT D’ENLEVER SA PUTAIN DE GUEULE !
+
+Tango le frappe. Erzo le bloque et le projette vers la cour. Il se lance à sa poursuite.
+
+
+ACTE V   /   ERZO CONTRE TANGO
+
+SCÈNE 29   /   GO ERZO !
+EXT. FPE, COUR DE L’ÉCOLE · CONTINU
+44:18 à 47:03
+
+Au poste de sécurité de Terminus, Sasaki a réussi à rétablir les images. Il tourne le moniteur vers Darky. Erzo est face au faux Evan.
+
+Darky — Oh, il va le défoncer.
+Sasaki — Attends, c’est Tango, là ?
+Darky — Ouais ! Regarde ses yeux !
+
+Ils activent le micro relié à FPE.
+
+Darky — GO ERZO !
+Sasaki — GO, GO !
+
+Plusieurs membres de Terminus se retournent vers l’écran. Ils commencent à reprendre le cri de Darky et Sasaki.
+
+[SON] Début de THE REASON GODS CAN DIE. Introduction avec les chants « Go Erzo, go go ! ». Le morceau accompagne le duel sans dialogue durant les refrains.
+
+Tango, toujours sous les traits d’Evan, fonce sur Erzo. Erzo évite le premier coup et redirige le deuxième dans le visage de son adversaire.
+
+Tango recule. Il regarde son poing, comprend que le coup qu’il vient de recevoir était le sien.
+
+Erzo — Allez, viens !
+
+Tango multiplie les attaques. Les premières arrivent beaucoup trop vite pour Erzo, qui est projeté plusieurs mètres en arrière. À chaque fois, il se relève et ajuste sa garde.
+
+Pendant le premier couplet, Tango tente le même enchaînement qu’Evan dans son précédent combat. Petit saut, accélération vers la gauche, direct au visage.
+
+Erzo reconnaît le mouvement de son pied. Il se décale avant même que Tango ait démarré.
+
+Tango arrive sur sa garde. Erzo absorbe une partie de l’impact, fait pivoter son épaule et lui renvoie son propre élan dans le ventre.
+
+Une image d’impact blanche montre la silhouette d’Erzo frappant le faux Evan. Tango traverse plusieurs bancs et termine contre le mur.
+
+[SON] Pré-refrain. Tango revient dans la poussière. Erzo garde les deux pieds fermement au sol.
+
+Le faux Evan envoie une rafale de coups, force Erzo à reculer et arme un coup de pied circulaire. Erzo bloque le coup avec son avant-bras. Il utilise sa force pour maintenir sa jambe, puis le tire à lui.
+
+[SON] Premier refrain. « ALL THAT POWER, ALL THAT PRIDE! STILL A FUCKING COWARD INSIDE! »
+
+Erzo enchaîne un crochet au corps, un direct au visage, une feinte et un uppercut. Tango est projeté vers le ciel. Erzo bondit et le ramène violemment au sol.
+
+Darky — OH PUTAIN !
+
+Les spectateurs se lèvent. Ashura, qui regarde le combat depuis les débris, sourit pour la première fois depuis le début de l’attaque.
+
+Ashura — Il l’a fait.
+
+Le refrain se termine sur le visage de Tango. Le déguisement bleu se fissure et révèle son œil vert.
+
+[SON] Transition et retour des chants. Tango se débarrasse complètement de sa fausse apparence.
+
+Tango — C’est bon, j’ai compris.
+
+Il fonce vers Erzo. Cette fois, son premier coup vise ses jambes. Erzo perd l’équilibre. Tango le frappe en plein vol et le propulse contre le mur.
+
+Tango — T’as besoin d’avoir les pieds au sol, hein ?
+
+Erzo tente de rediriger le nouveau coup, mais Tango l’envoie plus haut. L’échidné ne peut plus utiliser sa technique. Il subit plusieurs impacts successifs.
+
+Pendant le deuxième couplet, Tango le poursuit dans les airs d’un bâtiment à l’autre. Erzo parvient à s’agripper au mur de l’école avec les pointes de ses gants. Il pose ses deux pieds à plat contre la façade.
+
+Tango arrive pour le frapper. Erzo utilise le mur comme point d’appui, renvoie l’attaque et expédie Tango à travers l’horloge de l’école.
+
+Erzo — ÇA, ÇA MARCHE AUSSI !
+
+Ils retombent ensemble dans la cour.
+
+[SON] Deuxième refrain. Les deux combattants échangent une longue série de coups rapprochés. Erzo profite de sa force et de son endurance pour empêcher Tango de reprendre de la distance. Tango utilise sa vitesse pour attaquer par les côtés.
+
+Erzo parvient à coincer Tango contre son épaule. Il le projette vers le sol et le suit pour préparer une dernière frappe.
+
+Derrière Tango, plusieurs débris sont sur le point de tomber sur Chann. Erzo change la direction de son attaque et projette les débris loin d’elle.
+
+Tango profite immédiatement de cette ouverture. Il attrape Erzo par le bras, le frappe au ventre et l’écrase contre le béton.
+
+[SON] La musique s’arrête brutalement après le refrain final. On entend seulement la respiration d’Erzo.
+
+
+SCÈNE 30   /   PENDANT CE TEMPS
+INT. TERMINUS, POSTE DE SÉCURITÉ · MÊME INSTANT
+47:03 à 48:28
+
+Le véritable Evan observe le combat aux côtés du Maître. Il a toujours la main posée sur le levier du portail.
+
+Evan — Putain, il a vraiment renvoyé ses attaques.
+Le Maître — Oui. Et il vient de trouver tout seul comment utiliser un mur comme point d’appui.
+Evan — Vous lui avez appris ça en six jours ?
+Le Maître — Il savait déjà en faire une partie. Je lui ai montré comment la contrôler. Ashura l’a beaucoup aidé à s’entraîner.
+
+Evan regarde Erzo se relever difficilement. Il voit Chann ramper jusqu’à lui.
+
+Evan — Bon, là, il faut que j’y aille.
+
+La dernière lumière du portail passe au vert. Itsu vient de rétablir la liaison côté FPE. Evan s’apprête à le traverser lorsqu’Erzo l’appelle grâce au communicateur.
+
+Erzo (au micro) — Evan ? T’es où, là ?
+Evan — À Terminus. Je viens.
+Erzo — Attends. Chann m’a dit que t’étais prêt à nous sortir de là si on en avait besoin.
+Evan — Ouais.
+Erzo — Alors laisse-nous essayer encore un peu. On a réussi à le toucher. Les autres peuvent encore se battre.
+Evan — Frère, t’as vu l’état dans lequel vous êtes ?
+Erzo — Je sais. Si on est vraiment dans la merde, je t’appelle.
+
+Luna s’approche d’Erzo et prend le communicateur.
+
+Luna — On est tous encore là. Garde le passage ouvert, Evan.
+
+Evan se tourne vers le Maître.
+
+Le Maître — Ils te demandent du temps. Écoute-les. Si la situation devient incontrôlable, nous les aiderons tous les deux.
+
+Evan prend une inspiration.
+
+Evan — D’accord. Mais vous me dites si ça va pas.
+Erzo — Promis.
+
+Evan garde le portail prêt. Le Maître reste à côté de lui. Les deux continuent à observer les défenseurs.
+
+
+SCÈNE 31   /   SUPER TANGO
+EXT. FPE, COUR DE L’ÉCOLE · CONTINU
+48:28 à 50:08
+
+Tango s’avance vers Erzo qui tente de se relever. Hanane surgit de derrière un mur et lui envoie une décharge électrique. Tango est repoussé.
+
+Hanane — Erzo ! Passe-moi le truc !
+
+Erzo lui tend la main. Hanane récupère l’anneau et se transforme en Super Surge. Elle accélère immédiatement vers Tango.
+
+Grâce à la transformation, sa vitesse dépasse celle de Tango. Elle le frappe au visage, lui assène un coup de pied et termine avec un rayon électrique.
+
+Ink s’est relevé près d’un bâtiment endommagé. Il retient les derniers débris pour empêcher le plafond de s’effondrer sur Luna.
+
+Hanane — Ink ! Je te le passe ! Tu vas pouvoir tout soulever !
+
+Ink tend sa main. Hanane accélère vers lui. Tango, qui a remarqué l’échange, utilise les débris comme couverture.
+
+Au dernier moment, il glisse sa paume entre celles de Hanane et d’Ink.
+
+[ÉCRAN] TRANSFERT VALIDÉ · TANGO
+
+Hanane perd instantanément sa transformation. Elle tombe lourdement au sol.
+
+Hanane — MERDE !
+Erzo — OH NON !
+
+Tango regarde sa paume. L’anneau s’y est dessiné.
+
+Chann — TANGO A L’ANTI-RAID !
+
+Le hacker se met à rire. Une immense quantité d’énergie se concentre autour de lui. Ses piquants verts deviennent violets, ses yeux brillent et une aura démesurée jaillit.
+
+[ÉCRAN] SUPER TANGO
+
+Le sol se fissure autour du hacker. Il regarde Erzo.
+
+Tango — Merci.
+Erzo — Hanane, pourquoi tu lui as donné ?!
+Hanane — MAIS JE VOULAIS LE DONNER À INK !
+
+Tango disparaît. Il réapparaît derrière Erzo et lui assène un coup. Erzo traverse la cour entière. Ashura utilise un Chaos Control pour l’empêcher de percuter le bâtiment.
+
+Luna lance une attaque de feu. Tango la traverse et frappe les deux combattants d’un seul mouvement.
+
+Ink tente de l’immobiliser. Son champ télékinétique se brise presque instantanément.
+
+Au poste de sécurité, Evan se lève.
+
+Evan — Ça, c’était pas prévu.
+
+Chann appelle Evan.
+
+Chann — J’arrive pas à couper l’anti-raid à distance. Et si je détruis le dispositif, je risque de déclencher une explosion dans le serveur !
+Evan — Putain. Alors vous faites quoi ?
+
+Erzo regarde les doigts fermés de Tango.
+
+Erzo — On le récupère.
+
+
+SCÈNE 32   /   TANGO VEUT ENCORE EVAN
+EXT. FPE, BORD DU SERVEUR · CONTINU
+50:08 à 51:46
+
+Super Tango se dirige vers l’un des écrans de surveillance.
+
+Tango — EH, EVAN ! Tu regardes toujours ?
+
+Evan prend le micro. Il apparaît sur un petit écran.
+
+Evan — Ouais.
+Tango — Maintenant, j’ai toute ta puissance et ton petit dispositif. Tu vas enfin sortir de ta cachette ?
+Evan — Les gars sont en train de s’occuper de toi.
+Tango — Tu rigoles ? Regarde-les !
+
+Il projette Erzo au sol. Erzo se redresse et lui adresse un doigt d’honneur. Tango perd légèrement patience.
+
+Erzo — Moi, je suis toujours là.
+Tango — Tu me casses les couilles depuis le début, toi !
+Erzo — T’es au courant que t’as déjà passé une demi-heure à te battre contre nous pour faire venir un autre mec ?
+Tango — C’était lui qui m’avait humilié !
+Erzo — J’étais là aussi. J’ai rigolé quand il a pris la photo. Je vais pas faire comme si j’avais rien fait.
+
+Tango s’arrête.
+
+Erzo — Franchement, c’était con. T’avais déjà perdu ton combat, on avait pas besoin d’en rajouter. Désolé.
+Tango — Vous vous rendez compte que ça fait des mois qu’on se fout de moi à cause de cette photo ?
+Erzo — Ouais. Je comprends que t’aies le seum.
+Tango — Tu comprends rien du tout. À chaque fois que je voulais parler dans un autre serveur, y avait quelqu’un qui envoyait ce putain de sticker.
+
+Erzo baisse les poings quelques secondes.
+
+Erzo — Je savais pas que c’était allé aussi loin.
+Tango — Maintenant tu sais.
+Erzo — Ouais. Mais j’vais pas te laisser détruire le serveur pour ça.
+
+Tango reprend une position de combat.
+
+Tango — Dans ce cas, on va continuer jusqu’à ce qu’il vienne.
+
+Il saisit Erzo et l’emporte au-dessus du vide, loin de l’école.
+
+
+SCÈNE 33   /   LE PLAN DU STAFF
+EXT. FPE, COUR ET ESPACE AU-DESSUS DU SERVEUR · CONTINU
+51:46 à 53:21
+
+Super Tango frappe Erzo à plusieurs reprises au-dessus du serveur. L’échidné tente de planer, mais Tango le rattrape à chaque fois et l’empêche de regagner le sol.
+
+Dans la cour, Luna aide Ashura à se relever. Hanane reprend lentement son souffle. Ink est encore capable d’utiliser sa télékinésie.
+
+Chann surveille leur position sur l’écran.
+
+Chann — Tant qu’il a la main fermée, on peut pas récupérer l’anti-raid.
+Luna — Il faut qu’il l’ouvre. On peut pas lui tenir le bras ?
+Hanane — Même si on le touche, il va nous arracher les mains.
+
+Ashura regarde Erzo dans les airs.
+
+Ashura — Son bras. Si Erzo arrive à lui renvoyer la force d’un de ses coups...
+Ink — Il lui faudrait des appuis.
+Chann — Sasaki, les plateformes qu’on a utilisées pour les travaux, il en reste ?
+Sasaki (à distance) — Oui ! Y en a deux derrière le gymnase.
+
+Ink soulève une grande plaque d’acier restée au sol.
+
+Ink — Je peux en tenir une. Mais s’il frappe dessus, j’aurai pas assez de puissance pour empêcher la plateforme de se retourner.
+Hanane — Y a un verrou sur ces plateformes. On s’en est servis pour les travaux. Je peux alimenter le système pour qu’il se bloque sur ses rails.
+
+Ink réfléchit puis désigne deux rails métalliques solides sur le toit.
+
+Ink — Ouais. Je maintiens les rails avec ma télékinésie. Une fois la plateforme dessus, bloque-la avec le verrou.
+Hanane — OK. Tu me dis quand.
+Ashura — Je peux téléporter la plateforme sous Erzo. Mais il faut qu’on sache exactement où il va tomber.
+
+Luna regarde la traînée violette laissée par Tango.
+
+Luna — Je m’en occupe.
+
+Chann rejoint le micro.
+
+Chann — Erzo ! Tu nous entends ?
+
+Erzo parvient à plaquer sa main sur son oreillette.
+
+Erzo — TRÈS MAL !
+Chann — On va essayer de te ramener un sol. Quand tu touches la plateforme, tu renvoies son coup dans sa main droite. Il faut qu’il ouvre le poing.
+Erzo — OK ! MAIS DÉPÊCHEZ-VOUS !
+
+Ashura tend la main vers Luna.
+
+Ashura — Ça va ?
+
+Luna frappe deux fois sur son oreillette.
+
+Luna — Ça va aller. Allez, on a un frère à aider.
+
+Ashura sourit et se met en position.
+
+
+SCÈNE 34   /   LES CINQ CONTRE UN
+EXT. FPE, AU-DESSUS DU VIDE · CONTINU
+53:21 à 55:26
+
+[SON] Thème héroïque du groupe. Les premières notes reprennent les thèmes individuels des cinq personnages.
+
+Luna chauffe une conduite d’eau brisée et fait apparaître un grand nuage de vapeur. La traînée de Tango devient visible dans le nuage.
+
+Luna — Ashura ! Il redescend vers la gauche !
+
+Ink soulève les rails et la plateforme de chantier. Hanane se branche au système moteur et envoie une première décharge contrôlée. La plateforme vient s’enclencher entre les rails.
+
+Ink — Hanane ! Le verrou, maintenant !
+
+Elle envoie une deuxième décharge. Les verrous se ferment sur les rails. Ink maintient l’ensemble en place avec sa télékinésie.
+
+Ashura repère Erzo qui tombe.
+
+Ashura — CHAOS CONTROL !
+
+La plateforme apparaît sous les pieds d’Erzo. Il atterrit lourdement. Son pied droit glisse sur l’acier.
+
+Erzo — PUTAIN !
+
+Chann voit le problème.
+
+Chann — INK ! BLOQUE SON PIED !
+
+Ink déplace une petite butée métallique avec sa télékinésie. Le talon d’Erzo s’y cale.
+
+Tango sort de la vapeur, le poing droit armé. Son aura violette est immense.
+
+Tango — TU VAS ARRÊTER DE TE RELEVER ?!
+
+Erzo se remet en garde. Cette fois, il garde ses deux pieds bien en place.
+
+Vue sur le Maître qui observe l’écran, debout à côté d’Evan.
+
+Le Maître — Maintenant.
+
+Tango frappe. Au moment exact de l’impact, Erzo dévie son poing de quelques centimètres avec son avant-bras, tourne le bassin et renvoie la force de l’attaque vers le bras de Tango.
+
+Une onde de choc brise les nuages. Le choc remonte dans le bras du hérisson. Tango hurle et ouvre involontairement la main droite.
+
+Erzo pose aussitôt sa paume sur la sienne.
+
+[ÉCRAN] TRANSFERT VALIDÉ · ERZO
+
+L’aura violette de Tango disparaît. Il reprend sa forme verte. Erzo se transforme en Hyper Knuckles. La plateforme explose sous leurs pieds.
+
+Erzo saisit Tango par le blouson avant qu’il tombe dans le vide. Il plonge ensuite vers Luna.
+
+Erzo — LUNA !
+
+Elle récupère l’anneau et passe en Burning Blaze. Son immense colonne de flammes repousse Tango vers le haut et protège Erzo de la chute.
+
+Luna tend la paume à Ashura. Super Ashura effectue un Chaos Control pour ramener tout le groupe dans la cour.
+
+Ashura passe le dispositif à Ink. Super Ink immobilise tous les débris suspendus et les éloigne des membres.
+
+Ink le passe à Hanane. Super Hanane fonce vers le portail, détruit les dernières pièces de Metallix qui bloquaient le passage, puis rend le dispositif à Chann.
+
+Chann ferme sa main.
+
+Chann — C’est bon ! Je l’ai !
+
+Tout le monde reprend sa forme normale. Tango se rétablit au milieu de la cour. Il n’a plus l’anti-raid, mais il dispose toujours de la puissance qu’il a copiée sur Evan.
+
+Erzo le regarde.
+
+Erzo — Bon. Cette fois, t’as plus ton truc violet.
+
+
+SCÈNE 35   /   LE DERNIER ÉCHANGE
+EXT. FPE, COUR DE L’ÉCOLE · NUIT
+55:26 à 57:11
+
+Tango se relève difficilement. Il est furieux et blessé. Erzo s’approche, son bras droit tremble.
+
+Luna — Erzo, tu veux l’anneau ?
+Erzo — Dis à Chann de le garder pour protéger les autres. Si je me transforme, il va encore essayer de le récupérer.
+Ashura — On peut venir avec toi.
+Erzo — Vous m’avez déjà sauvé le cul. Restez derrière, je vais essayer de le finir.
+
+Ink se tient prêt à intervenir. Chann garde la main fermée.
+
+Tango essaie de provoquer Erzo en reprenant brièvement le visage d’Evan. Son déguisement abîmé se déforme et disparaît.
+
+Tango — Il est toujours pas là ?
+Erzo — Arrête un peu de chercher Evan. Là, c’est moi en face de toi.
+
+Tango fonce. Il feint le petit saut qu’Erzo reconnaissait depuis le début et change soudainement de côté.
+
+Erzo déclenche sa technique trop tôt. Tango lui assène un crochet violent.
+
+Erzo — AÏE !
+Tango — Tu croyais que j’allais refaire la même chose jusqu’à la fin ?
+
+Erzo essuie le sang à sa bouche.
+
+Erzo — Nan. Elle était bien, celle-là.
+
+Ils échangent plusieurs coups très rapprochés. Tango essaie de garder de la distance et d’accélérer, mais ses blessures ralentissent ses mouvements. Erzo s’accroche à sa veste et l’oblige à rester près de lui.
+
+Le véritable Evan se penche vers le Maître.
+
+Evan — Oh, le mouvement qu’il vient de faire... J’utilise même pas celui-là.
+Le Maître — Il commence à combattre avec ses propres techniques.
+
+Retour dans la cour. Tango envoie de nouveau son crochet. Erzo le bloque cette fois avec son coude. Il attend que Tango tente de terminer son enchaînement.
+
+Un direct part. Erzo le dévie, pivote sur sa jambe droite et renvoie l’impact dans le torse de Tango. Le hérisson perd sa garde.
+
+Erzo lance une dernière droite, extrêmement puissante. Impact frame. Tango est projeté contre le sol. Son aura disparaît.
+
+Erzo reste debout quelques secondes, puis tombe à genoux.
+
+Le communicateur grésille.
+
+Darky — ERZO ! ERZO ! ERZO !
+Sasaki — ON L’A EU !
+
+Luna et Ashura s’approchent rapidement. Ink immobilise les mains de Tango avec sa télékinésie pour empêcher une nouvelle attaque.
+
+Erzo — C’est bon... Il est KO ?
+
+Tango ouvre un œil.
+
+Tango — Va te faire foutre.
+
+Erzo lâche un rire épuisé.
+
+Erzo — Ouais, il est encore vivant.
+
+
+ACTE VI   /   APRÈS LE COMBAT
+
+SCÈNE 36   /   LE VRAI EVAN
+EXT. FPE, COUR DE L’ÉCOLE · QUELQUES MINUTES PLUS TARD
+57:11 à 58:41
+
+Luna annonce la victoire au poste de sécurité. Le Maître et Evan traversent enfin le portail.
+
+Evan arrive devant Erzo, qui est toujours assis au milieu de la cour.
+
+Evan — Bah alors, gros ?
+Erzo — Attends. T’es le vrai, toi ?
+
+Evan rit. Il s’apprête à lui tendre la main, puis voit la lourde plaque métallique qui bloque le pied d’Erzo.
+
+Evan — Bouge pas.
+
+Il soulève la plaque, la dépose plus loin et revient tendre sa main.
+
+Evan — T’inquiète, je suis là.
+
+Erzo le regarde quelques secondes avant de saisir sa main.
+
+Erzo — Ouais, là, c’est toi.
+
+Evan le relève.
+
+Evan — Putain, mais t’as appris à te battre comment, toi ?! T’as contré un mec qui avait mes pouvoirs !
+Erzo — T’entraîne pas trop, hein. J’ai pas envie de devoir recommencer.
+Evan — T’inquiète, j’ai la flemme.
+
+Luna arrive derrière eux.
+
+Luna — Vous pouvez arrêter deux secondes ? On a encore la moitié de l’école à reconstruire.
+Evan — Cette fois, c’est pas moi qui l’ai cassée.
+Ashura — Pour une fois.
+
+Le Maître rejoint Erzo.
+
+Le Maître — Tu as utilisé ta technique dans des conditions beaucoup plus difficiles que pendant l’entraînement. Tu as aussi sauvé ton adversaire lorsqu’il allait tomber.
+Erzo — Bah... Je voulais le battre. J’avais pas besoin de le supprimer.
+Le Maître — C’est précisément ce que j’espérais entendre.
+
+Erzo sourit et regarde ses amis.
+
+Erzo — Sans eux, j’étais mort dix fois, au moins.
+Le Maître — Et vous l’avez tous compris.
+
+Chann arrive, tenant toujours l’anti-raid.
+
+Chann — En attendant, on va refaire les réglages de ça. Parce que le coup du voleur de main, là, c’est plus possible.
+Hanane — POURQUOI VOUS ME REGARDEZ TOUS ?!
+
+
+SCÈNE 37   /   ON RÈGLE ÇA
+INT. FPE, INFIRMERIE · SOIR
+58:41 à 60:11
+
+Tango reprend connaissance. Chann a soigné ses blessures. Itsu et Ashura surveillent la sortie. Le Maître a fourni des bracelets de protection temporaires qui limitent ses accélérations.
+
+Evan et Erzo viennent lui parler.
+
+Tango — Bon. Vous allez encore faire une photo ?
+Evan — Non.
+Erzo — On a demandé à Sasaki d’arrêter de filmer.
+
+Evan s’assoit.
+
+Evan — Je vais faire une annonce pour demander que les gens arrêtent d’utiliser le sticker. Je vais aussi leur dire pourquoi. Après, je peux pas promettre que tous les autres serveurs vont le supprimer.
+
+Tango le regarde.
+
+Tango — Pourquoi tu fais ça maintenant ?
+Evan — Parce que j’aurais dû le faire depuis le début.
+
+Luna entre avec le Maître.
+
+Luna — Par contre, tu comprends bien qu’après ce que t’as fait, tu peux pas rester ici.
+Tango — Ouais. J’m’en doute.
+
+Luna active le bannissement. Le Maître le raccompagnera jusqu’à la sortie et vérifiera que la machine de Chronox est désactivée.
+
+Tango retire de son blouson une petite clé métallique et la tend à Itsu.
+
+Tango — Le laboratoire est sous les ruines de l’autre. Le moteur tourne encore. Si vous voulez éviter qu’un autre mec fasse la même chose que moi, allez le débrancher.
+Itsu — Compris.
+
+Tango regarde Erzo avant de partir.
+
+Tango — T’as vraiment appris à renvoyer les coups en six jours ?
+Erzo — Ouais. Avec beaucoup de coups dans la gueule.
+
+Tango laisse échapper un petit rire. Il suit le Maître hors du serveur.
+
+Evan et Erzo restent assis dans l’infirmerie.
+
+Erzo — Tu crois qu’il va revenir ?
+Evan — J’espère que non. Mais au moins, on saura quoi faire.
+Erzo — Ouais. La prochaine fois, c’est toi qui prends les coups.
+Evan — On verra.
+
+
+SCÈNE 38   /   LA VRAIE ÉQUIPE
+INT. FPE, SALLE DU STAFF · QUELQUES JOURS PLUS TARD
+60:11 à 61:47
+
+La salle du staff est remise en état. Une vidéo montre Itsu, Chann et Sasaki dans le laboratoire de Chronox. Ils éteignent les deux moteurs de la cabine de transfert. Itsu vérifie que le système de copie ne redémarre plus. Chann place la cabine hors service sous protection, avec ses archives.
+
+La liaison se coupe.
+
+Luna — Bon. Ça nous fait un problème de réglé.
+
+Ink affiche la vidéo complète du combat contre Chronox. Elle vient d’être publiée en même temps que celle du combat contre Tango.
+
+Sasaki entre dans la salle.
+
+Sasaki — EH ! Cette fois, on voit même MON CANON !
+Darky — Et ton coude !
+Sasaki — Ta gueule !
+
+Evan regarde les commentaires. Certains félicitent Erzo, d’autres soulignent le travail du staff entier. Un commentaire demande si Erzo est maintenant plus fort qu’Evan.
+
+Evan — Ah bah voilà, maintenant ils vont tous vouloir te combattre.
+Erzo — Mais NON ! Laissez-moi tranquille !
+Ashura — Tu vas devenir le nouveau personnage principal.
+Erzo — Va te faire foutre. Si un hacker vient me voir, je l’envoie chez Evan.
+
+Luna se tourne vers Erzo.
+
+Luna — En vrai, on voulait te proposer un truc. T’as bien aidé les membres ces dernières semaines. Est-ce que ça te dirait de reprendre certaines responsabilités, petit à petit ?
+Erzo — Vous voulez me remettre staff ?
+Ink — On peut commencer par te confier officiellement de l’accueil et des RP. Le reste, on en reparlera.
+
+Erzo réfléchit une seconde.
+
+Erzo — Ouais, pourquoi pas ? Mais je veux pas que vous me le donniez juste parce que j’ai gagné un combat.
+Evan — Ça tombe bien. On voulait t’en parler avant que tu tabasses Tango.
+Ashura — Même si t’as pas retenu la moitié des règles, apparemment.
+Erzo — MAIS JE LES CONNAIS !
+
+Luna dépose le règlement devant lui.
+
+Luna — Première question. C’est quoi la règle numéro sept ?
+
+Erzo regarde Evan. Evan regarde le plafond.
+
+Erzo — Attends, faut vraiment que je l’apprenne ?
+
+Tout le monde éclate de rire.
+
+
+SCÈNE 39   /   LE PARTENARIAT RÉUSSI
+INT. TERMINUS, WAGON DE FPE · SOIR
+61:47 à 63:25
+
+Une semaine après l’attaque de Tango, les organisateurs de Terminus relancent la soirée des partenaires. Le wagon de FPE est terminé. De nouveaux membres visitent l’école, découvrent les RP et discutent avec le staff.
+
+La nouvelle, derrière le guichet, accueille plusieurs invités sans aucune hésitation.
+
+Erzo — Alors, ça se passe bien ?
+La nouvelle — Ouais ! On a déjà vendu tous les billets de la première partie.
+Erzo — Ah bah, tu vois. Je t’avais dit que tu pouvais le faire.
+
+Evan, Luna, Ashura, Ink, Hanane, Chann, Itsu, Darky et Sasaki se rassemblent devant le wagon pour une photo.
+
+Un nouveau membre s’approche d’Evan.
+
+Membre — C’est toi qui as battu Chronox ?
+Evan — Ouais. Mais ils étaient tous avec moi.
+
+Le membre regarde le groupe.
+
+Membre — Et c’est qui qui a battu Tango ?
+
+Erzo lève la main en souriant.
+
+Erzo — C’est moi.
+
+Luna le regarde.
+
+Erzo — Mais eux aussi, ils étaient là. Sans eux, j’étais clairement dans la merde.
+Sasaki — ET CETTE FOIS, ON A FILMÉ TOUT LE COMBAT !
+Darky — C’est bon, frère. On a compris.
+
+Evan laisse Erzo se placer au milieu pour la photo. Erzo fait aussitôt signe à Sasaki de venir à côté de lui.
+
+Erzo — Allez, viens. On va pas recouper ton coude encore une fois.
+
+Tous les membres se réunissent dans le cadre. Le flash retentit. La photo montre tout le monde, sans recadrage.
+
+Transition vers le livre des deux premiers films. Une illustration du groupe apparaît sur une nouvelle page.
+
+Evan (narration) — Après Chronox, je pensais qu’il suffisait que je sois assez fort pour que le serveur soit en sécurité. J’avais un peu oublié que les autres aussi pouvaient devenir plus forts.
+
+Le livre montre les cinq au camp, puis le combat dans les airs.
+
+Evan (narration) — Et franchement, quand je vois ce qu’ils ont réussi à faire sans moi, je me dis que je peux peut-être partir une journée sans retrouver mon école en morceaux.
+
+Retour au groupe.
+
+Luna — EVAN ! T’as préparé la réunion de demain ?
+Evan — Ah.
+Luna — Comment ça, « ah » ?
+
+Evan se tourne vers Erzo.
+
+Evan — Au fait, t’es libre demain ?
+Erzo — MÊME PAS EN RÊVE !
+
+Écran noir. Rires.
+
+[ÉCRAN] FPE III · HORS CHAMP · FIN
+
+[SON] Générique sur la version instrumentale du thème d’Erzo.

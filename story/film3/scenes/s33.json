@@ -1,0 +1,202 @@
+{
+"n": 33,
+"titre": "LE PLAN DU STAFF",
+"acte": "ACTE V / ERZO CONTRE TANGO",
+"lieu": "EXT. FPE, COUR ET ESPACE AU-DESSUS DU SERVEUR · CONTINU",
+"minutage": "51:46 à 53:21",
+"b": [
+{
+"t": "dir",
+"x": "Super Tango frappe Erzo à plusieurs reprises au-dessus du serveur. L’échidné tente de planer, mais Tango le rattrape à chaque fois et l’empêche de regagner le sol.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Dans la cour, Luna aide Ashura à se relever. Hanane reprend lentement son souffle. Ink est encore capable d’utiliser sa télékinésie.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Chann surveille leur position sur l’écran.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Tant qu’il a la main fermée, on peut pas récupérer l’anti-raid.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Il faut qu’il l’ouvre. On peut pas lui tenir le bras ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Même si on le touche, il va nous arracher les mains.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Ashura regarde Erzo dans les airs.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Son bras. Si Erzo arrive à lui renvoyer la force d’un de ses coups...",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Il lui faudrait des appuis.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Sasaki, les plateformes qu’on a utilisées pour les travaux, il en reste ?",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "à distance",
+"x": "Oui ! Y en a deux derrière le gymnase.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Ink soulève une grande plaque d’acier restée au sol.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Je peux en tenir une. Mais s’il frappe dessus, j’aurai pas assez de puissance pour empêcher la plateforme de se retourner.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Y a un verrou sur ces plateformes. On s’en est servis pour les travaux. Je peux alimenter le système pour qu’il se bloque sur ses rails.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Ink réfléchit puis désigne deux rails métalliques solides sur le toit.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Ouais. Je maintiens les rails avec ma télékinésie. Une fois la plateforme dessus, bloque-la avec le verrou.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "OK. Tu me dis quand.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Je peux téléporter la plateforme sous Erzo. Mais il faut qu’on sache exactement où il va tomber.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Luna regarde la traînée violette laissée par Tango.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Je m’en occupe.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Chann rejoint le micro.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Erzo ! Tu nous entends ?",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Erzo parvient à plaquer sa main sur son oreillette.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "TRÈS MAL !",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "On va essayer de te ramener un sol. Quand tu touches la plateforme, tu renvoies son coup dans sa main droite. Il faut qu’il ouvre le poing.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "OK ! MAIS DÉPÊCHEZ-VOUS !",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Ashura tend la main vers Luna.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ça va ?",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Luna frappe deux fois sur son oreillette.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ça va aller. Allez, on a un frère à aider.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Ashura sourit et se met en position.",
+"i": 30
+}
+]
+}

@@ -1,0 +1,196 @@
+{
+"n": 21,
+"titre": "L’APPEL DE TANGO",
+"acte": "ACTE III / LE CAMP DES FONDATEURS",
+"lieu": "INT. FPE, LOCAL VIDÉO / INT. ANCIEN LABORATOIRE · NUIT",
+"minutage": "32:50 à 34:25",
+"b": [
+{
+"t": "dir",
+"x": "Evan regarde la dernière vidéo envoyée par Luna depuis le camp. Sasaki lui a trouvé l’enregistrement complet du combat contre Chronox pour le diffuser lors de l’événement.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Cette fois, personne va pouvoir dire que mon canon a servi à rien.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "T’as raison. On la mettra en entier sur l’écran de Terminus.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Une demande d’appel apparaît. Le nom de Tango est affiché.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah... Lui.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Il répond. Tango apparaît à l’écran sous son apparence verte.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Salut, champion.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Qu’est-ce que tu veux ?",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Je veux qu’on se batte. Toi et moi. Sans l’espèce de triche que t’avais dans ton gant.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mec, le dispositif, c’est nous qui l’avons créé. Et ta puissance, tu l’as littéralement volée.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Ça change rien. J’ai enfin les moyens de te battre.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Écoute. Pour la photo, j’ai été con. T’avais demandé que j’arrête et je t’ai pas écouté. Je suis désolé, vraiment. Mais arrête de venir frapper mes membres pour ça.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Tango se tait. Il avait visiblement préparé une autre réponse.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Désolé ? C’est tout ?",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah, tu veux que je fasse quoi de plus ?",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Demande pardon devant tous ceux qui rigolaient.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je peux le faire.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "À genoux. Comme moi.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Non. Là, tu cherches juste à te venger.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Alors à la prochaine.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Il coupe l’appel.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "On l’annonce au staff ?",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais, tout de suite.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Vue sur Tango, dans le laboratoire. Il ouvre la publicité de Terminus. La vidéo montre brièvement le transfert de l’anti-raid entre les mains de Luna et d’Hanane. Tango remet ce passage trois fois.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Donc maintenant, vous pouvez vous le passer.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "À côté de lui se trouve une tête de Metallix. Il lance un enregistrement du retour d’Evan face à Super Metallix. Grâce aux données de la machine, une lumière bleue se dessine autour de son corps et prend l’apparence exacte d’Evan.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "avec la voix d'Evan",
+"x": "T’inquiète. Je suis là.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Il redevient vert et sourit.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Oh... Ça, ça va être marrant.",
+"i": 28
+}
+]
+}

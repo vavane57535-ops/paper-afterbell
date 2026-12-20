@@ -1,0 +1,143 @@
+{
+"n": 28,
+"titre": "C’EST PAS LUI",
+"acte": "ACTE IV / LE RETOUR DE TANGO",
+"lieu": "EXT. FPE, RUINES DE L’ÉCOLE · CONTINU",
+"minutage": "43:03 à 44:18",
+"b": [
+{
+"t": "dir",
+"x": "Erzo pousse une cale sous la poutre d’un dernier coup de talon.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "INK ! ATTRAPE ÇA !",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Ink lève son bras par réflexe et immobilise la poutre. Erzo se libère, saisit Evan par le col et lui assène une énorme droite.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "ERZO, MAIS T’ES MALADE ?!",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Erzo le plaque au sol et commence à le frapper. Ashura tente de se relever pour les séparer.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "FRÈRE, ARRÊTE ! C’EST EVAN !",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "NON, C’EST PAS EVAN !",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Le troisième coup d’Erzo est arrêté par une main bleue.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Putain...",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Une fissure lumineuse traverse ses piquants. Pendant une seconde, son pelage devient vert. Puis le bleu revient.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "C’est Tango !",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Itsu arrache la tête de Metallix des décombres. L’image d’un Tango écrasé dans le bâtiment disparaît instantanément. Le robot ne diffusait qu’une fausse image. Le hérisson qui est devant Erzo est le véritable Tango déguisé.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "avec sa propre voix",
+"x": "T’aurais pu me donner l’anti-raid et on aurait évité tout ça.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Enlève sa gueule.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Tango se relève. Il fait disparaître son déguisement, puis regarde Erzo, énervé.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Je voulais voir sa tête quand vous lui auriez dit que vous m’aviez donné le dispositif. Fallait que tu fasses chier.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Frère, tu croyais vraiment qu’Evan allait me demander de le prendre par la main pendant que je me faisais écraser ?",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Tango ne répond pas. Il reprend volontairement l’apparence d’Evan. Cette fois, son sourire devient inquiétant et des distorsions rouges apparaissent autour de ses yeux.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "avec la voix d'Evan",
+"x": "Et si je te demandais gentiment ?",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Erzo serre les poings.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "J’T’AI DIT D’ENLEVER SA PUTAIN DE GUEULE !",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Tango le frappe. Erzo le bloque et le projette vers la cour. Il se lance à sa poursuite.",
+"i": 21
+}
+]
+}

@@ -1,0 +1,182 @@
+{
+"n": 11,
+"titre": "ON VA EN PARLER",
+"acte": "ACTE II / UN NOUVEL ADVERSAIRE",
+"lieu": "INT. FPE, INFIRMERIE · SOIR",
+"minutage": "16:23 à 18:01",
+"b": [
+{
+"t": "dir",
+"x": "Chann termine de soigner Hanane. Itsu repasse les images du combat sur un écran. Erzo observe le visage de Tango.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Attends. Mets pause.",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Itsu immobilise l’image.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Le blouson. C’est le même que le mec de la photo.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Ashura ouvre la conversation où l’autocollant circule. Il compare.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ah ouais. Tango, je crois.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Le gars qu’on avait pris en photo ?",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais. Apparemment il l’a vraiment mal pris.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Bah s’il vous avait dit d’arrêter, vous auriez dû arrêter.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Evan baisse la tête.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais. Là-dessus, j’ai rien à dire.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Ça répond pas à un truc. Pourquoi il avait tes pouvoirs ?",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Il a parlé de Chronox. Il a dû récupérer un truc de Metallix.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "On avait détruit le relais qui envoyait les robots. On n’a jamais vérifié si le laboratoire entier avait été détruit.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Et si la machine a enregistré Evan après son entraînement, Tango peut maintenant reproduire tout ce qu’il faisait.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Super. Donc quelqu’un peut copier le mec le plus fort du serveur et venir nous défoncer avec ses propres pouvoirs.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "En gros, ouais.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Et t’as encore utilisé l’anti-raid pour le faire partir.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah, vous étiez tous blessés. Je voulais pas continuer le combat pendant une heure.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Je comprends. Mais imagine qu’il revienne en pouvant se transformer lui aussi.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Evan ouvre l’interface de Tango. Il est déjà introuvable.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Il a vu le dispositif. Je pense qu’il va s’y intéresser.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Vue extérieure. Tango flotte loin de FPE. Ses vêtements sont déchirés, son corps est couvert de marques. Il se redresse avec difficulté.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Il regarde au ralenti le moment où l’anneau du gant d’Evan s’est illuminé.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Putain. Même en ayant sa vitesse, y avait encore ça.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Il fixe l’anneau doré sur l’image.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "D’accord. On va régler ce problème aussi.",
+"i": 26
+}
+]
+}

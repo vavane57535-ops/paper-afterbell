@@ -1,0 +1,197 @@
+{
+"n": 14,
+"titre": "PREMIÈRE ÉPREUVE",
+"acte": "ACTE III / LE CAMP DES FONDATEURS",
+"lieu": "EXT. CAMP, TERRAIN D’ENTRAÎNEMENT · JOUR 1",
+"minutage": "21:31 à 23:06",
+"b": [
+{
+"t": "dir",
+"x": "Le Maître se tient face aux cinq combattants. Derrière lui, une cloche pend au-dessus d’un poteau.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Vous devez faire sonner cette cloche. Je vous en empêcherai.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "On peut y aller tous ensemble ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Bien entendu.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Erzo craque ses poings.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "C’est vous qui l’avez demandé.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Erzo et Ashura foncent en premier. Hanane prend le Maître par le côté. Le Maître évite leurs attaques à la dernière seconde. Erzo frappe accidentellement le sol devant Ashura, qui trébuche.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "MAIS ERZO !",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "PUTAIN, MAIS BOUGE !",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Ink tente de récupérer directement la cloche avec sa télékinésie. Le Maître déplace le poteau et le place devant les flammes de Luna. Ink doit immédiatement lâcher sa prise pour protéger la cloche de la chaleur.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Le Maître repousse Hanane, esquive Ashura et fait tomber Erzo.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Recommencez.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Attendez. Si on fonce tous en même temps, on se gêne.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Bah comment tu veux qu’on fasse ?",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ashura, tu peux téléporter Ink derrière lui ?",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Oui, mais le Maître risque de me suivre.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Alors je vais rester à distance. Téléporte la cloche à côté de moi au moment où Luna nous couvre.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Et moi, je fais quoi ?",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Tu viens avec moi pour l’empêcher de les atteindre.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "OK.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Deuxième essai. Hanane lance une décharge électrique vers le sol. Le Maître bondit pour l’esquiver, Erzo le force à lever sa garde. Luna entoure la zone d’un mur de flammes. Ashura effectue son Chaos Control. La cloche apparaît dans la main d’Ink.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Ink la fait sonner.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "AH BAH VOILÀ !",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Tout le monde commence à célébrer.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Le Maître tourne la tête vers Hanane. Une petite flamme monte de sa manche.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "AÏE ! LUNA !",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Luna éteint immédiatement ses flammes.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Pardon !",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Le Maître sourit.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Vous en avez discuté pendant trente secondes. Vous avez réussi en cinq. Souvenez-vous-en.",
+"i": 29
+}
+]
+}

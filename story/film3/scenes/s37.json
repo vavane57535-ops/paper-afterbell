@@ -1,0 +1,171 @@
+{
+"n": 37,
+"titre": "ON RÈGLE ÇA",
+"acte": "ACTE VI / APRÈS LE COMBAT",
+"lieu": "INT. FPE, INFIRMERIE · SOIR",
+"minutage": "58:41 à 60:11",
+"b": [
+{
+"t": "dir",
+"x": "Tango reprend connaissance. Chann a soigné ses blessures. Itsu et Ashura surveillent la sortie. Le Maître a fourni des bracelets de protection temporaires qui limitent ses accélérations.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Evan et Erzo viennent lui parler.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Bon. Vous allez encore faire une photo ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Non.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "On a demandé à Sasaki d’arrêter de filmer.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Evan s’assoit.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je vais faire une annonce pour demander que les gens arrêtent d’utiliser le sticker. Je vais aussi leur dire pourquoi. Après, je peux pas promettre que tous les autres serveurs vont le supprimer.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Tango le regarde.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Pourquoi tu fais ça maintenant ?",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Parce que j’aurais dû le faire depuis le début.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Luna entre avec le Maître.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Par contre, tu comprends bien qu’après ce que t’as fait, tu peux pas rester ici.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Ouais. J’m’en doute.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Luna active le bannissement. Le Maître le raccompagnera jusqu’à la sortie et vérifiera que la machine de Chronox est désactivée.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Tango retire de son blouson une petite clé métallique et la tend à Itsu.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Le laboratoire est sous les ruines de l’autre. Le moteur tourne encore. Si vous voulez éviter qu’un autre mec fasse la même chose que moi, allez le débrancher.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Itsu",
+"mode": "",
+"x": "Compris.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Tango regarde Erzo avant de partir.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "T’as vraiment appris à renvoyer les coups en six jours ?",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais. Avec beaucoup de coups dans la gueule.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Tango laisse échapper un petit rire. Il suit le Maître hors du serveur.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Evan et Erzo restent assis dans l’infirmerie.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Tu crois qu’il va revenir ?",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "J’espère que non. Mais au moins, on saura quoi faire.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais. La prochaine fois, c’est toi qui prends les coups.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "On verra.",
+"i": 25
+}
+]
+}

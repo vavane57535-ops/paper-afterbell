@@ -1,0 +1,156 @@
+{
+"n": 30,
+"titre": "PENDANT CE TEMPS",
+"acte": "ACTE V / ERZO CONTRE TANGO",
+"lieu": "INT. TERMINUS, POSTE DE SÉCURITÉ · MÊME INSTANT",
+"minutage": "47:03 à 48:28",
+"b": [
+{
+"t": "dir",
+"x": "Le véritable Evan observe le combat aux côtés du Maître. Il a toujours la main posée sur le levier du portail.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Putain, il a vraiment renvoyé ses attaques.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Oui. Et il vient de trouver tout seul comment utiliser un mur comme point d’appui.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Vous lui avez appris ça en six jours ?",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Il savait déjà en faire une partie. Je lui ai montré comment la contrôler. Ashura l’a beaucoup aidé à s’entraîner.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Evan regarde Erzo se relever difficilement. Il voit Chann ramper jusqu’à lui.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bon, là, il faut que j’y aille.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "La dernière lumière du portail passe au vert. Itsu vient de rétablir la liaison côté FPE. Evan s’apprête à le traverser lorsqu’Erzo l’appelle grâce au communicateur.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "au micro",
+"x": "Evan ? T’es où, là ?",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "À Terminus. Je viens.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Attends. Chann m’a dit que t’étais prêt à nous sortir de là si on en avait besoin.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ouais.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Alors laisse-nous essayer encore un peu. On a réussi à le toucher. Les autres peuvent encore se battre.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Frère, t’as vu l’état dans lequel vous êtes ?",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Je sais. Si on est vraiment dans la merde, je t’appelle.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Luna s’approche d’Erzo et prend le communicateur.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "On est tous encore là. Garde le passage ouvert, Evan.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Evan se tourne vers le Maître.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Ils te demandent du temps. Écoute-les. Si la situation devient incontrôlable, nous les aiderons tous les deux.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Evan prend une inspiration.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "D’accord. Mais vous me dites si ça va pas.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Promis.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Evan garde le portail prêt. Le Maître reste à côté de lui. Les deux continuent à observer les défenseurs.",
+"i": 22
+}
+]
+}

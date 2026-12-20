@@ -1,0 +1,171 @@
+{
+"n": 20,
+"titre": "L’ANTI-RAID EN ÉQUIPE",
+"acte": "ACTE III / LE CAMP DES FONDATEURS",
+"lieu": "EXT. CAMP, COUR DU TEMPLE · JOUR 6",
+"minutage": "31:05 à 32:50",
+"b": [
+{
+"t": "dir",
+"x": "Chann arrive au camp avec Sasaki. Elle présente la version terminée du nouvel anti-raid.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Bon, j’ai terminé le système de transfert. On peut utiliser le dispositif sans Evan maintenant.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Enfin.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Chann place l’anneau dans son propre gant et tend la paume à Luna. Luna pose sa main contre celle de Chann. L’anneau change de propriétaire.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "TRANSFERT VALIDÉ · LUNA",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Luna active la transformation. Une aura de feu l’entoure, ses couleurs changent. Burning Luna s’élève au-dessus du terrain.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Oh, ça marche !",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Maintenant, passe-le à Ink. Paume contre paume. Tu vas perdre ta transformation dès qu’il récupère l’anneau.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Luna tend la main à Ink. Hanane glisse la sienne entre eux. La lumière passe dans son gant. Luna reprend instantanément sa forme normale.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "OH, PUTAIN !",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Super Hanane accélère et manque de foncer dans le temple. Ashura la rattrape par la taille avec un Chaos Control.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Doucement, débile !",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Pardon ! J’AVAIS OUBLIÉ LA VITESSE !",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Voilà. Vous venez de trouver le défaut. Tant que vous avez la main ouverte, quelqu’un d’autre peut récupérer le dispositif. Alors faites attention à qui vous le donnez.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Sasaki enregistre cette démonstration pour les archives du staff, puis filme un court passage des transformations pour la publicité de l’événement de Terminus.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Lorsque vient le tour d’Erzo, il se transforme en Hyper Knuckles. Il tente de répéter la technique du Maître. Il flotte légèrement au-dessus du sol.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ah. On a un souci.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Quoi ?",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "J’arrive plus à avoir de vrais appuis en Hyper.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Alors désactive temporairement la transformation. Garde l’anneau. Tu peux te battre sans l’utiliser et le réactiver quand tu en as besoin.",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Ink fait flotter une dalle sous Erzo.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Ou je peux essayer de te maintenir quelque chose sous les pieds.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Erzo se pose sur la dalle et renvoie un coup du Maître. La dalle se fend, mais le mouvement fonctionne.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ah ouais. Ça, c’est bien.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Vous commencez à comprendre. Ce sera utile si votre adversaire apprend lui aussi à utiliser ce dispositif.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Le groupe reprend l’exercice. Les cinq se transmettent l’anneau de plus en plus vite. Le Maître observe, satisfait.",
+"i": 25
+}
+]
+}

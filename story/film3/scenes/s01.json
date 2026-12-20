@@ -1,0 +1,293 @@
+{
+"n": 1,
+"titre": "LE HÉROS DE DISCORD",
+"acte": "ACTE I / LA POPULARITÉ DE FPE",
+"lieu": "INT. FPE, SALLE DU STAFF · MATIN",
+"minutage": "00:00 à 01:55",
+"b": [
+{
+"t": "dir",
+"x": "Écran noir. On entend la fin du combat contre Chronox. Le rayon d’Evan repousse celui de Chronox et une explosion illumine l’espace.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "L’image se réduit soudain à l’écran d’un téléphone. Il s’agit d’une vidéo publiée sur Discord.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "EVAN, LE FONDATEUR QUI A VAINCU CHRONOX !",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Le compteur de vues augmente rapidement. Evan est assis dans la salle du staff, son téléphone à la main. Il regarde la vidéo pour la troisième fois.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Putain, les gars, on est presque à 20 000 vues.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "On ?",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah ouais, pourquoi ?",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Regarde le titre.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Evan relit le titre.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Je savais pas que t’avais combattu tout seul.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Visiblement, on était en vacances.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Sasaki entre dans la salle avec Darky. Erzo lui montre la vidéo.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Eh, regarde. Apparemment, ton canon servait à rien.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Quoi ?",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Sasaki prend le téléphone. La vidéo a été recadrée de manière à ce qu’on ne voie plus le rayon de son canon.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Mais ils ont carrément coupé ma partie !",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Attends, attends. Mets pause.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Darky agrandit l’image. On voit une petite partie du bras de Sasaki sur le côté.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "T’es là, frère. Regarde.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "C’est mon coude, abruti !",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Evan éclate de rire.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Luna entre dans la salle, suivie de Hanane et d’Ashura.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Vous avez bientôt fini ? Ça fait dix minutes que je vous attends dans le vocal.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Attends deux secondes, princesse. Je suis célèbre.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Et tu vas surtout être célèbre pour être le premier fondateur banni de son propre serveur.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Evan range son téléphone.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bon, on commence la réunion ?",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Chann affiche les statistiques sur l’écran.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "3 MOIS APRÈS LA DÉFAITE DE CHRONOX · 417 MEMBRES",
+"i": 29
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "On a gagné plus de trois cents membres depuis le raid.",
+"i": 30
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ils viennent tous pour faire du RP ?",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Pas vraiment. La moitié des messages que je reçois, c’est pour savoir où est Evan.",
+"i": 32
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Bah super. J’ai créé un serveur FPE et maintenant c’est son fan-club.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Fallait pas me donner le serveur.",
+"i": 34
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Je peux encore te le reprendre, hein.",
+"i": 35
+},
+{
+"t": "dir",
+"x": "Evan se tourne vers Chann.",
+"i": 36
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Plus sérieusement, on leur explique qu’on était plusieurs pour Chronox ?",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Oui, ça serait sympa.",
+"i": 38
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Vas-y. Envoie la vidéo entière dans les annonces.",
+"i": 39
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Je le ferai après la réunion. Pour le moment, y a encore quelqu’un qui veut te combattre dans la cour.",
+"i": 40
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Encore ?!",
+"i": 41
+},
+{
+"t": "rep",
+"qui": "SON",
+"mode": "",
+"x": "Générique rock sur plusieurs scènes de la vie quotidienne du staff. Le titre apparaît au dernier plan.",
+"i": 42
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "FPE III · HORS CHAMP",
+"i": 43
+}
+]
+}

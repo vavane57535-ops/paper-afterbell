@@ -1,0 +1,158 @@
+{
+"n": 9,
+"titre": "IL REVIENT",
+"acte": "ACTE II / UN NOUVEL ADVERSAIRE",
+"lieu": "EXT. FPE, COUR DE L’ÉCOLE · UNE SEMAINE PLUS TARD",
+"minutage": "13:08 à 14:28",
+"b": [
+{
+"t": "dir",
+"x": "La cour a été réparée. Erzo installe un panier neuf pendant qu’Ashura et Ink jouent au Uno sur un banc.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Si tu me remets un +4, je te jure...",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Ink pose une carte.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "T’ES VRAIMENT UN BÂTARD.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Le ballon que Darky vient de lancer s’arrête en l’air. Un hérisson vert le récupère et le fait tourner sur un doigt.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Il est où, votre fondateur ?",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Luna regarde le nouveau venu.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Sérieusement ? Encore un ?",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Appelle-le.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Erzo descend de l’échelle.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Non. Tu vas attendre, frère. On vient de réparer la cour, fais pas le con.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Tango jette le ballon vers lui. Erzo le rattrape, mais l’impact le fait reculer de plusieurs mètres.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Hein ?!",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Tango fonce sur lui. Erzo bloque le premier coup. Le deuxième le frappe en plein ventre et le projette contre le mur.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "ERZO !",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Ashura lance plusieurs Chaos Spears. Tango les dévie presque toutes. Ink l’immobilise dans un champ télékinétique, mais Tango accélère brutalement et se libère avant qu’Ink puisse concentrer sa puissance.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Comment il a fait ça ?",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Hanane se place devant lui. Elle tente de le surprendre avec plusieurs attaques électriques, mais Tango esquive exactement comme Evan et la frappe sur le côté.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Luna et Ashura attaquent ensemble. Luna crée un cercle de flammes, Ashura tente de le téléporter au centre. Tango attrape Ashura durant son déplacement et le projette à travers les flammes.",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Sasaki tire avec son canon. Itsu se lance à pleine vitesse pour bloquer la trajectoire de Tango. Celui-ci passe entre les deux et les met à terre.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Evan ! Tu peux venir ?! On a un problème !",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Evan arrive à pleine vitesse. Tango abandonne immédiatement les autres et fonce sur lui. Les deux bloquent simultanément le coup de l’autre.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Une onde de choc traverse la cour.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Putain... C’est qui, lui ?",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "T’as déjà oublié ?",
+"i": 24
+}
+]
+}

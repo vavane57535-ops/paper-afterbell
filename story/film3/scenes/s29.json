@@ -1,0 +1,238 @@
+{
+"n": 29,
+"titre": "GO ERZO !",
+"acte": "ACTE V / ERZO CONTRE TANGO",
+"lieu": "EXT. FPE, COUR DE L’ÉCOLE · CONTINU",
+"minutage": "44:18 à 47:03",
+"b": [
+{
+"t": "dir",
+"x": "Au poste de sécurité de Terminus, Sasaki a réussi à rétablir les images. Il tourne le moniteur vers Darky. Erzo est face au faux Evan.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Oh, il va le défoncer.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Attends, c’est Tango, là ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Ouais ! Regarde ses yeux !",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Ils activent le micro relié à FPE.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "GO ERZO !",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "GO, GO !",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Plusieurs membres de Terminus se retournent vers l’écran. Ils commencent à reprendre le cri de Darky et Sasaki.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "SON",
+"mode": "",
+"x": "Début de THE REASON GODS CAN DIE. Introduction avec les chants « Go Erzo, go go ! ». Le morceau accompagne le duel sans dialogue durant les refrains.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Tango, toujours sous les traits d’Evan, fonce sur Erzo. Erzo évite le premier coup et redirige le deuxième dans le visage de son adversaire.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Tango recule. Il regarde son poing, comprend que le coup qu’il vient de recevoir était le sien.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Allez, viens !",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Tango multiplie les attaques. Les premières arrivent beaucoup trop vite pour Erzo, qui est projeté plusieurs mètres en arrière. À chaque fois, il se relève et ajuste sa garde.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Pendant le premier couplet, Tango tente le même enchaînement qu’Evan dans son précédent combat. Petit saut, accélération vers la gauche, direct au visage.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Erzo reconnaît le mouvement de son pied. Il se décale avant même que Tango ait démarré.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Tango arrive sur sa garde. Erzo absorbe une partie de l’impact, fait pivoter son épaule et lui renvoie son propre élan dans le ventre.",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Une image d’impact blanche montre la silhouette d’Erzo frappant le faux Evan. Tango traverse plusieurs bancs et termine contre le mur.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "SON",
+"mode": "",
+"x": "Pré-refrain. Tango revient dans la poussière. Erzo garde les deux pieds fermement au sol.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Le faux Evan envoie une rafale de coups, force Erzo à reculer et arme un coup de pied circulaire. Erzo bloque le coup avec son avant-bras. Il utilise sa force pour maintenir sa jambe, puis le tire à lui.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "SON",
+"mode": "",
+"x": "Premier refrain. « ALL THAT POWER, ALL THAT PRIDE! STILL A FUCKING COWARD INSIDE! »",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Erzo enchaîne un crochet au corps, un direct au visage, une feinte et un uppercut. Tango est projeté vers le ciel. Erzo bondit et le ramène violemment au sol.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "OH PUTAIN !",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Les spectateurs se lèvent. Ashura, qui regarde le combat depuis les débris, sourit pour la première fois depuis le début de l’attaque.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Il l’a fait.",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Le refrain se termine sur le visage de Tango. Le déguisement bleu se fissure et révèle son œil vert.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "SON",
+"mode": "",
+"x": "Transition et retour des chants. Tango se débarrasse complètement de sa fausse apparence.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "C’est bon, j’ai compris.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Il fonce vers Erzo. Cette fois, son premier coup vise ses jambes. Erzo perd l’équilibre. Tango le frappe en plein vol et le propulse contre le mur.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "T’as besoin d’avoir les pieds au sol, hein ?",
+"i": 28
+},
+{
+"t": "dir",
+"x": "Erzo tente de rediriger le nouveau coup, mais Tango l’envoie plus haut. L’échidné ne peut plus utiliser sa technique. Il subit plusieurs impacts successifs.",
+"i": 29
+},
+{
+"t": "dir",
+"x": "Pendant le deuxième couplet, Tango le poursuit dans les airs d’un bâtiment à l’autre. Erzo parvient à s’agripper au mur de l’école avec les pointes de ses gants. Il pose ses deux pieds à plat contre la façade.",
+"i": 30
+},
+{
+"t": "dir",
+"x": "Tango arrive pour le frapper. Erzo utilise le mur comme point d’appui, renvoie l’attaque et expédie Tango à travers l’horloge de l’école.",
+"i": 31
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "ÇA, ÇA MARCHE AUSSI !",
+"i": 32
+},
+{
+"t": "dir",
+"x": "Ils retombent ensemble dans la cour.",
+"i": 33
+},
+{
+"t": "rep",
+"qui": "SON",
+"mode": "",
+"x": "Deuxième refrain. Les deux combattants échangent une longue série de coups rapprochés. Erzo profite de sa force et de son endurance pour empêcher Tango de reprendre de la distance. Tango utilise sa vitesse pour attaquer par les côtés.",
+"i": 34
+},
+{
+"t": "dir",
+"x": "Erzo parvient à coincer Tango contre son épaule. Il le projette vers le sol et le suit pour préparer une dernière frappe.",
+"i": 35
+},
+{
+"t": "dir",
+"x": "Derrière Tango, plusieurs débris sont sur le point de tomber sur Chann. Erzo change la direction de son attaque et projette les débris loin d’elle.",
+"i": 36
+},
+{
+"t": "dir",
+"x": "Tango profite immédiatement de cette ouverture. Il attrape Erzo par le bras, le frappe au ventre et l’écrase contre le béton.",
+"i": 37
+},
+{
+"t": "rep",
+"qui": "SON",
+"mode": "",
+"x": "La musique s’arrête brutalement après le refrain final. On entend seulement la respiration d’Erzo.",
+"i": 38
+}
+]
+}

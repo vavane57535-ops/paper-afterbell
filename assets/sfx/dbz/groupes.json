@@ -1,0 +1,73 @@
+{
+ "coup2": [
+  "dbz/coups/coup_moyen_03",
+  "dbz/coups/coup_moyen_04",
+  "dbz/coups/coup_moyen_05",
+  "dbz/coups/coup_moyen_06",
+  "dbz/coups/coup_moyen_07",
+  "dbz/coups/coup_moyen_08",
+  "dbz/coups/coup_moyen_10"
+ ],
+ "coup3": [
+  "dbz/coups/coup_lourd_01",
+  "dbz/coups/coup_lourd_03",
+  "dbz/coups/coup_lourd_04",
+  "dbz/coups/coup_lourd_05",
+  "dbz/coups/coup_lourd_06"
+ ],
+ "coup4": [
+  "dbz/coups/coup_tres_lourd_02"
+ ],
+ "rafale": [
+  "dbz/rafale/rafale_coups_01",
+  "dbz/rafale/rafale_coups_02",
+  "dbz/rafale/rafale_coups_03",
+  "dbz/rafale/rafale_coups_04",
+  "dbz/rafale/rafale_coups_05"
+ ],
+ "dash": [
+  "dbz/whoosh/dash_02"
+ ],
+ "explosion1": [
+  "dbz/explosion/explosion_petite_01",
+  "dbz/explosion/explosion_petite_03",
+  "dbz/explosion/explosion_petite_04",
+  "dbz/explosion/explosion_petite_05"
+ ],
+ "explosion2": [
+  "dbz/explosion/explosion_moyenne_01",
+  "dbz/explosion/explosion_moyenne_02",
+  "dbz/explosion/explosion_moyenne_03",
+  "dbz/explosion/explosion_moyenne_04",
+  "dbz/explosion/explosion_moyenne_05",
+  "dbz/explosion/explosion_moyenne_06",
+  "dbz/explosion/explosion_moyenne_07",
+  "dbz/explosion/explosion_moyenne_08",
+  "dbz/explosion/explosion_moyenne_09",
+  "dbz/explosion/explosion_moyenne_10"
+ ],
+ "explosion3": [
+  "dbz/explosion/explosion_enorme_01"
+ ],
+ "charge": [
+  "dbz/charge/charge_montee_02",
+  "dbz/charge/charge_montee_03",
+  "dbz/charge/charge_longue_01",
+  "dbz/charge/charge_montee_04",
+  "dbz/charge/charge_montee_05"
+ ],
+ "grondement": [
+  "dbz/sol/grondement_01",
+  "dbz/sol/grondement_02",
+  "dbz/sol/grondement_03",
+  "dbz/sol/grondement_04",
+  "dbz/sol/grondement_06",
+  "dbz/sol/grondement_07"
+ ],
+ "aura": [
+  "dbz/aura/aura_pulsee_02"
+ ],
+ "tir": [
+  "dbz/tir/tir_boule_03"
+ ]
+}

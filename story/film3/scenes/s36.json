@@ -1,0 +1,185 @@
+{
+"n": 36,
+"titre": "LE VRAI EVAN",
+"acte": "ACTE VI / APRÈS LE COMBAT",
+"lieu": "EXT. FPE, COUR DE L’ÉCOLE · QUELQUES MINUTES PLUS TARD",
+"minutage": "57:11 à 58:41",
+"b": [
+{
+"t": "dir",
+"x": "Luna annonce la victoire au poste de sécurité. Le Maître et Evan traversent enfin le portail.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Evan arrive devant Erzo, qui est toujours assis au milieu de la cour.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bah alors, gros ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Attends. T’es le vrai, toi ?",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Evan rit. Il s’apprête à lui tendre la main, puis voit la lourde plaque métallique qui bloque le pied d’Erzo.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Bouge pas.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Il soulève la plaque, la dépose plus loin et revient tendre sa main.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "T’inquiète, je suis là.",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Erzo le regarde quelques secondes avant de saisir sa main.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais, là, c’est toi.",
+"i": 9
+},
+{
+"t": "dir",
+"x": "Evan le relève.",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Putain, mais t’as appris à te battre comment, toi ?! T’as contré un mec qui avait mes pouvoirs !",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "T’entraîne pas trop, hein. J’ai pas envie de devoir recommencer.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "T’inquiète, j’ai la flemme.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Luna arrive derrière eux.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Vous pouvez arrêter deux secondes ? On a encore la moitié de l’école à reconstruire.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Cette fois, c’est pas moi qui l’ai cassée.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Pour une fois.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Le Maître rejoint Erzo.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Tu as utilisé ta technique dans des conditions beaucoup plus difficiles que pendant l’entraînement. Tu as aussi sauvé ton adversaire lorsqu’il allait tomber.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Bah... Je voulais le battre. J’avais pas besoin de le supprimer.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "C’est précisément ce que j’espérais entendre.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Erzo sourit et regarde ses amis.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Sans eux, j’étais mort dix fois, au moins.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Et vous l’avez tous compris.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Chann arrive, tenant toujours l’anti-raid.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "En attendant, on va refaire les réglages de ça. Parce que le coup du voleur de main, là, c’est plus possible.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "POURQUOI VOUS ME REGARDEZ TOUS ?!",
+"i": 27
+}
+]
+}

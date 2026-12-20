@@ -1,0 +1,198 @@
+{
+"n": 22,
+"titre": "ON EST DE RETOUR",
+"acte": "ACTE IV / LE RETOUR DE TANGO",
+"lieu": "INT. FPE, SALLE DU STAFF · JEUDI SOIR",
+"minutage": "34:25 à 36:33",
+"b": [
+{
+"t": "dir",
+"x": "La porte de la salle de réunion s’ouvre. Ashura, Hanane, Ink, Luna et Erzo entrent. Evan se lève immédiatement.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "ENFIN ! Luna, je te jure, je veux plus jamais faire ton boulot.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ah, t’as tenu six jours quand même ?",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Je comprends pourquoi tu me menaces tout le temps.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ça t’empêchera d’arriver en retard ?",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Faut pas abuser non plus.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Erzo aperçoit une chaise supplémentaire. Son prénom est écrit sur le dossier.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "C’est quoi, ça ?",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Ta chaise. T’arrêteras de rester debout à chaque réunion.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "J’ai récupéré mon rôle ?",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Non. Mais on peut quand même te laisser t’asseoir, abruti.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Erzo tire la chaise vers lui.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Putain, merci pour ce cadeau incroyable.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Il s’assoit et sourit.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Evan lance l’enregistrement de son appel avec Tango.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Le souci, c’est qu’il veut clairement revenir. Et je pense qu’il a compris comment fonctionne l’anti-raid.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "On peut annuler la soirée de demain et garder la quarantaine active.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Je pense qu’il faut surtout arrêter de laisser entrer des inconnus ici. On transfère notre activité dans la grande gare de Terminus. On pourra envoyer les membres là-bas avant l’ouverture.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Et on reste à FPE pour garder l’entrée ?",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ouais. Si Tango tente de revenir, au moins la majorité des membres sera en sécurité.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Vous voulez que je reste avec vous ?",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "En vrai, on a passé six jours à s’entraîner pour ça. Laisse-nous essayer de gérer.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "S’il revient aussi fort que la dernière fois, on pourra au moins le contenir le temps d’appeler du renfort.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Evan hésite, puis regarde le Maître sur son téléphone.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Demain, le Maître m’a proposé de venir à Terminus avec lui. On doit discuter d’une protection commune avec les autres fondateurs. Je peux rester au poste de sécurité et surveiller FPE à distance.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Parfait. Tu gardes la sortie de notre serveur. Si ça part en couilles, tu pourras faire revenir les autres avec toi.",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Chann sort l’anneau doré et le passe à Erzo.",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Tu le gardes sur toi en forme normale. Si vous devez le transmettre, faites-le seulement quand vous êtes sûrs que Tango est loin.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Compris.",
+"i": 28
+}
+]
+}

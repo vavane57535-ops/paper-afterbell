@@ -1,0 +1,161 @@
+{
+"n": 15,
+"titre": "LE POTENTIEL D’ERZO",
+"acte": "ACTE III / LE CAMP DES FONDATEURS",
+"lieu": "INT. CAMP, DOJO · JOUR 2",
+"minutage": "23:06 à 24:51",
+"b": [
+{
+"t": "dir",
+"x": "Le Maître demande à Erzo de venir seul avant l’entraînement. Il lui montre un enregistrement du premier raid, précisément le moment où Erzo a retenu la façade de l’école.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Oh, c’est ça ? Je pensais que vous vouliez me parler de la cloche.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Regarde ton pied droit.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Il ralentit la vidéo. Au moment où la poutre s’enfonce contre son épaule, Erzo tourne légèrement le talon. Le sol derrière lui se fissure.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais. Je cherchais juste à tenir debout.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Pourtant, tu as arrêté une structure beaucoup plus lourde que ce que ta force te permet normalement de soulever.",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Erzo regarde de nouveau l’enregistrement.",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Comment ça ?",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Tu as transmis une partie de la force de la chute au sol. Je pense que tu l’as fait instinctivement.",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Il installe Erzo devant une rangée de tuiles. Il lui tend un petit bâton de bois.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Tiens-le dans ta main et reste bien sur tes appuis.",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Le Maître frappe doucement le bâton. Une tuile se fissure sous le pied d’Erzo.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ah merde, j’ai cassé le sol.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "C’est ce que je voulais.",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Le Maître récupère le bâton et lui fait répéter le mouvement. Erzo comprend progressivement comment diriger la force d’un impact dans sa jambe, puis dans le sol. Au bout de quelques essais, les tuiles situées derrière lui se brisent sans qu’il perde l’équilibre.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Donc, en gros, je peux prendre un gros coup et le faire passer ailleurs ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Une partie du coup, oui. Et si tu apprends à rediriger cette force vers ton adversaire, tu pourras retourner ses attaques contre lui.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Même celles d’Evan ?",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Le Maître réfléchit.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "À une condition. Il faudra réussir à toucher son bras exactement au moment de l’impact. Et maintenir tes appuis. Si tu es en l’air ou trop en retard, tu prendras le coup.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Bon. On commence quand ?",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Le Maître lui balaie les jambes, puis le pousse. Erzo tombe par terre.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Le Maître",
+"mode": "",
+"x": "Maintenant.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ah, vous êtes comme ça, vous.",
+"i": 23
+}
+]
+}

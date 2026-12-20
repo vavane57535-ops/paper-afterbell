@@ -1,0 +1,178 @@
+{
+"n": 38,
+"titre": "LA VRAIE ÉQUIPE",
+"acte": "ACTE VI / APRÈS LE COMBAT",
+"lieu": "INT. FPE, SALLE DU STAFF · QUELQUES JOURS PLUS TARD",
+"minutage": "60:11 à 61:47",
+"b": [
+{
+"t": "dir",
+"x": "La salle du staff est remise en état. Une vidéo montre Itsu, Chann et Sasaki dans le laboratoire de Chronox. Ils éteignent les deux moteurs de la cabine de transfert. Itsu vérifie que le système de copie ne redémarre plus. Chann place la cabine hors service sous protection, avec ses archives.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "La liaison se coupe.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Bon. Ça nous fait un problème de réglé.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Ink affiche la vidéo complète du combat contre Chronox. Elle vient d’être publiée en même temps que celle du combat contre Tango.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Sasaki entre dans la salle.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "EH ! Cette fois, on voit même MON CANON !",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Darky",
+"mode": "",
+"x": "Et ton coude !",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Sasaki",
+"mode": "",
+"x": "Ta gueule !",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Evan regarde les commentaires. Certains félicitent Erzo, d’autres soulignent le travail du staff entier. Un commentaire demande si Erzo est maintenant plus fort qu’Evan.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ah bah voilà, maintenant ils vont tous vouloir te combattre.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Mais NON ! Laissez-moi tranquille !",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Tu vas devenir le nouveau personnage principal.",
+"i": 11
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Va te faire foutre. Si un hacker vient me voir, je l’envoie chez Evan.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Luna se tourne vers Erzo.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "En vrai, on voulait te proposer un truc. T’as bien aidé les membres ces dernières semaines. Est-ce que ça te dirait de reprendre certaines responsabilités, petit à petit ?",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Vous voulez me remettre staff ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "On peut commencer par te confier officiellement de l’accueil et des RP. Le reste, on en reparlera.",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Erzo réfléchit une seconde.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Ouais, pourquoi pas ? Mais je veux pas que vous me le donniez juste parce que j’ai gagné un combat.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ça tombe bien. On voulait t’en parler avant que tu tabasses Tango.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Même si t’as pas retenu la moitié des règles, apparemment.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "MAIS JE LES CONNAIS !",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Luna dépose le règlement devant lui.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Première question. C’est quoi la règle numéro sept ?",
+"i": 23
+},
+{
+"t": "dir",
+"x": "Erzo regarde Evan. Evan regarde le plafond.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Attends, faut vraiment que je l’apprenne ?",
+"i": 25
+},
+{
+"t": "dir",
+"x": "Tout le monde éclate de rire.",
+"i": 26
+}
+]
+}

@@ -1,0 +1,177 @@
+{
+"n": 24,
+"titre": "LA DEUXIÈME INTRUSION",
+"acte": "ACTE IV / LE RETOUR DE TANGO",
+"lieu": "EXT. FPE, COUR DE L’ÉCOLE · SOIR",
+"minutage": "37:37 à 39:09",
+"b": [
+{
+"t": "dir",
+"x": "Tout le groupe est assis près de l’école. Erzo commence une partie de Uno avec Ashura, sous le regard d’Ink.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Une explosion détruit la barrière extérieure. Itsu détecte une présence.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "INTRUSION · FPE",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Ashura pose immédiatement ses cartes.",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Putain. Ça fait même pas dix minutes.",
+"i": 4
+},
+{
+"t": "dir",
+"x": "Tango apparaît dans la poussière. Un sac contenant plusieurs anciennes pièces de Metallix est accroché à sa ceinture.",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Bon. Il est où ?",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Erzo se lève.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "On t’a déjà demandé de partir.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Je suis pas venu pour toi.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Et lui, il est pas ici. Donc si tu pouvais arrêter de nous casser les couilles...",
+"i": 10
+},
+{
+"t": "dir",
+"x": "Tango fonce sur Luna. Ink dévie légèrement son mouvement avec sa télékinésie. Hanane surgit de l’autre côté et l’envoie contre le sol.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Tango se relève, surpris.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Quoi ? On a plus le droit de s’entraîner ?",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Il lance une attaque vers Hanane. Ashura téléporte sa cible hors de portée. Luna fait apparaître un mur de flammes derrière lui. Tango saute, mais Erzo l’attend au-dessus.",
+"i": 14
+},
+{
+"t": "dir",
+"x": "Erzo le frappe violemment au visage. Tango retombe dans la cour.",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Attends...",
+"i": 16
+},
+{
+"t": "dir",
+"x": "Il observe les cinq. Ils ont changé leur manière de se battre. Ils se déplacent plus rapidement, recouvrent leurs angles morts et s’indiquent leurs intentions.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Ashura, à gauche !",
+"i": 18
+},
+{
+"t": "dir",
+"x": "Ashura le téléporte dans le dos de Tango. Ink le retient brièvement. Luna et Hanane combinent leurs attaques. Tango est traversé par la déflagration.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Vous l’avez touché !",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "OH, ON AVANCE !",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Tango repousse les flammes d’une explosion. Plusieurs blessures sont visibles sur son corps.",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Bon... Vous vous êtes améliorés.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Merci, on a payé le trajet pour ça.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Tango hausse les épaules.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Et vous l’avez, votre petit truc jaune ?",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Erzo referme immédiatement sa main droite.",
+"i": 27
+}
+]
+}

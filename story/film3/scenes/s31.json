@@ -1,0 +1,187 @@
+{
+"n": 31,
+"titre": "SUPER TANGO",
+"acte": "ACTE V / ERZO CONTRE TANGO",
+"lieu": "EXT. FPE, COUR DE L’ÉCOLE · CONTINU",
+"minutage": "48:28 à 50:08",
+"b": [
+{
+"t": "dir",
+"x": "Tango s’avance vers Erzo qui tente de se relever. Hanane surgit de derrière un mur et lui envoie une décharge électrique. Tango est repoussé.",
+"i": 0
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Erzo ! Passe-moi le truc !",
+"i": 1
+},
+{
+"t": "dir",
+"x": "Erzo lui tend la main. Hanane récupère l’anneau et se transforme en Super Surge. Elle accélère immédiatement vers Tango.",
+"i": 2
+},
+{
+"t": "dir",
+"x": "Grâce à la transformation, sa vitesse dépasse celle de Tango. Elle le frappe au visage, lui assène un coup de pied et termine avec un rayon électrique.",
+"i": 3
+},
+{
+"t": "dir",
+"x": "Ink s’est relevé près d’un bâtiment endommagé. Il retient les derniers débris pour empêcher le plafond de s’effondrer sur Luna.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Ink ! Je te le passe ! Tu vas pouvoir tout soulever !",
+"i": 5
+},
+{
+"t": "dir",
+"x": "Ink tend sa main. Hanane accélère vers lui. Tango, qui a remarqué l’échange, utilise les débris comme couverture.",
+"i": 6
+},
+{
+"t": "dir",
+"x": "Au dernier moment, il glisse sa paume entre celles de Hanane et d’Ink.",
+"i": 7
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "TRANSFERT VALIDÉ · TANGO",
+"i": 8
+},
+{
+"t": "dir",
+"x": "Hanane perd instantanément sa transformation. Elle tombe lourdement au sol.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "MERDE !",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "OH NON !",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Tango regarde sa paume. L’anneau s’y est dessiné.",
+"i": 12
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "TANGO A L’ANTI-RAID !",
+"i": 13
+},
+{
+"t": "dir",
+"x": "Le hacker se met à rire. Une immense quantité d’énergie se concentre autour de lui. Ses piquants verts deviennent violets, ses yeux brillent et une aura démesurée jaillit.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "ÉCRAN",
+"mode": "",
+"x": "SUPER TANGO",
+"i": 15
+},
+{
+"t": "dir",
+"x": "Le sol se fissure autour du hacker. Il regarde Erzo.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Tango",
+"mode": "",
+"x": "Merci.",
+"i": 17
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Hanane, pourquoi tu lui as donné ?!",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "MAIS JE VOULAIS LE DONNER À INK !",
+"i": 19
+},
+{
+"t": "dir",
+"x": "Tango disparaît. Il réapparaît derrière Erzo et lui assène un coup. Erzo traverse la cour entière. Ashura utilise un Chaos Control pour l’empêcher de percuter le bâtiment.",
+"i": 20
+},
+{
+"t": "dir",
+"x": "Luna lance une attaque de feu. Tango la traverse et frappe les deux combattants d’un seul mouvement.",
+"i": 21
+},
+{
+"t": "dir",
+"x": "Ink tente de l’immobiliser. Son champ télékinétique se brise presque instantanément.",
+"i": 22
+},
+{
+"t": "dir",
+"x": "Au poste de sécurité, Evan se lève.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Ça, c’était pas prévu.",
+"i": 24
+},
+{
+"t": "dir",
+"x": "Chann appelle Evan.",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "J’arrive pas à couper l’anti-raid à distance. Et si je détruis le dispositif, je risque de déclencher une explosion dans le serveur !",
+"i": 26
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Putain. Alors vous faites quoi ?",
+"i": 27
+},
+{
+"t": "dir",
+"x": "Erzo regarde les doigts fermés de Tango.",
+"i": 28
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "On le récupère.",
+"i": 29
+}
+]
+}

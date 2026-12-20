@@ -1,0 +1,198 @@
+{
+"n": 4,
+"titre": "LE PLUS GROS PARTENARIAT",
+"acte": "ACTE I / LA POPULARITÉ DE FPE",
+"lieu": "INT. FPE, SALLE DU STAFF · JOUR",
+"minutage": "04:33 à 06:43",
+"b": [
+{
+"t": "dir",
+"x": "Chann démontre le nouvel anti-raid devant Evan et Erzo. L’ancien dispositif avait été entièrement détruit pendant le combat contre Chronox. Tous les trois ont passé les derniers mois à en reconstruire un.",
+"i": 0
+},
+{
+"t": "dir",
+"x": "Le nouvel appareil est beaucoup plus petit. Chann place un anneau lumineux dans le gant droit d’Evan.",
+"i": 1
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Cette fois, vous avez interdiction de le faire exploser.",
+"i": 2
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Mais j’avais pas le choix, la dernière fois !",
+"i": 3
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "T’es le seul mec que je connais qui peut prendre un objet et le rendre en poussière.",
+"i": 4
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Et grâce à qui on a encore un serveur, je te rappelle ?",
+"i": 5
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Grâce à l’objet que t’as détruit !",
+"i": 6
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "BON. Vous pouvez me laisser finir ?",
+"i": 7
+},
+{
+"t": "dir",
+"x": "Les deux se taisent immédiatement.",
+"i": 8
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Pour l’instant, le dispositif permet de transformer une seule personne à la fois. Je l’ai réglé sur toi, Evan. On pourra le transmettre aux autres quand j’aurai terminé les essais. Et contrairement à l’ancien, on ne peut pas récupérer l’énergie de tous les membres à volonté.",
+"i": 9
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "Donc, si on se refait attaquer par un Chronox, on pourra pas refaire exactement la même chose ?",
+"i": 10
+},
+{
+"t": "rep",
+"qui": "Chann",
+"mode": "",
+"x": "Non. C’était justement beaucoup trop dangereux. Cette version est plus stable.",
+"i": 11
+},
+{
+"t": "dir",
+"x": "Evan referme son gant. L’anneau disparaît.",
+"i": 12
+},
+{
+"t": "dir",
+"x": "Luna arrive avec Ink. Elle pose un dossier sur la table.",
+"i": 13
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "J’ai une bonne nouvelle. Terminus a accepté notre demande de partenariat.",
+"i": 14
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Terminus ? Le gros serveur avec tous les univers de RP ?",
+"i": 15
+},
+{
+"t": "rep",
+"qui": "Ink",
+"mode": "",
+"x": "Ouais. Quarante mille membres.",
+"i": 16
+},
+{
+"t": "rep",
+"qui": "Erzo",
+"mode": "",
+"x": "AH OUAIS.",
+"i": 17
+},
+{
+"t": "dir",
+"x": "Luna affiche le serveur sur une carte de Discord. Terminus relie plusieurs communautés grâce à une grande gare où les membres peuvent visiter les différents univers.",
+"i": 18
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Ils organisent une grosse soirée avec douze serveurs partenaires la semaine prochaine. Si ça se passe bien, FPE fera partie du réseau.",
+"i": 19
+},
+{
+"t": "rep",
+"qui": "Hanane",
+"mode": "",
+"x": "Ça pourrait nous ramener des vrais membres, cette fois. Des gens qui viennent pour le RP.",
+"i": 20
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Exactement. Mais demain, ils veulent rencontrer tous les propriétaires. Evan, faut absolument que tu y ailles.",
+"i": 21
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Tu veux pas venir avec moi ?",
+"i": 22
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "J’ai déjà discuté avec les organisateurs. C’est la validation de ton côté qu’ils attendent.",
+"i": 23
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Essaie de pas te faire virer en cinq minutes.",
+"i": 24
+},
+{
+"t": "rep",
+"qui": "Evan",
+"mode": "",
+"x": "Pourquoi tu dis ça ?",
+"i": 25
+},
+{
+"t": "rep",
+"qui": "Ashura",
+"mode": "",
+"x": "Je préfère prévenir.",
+"i": 26
+},
+{
+"t": "dir",
+"x": "Evan prend l’invitation et commence à la lire dans le mauvais sens. Luna la retourne.",
+"i": 27
+},
+{
+"t": "rep",
+"qui": "Luna",
+"mode": "",
+"x": "Déjà, commence par ça.",
+"i": 28
+}
+]
+}
