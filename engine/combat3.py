@@ -7,7 +7,8 @@ volante. Ici :
   * RÉAL (caméra) : des VALEURS DE PLAN (PE … TGP), des COUPES franches dans le mouvement, un suivi au ressort, la hauteur de
     caméra (plongée / contre-plongée), le cadre penché, et un découpage AUTOMATIQUE (armé, impact, retour) qui varie tout seul.
   * 2,5D : les persos se déplacent aussi en PROFONDEUR (a.d) ; la caméra cadre un sujet au loin comme un sujet proche.
-  * PANTINS (engine/pantin.py) : les coups inventés sont des animations « p_… » du catalogue : C.frappe(A, V, 'p_crochet').
+  * COUPS DE PLANCHE (COUPS3) : les coups inventés sont des images ENTIÈRES de la planche remontées (plus de pantins :
+    « les membres découpés, ça t'enlève »), avec un léger ÉTIREMENT du sprite à la frappe et le SUIVI DU POING.
   * IMAGE D'IMPACT : fond blanc, silhouettes noires, 2 images.
   * SONS : groupes remplacés par les bruitages DBZ de l'utilisateur ; les longs souffles (« aspirateur ») sont retirés.
 """
@@ -22,6 +23,7 @@ from .combat2 import _clamp, _ressort, _decor, FORCE, COUL
 from .moves import sgn
 
 DCAM = 300.0                                    # distance de la caméra (même valeur que le rendu / decor2)
+C_SOL_AIR = 10.0                                # au-dessus de cette hauteur le suivi du poing cadre aussi en hauteur
 # valeur de plan -> zoom (un perso de 33 px occupe : PE 11 % de la hauteur, PL 17 %, PD 24 %, PM 35 %, PR 49 %, PP 70 % (en pied),
 # GP = tête et épaules, TGP = le visage)
 VAL = dict(PE=3.6, PL=5.5, PD=8.0, PM=11.5, PR=16.0, PP=23.0, GP=36.0, TGP=54.0)
@@ -68,6 +70,30 @@ SONS3 = {
 }
 
 
+# COUPS DE PLANCHE du film 3 : des images ENTIÈRES de la planche (jamais de membres découpés), remontées en coups.
+# images = ids de boxes.json ; contact = index de l'image qui touche ; copie = reprend les images d'une animation du catalogue ;
+# retourne=True : le perso tourne le dos à sa cible (ruade : il frappe derrière lui sans se retourner).
+COUPS3 = {
+    'tango': dict(
+        t_direct=dict(images=['r10_8', 'r10_8', 'r13_2', 'r13_2', 'r13_1', 'r1_0'], contact=2, fps=16),   # poing armé -> direct
+        t_paume=dict(images=['r6_7', 'r6_7', 'r6_8', 'r6_8', 'r6_7'], contact=2, fps=16),          # paume ouverte, fente
+        t_revers=dict(images=['r6_2', 'r6_2', 'r6_3', 'r6_4', 'r6_4', 'r6_2'], contact=2, fps=16), # revers du bras (traînée blanche)
+        t_pointe=dict(images=['r1_5', 'r1_6', 'r1_8', 'r1_8', 'r1_6'], contact=2, fps=18),         # pichenette, bras vers le bas
+        t_pied=dict(images=['r7_0', 'r7_0', 'r7_1', 'r7_1', 'r7_0'], contact=2, fps=16),           # coup de pied bas, de face
+        t_glissade=dict(images=['r10_2', 'r10_3', 'r10_4', 'r10_4', 'r10_2'], contact=2, fps=18),  # glissade jambe tendue
+        t_charge=dict(images=['r10_2', 'r10_2', 'r10_5', 'r10_5', 'r10_2'], contact=2, fps=16),    # fente basse, épaule en avant
+        t_marteau=dict(images=['r5_5', 'r5_5', 'r10_1', 'r10_2', 'r10_2'], contact=2, fps=16),     # deux mains levées -> abattues
+        t_vol=dict(images=['r13_2']), t_dash=dict(images=['r10_5']), t_chute=dict(images=['r5_9']),
+        t_saisit=dict(images=['r13_1']), t_leve=dict(images=['r5_5']), t_nargue=dict(images=['r13_0']),
+    ),
+    'erzo': dict(
+        ruade=dict(copie='ruade_arriere', retourne=True, contact=2, fps=14),
+        e_pique=dict(images=['r6_15', 'r6_16', 'r6_17'], contact=1, fps=14, ancre='centre'),       # poing vers le bas, en chute
+        e_saisit=dict(images=['r14_4', 'r14_5']),
+    ),
+}
+
+
 # ================================================================================================= caméra : le RÉAL
 class Real(combat2.Rig):
     """Réalisateur. Sans plan imposé : plan à deux serré qui suit (zmin..zmax), dont l'angle change à chaque retour.
@@ -82,6 +108,8 @@ class Real(combat2.Rig):
         self.hc0 = (cam.hc_base, cam.auto_hc); self.hc = cam.hc_base; self.vhc = 0.0
         self.decoupe = True              # découpage automatique (armé / impact) quand aucun plan n'est imposé
         self.k_imp = 0; self.foc = 0.0
+        self.fist = None; self.kf = 0.0; self.pw_f = 2   # SUIVI DU POING (voir poing())
+        self.suivi_poing = True; self.z_poing = 17.5     # zoom du plan serré sur le coup (+ 1,2 par niveau de puissance)
         super().__init__(C, zmin, zmax, coupe)
         self.padx, self.pady = 22.0, 20.0                # marges du plan à deux : serré
 
@@ -121,6 +149,26 @@ class Real(combat2.Rig):
     def coup(self, dx, dy=0.0, force=0.5):
         z = math.exp(self.lz)
         super().coup(dx, dy, force * min(1.0, 7.0 / z) ** 0.5)
+
+    # ---- suivi du poing
+    def poing(self, A, pre, pw=2, tenue=5):
+        """SUIVI DU POING (« ça doit suivre les poings ») : du départ du coup à `tenue` images après le contact, le cadre
+        automatique se RESSERRE sur le poing (ou le pied) de A et le SUIT ; entre deux coups rapprochés il reste serré
+        (pas de pompage du zoom), puis il se relâche tout seul."""
+        if not (self.suivi_poing and self.actif): return
+        self.fist = dict(a=A, t1=self.t + int(pre) + int(tenue)); self.pw_f = int(pw)
+
+    def lache(self, k=0.35):
+        """relâche le plan serré (gros coup : on veut voir l'autre partir)"""
+        self.kf *= k
+
+    @staticmethod
+    def _pt_poing(a):
+        try:
+            lr, lh = a.sh.lead_point(a.gk, a.faces, a.air)
+        except Exception:
+            lr, lh = a.sh.hw, a.mid
+        return a.x + a.face * lr * a.sx, a.y + lh * a.sy
 
     # ---- cible d'un plan imposé
     def _cible_plan(self, p, t):
@@ -163,10 +211,25 @@ class Real(combat2.Rig):
                     fx_, fy_, zt, base, loin, men = self._cible()
                     v = self.VAR[self.var % len(self.VAR)]
                     zt = _clamp(zt * v['k'], self.zmin * 0.9, self.zmax * 1.3)
-                    cy_t = cam.cyg(zt) + max(0.0, fy_ - base) * 0.92
-                    hc_t, roll_p = v['hc'], v['roll']
                     wp = self.w_pos * (0.55 if self.calme else 1.0) * (1.5 if loin else 1.0)
                     wz = self.w_z * (0.6 if self.calme else 1.0)
+                    # suivi du poing : plan serré sur le coup, qui suit le poing ; reste serré entre deux coups rapprochés
+                    fs = self.fist
+                    if fs is not None and t > fs['t1']: self.fist = fs = None
+                    self.kf += ((1.0 if fs is not None else 0.0) - self.kf) * (0.5 if fs is not None else 0.085)
+                    haut_f = 0.0
+                    if self.kf > 0.02:
+                        zf = min(23.5, self.z_poing + 1.2 * self.pw_f)
+                        zt += (max(zt, zf) - zt) * self.kf
+                        wz += (13.0 - wz) * self.kf
+                    if fs is not None:
+                        px, py = self._pt_poing(fs['a'])
+                        fx_ += (px - fx_) * 0.6
+                        wp *= 1.7
+                        if fs['a'].y > C_SOL_AIR: haut_f = py
+                    cy_t = cam.cyg(zt) + max(0.0, fy_ - base) * 0.92
+                    if haut_f: cy_t += (haut_f - cy_t) * 0.55
+                    hc_t, roll_p = v['hc'], v['roll']
                     keep = [men] if (loin and men is not None) else [a for a in self.suj if a is not men] + [a for a in self.suj if a is men]
                     vert = True
                     dm = sum(a.d for a in keep) / len(keep) if keep else 0.0
@@ -277,7 +340,18 @@ class Combat3(combat2.Combat):
         self.rig.sujets(*combattants)
         self.ralenti_ecart = 600                         # ralentis encore plus rares (20 s)
         self.prof = 0.0                                  # profondeur du plan où l'on se bat (effets posés là par défaut)
+        self.etire = 1.0                                 # dosage de l'étirement des sprites à la frappe (0 = aucun)
         for a in combattants: self.pantin(a)
+
+    def inscrit(self, a, **regles):
+        """comme combat2, après avoir ajouté au catalogue du perso ses COUPS DE PLANCHE (COUPS3)"""
+        for nom, c in COUPS3.get(a.char, {}).items():
+            if nom in a.sh.anims: continue
+            imgs = c.get('images') or list(a.sh.anims[c['copie']]['frames'])
+            faces = a.sh.faces
+            if c.get('retourne'): faces = 'R' if faces == 'L' else 'L'
+            a.sh.add_anim(nom, imgs, fps=c.get('fps', 12), contact=c.get('contact'), faces=faces, ancre=c.get('ancre', 'pieds'))
+        return super().inscrit(a, **regles)
 
     def pantin(self, a):
         """charge le pantin de la planche du perso s'il existe (ses animations « p_… » deviennent des coups du catalogue)"""
@@ -335,25 +409,125 @@ class Combat3(combat2.Combat):
                 yield inverse
         return D.go(g(), 'real')
 
-    # ---- frappe : découpage automatique autour du coup
-    def frappe(self, A, V, coup=None, pw=2, res='hit', plan='auto', **kw):
-        if plan == 'auto' and res != 'whiff':
-            try:
-                mv = coup or None
-                if mv is not None:
-                    m = self.S.move_def(A, mv)
-                    self.real.arme(A, V, pw, int(round(m['contact'] * FPS / (m['fps'] * kw.get('vite', 1.0)))))
-            except KeyError:
-                pass
+    # ---- frappe (cœur) : comme combat2, plus le SUIVI DU POING, l'ÉTIREMENT et le coup dans le vide qui vise où l'autre ÉTAIT
+    def ralenti(self, force='moyen', at=0.0):
+        if not force: return False
+        return super().ralenti(force, at=at)
+
+    def _etire(self, A, pre, pw, k):
+        """« étirer un peu les sprites juste avant qu'il frappe » : l'attaquant se tasse pendant l'élan (3 images) puis
+        s'étire vers l'avant à l'image de contact, et reprend sa forme en 2 images. k = dosage (0 = rien)."""
+        if not k: return
+        k = float(k) * (0.55 + 0.13 * pw)
+        tok = A._et = object()
+
+        def g():
+            n0 = min(3, pre - 1)
+            w = pre - n0 - 1
+            if w > 0: yield w
+            for i in range(n0):
+                if A._et is not tok: return
+                u = (i + 1) / n0
+                A.sx = 1.0 - 0.10 * k * u; A.sy = 1.0 + 0.07 * k * u
+                yield 1
+            for (ex, ey) in ((0.24, -0.10), (0.15, -0.06), (0.05, -0.02)):
+                if A._et is not tok: return
+                A.sx = 1.0 + ex * k; A.sy = 1.0 + ey * k
+                yield 1
+            if A._et is tok: A.sx = A.sy = 1.0
+        self.D.go(g(), 'fx')
+
+    def frappe(self, A, V, coup=None, pw=2, res='hit', ralenti=None, reaction=None, vite=1.0, recup=None, glisse=85.0, pousse=None,
+               scheme=None, plan='auto', etire=None, suivi=True, garde_v=None):
+        """UN coup de A sur V (voir combat2.Combat.frappe). En plus : plan='auto' (découpage automatique) ; etire = dosage de
+        l'étirement (None = C.etire) ; suivi = la caméra suit le poing ; garde_v = pose de V s'il pare (res='block') : nom ou
+        (nom, index). Un coup dans le vide (res='whiff') vise l'endroit où V se trouvait au départ du coup."""
+        D, S = self.D, self.S
+        mv = coup or self._choix(A, V, pw)
+        m = S.move_def(A, mv)
+        self._libere(A)
+        A.look(V); A.rot = 0.0; A.sx = A.sy = 1.0
+        an = A.sh.anim(m['anim'])
+        fps = m['fps'] * vite
+        pre = max(1, int(round(m['contact'] * FPS / fps)))
+        self.rig.meneur = A
         self._plan_coup = plan
         if V is not None:
             self.prof = V.d; self._aligne(A, V)
-        yield from super().frappe(A, V, coup, pw=pw, res=res, **kw)
+        tx, ty = self._contact(A, V, m)[:2]
+        if abs(tx - A.x) > glisse or abs(ty - A.y) > glisse:
+            yield from self._fonce(A, V, m, marge=glisse * 0.55)
+            A.look(V)
+        if plan == 'auto' and res != 'whiff': self.real.arme(A, V, pw, pre)
+        A.play(m['anim'], fps=fps, loop='once')
+        if suivi: self.real.poing(A, pre, pw)
+        self._etire(A, pre, pw, self.etire if etire is None else etire)
+        self.son('whoosh1' if pw <= 1 else ('whoosh2' if pw <= 3 else 'whoosh3'), 0.5, at=A)
+        ralenti = bool(ralenti and res != 'whiff' and self.ralenti(ralenti, at=pre))
+        x0, y0 = A.x, A.y
+        fixe = self._contact(A, V, m)[:2] if res == 'whiff' else None
+        for i in range(1, pre + 1):
+            tx, ty = fixe or self._contact(A, V, m)[:2]
+            u = ease(i / pre, 'in')
+            A.x = x0 + (tx - x0) * u; A.y = y0 + (ty - y0) * u
+            yield 1
+        # ---- image de contact
+        A.t = float(m['contact']); A._set()
+        d = A.face
+        if res in ('hit', 'block') and V is not None:
+            self._libere(V)
+            if res == 'hit': self._pose_touche(V, A)
+            else:
+                V.look(A)
+                if garde_v is None: self._pose(V, 'guard')
+                else:
+                    V.rot = 0.0; V.sx = V.sy = 1.0
+                    V.pose(*garde_v) if isinstance(garde_v, tuple) else V.pose(garde_v)
+            tx, ty, hx, hy, reach = self._contact(A, V, m)
+            A.x, A.y = tx, ty
+            hx = A.x + d * (reach - m.get('overlap', 2.0) / 2); hy = A.y + (hy - ty)
+            n = S.contact_px(A, an['frames'][m['contact']], an['faces'], A.air, V)
+            if n == 0:                                           # portée mesurée trop courte pour CETTE pose de V : A avance
+                for k in range(1, 19):                           # pixel par pixel jusqu'à toucher vraiment
+                    A.x = tx + d * k
+                    n = S.contact_px(A, an['frames'][m['contact']], an['faces'], A.air, V)
+                    if n: break
+                if n: hx += A.x - tx
+                else: A.x = tx
+            if n == 0: combat2._avertir(f'image {D.f} : {A.char}.{mv} ne touche pas {V.char} (0 px en commun)')
+            D.mark(f'contact_{A.char}_{mv}_{D.f}')
+            if res == 'hit':
+                self._impact(A, V, hx, hy, pw, scheme or m.get('scheme'), d, lent=bool(ralenti))
+                self._reagit(V, d, pw, reaction if pousse is None else dict(kind='recul', dist=pousse, dur=5))
+            else:
+                self.effet('etincelles', hx, hy, 0.25 + 0.15 * pw, 'white', 0.0 if d > 0 else 180.0)
+                self.son('garde' if pw < 4 else 'garde_l', 0.85, at=hx)
+                V.jit = 0.6 + 0.3 * pw
+                self.rig.coup(d, 0.0, 0.18 * pw)
+                if pw >= 3: _decor(D, 'choc', hx, hy, 0.3)
+                if garde_v is None or pousse:
+                    S.act(V, self._r_recul(V, d, (4 + 5 * pw) if pousse is None else pousse, 6, poussiere=pw >= 3))
+        post = int(round((A.nframes() - 1 - m['contact']) * FPS / fps))
+        if m.get('end') is not None: post = int(round((m['end'] - m['contact']) * FPS / fps))
+        if recup is not None: post = min(post, int(recup))
+        yield max(1, post)
 
     def _impact(self, A, V, hx, hy, pw, scheme, d, lent=False):
-        super()._impact(A, V, hx, hy, pw, scheme, d, lent=lent)
+        combat2.Combat._impact(self, A, V, hx, hy, pw, scheme, d, lent=lent)
         D = self.D
         plan = getattr(self, '_plan_coup', 'auto')
+        if self.etire and pw >= 2:                               # celui qui encaisse s'écrase un peu sous le coup (2 images)
+            tok = V._et = object()
+
+            def sq():
+                for (ex, ey) in ((-0.10, 0.07), (-0.05, 0.03)):
+                    if V._et is not tok: return
+                    V.sx = 1.0 + ex * self.etire; V.sy = 1.0 + ey * self.etire
+                    yield 1
+                if V._et is tok: V.sx = V.sy = 1.0
+            D.go(sq(), 'fx')
+        if pw >= 4:
+            D.zoomblur(hx, hy, 0.05 + 0.02 * (pw - 4), 4); self.real.lache(0.3)
         if pw >= 5:
             A.white = V.white = 0.0
             self.image_impact(hx, hy, getattr(V, 'd', 0.0), dur=2)
@@ -438,18 +612,17 @@ class Combat3(combat2.Combat):
         yield int(attente)
         yield from self.glisse(A, dd=-dd, dur=retour, courbe='io')
 
-    def tient(self, A, V, point='main_av', dur=10, off=(0.0, 0.0), tremble=0.6):
-        """V reste accroché à la main de A (saisie) pendant dur images : sa position suit le point du pantin de A"""
-        R = getattr(A, 'rigp', None)
-        x0, y0 = V.x - A.x, V.y - A.y
+    def tient(self, A, V, dur=10, ecart=None, haut=0.0, tremble=0.5, pose=True):
+        """V reste TENU au bout des bras de A pendant dur images (il suit le point le plus avancé de l'image de A)"""
+        self._libere(V)
+        if pose: self._pose_touche(V, A)
+        V.d = A.d
         for i in range(int(dur)):
-            if R is not None and A.gk in R.points:
-                px, py = R.points[A.gk].get(point, (0.0, 0.0))
-                V.x = A.x + A.face * (px + off[0]); V.y = max(self.sol, A.y + py + off[1])
-            else:
-                V.x, V.y = A.x + x0, A.y + y0
+            lr, lh = A.sh.lead_point(A.gk, A.faces, A.air)
+            V.x = A.x + A.face * (lr + (V.sh.hw * 0.5 if ecart is None else ecart)); V.y = max(self.sol, A.y + haut)
             V.jit = tremble
             yield 1
+        V.jit = 0.0
 
     def vol(self, V, x, y=None, d=None, dur=14, arc=0.0, pose='air', rot=0.0, trainee=True, courbe='lin'):
         """V vole jusqu'à (x, y, d) en dur images (trajectoire imposée : projection chorégraphiée, y compris en profondeur)"""
@@ -466,37 +639,240 @@ class Combat3(combat2.Combat):
             yield 1
         V.trail_n = 0; V.rot = 0.0; V.noblur = nb0
 
-    # ------------------------------------------------------------------------------------ le coup DÉVIÉ et RENVOYÉ (Erzo)
-    def redirige(self, V, A, coup=None, pw=3, geste='p_devie', reaction=None, vite=1.0, plan='auto'):
-        """A frappe ; V DÉVIE le coup au dernier moment (geste de parade joué une fois) et c'est A qui encaisse son propre élan
-        (impact sur A, réaction de A). Le contact du geste de V tombe sur l'image de contact du coup de A."""
+    # ------------------------------------------------------------------------------------ briques rapides (film 3, v3)
+    def renvoi(self, V, A, coup, riposte, pw=3, reaction=None, vite=1.0, pw_coup=2, garde_v=None, vite_r=1.3, **kw):
+        """A frappe ; V ENCAISSE sur sa garde sans reculer (A reste figé, bras tendu) et RIPOSTE dans la même foulée"""
+        yield from self.frappe(A, V, coup, pw=pw_coup, res='block', pousse=0.0, recup=0, vite=vite, garde_v=garde_v)
+        m = self.S.move_def(A, coup)
+        A.pose(m['anim'], m['contact'])
+        yield 2
+        yield from self.frappe(V, A, riposte, pw=pw, reaction=reaction, vite=vite_r, glisse=9999.0, **kw)
+
+    def retablit(self, V, A=None, dist=30.0, dur=8, garde=True):
+        """V (projeté, encore en l'air ou qui glisse) SE RÉTABLIT : il retombe sur ses pieds en dérapant, face à A, prêt à
+        repartir tout de suite (pas de chute au sol, pas de relevé)"""
+        self._libere(V)
+        d = (sgn(V.x - A.x) or 1) if A is not None else -V.face
+        x0, y0 = V.x, V.y
+        V.rot = 0.0; V.sx = V.sy = 1.0; V.jit = 0.0
+        if A is not None: V.look(A)
+        haut = y0 > self.sol + 3
+        n = int(dur) + (int(min(8, (y0 - self.sol) / 14.0)) if haut else 0)
+        if haut: self._joue(V, 'fall', fps=12, air=True)
+        else: self._pose(V, 'skid', air=False)
+        pose = not haut
+        for i in range(1, n + 1):
+            u = i / n
+            V.x = self._borne(x0 + d * dist * ease(u, 'out3'))
+            V.y = self.sol + (y0 - self.sol) * (1.0 - ease(min(1.0, u * 1.6), 'in'))
+            if not pose and V.y <= self.sol + 1.0:
+                pose = True; V.y = self.sol; V.air = False; self._pose(V, 'skid', air=False)
+                self.effet('poussiere', V.x, self.sol, 0.5, sens=-d); self.son('atterrit', 0.5, at=V)
+            if pose and i % 2 == 0: self.effet('poussiere', V.x, self.sol, 0.3, sens=-d)
+            yield 1
+        V.y = self.sol; V.air = False
+        if A is not None: V.look(A)
+        if garde: self._pose(V, 'guard', air=False)
+
+    def evite(self, V, A, coup=None, facon='arriere', dist=40.0, vite=1.0, pose=None, recup=1, tenue=5):
+        """A frappe, V ÉVITE (jamais deux fois pareil) : facon = 'arriere' (bond en arrière) | 'dos' (passe dans son dos) |
+        'cote' (s'efface en PROFONDEUR : la frappe suivante le remet sur la ligne) | 'baisse' (se baisse sous le coup :
+        pose = nom ou (nom, index) de l'image accroupie) | 'saut' (saute par-dessus et retombe derrière lui)"""
         D, S = self.D, self.S
         mv = coup or self._choix(A, V, 2)
         m = S.move_def(A, mv)
         pre = max(1, int(round(m['contact'] * FPS / (m['fps'] * vite))))
-        ag = V.sh.anim(geste)
-        fg = ag.get('fps') or 30.0
-        pg = int(round((ag.get('contact') or 0) * FPS / fg))
 
-        def pare():
-            yield max(0, pre - pg)
-            self._libere(V); V.look(A); V.rot = 0.0
-            V.play(geste, fps=fg, loop='once')
-        t = D.go(pare())
-        self._plan_coup = None
-        self.prof = V.d; self._aligne(A, V)
-        yield from combat2.Combat.frappe(self, A, V, mv, pw=1, res='whiff', vite=vite, recup=0, glisse=70.0)
-        d = -A.face
-        hx = A.x + A.face * A.sh.stand_w * 0.25; hy = A.y + A.sh.stand_h * 0.72
-        cx = (A.x + V.x) / 2; cy = V.y + V.sh.stand_h * 0.62
-        self.effet('etincelles', cx, cy, 0.7, 'white', 90.0)
-        self.son('garde', 0.8, at=cx)
-        self._libere(A); self._pose_touche(A, V)
-        self._plan_coup = plan
-        self._impact(V, A, hx, hy, pw, None, d)
-        self._reagit(A, d, pw, reaction)
+        def fuit():
+            yield max(0, pre - 2)
+            self._libere(V)
+            d = sgn(V.x - A.x) or 1
+            self.son('whoosh1', 0.55, at=V)
+            x0, y0, d0 = V.x, V.y, V.d
+            V.rot = 0.0; V.sx = V.sy = 1.0
+            if facon == 'baisse':
+                V.pose(*pose) if isinstance(pose, tuple) else V.pose(pose)
+                yield int(tenue)
+            elif facon == 'cote':
+                V.trail_n = 4; V.trail_alpha = 0.5; V.trail_step = 1
+                for i in range(1, 5):
+                    V.d = d0 + dist * 0.6 * ease(i / 4, 'out3'); yield 1
+                yield 3
+                for i in range(1, 5):                                    # … et revient sur la ligne
+                    V.d = d0 + dist * 0.6 * (1.0 - ease(i / 4, 'io')); yield 1
+                V.d = d0
+            elif facon == 'saut':
+                V.trail_n = 3; V.trail_alpha = 0.4; V.trail_step = 1
+                self._joue(V, 'jump', fps=16, loop='once', air=True)
+                x1 = A.x - d * (A.sh.hw + V.sh.hw + 12)
+                n = 10
+                for i in range(1, n + 1):
+                    u = i / n
+                    V.x = self._borne(x0 + (x1 - x0) * u); V.y = y0 + 4 * 34.0 * u * (1 - u)
+                    yield 1
+                V.y = self.sol; V.air = False
+                self.effet('poussiere', V.x, self.sol, 0.3, sens=0)
+            else:
+                V.trail_n = 5; V.trail_alpha = 0.55; V.trail_step = 1
+                x1 = (A.x - d * dist * 0.6) if facon == 'dos' else (V.x + d * dist)
+                self._pose(V, 'skid')
+                for i in range(1, 6):
+                    V.x = self._borne(x0 + (x1 - x0) * ease(i / 5, 'out3')); yield 1
+            V.look(A); V.trail_n = 0
+            self._pose(V, 'guard')
+        if abs(V.x - A.x) > 80.0 or abs(V.y - A.y) > 40.0:               # de loin : il fonce d'abord
+            self._libere(A); A.look(V)
+            yield from self._fonce(A, V, m, marge=40.0)
+        t = D.go(fuit())
+        yield from self.frappe(A, V, mv, pw=2, res='whiff', vite=vite, recup=recup, glisse=9999.0)
         yield from D.join(t)
-        yield 3
+
+    def traverse(self, A, V, anim, pw=3, reaction=None, vitesse=20.0, depasse=70.0, fps=24, res='hit', air=None, scheme=None,
+                 loop='loop', garde_v=None):
+        """A TRAVERSE V à toute vitesse (boule, charge, course…) : le coup porte au passage, A finit de l'autre côté.
+        anim = rôle ('ball', 'run'…) ou nom d'animation ; res = 'hit' | 'block' | 'whiff'."""
+        D = self.D
+        self._libere(A); A.look(V); s = A.face
+        A.rot = 0.0; A.sx = A.sy = 1.0
+        if anim in combat2.VOCAB2 or anim in combat2.ROLE_FR.values(): self._joue(A, anim, fps=fps, loop=loop, air=air)
+        else: A.play(anim, fps=fps, loop=loop, air=air)
+        self.prof = V.d; self._aligne(A, V)
+        self.son('dash', 0.6, at=A)
+        A.trail_n = 5; A.trail_alpha = 0.45; A.trail_step = 1
+        self.rig.meneur = A
+        touche = False; x_fin = None; k = 0
+        while k < 90:
+            A.x = self._borne(A.x + s * vitesse)
+            if not touche and (A.x - V.x) * s >= -(A.sh.hw + V.sh.hw) * 0.5:
+                touche = True; x_fin = self._borne(V.x + s * depasse)
+                hx, hy = V.x - s * V.sh.hw * 0.4, max(V.y, A.y) + V.mid * 0.9
+                if res == 'hit':
+                    self._libere(V); self._pose_touche(V, A)
+                    self._plan_coup = 'auto'
+                    self._impact(A, V, hx, hy, pw, scheme, s)
+                    self._reagit(V, s, pw, reaction)
+                elif res == 'block':
+                    self._libere(V); V.look(A)
+                    if garde_v is None: self._pose(V, 'guard')
+                    else: V.pose(*garde_v) if isinstance(garde_v, tuple) else V.pose(garde_v)
+                    self.effet('etincelles', hx, hy, 0.3 + 0.15 * pw, 'white', 0.0 if s > 0 else 180.0)
+                    self.son('garde', 0.85, at=hx); V.jit = 0.6 + 0.3 * pw; self.rig.coup(s, 0.0, 0.18 * pw)
+            if touche and ((A.x - x_fin) * s >= 0 or abs(A.x - x_fin) < 1.0): break
+            if k % 2 == 0 and A.y <= self.sol + 2: self.effet('poussiere', A.x - s * 6, self.sol, 0.3, sens=-s)
+            k += 1
+            yield 1
+        A.trail_n = 0
+
+    def croise(self, A, B, coupA, coupB, gagne=None, pw=2, reaction=None, vitesse=None, depasse=46.0):
+        """les deux FONCENT l'un sur l'autre, se CROISENT en frappant et finissent de l'autre côté (dos à dos, puis ils se
+        retournent). gagne = None (les coups se neutralisent : étincelles) | A | B (son coup porte au passage)."""
+        D, S = self.D, self.S
+        self._libere(A); self._libere(B)
+        mA, mB = S.move_def(A, coupA), S.move_def(B, coupB)
+        A.look(B); B.look(A)
+        self._aligne(A, B)
+        rA = self._portee(A, mA)[0]; rB = self._portee(B, mB)[0]
+        preA = max(1, int(round(mA['contact'] * FPS / mA['fps']))); preB = max(1, int(round(mB['contact'] * FPS / mB['fps'])))
+        pre = max(preA, preB)
+        va = vitesse or A.c2['vitesse']; vb = vitesse or B.c2['vitesse']
+        self.rig.meneur = None
+        seuil = (rA + rB) * 0.5 + (va + vb) * pre
+        if abs(B.x - A.x) > seuil:
+            for a in (A, B):
+                a.y = self.sol; self._joue(a, 'run', fps=26, loop='loop', air=False)
+                a.trail_n = 4; a.trail_alpha = 0.4; a.trail_step = 1
+                self.effet('poussiere', a.x, self.sol, 0.5, sens=-a.face)
+            self.son('dash', 0.6, at=A)
+            k = 0
+            while abs(B.x - A.x) > seuil and k < 120:
+                A.x += A.face * va; B.x += B.face * vb
+                if k % 3 == 1:
+                    for a in (A, B): self.effet('poussiere', a.x - a.face * 6, self.sol, 0.25, sens=-a.face)
+                k += 1
+                yield 1
+        sa, sb = A.face, B.face
+        d0 = A.d
+        self.real.poing(A if gagne is not B else B, pre, pw)
+        self.son('whoosh2', 0.6, at=A)
+        for i in range(1, pre + 1):
+            if i == pre - preA + 1: A.play(mA['anim'], fps=mA['fps'], loop='once'); self._etire(A, preA, pw, self.etire)
+            if i == pre - preB + 1: B.play(mB['anim'], fps=mB['fps'], loop='once'); self._etire(B, preB, pw, self.etire)
+            A.x += sa * va * 0.8; B.x += sb * vb * 0.8
+            A.d = d0 - 5.0 * i / pre; B.d = d0 + 5.0 * i / pre          # ils se croisent sur deux plans voisins
+            yield 1
+        xm = (A.x + B.x) / 2; hy = self.sol + A.mid
+        if gagne is None:
+            self.effet('etincelles', xm, hy, 0.6, A.c2['scheme'], 180.0); self.effet('etincelles', xm, hy, 0.6, B.c2['scheme'], 0.0)
+            self.effet('choc', xm, hy, 0.6, 'white', 0.0)
+            self.son('garde', 0.9, at=xm); self.son('coup2', 0.6, at=xm, coup=2)
+            self.rig.coup(0.0, 0.3, 0.4)
+        else:
+            G, P = (A, B) if gagne is A else (B, A)
+            self._libere(P); self._pose_touche(P, G)
+            self._plan_coup = 'auto'
+            self._impact(G, P, xm, hy, pw, None, G.face)
+            self._reagit(P, G.face, pw, reaction)
+        for i in range(1, 7):                                           # ceux qui tiennent debout finissent leur course
+            u = 1.0 - i / 7.0
+            if gagne is None or gagne is A: A.x = self._borne(A.x + sa * (depasse / 3.5) * u)
+            if gagne is None or gagne is B: B.x = self._borne(B.x + sb * (depasse / 3.5) * u)
+            yield 1
+        for a in (A, B): a.trail_n = 0
+        A.d = B.d = d0
+        if gagne is None:
+            A.look(B); B.look(A); self._pose(A, 'guard'); self._pose(B, 'guard')
+        else:
+            G = A if gagne is A else B
+            G.look(B if G is A else A); self._pose(G, 'guard')
+
+    def balance(self, A, V, tours=1.5, dur=22, rayon=24.0, lache=None, pose_profil=None, pose_face=None, haut=10.0):
+        """A tient V et le fait TOURNER autour de lui (2,5D : V passe derrière lui, puis devant), de plus en plus vite, puis
+        le LÂCHE (envol). pose_profil / pose_face = images de A (bras tendus de profil ; de face quand V passe devant/derrière)."""
+        D, S = self.D, self.S
+        self._libere(A); self._libere(V)
+        s0 = sgn(V.x - A.x) or 1
+        d0 = A.d
+        V.rot = 0.0; V.sx = V.sy = 1.0
+        self._pose(V, 'air' if self.a_role(V, 'air') else 'hurt', air=True)
+        V.trail_n = 3; V.trail_alpha = 0.35; V.trail_step = 1
+        self.rig.meneur = A
+        n = int(dur); tot = 2 * math.pi * tours
+        for i in range(1, n + 1):
+            th = tot * ease(i / n, 'in')
+            c, sn = math.cos(th), math.sin(th)
+            V.x = self._borne(A.x + s0 * rayon * c); V.d = d0 + rayon * 0.55 * sn; V.y = A.y + haut + 3.0 * abs(sn)
+            A.face = s0 if c >= 0 else -s0
+            V.face = -A.face
+            if pose_face and abs(c) < 0.35: A.pose(*pose_face) if isinstance(pose_face, tuple) else A.pose(pose_face)
+            elif pose_profil: A.pose(*pose_profil) if isinstance(pose_profil, tuple) else A.pose(pose_profil)
+            if i % 6 == 1: self.son('whoosh2', 0.5, at=A)
+            if i % 3 == 0: self.effet('poussiere', A.x, self.sol, 0.25, sens=0)
+            yield 1
+        V.d = d0; V.trail_n = 0
+        d = sgn(V.x - A.x) or s0
+        self.son('whoosh3', 0.7, at=A); self.rig.coup(d, 0.2, 0.4)
+        self.rig.meneur = V
+        return_r = dict(vx=22.0, vy=5.5) if lache is None else lache
+        S.act(V, self._r_envol(V, d, **return_r))
+
+    def pousse_loin(self, A, V, dist=160.0, vitesse=9.0, anim='pousse', fps=22, tremble=0.4):
+        """A, les mains sur V, le POUSSE devant lui en courant sur `dist` (V dérape en arrière, poussière)"""
+        self._libere(A); self._libere(V)
+        s = sgn(V.x - A.x) or 1
+        A.face = s; A.rot = 0.0; A.sx = A.sy = 1.0
+        A.play(anim, fps=fps, loop='loop')
+        V.face = -s; self._pose(V, 'skid', air=False)
+        self.rig.meneur = A
+        self.son('dash', 0.5, at=A)
+        n = max(1, int(dist / vitesse))
+        for i in range(n):
+            A.x = self._borne(A.x + s * vitesse)
+            lr = A.sh.lead_point(A.gk, A.faces, A.air)[0]
+            V.x = self._borne(A.x + s * (lr + V.sh.hw * 0.45)); V.y = self.sol; V.d = A.d
+            V.jit = tremble
+            if i % 2 == 0: self.effet('poussiere', V.x + s * 4, self.sol, 0.4, sens=s)
+            yield 1
+        V.jit = 0.0
 
     def choc_decor(self, x, y, d=0.0, force=0.8, mur=False, debris='beton', son='mur'):
         """V percute le décor en (x, y, d) : poussière, débris, bruit, secousse ; mur=True : trou dans le mur"""
