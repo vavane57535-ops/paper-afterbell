@@ -1,5 +1,44 @@
 # COMBAT3 — les combats du film 3 (`engine/combat3.py`)
 
+> **À LIRE D'ABORD — système actuel : `Combat4` (caméra LARGE).** L'utilisateur a rejeté la caméra rapprochée de `Combat3`
+> (« On comprend rien… Recule la caméra… Le deuxième film était meilleur… Tu prends même pas les bons sprites pour faire
+> des combos »). Les combats du film 3 se font donc avec `Combat4` ; la suite de ce fichier décrit les briques, qui
+> restent valables, mais PAS la caméra serrée ni les faux coups de Tango.
+
+## Combat4 : ce qui a changé (scène de référence : `scenes3/s29_go_erzo.py`)
+
+```python
+C = combat3.Combat4(D, S, A, B, bornes=(-540, 540), zmin=2.8)     # zmin 2.8 : les deux restent à l'image jusqu'à ~400 d'écart
+```
+- **Caméra `Large`** : le plan à deux large et continu du film 2 (zoom 2,8 à 6,4 ; un perso fait 9 à 20 % de la hauteur).
+  Pas d'insert automatique, pas de suivi du poing, pas de cadre penché. Coup pw ≥ 4 : petite poussée (`R.pulse`) ;
+  pw ≥ 5 : image d'impact blanche de 2 images. `C.plan(zoom, A, B, cadre='corps')` reste possible pour une réplique
+  (gros plan) ou un passage en profondeur ; pour un plan qui suit deux persos loin du sol, prendre un zoom de 4 à 6.
+- **Vrais coups seulement** : chaque coup est une animation d'attaque COMPLÈTE de la planche (nom du catalogue, `impact`
+  renseigné), jouée une fois. Pas de coup fabriqué à partir d'une pose.
+- **Tango (après transfert) n'a ni coup de poing ni coup de pied sur sa planche.** Il se bat avec ce qu'elle montre :
+  `t_paume` (la vraie « repousse »), `t_glissade`, `C.tir` (tir du doigt), `C.onde` (onde de la paume), le corps lancé
+  (pose `t_vol`), la grosse boule (`power_up_bras_leves`), la lévitation, les téléportations, ses vraies parades
+  (`('bloque', i)`, `('bloque_croise', i)`). **Ne plus utiliser** `t_direct`, `t_revers`, `t_pointe`, `t_pied`,
+  `t_charge`, `t_marteau` de `COUPS3`.
+- **Animations à éviter (images tête en bas)** : evan2 `coup_de_pied_tournoyant`, `salto_coup_de_pied`,
+  `projete_en_vrille`, `combo_pied_retourne`, `rafale_de_poings` ; Erzo `plongeon_poing_vers_le_bas`.
+- `C.tir(A, V, pw, res='hit'|'block'|'whiff', pose=…, vers=(x, y))` et `C.onde(A, V, pw, pose=…, portee=…)`.
+
+### Rythme : personne n'attend planté (dans la scène, à recopier)
+- Le combat est une suite de PHRASES courtes (une idée chacune, 1 à 5 s), toutes différentes.
+- `ancre(nom)` ouvre chaque phrase : `poursuit()` d'abord (pendant que l'un vole ou se relève, l'autre lui COURT APRÈS ;
+  s'ils sont loin ou collés à un bord, ils se foncent dessus et se retrouvent vers le milieu ; celui qui ne vole pas et
+  qui est resté en l'air après un coup retombe), puis un bref face-à-face qui bouge si la musique laisse du temps.
+- `envol(vx, …)` = projection COURTE (vx × 0,75) : les deux restent dans le cadre.
+- Calage sur la musique : `SECTIONS` (liste des phrases jusqu'à un rendez-vous) + `DN` (durées mesurées). Mesurer avec
+  `S29_LIBRE=1 python3 -I scenes3/s29_go_erzo.py build`, recopier la ligne « durées naturelles » dans `DN`, reconstruire,
+  vérifier dans le journal que chaque « visé » tombe à ±1 image et que les attentes restent petites.
+- Temps à remplir avant un rendez-vous : une boucle `while reste(m) > …` qui enchaîne des échanges variés (voir le
+  pré-refrain et « Tango hors de portée »), jamais deux persos en garde immobiles.
+
+---
+
 S'ajoute à `combat2` (guide : `engine/COMBAT2.md`) : toutes ses briques restent valables (`frappe`, `combo`, `lanceur`,
 `combo_aerien`, `smash`, `teleport`, `clash`, `rafale`, `homing`, `saut`, `retombe`…). Le film 2 n'est pas touché :
 tout ce qui change est dans `combat3.py`. Scène de référence : `scenes3/s29_go_erzo.py`.

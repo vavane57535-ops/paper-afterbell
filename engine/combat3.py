@@ -928,6 +928,111 @@ class Combat3(combat2.Combat):
             self.son('craque' if bois else 'mur', 0.8, at=b['x']); self.son('debris', 0.55, at=b['x'])
 
 
+# ================================================================================================= combat v4 : caméra LARGE
+# Retour de l'utilisateur sur le brouillon v3 : « Recule la caméra… c'est proche, on comprend rien… le deuxième film était
+# meilleur… tu prends même pas les bons sprites pour faire des combos ». Combat4 = Combat3 avec :
+#   * la caméra du film 2 (plan à deux LARGE, continu, les deux combattants toujours à l'image, zoom 3,6 à 6,4 : un perso occupe
+#     12 à 20 % de la hauteur), AUCUN insert automatique, AUCUN suivi du poing, aucun cadre penché imposé ;
+#   * les plans imposés (C.plan) restent possibles pour les répliques et les passages en profondeur ;
+#   * les attaques d'ÉNERGIE de Tango (sa planche n'a ni coup de poing ni coup de pied) : tir du doigt, onde de la paume.
+class Large(Real):
+    """plan à deux large et stable (caméra du film 2) ; C.plan(…) impose un plan, C.auto() y revient"""
+    VAR = [dict(k=1.0, hc=None, roll=0.0)]
+
+    def __init__(self, C, zmin=3.6, zmax=6.4, coupe=True):
+        super().__init__(C, zmin, zmax, coupe)
+        self.decoupe = False; self.suivi_poing = False
+        self.padx, self.pady = 44.0, 30.0
+        self._pulse = None
+
+    def pulse(self, k=1.15, dur=9):
+        """gros coup : la caméra se resserre un instant (en douceur) puis revient"""
+        D = self.D
+        if D._defer(lambda: self.pulse(k, dur)): return
+        tok = self._pulse = object()
+
+        def g():
+            self.serre = float(k)
+            yield int(dur)
+            if self._pulse is tok: self.serre = 1.0
+        D.go(g(), 'real')
+
+
+class Combat4(Combat3):
+    """C = Combat4(D, S, A, B, …) : combats du film 3 en caméra LARGE (voir ci-dessus et COMBAT3.md)"""
+
+    def __init__(self, D, S, *combattants, sol=0.0, bornes=None, zmin=3.6, zmax=6.4, coupe=True):
+        super().__init__(D, S, *combattants, sol=sol, bornes=bornes, zmin=zmin, zmax=zmax, coupe=coupe)
+        self.rig.task.alive = False
+        self.rig = self.real = Large(self, zmin, zmax, coupe)
+        self.rig.sujets(*combattants)
+        self.etire = 0.7
+
+    def _impact(self, A, V, hx, hy, pw, scheme, d, lent=False):
+        combat2.Combat._impact(self, A, V, hx, hy, pw, scheme, d, lent=lent)
+        if pw >= 4 and self.real.p is None: self.real.pulse(1.10 + 0.05 * (pw - 4), 8)
+        if pw >= 5:
+            A.white = V.white = 0.0
+            self.image_impact(hx, hy, getattr(V, 'd', 0.0), dur=2)
+
+    # ---- énergie (Tango)
+    def tir(self, A, V, pw=3, res='hit', reaction=None, scheme=None, largeur=2.6, pose=None, tenue=5, vers=None, explose=0.3):
+        """TIR DU DOIGT : un trait d'énergie instantané, du point le plus avancé de la pose de A jusqu'à V (ou jusqu'au point
+        `vers` = (x, y)). res = 'hit' (V encaisse : éclat, réaction) | 'block' (V pare : étincelles, petit recul) | 'whiff'
+        (le trait passe : V a bougé, il éclate plus loin). pose = nom ou (nom, index) de l'image de A qui tire."""
+        D = self.D
+        sc = scheme or A.c2['scheme']
+        self._libere(A)
+        if V is not None: A.look(V)
+        A.rot = 0.0; A.sx = A.sy = 1.0
+        if pose is not None: A.pose(*pose) if isinstance(pose, tuple) else A.pose(pose)
+        ox, oy = self._bouche(A)
+        d = A.face
+        if vers is not None: x2, y2 = vers
+        elif res == 'whiff': x2, y2 = ox + d * 420.0, oy + (V.y + V.mid - oy) * 0.4
+        else: x2, y2 = V.x - d * V.sh.hw * 0.4, V.y + V.mid
+        self.son('tir', 0.8, at=A)
+        self.effet('lueur', ox, oy, 0.5, sc, 0.0, dur=5)
+        e = self.effet('faisceau', ox, oy, 1.0, sc, math.degrees(math.atan2(y2 - oy, x2 - ox)), x2=x2, y2=y2, largeur=largeur, dur=5)
+        self.rig.coup(-d, 0.0, 0.2)
+        _decor(D, 'lumiere', (ox + x2) / 2, oy, COUL.get(sc, sc), 0.6, abs(x2 - ox) / 2 + 60.0, 5)
+        yield 2
+        if res == 'hit' and V is not None:
+            self._libere(V); self._pose_touche(V, A)
+            self.effet('explosion', x2, y2, explose, sc, 0.0, r=7.0 + 3.0 * pw, debris=0)
+            self.son('explosion1', 0.85, at=x2)
+            combat2.Combat._impact(self, A, V, x2, y2, pw, sc, d)
+            self._reagit(V, d, pw, reaction)
+        elif res == 'block' and V is not None:
+            self._libere(V); V.look(A); self._pose(V, 'guard')
+            self.effet('etincelles', x2, y2, 0.5 + 0.1 * pw, sc, 180.0 if d > 0 else 0.0)
+            self.son('garde', 0.85, at=x2); V.jit = 0.6 + 0.3 * pw
+            if reaction != 'aucune': self.S.act(V, self._r_recul(V, d, 6.0 + 4.0 * pw, 6, poussiere=pw >= 3))
+        else:
+            self.explosion(x2, max(self.sol + 4.0, y2), 0.4, sc)
+        yield max(1, int(tenue) - 2)
+        self.stop(e if isinstance(e, list) else [e], 2)
+
+    def onde(self, A, V, pw=4, reaction=None, scheme=None, pose=None, portee=90.0):
+        """ONDE DE LA PAUME (kiai) : A tend la paume, une onde part et repousse V s'il est à moins de `portee`"""
+        D = self.D
+        sc = scheme or A.c2['scheme']
+        self._libere(A); A.look(V); A.rot = 0.0; A.sx = A.sy = 1.0
+        if pose is not None: A.pose(*pose) if isinstance(pose, tuple) else A.pose(pose)
+        ox, oy = self._bouche(A)
+        d = A.face
+        self.son('onde', 0.9, at=A); self.son('whoosh3', 0.6, at=A)
+        self.effet('onde', ox, oy, 0.9, sc, 0.0 if d > 0 else 180.0); self.effet('vent', 0, 0, 0.6, 'white', 0.0 if d > 0 else 180.0, dur=8)
+        self.rig.coup(d, 0.0, 0.5)
+        yield 2
+        if V is not None and abs(V.x - A.x) <= portee and abs(V.y - A.y) <= portee:
+            self._libere(V); self._pose_touche(V, A)
+            hx, hy = V.x - d * V.sh.hw * 0.4, V.y + V.mid
+            self._impact(A, V, hx, hy, pw, sc, d)
+            self._reagit(V, d, pw, reaction)
+        yield 3
+
+
 # ------------------------------------------------------------------------------------------------- effets : accessoires
 def _poly(dst, cam, pts, col, aa=True):
     q = np.array([cam.w2s(x, y) for (x, y) in pts], np.float32)
