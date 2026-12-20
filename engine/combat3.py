@@ -236,7 +236,8 @@ class Real(combat2.Rig):
                 else:
                     fx_, cy_t, zt, dm = self._cible_plan(p, t)
                     hc_t, roll_p = p['hc'], p['roll']
-                    wp = self.w_pos if p['w'] is None else p['w']; wz = self.w_z
+                    wp = self.w_pos if p['w'] is None else p['w']
+                    wz = self.w_z if p['w'] is None else max(self.w_z, 0.9 * float(p['w']))   # suivi raide : le zoom suit aussi (profondeur)
                     keep = [s for s in p['sur'] if not isinstance(s, (tuple, list))] if (p['garde'] and p['suit']) else []
                     vert = False
                 kd = (DCAM + dm) / DCAM
@@ -306,14 +307,14 @@ class Real(combat2.Rig):
 
     def arme(self, A, V, pw, pre):
         """avant un gros coup : plan serré sur celui qui arme (contre-plongée), le temps de l'élan"""
-        if pw < 4 or pre < 6 or not self.libre() or self.D.f - self.f_coupe < 10: return
+        if pw < 4 or pre < 6 or not self.libre() or self.D.f - self.f_coupe < 12: return
         self.k_imp += 1
         if self.k_imp % 2: return
         self.plan('PP', A, dur=max(4, pre - 2), hc=6.0, roll=-3.0 * A.face, dx=-0.12 * A.face, pousse=0.5, note='armé')
 
     def impact(self, A, V, hx, hy, pw, d):
         """à l'impact : insert qui change à chaque fois (serré sur le choc, contre-plongée, plongée), puis retour élargi"""
-        if pw < 3 or not self.libre() or self.D.f - self.f_coupe < 4: return
+        if pw < 3 or not self.libre() or self.D.f - self.f_coupe < 8: return
         self.k_imp += 1
         k = self.k_imp
         dd = getattr(V, 'd', 0.0)
@@ -322,7 +323,7 @@ class Real(combat2.Rig):
         if pw >= 4:
             ch = (('PP', (hx, hy, dd), dict(dur=4, roll=7.0 * d, cadre='corps')),
                   ('PM', V, dict(dur=11, hc=5.0, roll=-4.0 * d, dx=-0.15 * d, w=14.0)),
-                  ('PD', V, dict(dur=12, hc=150.0, cadre='sol', w=14.0)),
+                  ('PM', V, dict(dur=11, hc=110.0, cadre='corps', w=16.0)),
                   ('PR', V, dict(dur=9, roll=5.0 * d, dx=-0.2 * d, w=14.0)))[k % 4]
         else:
             ch = (None, ('PR', (hx, hy, dd), dict(dur=3, roll=4.0 * d, cadre='corps')), None,
@@ -963,4 +964,6 @@ def _fx_bloc(dst, cam, age, dur, seed, p):
 
 
 # le faux Evan (Tango déguisé) : mêmes couleurs qu'Evan, mais les yeux ROUGES (« Regarde ses yeux ! »)
-sprites.SKINS.setdefault('faux_evan', {(0, 152, 0): (255, 34, 24), (0, 156, 0): (255, 34, 24)})
+# yeux ROUGES du faux Evan : les yeux verts de la planche ont une quinzaine de teintes voisines selon les images
+_VERTS_YEUX = [(0, g, 0) for g in (123, 128, 130, 132, 133, 136, 137, 138, 139, 141, 142, 143, 149, 151, 152, 156, 158, 163)]
+sprites.SKINS['faux_evan'] = {c: (255, 34, 24) for c in _VERTS_YEUX + [(0, 151, 38), (6, 151, 14)]}

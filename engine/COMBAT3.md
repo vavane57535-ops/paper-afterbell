@@ -59,19 +59,39 @@ ajouter une entrée `nom=dict(images=[ids], contact=index, fps=…)`. Jamais d'i
 | `C.image_impact(x, y, d)` | 2 images : fond blanc, silhouettes noires (automatique à pw 5) |
 | `C.banc(x, d)`, `C.bloc(x, y, d)`, `C.bouge`, `C.casse` | accessoires cassables |
 
-## Rythme : la recette de la scène 29
+## Rythme : la recette de la scène 29 (enchaînements à la Dragon Ball)
 
-1. Aucune pause entre deux échanges : la réaction de fin est `dict(kind='envol', …, fin='pieds')` ou un recul ; l'échange
-   suivant commence par `pret(A, B)` (s'ils volent encore : `C.retablit`).
-2. Les échanges sont des fonctions `x_…(G, P)` (G gagne, P perd) d'une à deux secondes ; `libre(m, dom)` les tire au sort
-   jusqu'à l'instant `m` de la musique, sans jamais reprendre un des six derniers, `dom` = part gagnée par le méchant.
-3. Les coups de chacun tournent (`vif`, `fort`, `aerien`) : jamais deux fois de suite le même coup.
-4. Avant un temps fort : `comble(m, A, V)` (A presse V, coups parés) puis `a_temps(m, A, V, coup)` qui touche pile à `m`.
-5. Si le combat dérive vers un bord : `change_cote(G, P)` (téléportation, saut, contournement).
+Un échange n'est jamais « combo, coup de pied, il s'envole, on recommence ». Chaque échange **commence** par `lien(A, B)`
+et **finit** par une *suite* choisie par `final(G, P, coup)` / `fin2(G, P)` : le coup qui projette est aussitôt poursuivi.
+
+1. `lien(A, B)` : aucune pause. Celui qui vole encore se rétablit en l'air (5 images), celui qui est au sol est libéré au
+   bout de 3 images ; s'ils sont loin, les DEUX foncent l'un vers l'autre (caméra sur celui qui court).
+2. Les suites (tables `SUITES`, `BESOIN` en tête de scène, tirées à tour de rôle, jamais deux fois de suite la même) :
+   `derape` (il encaisse et dérape, debout), `pieds` (envol court, retombe sur ses pieds), `tech` (il se rétablit en l'air
+   et GAGNE l'échange suivant : contre obligatoire), `meteore` (téléportation devant lui → coup vers le haut →
+   téléportation au-dessus → écrasé au sol), `ricochet` (deux renvois téléportés puis planté au sol), `course` (Erzo, qui
+   ne vole pas : sprint + poing plongeant) et `marteau` (uppercut, il le rejoint en l'air, l'abat). `devance(G, P, coup)`
+   téléporte G là où P SERA (vitesse mesurée sur une image). Après un cratère : `releve_vite` (relevé à 24 i/s).
+3. Les échanges sont des fonctions `x_…(G, P)` (G gagne, P perd) d'une à deux secondes ; `libre(m, dom)` les tire au sort
+   jusqu'à l'instant `m` de la musique, sans reprendre les derniers joués ; `dom` = part gagnée par le méchant ;
+   `st['lim']` empêche une suite longue de déborder sur le temps fort suivant.
+4. Les coups de chacun tournent (`vif`, `fort`, `aerien`) : jamais deux fois de suite le même coup.
+5. Avant un temps fort : `comble(m, A, V)` (A presse V, coups parés ; `touche=True` : vrais coups légers) puis
+   `a_temps(m, A, V, coup)` qui touche pile à `m`. En l'air : `presse(m, coup)`. Jamais d'attente figée avant un accent.
+6. Passages écrits à la main (ciel, mur, fin) : celui qui ne vole pas est RENVOYÉ d'un point à l'autre (`expedie`) et
+   l'autre l'attend à l'arrivée ; il pare, riposte, se sert du décor (mur : `bouge_mur`, `assaut`) ; salves d'énergie
+   (`boule(tx, ty, fin=…)` : elle éclate sur le mur, sur une garde, ou il la brise du poing) ; celui qui vole ne reste
+   jamais planté (`plane`). Varier la fin de chaque assaut : esquive, parade, contre, encaissé.
+7. Caméra des passages écrits : `C.plan('PM', E, cadre='corps', w=14, libre=True)` (suit celui qui encaisse) ; vol long ou
+   en profondeur : `w=24` et coupe franche ; deux persos qui s'écartent : `'PD'` à deux sujets ; jamais de gros plan sur
+   une pose recroquevillée (elle paraît tournée). Un plan avec `w` élevé fait aussi suivre le zoom (profondeur).
+8. Si le combat dérive vers un bord : `change_cote(G, P)` (téléportation ou saut par-dessus).
 
 ## À ne pas faire
 
 - pas de pantin ni de membre détaché ; pas d'image tête en bas ; pas de face-à-face qui dure entre deux échanges ;
 - pas de `reaction='sol'` avec relevé dans un échange courant (c'est ce qui rendait le combat lent) : garder les chutes au
   sol pour les gros temps de l'histoire ;
-- un coup paré sur un perso encore en l'air : attendre qu'il touche le sol (voir `Bq` dans la scène 29).
+- un coup paré sur un perso encore en l'air : attendre qu'il touche le sol (voir `Bq` dans la scène 29) ;
+- pas d'éclat d'explosion plus gros que le perso qu'il touche (il disparaît derrière) ; pas de plan à deux sujets
+  serré quand ils s'écartent de plus de 90 unités (cadre vide).
