@@ -406,6 +406,28 @@ class Combat3(combat2.Combat):
         A.d = V.d; A.trail_n = 0; A.look(V)
         if fin_garde: self._pose(A, 'guard')
 
+    def cercle(self, A, B, dur=40, angle=40.0, marche=None, fps=9):
+        """2,5D : FACE-À-FACE. A et B se tournent autour (l'un s'éloigne en profondeur pendant que l'autre glisse de côté)
+        sans se quitter des yeux. marche = {acteur: animation de déplacement en garde} (sinon image de garde).
+        Le sens alterne à chaque appel ; la frappe suivante remet les deux sur le même plan."""
+        self._libere(A); self._libere(B)
+        self._cs = -getattr(self, '_cs', -1)
+        cx = (A.x + B.x) / 2.0; r = max(20.0, abs(B.x - A.x) / 2.0); sA = sgn(A.x - B.x) or -1
+        dA0, dB0 = A.d, B.d
+        marche = marche or {}
+        for a, o in ((A, B), (B, A)):
+            a.look(o); a.rot = 0.0; a.air = False
+            if marche.get(a): a.play(marche[a], fps=fps, loop='loop')
+            else: self._pose(a, 'guard')
+        n = max(2, int(dur)); th1 = math.radians(angle) * self._cs
+        for i in range(1, n + 1):
+            th = th1 * ease(i / n, 'io')
+            A.x = self._borne(cx + sA * r * math.cos(th)); B.x = self._borne(cx - sA * r * math.cos(th))
+            A.d = max(0.0, dA0 + sA * r * 0.7 * math.sin(th)); B.d = max(0.0, dB0 - sA * r * 0.7 * math.sin(th))
+            A.look(B); B.look(A)
+            yield 1
+        for a in (A, B): self._pose(a, 'guard')
+
     def pas_de_cote(self, A, dd=22.0, dur=4, retour=6, attente=3):
         """2,5D : A s'efface en PROFONDEUR (le coup passe à côté), puis revient sur la ligne"""
         self._libere(A)
@@ -499,10 +521,11 @@ class Combat3(combat2.Combat):
         e = self.D.fx('f3_bloc', 99999, 'over', x=float(x), y=float(y), d=float(d), taille=float(taille), rot=0.0)
         return dict(e=e, x=float(x), y=float(y), d=float(d), genre='bloc', taille=float(taille))
 
-    def bouge(self, b, x=None, y=None, rot=None):
+    def bouge(self, b, x=None, y=None, rot=None, d=None):
         if x is not None: b['x'] = float(x)
         if y is not None: b['y'] = float(y)
-        k = dict(x=b['x'], y=b['y'])
+        if d is not None: b['d'] = float(d)
+        k = dict(x=b['x'], y=b['y'], d=b['d'])
         if rot is not None: k['rot'] = float(rot)
         self.D.fx_set(b['e'], **k)
 
