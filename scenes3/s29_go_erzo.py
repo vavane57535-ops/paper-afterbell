@@ -71,7 +71,7 @@ def build(duree=DUREE):
     X = F.acteur('Evan', x=56, face=-1)                       # Tango sous les traits d'Evan (yeux rouges), puis lui-même
     X.skin = 'faux_evan'
     Ch = F.acteur('Chann', x=CHX, d=CHD, face=-1, pose='a_terre')
-    As = F.acteur('Ashura', x=-352, d=176, face=1, pose='blesse_debout')
+    As = F.acteur('Ashura', x=-612, d=236, face=1, pose='blesse_debout')      # à l'écart : le combat couvre toute la cour
     E.sh.add_anim('releve_erzo', ['r14_6', 'r11_23', 'r11_24', 'r11_25', 'r11_26', 'r11_27'], fps=14)
     E.sh.add_anim('ecrase_au_sol', ['r7_20'], fps=1)
     X.sh.add_anim('releve_court', ['r56_5', 'r56_6', 'r56_7'], fps=14)

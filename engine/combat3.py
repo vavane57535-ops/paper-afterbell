@@ -317,14 +317,16 @@ class Real(combat2.Rig):
         self.k_imp += 1
         k = self.k_imp
         dd = getattr(V, 'd', 0.0)
+        # les inserts SUIVENT celui qui encaisse (il part vite : un cadre fixe sur le point d'impact le perdrait) ; seul l'éclair
+        # du choc (3-4 images) est cadré sur le point d'impact
         if pw >= 4:
-            ch = (('PP', (hx, hy, dd), dict(dur=6, roll=7.0 * d, cadre='corps')),
-                  ('PM', V, dict(dur=11, hc=5.0, roll=-4.0 * d, dx=-0.15 * d)),
-                  ('PD', (hx, hy, dd), dict(dur=12, hc=150.0, cadre='sol')),
-                  ('PR', V, dict(dur=9, roll=5.0 * d, dx=-0.2 * d)))[k % 4]
+            ch = (('PP', (hx, hy, dd), dict(dur=4, roll=7.0 * d, cadre='corps')),
+                  ('PM', V, dict(dur=11, hc=5.0, roll=-4.0 * d, dx=-0.15 * d, w=14.0)),
+                  ('PD', V, dict(dur=12, hc=150.0, cadre='sol', w=14.0)),
+                  ('PR', V, dict(dur=9, roll=5.0 * d, dx=-0.2 * d, w=14.0)))[k % 4]
         else:
-            ch = (None, ('PR', (hx, hy, dd), dict(dur=7, roll=4.0 * d, cadre='corps')), None,
-                  ('PM', V, dict(dur=9, hc=8.0, dx=-0.12 * d)), ('PP', V, dict(dur=6, roll=-5.0 * d)))[k % 5]
+            ch = (None, ('PR', (hx, hy, dd), dict(dur=3, roll=4.0 * d, cadre='corps')), None,
+                  ('PM', V, dict(dur=9, hc=8.0, dx=-0.12 * d, w=14.0)), None, ('PP', V, dict(dur=6, roll=-5.0 * d, w=14.0)), None)[k % 7]
         if ch is None: return
         self.plan(ch[0], ch[1], note='impact', **ch[2])
 
