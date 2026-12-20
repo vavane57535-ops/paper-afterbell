@@ -197,7 +197,8 @@ class Actor:
         if self.core and self.core.get('amt', 0) > 0.004: e['core'] = dict(self.core)
         if self.eyes and self.eyes.get('amt', 0) > 0.004: e['eyes'] = dict(self.eyes)
         if not cam.cut_now and not self.noblur:
-            dxw = (self.x - self.px) - (cam.cx - cam.pcx); dyw = (self.y - self.py) - (cam.cy - cam.pcy)
+            kd = 300.0 / (300.0 + self.d) if self.d > 0 else 1.0     # un perso en profondeur bouge moins vite à l'écran
+            dxw = ((self.x - self.px) - (cam.cx - cam.pcx)) * kd; dyw = (self.y - self.py) * kd - (cam.cy - cam.pcy)
             bx, by = dxw * cam.zeff * 0.55, -dyw * cam.zeff * 0.55
             L = math.hypot(bx, by)
             if L > 16:

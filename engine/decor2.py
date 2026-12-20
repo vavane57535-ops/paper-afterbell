@@ -396,7 +396,9 @@ class Ctx:
 
     def __init__(self, S, P, t, bg, dl, z, dof):
         self.S, self.P, self.t, self.z = S, P, t, z
-        self.base = (0.65 * z + 2.0) if dof is None else float(dof)
+        self.df = float(bg.get('focus', 0.0) or 0.0)             # profondeur de la mise au point (0 = le plan des persos)
+        zf = z * DCAM / (DCAM + self.df)
+        self.base = (0.65 * zf + 2.0) if dof is None else float(dof)
         ev = bg.get('r2ev', ())
         self.chocs = [e for e in ev if e[0] in ('choc', 'souffle') and 0 <= t - e[1] < 170]
         self.lums = [e for e in ev if e[0] == 'lum' and 0 <= t - e[1] < e[7] + 1]
@@ -408,7 +410,7 @@ class Ctx:
         self.acts = [(a['x'], a['y'], a.get('d', 0.0)) for a in (dl.get('actors', ()) if dl else ())]
 
     def sig(self, d):
-        return min(22.0, self.base * abs(d) / max(1.0, DCAM + d))
+        return min(22.0, self.base * abs(d - self.df) / max(1.0, DCAM + d))
 
 
 def _hash(i):
@@ -598,7 +600,7 @@ def _plan(s, P, Wb_, Hb_, ctx, plafond=False, hp=0.0):
         rows = np.maximum(np.arange(y0, Hb_, dtype=F32) + 0.5 - P.yh, 0.5)
     sr = rows / hc                                           # px par unité monde sur cette ligne
     d = P.F / sr - DCAM
-    sg = np.minimum(22.0, ctx.base * np.abs(d) / np.maximum(1.0, DCAM + d))      # flou de profondeur (px) de chaque ligne
+    sg = np.minimum(22.0, ctx.base * np.abs(d - ctx.df) / np.maximum(1.0, DCAM + d))      # flou de profondeur (px) de chaque ligne
     foot1 = np.maximum(np.maximum(1.0 / sr, P.F * hc / (rows * rows)) * 0.55, sg * 1.3 / sr)      # unités monde couvertes par un px
     out = np.empty((len(rows), Wb_, 3), np.uint8)
     FL = cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP

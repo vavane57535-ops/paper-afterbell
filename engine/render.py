@@ -231,8 +231,9 @@ def depth_cam(cam, d, bg=None):
     + = plus loin, - = plus près de la caméra), même projection que le décor peint (distance qui dépend du zoom des décors
     « école » : decor_ecole.distance ; 300 sinon). Sa ligne de sol monte vers l'horizon et il rapetisse avec la distance.
     -> (Cam, sigma du flou de profondeur en px écran)"""
-    if not d: return cam, 0.0
     bg = bg or {}
+    df = float(bg.get('focus', 0.0) or 0.0)                  # mise au point en profondeur (combat3) : 0 = le plan des persos
+    if not d and not df: return cam, 0.0
     var = str(bg.get('variant', ''))
     vue = var.split('.')[1] if (bg.get('kind', 'world') == 'world' and var.startswith('ecole.') and len(var.split('.')) > 1) else None
     if vue:
@@ -245,7 +246,7 @@ def depth_cam(cam, d, bg=None):
     if vue:
         sig = decor_ecole.coc(vue, cam.z, d, bg.get('dof'))
     else:
-        sig = min(22.0, (0.85 * cam.z + 2.2) * abs(d) / max(1.0, Dd + d))
+        sig = min(22.0, (0.85 * cam.z * Dd / (Dd + df) + 2.2) * abs(d - df) / max(1.0, Dd + d))
     cy2 = cam.hc + (cam.cy - cam.hc) * cam.z / s
     return Cam(cam.cx, cy2, s, cam.roll, cam.hc, cam.shx, cam.shy), sig
 
