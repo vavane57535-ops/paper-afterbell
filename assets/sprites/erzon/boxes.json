@@ -2,7 +2,7 @@
  "sheet": "sheet_rgba.png",
  "size": [
   900,
-  122
+  141
  ],
  "rows": 1,
  "boxes": [
@@ -43,7 +43,7 @@
    "y": 2,
    "w": 41,
    "h": 35,
-   "area": 677,
+   "area": 672,
    "id": "rjoue1",
    "row": 0,
    "k": 2,
@@ -73,24 +73,120 @@
   {
    "x": 175,
    "y": 2,
+   "w": 34,
+   "h": 42,
+   "area": 690,
+   "id": "rtete_arriere1",
+   "row": 0,
+   "k": 4,
+   "nom": "tete_arriere1",
+   "description": "uppercut sous le menton : tête projetée en arrière, visage vers le ciel, torse cambré, talons qui quittent le sol, bras ballants derrière",
+   "touche": [
+    8,
+    12
+   ]
+  },
+  {
+   "x": 211,
+   "y": 2,
+   "w": 33,
+   "h": 40,
+   "area": 701,
+   "id": "rtete_arriere2",
+   "row": 0,
+   "k": 5,
+   "nom": "tete_arriere2",
+   "description": "suite de tete_arriere1, en l'air : corps en arc, visage vers le ciel, jambes qui traînent dessous, dreads sous la nuque",
+   "touche": [
+    14,
+    13
+   ]
+  },
+  {
+   "x": 246,
+   "y": 2,
+   "w": 34,
+   "h": 34,
+   "area": 604,
+   "id": "rgarde1",
+   "row": 0,
+   "k": 6,
+   "nom": "garde1",
+   "description": "bras croisés devant le visage : encaisse un coup sans tomber, regard dur entre les bras",
+   "touche": [
+    6,
+    15
+   ]
+  },
+  {
+   "x": 282,
+   "y": 2,
+   "w": 41,
+   "h": 32,
+   "area": 640,
+   "id": "rgarde2",
+   "row": 0,
+   "k": 7,
+   "nom": "garde2",
+   "description": "suite de garde1 : repoussé, buste penché en avant, les pieds patinent, les bras tiennent",
+   "touche": [
+    6,
+    14
+   ]
+  },
+  {
+   "x": 325,
+   "y": 2,
+   "w": 35,
+   "h": 41,
+   "area": 768,
+   "id": "rdos1",
+   "row": 0,
+   "k": 8,
+   "nom": "dos1",
+   "description": "frappé dans le dos (le coup vient de la droite) : bassin projeté en avant, tête, dreads et bras rejetés en arrière, jambes qui traînent",
+   "touche": [
+    9,
+    20
+   ]
+  },
+  {
+   "x": 362,
+   "y": 2,
+   "w": 46,
+   "h": 37,
+   "area": 672,
+   "id": "rventre2",
+   "row": 0,
+   "k": 9,
+   "nom": "ventre2",
+   "description": "suite de ventre1 : plié en deux autour du poing, le dos s'étire vers la droite, tête basse, bras et jambes tendus vers la gauche",
+   "touche": [
+    33,
+    18
+   ]
+  },
+  {
+   "x": 410,
+   "y": 2,
    "w": 43,
    "h": 35,
    "area": 651,
    "id": "rcrochet1",
    "row": 0,
-   "k": 4,
+   "k": 10,
    "nom": "crochet1",
    "description": "crochet, armé : poing ramené loin derrière la hanche, jambes écartées, regard fixé sur l'adversaire à gauche"
   },
   {
-   "x": 220,
+   "x": 455,
    "y": 2,
    "w": 49,
    "h": 32,
    "area": 782,
    "id": "rcrochet2",
    "row": 0,
-   "k": 5,
+   "k": 11,
    "nom": "crochet2",
    "description": "crochet, contact : grand crochet balancé par-devant, corps très fendu, traînée courte derrière le poing",
    "frappe": [
@@ -99,26 +195,26 @@
    ]
   },
   {
-   "x": 271,
+   "x": 506,
    "y": 2,
    "w": 41,
    "h": 33,
    "area": 680,
    "id": "rcrochet3",
    "row": 0,
-   "k": 6,
+   "k": 12,
    "nom": "crochet3",
    "description": "crochet, fin du geste : le bras est passé devant, torse vrillé, appuis très bas, l'autre bras rejeté en arrière"
   },
   {
-   "x": 314,
+   "x": 549,
    "y": 2,
    "w": 34,
    "h": 35,
    "area": 633,
    "id": "rtete1",
    "row": 0,
-   "k": 7,
+   "k": 13,
    "nom": "tete1",
    "description": "coup de boule, armé : tête rejetée en arrière, les deux mains agrippent l'adversaire devant lui",
    "frappe": [
@@ -127,14 +223,14 @@
    ]
   },
   {
-   "x": 350,
+   "x": 585,
    "y": 2,
    "w": 37,
    "h": 33,
    "area": 636,
    "id": "rtete2",
    "row": 0,
-   "k": 8,
+   "k": 14,
    "nom": "tete2",
    "description": "coup de boule : le front lancé en avant à gauche, dos à l'horizontale, dents serrées, bras rejetés en arrière",
    "frappe": [
@@ -143,210 +239,486 @@
    ]
   },
   {
-   "x": 389,
+   "x": 624,
    "y": 2,
+   "w": 56,
+   "h": 25,
+   "area": 739,
+   "id": "rpoings1",
+   "row": 0,
+   "k": 15,
+   "nom": "poings1",
+   "description": "vole à l'horizontale comme un missile, les deux poings tendus en avant, visage furieux",
+   "frappe": [
+    0,
+    20
+   ]
+  },
+  {
+   "x": 682,
+   "y": 2,
+   "w": 56,
+   "h": 25,
+   "area": 753,
+   "id": "rpoings2",
+   "row": 0,
+   "k": 16,
+   "nom": "poings2",
+   "description": "vole à l'horizontale, les deux poings en avant, 2e image : mèches et pieds qui battent",
+   "frappe": [
+    0,
+    20
+   ]
+  },
+  {
+   "x": 740,
+   "y": 2,
+   "w": 26,
+   "h": 49,
+   "area": 675,
+   "id": "rmarteau1",
+   "row": 0,
+   "k": 17,
+   "nom": "marteau1",
+   "description": "en l'air, cambré en arrière, les deux poings joints levés au-dessus de la tête, prêt à abattre"
+  },
+  {
+   "x": 768,
+   "y": 2,
+   "w": 48,
+   "h": 36,
+   "area": 836,
+   "id": "rmarteau2",
+   "row": 0,
+   "k": 18,
+   "nom": "marteau2",
+   "description": "abat les deux poings joints devant lui vers le bas, corps plié en deux, traînée courte en arc",
+   "frappe": [
+    7,
+    32
+   ]
+  },
+  {
+   "x": 818,
+   "y": 2,
+   "w": 46,
+   "h": 26,
+   "area": 648,
+   "id": "rmarteau3",
+   "row": 0,
+   "k": 19,
+   "nom": "marteau3",
+   "description": "arrivé au sol, accroupi, les deux poings joints plantés au sol devant lui, jambe arrière tendue"
+  },
+  {
+   "x": 2,
+   "y": 53,
+   "w": 42,
+   "h": 45,
+   "area": 833,
+   "id": "rgenou1",
+   "row": 0,
+   "k": 20,
+   "nom": "genou1",
+   "description": "coup de genou vers la gauche : genou en avant, jambe repliée dessous, la main tire l'adversaire vers lui",
+   "frappe": [
+    8,
+    18
+   ]
+  },
+  {
+   "x": 46,
+   "y": 53,
+   "w": 49,
+   "h": 29,
+   "area": 809,
+   "id": "rprojete1",
+   "row": 0,
+   "k": 21,
+   "nom": "projete1",
+   "description": "projeté en arrière : vole sur le dos, dos vers la droite, bras, jambes et dreads qui traînent vers la gauche, hurle de douleur",
+   "touche": [
+    23,
+    15
+   ]
+  },
+  {
+   "x": 97,
+   "y": 53,
+   "w": 48,
+   "h": 28,
+   "area": 825,
+   "id": "rprojete2",
+   "row": 0,
+   "k": 22,
+   "nom": "projete2",
+   "description": "le même vol une fraction plus tard : bras, jambes et dreads ont bougé (à alterner avec projete1, en calant les deux sur `touche`)",
+   "touche": [
+    22,
+    13
+   ]
+  },
+  {
+   "x": 147,
+   "y": 53,
+   "w": 37,
+   "h": 30,
+   "area": 705,
+   "id": "rprojete3",
+   "row": 0,
+   "k": 23,
+   "nom": "projete3",
+   "description": "expulsé très fort : corps replié en C, dos en avant vers la droite, bras et jambes tendus ensemble vers la gauche",
+   "touche": [
+    24,
+    19
+   ]
+  },
+  {
+   "x": 186,
+   "y": 53,
+   "w": 39,
+   "h": 35,
+   "area": 684,
+   "id": "rbalaye1",
+   "row": 0,
+   "k": 24,
+   "nom": "balaye1",
+   "description": "jambes fauchées : corps à l'horizontale au-dessus du sol, pieds partis en l'air vers la gauche, yeux écarquillés, bouche ouverte",
+   "touche": [
+    9,
+    17
+   ]
+  },
+  {
+   "x": 227,
+   "y": 53,
+   "w": 53,
+   "h": 26,
+   "area": 799,
+   "id": "recrase1",
+   "row": 0,
+   "k": 25,
+   "nom": "ecrase1",
+   "description": "s'écrase sur le dos : dos et dreads écrasés au sol, jambes et bras qui rebondissent en l'air, visage vers le ciel, bouche ouverte",
+   "touche": [
+    20,
+    20
+   ]
+  },
+  {
+   "x": 282,
+   "y": 53,
+   "w": 28,
+   "h": 34,
+   "area": 541,
+   "id": "rplaque1",
+   "row": 0,
+   "k": 26,
+   "nom": "plaque1",
+   "description": "dos plaqué violemment contre un mur situé à droite : dos, dreads et mains à plat contre le mur, tête renversée, œil serré, bouche ouverte",
+   "touche": [
+    14,
+    17
+   ]
+  },
+  {
+   "x": 312,
+   "y": 53,
+   "w": 25,
+   "h": 39,
+   "area": 632,
+   "id": "rplaque2",
+   "row": 0,
+   "k": 27,
+   "nom": "plaque2",
+   "description": "encastré dans le mur : la tête retombe, un œil entrouvert, bras et jambes ballants"
+  },
+  {
+   "x": 339,
+   "y": 53,
    "w": 53,
    "h": 19,
    "area": 546,
    "id": "ra_terre1",
    "row": 0,
-   "k": 9,
+   "k": 28,
    "nom": "a_terre1",
    "description": "étendu sur le ventre, joue contre terre, yeux fermés, un bras allongé devant"
   },
   {
-   "x": 444,
-   "y": 2,
+   "x": 394,
+   "y": 53,
    "w": 50,
    "h": 26,
    "area": 636,
    "id": "ra_terre2",
    "row": 0,
-   "k": 10,
+   "k": 29,
    "nom": "a_terre2",
    "description": "au sol sur le ventre, relève la tête en serrant les dents et pousse sur un bras"
   },
   {
-   "x": 496,
-   "y": 2,
+   "x": 446,
+   "y": 53,
    "w": 37,
    "h": 32,
    "area": 678,
    "id": "ra_genoux1",
    "row": 0,
-   "k": 11,
+   "k": 30,
    "nom": "a_genoux1",
    "description": "un genou à terre, une main sur le ventre, l'autre poing au sol, tête baissée, essoufflé"
   },
   {
-   "x": 535,
-   "y": 2,
+   "x": 485,
+   "y": 53,
    "w": 37,
    "h": 29,
    "area": 634,
    "id": "ra_genoux2",
    "row": 0,
-   "k": 12,
+   "k": 31,
    "nom": "a_genoux2",
    "description": "toujours un genou à terre, une main sur le ventre : relève la tête, regard noir vers la gauche"
   },
   {
-   "x": 574,
-   "y": 2,
-   "w": 33,
+   "x": 524,
+   "y": 53,
+   "w": 34,
    "h": 33,
    "area": 614,
    "id": "rse_releve1",
    "row": 0,
-   "k": 13,
+   "k": 32,
    "nom": "se_releve1",
    "description": "se redresse, une main appuyée sur le genou, l'autre poing serré, regard noir"
   },
   {
-   "x": 609,
-   "y": 2,
+   "x": 560,
+   "y": 53,
    "w": 49,
    "h": 31,
    "area": 790,
    "id": "rafale1",
    "row": 0,
-   "k": 14,
+   "k": 33,
    "nom": "rafale1",
-   "description": "rafale 1",
+   "description": "rafale de poings à gauche, 1/3 : poing tendu à hauteur du visage, copies floues du poing en retrait, appuis ancrés",
    "frappe": [
-    1,
-    10
+    0,
+    9
    ]
   },
   {
-   "x": 660,
-   "y": 2,
+   "x": 611,
+   "y": 53,
    "w": 49,
    "h": 31,
    "area": 770,
    "id": "rafale2",
    "row": 0,
-   "k": 15,
+   "k": 34,
    "nom": "rafale2",
-   "description": "rafale 2",
+   "description": "rafale de poings à gauche, 2/3 : poing tendu à hauteur du torse, mêmes appuis et même visage",
    "frappe": [
     0,
     19
    ]
   },
   {
-   "x": 711,
-   "y": 2,
+   "x": 662,
+   "y": 53,
    "w": 49,
    "h": 31,
    "area": 779,
    "id": "rafale3",
    "row": 0,
-   "k": 16,
+   "k": 35,
    "nom": "rafale3",
-   "description": "rafale 3",
+   "description": "rafale de poings à gauche, 3/3 : poing tendu bas, au ventre, mêmes appuis et même visage",
    "frappe": [
     0,
     25
    ]
   },
   {
-   "x": 762,
-   "y": 2,
+   "x": 713,
+   "y": 53,
    "w": 35,
    "h": 45,
    "area": 770,
    "id": "rcri1",
    "row": 0,
-   "k": 17,
+   "k": 36,
    "nom": "cri1",
    "description": "hurle de rage : jambes écartées, poings serrés, bouche grande ouverte, dreads dressés"
   },
   {
-   "x": 799,
-   "y": 2,
+   "x": 750,
+   "y": 53,
    "w": 35,
    "h": 45,
    "area": 793,
    "id": "rcri2",
    "row": 0,
-   "k": 18,
+   "k": 37,
    "nom": "cri2",
    "description": "suite de cri1 : les dreads se redressent encore, les poings vibrent"
   },
   {
-   "x": 836,
-   "y": 2,
+   "x": 787,
+   "y": 53,
    "w": 38,
    "h": 35,
-   "area": 854,
+   "area": 857,
    "id": "raccroche1",
    "row": 0,
-   "k": 19,
+   "k": 38,
    "nom": "accroche1",
-   "description": "accroche 1"
+   "description": "accroché à un mur vertical placé à droite (non dessiné) : deux pieds à plat dessus, une main posée, corps ramassé, prêt à se détendre vers la gauche"
+  },
+  {
+   "x": 827,
+   "y": 53,
+   "w": 56,
+   "h": 28,
+   "area": 753,
+   "id": "raccroche2",
+   "row": 0,
+   "k": 39,
+   "nom": "accroche2",
+   "description": "détente depuis le mur de droite : les jambes se tendent, le poing part devant à gauche",
+   "frappe": [
+    0,
+    14
+   ]
   },
   {
    "x": 2,
-   "y": 49,
-   "w": 30,
+   "y": 100,
+   "w": 40,
+   "h": 33,
+   "area": 594,
+   "id": "resquive1",
+   "row": 0,
+   "k": 40,
+   "nom": "esquive1",
+   "description": "esquive : penché très en arrière, genoux fléchis, un coup lui passe au ras du museau ; calme",
+   "touche": [
+    16,
+    9
+   ]
+  },
+  {
+   "x": 44,
+   "y": 100,
+   "w": 36,
+   "h": 23,
+   "area": 508,
+   "id": "resquive2",
+   "row": 0,
+   "k": 41,
+   "nom": "esquive2",
+   "description": "esquive : plonge sous le coup, genoux pliés, tête baissée, poing armé à la hanche"
+  },
+  {
+   "x": 82,
+   "y": 100,
+   "w": 34,
+   "h": 29,
+   "area": 606,
+   "id": "ramasse1",
+   "row": 0,
+   "k": 42,
+   "nom": "ramasse1",
+   "description": "appui bas juste avant un bond : accroupi, un poing au sol, dreads tombants, regard à gauche"
+  },
+  {
+   "x": 118,
+   "y": 100,
+   "w": 24,
+   "h": 36,
+   "area": 568,
+   "id": "ressuie1",
+   "row": 0,
+   "k": 43,
+   "nom": "essuie1",
+   "description": "debout, s'essuie la bouche du dos du gant, demi-sourire, regard à gauche"
+  },
+  {
+   "x": 144,
+   "y": 100,
+   "w": 23,
+   "h": 32,
+   "area": 514,
+   "id": "repuise1",
+   "row": 0,
+   "k": 44,
+   "nom": "epuise1",
+   "description": "à bout de souffle : voûté, bras ballants, paupières lourdes, bouche entrouverte, face à l'adversaire"
+  },
+  {
+   "x": 169,
+   "y": 100,
+   "w": 29,
    "h": 39,
-   "area": 577,
+   "area": 568,
    "id": "rsouleve1",
    "row": 0,
-   "k": 20,
+   "k": 45,
    "nom": "souleve1",
    "description": "tenu en l'air par le cou : deux mains agrippées à hauteur du cou, jambes qui pendent, dents serrées, un œil fermé",
    "touche": [
     14,
-    16
+    18
    ]
   },
   {
-   "x": 34,
-   "y": 49,
-   "w": 32,
+   "x": 200,
+   "y": 100,
+   "w": 31,
    "h": 33,
-   "area": 605,
+   "area": 596,
    "id": "rsouleve2",
    "row": 0,
-   "k": 21,
+   "k": 46,
    "nom": "souleve2",
    "description": "tenu par le cou, il s'épuise : tête qui part en arrière, yeux fermés, bouche ouverte, jambes qui battent dans le vide",
    "touche": [
     14,
-    16
+    18
    ]
   },
   {
-   "x": 68,
-   "y": 49,
+   "x": 233,
+   "y": 100,
    "w": 45,
    "h": 36,
-   "area": 702,
+   "area": 700,
    "id": "rattrape_poing1",
    "row": 0,
-   "k": 22,
+   "k": 47,
    "nom": "attrape_poing1",
    "description": "arrête un coup de poing à mains nues : bras tendu, paume grande ouverte, solide sur ses appuis, l'autre poing armé",
    "touche": [
     4,
-    8
+    11
    ],
    "frappe": [
     4,
-    8
+    11
    ]
   },
   {
-   "x": 115,
-   "y": 49,
+   "x": 280,
+   "y": 100,
    "w": 35,
    "h": 32,
    "area": 600,
    "id": "rattrape_jambe1",
    "row": 0,
-   "k": 23,
+   "k": 48,
    "nom": "attrape_jambe1",
    "description": "les deux mains serrées sur une cheville devant lui, buste en arrière, talon planté : il tire de toutes ses forces",
    "frappe": [
@@ -355,14 +727,14 @@
    ]
   },
   {
-   "x": 152,
-   "y": 49,
+   "x": 317,
+   "y": 100,
    "w": 36,
    "h": 39,
-   "area": 691,
+   "area": 690,
    "id": "rbloque_pied1",
    "row": 0,
-   "k": 24,
+   "k": 49,
    "nom": "bloque_pied1",
    "description": "bloque un coup de pied haut avec l'avant-bras dressé devant le visage, l'autre poing prêt, solide sur ses jambes",
    "touche": [
@@ -371,622 +743,90 @@
    ]
   },
   {
-   "x": 190,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rventre2",
-   "row": 0,
-   "k": 25,
-   "nom": "ventre2",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 220,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rtete_arriere1",
-   "row": 0,
-   "k": 26,
-   "nom": "tete_arriere1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 250,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rtete_arriere2",
-   "row": 0,
-   "k": 27,
-   "nom": "tete_arriere2",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 280,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rdos1",
-   "row": 0,
-   "k": 28,
-   "nom": "dos1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 310,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rgarde1",
-   "row": 0,
-   "k": 29,
-   "nom": "garde1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 340,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rgarde2",
-   "row": 0,
-   "k": 30,
-   "nom": "garde2",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 370,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rprojete1",
-   "row": 0,
-   "k": 31,
-   "nom": "projete1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 400,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rprojete2",
-   "row": 0,
-   "k": 32,
-   "nom": "projete2",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 430,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rprojete3",
-   "row": 0,
-   "k": 33,
-   "nom": "projete3",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 460,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rbalaye1",
-   "row": 0,
-   "k": 34,
-   "nom": "balaye1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 490,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rplaque1",
-   "row": 0,
-   "k": 35,
-   "nom": "plaque1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 520,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rplaque2",
-   "row": 0,
-   "k": 36,
-   "nom": "plaque2",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 550,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "recrase1",
-   "row": 0,
-   "k": 37,
-   "nom": "ecrase1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 580,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rpoings1",
-   "row": 0,
-   "k": 38,
-   "nom": "poings1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 610,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rpoings2",
-   "row": 0,
-   "k": 39,
-   "nom": "poings2",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 640,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rmarteau1",
-   "row": 0,
-   "k": 40,
-   "nom": "marteau1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 670,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rmarteau2",
-   "row": 0,
-   "k": 41,
-   "nom": "marteau2",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 700,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rmarteau3",
-   "row": 0,
-   "k": 42,
-   "nom": "marteau3",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 730,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rgenou1",
-   "row": 0,
-   "k": 43,
-   "nom": "genou1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 760,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "raccroche2",
-   "row": 0,
-   "k": 44,
-   "nom": "accroche2",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 790,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "resquive1",
-   "row": 0,
-   "k": 45,
-   "nom": "esquive1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 820,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "resquive2",
-   "row": 0,
-   "k": 46,
-   "nom": "esquive2",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 850,
-   "y": 49,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "ramasse1",
-   "row": 0,
-   "k": 47,
-   "nom": "ramasse1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 2,
-   "y": 90,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "ressuie1",
-   "row": 0,
-   "k": 48,
-   "nom": "essuie1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 32,
-   "y": 90,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "repuise1",
-   "row": 0,
-   "k": 49,
-   "nom": "epuise1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 62,
-   "y": 90,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rsouleve3",
-   "row": 0,
-   "k": 50,
-   "nom": "souleve3",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 92,
-   "y": 90,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "renserre1",
-   "row": 0,
-   "k": 51,
-   "nom": "enserre1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
-  },
-  {
-   "x": 122,
-   "y": 90,
-   "w": 28,
-   "h": 30,
-   "area": 432,
+   "x": 355,
+   "y": 100,
+   "w": 46,
+   "h": 33,
+   "area": 671,
    "id": "rlance1",
    "row": 0,
-   "k": 52,
+   "k": 50,
    "nom": "lance1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
+   "description": "fin d'une projection : les deux bras jetés vers la gauche, mains qui viennent de lâcher, buste penché, jambe arrière en l'air",
    "frappe": [
     2,
     14
    ]
   },
   {
-   "x": 152,
-   "y": 90,
-   "w": 28,
-   "h": 30,
-   "area": 432,
+   "x": 403,
+   "y": 100,
+   "w": 34,
+   "h": 38,
+   "area": 653,
    "id": "rflotte1",
    "row": 0,
-   "k": 53,
+   "k": 51,
    "nom": "flotte1",
-   "description": "PROVISOIRE",
-   "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
-   ]
+   "description": "perd son poids : les pieds quittent le sol, il regarde vers le bas, paniqué, les bras moulinent (gauche en haut, droit en bas)"
   },
   {
-   "x": 182,
-   "y": 90,
-   "w": 28,
-   "h": 30,
-   "area": 432,
+   "x": 439,
+   "y": 100,
+   "w": 33,
+   "h": 39,
+   "area": 640,
    "id": "rflotte2",
    "row": 0,
-   "k": 54,
+   "k": 52,
    "nom": "flotte2",
-   "description": "PROVISOIRE",
+   "description": "perd son poids, suite : bras et jambes à l'opposé (gauche en bas, droit en haut)"
+  },
+  {
+   "x": 474,
+   "y": 100,
+   "w": 56,
+   "h": 22,
+   "area": 728,
+   "id": "rtraine1",
+   "row": 0,
+   "k": 53,
+   "nom": "traine1",
+   "description": "tiré par un pied vers la gauche, à plat ventre, il s'accroche au sol des deux mains",
    "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
-    14
+    9,
+    9
    ]
   },
   {
-   "x": 212,
-   "y": 90,
-   "w": 28,
-   "h": 30,
-   "area": 432,
-   "id": "rtraine1",
+   "x": 532,
+   "y": 100,
+   "w": 22,
+   "h": 37,
+   "area": 531,
+   "id": "renserre1",
+   "row": 0,
+   "k": 54,
+   "nom": "enserre1",
+   "description": "attrapé par derrière : bras plaqués au corps, soulevé sur la pointe des pieds, surpris, il regarde par-dessus son épaule vers la droite",
+   "touche": [
+    16,
+    22
+   ]
+  },
+  {
+   "x": 556,
+   "y": 100,
+   "w": 47,
+   "h": 28,
+   "area": 686,
+   "id": "rsouleve3",
    "row": 0,
    "k": 55,
-   "nom": "traine1",
-   "description": "PROVISOIRE",
+   "nom": "souleve3",
+   "description": "porté à bout de bras au-dessus de l'adversaire : corps cambré à l'horizontale, visage vers le ciel, dreads, bras et jambes qui pendent",
    "touche": [
-    8,
-    12
-   ],
-   "frappe": [
-    2,
+    24,
     14
    ]
   }
