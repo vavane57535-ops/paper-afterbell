@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scenes3.s29c.base import M, principal                    # noqa: E402
 
-for _a in ('ab', 'c', 'de', 'fgh'):
+for _a in ('ab', 'c', 'd', 'e', 'f', 'gh'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 's29c', _a + '.py')):
         importlib.import_module('scenes3.s29c.' + _a)
 

@@ -196,7 +196,7 @@ def frappe(S, k, A, iA, V, iV, xa, ya, e, vers, fond=True, coul='feu', prof=4., 
     impact_fort(S, k, X, Y, coul, r=r, var=var, ray=rayons, tenu=tenu)
     tr = 5 * (-1) ** k * clamp(1 - k / 6)
     cV, iV, xk, yk, ej = vol(k)
-    if k >= 7:
+    if k >= 11:                                                  # le bras ne retombe que quand la victime est partie
         iA = APRES.get((A, iA), iA)
     if V in (EN, TN):                                            # pose dessinée pour ce moment : on la penche à peine
         rv *= .35
