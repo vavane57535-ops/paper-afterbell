@@ -13,6 +13,8 @@ from engine.compo import _e
 from engine.compo_film import Montage, principal
 from engine.compo_plans import *                 # noqa
 
+compo.planche('tangoc')                          # chargée une fois, avant les processus de rendu
+
 E, F, T, TG = 'erzo', 'faux', 'tangoc', 'tango'
 SEG = [(0., 10.519), (70.147, 93.646), (102.191, 127.658), (134.068, 151.208), (157.663, 185.80)]
 _s = json.load(open(os.path.join(compo.RACINE, 'assets/music/film3/reason_gods_can_die.sections.json')))

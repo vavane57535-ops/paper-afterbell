@@ -129,7 +129,7 @@ def d5_fauche(S):
         pres(S, 150)
         nuit(S)
         S.perso(E, '3_7', 1240, 560, 17, vers=-1)
-        elan(S, t, 3, T, '11_4', -100, 660, 800, 17, 1, VERT, k=1.3)
+        elan(S, t, 3, T, '7_6', -100, 830, 680, 17, 1, VERT, k=1.3)
         return
     k = t - 3
     S.cam.r = 5
@@ -139,7 +139,7 @@ def d5_fauche(S):
     impact_fort(S, k, X, Y, 'vert', r=470, tenu=10, dirn=0)
     S.croissant(760, 850, 420, 150, -10, 120, (170, 255, 170), .8 * clamp(1 - k / 8), plat=.35) if k < 8 else None
     S.perso(E, '16_17' if k < 6 else '16_18', 1200 + 2 * k, 520 - 3 * k, 18, vers=-1, rot=16 + k * .8)
-    S.perso(T, '11_4', 690 + k, 810, 18, vers=1)
+    S.perso(T, '7_6', 860 + k, 690, 18, vers=1)
     impact_devant(S, k, X, Y, 220, coul=(190, 255, 170))
 
 
@@ -245,14 +245,14 @@ def d11_main_ouverte(S):
 
 @M.plan(1.5, sons=[(3, 'mega', 1.), (3, 'mal', .8), (4, 'dbz/explosion/explosion_petite_03', .8)])
 def d12_paume(S):
-    """Coup de paume dans le ventre, à bout portant."""
+    """Coup de pied montant dans le ventre, à bout portant."""
     t = S.t
     if t == 0:
         return S.blanc()
     if t < 3:
         return S.noir_trace(-200, 620, 1120, 580, var=41, etoile=t == 2, ep=330, coul=(200, 255, 200))
     k = t - 3
-    X, Y = frappe(S, k, T, '11_3', E, '16_0', 560, 650, 20, 1, vert, 'vert', prof=10, yv=560, rv=3, dv=4.5, roul=6, tenu=13, r=600, etin=(200, 255, 170), A_=44, R=280)
+    X, Y = frappe(S, k, T, '7_8', E, '16_0', 560, 650, 20, 1, vert, 'vert', prof=10, yv=560, rv=3, dv=4.5, roul=6, tenu=13, r=600, etin=(200, 255, 170), A_=44, R=280)
     if k < 12:
         S.onde(X, Y, 160 + 110 * k, .8 * (1 - k / 12), (200, 255, 200))
 
@@ -486,8 +486,8 @@ def e5_dans_le_vide(S):
     cielN(S, (10, 0), ny=700)
     k = t % 20 if t < 40 else 19
     n = min(1, t // 20)
-    i = ('9_18', '1_14')[n] if k < 9 else ('16_17', '15_16')[n]
-    r = kf(k, (0, 0), (8, 0), (19, -24, 'out'))
+    i = ('9_18', '1_14')[n] if k < 9 else (f'17_{min(13, 6 + (k - 8) * 7 // 10)}', '15_16')[n]     # emporté par son propre poing : un tour sur lui-même
+    r = kf(k, (0, 0), (8, 0), (19, -24, 'out')) if n else 0
     x = 1240 - 20 * n
     S.perso(E, i, x + kf(k, (0, 0), (4, -90, 'out'), (19, 40)), 580 + 30 * n, 15, vers=-1, rot=r, etire=(0, kf(k, (0, 1.3), (5, 1.))))
     if k < 7:
