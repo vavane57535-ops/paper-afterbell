@@ -114,9 +114,18 @@ INTERDIT = {'evan2': {f'r52_{i}' for i in range(6, 20)} | {f'r45_{i}' for i in (
 SENS = {'erzo': -1, 'hypererzo': -1, 'erzon': -1}          # -1 : la planche regarde à gauche
 
 
+# boîte de la main ÉLOIGNÉE (px de l'image) : elle passe derrière l'adversaire, le reste du corps devant
+PROCHE = {('erzon', 'poings1'): (0, 0, 17, 17), ('erzon', 'poings2'): (0, 0, 17, 17)}
+
+
 @lru_cache(None)
 def image(cle, iid):
     """RGBA (BGRA) d'une image de planche, isolée (bord transparent de 1 px), avec ses exceptions."""
+    if iid.endswith('~p'):                                        # tout sauf la main éloignée : à dessiner par-dessus l'adversaire
+        s = image(cle, iid[:-2]).copy()
+        x0, y0, x1, y1 = PROCHE[cle, iid[:-2]]
+        s[y0:y1, x0:x1] = 0
+        return s
     im, b = planche(cle)
     iid = iid if iid.startswith('r') else 'r' + iid
     if iid in INTERDIT.get(ALIAS.get(cle, cle), ()):
@@ -131,6 +140,8 @@ def image(cle, iid):
 @lru_cache(None)
 def corps(cle, iid):
     """(centre x, bas y) du corps en px de planche, centre = médiane des px opaques."""
+    if iid.endswith('~p'):
+        return corps(cle, iid[:-2])
     a = image(cle, iid)[..., 3] > 0
     ys, xs = np.nonzero(a)
     return float(np.median(xs)), float(ys.max() + 1), float(np.median(ys))

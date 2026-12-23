@@ -771,8 +771,9 @@ def e16_l_horloge(S):
     xe, ye = xv - x, yv - y                                       # Erzo arrive exactement là où ses poings touchent
     S.cone(xe + 1500, ye - 60, xe, ye, 40, 230, ORANGE, .7 * clamp(1 - k / 14)) if k < 14 else None
     S.debris(xv + 40, 540, k, 26, 38, coul=((240, 236, 220), (200, 150, 60), (90, 80, 90)))
-    S.perso(TN, iT, xv - 3 * (k % 2), yv, e, vers=1)
     S.perso(EN, iE, xe - 3 * (k % 2), ye, e, vers=-1)
+    S.perso(TN, iT, xv - 3 * (k % 2), yv, e, vers=1)
+    S.perso(EN, iE + '~p', xe - 3 * (k % 2), ye, e, vers=-1)             # le poing éloigné passe derrière Tango
     if k > 9:
         S.lumiere(xv + 40, 560, 200 + 70 * (k - 9), (255, 200, 90), clamp((k - 9) / 12), 'halo')
     impact_devant(S, k, xe + X, ye + Y, 330, A=56)

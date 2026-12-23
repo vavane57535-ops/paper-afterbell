@@ -201,6 +201,9 @@ def frappe(S, k, A, iA, V, iV, xa, ya, e, vers, fond=True, coul='feu', prof=4., 
     if V in (EN, TN):                                            # pose dessinée pour ce moment : on la penche à peine
         rv *= .35
     rot = rv * vers * (1 + .02 * k)
+    if (A, iA) in compo.PROCHE:
+        S.perso(A, iA, xa2 + .22 * ej * vers, ya, e, vers=vers, rot=ra, ombre=ombre)
+        iA += '~p'
     for n in (2, 1):                                             # traînée courte pendant l'éjection
         if q > 1:
             S.perso(cV, iV, xk - vers * n * (.22 * ej + dv), yk, e, vers=-vers, rot=rot, al=.26 / n)
@@ -216,6 +219,9 @@ def colle(S, A, iA, xa, ya, e, vers, V, iV, rot=0., prof=4., devant='A', tr=0., 
     A, iA = pz(A, iA)
     V, iV = pz(V, iV)
     xv, yv, X, Y = contact(A, iA, xa, ya, e, vers, V, iV, -vers, yv=ya, prof=prof, rot=rot)
+    if (A, iA) in compo.PROCHE:
+        S.perso(A, iA, xa, ya, e, vers=vers, rot=rot, **k)
+        iA += '~p'
     if devant == 'A':
         S.perso(V, iV, xv + tr, yv, e, vers=-vers, rot=rot, **k)
     S.perso(A, iA, xa, ya, e, vers=vers, rot=rot, **k)

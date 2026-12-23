@@ -160,7 +160,8 @@ def f1_explosion_horloge(S):
     if t == 0:
         return S.blanc()
     if t < 4:
-        return S.silhouettes([(TN, 'incruste1', 880, 560, 11, 1, 0), (E, '1_14', 1130, 580, 11, -1, 0)], x=960, larg=(380 + 90 * t, 560 + 120 * t), sol=880, cone=(255, 236, 200))
+        xv, yv, _, _ = contact(EN, 'poings1', 1180, 580, 11, -1, TN, 'incruste1', 1, prof=1)
+        return S.silhouettes([(TN, 'incruste1', xv, yv, 11, 1, 0), (EN, 'poings1', 1180, 580, 11, -1, 0)], x=960, larg=(380 + 90 * t, 560 + 120 * t), sol=880, cone=(255, 236, 200))
     k = t - 4
     S.cam.z = kf(k, (0, 1.5), (8, 1.06, 'out'), (30, 1.))
     S.cam.r = 3
@@ -292,7 +293,7 @@ def f2_chute_a_deux(S):
             for j in (2, 1):
                 sprite(S, im, x - v * 46 * j, y + 6 * j, e, 1 if q == 'T' else -1, rot=r, al=.26 / j)
         sprite(S, im, x, y, e, 1 if q == 'T' else -1, rot=r)
-    if n >= 0 and k < 12:
+    if n >= 0 and k < 11:
         impact_devant(S, k, X, Y, 190, n, A=30)
 
 

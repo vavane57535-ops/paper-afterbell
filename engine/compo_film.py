@@ -265,8 +265,11 @@ def principal(M, voix=()):
     if a[0] == 'planche':                    # planche debut fin pas sortie [col] [largeur]
         M.planche(int(a[1]), int(a[2]), int(a[3]), a[4], int(a[5]) if len(a) > 5 else 6, int(a[6]) if len(a) > 6 else 480)
     elif a[0] == 'png':                      # png dossier f1 f2 ...
+        os.makedirs(a[1], exist_ok=True)      # cv2.imwrite ne dit rien si le dossier manque
         for f in a[2:]:
-            cv2.imwrite(os.path.join(a[1], f'f{int(f):05d}.jpg'), M.image(int(f)), [1, 92])
+            fic = os.path.join(a[1], f'f{int(f):05d}.jpg')
+            if not cv2.imwrite(fic, M.image(int(f)), [1, 92]):
+                raise OSError(fic)
     elif a[0] == 'liste':
         for p in M.plans:
             print(p['a'], p['z'] - p['a'], f"t{p['b']:g}+{p['d']:g}", p['nom'])
