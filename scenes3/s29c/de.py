@@ -28,6 +28,17 @@ def cielN(S, v=(0, 0), **k):
         S.lignes(lg, math.degrees(math.atan2(v[1], v[0])), v=max(120, math.hypot(*v) * 1.5), al=.65, coul=(190, 255, 210))
 
 
+def tour(S, s):
+    """La façade de la tour derrière le cadran (même échelle que lui), dans la nuit."""
+    z = S.cam.z
+    S.fond('ciel', 1400, -420, p=.15)
+    S.cam.z = z * max(1., s / 1.1)
+    S.fond('mur', 300, -380, .8, p=1.)
+    S.cam.z = z
+    nuit(S)
+    S.assombrit(.8)
+
+
 def eclair_rouge(S, X, Y):
     """Un des deux seuls fonds abstraits du combat : gardé pour LE coup de l'acte E, moins d'une demi-seconde."""
     S.fond_rayons((58, 8, 18), (255, 104, 36), X, Y, var=S.t // 2)
@@ -120,7 +131,7 @@ def d4_ou_est_il(S):
         k = t - 8
         decor(S, z=2.4, flou=12, lum=.8)
         S.perso(E, '3_7', 1000 - 6 * k, 760, 52, vers=-1)
-        S.cone(2300 - 420 * k, 300, 900 - 420 * k, 360, 30, 260, VERT, .85)
+        S.cone(2300 - 420 * k, 300, 900 - 420 * k, 360, 20, 170, VERT, .85)
         S.zfin = 1 + .03 * k
 
 
@@ -165,7 +176,7 @@ def d7_le_double(S):
     S.perso(T, boucle(COURSE_T, t, 2), xt, 760, 9.5, vers=1)
 
 
-@M.plan(1, sons=[(3, 'mega', .8), (3, 'aie', .7)])
+@M.plan(1, sons=[(0, 'souffle', .8), (4, 'mega', .8), (4, 'aie', .7)])
 def d8_talon(S):
     """Talon marteau : la jambe monte, puis tombe sur son crâne."""
     t = S.t
@@ -202,7 +213,7 @@ def d10_il_esquive(S):
     ct, it = ((TN, 'esquive1'), (TN, 'esquive2'), (TN, 'esquive1'))[n]
     xe = kf(k, (0, 1660), (3, 1330, 'out'), (10, 1290))
     ye = pieds(E, ie, 960, 16)
-    dx = kf(k, (0, 0), (4, -130, 'out'), (10, -150))
+    dx = kf(k, (0, 0), (4, -130, 'out'), (10, -150)) + (110 if n != 1 else 60)     # le poing passe à un cheveu
     yt = pieds(ct, it, 960, 16)
     for j in (3, 2, 1):
         S.perso(ct, it, 620 + dx + 46 * j, yt, 16, vers=1, al=.14 * (4 - j), teinte=(VERT, .6))
@@ -220,20 +231,21 @@ def d11_main_ouverte(S):
     k = t - 2
     S.cam.r = -3
     S.cam.z = kf(k, (0, 1.18), (4, 1., 'out'), (24, 1.1, 'lin'))
-    decor(S)
     xe = 1330 - 60 * max(0, 2 - t)
-    xv, yv, X, Y = contact(E, '1_14', 1330, 620, 19, -1, TN, 'attrape_poing1', 1)
+    xv, yv, X, Y = contact(E, '1_14', 1330, 620, 17, -1, TN, 'attrape_poing1', 1)
+    cadre(S, (TN, 'attrape_poing1', xv, yv, 17, 1), (E, '1_14', 1330, 620, 17, -1))
+    decor(S)
     if 0 <= k < 14:
         S.onde(X, Y, 100 + 90 * k, .7 * (1 - k / 14))
     if k >= 0:
         S.eclat(X, Y, 250, k, 'vert', 1, 8)
-    S.perso(TN, 'attrape_poing1', xv, yv, 19, vers=1)
-    S.perso(E, '1_14' if t >= 2 else '1_13', xe + 3 * (t % 2), 620, 19, vers=-1)
+    S.perso(TN, 'attrape_poing1', xv, yv, 17, vers=1)
+    S.perso(E, '1_14' if t >= 2 else '1_13', xe + 3 * (t % 2), 620, 17, vers=-1)
     if k >= 0:
         impact_devant(S, k, X, Y, 170, A=24)
 
 
-@M.plan(1.5, sons=[(3, 'mega', 1.), (3, 'mal', .8), (4, 'dbz/explosion/explosion_petite_03', .8)])
+@M.plan(1.5, sons=[(5, 'mega', 1.), (5, 'mal', .8), (6, 'dbz/explosion/explosion_petite_03', .8)])
 def d12_paume(S):
     """Une paume, à bout portant, dans le ventre : la décharge verte lui traverse le dos."""
     t = S.t
@@ -372,7 +384,7 @@ def d17_les_pieds(S):
 
 
 # =================================================================== E : 112-144, en l'air
-@M.plan(2, sons=[(2, 'mega', 1.2), (2, 'mal', .8), (16, 'dash', 1.1)])
+@M.plan(2, sons=[(4, 'mega', 1.2), (4, 'mal', .8), (17, 'dash', 1.1)])
 def e1_decolle(S):
     t = S.t
     if t < 4:
@@ -405,7 +417,7 @@ def e2_billard_du_ciel(S):
     S.cam.r = kf(t, (0, -5), (S.n, 6))
     S.cam.z = kf(t, (0, 1.15), (S.n, 1.))
     cielN(S, (26, 0), ny=620)
-    H = [(300, 1200), (520, 330), (1480, 700), (1050, 170), (420, 760), (1500, 260), (1900, 900)]
+    H = [(300, 1200), (520, 330), (1480, 700), (1050, 230), (420, 760), (1500, 260), (1900, 900)]
     T0 = (0, 8, 20, 32, 44, 56, 68)
 
     def pos(q):
@@ -435,7 +447,7 @@ def e2_billard_du_ciel(S):
         q = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - 260 * math.sin(u * math.pi))
         S.cone(*a, *q, 10, 60, VERT, .95)
         S.perso(T, BOULE_T[t % 4], *q, 4.5, vers=1, lueur=(VERT, 20, .8))
-    S.perso(EN, ('projete1', 'joue2', 'ventre2', 'tete_arriere2', 'projete2')[n % 5], x, y, 6.5, vers=-1 if n % 2 else 1, rot=8 * math.sin(t * .6))
+    S.perso(EN, ('projete1', 'joue2', 'ventre2', 'projete3', 'projete2')[n % 5], x, y, 6.5, vers=-1 if n % 2 else 1, rot=8 * math.sin(t * .6))
 
 
 @M.plan(1, sons=[(2, 'gros', 1.2), (2, 'aie', .6)])
@@ -499,8 +511,8 @@ def e6_sur_les_toits(S):
         k = t - h
         if 0 <= k < 18:
             S.fumee(x + 330 - k * v * .7, 760, 220, k, 18, var=i, n=11, coul='creme', dirn=-150)
-    S.cone(x - 1500, y - 70, x + 60, y, 30, 330, VERT, .85)
-    colle(S, TN, 'pied_vol1' if t % 8 < 4 else 'pied_vol2', x - 150, y, 13, 1, EN, 'ventre2', prof=6)
+    S.cone(x - 1500, y - 70, x - 200, y, 24, 230, VERT, .8)
+    colle(S, TN, 'pied_vol1' if t % 8 < 4 else 'pied_vol2', x - 150, y, 13, 1, EN, 'projete1' if t % 8 < 4 else 'projete2', prof=6)
     for i, h in enumerate((6, 16, 26, 36)):
         k = t - h
         if 0 <= k < 18:
@@ -560,8 +572,8 @@ def e8_agrippe(S):
     nuit(S)
     mur_profil(S, 1190, d)
     for j, dy in enumerate((-60, 60)):
-        a, b = S.ecran(1200, 520 + dy), S.ecran(1200, 520 + dy - d)
-        cv2.line(S.im, tuple(map(int, a)), tuple(map(int, b)), bgr((14, 12, 18)), max(3, int(26 * S.R)), cv2.LINE_AA)
+        a, b = S.ecran(1194 + 16 * j, 520 + dy), S.ecran(1194 + 16 * j, 520 + dy - d)
+        cv2.line(S.im, tuple(map(int, a)), tuple(map(int, b)), bgr((14, 12, 18)), max(2, int(9 * S.R)), cv2.LINE_AA)
     if v > 3:
         S.etincelles(1200, 470, k % 8, 18, 50, (255, 210, 110), k // 8, dirn=-90, ouv=45)
         S.fumee(1190, 420, 130, k % 20, 20, var=k // 20, n=9, dirn=-100)
@@ -675,10 +687,8 @@ def e13_plein_ventre(S):
     if t < 3:
         return S.noir_trace(2200, 560, 860, 540, var=80, etoile=t == 2, ep=380, coul=(255, 230, 200))
     k = t - 3
-    if k == 9:
-        return S.negatif((255, 90, 40)) or None
     S.cam.r = -5
-    X, Y = frappe(S, k, EN, 'poings1', TN, 'ventre1', 1390, 600, 21, -1, eclair_rouge if k < 14 else True, 'feu', prof=9, dv=3, ejec=0., roul=-3, tenu=20, r=680, A_=60, R=320,
+    X, Y = frappe(S, k, EN, 'poings1' if k % 6 < 3 or k < 14 else 'poings2', TN, 'ventre1', 1390, 600, 21, -1, eclair_rouge if k < 14 else lambda s, x, y: (decor(s, d=-7 * (k - 14) ** 1.6), s.lignes(14, 180, 320, .5, coul=(255, 220, 190))), 'feu', prof=9, dv=3, ejec=0., roul=-3, tenu=20, r=680, A_=60, R=320,
                   z=((0, 1.3), (4, 1., 'out'), (38, 1.14, 'lin')))
     S.cone(2600, Y, X + 260, Y, 60, 420, ORANGE, .55 * clamp(1 - k / 24)) if k < 24 else None
     for j in range(3):
@@ -696,7 +706,7 @@ def e14_comete(S):
     cielN(S, (-130, 0), ny=640)
     S.lignes(18, 180, 320, .5, coul=(255, 220, 190))
     x, y = 830 + 12 * math.sin(t * .5), 540 + 10 * math.sin(t * .7)
-    S.cone(x + 1900, y - 60, x + 200, y, 60, 460, ORANGE, .9)
+    S.cone(x + 1900, y - 60, x + 260, y, 40, 300, ORANGE, .85)
     S.aura(x + 250, y, 330, 260, 'feu', .85, q=9, vent=1.6)
     X, Y = colle(S, EN, 'poings1' if t % 6 < 3 else 'poings2', x + 260, y + 20, 15, -1, TN, 'ventre2', prof=8)
     S.lumiere(X, Y, 260 + 30 * (t % 2), (255, 200, 120), .55, 'halo')
@@ -735,8 +745,8 @@ def e16_l_horloge(S):
     h = 24
     if t < h:
         S.cam.r = kf(t, (0, -12), (h, 6))
-        S.aplat((10, 30, 40), (30, 90, 80))
         s = kf(t, (0, .35), (h, 1.5, 'in2'))
+        tour(S, s)
         S.objet('horloge', 960, 540, s, 'c', teinte=((16, 60, 60), .18, .9))
         S.objet('aiguille_h', 960, 540, s, 'c', rot=60)
         S.objet('aiguille_m', 960, 540, s, 'c', rot=300 + 60 * t / h)
@@ -750,7 +760,7 @@ def e16_l_horloge(S):
     k = t - h - 2
     S.cam.z = kf(k, (0, 1.25), (5, 1., 'out'), (24, 1.08))
     S.cam.r = -3
-    S.aplat((60, 24, 20), (150, 60, 30))
+    tour(S, 1.1)
     S.objet('horloge', 960, 540, 1.1, 'c')
     S.fissures(960, 540, 900, 12, 16, 14, g=clamp(.4 + k / 12))
     S.objet('aiguille_h', 960, 540, 1.1, 'c', rot=60 + 9 * math.sin(k * 2.2) * math.exp(-k / 6))

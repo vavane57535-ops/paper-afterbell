@@ -605,6 +605,10 @@ class Image:
                      [X0 + (X1 - X0) * u0 - nx * a0, Y0 + (Y1 - Y0) * u0 - ny * a0]]
                 cv2.fillPoly(m, [np.round(np.array(q) * 8).astype(np.int32)], int(255 * (.08 + .92 * u1 ** 1.4)),
                              cv2.LINE_8, 4)
+            a1 = w1 * g * z / 2                               # tête arrondie : jamais de bout carré visible
+            if a1 > 2:
+                cv2.ellipse(m, (int(X1 * 8), int(Y1 * 8)), (int(a1 * .8 * 8), int(a1 * 8)), math.degrees(math.atan2(Y1 - Y0, X1 - X0)),
+                            -90, 90, 255, -1, cv2.LINE_8, 4)
             (S._mix if k == 0 else S._add)(m, c, al * (1. if k == 0 else .7))
 
     def arc_trainee(S, pts, w, coul, al=.8, coeur=.4, p=1.):

@@ -155,6 +155,12 @@ def cadre(S, *q, marge=56):
     S.cam.y = min(max(S.cam.y, y1 - hy), y0 + hy)
 
 
+def cote(c, i, sens, vers):
+    """Distance (px de planche) du centre du corps au bord du dessin, du côté `sens`, quand il regarde vers `vers`."""
+    w, cx = compo.image(c, i).shape[1], corps(c, i)[0]
+    return cx if (sens < 0) == (vers == compo.SENS.get(c, 1)) else w - cx
+
+
 def frappe(S, k, A, iA, V, iV, xa, ya, e, vers, fond=True, coul='feu', prof=4., yv=None, ra=0., rv=8., da=1.2, dv=2.4,
            z=((0, 1.16), (4, 1., 'out'), (30, 1.08, 'lin')), roul=-3., r=430, var=0, ou='avant', devant=True, A_=26, R=230,
            rayons=True, dy=0., etin=(255, 214, 90), tenu=9, ombre=None, ejec=6., cam=True):
@@ -166,26 +172,39 @@ def frappe(S, k, A, iA, V, iV, xa, ya, e, vers, fond=True, coul='feu', prof=4., 
     S.cam.r += roul * (1.4 - .4 * clamp(k / 5))
     xa2 = xa + k * da * vers
     xv, yv2, X, Y = contact(A, iA, xa2, ya, e, vers, V, iV0, -vers, yv=yv, prof=prof, rot=ra, ou=ou)
+    g = kf(k, (0, 1.12), (3, 1., 'out'))                         # la victime est écrasée par le choc puis reprend sa forme
+
+    def vol(k):
+        """(image, x, y) de la victime k images après le contact : collée au poing, puis VRAIMENT éjectée. Dès qu'elle vole,
+        ses jambes et ses bras (qui traînent vers l'attaquant) ont quitté son corps : les deux dessins ne se mélangent pas."""
+        q = max(0., k - 5)
+        c, i = corps_a(V, iV0, k, ejec)
+        ej = ejec * e / 18 * q ** 1.45
+        x = xv + (k * dv + ej) * vers
+        if i.startswith('projete') and i != iV0:
+            x = vers * max(vers * x, vers * X + (cote(c, i, -vers, -vers) - 6 + 1.6 * (k - 11)) * e)
+        return c, i, x, yv2 + dy * k - .25 * ej, ej
     q = max(0., k - 5)
     if cam:
         cadre(S, (A, iA, xa2, ya, e, vers), (V, iV0, xv, yv2, e, -vers))
+        def manque(kk):
+            c, i, x, _, _ = vol(max(0, kk))
+            return max(0., vers * (x - S.cam.x) + cote(c, i, vers, -vers) * e + 50 - 960 / S.cam.z)
+        S.cam.x += vers * sum(manque(k - n) for n in range(4)) / 4
     if fond:
-        fond(S, X, Y) if callable(fond) else decor(S, d=vers * 11 * q ** 1.45 * ejec / 6, v=26 * clamp((k - 6) / 4) * ejec / 6)
+        fond(S, X, Y) if callable(fond) else decor(S, d=vers * 11 * q ** 1.45 * ejec / 6 + .8 * (S.cam.x - 960), v=26 * clamp((k - 6) / 4) * ejec / 6)
     impact_fort(S, k, X, Y, coul, r=r, var=var, ray=rayons, tenu=tenu)
-    g = kf(k, (0, 1.12), (3, 1., 'out'))                         # la victime est écrasée par le choc puis reprend sa forme
-    # arrêt sur l'impact (elle tremble, collée au poing), puis elle est VRAIMENT éjectée, avec l'image suivante de sa planche
-    ej = ejec * e / 18 * q ** 1.45
     tr = 5 * (-1) ** k * clamp(1 - k / 6)
-    V, iV = corps_a(V, iV0, k, ejec)
+    cV, iV, xk, yk, ej = vol(k)
     if k >= 7:
         iA = APRES.get((A, iA), iA)
     if V in (EN, TN):                                            # pose dessinée pour ce moment : on la penche à peine
         rv *= .35
     rot = rv * vers * (1 + .02 * k)
-    for j in (2, 1):                                             # traînée courte pendant l'éjection
+    for n in (2, 1):                                             # traînée courte pendant l'éjection
         if q > 1:
-            S.perso(V, iV, xv + (k * dv + ej * (1 - .22 * j)) * vers, yv2 + dy * k, e, vers=-vers, rot=rot, al=.26 / j)
-    S.perso(V, iV, xv + (k * dv + ej) * vers + tr, yv2 + dy * k - .25 * ej, e, vers=-vers, rot=rot + (.012 if V in (EN, TN) else .035) * ej * vers, sx=2 - g, sy=g, ombre=ombre)
+            S.perso(cV, iV, xk - vers * n * (.22 * ej + dv), yk, e, vers=-vers, rot=rot, al=.26 / n)
+    S.perso(cV, iV, xk + tr, yk, e, vers=-vers, rot=rot + (.012 if V in (EN, TN) else .035) * ej * vers, sx=2 - g, sy=g, ombre=ombre)
     S.perso(A, iA, xa2 + .22 * ej * vers, ya, e, vers=vers, rot=ra, ombre=ombre)
     if devant:
         impact_devant(S, k, X, Y, R, var, etin, A=A_)

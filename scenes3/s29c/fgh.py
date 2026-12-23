@@ -271,7 +271,6 @@ def g2_echange(S):
     S.cam.r = (-5, -2, 4, 6, 2, -3, -6, 0)[n]
     S.cam.z = (1., 1.14, 1.02, 1.2, 1.05, 1.16, 1.08, 1.25)[n] + .012 * k
     S.cam.x = 960 + (-60, 40, 90, -90, 60, 100, -80, 0)[n]
-    decor(S, d=420 * n + (-6 if q == 'E' else 6) * k, z=1.7)
     e = 16
     (cE, ie), (cT, it) = pz(E, ie), pz(T, it)
     if q == 'E':
@@ -286,6 +285,9 @@ def g2_echange(S):
         xe, ye = xv + (5 * k if q == 'T' else 1.5 * k), yv
         if k >= 5 and q == 'T':
             cE, ie = corps_a(cE, ie, k)
+    (c1, i1), (c2, i2) = pz(E, ECH[n][0]), pz(T, ECH[n][1])           # cadré sur les poses du contact : tout le monde en entier
+    cadre(S, (c1, i1, 1200 if q == 'E' else xv, ye, e, -1), (c2, i2, xv if q == 'E' else xt, yt, e, 1), marge=40)
+    decor(S, d=420 * n + (-6 if q == 'E' else 6) * k, z=1.7)
     S.eclat(X, Y, 380 if q in 'ET' else 250, k, {'E': 'feu', 'T': 'vert', 'p': 'sable', 'c': 'feu'}[q], n, 10, tenu=3)
     if q == 'p' and k < 7:
         S.onde(X, Y, 80 + 80 * k, .6 * (1 - k / 7))
@@ -337,7 +339,7 @@ def g3_deux_lumieres(S):
         S.lumiere(*tr[-1], 34, BLANC, 1., 'boule')
 
 
-@M.plan(1, sons=[(2, 'gros', 1.2), (2, 'cri', .6)])
+@M.plan(1, sons=[(0, 'dash', .6), (3, 'gros', 1.2), (3, 'cri', .6)])
 def g4a_crochet(S):
     t = S.t
     if t < 3:
@@ -379,8 +381,8 @@ def g5_coup_croise(S):
         S.cam.r = -8
         decor(S, z=1.9, flou=6, lum=.8)
         u = _e(t / h, 'in2')
-        S.cone(-300, 700, 300 + 760 * u, 610, 40, 250, VERT, .85)
-        S.cone(2220, 320, 1620 - 760 * u, 440, 40, 250, ORANGE, .85)
+        S.cone(-900, 840, -160 + 700 * u, 780, 40, 250, VERT, .8)
+        S.cone(2820, 520, 2080 - 700 * u, 600, 40, 250, ORANGE, .8)
         S.perso(T, '7_2', -160 + 700 * u, 760, 34, vers=1)
         S.perso(E, '1_14', 2080 - 700 * u, 590, 34, vers=-1)
         return
@@ -637,7 +639,7 @@ def colle_pieds(S, x, y, e):
     S.perso(TN, 'ecrase_pieds1', x - fx * e, y - fy * e, e, vers=1)
 
 
-@M.plan(3.93, sons=[(0, 'dash', 1.2), (20, 'dbz/charge/charge_montee_04', .8), (34, 'dash', 1.), (44, 'cri', .8)])
+@M.plan(3.93, sons=[(0, 'dash', 1.2), (12, 'gros', 1.1), (13, 'mal', .7), (20, 'dbz/charge/charge_montee_04', .8), (34, 'dash', 1.), (44, 'cri', .8)])
 def g16_chute_finale(S):
     """La même chute que tout à l'heure, à l'envers des rôles : Erzo dessous, Tango dessus."""
     t = S.t
@@ -646,10 +648,15 @@ def g16_chute_finale(S):
         cielO(S, (0, 140), x0=1200)
         S.lignes(26, 90, 320, .55, coul=(255, 236, 200))
         ye = 700 + 14 * math.sin(t * .7)
-        yt = kf(t, (0, 200), (14, 380, 'out'), (30, 400))
         S.cone(1010, ye - 1400, 1010, ye, 30, 420, VERT, .8)
-        S.perso(EN, 'ecrase1', 1000, ye, 13, vers=-1, rot=5 * math.sin(t * .5))
-        S.perso(*((TG, '5_11') if t < 14 else (TN, 'ecrase_pieds1')), 930, yt - 40, 13, vers=1)
+        i = 'projete1' if t % 8 < 4 else 'projete2'
+        S.perso(EN, i, 1000, ye, 13, vers=-1)
+        tx, ty = repere(EN, i, 'touche', -1)
+        if t < 12:
+            S.perso(TG, '5_11', 1000 + tx * 13, ye - kf(t, (0, 760), (12, 430, 'in2')), 13, vers=1)
+        else:
+            colle_pieds(S, 1000 + tx * 13, ye + (ty - 2) * 13, 13)       # les deux semelles sur le ventre d'Erzo
+            S.lumiere(1000 + tx * 13, ye + ty * 13, 260 * clamp(1 - (t - 12) / 6), BLANC, 1., 'halo') if t < 18 else None
         S.eclairs(960, 560, 520, VERT, 4)
         return
     k, n = t - 30, S.n - 30
@@ -663,8 +670,10 @@ def g16_chute_finale(S):
     e = kf(k, (0, 17), (n, 7, 'lin'))
     S.ombre(960, 560, 50 + 170 * k / n, .6)
     S.cone(300, -500, 950, 520, 380, 110, VERT, .8)
-    S.perso(EN, 'ecrase1', 980, 600, e, vers=-1)
-    colle_pieds(S, 960, 590, e * 1.05)
+    i = 'projete1' if t % 8 < 4 else 'projete2'
+    S.perso(EN, i, 980, 600, e, vers=-1)
+    tx, ty = repere(EN, i, 'touche', -1)
+    colle_pieds(S, 980 + tx * e, 600 + (ty - 2) * e, e)
     S.secoue(1 + t % 2, 6 + 14 * k / n, 6)
 
 
