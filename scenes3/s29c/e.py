@@ -143,7 +143,7 @@ def ville_horloge(S, hh, mm):
 # =================================================================== E : 112-144, en l'air
 @M.plan(2, sons=[(4, 'mega', 1.2), (4, 'mal', .8), (17, 'dash', 1.1), (27, 'dash', .8)])
 def e1_decolle(S):
-    """Il le lâche… et le cueille au vol : uppercut. Erzo part droit vers le ciel, Tango saute derrière lui."""
+    """Il le lance en l'air… et le cueille au vol : uppercut. Erzo part droit vers le ciel, Tango saute derrière lui."""
     t = S.t
     e, xa, ya = 18, 800, 700
     if t < 4:
@@ -151,8 +151,13 @@ def e1_decolle(S):
         xv, yv, _, _ = contact(TN, 'uppercut2', xa, ya, e, 1, EN, 'tete_arriere1', -1)
         cadre(S, (TN, 'uppercut2', xa, ya, e, 1), (EN, 'tete_arriere1', xv, yv, e, -1))
         decor(S)
-        S.perso(EN, 'flotte1', xv + 10, yv - 26 * (4 - t), e, vers=-1, rot=6, flou=(0, 30))
-        S.perso(TN, 'uppercut1', xa - 40 + 10 * t, pieds(TN, 'uppercut1', pieds_y(TN, 'uppercut2', ya, e), e), e, vers=1)
+        y = yv + kf(t, (0, 210), (1, 110), (3, -20, 'out'))       # il part de la main de Tango, lancé vers le haut
+        S.perso(EN, 'flotte1', xv - 50 + 20 * t, y, e, vers=-1, rot=2 * t, flou=(0, 26))
+        sol = pieds_y(TN, 'uppercut2', ya, e)
+        if t < 1:
+            S.perso(TN, 'saisit1', xa - 60, pieds(TN, 'saisit1', sol, e), e, vers=1)
+        else:                                                     # …et il se ramasse aussitôt dessous
+            S.perso(TN, 'uppercut1', xa - 40 + 10 * t, pieds(TN, 'uppercut1', sol, e), e, vers=1)
         return
     k = t - 4
     if k < 13:
