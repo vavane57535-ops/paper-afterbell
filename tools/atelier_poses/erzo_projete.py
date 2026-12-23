@@ -319,6 +319,107 @@ rrrrrddrrrrrdddddd##
     return c
 
 
+def _corps_sur_dos(c, x, y, b=None):
+    """Torse, tête et bras proche d'`ecrase1` (sans les jambes ni le bras éloigné), à plat sur le sol."""
+    b = grille('erzon', 'ecrase1') if b is None else b
+    c.met(poly(b, [(16, 18), (22, 17), (22, 12), (24, 4), (56, 4), (56, 24), (16, 24)]), x, y)
+
+
+def _jambes_retombees(c, x, y):
+    """Jambe éloignée allongée au sol, bout du pied vers le ciel ; jambe proche pliée, genou en l'air, pied à plat (sol = y + 23)."""
+    loin = _JAMBE_HAUT.copy()
+    for u, v in (('R', 'r'), ('W', 'w'), ('w', 'q'), ('G', 'g'), ('J', 'A'), ('r', 'd')):
+        loin[_JAMBE_HAUT == u] = v
+    c.dessine(x + 15, y + 18, """
+###########
+rrrrrrrrrrr
+ddddddddddd
+###########
+""")
+    c.met(rect(loin, 0, 0, 10, 10), x + 4, y + 13)
+    c.dessine(x + 15, y + 8, """
+   ####
+  #RRRR##
+  #RRRRRR#
+ #RRr#RRRR##
+ #Rr#.#rRRRR##
+ #Rr#  #rRRRRR#
+#RRr#  #drRRRRR
+#Rr#    #drRRRR
+#Rr#     #drRRR
+          #drRR
+           #rRR
+""")
+    c.met(serre(rect(src('erzo', '0_0'), 5, 26, 14, 32)), x + 11, y + 17)
+
+
+@pose('erzon', 'sur_dos1', "étendu sur le dos après l'écrasement, un genou en l'air, l'autre jambe à plat, bras étalé, hurle vers le ciel", refs=('16_5', '0_0'))
+def _():
+    c = Toile(74, 30)
+    _corps_sur_dos(c, 15, 1)
+    _jambes_retombees(c, 7, 1)
+    c.px((37, 14, '#'), (37, 15, 'R'), (38, 15, '#'), (37, 16, 'R'), (38, 16, 'R'), (39, 16, '#'), (37, 17, 'R'), (38, 17, 'R'))        # haut de la hanche fermé
+    return c
+
+
+@pose('erzon', 'sur_dos2', "étendu sur le dos : décolle la tête et les épaules en serrant les dents, appuyé sur une main", refs=('16_5', '0_0'))
+def _():
+    b = grille('erzon', 'ecrase1')
+    c = Toile(74, 34)
+    _corps_sur_dos(c, 15, 6, poly(b, [(16, 17), (30, 17), (30, 24), (16, 24)]))
+    # épaules décollées, dreads qui retombent jusqu'au sol derrière la main
+    c.dessine(32, 18, """
+     #RRRRRR
+    #RRRRRRRR
+   #RRRRRRRRRR
+  #RRRRRRRRRRRr
+ ##RRRRRRRRRRRrr
+#RRRRRRRRRRRRrrdd
+RRRRRRRRRRRrrdddd#
+RRRRRRRRRrrrdd###
+RRRRRRrrrrdd##
+rrrrrrddddd##
+################
+""")
+    c.dessine(47, 20, """
+rrRRRrrRRd
+drrRRrrRRr#
+#drrRRdrRRr#
+##drrRRdrRRr##
+ #ddrrRRddrRRr##
+ ##ddrrrddrrRRrd#
+  ##ddrrrddrrrddd##
+   ##ddddd##ddddddd#
+ ####################
+""")
+    c.met(poly(b, [(24, 4), (46, 4), (46, 16), (35, 18), (23, 18)]), 14, 2)
+    c.dessine(38, 16, """
+ #YYYYYYO#
+.#WqWqW#YO#
+.#WWWWW#OOo#
+.##qWq#OOo#
+  ####Ooo#
+""")
+    m = miroir(_bout_de_main())
+    m[m == 'w'], m[m == 'q'] = 'W', 'w'
+    c.met(serre(m), 47, 23)
+    _jambes_retombees(c, 7, 6)
+    c.px((36, 18, '#'), (36, 19, 'R'), (37, 19, 'R'), (38, 19, '#'))
+    # finitions : pixels égarés, creux sous la tête, menton
+    c.dessine(37, 16, """
+.
+.
+#
+""")
+    c.dessine(52, 18, """
+rRRRr
+rRRr#
+rRRrr#
+""")
+    c.px((45, 25, 'd'), (43, 26, '#'), (44, 26, 'd'), (45, 26, '#'), (46, 26, '#'))
+    return c
+
+
 def _main_haute():
     """Main de 18_4, bras tendu vers le haut : doigts et pouce bien visibles, poignet en bas (9 x 11)."""
     return serre(rect(src('erzo', '18_4'), 7, 0, 15, 10))

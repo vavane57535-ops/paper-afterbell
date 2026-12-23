@@ -680,7 +680,7 @@ def h1_beton(S):
     S.cam.z = kf(k, (0, 1.3), (12, 1., 'out'), (110, 1.08))
     cour_defoncee(S, clamp(k / 5))
     if k > 8:
-        S.perso(EN, 'a_terre1', XC + 20, YC + 66, 8, vers=1, anc='p', lum=.9)      # la tête reste à droite
+        S.perso(EN, 'sur_dos1', XC + 20, YC + 66, 8, vers=-1, anc='p', lum=.9)     # tombé sur le dos, il y reste ; la tête à droite
         if k > 12:                                               # Tango a sauté de côté ; il se redresse
             S.perso(TG, '10_2' if k < 30 else '8_0' if k < 52 else '10_0', XT, YT, 8, vers=1, anc='p', ombre=YT + 2)
     r = kf(k, (0, 200), (14, 900, 'out'), (60, 1100))
@@ -705,13 +705,13 @@ def h2_silence(S):
         cour_defoncee(S)
         S.im = cv2.GaussianBlur(S.im, (0, 0), max(.6, 2.2 * S.R))
         S.ombre(XC + 10, YC + 64, 210, .55)
-        S.perso(EN, 'a_terre2' if 8 < t < 28 else 'a_terre1', XC + 20, YC + 66, 8.6, vers=1, anc='p', lum=.95)       # il essaie de se relever… et retombe
+        S.perso(EN, 'sur_dos2' if 8 < t < 28 else 'sur_dos1', XC + 20, YC + 66, 8.6, vers=-1, anc='p', lum=.95)       # il essaie de se relever… et retombe
         S.secoue(t - 28, 7, 6)
     else:
         k = t - m
         S.cam.z = 1.08
         cour_defoncee(S)
-        S.perso(EN, 'a_terre1', XC + 20, YC + 66, 8, vers=1, anc='p', lum=.9)
+        S.perso(EN, 'sur_dos1', XC + 20, YC + 66, 8, vers=-1, anc='p', lum=.9)
         S.perso(TG, boucle(ids('tango', '4_0', '4_7'), t, 6), XT - 3.2 * k, YT, 8, vers=-1, anc='p', ombre=YT + 2)
         pierres(S, 999)
         S.assombrit(clamp((S.n - 2 - t) / 26))

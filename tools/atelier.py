@@ -304,7 +304,7 @@ def controle(planche, nom, g=None):
     aire = pl.sum()
     if not 420 <= aire <= 1000:
         e.append(f'surface {aire} px (les vraies poses font 480 à 800 px)')
-    if max(g.shape) > 56:
+    if max(g.shape) > (60 if g.shape[0] <= 24 else 56):         # étendu au sol, dreads et jambes comprises : jusqu'à 60
         e.append(f'taille {g.shape[1]}x{g.shape[0]} : trop grand')
     return e
 
