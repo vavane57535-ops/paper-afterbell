@@ -295,15 +295,46 @@ def _():
     c.met(sans(rect(h, 0, 0, 24, 17), (9, 14, 12, 17)), x, y)                 # tête, torse
     c.met(sans(rect(a, 0, 10, 15, 16), (7, 10, 15, 12)), x - 2, y + 1)        # bras arrière (5_4)
     c.met(rect(j, 7, 24, 18, 35), x + 3, y - 3)                               # jambe d'appui
-    c.met(_botte_pend(), x + 23, y + 21)
+    c.met(_botte_pend(), x + 20, y + 21)
     c.dessine(x + 16, y + 14, """
            ####
         ###gGGg#
      ##dgGGGGGGg#
    #ggGGGGggGGGd#
-  #GGGGggdd#dGGd#
-  #dGGgd## #dGGd#
- #dGgd#  #dGGd#
- dGgd#  #dGgd#
+  #GGGGgddddGGGd#
+  #dGGgd###dGGgd#
+ #dGgd# #dGGgd#
+ dGgd# #dGgd##
+""")
+    c.px((x + 24, y + 10, '#'), (x + 24, y + 11, '#'), (x + 25, y + 10, '.'))
+    # bras éloigné, plus sombre, lui aussi rejeté en arrière
+    c.dessine(x + 3, y + 17, """
+          ##
+  ####  ##c#
+ #wwqq##ccc#
+ #wwwqq#c##
+ #qwqqq##
+  ####
+""")
+    return c
+
+
+@pose('tangon', 'coude1', "coup de coude vers la droite : buste lancé, avant-bras replié, poing contre la poitrine",
+      refs=('7_2', '8_7'), frappe=(32, 16))
+def _():
+    b = src('tangoc', '7_2')
+    c = Toile(40, 34)
+    c.met(sans(b, (19, 14, 38, 19), (25, 13, 38, 19), (32, 12, 38, 19)), 0, 0)
+    c.dessine(15, 13, """
+          ####
+    ####ccCCCC##
+  rccCCCCCCCCCCc#
+ccc##cccCCCCCCCCc#
+ ##qWq####cCCCCc#
+ #WWWWq##cCCcc##
+#WWWWWWq#ccc##
+#qWwWWw#####
+ #qWWw#
+  ####
 """)
     return c

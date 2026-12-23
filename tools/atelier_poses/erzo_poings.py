@@ -157,4 +157,64 @@ def _():
     return c.nettoie()
 
 
+def _missile(meches, pieds, dy=0):
+    """Erzo à l'horizontale, les deux poings en avant (tête et torse de 7_19)."""
+    e = src('erzo', '7_19')
+    c = Toile(60, 32)
+    Y = 2
+    # poing éloigné, gris, derrière la tête
+    c.met(loin(poing()), 1, Y + 7 - dy)
+    c.dessine(14, Y + 9 - dy, """
+###
+rrr
+ddd
+""")
+    # tête, torse et jambes ; le bras arrière et le bras avant d'origine sont enlevés
+    c.met(sans(e, (0, 11, 14, 19), (15, 13, 16, 15), (33, 8, 39, 12), (31, 9, 32, 11), (31, 13, 39, 14)), 0, Y)
+    # sourcil froncé, dents serrées
+    c.dessine(20, Y + 7, """
+rRRr
+rRrW
+rrWW
+""")
+    c.dessine(24, Y + 13, """
+Y####
+YWwW#
+YY###
+""")
+    meches(c, Y)
+    # épaule, dos tendu
+    c.dessine(29, Y + 13, """
+ #############
+ WRRRRRRRRRRrR
+#RWWRRRRrrddd#
+""")
+    # bras avant tendu sous le menton, gros poing blanc
+    c.dessine(13, Y + 16, """
+ #########
+ rrrrrrrrrr#####RW
+ RRRRRRRRRRRRRRRRR
+ ddddddddddddddddr
+""")
+    c.met(poing(), 0, Y + 15 + dy)
+    if pieds:
+        pieds(c, Y)
+    return c.nettoie()
+
+
+@pose('erzon', 'poings1', "vole à l'horizontale comme un missile, les deux poings tendus en avant, visage furieux",
+      refs=('7_19', '7_2', '18_13'), frappe=(0, 20))
+def _():
+    def m(c, Y):
+        c.dessine(29, Y + 7, """
+     #drrrrdd
+    rr##drrrrdd
+  rrrd###ddrrd##
+  drrrdd###dd#
+ rdddrrrdd###
+ ##d##ddd##
+""")
+    return _missile(m, None)
+
+
 # ------------------------------------------------------------------ fin

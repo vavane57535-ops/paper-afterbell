@@ -165,3 +165,214 @@ C#qWWWWq#
    ####
 """)
     return c.nettoie()
+
+
+# main ouverte en étoile (vraie main de tangoc 5_3, retournée vers la droite)
+def _etoile():
+    return serre(miroir(rect(src('tangoc', '5_3'), 0, 9, 10, 20)))
+
+
+@pose('tangon', 'a_genoux1', "un genou à terre, une main au sol, l'autre sur le genou, reprend son souffle, regard mauvais vers la droite",
+      refs=('tango:14_1', 'tango:10_2'))
+def _():
+    m = miroir(src('tango', '14_1'))
+    t = src('tango', '10_2')
+    c = Toile(40, 40)
+    c.met(sans(rect(m, 0, 16, 26, 27), (19, 16, 26, 17), (6, 16, 8, 17)), 3, 8)
+    # bras éloigné posé sur le genou
+    c.dessine(17, 23, """
+ ####
+#cCCC###
+ ##ccwwW#
+  ##qwWWw#
+    #qww#
+     ###
+""")
+    c.met(sans(rect(t, 0, 0, 22, 18), (3, 15, 10, 18), (19, 14, 22, 18), (0, 17, 11, 18), (6, 14, 7, 14)), 4, 6)
+    return c.nettoie()
+
+
+@pose('tangon', 'essuie1', "s'essuie la bouche du dos du gant, sourire en coin, l'autre poing relâché",
+      refs=('tango:9_4', 'tango:10_8'))
+def _():
+    s = src('tango', '9_4')
+    c = Toile(36, 40)
+    c.met(sans(s, (17, 16, 23, 25)), 0, 0)
+    c.dessine(14, 9, """
+   ####
+ ##WWWw#
+ #WWWWWw#
+ #wWWWWW##
+ #wwWWWw#C#
+  #qwww##CC#
+  ######cCCc#
+  #cC## #cCCc#
+  ##cCC###cCCc#
+   #cCCCCCCCcc#
+    ##ccCccc##
+      ######
+""")
+    c.dessine(15, 21, """
+ #
+""")
+    return c.nettoie()
+
+
+@pose('tangon', 'paume1', "arme une paume d'énergie : ramassé, main en griffe ramenée derrière la hanche, l'autre paume en visée devant lui",
+      refs=('tango:10_2', 'tango:2_3'), frappe=(4, 19))
+def _():
+    s = src('tango', '10_2')
+    m = src('tango', '2_0')
+    c = Toile(44, 40)
+    c.met(sans(s, (0, 15, 6, 22), (19, 14, 26, 20)), 6, 0)
+    c.met(serre(rect(m, 0, 14, 8, 23)), 0, 14)
+    c.dessine(8, 15, """
+   #CCC
+ ##cCCc#
+#cCCc##
+#cc##
+""")
+    c.dessine(24, 13, """
+ ####
+#cCCC###
+##ccCCCc
+  ##cccc
+    ####
+""")
+    c.met(serre(rect(src('tango', '6_8'), 22, 9, 30, 17)), 31, 10)
+    return c.nettoie()
+
+
+@pose('tangon', 'paume2', "lance la paume d'énergie : fendu vers la droite, bras tendu, main grande ouverte",
+      refs=('tango:6_8', '8_6', '5_3'), frappe=(37, 15))
+def _():
+    s = src('tango', '6_8')
+    a = src('tangoc', '7_2')
+    c = Toile(48, 40)
+    c.met(sans(s, (22, 6, 30, 18), (20, 14, 22, 18)), 0, 0)
+    c.dessine(9, 14, """
+ #################
+##frccccCCCCCCC#C#
+####CCCCCCCCCCC#C#
+##########cccccc##
+          ######
+""")
+    c.met(_etoile(), 25, 8)
+    return c.nettoie()
+
+
+@pose('tangon', 'lance1', "prêt à lancer : bras armé très haut derrière la tête, main ouverte vers le haut, l'autre bras devant pour viser",
+      refs=('10_5', '5_12'), frappe=(5, 4))
+def _():
+    s = src('tangoc', '10_5')
+    c = Toile(44, 52)
+    c.met(sans(s, (0, 9, 4, 19), (4, 10, 8, 16), (5, 17, 10, 19)), 9, 8)
+    c.dessine(9, 17, """
+     dgGG
+    dgGGG
+    ggGGG
+   dgg#gG
+   dg#dgGg
+  dg#.dggd
+  d#..dg#
+      d#
+""")
+    c.dessine(1, 11, """
+    #cCc#
+    #cCc#
+    #cCc#
+    #cCc#
+   #cCCc#
+   #cCc#
+   #cCc#
+   #cCc#
+   #cCCc#
+   #cCCCc###
+   ##cCCCCCc####
+    ##ccCCCCCCCC##
+      ###cccCCCCCc#
+         #####cccc#
+              ###
+""")
+    c.dessine(0, 0, """
+ ##.##....##
+#WW#WW#..#WW#
+#Ww#WW#.#WWw#
+#WW#WWW##WWw#
+ #WWWWWWWWw#
+ #wWWWWWWWq#
+  #qWWWWwq#
+   #qwwq##
+    #cCc#
+    #cCc#
+    #cCc#
+""")
+    return c.nettoie()
+
+
+@pose('tangon', 'lance2', "vient de lancer : buste jeté en avant, bras lancé vers la droite, main ouverte",
+      refs=('7_2', '8_7', 'tango:1_6'), frappe=(36, 24))
+def _():
+    s = src('tangoc', '7_2')
+    c = Toile(48, 40)
+    c.met(sans(s, (24, 12, 38, 19)), 0, 0)
+    c.dessine(16, 13, """
+#gGGGg#YYYO#
+ggg##frccc###
+##cC#cCCCCCcc##
+#cCc###cCCCCCCc##
+#cc## ###cCCCCCCc#
+         ##cCCCC#C#
+           ##cc#C#
+             ####
+""")
+    c.met(_etoile(), 30, 17)
+    return c.nettoie()
+
+
+@pose('tangon', 'uppercut1', "uppercut, armé : ramassé très bas, poing au ras du sol, l'autre garde devant le visage",
+      refs=('tango:10_5', 'tango:10_2'))
+def _():
+    s = src('tango', '10_5')
+    c = Toile(44, 40)
+    c.met(rect(s, 7, 18, 34, 27), 2, 4)
+    c.met(sans(s, (0, 14, 6, 23), (7, 18, 34, 27)), 2, 6)
+    return c.nettoie()
+
+
+@pose('tangon', 'uppercut2', "uppercut, déplié : poing au ciel vers la droite, corps étiré, un pied qui décolle",
+      refs=('10_1', '10_4'), frappe=(30, 2))
+def _():
+    s = src('tangoc', '10_1')
+    j = miroir(src('tangoc', '10_4'))
+    c = Toile(44, 60)
+    c.met(sans(rect(s, 0, 0, 28, 19), (23, 5, 28, 13), (20, 10, 28, 17), (19, 14, 28, 17)), 0, 8)
+    c.met(sans(rect(j, 5, 22, 22, 41), (17, 22, 22, 26)), 2, 5)
+    c.dessine(18, 8, """
+        ####
+       #cCc#
+      #cCCc#
+      #cCc#
+     #cCCc#
+     #cCc#
+    #cCCc#
+    #cCc#
+   #cCCc#
+  #cCCc#
+ #cCCc#
+#cCCc#
+#CCc#
+#cc#
+ ##
+""")
+    c.dessine(24, 0, """
+   ####
+  #WWWW#
+ #WWWWWW#
+ #WwWWWW#
+ #wqWWWWq
+ #w#WWWw#
+ #qwWWw#
+  ##qq##
+""")
+    return c.nettoie()

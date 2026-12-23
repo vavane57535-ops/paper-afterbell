@@ -318,18 +318,18 @@ def tete_frappee():
     e = src('tango', '10_7')
     c = Toile(30, 24)
     c.met(poly(e, [(5, 9), (18, 0), (25, 0), (22, 5), (27, 8), (26, 13), (19, 15), (8, 15), (6, 12)]), 0, 0)
-    c.dessine(5, 11, """
-  mRRRmdmmmmGgGmmd
-  dmmmgGGGgGGgGGGgdd
-  gG##GGGG##gGGGGg#
- dgGGG#GG#GGGgGgg#.
-##ooG##GG##GOOgg#..
-#oOOOOYYYOOOYYO#...
- oOY######OYYOo#
- oY#WWqWWW#OYo#
- oO#RRRRRR#Oo#
-  oO######Oo#
-   ooooooo
+    c.dessine(4, 11, """
+   mRRRmdmmmmGgGmmd
+   dmmmgGGGgGGgGGGgdd
+   gG##GGGG##gGGGGgdd.....
+  dgGGG#GG#GGGgGgd#......
+ ##oG##GG##GGGOgg#...
+ oOOOYYYOGGGOYYO#....
+oOY####YYOOOYYYo#
+oY#WqWW#OYYYYYo#.
+oO#RRRR#oYYYOo#..
+ oO####oOOOo##...
+  oooooo####.....
 """)
     return c.g
 
@@ -339,6 +339,90 @@ def tete_frappee():
 def _():
     c = Toile(48, 48)
     b = src('tangoc', '8_19')
-    c.met(sans(b, (0, 0, 30, 9), (3, 10, 20, 13), (9, 14, 16, 15)), 3, 5)
-    c.met(tete_frappee(), 0, 0)
+    c.met(rect(b, 0, 21, 30, 33), 4, 6)
+    c.met(loin(poly(b, [(17, 14), (22, 13), (26, 10), (30, 10), (30, 19), (21, 19), (17, 16)])), 3, 5)
+    c.dessine(18, 18, """
+ #####
+ #cccc
+##CCCc
+ #####
+""")
+    c.dessine(8, 19, """
+ #########
+#cCCc##rf###
+#cCCcc##fO##
+ #ccCcc##OY#
+ #ccCCcc##OY#
+  ##ccCc##OY#
+   ##cCcc#OYg#
+    ##ccc##OgG#
+      ####gGGgg
+""")
+    c.met(poly(b, [(0, 14), (10, 13), (10, 18), (7, 20), (0, 20)]), 0, 6)
+    c.met(tete_frappee(), 1, 0)
+    return c
+
+
+def botte_plate():
+    """Botte avant de tangoc 8_19, à plat, avec sa chaussette : 13 x 8."""
+    return serre(rect(src('tangoc', '8_19'), 17, 25, 30, 32))
+
+
+@pose('tangon', 'joue2', "la suite : le buste est parti vers la gauche, déséquilibré, un pied en l'air, les bras battent l'air",
+      refs=('tango:10_7', '8_19', '8_21'), touche=(18, 17))
+def _():
+    c = Toile(56, 50)
+    # bras éloigné, puis jambe levée
+    c.met(loin(main_ouverte()), 29, 9)
+    c.dessine(20, 15, """
+        ###
+     ###cCc#
+  ###cCCCc##
+  #cCCCc###
+  #cc###
+""")
+    c.met(loin(botte_semelle()), 38, 18)
+    c.dessine(26, 24, """
+       ddggd##
+   dddgggggdcc
+ dggggggggddcc
+ dggggddd###
+ dddd
+""")
+    # jambe d'appui
+    c.met(botte_plate(), 20, 35)
+    c.dessine(23, 27, """
+dgGGGgd
+dGGGgd
+dGGgd
+dGGgd
+dgGgd
+ dGgd
+ dgGd
+  dGd
+""")
+    c.dessine(10, 19, """
+ ##########
+#cCCcc##rf###
+#ccCCCcc#fOO##
+ ##cCCCCc##OYY###
+   ##cCCCcc##OYYO#
+     ##cCCcc###OYOg#
+       ##cccc###OgGGd
+         #######gGGGGd
+              ##dgGGGGd
+               #ddgGGgd
+""")
+    # bras avant, lâché vers le bas
+    c.dessine(6, 21, """
+     ###
+    #cCc#
+   #cCCc#
+   #cCc#
+  #cCc#
+  #ccc#
+  #####
+""")
+    c.met(main_pendante(), 3, 27)
+    c.met(tete_frappee(), 0, 1)
     return c

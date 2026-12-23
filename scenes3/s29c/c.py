@@ -336,18 +336,24 @@ def c15_uppercut_feu(S):
         S.etincelles(1000, 700, t % 9, 14, 30, (255, 190, 80), t // 9)
         return
     if t < h:
-        return S.noir_trace(1000, 1200, 860, 330, var=7, etoile=t == h - 1, ep=320, coul=(255, 236, 200))
+        k = t - h + 3
+        S.cam.z, S.cam.r = 1.05, -2 + 3 * k                       # le poing part du sol
+        decor(S, z=1.6, hor=860, lum=.8)
+        S.perso(F, '49_1', 1000, 250 + 30 * k, 15, vers=1)
+        S.cone(1010, 1300, 1010, 760, 60, 200, ORANGE, .8)
+        return S.perso(E, '10_5', 1040, 780 - 26 * k, 15, vers=-1, etire=(90, 1.08 + .04 * k))
     k = t - h
     S.cam.z = kf(k, (0, 1.24), (4, 1., 'out'), (30, 1.12, 'lin'))
     S.cam.r = 7
-    decor(S, z=1.6, hor=860, lum=.72)
-    y = 850 - 2.2 * k
-    xv, yv, X, Y = contact(E, '10_6', 1020, y, 18, -1, F, '49_1', 1, yv=y - 330, prof=2, ou='haut')
+    cadre(S, (E, '10_6', 1020, 790, 15, -1), (F, '49_1', 1000, 290, 15, 1), marge=20)
+    decor(S, z=1.6, hor=860, lum=.8)
+    y = 790 - 2.2 * k
+    xv, yv, X, Y = contact(E, '10_6', 1020, y, 15, -1, F, '49_1', 1, yv=y - 330, prof=2, ou='haut')
     Y += 40
     impact_fort(S, k, X, Y, 'feu', r=600, tenu=17, dirn=-90)
     S.arc_trainee([(1240 - 40 * i + 14 * i * 0, 1100 - 60 * i) for i in range(9)], 250, ORANGE, .8 * clamp(1 - k / 16))
-    S.perso(F, '49_1', X - 40, Y - 210 - 2 * k, 17, vers=1, rot=-10)
-    S.perso(E, '10_6' if k < 20 else '10_7', 1020, y, 18, vers=-1)
+    S.perso(F, '49_1', X - 34, Y - 190 - 2 * k, 15, vers=1, rot=-10)
+    S.perso(E, '10_6' if k < 20 else '10_7', 1020, y, 15, vers=-1)
     S.aura(X, Y + 10, 190, 230, 'feu', .95 * clamp(1.3 - k / 24), q=8)
     S.etincelles(X, Y, k % 12, 22, 44, (255, 200, 90), k // 12, dirn=-90, ouv=80)
     impact_devant(S, k, X, Y, 270, A=40)

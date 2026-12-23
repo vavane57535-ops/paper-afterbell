@@ -155,17 +155,62 @@ def _():
     c = Toile(46, 42)
     c.met(sans(src('erzo', '9_18'), (0, 0, 13, 24), (14, 12, 17, 15)), 0, 3)
     c.met(quart(serre(rect(src('erzo', '1_0'), 0, 13, 9, 21)), -1), 7, 0)
-    c.dessine(10, 10, """
-#WWw#
-#wwq#
- #RRd#
- #RRr#
- #RRr#
- #RRr#
- #RRr####
- #rRRRRrr#
-  #drrRRR#
-   ##dddd
-     ###
+    c.dessine(9, 9, """
+#WW##.
+.#WWw#
+.#wwq#
+  #RRd#
+  #RRr#
+  #RRr#
+  #RRr#
+  #RRr####
+  #rRRRRrr#
+   #drrRRR#
+    ##dddd
+      ###
+""")
+    return c.nettoie()
+
+
+# main ouverte, trois doigts écartés vers la gauche, poignet à droite (d'après 5_2)
+LACHE = txt("""
+   ####
+ ##WWWW##
+#WWqWWWWw##
+ ##WWWWWWwq
+#WWWqWWWWwq
+ ###WWWWWwq
+  #WWqWWwq#
+  #W##wwq#
+   #  ###
+""")
+
+
+@pose('erzon', 'lance1', "fin d'une projection : les deux bras jetés vers la gauche, mains qui viennent de lâcher, buste penché, jambe arrière en l'air", refs=('10_18', '5_2', '14_0'), frappe=(3, 15))
+def _():
+    c = Toile(52, 40)
+    b = sans(src('erzo', '10_18'), (0, 0, 22, 44), (0, 29, 32, 38), (42, 0, 54, 26), (41, 20, 54, 26), (40, 23, 54, 26), (23, 28, 32, 28))
+    c.met(b, -4, -12)
+    c.dessine(35, 8, """
+r#
+d#
+r#
+r#
+d#
+rd#
+d#
+""")
+    c.dessine(12, 12, """
+ #######
+#rrddddd#
+#dddddddd
+""")
+    c.met(ombre(LACHE), 4, 8)
+    c.met(LACHE, 1, 13)
+    c.dessine(11, 16, """
+###################d
+qRRRRRRRRRRRRRRRRRRr
+qrrrrrrrrrrrrrrrrRR
+###################
 """)
     return c.nettoie()

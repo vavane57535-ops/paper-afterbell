@@ -227,51 +227,86 @@ def _():
 
 # ------------------------------------------------------------------ mur (à droite, jamais dessiné)
 MAIN_MUR = """
-....#.#.#
-...#w#w#w#
-...#w#w#w#
-..#qwwwwq#
-.#qwwwwww#
-#qwwwwwqw#
-.#qwqwwqq#
-..##qwwq#.
-....####..
+.....##.
+....#Ww#
+...#qWw#
+...#qWw#
+.##wqWw#
+#wwwwWq#
+#WwwwqW#
+#wwWWWw#
+#qwwWww#
+.#qqwqq#
+..#####.
+"""
+# pied éloigné, semelle verticale à droite, pointe en bas (d'après 3_24, semelle redressée)
+PIED_MUR_LOIN = """
+#####rrw#.
+#ggg#rrrw#
+#gggrrrrw#
+#gggrAAAw#
+#gg##AAAw#
+#####rrrw#
+....#wrrw#
+....##rrw#
+...#wdrrw#
+..#rrrrrw#
+..#wwwww#.
+..######..
+"""
+# pied proche, même angle (d'après 13_28)
+PIED_MUR_PRES = """
+####.......
+#GGg######.
+#GGg#rRRRW#
+#Ggg#RRRRW#
+##g##JJJJW#
+.####JJJJW#
+....##rRRW#
+.....WrdRW#
+.....rdRRW#
+.....#ddRW#
+......WdRW#
+......#rRW#
+......#Rrw#
+.......###.
 """
 
 
 @pose('erzon', 'accroche1', "accroche 1", refs=('7_18', '3_24', '20_5'))
 def _():
-    c = Toile(42, 36)
-    # main éloignée posée sur le mur, au-dessus des pieds
-    c.met(txt(MAIN_MUR), 29, 0)
+    c = Toile(42, 38)
+    # bras éloigné derrière la tête, main à plat sur le mur, au-dessus des pieds
+    c.met(txt(MAIN_MUR), 31, 0)
     c.dessine(20, 5, """
-      ####
-    ##rrd#
-  ##rrrd#
- #rrdd##
- #dd##
+         ####
+     ###rrrd#
+   ##rrrrdd##
+ ##rrrdd###
+ #rdd##
+ ###
 """)
-    # pied éloigné et pied proche, semelles à plat contre le mur
-    c.met(poly(src('erzo', '3_24'), [(22, 19), (33, 19), (33, 33), (25, 33), (25, 27), (22, 26)]), 7, -12)
-    c.dessine(34, 8, """
-ww#
-rww#
-rrww#
-AAww#
-AAww#
-rww#
+    # jambe éloignée
+    c.met(txt(PIED_MUR_LOIN), 29, 10)
+    c.dessine(23, 11, """
+    ##
+   #rd
+  #rrd
+ #rrd#
+ #rd#
+ #rd#
+ #rdd#
 """)
-    c.met(poly(src('erzo', '13_28'), [(20, 20), (29, 20), (29, 35), (23, 35), (23, 26), (20, 25)]), 11, 0)
-    # tête et dreads de 7_18
+    c.met(txt(PIED_MUR_PRES), 28, 21)
     # corps ramassé : torse à l'horizontale, cuisse et tibia repliés
     c.dessine(12, 17, """
  ##rRRr#rrrrd##
  #dRRRrr#ddddrr#
 #WRRRRRRRRRRRRr##
 #WWRRRRRRRRRRRRr##
-#drRRRRRRrrRRRRr#G
- ##rrrrr##dRRRr#RR#
-  #####..dRRRr#RRd#
+#drRRRRRRrrRRRRr##
+ ##rrrrr##dRRRr#RR
+  #####..dRRRr#RRR
        #dRRRr#RRd#
        #RRRr#RRr#
        #RRRrRRr#
@@ -281,4 +316,43 @@ rww#
 """)
     t = poly(src('erzo', '7_18'), [(10, 0), (35, 0), (35, 14), (31, 13), (23, 13), (24, 16), (20, 18), (10, 18)])
     c.met(t, -9, 4)
+    # bras proche : poing serré, prêt, sous le menton
+    c.met(sans(rect(src('erzo', '1_1'), 0, 11, 9, 20), (8, 11, 9, 12)), 3, 12)
+    c.dessine(12, 21, """
+  #RRR
+ #RRRd
+#RRRr#
+RRRr#
+RRr#
+rd#
+##
+""")
+    c.px((4, 22, '.'), (5, 22, '.'))
+    return c.nettoie()
+
+
+@pose('erzon', 'accroche2', "accroche 2", refs=('7_19', '20_5'), frappe=(0, 14))
+def _():
+    c = Toile(56, 32)
+    c.met(txt(PIED_MUR_LOIN), 46, 3)
+    c.dessine(35, 3, """
+         ##
+       ##rrd
+     ##rrrrd
+    #rrrrdd#
+   #rrrdd##
+  #rrdd##
+ #rrd##
+ rrd#
+""")
+    c.met(txt(PIED_MUR_PRES), 45, 14)
+    c.dessine(33, 15, """
+      ######
+RRRRRRRRRRRR
+RRRRRrRRRRRR
+rrrrddrrrrrr
+############
+""")
+    g = src('erzo', '7_19')
+    c.met(poly(g, [(0, 0), (43, 0), (43, 8), (39, 9), (39, 15), (32, 15), (32, 20), (0, 20)]), 0, 0)
     return c.nettoie()

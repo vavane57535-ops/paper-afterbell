@@ -162,12 +162,12 @@ def _corps_a_genoux(c, dy=0):
        #rrd#
       #rrd#
      ##dd#
-   ##www##
-  #w#w#wwq#
- #qwwwwwwq#
- #wwwwwwwq#
- #qwwwwwq#
-  #######
+   ##wWw##
+  #W#wW#wq#
+ #wWwqwwqwq
+ #wwwqwwwqq
+ #qwwwqqqq#
+  ########
 """)
 
 
@@ -184,9 +184,9 @@ def _():
  RRRRRRRRROO
 ##oOYYYYYYYO
 ###YYYYYYYO#
- #dOO####Od#
-  r#o#rr#o#
-   d#####rd
+ #dOY###YOd#
+  r#O#r#Oo#d
+   ##ooo##rd
 """)
     return c
 
@@ -230,7 +230,16 @@ def _():
     #rrdd#
     #gGGg#
 """)
-    # l'autre poing, serré, en arrière
-    c.met(serre(miroir(rect(src('erzo', '0_21'), 0, 10, 10, 18))), 28, 14)
+    c.g[23:28, 3:7] = '.'                                     # reste de la main d'origine
     c.met(_tete_noire(), 10, 1)
+    # l'autre bras, devant les dreads, poing serré
+    c.met(serre(miroir(rect(src('erzo', '0_21'), 0, 10, 9, 18))), 29, 18)
+    c.dessine(23, 14, """
+ ####
+#rRRr##
+ #rRRRr#
+  ##rRRr#
+    ##rRrw
+      ##
+""")
     return c

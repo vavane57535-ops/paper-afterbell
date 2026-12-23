@@ -181,11 +181,11 @@ def b4_rafale_poings(S):
     S.cam.r = 3 + 1.2 * math.sin(t * .7)
     decor(S, d=26 * t, v=26)
     x = 640 + 2 * t
-    S.perso(EN, ('garde1', 'garde2')[t // 3 % 2], x + 560 + 5 * (t % 2), 600, 17, vers=-1)
+    S.perso(EN, ('garde1', 'garde2')[t // 3 % 2], x + 500 + 5 * (t % 2), 600, 17, vers=-1)
     S.perso(F, ('37_1', '37_2', '37_5')[t // 2 % 3], x - 40, 580, 17, vers=1)
     rg = alea('raf', t // 3)
     for j in range(2):
-        S.eclat(x + 400 + rg.uniform(-90, 60), 560 + rg.uniform(-190, 170), rg.uniform(130, 220), t % 3 + 1 + j, 'bleu', t // 3 + 9 * j, 7)
+        S.eclat(x + 350 + rg.uniform(-90, 60), 560 + rg.uniform(-190, 170), rg.uniform(130, 220), t % 3 + 1 + j, 'bleu', t // 3 + 9 * j, 7)
     S.etincelles(x + 420, 570, t % 7, 12, 40, (200, 240, 255), t // 7, dirn=180, ouv=70)
     S.secoue(3, 13, 14)
 

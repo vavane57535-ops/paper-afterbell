@@ -159,3 +159,43 @@ RRRRRrRR###Rrd
 r##RRRR
 """)
     return c.nettoie()
+
+
+def tete_renversee():
+    """Tête de 0_27 basculée en arrière (colonnes glissées, visage repris) : nez vers le ciel, œil serré, mâchoire qui claque."""
+    return txt("""
+.#..................
+.##...ddddd.........
+.###rrRRRRRdd.......
+.oOodRRRRRRRRdd.....
+oOYYOdR#RRRRRRRd....
+oYYYYodR##RRRRRrd...
+oYYYYYOrRR##RRRrRr..
+#OYYYYYOoorRRdRRRRd.
+do#WYYYYYYOrdRRRrRrd
+d#W##WYYYYOrdRRRRdRr
+droO##WW#YO#rRRRRdRr
+.d#OOO###Y#drRRRRrRr
+..##oOOOO#ddrrRRRrRr
+....#####drd#rRRRrRr
+.........rdrd#rRRdRr
+.........rrrd#rRRdrr
+..........rrd#drR#rd
+..............drR#rd
+...............rr#r#
+...............dr#d#
+................d..#
+................#...
+""")
+
+
+@pose('erzon', 'tete_arriere1', "uppercut sous le menton : tête projetée en arrière, visage vers le ciel, torse cambré, talons qui quittent le sol, bras ballants derrière",
+      refs=('0_27', '12_8', '5_18'), touche=(8, 12))
+def _():
+    c = Toile(56, 56)
+    b = src('erzo', '12_8')
+    # bras ballants derrière (5_18), l'autre plus sombre (18_15)
+    c.met(rect(src('erzo', '5_18'), 25, 21, 39, 31), 0, 0)
+    c.met(rect(b, 16, 15, 29, 40), 0, 4)
+    c.met(tete_renversee(), 14, 0)
+    return c.nettoie()
