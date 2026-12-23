@@ -38,11 +38,14 @@ analysis/             analyses des références (textes + images clés)
 story/                synopsis, découpage, dialogues
 engine/               moteur de rendu (Python + numpy + OpenCV, chaque image = fonction du numéro d'image)
 scenes/               une scène par fichier
-scenes3/              film 3 ; scenes3/s29_combat.py + s29c/{base,ab,c,de,fgh}.py = combat Erzo contre Tango (un décorateur = un plan)
+scenes3/              film 3 ; scenes3/s29_combat.py + s29c/{base,ab,c,d,e,f,gh}.py = combat Erzo contre Tango (un décorateur = un plan)
 engine/compo*.py      film 3 : combats composés plan par plan (compo = dessin, compo_plans = recettes, compo_film = montage calé sur les temps, son, rendu)
-                      `python3 -I scenes3/s29_combat.py liste | planche DEBUT FIN PAS SORTIE | rendu HAUTEUR`
+                      `python3 -I scenes3/s29_combat.py liste | planche DEBUT FIN PAS SORTIE | png DOSSIER F1 F2… | rendu HAUTEUR`
 assets/decors3/       décors peints du film 3 (tools/peint_decors3.py)
 assets/sprites/tangoc/ coups de Tango redessinés avec son look final (mêmes ids que tango0)
+assets/sprites/{erzon,tangon}/ poses dessinées pour ce combat (Erzo regarde à gauche, Tango à droite) ; planches FABRIQUÉES : ne pas les retoucher
+tools/atelier.py + tools/atelier_poses/  la source de ces poses, au pixel (lire atelier_poses/LISEZMOI.md) ;
+                      `python3 -I tools/atelier.py controle | montre F.jpg NOM… | assemble`
 out/                  rendus (ignoré par git)
 ```
 Python : lancer avec `python3 -I` les scripts qui lisent des fichiers du pack. Dépendances installées :
