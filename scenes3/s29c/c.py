@@ -129,7 +129,7 @@ def c7_bloque_la_jambe(S):
     if t < 2:
         return S.gris_etoile(1090, 470, var=5)
     k = t - 2
-    frappe(S, k, F, '33_4', E, '8_19', 610, 610, 19, 1, rouge, 'bleu', prof=5, yv=640, rv=0, dv=.7, da=.7, roul=-5, tenu=12, etin=(255, 240, 190))
+    frappe(S, k, F, '33_4', E, '8_19', 610, 610, 19, 1, rouge, 'bleu', prof=5, yv=640, rv=0, dv=.7, da=.7, roul=-5, tenu=12, etin=(255, 240, 190), ejec=0.)
     S.titre('Erzo: Je t\'ai eu.', ERZO_C) if k > 5 else None
 
 
@@ -151,17 +151,17 @@ def c8_marteau(S):
             a = math.radians(a0 - j * (3 + t * .7))
             z = math.sin(a)
             haut = kf(t, (h - 7, 0), (h, 0))
-            L.append((z, '53_2' if math.cos(a) < 0 else '53_3', 960 + 520 * math.cos(a), 620 + 120 * z - haut, 9.5 + 3.4 * z,
+            L.append((z, '53_2' if math.cos(a) < 0 else '53_3', 960 + 440 * math.cos(a), 620 + 120 * z - haut, 9.5 + 3.4 * z,
                       1 if math.cos(a) < 0 else -1, 1. if j == 0 else .5 - .08 * j))
         for dv in (0, 1):
             for z, im, x, y, e, v, al in L:
                 if (z >= 0) == bool(dv):
                     S.perso(F, im, x, y, e, vers=v, al=al, teinte=(CYAN, .4) if al < 1 else None)
             if dv == 0:
-                S.perso(E, boucle(ids('erzo', '19_10', '19_17'), t, 2), 960, 700, 12, vers=-1, ombre=890)
+                S.perso(E, f'17_{6 + int((a0 - 180) / 45 + .5) % 8}', 960, 700, 12, vers=-1, ombre=890)
         S.lumiere(960, 880, 620 + 20 * (t % 3), CREME, .45, 'anneau', sy=.24)
-        for j in range(3):
-            S.fumee(960 + (-420, 420, 0)[j], 900, 130, (t + j * 9) % 27, 26, var=j + t // 27, n=8)
+        for j in range(2):
+            S.fumee(960 + (-420, 420)[j], 900, 130, (t + j * 9) % 27, 26, var=j + t // 27, n=8)
         return
     k = t - h - 1
     S.cam.z = kf(k, (0, 1.3), (6, 1.1, 'out'))
@@ -455,7 +455,7 @@ def c20_chute(S):
         k = t - 24
         S.cam.r = kf(k, (0, -20), (24, 6))
         S.cam.z = kf(k, (0, .62), (24, 2.6, 'in2'))
-        S.fond('sol_dessus', 300, -500, 1.1, p=1.)
+        S.fond('sol_dessus', 600, -1100, 1.6, p=1.)
         S.ton((.72, .68, .74))
         z = S.cam.z
         S.cam.z = 1.

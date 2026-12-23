@@ -60,6 +60,7 @@ def course(S, v, hor=690, lignes=True, ciel=-430, sens=1, arbres=True, ville=Tru
     t = S.t if t is None else t
     d = v * t * sens
     f = min(96, q8(v * .7))
+    S.aplat((212, 192, 173), (212, 192, 173))     # jamais de coin noir quand la caméra penche
     S.fond('ciel', d * .02 + 300, ciel, p=.12)
     if ville:
         S.fond('ville', d * .10 + 500, base=hor + 30, p=.25)

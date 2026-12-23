@@ -371,6 +371,7 @@ def d17_les_pieds(S):
     k = t - 40
     S.cam.r = 4
     # ras du sol : ses chaussures, les cailloux qui montent, puis les pieds qui décollent
+    S.fond('ciel', 500, -420, p=.15)
     S.fond('arbres', 500, base=760, ech=1.2, flou=17, p=.4)
     S.sol(700, 200, k * 2, haut=560, lum=.8)
     nuit(S)

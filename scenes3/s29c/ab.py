@@ -293,11 +293,11 @@ def b9_poignet(S):
         if j == 6:
             devant = []
         im = '53_2' if math.cos(a) < 0 else '53_3'
-        devant.append((z, (im, 960 + 470 * math.cos(a), 640 + 130 * z, 8.5 + 3 * z, 1 if math.cos(a) < 0 else -1, (1 - j / 7))))
+        devant.append((z, (im, 960 + 400 * math.cos(a), 640 + 130 * z, 8.5 + 3 * z, 1 if math.cos(a) < 0 else -1, (1 - j / 7))))
     for z, (im, x, y, e, v, al) in devant:
         if z < 0:
             S.perso(F, im, x, y, e, vers=v, al=al, teinte=(CYAN, .35) if al < 1 else None)
-    S.perso(E, boucle(ids('erzo', '19_10', '19_17'), k, 2), 960, 720, 10.5, vers=-1, ombre=880)
+    S.perso(E, f'17_{6 + int((a0 - 180) / 45 + .5) % 8}', 960, 720, 10.5, vers=-1, ombre=880)
     for z, (im, x, y, e, v, al) in devant:
         if z >= 0:
             S.perso(F, im, x, y, e, vers=v, al=al, teinte=(CYAN, .35) if al < 1 else None)
