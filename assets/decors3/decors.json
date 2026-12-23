@@ -1,0 +1,413 @@
+{
+ "lumiere": "soleil en haut à droite, ombres lavande vers la gauche",
+ "couleurs": "RVB 8 bits, alpha non prémultiplié (couleur étendue sous le transparent)",
+ "outil": "tools/peint_decors3.py",
+ "plaques": {
+  "ciel.png": {
+   "taille": [
+    3840,
+    1620
+   ],
+   "tuile": "X",
+   "alpha": false,
+   "horizon_y": 1450,
+   "note": "sous l'horizon : brume pêche unie, à couvrir par ville/arbres"
+  },
+  "ciel_haut.png": {
+   "taille": [
+    3840,
+    2160
+   ],
+   "tuile": "X",
+   "alpha": false,
+   "horizon_y": 1650,
+   "note": "plein ciel ; mer de nuages à partir de y=1650"
+  },
+  "nuages_pres.png": {
+   "taille": [
+    3840,
+    900
+   ],
+   "tuile": "X",
+   "alpha": true,
+   "base_y": 900
+  },
+  "ville.png": {
+   "taille": [
+    3840,
+    520
+   ],
+   "tuile": "X",
+   "alpha": true,
+   "base_y": 520,
+   "clocher": [
+    2730,
+    0
+   ]
+  },
+  "arbres.png": {
+   "taille": [
+    3840,
+    560
+   ],
+   "tuile": "X",
+   "alpha": true,
+   "base_y": 560,
+   "dessous_houppiers_y": 430
+  },
+  "cloture.png": {
+   "taille": [
+    3840,
+    300
+   ],
+   "tuile": "X",
+   "alpha": true,
+   "base_y": 300,
+   "piliers_x": [
+    0,
+    480,
+    960,
+    1440,
+    1920,
+    2400,
+    2880,
+    3360
+   ],
+   "haut_muret_y": 210,
+   "haut_grille_y": 76
+  },
+  "sol_course.png": {
+   "taille": [
+    3840,
+    420
+   ],
+   "tuile": "X",
+   "alpha": false,
+   "herbe_y": [
+    0,
+    100
+   ],
+   "bordure_y": [
+    100,
+    140
+   ],
+   "dalles_y": [
+    140,
+    420
+   ],
+   "ligne_de_course_y": 300
+  },
+  "ecole.png": {
+   "taille": [
+    3400,
+    1500
+   ],
+   "tuile": null,
+   "alpha": true,
+   "base_y": 1500,
+   "horloge": {
+    "centre": [
+     1700,
+     278
+    ],
+    "rayon": 132,
+    "heure_peinte": "5 h 10",
+    "longueur_aiguilles": [
+     61,
+     90
+    ]
+   },
+   "porte": {
+    "rect": [
+     1592,
+     1182,
+     216,
+     268
+    ],
+    "seuil_y": 1500
+   },
+   "corniche_centrale_y": 432,
+   "corniche_ailes_y": 556,
+   "faitage_ailes_y": 398,
+   "fronton_sommet": [
+    1700,
+    6
+   ],
+   "drapeaux": [
+    [
+     1300,
+     118
+    ],
+    [
+     2100,
+     118
+    ]
+   ],
+   "corps_central_x": [
+    1210,
+    2190
+   ],
+   "enseigne": [
+    1700,
+    1090
+   ]
+  },
+  "ecole_sans_aiguilles.png": {
+   "taille": [
+    3400,
+    1500
+   ],
+   "tuile": null,
+   "alpha": true,
+   "base_y": 1500,
+   "note": "identique à ecole.png, horloge sans aiguilles (pour les animer)"
+  },
+  "mur.png": {
+   "taille": [
+    2048,
+    2048
+   ],
+   "tuile": "XY",
+   "alpha": false,
+   "travee": 1024,
+   "etage": 1024,
+   "fenetres": [
+    [
+     312,
+     236,
+     400,
+     640
+    ],
+    [
+     1336,
+     236,
+     400,
+     640
+    ],
+    [
+     312,
+     1260,
+     400,
+     640
+    ],
+    [
+     1336,
+     1260,
+     400,
+     640
+    ]
+   ],
+   "appuis_y": [
+    876,
+    1900
+   ],
+   "bandeaux_y": [
+    [
+     0,
+     84
+    ],
+    [
+     1024,
+     1108
+    ]
+   ],
+   "chaines_x": [
+    [
+     -60,
+     60
+    ],
+    [
+     964,
+     1084
+    ]
+   ]
+  },
+  "horloge.png": {
+   "taille": [
+    1400,
+    1400
+   ],
+   "tuile": null,
+   "alpha": true,
+   "centre": [
+    700,
+    700
+   ],
+   "rayon": 690,
+   "rayon_cadran": 524,
+   "rayon_chiffres": 383
+  },
+  "aiguille_h.png": {
+   "taille": [
+    180,
+    460
+   ],
+   "tuile": null,
+   "alpha": true,
+   "pivot": [
+    90,
+    360
+   ],
+   "longueur": 330,
+   "note": "pointe vers le haut ; à l'échelle de horloge.png"
+  },
+  "aiguille_m.png": {
+   "taille": [
+    160,
+    620
+   ],
+   "tuile": null,
+   "alpha": true,
+   "pivot": [
+    80,
+    520
+   ],
+   "longueur": 480,
+   "note": "pointe vers le haut ; à l'échelle de horloge.png"
+  },
+  "sol_dessus.png": {
+   "taille": [
+    2048,
+    2048
+   ],
+   "tuile": "XY",
+   "alpha": false,
+   "dalle_moyenne_px": 290
+  },
+  "herbe_dessus.png": {
+   "taille": [
+    2048,
+    2048
+   ],
+   "tuile": "XY",
+   "alpha": false
+  },
+  "toits.png": {
+   "taille": [
+    3840,
+    800
+   ],
+   "tuile": "X",
+   "alpha": true,
+   "base_y": 800,
+   "faitages_devant": [
+    [
+     0,
+     640,
+     420
+    ],
+    [
+     1060,
+     1820,
+     380
+    ],
+    [
+     1820,
+     2340,
+     470
+    ],
+    [
+     2780,
+     3420,
+     400
+    ],
+    [
+     3420,
+     3840,
+     480
+    ]
+   ],
+   "terrasses": [
+    [
+     646,
+     1048,
+     560
+    ],
+    [
+     2346,
+     2768,
+     530
+    ]
+   ],
+   "note": "faitages/terrasses = [x0, x1, y] où un perso peut courir"
+  },
+  "cratere.png": {
+   "taille": [
+    1600,
+    1600
+   ],
+   "tuile": null,
+   "alpha": true,
+   "centre": [
+    800,
+    800
+   ],
+   "rayon_trou": 430,
+   "rayon_fissures": 750
+  },
+  "banc.png": {
+   "taille": [
+    760,
+    380
+   ],
+   "tuile": null,
+   "alpha": true,
+   "base_y": 374,
+   "assise_y": 206
+  },
+  "lampadaire.png": {
+   "taille": [
+    420,
+    1420
+   ],
+   "tuile": null,
+   "alpha": true,
+   "base_y": 1414,
+   "axe_x": 210,
+   "lanternes": [
+    [
+     90,
+     313
+    ],
+    [
+     210,
+     304
+    ],
+    [
+     330,
+     313
+    ]
+   ]
+  },
+  "buisson_flou1.png": {
+   "taille": [
+    1400,
+    900
+   ],
+   "tuile": null,
+   "alpha": true,
+   "base_y": 900,
+   "note": "premier plan flou, posé en bas"
+  },
+  "buisson_flou2.png": {
+   "taille": [
+    1400,
+    900
+   ],
+   "tuile": null,
+   "alpha": true,
+   "base_y": 900,
+   "note": "premier plan flou, posé en bas"
+  },
+  "feuilles_flou.png": {
+   "taille": [
+    1400,
+    900
+   ],
+   "tuile": null,
+   "alpha": true,
+   "base_y": 0,
+   "note": "premier plan flou, accroché en haut"
+  }
+ }
+}

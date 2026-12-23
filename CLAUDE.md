@@ -38,6 +38,11 @@ analysis/             analyses des références (textes + images clés)
 story/                synopsis, découpage, dialogues
 engine/               moteur de rendu (Python + numpy + OpenCV, chaque image = fonction du numéro d'image)
 scenes/               une scène par fichier
+scenes3/              film 3 ; scenes3/s29_combat.py + s29c/{base,ab,c,de,fgh}.py = combat Erzo contre Tango (un décorateur = un plan)
+engine/compo*.py      film 3 : combats composés plan par plan (compo = dessin, compo_plans = recettes, compo_film = montage calé sur les temps, son, rendu)
+                      `python3 -I scenes3/s29_combat.py liste | planche DEBUT FIN PAS SORTIE | rendu HAUTEUR`
+assets/decors3/       décors peints du film 3 (tools/peint_decors3.py)
+assets/sprites/tangoc/ coups de Tango redessinés avec son look final (mêmes ids que tango0)
 out/                  rendus (ignoré par git)
 ```
 Python : lancer avec `python3 -I` les scripts qui lisent des fichiers du pack. Dépendances installées :
