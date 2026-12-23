@@ -68,7 +68,7 @@ Y####
     return c.nettoie()
 
 
-@pose('erzon', 'souleve2', "tenu par le cou, il s'épuise : tête qui part en arrière, yeux fermés, bouche ouverte, jambes qui battent dans le vide", refs=('0_26', '18_21', '15_3'), touche=(14, 17))
+@pose('erzon', 'souleve2', "tenu par le cou, il s'épuise : tête qui part en arrière, yeux fermés, bouche ouverte, jambes qui battent dans le vide", refs=('0_26', '18_21', '15_3'), touche=(14, 16))
 def _():
     c = Toile(44, 46)
     # jambe proche de 18_21, jambe éloignée de 15_3 (cuisse, chaussette, pied vers le bas)
@@ -83,18 +83,19 @@ def _():
     # tête renversée de 0_26, avec ses dreads
     t = sans(src('erzo', '0_26'), (0, 0, 9, 31), (0, 12, 18, 31), (18, 16, 21, 31), (0, 20, 28, 31))
     c.met(t, 9, 3)
-    # œil fermé, bouche ouverte vers le haut qui cherche l'air
+    # yeux serrés (le même trait en « < » que souleve1), bouche ouverte vers le bas, dents du haut visibles
     c.dessine(19, 5, """
 #dRRrRrrrdR
-##rRRRRRRRRR
-#oORR#RRR#Rd
-oOYYYO###rrd
-oOYYYYYYOor
-#OY###YYOd
-#oY#rr#YO
-d#O#rR#YO
-d#oO##OOo
- r#oOOOoo
+##rRRRR##RRR
+#oOR###RRrR
+oOYYYOR##rR
+oOYYYYYYOorR
+#OYYYYYYOd#
+#oY####YOd
+d#O#WWW#O#
+d#o#rrr#O#
+ r#o#rR#od
+  r#oOOo#r
 """)
     # cou, poitrail
     c.dessine(20, 15, """
@@ -393,17 +394,17 @@ def _():
     e = src('erzo', '12_7')
     # cuisses et jambes qui pendent, pointes de pieds vers le bas
     c.met(sans(miroir(e), (0, 0, 22, 25)), X - 1, Y - 1)
-    # torse de face ; les deux bras plaqués le long du corps, poings aux cuisses
+    # torse de face ; bras proche plaqué le long du corps, poing à la cuisse ; bras éloigné coincé derrière le dos (pas de main visible)
     c.dessine(X, Y + 16, """
     #ddr######rRr#
    #dr#rRWWRr#RRRr#
    #dr#rRRWRr#rRRr#
-  #qwq#rRRRRr#drRr#
- #qwwwq#rRRr####www##
- #wwqww#dRRr##wWWWWw#
- #qwwqw#dRRRr#WWwWWWq#
-  #qqqq#drRRr#WwWWwWq#
-   #### #drRRr#wWwWwq#
+   #dr#rRRRRr#drRr#
+    #dd#rRRr####www##
+     ###dRRr##wWWWWw#
+       #dRRRr#WWwWWWq#
+       #drRRr#WwWWwWq#
+        #drRRr#wWwWwq#
         #dr##Rr##qqq#
 """)
     # tête tournée vers la droite, par-dessus l'épaule

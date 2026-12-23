@@ -4,6 +4,16 @@ from .base import *
 COURSE_F = ids('evan2', '17_0', '17_3')          # course à pleine vitesse (jambes en ruban rouge)
 BOULE_F = ids('evan2', '21_5', '21_8')
 COURSE_E = ids('erzo', '3_19', '4_1')
+FOULEE_F = ids('evan2', '16_0', '16_7')          # la même course, jambes dessinées une à une (vue au ralenti)
+_im, _b = compo.planche(F)                       # course 17_1 : un pixel rouge isolé traînait sous le ruban des jambes
+_im[_b['r17_1']['y'] + 32, _b['r17_1']['x'] + 21] = 0
+
+
+def voile(S, x, y, r, coul, al=1., sx=1., sy=1., rot=0.):
+    """Halo de couleur qui COUVRE au lieu de s'ajouter : reste rouge même sur le blanc de l'œil."""
+    g = np.zeros((512, 512, 4), np.uint8)
+    g[..., :3], g[..., 3] = compo.bgr(coul), compo._tex('halo')
+    S._pose(g, S.m() @ compo._T(x, y) @ compo._R(rot) @ compo._S(r * sx / 256., r * sy / 256.) @ compo._T(-256, -256), al, interp=cv2.INTER_LINEAR)
 
 
 # =================================================================== A : 0-12
@@ -22,17 +32,43 @@ def a1_face_a_face(S):
     S.objet('buisson_flou1', -330 - t * 6, 1250, 1., p=1.7)
 
 
+# pupilles élargies de 103_10 (px de l'image) : sans elles, le rouge tient en quatre pixels
+PUPILLES = ((49, 32), (51, 32), (49, 33), (50, 33), (51, 33), (49, 34), (50, 34), (57, 31), (58, 31), (57, 32), (58, 32), (58, 33))
+
+
 @M.plan(2, sons=[(14, 'pop', .8), (16, 'dbz/divers/tonal_court_02', .5)])
 def a2_yeux_rouges(S):
+    """Il agite le doigt, puis baisse la main : ses yeux s'allument en rouge et la caméra se jette dessus. Ce n'est pas Evan."""
     t = S.t
-    S.cam.z = kf(t, (0, 1.), (S.n, 1.12, 'lin'))
+    ROUGE_V, ROUGE_C = (255, 18, 12), (255, 120, 96)
+    x = kf(t, (0, 560), (6, 760, 'out'), (S.n, 800, 'lin'))
+    k = t - 14
+    e = 9.6
+    S.cam.z = kf(t, (0, 1.), (14, 1.05, 'lin'), (19, 1.42, 'out'), (S.n, 1.50, 'lin'))
+    S.cam.x = kf(t, (0, 960), (14, 960), (19, 930, 'out'), (S.n, 940, 'lin'))
+    S.cam.y = kf(t, (0, 540), (14, 540), (19, 650, 'out'), (S.n, 655, 'lin'))
     decor(S, d=2 * t, z=2.1, flou=10, lum=.72)
     S.ton((.80, .90, 1.10))
-    x = kf(t, (0, 560), (6, 760, 'out'), (S.n, 800, 'lin'))
-    S.perso('faux', '103_7' if t < 15 else '103_10', x, 700, 9.6, vers=1)
-    if t >= 14:
-        k = t - 14
-        S.ting(x + 130, 716, kf(k, (0, 40), (3, 210, 'out'), (12, 70)), (255, 60, 40), kf(k, (0, 1.), (16, .35)), 0)
+    if k < 0:                                    # buste coupé sous le bord du cadre ; la tête reste en place au changement de pose
+        S.perso(F, '103_7', x, 748, e, vers=1)
+    else:
+        M_ = S.perso(F, '103_10', x, 700, e, vers=1)
+        im = compo.image(F, '103_10')
+        g = np.zeros_like(im)
+        for px, py in PUPILLES:
+            g[py, px] = (24, 34, 255, 255)
+        cx, _, cy = corps(F, '103_10')
+        P = [(x + (px + .5 - cx) * e, 700 + (py + .5 - cy) * e) for px, py in ((50, 33), (57.5, 32))]
+        f = kf(k, (0, .4), (2, 1., 'out'), (6, .85, 'lin'), (12, 0., 'in'))
+        for i, (X, Y) in enumerate(P):           # le halo reste sur les deux pupilles jusqu'à la coupe
+            voile(S, X, Y, (62, 40)[i] * (1 + .5 * f), ROUGE_V, .55 + .35 * f)
+        if f > 0:
+            X, Y = P[0]
+            voile(S, X, Y, 620 * f, ROUGE_V, .95 * f, sy=.05)
+            voile(S, X, Y, 170 * f, ROUGE_V, .9 * f, sx=.09)
+            voile(S, X, Y, 330 * f, ROUGE_C, f, sy=.022)
+            voile(S, X, Y, 46 * f, ROUGE_C, f)
+        S._pose(g, M_)                           # les pupilles par-dessus l'éclat : elles ne disparaissent jamais dedans
     S.zfin = 1 + .05 * clamp(1 - t / 5)
 
 
@@ -290,18 +326,27 @@ def b6_rattrape(S):
 
 @M.plan(2, sons=[(0, 'dash', .5), (16, 'dbz/divers/tonal_court_01', .5)])
 def b7_lit_ses_pieds(S):
-    """Gros plan sur les jambes du faux Evan (rien d'autre dans le cadre), puis sur le regard d'Erzo : il a compris le rythme."""
+    """Le faux Evan en pleine course, la caméra descend sur ses jambes : le ruban rouge ralentit et devient une foulée qu'on peut
+    lire, pas après pas ; puis le regard d'Erzo : il a compris le rythme."""
     t, m = S.t, S.n // 2
     if t < m:
+        e, sol, R = 25, 985, 6                   # R : à partir de là, on voit comme Erzo, au ralenti
         S.cam.r = -4
-        decor(S, d=120 * t, z=2.6, hor=560, v=120, dy=60)
-        S.ombre(960 + 10 * t, 728, 440, .45)
+        S.cam.z = kf(t, (0, 1.), (4, 1.03, 'lin'), (m, 1.36, 's'))
+        S.cam.y = kf(t, (0, 540), (4, 545, 'lin'), (m, 770, 's'))
+        S.cam.x = kf(t, (0, 960), (m, 930, 's'))
+        v = kf(t, (0, 120), (R - 1, 120), (R + 3, 48, 'out'), (m, 40))
+        d = 120 * min(t, R) + 46 * max(0, t - R)
+        decor(S, d=d, z=1.75, hor=640, v=v)
+        x = 960 + 4 * t
+        S.ombre(x - 70, sol + 4, 330, .45)
         for j in range(3):
-            S.fumee(500 - 170 * j + 10 * t, 724, 160, (t * 1.5 + 8 * j) % 26, 26, n=10, var=j, dirn=190)
-        S.perso(F, boucle(COURSE_F, t, 3), 930 + 10 * t, 728, 50, vers=1, anc='p')
+            S.fumee(x - 330 - 150 * j, sol, 120, (t * 1.5 + 8 * j) % 26, 26, n=10, var=j, dirn=190)
+        S.perso(F, COURSE_F[t // 2 % 4] if t < R else FOULEE_F[(t - R) // 2 % 8], x, sol, e, vers=1, anc='p')
     else:
         k = t - m
         e = 38
+        S.cam.z = kf(k, (0, 1.), (16, 1.07, 'lin'))
         decor(S, d=-3 * k, z=2.4, flou=12, lum=.62)
         x = kf(k, (0, 1100), (4, 1040, 'out'), (16, 1020))
         S.perso(E, '8_18', x, 720, e, vers=-1)

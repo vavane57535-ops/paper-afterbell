@@ -57,7 +57,7 @@ def sprite(S, ci, x, y, e, vers, **k):
 
 # poses en l'air : leur ombre reste au sol ; toutes les autres ont l'ombre sous leurs semelles (un pas plus loin = plus haut à l'écran)
 EN_L_AIR = {(EN, 'ventre1'), (EN, 'ventre2'), (EN, 'genou1'), (EN, 'projete1'), (EN, 'projete2'), (TN, 'ventre1'), (TN, 'ventre2'), (TN, 'tete_arriere1'),
-            (TN, 'tete_arriere2'), (TN, 'projete1'), (TN, 'projete2'), (E, '7_19'), (E, '7_20'), (E, '25_13'), (E, '15_19'), (T, '5_0')}
+            (TN, 'tete_arriere2'), (TN, 'projete1'), (TN, 'projete2'), (TN, 'projete3'), (EN, 'projete3'), (E, '7_19'), (E, '7_20'), (E, '25_13'), (E, '15_19'), (T, '5_0')}
 
 
 def ombre_de(S, ci, x, y_pieds, sol, e):
@@ -73,6 +73,24 @@ def bout(c, i, vers):
 
 def lie(a, b, u):
     return a + (b - a) * u
+
+
+def frappe_de(ci, vers):
+    """Le point qui frappe (poing, talon), en px de planche depuis le centre du corps : noté par le dessinateur, sinon le bout du dessin."""
+    return repere(*ci, 'frappe', vers) or pointe(*ci, 'avant', vers)
+
+
+def recale(ci, ci2, vers):
+    """Décalage (px de planche) à donner à ci2 pour que son poing reste exactement là où était celui de ci."""
+    a, b = frappe_de(ci, vers), frappe_de(ci2, vers)
+    return a[0] - b[0], a[1] - b[1]
+
+
+def au_point(ci, X, Y, e, vers, rot=0.):
+    """Centre du corps pour que le point qui frappe tombe pile en (X, Y), le perso étant penché de `rot`."""
+    dx, dy = frappe_de(ci, vers)
+    a = math.radians(rot)
+    return X - (dx * math.cos(a) - dy * math.sin(a)) * e, Y - (dx * math.sin(a) + dy * math.cos(a)) * e
 
 
 def phase(k, *q):
@@ -164,6 +182,7 @@ def f1_explosion_horloge(S):
         return S.silhouettes([(TN, 'incruste1', xv, yv, 11, 1, 0), (EN, 'poings1', 1180, 580, 11, -1, 0)], x=960, larg=(380 + 90 * t, 560 + 120 * t), sol=880, cone=(255, 236, 200))
     k = t - 4
     S.cam.z = kf(k, (0, 1.5), (8, 1.06, 'out'), (30, 1.))
+    S.cam.y = kf(k, (0, 372), (2, 380), (12, 540))               # dès la première image en couleur, les deux persos sont entiers, là où étaient leurs silhouettes
     S.cam.r = 3
     S.fond('ciel', 300, -380, p=.2)
     X, Y = 960, 369                                              # centre du cadran peint sur la façade
@@ -198,16 +217,28 @@ def f1_explosion_horloge(S):
     for j in range(7):
         a, v = rg.uniform(0, TAU), rg.uniform(14, 34)
         rouage(S, X + math.cos(a) * v * k, Y0 + math.sin(a) * v * k + .7 * k * k, rg.uniform(40, 110), k * .16 * (1 if j % 2 else -1))
-    for (c, i, sx, v) in ((TN, 'projete1' if k % 6 < 3 else 'projete2', -1, 1), (EN, 'projete1' if k % 6 < 3 else 'projete2', 1, -1)):
-        S.perso(c, i, X + sx * (60 + 15 * k), Y0 + 6 * k + .4 * k * k, 6, vers=v)
-    S.secoue(k, 66, 22)
+    # soufflés chacun de son côté, puis ils se reprennent dans le vide : f2 repart de ces deux dernières poses
+    iT = phase(k, (0, (TN, 'projete3')), (11, (T, BOULE_T[k % 4])), (19, (T, '5_2')))
+    iE = phase(k, (0, (EN, 'projete1')), (7, (EN, 'projete2')), (14, (EN, 'projete3')), (21, (E, '18_18')))
+    for ci, sx, v in ((iT, -1, 1), (iE, 1, -1)):
+        sprite(S, ci, X + sx * (60 + 15 * k), Y0 + 6 * k + .4 * k * k, 6, v, rot=-sx * kf(k, (0, 0), (10, 8), (20, 0)))   # la tête reste plus haute que les pieds
+    S.secoue(k, 58, 20)
 
 
-# f2 : (instant, qui frappe, pose armée, coup, suite du coup, victime touchée 1 et 2, victime projetée, éclat)
+# f2 : (instant, qui frappe, pose armée, coup tenu, suite du coup, victime touchée 1 et 2, éclat). Ensuite :
+# PASSE : l'image à traînée du geste, (image, durée) : elle ne fait que passer, le coup est tenu par le membre entier ;
+# SORTIE : comment la victime part, jamais deux fois de suite pareil ; LOIN : à quelle hauteur le coup l'envoie.
 CHUTE = ((6, 'E', (E, '18_17'), (E, '18_15'), (E, '18_16'), (TN, 'ventre1'), (TN, 'ventre2'), 'feu'),
-         (18, 'T', (T, '11_0'), (T, '11_1'), (T, '11_2'), (EN, 'tete_arriere1'), (EN, 'tete_arriere2'), 'vert'),
+         (18, 'T', (T, '11_0'), (TN, 'uppercut2'), (TN, 'uppercut2'), (EN, 'tete_arriere1'), (EN, 'tete_arriere2'), 'vert'),
          (30, 'E', (E, '20_15'), (E, '20_14'), (E, '20_15'), (TN, 'joue1'), (TN, 'joue2'), 'feu'),
-         (42, 'T', (T, '8_8'), (T, '8_9'), (T, '8_11'), (EN, 'joue1'), (EN, 'joue2'), 'vert'))
+         (42, 'T', (T, '8_8'), (TN, 'talon2'), (TN, 'talon2'), (EN, 'joue1'), (EN, 'joue2'), 'vert'))
+PASSE = {1: ((T, '11_1'), 1), 3: ((T, '8_9'), 2)}
+SORTIE = (((5, (TN, 'projete1')), (7, (TN, 'projete2')), (8, (T, '5_2'))),                                       # plié en deux
+          ((5, (EN, 'tete_arriere2')), (7, (EN, 'projete3')), (9, (E, '18_18'))),                                # la tête renversée
+          ((6, (T, '4_8')), (7, (T, '4_9')), (8, (T, '4_10')), (9, (T, '4_9'))),                                 # il se roule en boule et revient
+          ((5, (EN, 'projete1')), (7, (EN, 'projete2')), (9, (E, '18_18'))))
+LOIN = (70, 85, 70, 10)
+DERIVE = {1: ((2.5, -5.), (2., -4.))}                            # l'uppercut les monte tous les deux : (victime, attaquant), px par image ; sinon ((5, -2), (2, 0))
 
 
 @M.plan(4, sons=[(6, 'gros', 1.), (18, 'gros', 1.), (30, 'gros', 1.1), (42, 'mega', .9), (12, 'metal', .6), (36, 'metal', .6), (19, 'aie', .5), (43, 'mal', .6),
@@ -255,23 +286,25 @@ def f2_chute_a_deux(S):
         v = -1 if q == 'E' else 1
         pos, (X, Y) = contact_n(n)
         nxt = contact_n(n + 1)[0] if n < 3 else {'E': (1480, 480), 'T': (440, 480)}
-        loin = 960 + v * 520, pos[o][1] - 70                      # là où le coup l'envoie
+        loin = 960 + v * 520, pos[o][1] - LOIN[n]                 # là où le coup l'envoie
         # celui qui frappe : tient son coup 5 images, ramène son membre, retombe
         u = _e(clamp((k - 5) / 7), 's')
-        x, y = lie(pos[q][0] + v * 2 * min(k, 5), nxt[q][0], u), lie(pos[q][1], nxt[q][1], u)
-        P[q] = (phase(k, (0, A), (5, A2), (7, (T, '5_3') if q == 'T' else (E, '18_18'))), x, y, v * 6 * clamp(k / 5) * (1 if k < 7 else 0))
+        (ox, oy), (qx, qy) = DERIVE.get(n, ((5., -2.), (2., 0.)))
+        x, y = lie(pos[q][0] + v * qx * min(k, 5), nxt[q][0], u), lie(pos[q][1] + qy * min(k, 5), nxt[q][1], u)
+        im = phase(k, (0, A), (5, A2), (7, (T, '5_3') if q == 'T' else (E, '18_18')))
+        if n in PASSE and k < PASSE[n][1]:
+            im = PASSE[n][0]
+        P[q] = (im, x, y, v * 6 * clamp(k / 5) * (1 if k < 7 else 0))
         # celui qui encaisse : plié sur le coup, emporté loin en tournant à peine, se rattrape, revient armé
         if k < 5:
-            x, y = pos[o][0] + v * 5 * k, pos[o][1] - 2 * k
+            x, y = pos[o][0] + v * ox * k, pos[o][1] + oy * k
         elif k < 9:
             u = _e((k - 4) / 4, 'out')
-            x, y = lie(pos[o][0] + v * 20, loin[0], u), lie(pos[o][1] - 8, loin[1], u)
+            x, y = lie(pos[o][0] + v * ox * 4, loin[0], u), lie(pos[o][1] + oy * 4, loin[1], u)
         else:
             u = _e((k - 8) / 4, 'in2')
             x, y = lie(loin[0], nxt[o][0], u), lie(loin[1], nxt[o][1], u)
-        c = 'TN' if o == 'T' else 'EN'
-        vol_ = ((TN if o == 'T' else EN), 'projete1' if k < 7 else 'projete2')
-        im = phase(k, (0, V1), (3, V2), (5, vol_), (8, (T, '5_2') if o == 'T' else (E, '18_18')), (10, CHUTE[n + 1][2] if n < 3 else (E, '18_18')))
+        im = phase(k, (0, V1), (3, V2), *SORTIE[n], (10, CHUTE[n + 1][2] if n < 3 else (E, '18_18')))
         P[o] = (im, x, y, v * (2.5 * min(k, 7)) * (1 if k < 8 else .3))
     elif n < 0:                                                  # ils se sont vus : ils se jettent l'un sur l'autre en tombant
         pos = contact_n(0)[0]
@@ -481,7 +514,7 @@ def g1_choc_des_poings(S):
 # k = 0 : le contact. Dès k = 5, le prochain qui frappe s'arme en allant vers sa place : chaque coup sort du précédent.
 ECH = (
     # crochet d'Erzo sur la joue…
-    ('E', 1, ((0, (EN, 'crochet2')), (5, (EN, 'crochet3'))), ((0, (TN, 'joue1')), (3, (TN, 'joue2')), (6, (TN, 'tournant1'))), -5, 1.02),
+    ('E', 1, ((0, (EN, 'crochet2')), (2, (EN, 'crochet4')), (5, (EN, 'crochet3'))), ((0, (TN, 'joue1')), (3, (TN, 'joue2')), (6, (TN, 'tournant1'))), -5, 1.02),
     # … Tango se sert de l'élan pour tourner : pied haut, bloqué de l'avant-bras
     ('T', 0, ((0, (EN, 'bloque_pied1')),), ((0, (TN, 'tournant2')), (5, (TN, 'paume1'))), -1, 1.12),
     # la garde est haute, le ventre est ouvert : la paume
@@ -547,6 +580,8 @@ def g2_echange(S):
     for c, im in (('E', phase(k, *ie)), ('T', phase(k, *it))):
         x, y = lie(a[c][0], b[c][0], u) + recul[c], lie(a[c][1], b[c][1], u)
         rot = 0.
+        if im == (EN, 'crochet4'):                               # la même pose sans la traînée : le poing ne bouge pas
+            x += recale(ie[0][1], im, -1)[0] * e
         if n == 7 and k >= 5:                                    # on se ramasse… et on bondit
             s_ = -1 if c == 'T' else 1
             x += s_ * 34 * (k - 4)
@@ -564,70 +599,133 @@ def g2_echange(S):
 
 # g3 : Erzo ne vole pas. Son trait rouge fait des lignes cassées, d'un toit à l'autre (les appuis A sont sur les faîtages peints) ;
 # Tango, lui, vole : son trait vert tourne en courbe. Chocs C aux instants 10, 22, 32, 40, puis les deux plongent vers la cour.
-CHOCS = ((10, 640, 440), (22, 1180, 370), (32, 800, 500), (40, 1010, 330))
-APPUIS = ((4, 1190, 802), (16, 330, 838), (27, 1440, 802), (36, 440, 838))
-ROUGE = sorted(((0, 1240, 1180),) + CHOCS + APPUIS + ((42, 1010, 330), (48, 1640, 1240)))
-VERTE = ((0, 700, 1180),) + CHOCS + ((42, 1010, 330), (48, 330, 1240))
+# Aux chocs 3 et 4 le temps s'arrête (32 à 34, 40 à 42) : on revoit qui se bat, Erzo à droite, Tango à gauche.
+CHOCS = ((10, 640, 440), (22, 1180, 370), (32, 800, 470), (40, 1010, 330))
+APPUIS = ((4, 1190, 802), (16, 330, 838), (27, 1440, 802), (36, 1190, 802))
+ROUGE = sorted(((0, 1230, 1040),) + CHOCS + APPUIS + ((34, 800, 470), (42, 1010, 330), (48, 1640, 1240)))
+# (instant, x, y, vers l'instant suivant : courbure, ou les deux points qui tirent la courbe : il fait le tour pour revenir de la gauche)
+VERTE = ((0, 700, 1040, 0), (10, 640, 440, 330), (22, 1180, 370, ((700, 20), (130, 400))), (32, 800, 470, 0), (34, 800, 470, -300), (40, 1010, 330, 0),
+         (42, 1010, 330, 0), (48, 330, 1240, 0))
+# (pose d'Erzo, penché de, pose de Tango, penché de) quand on les voit : poing contre pied, puis pied contre pied
+FACE = {2: ((E, '7_20'), 14, (TN, 'pied_vol1'), 14), 3: ((E, '18_15'), 0, (TN, 'talon2'), 0)}
+E_FACE = 7.6
+
+
+@lru_cache(None)
+def face(j):
+    """Le choc j vu de près : [(pose, x, y, vers, penché)] et le milieu, la largeur, la hauteur du couple."""
+    _, X, Y = CHOCS[j]
+    iE, rE, iT, rT = FACE[j]
+    L, P = [], []
+    for ci, v, a in ((iT, 1, rT), (iE, -1, rE)):
+        x, y = au_point(ci, X, Y, E_FACE, v, a)
+        L.append((ci, x, y, v, a))
+        im, (cx, _, cy) = image(*ci), corps(*ci)
+        for px, py in ((0, 0), (im.shape[1], 0), (0, im.shape[0]), im.shape[1::-1]):
+            dx, dy, b = (px - cx) * (1 if v == compo.SENS.get(ci[0], 1) else -1) * E_FACE, (py - cy) * E_FACE, math.radians(a)
+            P.append((x + dx * math.cos(b) - dy * math.sin(b), y + dx * math.sin(b) + dy * math.cos(b)))
+    (x0, y0), (x1, y1) = np.min(P, 0), np.max(P, 0)
+    return L, (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0
 
 
 @M.plan(3, sons=[(0, 'dash', .8), (4, 'cailloux', .6), (10, 'explosion1', 1.), (10, 'gros', .7), (16, 'cailloux', .6), (22, 'explosion1', 1.), (22, 'gros', .7), (27, 'cailloux', .6),
                  (32, 'explosion2', 1.), (32, 'gros', .8), (36, 'cailloux', .6), (40, 'explosion2', 1.), (40, 'mega', .8), (47, 'sol', .7)])
 def g3_deux_lumieres(S):
-    """Au-dessus des toits : on ne voit plus que deux traits. Le rouge ricoche de toit en toit, le vert tourne ; ils se percutent."""
+    """Au-dessus des toits, même soleil couchant : deux traits de lumière. Le rouge ricoche de toit en toit, le vert tourne ; ils se
+    percutent. Deux fois, au moment du choc, le temps s'arrête de près : le poing d'Erzo contre le pied de Tango."""
     t = S.t
+    q = .7                                                   # tout se passe dans le plan des toits
+    fige = next((j for j in FACE if 0 <= t - CHOCS[j][0] < 3), None)
     S.cam.r = kf(t, (0, 3), (S.n, -4))
+    if fige is not None:                                     # la caméra saute sur le contact et avance encore un peu
+        _, mx, my, w, h = face(fige)
+        z = min(1700 / w, 900 / h) * (.94 + .03 * (t - CHOCS[fige][0]))
+        S.cam.z = 1 + (z - 1) / q
+        S.cam.x, S.cam.y = 960 + (mx - 960) / q, 540 + (my - 540) / q
+        S.cam.r = (-4, 4)[fige - 2]
     S.fond('ciel', 1500, -420, p=.1)
     S.fond('ville', 400, base=930, ech=1.2, p=.3)
+    S.lumiere(1240, 760, 900, (255, 190, 110), .16, 'halo', p=.3)
     S.fond('toits', 100, base=1180, ech=.9, p=.7)
     S.ton(**CIEL_OR)
-    S.ton((.50, .40, .56), (6, 0, 16))                       # crépuscule : les deux lumières ressortent
-    q = .7                                                   # tout se passe dans le plan des toits
+    S.ton((.86, .82, .86))                                   # à peine plus sombre que les plans voisins : les deux traits se détachent
 
     def rouge(u):
-        u = clamp(u, 0, 47.99)
-        i = max(j for j in range(len(ROUGE)) if ROUGE[j][0] <= u)
+        u = clamp(u, -9, 47.99)                                # avant 0 : il monte déjà de la cour
+        i = max(j for j in range(len(ROUGE)) if ROUGE[j][0] <= max(0, u))
         a, b = ROUGE[i], ROUGE[i + 1]
         w = (u - a[0]) / (b[0] - a[0])
         return lie(a[1], b[1], w), lie(a[2], b[2], w)
 
     def verte(u):
-        u = clamp(u, 0, 47.99)
-        i = max(j for j in range(len(VERTE)) if VERTE[j][0] <= u)
+        u = clamp(u, -9, 47.99)
+        i = max(j for j in range(len(VERTE)) if VERTE[j][0] <= max(0, u))
         a, b = VERTE[i], VERTE[i + 1]
         w = (u - a[0]) / (b[0] - a[0])
+        if isinstance(a[3], tuple):
+            w = .3 * w + .7 * w * w
+            return tuple((1 - w) ** 3 * p0 + 3 * w * (1 - w) ** 2 * p1 + 3 * w * w * (1 - w) * p2 + w ** 3 * p3 for p0, p1, p2, p3 in zip(a[1:3], *a[3], b[1:3]))
         L = math.hypot(b[1] - a[1], b[2] - a[2]) + 1
         nx, ny = -(b[2] - a[2]) / L, (b[1] - a[1]) / L
-        d = math.sin(w * math.pi) * (0, 330, -300, 300, 0, 0)[i]
-        w = _e(w, 'in2') * .5 + w * .5
-        return lie(a[1], b[1], w) + nx * d, min(lie(a[2], b[2], w) + ny * d, 760 if 0 < i < 5 else 1300)
+        d = math.sin(w * math.pi) * a[3]
+        w = _e(w, 'in2') * .5 + w * .5 if w > 0 else .5 * w
+        return lie(a[1], b[1], w) + nx * d, min(lie(a[2], b[2], w) + ny * d, 760 if 10 <= u < 42 else 1300)
     for j, (h, X, Y) in enumerate(APPUIS):                       # l'appui : les tuiles sautent, le trait repart aussitôt
         k = t - h
         if 0 <= k < 16:
             S.eclat(X, Y - 10, 120, k, 'sable', 20 + j, 9, p=q)
             S.fumee(X, Y, 74, k * 1.3, 18, var=j, n=9, coul='brun', p=q, dirn=-90)
             S.debris(X, Y, k, 13, 24, g=1.9, ouv=70, var=j, coul=((176, 84, 74), (140, 62, 62), (206, 116, 92)), taille=(9, 24), p=q)
-    for j, (h, X, Y) in enumerate(CHOCS):
+    for j, (h, X, Y) in enumerate(CHOCS):                        # quatre chocs, quatre allures différentes
         k = t - h
-        if 0 <= k < 16:
-            S.lumiere(X, Y, 500, (255, 220, 150), .7 * (1 - k / 16), 'halo', p=q)
-            S.eclat(X, Y, 240 if j < 3 else 330, k, 'feu', j, 11, tenu=2, p=q)
-            S.onde(X, Y, 80 + 75 * k, .85 * (1 - k / 16), p=q)
-            if k == 0:
-                S.zfin = 1.04
-            S.secoue(k, 30 if j < 3 else 44, 9)
-    for f, c, w in ((rouge, (255, 60, 30), 1.), (verte, VERT, 1.)):
+        if not 0 <= k < 16:
+            continue
+        if fige is not None and j != fige:                       # de près, on ne voit que le choc du moment
+            continue
+        m = max(0, k - 2) if j in FACE else k                    # après l'arrêt, l'explosion s'ouvre
+        S.lumiere(X, Y, 500, (255, 220, 150), .6 * (1 - k / 16), 'halo', p=q)
+        if j == 0:
+            S.eclat(X, Y, 230, k, 'feu', j, 11, tenu=2, p=q)
+            S.onde(X, Y, 80 + 75 * k, .8 * (1 - k / 16), p=q)
+        elif j == 1:                                             # Tango a tapé plus fort : l'éclat est vert, l'air claque
+            S.eclat(X, Y, 270, k, 'vert', j, 12, tenu=2, p=q)
+            S.eclairs(X, Y, 420 * (1 - k / 20), VERT, 6, var=k // 3, al=1 - k / 16, p=q)
+        elif j == 2:
+            S.eclat(X, Y, 210 if fige == 2 else 250, k, 'feu', j, 14, tenu=4, p=q)
+            S.onde(X, Y, 60 + 110 * m, .8 * clamp(1 - m / 9), (255, 214, 150), p=q)
+        else:                                                    # le dernier : le plus gros, il souffle les tuiles du toit
+            S.eclat(X, Y, 210, k, 'feu', j, 12, tenu=5, p=q) if fige == 3 else S.eclat(X, Y, 380, k, 'feu', j, 14, tenu=5, p=q)
+            S.onde(X, Y, 90 + 130 * m, .9 * clamp(1 - m / 8), p=q)
+            S.onde(X, Y, 40 + 90 * m, .6 * clamp(1 - m / 8), (255, 214, 150), p=q)
+            if m:
+                S.debris(X, 800, m, 26, 34, g=1.5, ouv=80, var=9, coul=((176, 84, 74), (140, 62, 62), (206, 116, 92)), taille=(10, 26), p=q)
+        if k == 0 and j not in FACE:
+            S.zfin = 1.04
+        S.secoue(k, 14 if fige is not None else (30, 34, 34, 46)[j], 9)
+    for f, c in ((rouge, (255, 50, 24)), (verte, (30, 226, 60))):
         tr = [f(t - j * .5) for j in range(17, -1, -1)]
-        S.arc_trainee(tr, 58, c, .95, .5, p=q)
-        S.lumiere(*tr[-1], 120, c, 1., 'halo', p=q)
-        S.lumiere(*tr[-1], 36, BLANC, 1., 'boule', p=q)
+        S.arc_trainee(tr, 92, c, 1., 0., p=q)                     # large et franc : la couleur se lit même sur un ciel clair
+        S.arc_trainee(tr[6:], 26, (255, 240, 214), .9, 0., p=q)
+        S.lumiere(*tr[-1], 130, c, .8, 'halo', p=q)
+        S.lumiere(*tr[-1], 32, BLANC, 1., 'boule', p=q)
+    if fige is not None:                                         # le temps s'arrête : les deux, semelle contre gant, pile au point du choc
+        h, X, Y = CHOCS[fige]
+        k = t - h
+        S.eclat(X, Y, 190, k + 1, 'feu', fige, 14, tenu=4, p=q)
+        for ci, x, y, v, a in face(fige)[0]:
+            sprite(S, ci, x, y, E_FACE, v, rot=a, p=q)
+        S.lumiere(X, Y, (46, 34, 24)[k], BLANC, (1., .75, .5)[k], 'boule', p=q)
+        S.etincelles(X, Y, k + 1, 26, 34, (255, 230, 160), fige, p=q)
     if t >= 46:                                                  # ils touchent la cour, derrière les toits
         for X, c in ((330, VERT), (1640, ORANGE)):
             S.lumiere(X, 1000, 420 + 160 * (t - 46), c, .8, 'halo', p=q)
 
 
-def coup_vole(S, k, A, A2, V, V2, F, xa, vers, coul, e=19, sol=930, k1=6, k2=9, D=560, roul=0., prof=5, cale=0., marge=80, r=500, etin=(255, 214, 90), var=0, A_=30, zmax=1.):
+def coup_vole(S, k, A, A2, V, V2, F, xa, vers, coul, e=19, sol=930, k1=6, k2=9, D=560, roul=0., prof=5, cale=0., marge=80, r=500, etin=(255, 214, 90), var=0, A_=30, zmax=1.,
+              vol=None, haut=70, net=None):
     """Un coup complet en un seul plan : le contact est tenu tant que la victime est dessus, puis elle part vraiment
-    (`projete`), et se rattrape au sol (pose F, elle laboure la cour) avant de repartir au plan suivant."""
+    (`projete`), et se rattrape au sol (pose F, elle laboure la cour) avant de repartir au plan suivant.
+    vol = sa pose en vol (à varier d'un coup à l'autre) ; haut = hauteur du vol ; net = la pose du coup sans sa traînée, dès la 3e image."""
     xv, yv, X, Y = contact(*A, 0, 0, e, vers, *V, -vers, yv=0, prof=prof)
     yv -= cale * e                                               # cale : le coup arrive un peu plus bas, pour que les deux aient les pieds au sol
     pied = lambda ci: (corps(*ci)[1] - corps(*ci)[2]) * e
@@ -635,7 +733,8 @@ def coup_vole(S, k, A, A2, V, V2, F, xa, vers, coul, e=19, sol=930, k1=6, k2=9, 
     xv, yv, X, Y = xa + xv, ya + yv, xa + X, ya + Y
     fin = xv + vers * D
     c1 = cadrage([(*A, xa, ya, e, vers), (*V, xv, yv, e, -vers)], zmax, marge)
-    c2 = cadrage([(*A2, xa + 14 * vers, sol - pied(A2), e, vers), (*F, fin + 90 * vers, sol - pied(F), e, -vers)], zmax, 90)
+    large = [(*vol, lie(xv, fin, .9), yv - .7 * haut, e, -vers)] if vol else []      # sa pose en vol tient entière, elle aussi
+    c2 = cadrage([(*A2, xa + 14 * vers, sol - pied(A2), e, vers), (*F, fin + 90 * vers, sol - pied(F), e, -vers)] + large, zmax, 90)
     u = _e(clamp((k - k1 + 2) / 5), 's')
     S.cam.x, S.cam.y, S.cam.z = (lie(a, b, u) for a, b in zip(c1, c2))
     S.cam.z *= kf(k, (0, 1.06), (3, 1., 'out'))
@@ -649,9 +748,12 @@ def coup_vole(S, k, A, A2, V, V2, F, xa, vers, coul, e=19, sol=930, k1=6, k2=9, 
     if k < k1:                                                   # dessus : le membre qui frappe reste dedans, les deux avancent ensemble
         x, y, im, rot = xv + 2.4 * k * vers + tr, yv, V if k < 3 else V2, .8 * k * vers
         xk, a = xa + 2.4 * k * vers, A
+        if net and k >= 2:                                       # la traînée du bras ne fait que passer ; le poing, lui, ne bouge pas
+            dx, dy = recale(A, net, vers)
+            xk, ya, a = xk + dx * e, ya + dy * e, net
     elif k < k2:                                                 # parti : trois images de vol, le dos en avant
         w = (k - k1 + 1) / (k2 - k1 + 1)
-        x, y, im, rot = lie(xv, fin, _e(w, 'out') * .9), yv - 70 * math.sin(w * math.pi), (cV, 'projete1' if k % 4 < 2 else 'projete2'), 5 * vers
+        x, y, im, rot = lie(xv, fin, _e(w, 'out') * .9), yv - haut * math.sin(w * math.pi), vol or (cV, 'projete1' if k % 4 < 2 else 'projete2'), 5 * vers
         xk, a = xa + 14 * vers, A2
     else:                                                        # rattrapé : pied et main au sol, il freine
         x = lie(xv, fin, .9) + vers * 150 * _e(clamp((k - k2 + 1) / 5), 'out')
@@ -686,7 +788,8 @@ def g4a_crochet(S):
         decor(S)
         S.perso(T, '7_1', 700, 610, 19, vers=1)
         return elan(S, t, 3, EN, 'crochet1', 1900, 1260, 640, 20, -1, ORANGE)
-    coup_vole(S, t - 3, (EN, 'crochet2'), (EN, 'crochet3'), (TN, 'ventre1'), (TN, 'ventre2'), (TG, '10_3'), 1230, -1, 'feu', e=20, prof=8, roul=6, k2=9, marge=130)
+    coup_vole(S, t - 3, (EN, 'crochet2'), (EN, 'crochet3'), (TN, 'ventre1'), (TN, 'ventre2'), (TG, '10_3'), 1230, -1, 'feu', e=20, prof=8, roul=6, k2=9, marge=170,
+              vol=(TN, 'projete3'), net=(EN, 'crochet4'))
 
 
 @M.plan(1, sons=[(0, 'dash', .5), (2, 'gros', 1.2), (2, 'aie', .7), (11, 'cailloux', .6)])
@@ -710,7 +813,8 @@ def g4c_genou(S):
         decor(S)
         S.perso(TN, 'coude1', 700, 620, 19, vers=1)
         return elan(S, t, 2, EN, 'ramasse1', 1500, 1200, 720, 19, -1, ORANGE)
-    coup_vole(S, t - 2, (EN, 'genou1'), (EN, 'ramasse1'), (TN, 'tete_arriere1'), (TN, 'tete_arriere2'), (TG, '10_2'), 1190, -1, 'feu', e=19, k1=7, k2=10, marge=140, r=520, var=2, A_=40)
+    coup_vole(S, t - 2, (EN, 'genou1'), (EN, 'ramasse1'), (TN, 'tete_arriere1'), (TN, 'tete_arriere2'), (TG, '10_2'), 1190, -1, 'feu', e=19, k1=7, k2=10, marge=175, r=520, var=2, A_=40,
+              vol=(TN, 'tete_arriere2'), haut=150)
 
 
 # g5 : la pose dessinée pour ce coup (chacun le poing dans la joue de l'autre) ; à défaut, les deux directs, bras décalés
@@ -785,26 +889,37 @@ def g5_coup_croise(S):
         S.secoue(k, 56, 12) if k < 8 else S.secoue(1 + k % 2, 7, 5)
         S.chroma += max(0., 9 - 1.1 * k)
         return
-    # éjectés en sens opposés : quatre images de vol, puis chacun laboure la cour sur ses appuis
+    # éjectés en sens opposés. Erzo décolle, puis laboure la cour sur ses talons ; Tango, lui, reste debout : la tête tournée par le
+    # poing, il part à reculons sur un pied, la main à la mâchoire, et se rattrape de justesse
     vole, d0 = 5, 300
     d = kf(q, (-1, d0), (vole, 640, 'out'), (13, 760, 'out'))
-    fT, fE = (TG, '10_3'), (E, '5_18')
+    fT, fE = (TN, 'titube2'), (E, '5_18')
     pied = lambda ci: (corps(*ci)[1] - corps(*ci)[2]) * e
-    S.cam.x, S.cam.y, z2 = cadrage([(*fT, X - 760, sol - pied(fT), e, 1), (*fE, X + 760, sol - pied(fE), e, -1)], 1., 40)
+    S.cam.x, S.cam.y, z2 = cadrage([(TN, 'titube1', X - 585, sol - pied((TN, 'titube1')), e, 1), (*fE, X + 760, sol - pied(fE), e, -1)], 1., 60)
     S.cam.z = kf(q, (-1, 1.05), (3, z2, 'out'), (13, z2 * .98))
-    S.cam.y = kf(q, (-1, 510), (3, S.cam.y, 'out'))
+    S.cam.x, S.cam.y = kf(q, (-1, 960), (3, S.cam.x, 'out')), kf(q, (-1, 510), (3, S.cam.y, 'out'))
     decor(S, z=1.7, lum=.85)
     S.fissures(X, sol + 10, 700, 9, 12, 11, plat=.22, g=1.)
     if q < 9:
         if q < 5:
             S.eclat(X, Y, 330, q, 'feu', 8, 7)
         S.onde(X, Y, 140 + 150 * q, .85 * (1 - q / 9))
-    for (cN, F, s_, v, c) in ((TN, fT, -1, 1, VERT), (EN, fE, 1, -1, ORANGE)):
+    iT = phase(q, (0, (TN, 'joue2')), (3, (TN, 'titube1')), (8, fT))
+    x = X - kf(q, (-1, d0), (vole, 530, 'out'), (13, 620, 'out'))      # ses pieds ne quittent pas le sol : ils y tracent leur sillon
+    S.ombre(x, sol, 15 * e, .36)
+    for j in range(3):
+        S.fumee(x + 90 + 120 * j, sol - 8, 92 - 14 * j, 1.5 * q + 2 - 2.2 * j, 20, var=20 + j, n=9, dirn=0)
+    if q < 8:
+        S.debris(x + 60, sol, q, 10, 22, g=2., ouv=60, var=7, taille=(8, 24))
+        for j in (2, 1):
+            sprite(S, iT, x + 58 * j * (1 - q / 9), sol, e, 1, anc='p', al=.24 / j)
+    sprite(S, iT, x, sol, e, 1, anc='p', rot=-kf(q, (0, 7), (3, 4), (8, 0)))
+    for (cN, F, s_, v, c) in ((EN, fE, 1, -1, ORANGE),):
         x = X + s_ * d
         w = clamp((q + 1) / (vole + 1))
         S.ombre(x, sol, 14 * e, .34)
         if q < vole:
-            im, y, rot = (cN, 'projete1' if q % 4 < 2 else 'projete2'), Y + 40 + 170 * w - 90 * math.sin(w * math.pi), s_ * 6
+            im, y, rot = (cN, 'projete3'), Y + 40 + 170 * w - 90 * math.sin(w * math.pi), s_ * 6
             for j in (2, 1):
                 sprite(S, im, x - s_ * 62 * j, y, e, v, rot=rot, al=.24 / j)
         else:

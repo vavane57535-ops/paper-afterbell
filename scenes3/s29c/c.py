@@ -35,7 +35,8 @@ def coup(S, k, A, V, X, Y, e, vers, suite=(), v=(0., 0., 0.), tenu=5, da=1.2, ra
          var=0, tient=9, versV=None, apres=(), dirn=None, eV=None, rayons=True):
     """Coup porté au pixel. A et V = (planche, image, px, py) : le point qui frappe est posé sur le point frappé, en (X, Y).
     Ils restent collés `tenu` images, puis la victime part, v = (vitesse vers l'avant du coup, vitesse verticale, gravité),
-    en changeant de pose : suite = ((k, image), ...). apres = la même chose pour l'attaquant. sol = y où ses pieds s'arrêtent."""
+    en changeant de pose : suite = ((k, image), ...). apres = ((k, image, px, py), ...) pour l'attaquant : (px, py) de la nouvelle
+    image se pose là où était le poing, donc rien ne saute. sol = y où les pieds de la victime s'arrêtent."""
     (cA, iA, ax, ay), (cV, iV, vx, vy) = A, V
     eV, versV = eV or e, versV or -vers
     X += da * min(k, 12) * vers
@@ -57,9 +58,10 @@ def coup(S, k, A, V, X, Y, e, vers, suite=(), v=(0., 0., 0.), tenu=5, da=1.2, ra
             S.perso(cV, i, xx, yy, eV, vers=versV, rot=rv * clamp(q / 6), al=.24 / n)
     g = kf(k, (0, 1.12), (3, 1., 'out'))                          # écrasé par le choc, puis il reprend sa forme
     S.perso(cV, i, x + 5 * (-1) ** k * clamp(1 - k / 6), y, eV, vers=versV, rot=rv * clamp(q / 6), sx=2 - g, sy=g)
-    for k0, j in apres:
-        iA = j if k >= k0 else iA
-    S.perso(cA, iA, xa, ya if not (apres and sol and k >= apres[0][0]) else pieds(cA, iA, sol, e), e, vers=vers, rot=ra)
+    for k0, j, px, py in apres:
+        if k >= k0:
+            iA, (xa, ya) = j, plante(cA, j, px, py, X, Y, e, vers, ra)
+    S.perso(cA, iA, xa, ya, e, vers=vers, rot=ra)
     impact_devant(S, k, X, Y, R, var, A=A_)
     return x, y
 
@@ -97,10 +99,10 @@ def c2_erzo_fonce(S):
     decor(S, d=-130 * t, v=110)
     x = kf(t, (0, 1500), (5, 1080, 'out'), (S.n, 980))
     S.cone(x + 1500, 540, x, 570, 20, 250, ORANGE, .7)
+    S.lumiere(x - 60, 600, 430 + 30 * (t % 2), (255, 96, 30), .5)      # la lueur est derrière lui : son visage garde ses couleurs
     for j in (3, 2, 1):
         S.perso(E, COURSE_E[(t // 2 - j) % 6], x + 95 * j, 580, 17, vers=-1, al=.5 - .12 * j, teinte=(ORANGE, .6))
     S.perso(E, boucle(COURSE_E, t, 2), x, 580, 17, vers=-1)
-    S.lumiere(x - 230, 640, 260 + 40 * (t % 2), (255, 170, 60), .8)
 
 
 @M.plan(1, sons=[(6, 'souffle', 1.2)])
@@ -239,10 +241,7 @@ def c7_bloque_la_jambe(S):
 
 
 def je_t_ai_eu(S):
-    """La réplique, sur un voile sombre : elle reste de c7 jusqu'au début du tournoiement."""
-    c, S.cam = S.cam, Cam()
-    S.ombre(960, 985, 640, .62)
-    S.cam = c
+    """La réplique reste de c7 jusqu'au début du tournoiement (contour et ombre douce : ceux de S.titre)."""
     S.titre('Erzo: Je t\'ai eu.', ERZO_C)
 
 
@@ -345,7 +344,8 @@ def c9_crochet_corps(S):
     k = t - 3
     S.cam.z = kf(k, (0, 1.14), (4, 1., 'out'), (13, 1.05, 'lin'))
     jardin(S, d=-120 - 9 * max(0, k - 5))
-    coup(S, k, (EN, 'crochet2', 2, 18), (F, '50_0', 17, 22), X, Y, e, -1, ((6, '50_1'),), (11, -5, .8), sol=930, tient=8, da=2.)
+    coup(S, k, (EN, 'crochet2', 2, 18), (F, '50_0', 17, 22), X, Y, e, -1, ((6, '50_1'),), (11, -5, .8), sol=930, tient=8, da=2.,
+         apres=((4, 'crochet4', 2, 18), (9, 'crochet3', -4, 19)))         # la traînée s'efface, puis le bras finit sa course (même pied avant)
 
 
 @M.plan(1, sons=[(3, 'gros', 1.2), (3, 'aie', .6)])
@@ -581,7 +581,7 @@ def c16_monte(S):
     t = S.t
     S.cam.r = kf(t, (0, -8), (S.n, 10))
     S.cam.z = kf(t, (0, 1.9), (S.n, .72, 'out'))
-    S.fond('sol_dessus', 300, -500, 1.1, p=1.)
+    S.fond('sol_dessus', 900, -500, 1.1, p=1.)                   # raccord de la plaque hors du cadre
     S.ton((.62, .60, .70))
     S.cam.z = 1.
     S.cam.r = 0
@@ -592,24 +592,24 @@ def c16_monte(S):
         a, r0 = rg.uniform(0, TAU), rg.uniform(180, 420)
         q = 1 + (t * .055) * rg.uniform(.7, 1.5)
         B.append((960 + math.cos(a) * r0 * q * 1.5, 540 + math.sin(a) * r0 * q, rg.uniform(34, 72) * q, rg.uniform(0, 6) + t * .05))
-    B1, B2 = (1330, 850, 130, 1.), (900, 800, 150, 2.2)          # les deux blocs qui lui servent de marches
+    B1, B2 = (1440, 880, 130, 1.), (1060, 800, 150, 2.2)         # les deux blocs qui lui servent de marches
     for j, (x, y, s, ro) in enumerate(B):
         S.bloc(x, y, s, ro, j, lum=.8)
     for j, (x, y, s, ro) in enumerate((B1, B2)):
         S.bloc(x, y + kf(t - (10, 20)[j], (0, 0), (3, 26, 'out'), (12, 60)), s, ro, 16 + j)
     # lui : il monte sur le dos, toujours au-dessus
-    xf, yf = kf(t, (0, 860), (12, 690, 'out'), (S.n, 650)), kf(t, (0, 560), (12, 290, 'out'), (S.n, 330)) + 8 * math.sin(t * .5)
+    xf, yf = kf(t, (0, 860), (12, 610, 'out'), (S.n, 540)), kf(t, (0, 560), (12, 290, 'out'), (S.n, 330)) + 8 * math.sin(t * .5)
     ef = kf(t, (0, 7), (14, 11, 'out'), (S.n, 12.5))
     S.cone(980, 640, xf + 10, yf, 6, 13 * ef, CYAN, .75)
     S.perso(F, '26_6', xf, yf, ef, vers=1, rot=-8 + 10 * math.sin(t * .2))
-    # Erzo : trois bonds
-    K = ((0, (1560, 1200)), (9, (1330, 770), 'out'), (11, (1330, 770)), (19, (900, 700), 'out'), (21, (900, 700)), (28, (1090, 400), 'out'), (S.n, (1035, 370)))
+    # Erzo : trois bonds, toujours face à lui ; au dernier il arrive à sa hauteur et le poing part (le coup touche en c17)
+    K = ((0, (1700, 1200)), (9, (1440, 800), 'out'), (11, (1440, 800)), (19, (1060, 700), 'out'), (21, (1060, 700)), (28, (1215, 400), 'out'), (S.n, (1120, 375), 'in2'))
     p, a = kf(t, *K), kf(max(0, t - 3), *K)
     e = kf(t, (0, 7.5), (S.n, 12.5))
     S.cone(*a, *p, 30, 150, ORANGE, .8)
     pose = 9 <= t < 12 or 19 <= t < 22
-    S.perso(E, '11_22' if pose else '21_10' if t < 27 else '7_18', *p, e, vers=1 if 21 <= t < 27 else -1, rot=8 if t >= 27 else 0)
-    for h, x, y in ((9, 1330, 850), (19, 900, 800)):
+    S.perso(E, '11_22' if pose else '21_10' if t < 29 else '7_18', *p, e, vers=-1, rot=8 if t >= 29 else 0)
+    for h, x, y in ((9, 1440, 880), (19, 1060, 800)):
         if 0 <= t - h < 14:
             S.fumee(x, y - 4, 100, t - h, 12, var=h, n=9, plat=.6)
             S.debris(x, y, t - h, 8, 20, var=h)
@@ -668,60 +668,104 @@ def c19_marteau_poings(S):
     if t < 3:
         return S.noir_trace(1100, -200, 830, 610, var=9, etoile=t == 2, ep=330)
     k = t - 3
-    S.cam.z = kf(k, (0, 1.1), (4, 1., 'out'), (20, 1.04))
+    S.cam.z = kf(k, (0, 1.1), (4, 1., 'out'), (7, 1.), (20, .8))
+    S.cam.y = kf(k, (0, 505), (7, 505), (20, 740))                         # la caméra recule et descend avec lui : il ne sort pas du cadre
     S.cam.r = 8
-    decor(S, d=8 * k)
+    ciel_suivi(S, 8 * k)
     S.lignes(18, 90, 260, .5 * clamp(1 - k / 12))
     X, Y, e = 830, 610 + 3 * min(k, 8), 16.5
     impact_fort(S, k, X, Y, 'feu', r=560, tenu=9, dirn=90)
     q = max(0, k - 7)                                            # il part droit vers le bas
     x, y = plante(F, '10_3', 18, 12, X, Y, e, 1)
-    y += 9 * q ** 1.7
+    y += 8 * q ** 1.66
     if q:
         S.cone(x + 20, y - 1100, x, y - 60, 20, 200, CYAN, .8)
     S.perso(F, '10_3' if k < 9 else '10_2', x, y, e, vers=1, sy=.88 if k < 4 else 1.)
-    S.perso(EN, 'marteau2', *plante(EN, 'marteau2', 10, 31, X, Y, e, -1), e, vers=-1)
+    if k < 13:                                                   # le choc ; la traînée s'efface ; les poings finissent de s'enfoncer
+        i, px, py = ('marteau2', 10, 31) if k < 4 else ('marteau4', 10, 31) if k < 9 else ('plonge2', 10, 28)
+        S.perso(EN, i, *plante(EN, i, px, py, X, Y + 14 * max(0, k - 8), e, -1), e, vers=-1)
+    else:                                                        # le poing déjà ramené en arrière, il plonge derrière lui
+        x, y = kf(k, (13, 1110), (20, 1080)), kf(k, (13, 440), (20, 640, 'in2'))
+        S.cone(x + 60, y - 1100, x + 20, y - 100, 20, 200, ORANGE, .8 * clamp((k - 13) / 3))
+        S.perso(E, boucle(ARME_E, t, 2), x, y, e, vers=-1, rot=kf(k, (13, 4), (20, -10)))
     impact_devant(S, k, X, Y, 250, A=44)
 
 
-@M.plan(3, sons=[(0, 'dash', 1.1), (22, 'coup', .8), (24, 'dash', 1.), (30, 'cri', 1.)])
+ARME_E = ids('erzo', '6_3', '6_5')                 # en l'air, le poing ramené en arrière, les mèches qui battent
+
+
+def ciel_suivi(S, d=0.):
+    """Le ciel de decor(), mais qui défile aussi quand la caméra monte ou descend."""
+    rg = alea(S.g, 'lieu')
+    off, _, z, c = rg.uniform(0, 5200) + d, rg.uniform(650, 740), rg.uniform(1.5, 1.85), S.cam
+    S.cam = Cam(960, c.y, 1 + (z - 1) * .5 + (c.z - 1) * .5, c.r)
+    ciel_seul(S, x0=off, ny=rg.uniform(560, 760))
+    S.cam = c
+    S.assombrit(.9)
+
+
+@M.plan(3, sons=[(0, 'dash', 1.1), (22, 'coup', .8), (24, 'dash', 1.), (30, 'cri', 1.), (40, 'coup', 1.)])
 def c20_chute(S):
-    """Piqué : Erzo le rattrape, lui plante le poing dans le ventre et l'enfonce jusqu'au sol."""
+    """Piqué : les poings armés, Erzo le rattrape et lui plante le poing dans le ventre ; vu de dessus, il l'enfonce,
+    relève les deux poings et le martèle encore jusqu'au sol."""
     t = S.t
-    iF = '10_3' if t % 8 < 4 else '10_2'
     if t < 24:
         S.cam.r = 8
         ciel_seul(S, (0, 130), x0=700)
         S.lignes(26, 90, 300, .55)
-        e = 12.5
-        X, Y = 900, 690 + 10 * math.sin(t * .7)
-        xf, yf = plante(F, '10_3', 18, 12, X, Y, e, 1)
-        d = kf(t, (0, -560), (8, -190, 'out'), (15, -150), (22, 0, 'in'))                       # le poing descend sur lui
-        xe, ye = plante(E, '12_22', 5, 40, X, Y + d, e, -1)
+        e, h = 12.5, 22
+        X, Y = 850, 700 + 10 * math.sin(t * .7)
+        # lui : il tombe sur le dos, mou ; le coup le replie d'un seul coup
+        i, px, py = ('10_2', 16, 13) if t < 4 else ('53_3', 17, 14) if t < 12 else ('53_7', 17, 14) if t < h else ('10_3', 18, 12)
+        rf = 8 * math.sin(t * .45) if 4 <= t < h else 0.
+        xf, yf = plante(F, i, px, py, X, Y, e, 1, rf)
         S.cone(xf + 120, yf - 1300, xf, yf - 70, 20, 200, CYAN, .85)
-        S.cone(xe + 170, ye - 1200, xe + 60, ye - 130, 20, 170, ORANGE, .85)
-        S.perso(F, iF if t < 20 else '10_3', xf, yf, e, vers=1, rot=6 * math.sin(t * .8) * clamp((22 - t) / 6))
-        S.perso(E, '12_22', xe, ye, e, vers=-1)
-        if t >= 22:
-            S.eclat(X, Y, 260, t - 22, 'feu', 1, 9)
-            impact_devant(S, t - 22, X, Y, 130, A=18)
+        if t < h - 2:                                            # il descend sur lui, se cambre…
+            xe, ye = kf(t, (0, 1460), (10, 1290, 'out'), (19, 1270)), kf(t, (0, -40), (10, 400, 'out'), (13, 400), (19, 330))
+            cE, iE = (E, boucle(ARME_E, t, 2)) if t < 13 else (EN, 'marteau1')
+            re, et = kf(t, (0, -16), (12, -8), (13, -6), (19, 10)), None
+        else:                                                    # … et le poing tombe, en deux images
+            cE, iE, re = EN, 'plonge1', 0.
+            et = (62, (1.28, 1.16)[t - h + 2]) if t < h else None
+            d = (1., .42, 0.)[min(t - h + 2, 2)]
+            xe, ye = plante(EN, iE, 5, 35, X + 190 * d, Y - 180 * d, e, -1)
+        S.cone(xe + 170, ye - 1200, xe + 40, ye - 60, 20, 170, ORANGE, .85)
+        S.perso(F, i, xf, yf, e, vers=1, rot=rf, sy=.9 if t == h else 1.)
+        S.perso(cE, iE, xe, ye, e, vers=-1, rot=re, etire=et, flou=(-34, 44) if et else None)
+        if t >= h:
+            S.eclat(X, Y, 260, t - h, 'feu', 1, 9)
+            impact_devant(S, t - h, X, Y, 130, A=18)
         return
     k = t - 24
     S.cam.r = kf(k, (0, -20), (24, 6))
     S.cam.z = kf(k, (0, .62), (24, 2.6, 'in2'))
-    S.fond('sol_dessus', 600, -1100, 1.6, p=1.)
+    S.fond('sol_dessus', 1400, -1100, 1.6, p=1.)
     S.ton((.72, .68, .74))
     S.cam.z, S.cam.r = 1., 0
     S.concentration(960, 540, 90, 440, .9)
-    e, rot = kf(k, (0, 15), (24, 8)), kf(k, (0, -10), (24, 8))
-    X, Y = 930 + 5 * (-1) ** t, 580
-    S.ombre(960, 640, 60 + 130 * k / 24, .55)
-    xf, yf = plante(F, '10_3', 18, 12, X, Y, e, 1, rot)
-    xe, ye = plante(E, '12_22', 5, 40, X, Y, e, -1, rot)
+    e, rot = kf(k, (0, 14), (24, 8)), kf(k, (0, -10), (24, 8))
+    X, Y = 910 + 5 * (-1) ** t, 640
+    S.ombre(960, 700, 60 + 130 * k / 24, .55)
+    leve = 7 <= k < 16                                           # le deuxième coup tombe sur le temps (image 40 du plan)
+    i, px, py = ('10_2', 16, 13) if leve else ('10_3', 18, 12)
+    xf, yf = plante(F, i, px, py, X, Y, e, 1, rot)
+    if leve:
+        iE = 'marteau1'
+        xe, ye = plante(EN, iE, 12, 51, X + 7 * e, Y + 5 * e - kf(k, (7, 0), (10, 2.5 * e, 'out'), (15, 3 * e)), e, -1, rot)
+    else:
+        iE = 'plonge2'
+        xe, ye = plante(EN, iE, 8, 30, X, Y, e, -1, rot)
     S.cone(xe + 620, -300, xe + 3 * e, ye - 3 * e, 330, 12 * e, CYAN, .7)
-    S.perso(F, '10_3', xf, yf, e, vers=1, rot=rot)
-    S.perso(E, '12_22', xe, ye, e, vers=-1, rot=rot)
-    S.lumiere(X, Y, 11 * e, (255, 170, 60), .5 + .2 * (t % 2))
+    if k >= 16:
+        S.eclat(X, Y, 230, k - 16, 'feu', 5, 8)
+    S.perso(F, i, xf, yf, e, vers=1, rot=rot)
+    S.perso(EN, iE, xe, ye, e, vers=-1, rot=rot)
+    if leve:
+        S.lumiere(*point(EN, iE, 20, 7, xe, ye, e, -1, rot), 7 * e, (255, 170, 60), .6 + .2 * (t % 2))
+    else:
+        S.lumiere(X, Y, 11 * e, (255, 170, 60), .5 + .2 * (t % 2))
+    if k >= 16:
+        impact_devant(S, k - 16, X, Y, 130, 3, A=22)
 
 
 @M.plan(3.5, sons=[(0, 'explose', 1.3), (0, 'mega', 1.), (6, 'grondement', 1.), (18, 'gravats', 1.), (30, 'verre_gros', .6)])
@@ -738,7 +782,7 @@ def c21_impact_sol(S):
             S.cam = Cam()
             X, Y, e = 940, 700, 11
             S.perso(F, '10_3', *plante(F, '10_3', 18, 12, X, Y, e, 1), e, vers=1, plat=NOIR, contour=BLANC)
-            S.perso(E, '12_22', *plante(E, '12_22', 5, 40, X, Y - 10, e, -1), e, vers=-1, plat=NOIR, contour=BLANC)
+            S.perso(EN, 'plonge2', *plante(EN, 'plonge2', 8, 30, X, Y - 10, e, -1), e, vers=-1, plat=NOIR, contour=BLANC)
         S.remplace = f
         return
     k = t - 4

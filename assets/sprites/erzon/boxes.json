@@ -2,7 +2,7 @@
  "sheet": "sheet_rgba.png",
  "size": [
   900,
-  149
+  190
  ],
  "rows": 1,
  "boxes": [
@@ -709,12 +709,124 @@
   {
    "x": 342,
    "y": 102,
+   "w": 48,
+   "h": 36,
+   "area": 711,
+   "id": "rmarteau4",
+   "row": 0,
+   "k": 48,
+   "nom": "marteau4",
+   "description": "suite de marteau2, même dessin SANS la traînée : les deux poings joints restent enfoncés en bas à gauche, corps plié en deux",
+   "frappe": [
+    7,
+    32
+   ]
+  },
+  {
+   "x": 392,
+   "y": 102,
+   "w": 49,
+   "h": 32,
+   "area": 707,
+   "id": "rcrochet4",
+   "row": 0,
+   "k": 49,
+   "nom": "crochet4",
+   "description": "suite de crochet2, même dessin SANS la traînée : poing tendu à gauche, bras arrondi, corps très fendu",
+   "frappe": [
+    1,
+    17
+   ]
+  },
+  {
+   "x": 443,
+   "y": 102,
+   "w": 36,
+   "h": 36,
+   "area": 651,
+   "id": "rplonge1",
+   "row": 0,
+   "k": 50,
+   "nom": "plonge1",
+   "description": "plonge sur l'adversaire, un poing tendu vers le bas à gauche, l'autre main cachée derrière la tête, jambes qui traînent derrière",
+   "frappe": [
+    4,
+    34
+   ]
+  },
+  {
+   "x": 481,
+   "y": 102,
+   "w": 42,
+   "h": 34,
+   "area": 676,
+   "id": "rplonge2",
+   "row": 0,
+   "k": 51,
+   "nom": "plonge2",
+   "description": "suite de plonge1 : les DEUX poings enfoncés vers le bas à gauche, dents serrées, regard furieux, corps au-dessus qui appuie",
+   "frappe": [
+    7,
+    29
+   ]
+  },
+  {
+   "x": 525,
+   "y": 102,
+   "w": 43,
+   "h": 40,
+   "area": 708,
+   "id": "rcherche_appui1",
+   "row": 0,
+   "k": 52,
+   "nom": "cherche_appui1",
+   "description": "en chute libre, donne quand même un direct vers la gauche : jambes qui pédalent dans le vide, mèches soulevées vers le haut, air surpris",
+   "frappe": [
+    0,
+    25
+   ]
+  },
+  {
+   "x": 570,
+   "y": 102,
+   "w": 43,
+   "h": 38,
+   "area": 640,
+   "id": "rcherche_appui2",
+   "row": 0,
+   "k": 53,
+   "nom": "cherche_appui2",
+   "description": "suite de cherche_appui1 : emporté par son propre direct, il bascule en avant, une jambe part derrière lui, l'autre pend, mèches vers le haut",
+   "frappe": [
+    0,
+    28
+   ]
+  },
+  {
+   "x": 615,
+   "y": 102,
+   "w": 27,
+   "h": 44,
+   "area": 637,
+   "id": "rgarde_chute1",
+   "row": 0,
+   "k": 54,
+   "nom": "garde_chute1",
+   "description": "en chute libre, se protège : avant-bras croisés devant lui, regard dur dans le V, genoux remontés, mèches soulevées vers le haut",
+   "touche": [
+    6,
+    21
+   ]
+  },
+  {
+   "x": 644,
+   "y": 102,
    "w": 29,
    "h": 39,
    "area": 574,
    "id": "rsouleve1",
    "row": 0,
-   "k": 48,
+   "k": 55,
    "nom": "souleve1",
    "description": "tenu en l'air par le cou : deux mains agrippées à hauteur du cou, jambes qui pendent, dents serrées, un œil fermé",
    "touche": [
@@ -723,30 +835,30 @@
    ]
   },
   {
-   "x": 373,
+   "x": 675,
    "y": 102,
    "w": 31,
    "h": 32,
    "area": 602,
    "id": "rsouleve2",
    "row": 0,
-   "k": 49,
+   "k": 56,
    "nom": "souleve2",
    "description": "tenu par le cou, il s'épuise : tête qui part en arrière, yeux fermés, bouche ouverte, jambes qui battent dans le vide",
    "touche": [
     14,
-    17
+    16
    ]
   },
   {
-   "x": 406,
+   "x": 708,
    "y": 102,
    "w": 45,
    "h": 36,
    "area": 710,
    "id": "rattrape_poing1",
    "row": 0,
-   "k": 50,
+   "k": 57,
    "nom": "attrape_poing1",
    "description": "arrête un coup de poing à mains nues : bras tendu, paume grande ouverte, solide sur ses appuis, l'autre poing armé",
    "touche": [
@@ -759,14 +871,14 @@
    ]
   },
   {
-   "x": 453,
+   "x": 755,
    "y": 102,
    "w": 35,
    "h": 32,
    "area": 600,
    "id": "rattrape_jambe1",
    "row": 0,
-   "k": 51,
+   "k": 58,
    "nom": "attrape_jambe1",
    "description": "les deux mains serrées sur une cheville devant lui, buste en arrière, talon planté : il tire de toutes ses forces",
    "frappe": [
@@ -775,14 +887,14 @@
    ]
   },
   {
-   "x": 490,
+   "x": 792,
    "y": 102,
    "w": 36,
    "h": 39,
    "area": 690,
    "id": "rbloque_pied1",
    "row": 0,
-   "k": 52,
+   "k": 59,
    "nom": "bloque_pied1",
    "description": "bloque un coup de pied haut avec l'avant-bras dressé devant le visage, l'autre poing prêt, solide sur ses jambes",
    "touche": [
@@ -791,14 +903,14 @@
    ]
   },
   {
-   "x": 528,
+   "x": 830,
    "y": 102,
    "w": 43,
    "h": 33,
    "area": 658,
    "id": "rlance1",
    "row": 0,
-   "k": 53,
+   "k": 60,
    "nom": "lance1",
    "description": "fin d'une projection : les deux bras jetés vers la gauche, mains qui viennent de lâcher, buste penché, jambe arrière en l'air",
    "frappe": [
@@ -807,38 +919,38 @@
    ]
   },
   {
-   "x": 573,
-   "y": 102,
+   "x": 2,
+   "y": 149,
    "w": 34,
    "h": 38,
    "area": 653,
    "id": "rflotte1",
    "row": 0,
-   "k": 54,
+   "k": 61,
    "nom": "flotte1",
    "description": "perd son poids : les pieds quittent le sol, il regarde vers le bas, paniqué, les bras moulinent (gauche en haut, droit en bas)"
   },
   {
-   "x": 609,
-   "y": 102,
+   "x": 38,
+   "y": 149,
    "w": 33,
    "h": 39,
    "area": 640,
    "id": "rflotte2",
    "row": 0,
-   "k": 55,
+   "k": 62,
    "nom": "flotte2",
    "description": "perd son poids, suite : bras et jambes à l'opposé (gauche en bas, droit en haut)"
   },
   {
-   "x": 644,
-   "y": 102,
+   "x": 73,
+   "y": 149,
    "w": 56,
    "h": 22,
    "area": 728,
    "id": "rtraine1",
    "row": 0,
-   "k": 56,
+   "k": 63,
    "nom": "traine1",
    "description": "tiré par un pied vers la gauche, à plat ventre, il s'accroche au sol des deux mains",
    "touche": [
@@ -847,14 +959,14 @@
    ]
   },
   {
-   "x": 702,
-   "y": 102,
+   "x": 131,
+   "y": 149,
    "w": 22,
    "h": 39,
-   "area": 570,
+   "area": 547,
    "id": "renserre1",
    "row": 0,
-   "k": 57,
+   "k": 64,
    "nom": "enserre1",
    "description": "attrapé par derrière : bras plaqués au corps, soulevé sur la pointe des pieds, surpris, il regarde par-dessus son épaule vers la droite",
    "touche": [
@@ -863,14 +975,14 @@
    ]
   },
   {
-   "x": 726,
-   "y": 102,
+   "x": 155,
+   "y": 149,
    "w": 37,
    "h": 31,
    "area": 615,
    "id": "rsouleve3",
    "row": 0,
-   "k": 58,
+   "k": 65,
    "nom": "souleve3",
    "description": "porté à bout de bras au-dessus de l'adversaire : corps cambré à l'horizontale, visage vers le ciel, dreads, bras et jambes qui pendent",
    "touche": [

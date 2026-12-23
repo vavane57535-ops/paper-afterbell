@@ -2,7 +2,7 @@
  "sheet": "sheet_rgba.png",
  "size": [
   900,
-  99
+  145
  ],
  "rows": 1,
  "boxes": [
@@ -625,6 +625,102 @@
    "k": 40,
    "nom": "esquive2",
    "description": "plonge sous le coup : tête baissée, genoux pliés, sourire"
+  },
+  {
+   "x": 692,
+   "y": 50,
+   "w": 55,
+   "h": 39,
+   "area": 840,
+   "id": "rprojete3",
+   "row": 0,
+   "k": 41,
+   "nom": "projete3",
+   "description": "éjecté à l'horizontale vers la gauche : buste vrillé vers nous, bras en croix, jambes qui traînent l'une au-dessus de l'autre, il hurle",
+   "touche": [
+    25,
+    20
+   ]
+  },
+  {
+   "x": 749,
+   "y": 50,
+   "w": 47,
+   "h": 39,
+   "area": 711,
+   "id": "rtitube1",
+   "row": 0,
+   "k": 42,
+   "nom": "titube1",
+   "description": "recule en titubant : buste parti en arrière, un pied décollé, une main sur la mâchoire, l'autre bras battant l'air",
+   "touche": [
+    25,
+    12
+   ]
+  },
+  {
+   "x": 798,
+   "y": 50,
+   "w": 34,
+   "h": 33,
+   "area": 654,
+   "id": "rtitube2",
+   "row": 0,
+   "k": 43,
+   "nom": "titube2",
+   "description": "il se rattrape : jambes écartées, plié, tête basse, dents serrées, une main sur le genou, l'autre bras qui pend",
+   "touche": [
+    18,
+    13
+   ]
+  },
+  {
+   "x": 834,
+   "y": 50,
+   "w": 40,
+   "h": 51,
+   "area": 893,
+   "id": "rcogne_bas1",
+   "row": 0,
+   "k": 44,
+   "nom": "cogne_bas1",
+   "description": "accroupi sur l'adversaire : le poing armé très haut derrière la tête, l'autre main le tient sous lui, sourire carnassier",
+   "frappe": [
+    34,
+    42
+   ]
+  },
+  {
+   "x": 2,
+   "y": 103,
+   "w": 37,
+   "h": 40,
+   "area": 833,
+   "id": "rcogne_bas2",
+   "row": 0,
+   "k": 45,
+   "nom": "cogne_bas2",
+   "description": "la suite : le poing s'abat droit vers le bas, buste jeté dessus, sourire carnassier (mêmes pieds que cogne_bas1)",
+   "frappe": [
+    25,
+    35
+   ]
+  },
+  {
+   "x": 41,
+   "y": 103,
+   "w": 44,
+   "h": 38,
+   "area": 731,
+   "id": "retient1",
+   "row": 0,
+   "k": 46,
+   "nom": "retient1",
+   "description": "tient l'adversaire par le col à bout de bras et arme l'autre poing derrière lui, buste ouvert, sourire carnassier",
+   "frappe": [
+    41,
+    14
+   ]
   }
  ]
 }
