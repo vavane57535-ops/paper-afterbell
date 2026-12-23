@@ -700,7 +700,7 @@ def h1_beton(S):
     al = kf(k, (0, 1.), (7, .85), (18, 0.))
     for j in range(9):
         a = math.radians(-180 + 22.5 * j)
-        S.fumee(X + math.cos(a) * r * .85, Y + math.sin(a) * r * .28, 230 + 2 * k, k * .55 + j % 3, 40, var=j, n=15, coul='gris' if j % 2 else 'creme')
+        S.fumee(X + math.cos(a) * r * .85, Y + math.sin(a) * r * .28, 230 + 2 * k, k * .78 + j % 3, 40, var=j, n=15, coul='gris' if j % 2 else 'creme')
     S.lumiere(X, Y, r, BLANC, al, 'boule', sy=.7)
     S.onde(X, Y, r * 1.3, .8 * al)
     S.debris(X, Y, k, 44, 52, g=1.1, taille=(12, 62), sol=1000)
