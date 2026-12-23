@@ -13,9 +13,10 @@ from engine.compo import _e
 from engine.compo_film import Montage, principal
 from engine.compo_plans import *                 # noqa
 
-compo.planche('tangoc')                          # chargée une fois, avant les processus de rendu
-
 E, F, T, TG = 'erzo', 'faux', 'tangoc', 'tango'
+EN, TN = 'erzon', 'tangon'                       # poses dessinées pour ce combat (tools/atelier.py)
+for _c in (T, TG, EN, TN):
+    compo.planche(_c)                            # chargées une fois, avant les processus de rendu
 SEG = [(0., 10.519), (70.147, 93.646), (102.191, 127.658), (134.068, 151.208), (157.663, 185.80)]
 _s = json.load(open(os.path.join(compo.RACINE, 'assets/music/film3/reason_gods_can_die.sections.json')))
 M = Montage('s29_combat', 'assets/music/film3/reason_gods_can_die.mp3', SEG, _s['mesures'], 6.5, .80)
@@ -60,55 +61,158 @@ ERZO_C, FAUX_C, TANGO_C = (240, 24, 0), (0, 60, 228), (57, 255, 20)
 NUIT_B = dict(mul=(.34, .50, .56), add=(4, 10, 24), cont=1.05)
 
 
-def rouge(S, x, y, k=1.):
-    S.fond_rayons((58, 8, 18), (255, 104, 36), x, y, var=S.t // 2, contraste=k)
+CIEL_OR = dict(mul=(1.10, .74, .56), add=(12, 2, 4))
+SOL_OR = dict(mul=(1.08, .72, .56), add=(8, 0, 6))
+
+# Le vrai lieu de chaque plan (retour utilisateur : « beaucoup trop » de fonds verts / rouges à effet de vitesse).
+LIEU_ACTE = dict(a='cour', b='cour', c='cour', d='nuit', e='ciel_nuit', f='or', g='or', h='or')
+LIEU = dict(c7='mur', c9='mur', c10='mur', c17='ciel', c18='ciel', c19='ciel', e1='nuit', g15='ciel_or')
+MURS = dict(c13='ecole', d6='ecole', d12='ecole', b5='ecole', g2='ecole', g4b='ecole', a3='ecole')
 
 
-def bleu(S, x, y, k=1.):
-    S.fond_rayons((8, 12, 52), (70, 170, 255), x, y, var=S.t // 2, contraste=k)
+def lieu(S):
+    c = S.g.split('_')[0]
+    return LIEU.get(c) or LIEU_ACTE[c[0]]
 
 
-def vert(S, x, y, k=1.):
-    S.fond_rayons((4, 26, 20), (60, 236, 90), x, y, var=S.t // 2, contraste=k)
+def decor(S, d=0., z=None, hor=None, v=0., flou=0., lum=.90, dy=0.):
+    """Le lieu réel de l'action, cadré derrière un corps à corps. d = déplacement (px), v = vitesse pour le filé,
+    flou = profondeur de champ (px) pour les gros plans. Le cadrage change à chaque plan, jamais pendant le plan."""
+    L, c = lieu(S), S.cam
+    rg = alea(S.g, 'lieu')
+    off = rg.uniform(0, 5200) + d
+    hor = rg.uniform(650, 740) if hor is None else hor
+    z = rg.uniform(1.5, 1.85) if z is None else z
+    if L.startswith('ciel'):
+        S.cam = Cam(960, 540, 1 + (z - 1) * .5 + (c.z - 1) * .5, c.r)
+        ciel_seul(S, x0=off, ny=rg.uniform(560, 760))
+    else:
+        S.cam = Cam(960, 640 + dy, z + (c.z - 1) * .7, c.r)
+        if L == 'mur':
+            S.fond('mur', off, -380, .8, p=1., flou=(min(96, q8(v * .7)), 1) if v > 16 else 0)
+            S.ton((.80, .74, .78))
+        else:
+            course(S, max(v, 1.), hor=hor, t=off / max(v, 1.), lignes=False)
+            if MURS.get(S.g.split('_')[0]) == 'ecole':                 # l'école en fond, pour ne pas revoir toujours la même haie
+                S.aplat((212, 192, 173), (212, 192, 173))
+                S.fond('ciel', off * .02, -430, p=.12)
+                S.objet('ecole', 960 - (off % 700) * .5 - d * .4, hor + 60, .95, p=.5)
+                S.fond('cloture', off * .62, base=hor + 60, p=.7)
+                S.fond('sol_course', off, y=hor, p=1.)
+    S.cam = c
+    if L in ('nuit', 'ciel_nuit'):
+        S.ton(**NUIT_B)
+    elif L in ('or', 'ciel_or'):
+        S.ton(**CIEL_OR)
+    if flou:
+        S.im = cv2.GaussianBlur(S.im, (0, 0), max(.6, flou * S.R))
+    if lum < 1:
+        S.assombrit(lum)
 
 
-def violet(S, x, y, k=1.):
-    S.fond_rayons((26, 8, 48), (190, 96, 255), x, y, var=S.t // 2, contraste=k)
+def pz(cle, i):
+    """'erzon:ventre1' -> ('erzon', 'ventre1') ; sinon (cle, i)."""
+    return tuple(i.split(':')) if ':' in i else (cle, i)
 
 
 # image suivante de la même animation, sur la planche : le coup continue au lieu de rester figé
 APRES = {(E, '16_17'): '16_18', (E, '15_21'): '15_22', (E, '15_22'): '15_23', (E, '1_14'): '1_15', (E, '10_2'): '10_3', (E, '9_11'): '9_12',
          (F, '33_4'): '33_5', (F, '50_0'): '50_1', (F, '48_1'): '48_2', (F, '49_1'): '49_2',
-         (T, '7_12'): '7_13', (T, '7_14'): '7_15', (T, '7_17'): '7_18', (T, '8_5'): '8_6', (T, '7_7'): '7_8', (T, '7_2'): '7_3', (T, '10_6'): '10_7'}
+         (T, '7_12'): '7_13', (T, '7_14'): '7_15', (T, '7_17'): '7_18', (T, '8_5'): '8_6', (T, '7_7'): '7_8', (T, '7_2'): '7_3', (T, '10_6'): '10_7',
+         (EN, 'ventre1'): 'ventre2', (EN, 'tete_arriere1'): 'tete_arriere2', (EN, 'joue1'): 'joue2', (EN, 'crochet2'): 'crochet3',
+         (EN, 'garde1'): 'garde2', (TN, 'ventre1'): 'ventre2', (TN, 'tete_arriere1'): 'tete_arriere2', (TN, 'joue1'): 'joue2'}
+# puis, une fois vraiment éjecté, il vole le dos en avant
+ENVOL = {(EN, 'ventre2'), (EN, 'joue2'), (EN, 'tete_arriere2'), (TN, 'ventre2'), (TN, 'joue2'), (TN, 'tete_arriere2')}
 
 
-def frappe(S, k, A, iA, V, iV, xa, ya, e, vers, fond=None, coul='feu', prof=4., yv=None, ra=0., rv=8., da=1.2, dv=2.4,
+def corps_a(V, iV, k, ejec=6., n1=5, n2=11):
+    """Image de la victime k images après le contact : impact, suite du mouvement, vol plané."""
+    c, i = pz(V, iV)
+    if k >= (n1 if c in (EN, TN) else 7):
+        i = APRES.get((c, i), i)
+    if k >= n2 and ejec > 2 and (c, i) in ENVOL:
+        i = 'projete1' if k % 6 < 3 else 'projete2'
+    return c, i
+
+
+def cadre(S, *q, marge=56):
+    """Recentre (et recule au besoin) la caméra pour que les persos donnés tiennent entiers à l'écran.
+    q = (planche, image, x, y, échelle, vers) ; à appeler avant de dessiner."""
+    X0, X1, Y0, Y1 = [], [], [], []
+    for c, i, x, y, e, v in q:
+        im = compo.image(c, i)
+        cx, _, cy = corps(c, i)
+        g, d = cx * e, (im.shape[1] - cx) * e
+        if v != compo.SENS.get(c, 1):
+            g, d = d, g
+        X0.append(x - g), X1.append(x + d), Y0.append(y - cy * e), Y1.append(y + (im.shape[0] - cy) * e)
+    x0, x1, y0, y1 = min(X0), max(X1), min(Y0), max(Y1)
+    z = S.cam.z
+    zm = min(z, (1920 - 2 * marge) / max(1, x1 - x0), (1080 - 2 * marge) / max(1, y1 - y0))
+    S.cam.z = zm
+    hx, hy = 960 / zm - marge / zm, 540 / zm - marge / zm
+    S.cam.x = min(max(S.cam.x, x1 - hx), x0 + hx)
+    S.cam.y = min(max(S.cam.y, y1 - hy), y0 + hy)
+
+
+def frappe(S, k, A, iA, V, iV, xa, ya, e, vers, fond=True, coul='feu', prof=4., yv=None, ra=0., rv=8., da=1.2, dv=2.4,
            z=((0, 1.16), (4, 1., 'out'), (30, 1.08, 'lin')), roul=-3., r=430, var=0, ou='avant', devant=True, A_=26, R=230,
-           rayons=True, dy=0., etin=(255, 214, 90), tenu=9, ombre=None, ejec=6.):
-    """Coup TENU : fond abstrait, éclat derrière la victime, contact au pixel, boule blanche brève, étincelles, secousse."""
+           rayons=True, dy=0., etin=(255, 214, 90), tenu=9, ombre=None, ejec=6., cam=True):
+    """Coup TENU dans le vrai décor : éclat derrière la victime, contact au pixel, boule blanche brève, étincelles, secousse,
+    puis la victime est vraiment éjectée et la caméra part avec elle. fond=False : le plan a déjà dessiné son décor."""
+    A, iA = pz(A, iA)
+    V, iV0 = pz(V, iV)
     S.cam.z = kf(k, *z)
     S.cam.r += roul * (1.4 - .4 * clamp(k / 5))
     xa2 = xa + k * da * vers
-    xv, yv2, X, Y = contact(A, iA, xa2, ya, e, vers, V, iV, -vers, yv=yv, prof=prof, rot=ra, ou=ou)
+    xv, yv2, X, Y = contact(A, iA, xa2, ya, e, vers, V, iV0, -vers, yv=yv, prof=prof, rot=ra, ou=ou)
+    q = max(0., k - 5)
+    if cam:
+        cadre(S, (A, iA, xa2, ya, e, vers), (V, iV0, xv, yv2, e, -vers))
     if fond:
-        fond(S, X, Y)
+        fond(S, X, Y) if callable(fond) else decor(S, d=vers * 11 * q ** 1.45 * ejec / 6, v=26 * clamp((k - 6) / 4) * ejec / 6)
     impact_fort(S, k, X, Y, coul, r=r, var=var, ray=rayons, tenu=tenu)
     g = kf(k, (0, 1.12), (3, 1., 'out'))                         # la victime est écrasée par le choc puis reprend sa forme
     # arrêt sur l'impact (elle tremble, collée au poing), puis elle est VRAIMENT éjectée, avec l'image suivante de sa planche
-    q = max(0., k - 5)
     ej = ejec * e / 18 * q ** 1.45
     tr = 5 * (-1) ** k * clamp(1 - k / 6)
+    V, iV = corps_a(V, iV0, k, ejec)
     if k >= 7:
-        iV = APRES.get((V, iV), iV)
         iA = APRES.get((A, iA), iA)
+    if V in (EN, TN):                                            # pose dessinée pour ce moment : on la penche à peine
+        rv *= .35
+    rot = rv * vers * (1 + .02 * k)
     for j in (2, 1):                                             # traînée courte pendant l'éjection
         if q > 1:
-            S.perso(V, iV, xv + (k * dv + ej * (1 - .22 * j)) * vers, yv2 + dy * k, e, vers=-vers, rot=rv * vers * (1 + .02 * k), al=.26 / j)
-    S.perso(V, iV, xv + (k * dv + ej) * vers + tr, yv2 + dy * k - .25 * ej, e, vers=-vers, rot=rv * vers * (1 + .02 * k) + .035 * ej * vers, sx=2 - g, sy=g, ombre=ombre)
+            S.perso(V, iV, xv + (k * dv + ej * (1 - .22 * j)) * vers, yv2 + dy * k, e, vers=-vers, rot=rot, al=.26 / j)
+    S.perso(V, iV, xv + (k * dv + ej) * vers + tr, yv2 + dy * k - .25 * ej, e, vers=-vers, rot=rot + (.012 if V in (EN, TN) else .035) * ej * vers, sx=2 - g, sy=g, ombre=ombre)
     S.perso(A, iA, xa2 + .22 * ej * vers, ya, e, vers=vers, rot=ra, ombre=ombre)
     if devant:
         impact_devant(S, k, X, Y, R, var, etin, A=A_)
     return X, Y
+
+
+def colle(S, A, iA, xa, ya, e, vers, V, iV, rot=0., prof=4., devant='A', tr=0., **k):
+    """Deux persos soudés par le geste (prise, poussée) : la main ou le pied de A tient exactement le point `touche` de V."""
+    A, iA = pz(A, iA)
+    V, iV = pz(V, iV)
+    xv, yv, X, Y = contact(A, iA, xa, ya, e, vers, V, iV, -vers, yv=ya, prof=prof, rot=rot)
+    if devant == 'A':
+        S.perso(V, iV, xv + tr, yv, e, vers=-vers, rot=rot, **k)
+    S.perso(A, iA, xa, ya, e, vers=vers, rot=rot, **k)
+    if devant != 'A':
+        S.perso(V, iV, xv + tr, yv, e, vers=-vers, rot=rot, **k)
+    return X, Y
+
+
+def mur_profil(S, x, d=0., ton=((16, 40, 50), .25, .72)):
+    """Un mur vu par la tranche : il occupe tout ce qui est à droite de x (d = défilement vers le haut)."""
+    im = plaque('mur', .7, 0, ton, False)
+    hh = im.shape[0]
+    M0 = S.m()
+    for j in range(-1, 3):
+        A = M0 @ compo._T(x, -(d % hh) + j * hh)
+        cv2.warpAffine(im[..., :3], A[:2], (S.W, S.H), dst=S.im, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_TRANSPARENT)
 
 
 def elan(S, t, n, A, iA, xa0, xa1, y, e, vers, coul, ang=0., y0=None, k=1.35, L=1500, w=(20, 260)):
@@ -117,7 +221,8 @@ def elan(S, t, n, A, iA, xa0, xa1, y, e, vers, coul, ang=0., y0=None, k=1.35, L=
     x = xa0 + (xa1 - xa0) * u
     y0 = y if y0 is None else y0
     yy = y0 + (y - y0) * u
-    S.cone(x - vers * L, yy - math.tan(math.radians(ang)) * L * vers, x, yy, w[0], w[1], coul, .85)
+    A, iA = pz(A, iA)
+    S.cone(x - vers * L, yy - math.tan(math.radians(ang)) * L * vers, x, yy, w[0], w[1], coul, .7)
     S.perso(A, iA, x, yy, e, vers=vers, rot=ang, etire=(ang, k), flou=(70 * math.cos(math.radians(ang)), 70 * math.sin(math.radians(ang))))
     return x, yy
 
@@ -138,7 +243,8 @@ def pres(S, v, sens=1, hor=700, z=1.75, t=None, **k):
     S.cam = Cam(960, 640, z, c.r)
     course(S, v, hor=hor, sens=sens, t=t, lignes=False, **k)
     S.cam = c
-    S.lignes(26, 0 if sens > 0 else 180, v=v * 1.8, al=.6)
+    if v > 100:
+        S.lignes(12, 0 if sens > 0 else 180, v=v * 1.8, al=.4)
 
 
 def mur_file(S, v, sens=1, ech=.8, ton=(.72, .66, .70), y=0, t=None):

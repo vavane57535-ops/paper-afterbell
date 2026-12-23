@@ -1,7 +1,7 @@
 """Recettes de plans pour les combats composés (compo.py) : fonds qui défilent, contacts, gros coups tenus."""
 import math
 
-from engine.compo import (BLANC, CREME, CYAN, NOIR, ORANGE, ROUGE, VERT, alea, bord, clamp, corps, kf, planche, pointe, _e)
+from engine.compo import (BLANC, CREME, CYAN, NOIR, ORANGE, ROUGE, SENS, VERT, alea, bord, clamp, corps, kf, planche, pointe, _e)
 
 
 # ------------------------------------------------------------------ temps
@@ -32,13 +32,26 @@ def ids(cle, a, b):
 
 
 # ------------------------------------------------------------------ contact au pixel
+def repere(cle, iid, champ, vers):
+    """Point noté par le dessinateur sur une pose neuve (« touche » ou « frappe »), depuis le centre du corps, orienté ; None sinon."""
+    q = planche(cle)[1][iid if iid.startswith('r') else 'r' + iid].get(champ)
+    if not q:
+        return None
+    cx, _, cy = corps(cle, iid)
+    s = SENS.get(cle, 1)
+    return (q[0] + 1.5 - cx) * (1 if (vers or s) == s else -1), q[1] + 1.5 - cy
+
+
 def contact(cA, iA, xa, ya, e, versA, cV, iV, versV, yv=None, prof=3., rot=0., ou='avant', eV=None):
     """Place la victime pour que le poing/pied de A s'enfonce de `prof` px dans son dessin.
     Rend (x de la victime, y de la victime, x du contact, y du contact)."""
     eV = eV or e
-    dx, dy = pointe(cA, iA, ou, versA)
+    dx, dy = repere(cA, iA, 'frappe', versA) or pointe(cA, iA, ou, versA)
     r = math.radians(rot)
     X, Y = xa + (dx * math.cos(r) - dy * math.sin(r)) * e, ya + (dx * math.sin(r) + dy * math.cos(r)) * e
+    q = repere(cV, iV, 'touche', versV)
+    if q:                                            # le coup arrive exactement là où le dessin le reçoit
+        return X - q[0] * eV, Y - q[1] * eV, X, Y
     yv = Y if yv is None else yv
     b = bord(cV, iV, versV, round((Y - yv) / eV), -versA)
     return X - b * eV - versA * prof * e, yv, X, Y
@@ -97,19 +110,19 @@ def impact_fort(S, t, x, y, coul='feu', dirn=None, r=430, lum=True, var=0, n=30,
     """Tout ce qui entoure un coup tenu (à dessiner ENTRE le fond et les persos, puis `impact_devant`)."""
     if t < 0:
         return
-    if ray:
-        S.rayons(x, y, n, al=.75 * clamp(1.15 - t / 40), r0=r * .55, ep=24)
+    if ray and t < 4:                                # un flash de rayons, pas un fond permanent
+        S.rayons(x, y, n, al=.55 * (1 - t / 4), r0=r * .55, ep=24)
     S.eclat(x, y, r, t, coul, var, dur=13, dirn=dirn, tenu=tenu)
 
 
 def impact_devant(S, t, x, y, r=260, var=0, coul=(255, 214, 90), n=26, A=26):
-    """Boule blanche qui couvre le contact 3 images puis se dissout, étincelles, secousse, bords colorés."""
+    """Petite boule blanche SUR le contact, 2 images (elle ne cache pas la pose), étincelles, secousse, bords colorés."""
     if t < 0:
         return
-    if t < 5:
-        k = (1., 1., .55, .28, .1)[int(t)]
-        S.lumiere(x, y, r * (.8 + .16 * t), BLANC, k, 'boule')
-        S.lumiere(x, y, r * 2.2, BLANC, .5 * k, 'halo')
+    if t < 4:
+        k = (1., .8, .4, .15)[int(t)]
+        S.lumiere(x, y, r * (.52 + .1 * t), BLANC, k, 'boule')
+        S.lumiere(x, y, r * 1.6, BLANC, .4 * k, 'halo')
     S.etincelles(x, y, t, n, 40, coul, var)
     S.secoue(t, A, 12)
     S.chroma += max(0., 9 - 1.1 * t)

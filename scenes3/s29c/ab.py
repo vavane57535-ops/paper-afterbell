@@ -24,10 +24,9 @@ def a1_face_a_face(S):
 @M.plan(2, sons=[(14, 'pop', .8), (16, 'dbz/divers/tonal_court_02', .5)])
 def a2_yeux_rouges(S):
     t = S.t
-    S.aplat((14, 26, 92), (40, 120, 214))
-    S.fond_stries((10, 20, 86), (52, 140, 236), 26)
-    S.rayons(1500, 200, 16, (150, 200, 255), .25, r0=0, ep=40, pas=6, arc=(90, 190))
     S.cam.z = kf(t, (0, 1.), (S.n, 1.12, 'lin'))
+    decor(S, d=2 * t, z=2.1, flou=10, lum=.72)
+    S.ton((.80, .90, 1.10))
     x = kf(t, (0, 560), (6, 760, 'out'), (S.n, 800, 'lin'))
     S.perso('faux', '103_7' if t < 15 else '103_10', x, 700, 9.6, vers=1)
     if t >= 14:
@@ -39,14 +38,12 @@ def a2_yeux_rouges(S):
 @M.plan(3, sons=[(12, 'voix/film2/erzo_v2_1', 1.1), (8, 'mat', 1.), (24, 'mat', 1.), (24, 'elec', .3)])
 def a3_erzo_poings(S):
     t = S.t
-    S.fond_stries((96, 10, 14), (255, 96, 40), 22)
     S.cam.z = kf(t, (0, 1.05), (S.n, 1.18, 'lin'))
     S.cam.r = 2
+    decor(S, d=-2 * t, z=2.1, flou=10, lum=.80)
     x = kf(t, (0, 1420), (7, 1130, 'out'), (S.n, 1090, 'lin'))
     k = min(abs(t - 8) if t >= 8 else 99, abs(t - 24) if t >= 24 else 99)
     i = '0_9' if t < 6 else '0_10' if t < 8 else '0_11' if t < 11 else '0_12' if t < 13 else '0_13' if t < 22 else '0_10' if t < 24 else '0_11' if t < 27 else '0_13'
-    if k < 14:
-        S.rayons(x - 190, 690, 20, (255, 220, 170), .6 * (1 - k / 14), r0=200)
     S.perso(E, i, x, 610, 25, vers=-1)
     if k < 7:
         S.lumiere(x - 210, 690, 330 * (1 - k / 7), (255, 240, 200), .9, 'halo')
@@ -90,7 +87,7 @@ def a4_depart(S):
 def b1_boule_garde(S):
     t = S.t
     if t < 2:
-        bleu(S, 1100, 560)
+        decor(S)
         S.perso(E, '1_12', 1330, 610, 18, vers=-1)
         elan(S, t, 2, F, BOULE_F[t], -200, 640, 560, 14, 1, CYAN)
         return
@@ -101,10 +98,11 @@ def b1_boule_garde(S):
     k = t - 4
     S.cam.r = -4
     S.cam.z = kf(k, (0, 1.2), (4, 1., 'out'), (24, 1.06, 'lin'))
-    bleu(S, 960, 560)
+    decor(S, d=5 * k, v=12)
     X = 1040 + 2.2 * k
     impact_fort(S, k, X, 560, 'bleu', r=470, tenu=12)
-    S.perso(E, '8_19' if k % 6 < 3 else '8_20', X + 250, 610, 18, vers=-1, rot=4)
+    tx, ty = repere(EN, 'garde1', 'touche', -1)
+    S.perso(EN, 'garde1' if k < 14 else 'garde2', X + 40 - tx * 18 + 3 * (k % 2), 560 - ty * 18, 18, vers=-1)
     S.perso(F, boucle(ids('evan2', '24_2', '24_6'), k, 1), X - 205, 560, 13, vers=1, lueur=(CYAN, 24, .6))
     S.etincelles(X, 560, (k * 1.6) % 14, 22, 46, (190, 240, 255), var=k // 9, dirn=0, ouv=80)
     impact_devant(S, k, X, 560, 220, coul=(170, 235, 255))
@@ -120,7 +118,7 @@ def b2_glisse(S):
     x = kf(t, (0, 900), (S.n, 1330, 'out'))
     for j in range(5):
         S.fumee(x - 90 - 105 * j, 862, 95 + 16 * j, t + 2 + j * 4, 30, n=8, var=j, dirn=200, p=1.)
-    S.perso(E, '8_20', x, 880, 9, vers=-1, anc='p', rot=7, ombre=882)
+    S.perso(EN, 'garde2', x, 880, 9, vers=-1, anc='p', ombre=882)
     S.debris(x - 60, 880, t % 12, 5, 13, var=t // 12, dirn=-140, ouv=30, taille=(5, 14))
     pts = [(x - 200 - 60 * u + 0 * i, 700 - 60 * i) for i, u in enumerate(range(2))]
     a = clamp(t / 14)
@@ -181,10 +179,10 @@ def b4_rafale_poings(S):
     t = S.t
     S.cam.z = kf(t, (0, 1.12), (S.n, 1.0, 'lin'))
     S.cam.r = 3 + 1.2 * math.sin(t * .7)
-    S.fond_stries((10, 16, 70), (90, 190, 255), 190)
+    decor(S, d=26 * t, v=26)
     x = 640 + 2 * t
-    S.perso(E, ('8_19', '8_20')[t // 2 % 2], x + 560 + 5 * (t % 2), 600, 17, vers=-1, rot=5)
-    S.perso(F, ('37_1', '37_2', '37_3', '37_5')[t // 2 % 4], x - 40, 580, 17, vers=1)
+    S.perso(EN, ('garde1', 'garde2')[t // 3 % 2], x + 560 + 5 * (t % 2), 600, 17, vers=-1)
+    S.perso(F, ('37_1', '37_2', '37_5')[t // 2 % 3], x - 40, 580, 17, vers=1)
     rg = alea('raf', t // 3)
     for j in range(2):
         S.eclat(x + 400 + rg.uniform(-90, 60), 560 + rg.uniform(-190, 170), rg.uniform(130, 220), t % 3 + 1 + j, 'bleu', t // 3 + 9 * j, 7)
@@ -196,9 +194,13 @@ def b4_rafale_poings(S):
 def b5_pied_visage(S):
     t = S.t
     if t < 3:
-        return S.gris_etoile(1010, 430, var=1)
+        S.cam.r = 5
+        decor(S)
+        S.perso(E, '1_12', 1330, 620, 18, vers=-1)
+        elan(S, t, 3, F, '33_3', -100, 640, 640, 18, 1, CYAN)
+        return
     k = t - 3
-    frappe(S, k, F, '33_4', E, '16_17', 640, 640, 18, 1, bleu, 'bleu', prof=4, yv=740, rv=9, roul=5, tenu=11, etin=(190, 240, 255))
+    frappe(S, k, F, '33_4', EN, 'joue1', 640, 640, 18, 1, True, 'bleu', prof=4, roul=5, tenu=11, etin=(190, 240, 255))
 
 
 @M.plan(2, sons=[(0, 'dash', .6), (6, 'gravats', .7), (22, 'pop', .8)])
@@ -210,8 +212,8 @@ def b6_rattrape(S):
     course(S, 60, hor=610, lignes=t < 14, t=min(t, 14) + max(0, t - 14) * .12)
     x = kf(t, (0, 700), (14, 1240, 'out'), (S.n, 1290))
     y = kf(t, (0, 560), (7, 880, 'in2'), (99, 880))
-    im = '20_2' if t < 4 else '20_3' if t < 7 else '15_22' if t < 10 else '2_3' if t < 22 else '1_19'
-    S.perso(E, im, x, y, 10, vers=-1, anc='p' if t >= 7 else 'c', ombre=884)
+    c, im = (EN, 'projete1') if t < 4 else (EN, 'projete2') if t < 7 else (EN, 'ramasse1') if t < 22 else (E, '1_19')
+    S.perso(c, im, x, y, 10, vers=-1, anc='p' if t >= 7 else 'c', ombre=884)
     if t >= 7:
         for j in range(4):
             S.fumee(x - 70 - 80 * j, 870, 90, t - 7 + j * 3, 26, n=7, var=j)
@@ -230,13 +232,12 @@ def b7_lit_ses_pieds(S):
     t, m = S.t, S.n // 2
     if t < m:
         S.cam.r = -4
-        S.fond_stries((150, 116, 84), (240, 214, 170), 210)
+        decor(S, d=120 * t, z=2.6, hor=620, v=120, dy=60)
         S.perso(F, boucle(COURSE_F, t, 3), 940 + 14 * t, 330, 34, vers=1)
         S.fumee(420, 960, 260, (t * 1.5) % 26, 26, n=14, dirn=190)
-        S.lignes(40, 0, 340, .7)
     else:
         k = t - m
-        S.fond_stries((70, 8, 12), (214, 60, 30), 40)
+        decor(S, d=-3 * k, z=2.4, flou=12, lum=.62)
         S.perso(E, '8_18', kf(k, (0, 1100), (4, 1040, 'out'), (16, 1020)), 800, 58, vers=-1)
         S.ting(935 + 1.2 * k, 612, kf(k, (0, 40), (3, 330, 'out'), (14, 160)), (255, 230, 160), 1.)
 
@@ -251,20 +252,19 @@ def b8_esquives(S):
     pres(S, 130)
     S.ton(mul=(.72, .80, 1.)) if n % 2 else None
     atk = ('28_3', '33_4', '32_1', '34_9')[n % 4]
-    esq = ('2_5', '17_15', '1_2', '6_17')[n % 4]
+    ce, esq = ((EN, 'esquive2'), (EN, 'esquive1'), (E, '1_2'), (EN, 'esquive1'))[n % 4]
     u = kf(k, (0, 0.), (2, 1., 'out'), (7, 1.06))
     xe = 1290 + (0, 90, 0, 60)[n % 4] * u
-    ye = pieds(E, esq, 960, 16)
+    ye = pieds(ce, esq, 960, 16)
     for j in (3, 2, 1):
-        S.perso(E, esq, xe - 34 * j * (1 - u + .3), ye - 14 * j, 16, vers=-1, al=.16 * (4 - j), teinte=(ORANGE, .5))
-    S.perso(E, esq, xe, ye, 16, vers=-1)
+        S.perso(ce, esq, xe - 34 * j * (1 - u + .3), ye - 14 * j, 16, vers=-1, al=.16 * (4 - j), teinte=(ORANGE, .5))
+    S.perso(ce, esq, xe, ye, 16, vers=-1)
     ya = pieds(F, atk, 960, 16) - (60 if n % 2 == 0 else 20)
     xa = kf(k, (0, 420), (2, 700, 'out'), (7, 730))
     S.perso(F, atk, xa, ya, 16, vers=1, etire=(0, kf(k, (0, 1.4), (3, 1.05), (7, 1.))))
     if k < 5:
         dx, dy = pointe(F, atk, 'avant', 1)
         S.cone(xa - 300, ya + dy * 16, xa + dx * 16 + 240, ya + dy * 16, 10, 120, BLANC, .55 * (1 - k / 5), 0)
-        S.concentration(xa + dx * 16, ya + dy * 16, 40, 620, .5 * (1 - k / 5))
 
 
 @M.plan(2.5, sons=[(3, 'claque', 1.), (3, 'garde', 1.), (14, 'souffle', 1.), (22, 'souffle', 1.2)])
@@ -274,10 +274,10 @@ def b9_poignet(S):
     if t < 13:
         S.cam.z = kf(t, (0, 1.2), (3, 1., 'out'), (13, 1.06, 'lin'))
         S.cam.r = 4
-        S.fond_rayons((58, 26, 8), (255, 196, 80), 960, 520, var=t // 2)
-        xv, yv, X, Y = contact(F, '28_3', 560, 600, 18, 1, E, '8_19', -1, yv=600, prof=6)
-        S.perso(F, '28_4', 560, 600, 18, vers=1)
-        S.perso(E, '10_2', X + 430, 600, 18, vers=-1)
+        decor(S)
+        xv, yv, X, Y = contact(F, '28_3', 560, 600, 18, 1, EN, 'attrape_poing1', -1)
+        S.perso(F, '28_3', 560, 600, 18, vers=1)
+        S.perso(EN, 'attrape_poing1', xv, yv, 18, vers=-1)
         S.lumiere(X, Y, 330 * (1 - t / 20), (255, 244, 210), .9 * (1 - t / 13), 'halo')
         S.onde(X, Y, 80 + 70 * t, .5 * (1 - t / 13))
         S.secoue(t, 14, 6)
@@ -332,9 +332,8 @@ def b10_a_travers_les_bancs(S):
 def b11_mur_arrive(S):
     """Le mur de l'école arrive dans son dos."""
     t = S.t
-    S.fond_stries((20, 26, 60), (120, 200, 255), -260)
+    course(S, 105, hor=650, sens=-1, lignes=False, t=t + 60)
     u = clamp(t / S.n)
     S.objet('mur', kf(t, (0, -700), (S.n, 260, 'in2')), 540, 1., anc='c')
-    S.concentration(700, 540, 60, 380, .7)
     S.perso(F, '48_2', kf(t, (0, 1000), (S.n, 900)), 540, 15, vers=1, rot=-10, etire=(0, 1.3), flou=(60, 0))
     M_ = u

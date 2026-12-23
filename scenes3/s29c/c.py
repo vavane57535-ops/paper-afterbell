@@ -21,7 +21,7 @@ def c1_dans_le_mur(S):
     S.perso(F, '49_1' if k < 10 else '49_2', x, y + 20, 12, vers=1, rot=-5)
     S.onde(x, y, 160 + 95 * k, .8 * (1 - k / 13)) if k < 13 else None
     for j in range(4):
-        S.fumee(x + (-380, 380, -260, 300)[j], y + (-160, 120, 260, -220)[j], 230, k + j, 28, 'sable' if False else 'creme', var=j, n=12)
+        S.fumee(x + (-380, 380, -260, 300)[j], y + (-160, 120, 260, -220)[j], 230, k + j, 28, 'creme', var=j, n=12)
     S.debris(x, y, k, 26, 34, sol=1120, taille=(12, 52), coul=((206, 184, 168), (160, 134, 124), (236, 220, 206)), dirn=-60, ouv=120)
     if k < 3:
         S.lumiere(x, y, 520, BLANC, 1 - k / 3, 'boule')
@@ -33,9 +33,9 @@ def c2_erzo_fonce(S):
     t = S.t
     S.cam.r = -5
     S.cam.z = kf(t, (0, 1.), (S.n, 1.22, 'in2'))
-    S.fond_stries((84, 10, 12), (255, 120, 40), -230)
+    decor(S, d=-130 * t, v=110)
     x = kf(t, (0, 1500), (5, 1080, 'out'), (S.n, 980))
-    S.cone(x + 1500, 520, x, 560, 40, 420, ORANGE, .85)
+    S.cone(x + 1500, 540, x, 570, 20, 250, ORANGE, .7)
     for j in (3, 2, 1):
         S.perso(E, COURSE_E[(t // 2 - j) % 6], x + 95 * j, 580, 17, vers=-1, al=.5 - .12 * j, teinte=(ORANGE, .6))
     S.perso(E, boucle(COURSE_E, t, 2), x, 580, 17, vers=-1)
@@ -46,12 +46,11 @@ def c2_erzo_fonce(S):
 def c3_poing_geant(S):
     """Le poing vient droit sur nous."""
     t = S.t
-    S.fond_rayons((70, 8, 14), (255, 170, 60), 760, 560, var=t // 2)
+    decor(S, z=kf(t, (0, 1.7), (S.n, 2.3, 'in')), flou=kf(t, (0, 2), (S.n, 14, 'in')), lum=.8)
     e = kf(t, (0, 13), (5, 17), (S.n, 74, 'in'))
     i = '24_7' if t > 4 else '24_10'
     S.cam.r = kf(t, (0, 4), (S.n, -8))
     S.perso(E, i, kf(t, (0, 900), (5, 960), (S.n, 1880, 'in')), kf(t, (0, 560), (S.n, 380, 'in')), e, vers=-1)
-    S.concentration(760, 560, 80, 300, .8)
 
 
 @M.plan(2, sons=[(2, 'mega', 1.), (2, 'crash', 1.2), (0, 'pop', .7), (14, 'gravats', .9), (18, 'verre_gros', .7)])
@@ -119,7 +118,6 @@ def c6_toupie(S):
     x = kf(t, (0, 260), (S.n, 860, 'in2'))
     S.cone(x - 900, 560, x, 560, 60, 360, CYAN, .7)
     S.perso(F, boucle(ids('evan2', '37_18', '37_25'), t, 2), x, 560, 17, vers=1)
-    S.concentration(x, 560, 50, 420, .6)
 
 
 @M.plan(1.5, sons=[(2, 'bloc', 1.3), (2, 'gros', .7), (10, 'garde', 1.), (8, 'voix/film2/erzo_v2_2', 1.)])
@@ -127,9 +125,12 @@ def c7_bloque_la_jambe(S):
     """L'avant-bras d'Erzo arrête tout net."""
     t = S.t
     if t < 2:
-        return S.gris_etoile(1090, 470, var=5)
+        S.cam.r = -5
+        decor(S)
+        S.perso(EN, 'bloque_pied1', 1330, 620, 19, vers=-1)
+        return elan(S, t, 2, F, '37_20', 0, 560, 600, 19, 1, CYAN)
     k = t - 2
-    frappe(S, k, F, '33_4', E, '8_19', 610, 610, 19, 1, rouge, 'bleu', prof=5, yv=640, rv=0, dv=.7, da=.7, roul=-5, tenu=12, etin=(255, 240, 190), ejec=0.)
+    frappe(S, k, F, '33_4', EN, 'bloque_pied1', 610, 610, 19, 1, True, 'bleu', prof=5, rv=0, dv=.7, da=.7, roul=-5, tenu=12, etin=(255, 240, 190), ejec=0.)
     S.titre('Erzo: Je t\'ai eu.', ERZO_C) if k > 5 else None
 
 
@@ -144,7 +145,12 @@ def c8_marteau(S):
         S.cam.r = kf(t, (0, 0), (h, 14, 'in2'))
         S.cam.z = kf(t, (0, 1.2), (6, 1.02, 'out'), (h, 1.15, 'in2'))
         course(S, 0, hor=620, lignes=False)
-        S.ton((.92, .84, .84))
+        if t < 5:                                                   # d'abord : les deux mains sur la cheville
+            xv, yv, X, Y = contact(F, '33_4', 560, 640, 13, 1, EN, 'attrape_jambe1', -1)
+            fx, fy = repere(EN, 'attrape_jambe1', 'frappe', -1)
+            S.perso(F, '33_4', 560, 640, 13, vers=1)
+            S.perso(EN, 'attrape_jambe1', X - fx * 13, Y - fy * 13, 13, vers=-1)
+            return
         a0 = kf(t, (0, 0.), (h - 7, 540 + 0., 'in2'), (h, 900., 'lin'))
         L = []
         for j in range(5, -1, -1):
@@ -171,7 +177,7 @@ def c8_marteau(S):
     S.fumee(700, 880, 420, k + 2, 22, n=26, plat=.6)
     S.eclat(700, 850, 520, k, 'feu', 4, 12, dirn=-90)
     S.perso(F, '49_3', 700, 800 - 14 * k, 11, vers=1, rot=-6)
-    S.perso(E, '11_22', 1120, 890, 12, vers=-1, anc='p')
+    S.perso(EN, 'lance1' if k < 9 else 'crochet3', 1130, 890, 12, vers=-1, anc='p', ombre=892)
     S.debris(700, 880, k, 22, 44)
     S.secoue(k, 60, 14)
 
@@ -179,26 +185,24 @@ def c8_marteau(S):
 @M.plan(1, sons=[(3, 'gros', 1.2), (4, 'aie', .7)])
 def c9_crochet_corps(S):
     t = S.t
-    if t < 2:
+    if t < 3:
         S.cam.r = 6
-        pres(S, 150, -1)
+        decor(S)
         S.perso(F, '50_3', 700, 560, 18, vers=1)
-        elan(S, t, 2, E, '10_1', 1900, 1250, 640, 18, -1, ORANGE)
+        elan(S, t, 3, EN, 'crochet1', 1900, 1250, 640, 18, -1, ORANGE)
         return
-    if t == 2:
-        return S.gris_etoile(760, 640, var=9)
-    frappe(S, t - 3, E, '10_2', F, '50_0', 1200, 640, 19, -1, rouge, 'feu', prof=8, yv=560, rv=-6, dy=-1.5, roul=6, tenu=8)
+    frappe(S, t - 3, EN, 'crochet2', F, '50_0', 1200, 640, 19, -1, True, 'feu', prof=8, yv=560, rv=-6, dy=-1.5, roul=6, tenu=8)
 
 
 @M.plan(1, sons=[(3, 'gros', 1.2), (3, 'aie', .6)])
 def c10_direct_visage(S):
     t = S.t
     if t < 3:
-        S.fond_stries((96, 8, 12), (255, 150, 60), -300)
         S.cam.r = -6
+        decor(S, d=-90 * t, v=90)
         elan(S, t + 1, 3, E, '1_6', 2000, 1180, 470, 26, -1, ORANGE, w=(40, 420))
         return
-    frappe(S, t - 3, E, '1_15', F, '48_1', 1330, 640, 22, -1, rouge, 'feu', prof=5, yv=710, rv=13, roul=-7, tenu=8, r=520)
+    frappe(S, t - 3, E, '1_15', F, '48_1', 1330, 640, 22, -1, True, 'feu', prof=5, yv=710, rv=13, roul=-7, tenu=8, r=520)
 
 
 @M.plan(1.5, sons=[(2, 'gros', 1.1), (2, 'mal', .6), (14, 'dash', .7)])
@@ -206,10 +210,13 @@ def c11_pied_menton(S):
     """Coup de pied au menton : il décolle."""
     t = S.t
     if t < 2:
-        return S.gris_etoile(800, 420, var=12, sombre=True)
+        S.cam.r = 4
+        decor(S)
+        S.perso(F, '48_2', 760, 600, 18, vers=1)
+        return elan(S, t, 2, E, '9_9', 1700, 1260, 660, 18, -1, ORANGE)
     k = t - 2
     if k < 13:
-        frappe(S, k, E, '9_11', F, '49_1', 1220, 660, 18, -1, None if False else rouge, 'feu', prof=5, yv=470, rv=4, dy=-4, roul=4, tenu=7)
+        frappe(S, k, E, '9_11', F, '49_1', 1220, 660, 18, -1, True, 'feu', prof=5, yv=470, rv=4, dy=-4, roul=4, tenu=7)
         return
     k -= 13
     S.cam.r = 6
@@ -248,10 +255,10 @@ def c13_revers(S):
     if t < h:
         S.cam.r = kf(t, (0, -3), (h, 4))
         S.cam.z = kf(t, (0, 1.), (h, 1.16))
-        S.fond_stries((14, 18, 60), (90, 150, 255), 80)
+        decor(S, d=3 * t)
         x = kf(t, (0, -300), (h, 560, 'in2'))
         S.cone(x - 1200, 380, x, 520, 20, 220, CYAN, .9)
-        S.perso(F, '41_3' if False else '31_13', x, 520, 15, vers=1, etire=(8, 1.15))
+        S.perso(F, '31_13', x, 520, 15, vers=1, etire=(8, 1.15))
         S.perso(E, '25_19' if t < 7 else '25_20', 1230, 600, 18, vers=1)
         if t > 5:
             S.ting(1330, 450, 90 + 30 * (t - 5), (255, 220, 120), .9)
@@ -263,7 +270,7 @@ def c13_revers(S):
     k = t - h - 3
     S.cam.z = kf(k, (0, 1.2), (4, 1., 'out'), (20, 1.07))
     S.cam.r = -6
-    rouge(S, 760, 520)
+    decor(S, d=-6 * k)
     X, Y = 800, 520
     impact_fort(S, k, X, Y, 'feu', r=560, tenu=12)
     S.croissant(1100, 600, 420, 20, 210, 170, BLANC, .85 * clamp(1 - k / 7)) if k < 7 else None
@@ -283,7 +290,7 @@ def c14_frappe_le_sol(S):
     if t < h:
         y = kf(t, (0, 470), (h, 730, 'in'))
         S.cone(1420, y - 700, 1420, y, 30, 220, ORANGE, .8)
-        S.perso(E, '14_19', 1420, y, 11, vers=-1, etire=(90, 1.2))
+        S.perso(EN, 'marteau1', 1420, y, 11, vers=-1, etire=(90, 1.15))
         S.perso(F, '54_2', 420, 800, 9, vers=1, ombre=880)
         return
     k = t - h
@@ -305,7 +312,7 @@ def c14_frappe_le_sol(S):
         S.cone(330, 900, 390, yf, 10, 160, CYAN, .7)
         S.debris(380, 860, k - 13, 18, 40)
     S.perso(F, '54_2' if k < 13 else '49_1', 390, yf, 9 + 1.5 * f, vers=1, ombre=880)
-    S.perso(E, '11_22', 1420, 890, 11, vers=-1, anc='p', ombre=892)
+    S.perso(EN, 'marteau3', 1420, 890, 11, vers=-1, anc='p', ombre=892)
     if k < 6:
         S.lumiere(1330, 860, 500 * (1 - k / 6), (255, 230, 170), 1., 'halo')
         S.onde(1330, 860, 120 + 120 * k, .7 * (1 - k / 6))
@@ -321,8 +328,7 @@ def c15_uppercut_feu(S):
         S.cam.z = kf(t, (0, 1.), (h, 1.35, 'in2'))
         S.cam.x, S.cam.y = 1010, 600
         S.cam.r = -5
-        S.fond_stries((60, 8, 14), (240, 90, 30), 60)
-        S.rayons(1000, 760, 22, (255, 170, 60), .5, r0=240)
+        decor(S, flou=5, lum=kf(t, (0, .85), (h, .5)))
         S.perso(E, '10_4', 1090, 620, 20, vers=-1)
         S.lumiere(1010, 700, 220 + 30 * (t % 2) + 12 * t, (255, 150, 40), .9)
         S.aura(1000, 690, 210 + 6 * t, 230 + 6 * t, 'feu', .9, q=9)
@@ -334,7 +340,7 @@ def c15_uppercut_feu(S):
     k = t - h
     S.cam.z = kf(k, (0, 1.24), (4, 1., 'out'), (30, 1.12, 'lin'))
     S.cam.r = 7
-    S.fond_rayons((84, 12, 8), (255, 176, 50), 880, 420, var=t // 2, contraste=1.15)
+    decor(S, z=1.6, hor=860, lum=.72)
     y = 850 - 2.2 * k
     xv, yv, X, Y = contact(E, '10_6', 1020, y, 18, -1, F, '49_1', 1, yv=y - 330, prof=2, ou='haut')
     Y += 40
@@ -384,18 +390,10 @@ def c17_combo_aerien(S):
     t = S.t
     n = min(3, t // 12)
     k = t - n * 12
-    if k == 0:
-        return S.gris_etoile((700, 1200, 900, 960)[n], (400, 640, 300, 540)[n], var=20 + n, sombre=n % 2 == 1)
-    k -= 1
-    A, V, sens, col = (('10_2', '50_1', -1, rouge), ('9_11', '48_1', 1, None), ('9_18', '53_3', -1, rouge), ('1_15', '49_0', 1, None))[n]
-    if n == 3:
-        A = '1_14'
+    A, V, sens, col = (('erzon:crochet2', '50_1', -1, None), ('9_11', '48_1', 1, None), ('erzon:genou1', '53_3', -1, None), ('1_14', '49_0', 1, None))[n]
     S.cam.r = (6, -10, 12, -5)[n]
-    if col is None:
-        ciel_seul(S, (90 * sens, 0))
-        S.lignes(34, 0 if sens > 0 else 180, 260, .7)
-    vic_vers = -sens
-    frappe(S, k, E, A, F, V, 960 - sens * 260, 620, (17, 14, 20, 17)[n], sens, col, 'feu', prof=6, yv=(600, 560, 560, 640)[n],
+    ciel_seul(S, (90 * sens, 0), x0=1300 * n)
+    frappe(S, k, E, A, F, V, 960 - sens * 260, 620, (17, 14, 20, 17)[n], sens, False, 'feu', prof=6, yv=(600, 560, 560, 640)[n],
            rv=(8, 12, 10, 8)[n], roul=0, tenu=4, r=(430, 380, 480, 470)[n], var=n, A_=30, dy=(-2, 0, 3, 0)[n])
 
 
@@ -413,7 +411,7 @@ def c18_contre_jour(S):
     y = kf(t, (0, 640), (14, 420, 'out'), (S.n, 400))
     if t > 10:
         S.lumiere(960, y - 250, 200 + 9 * (t - 10), (255, 150, 50), .9)
-    S.perso(E, '14_19' if t % 6 < 3 else '14_20', 960, y, 15, vers=-1, lum=.32, contour=(255, 236, 190))
+    S.perso(EN, 'marteau1', 960, y, 15, vers=-1, lum=.32, contour=(255, 236, 190))
     S.perso(F, '53_3', 640, kf(t, (0, 1010), (S.n, 930)), 9, vers=1, lum=.6)
     if t > S.n - 5:
         S.zfin = 1 + .12 * (t - S.n + 5)
@@ -429,12 +427,14 @@ def c19_marteau_poings(S):
     k = t - 3
     S.cam.z = kf(k, (0, 1.25), (4, 1., 'out'), (20, 1.1))
     S.cam.r = 10
-    rouge(S, 900, 600, 1.2)
-    X, Y = 880, 610 + 3 * k
+    decor(S, d=8 * k)
+    S.lignes(18, 90, 260, .5 * clamp(1 - k / 12))
+    fx, fy = repere(EN, 'marteau2', 'frappe', -1)
+    X, Y = 860, 610 + 3 * k
     impact_fort(S, k, X, Y, 'feu', r=600, tenu=12, dirn=90)
-    S.croissant(1180, 640, 380, -120, -200, 160, BLANC, .8 * clamp(1 - k / 6)) if k < 6 else None
-    S.perso(F, '50_0', X - 120, Y + 170, 17, vers=1, rot=-8, sy=.9)
-    S.perso(E, '11_21', X + 200, Y - 200, 18, vers=-1, rot=-8)
+    q = max(0, k - 7) ** 1.7 * 9                                   # il part droit vers le bas
+    S.perso(F, '50_0' if k < 7 else '50_1', X - 90, Y + 150 + q, 17, vers=1, rot=-8, sy=.9 if k < 4 else 1.)
+    S.perso(EN, 'marteau2', X - fx * 18, Y - fy * 18, 18, vers=-1)
     impact_devant(S, k, X, Y, 260, A=44)
 
 
@@ -445,7 +445,7 @@ def c20_chute(S):
     if t < 24:
         S.cam.r = 8
         ciel_seul(S, (0, 130), x0=700)
-        S.lignes(60, 90, 300, .8)
+        S.lignes(26, 90, 300, .55)
         yf, ye = 700 + 14 * math.sin(t * .7), kf(t, (0, -120), (24, 330, 'out'))
         S.cone(1010, yf - 1300, 900, yf, 20, 260, CYAN, .85)
         S.cone(1140, ye - 1200, 1060, ye, 20, 260, ORANGE, .85)

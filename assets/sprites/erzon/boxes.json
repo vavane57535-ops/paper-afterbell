@@ -1,0 +1,1018 @@
+{
+ "sheet": "sheet_rgba.png",
+ "size": [
+  900,
+  115
+ ],
+ "rows": 1,
+ "boxes": [
+  {
+   "x": 2,
+   "y": 2,
+   "w": 37,
+   "h": 36,
+   "area": 586,
+   "id": "rventre1",
+   "row": 0,
+   "k": 0,
+   "nom": "ventre1",
+   "description": "coup dans le ventre : plié en deux autour du poing, yeux serrés, bouche ouverte, bras et jambes projetés vers l'avant",
+   "touche": [
+    24,
+    19
+   ]
+  },
+  {
+   "x": 41,
+   "y": 2,
+   "w": 45,
+   "h": 32,
+   "area": 685,
+   "id": "rnuque1",
+   "row": 0,
+   "k": 1,
+   "nom": "nuque1",
+   "description": "coup reçu d'en haut sur le crâne : tête enfoncée, genoux qui plient, bras qui partent sur les côtés, yeux serrés",
+   "touche": [
+    20,
+    0
+   ]
+  },
+  {
+   "x": 88,
+   "y": 2,
+   "w": 41,
+   "h": 35,
+   "area": 677,
+   "id": "rjoue1",
+   "row": 0,
+   "k": 2,
+   "nom": "joue1",
+   "description": "poing dans la joue : museau écrasé vers la droite, dents serrées, un œil fermé, l'autre plissé, un pied qui décolle",
+   "touche": [
+    18,
+    12
+   ]
+  },
+  {
+   "x": 131,
+   "y": 2,
+   "w": 38,
+   "h": 34,
+   "area": 668,
+   "id": "rjoue2",
+   "row": 0,
+   "k": 3,
+   "nom": "joue2",
+   "description": "suite de joue1 : tête et buste partis à droite, bras gauche qui balaie, déséquilibré",
+   "touche": [
+    21,
+    13
+   ]
+  },
+  {
+   "x": 171,
+   "y": 2,
+   "w": 43,
+   "h": 35,
+   "area": 651,
+   "id": "rcrochet1",
+   "row": 0,
+   "k": 4,
+   "nom": "crochet1",
+   "description": "crochet, armé : poing ramené loin derrière la hanche, jambes écartées, regard fixé sur l'adversaire à gauche"
+  },
+  {
+   "x": 216,
+   "y": 2,
+   "w": 49,
+   "h": 32,
+   "area": 782,
+   "id": "rcrochet2",
+   "row": 0,
+   "k": 5,
+   "nom": "crochet2",
+   "description": "crochet, contact : grand crochet balancé par-devant, corps très fendu, traînée courte derrière le poing",
+   "frappe": [
+    1,
+    17
+   ]
+  },
+  {
+   "x": 267,
+   "y": 2,
+   "w": 41,
+   "h": 33,
+   "area": 680,
+   "id": "rcrochet3",
+   "row": 0,
+   "k": 6,
+   "nom": "crochet3",
+   "description": "crochet, fin du geste : le bras est passé devant, torse vrillé, appuis très bas, l'autre bras rejeté en arrière"
+  },
+  {
+   "x": 310,
+   "y": 2,
+   "w": 34,
+   "h": 35,
+   "area": 638,
+   "id": "rtete1",
+   "row": 0,
+   "k": 7,
+   "nom": "tete1",
+   "description": "coup de boule, armé : tête rejetée en arrière, les deux mains agrippent l'adversaire devant lui",
+   "frappe": [
+    1,
+    11
+   ]
+  },
+  {
+   "x": 346,
+   "y": 2,
+   "w": 53,
+   "h": 19,
+   "area": 546,
+   "id": "ra_terre1",
+   "row": 0,
+   "k": 8,
+   "nom": "a_terre1",
+   "description": "étendu sur le ventre, joue contre terre, yeux fermés, un bras allongé devant"
+  },
+  {
+   "x": 401,
+   "y": 2,
+   "w": 50,
+   "h": 26,
+   "area": 636,
+   "id": "ra_terre2",
+   "row": 0,
+   "k": 9,
+   "nom": "a_terre2",
+   "description": "au sol sur le ventre, relève la tête en serrant les dents et pousse sur un bras"
+  },
+  {
+   "x": 453,
+   "y": 2,
+   "w": 37,
+   "h": 32,
+   "area": 677,
+   "id": "ra_genoux1",
+   "row": 0,
+   "k": 10,
+   "nom": "a_genoux1",
+   "description": "un genou à terre, une main sur le ventre, l'autre poing au sol, tête baissée, essoufflé"
+  },
+  {
+   "x": 492,
+   "y": 2,
+   "w": 49,
+   "h": 31,
+   "area": 790,
+   "id": "rafale1",
+   "row": 0,
+   "k": 11,
+   "nom": "rafale1",
+   "description": "rafale 1",
+   "frappe": [
+    1,
+    10
+   ]
+  },
+  {
+   "x": 543,
+   "y": 2,
+   "w": 49,
+   "h": 31,
+   "area": 770,
+   "id": "rafale2",
+   "row": 0,
+   "k": 12,
+   "nom": "rafale2",
+   "description": "rafale 2",
+   "frappe": [
+    0,
+    19
+   ]
+  },
+  {
+   "x": 594,
+   "y": 2,
+   "w": 49,
+   "h": 31,
+   "area": 779,
+   "id": "rafale3",
+   "row": 0,
+   "k": 13,
+   "nom": "rafale3",
+   "description": "rafale 3",
+   "frappe": [
+    0,
+    25
+   ]
+  },
+  {
+   "x": 645,
+   "y": 2,
+   "w": 35,
+   "h": 45,
+   "area": 770,
+   "id": "rcri1",
+   "row": 0,
+   "k": 14,
+   "nom": "cri1",
+   "description": "hurle de rage : jambes écartées, poings serrés, bouche grande ouverte, dreads dressés"
+  },
+  {
+   "x": 682,
+   "y": 2,
+   "w": 35,
+   "h": 45,
+   "area": 793,
+   "id": "rcri2",
+   "row": 0,
+   "k": 15,
+   "nom": "cri2",
+   "description": "suite de cri1 : les dreads se redressent encore, les poings vibrent"
+  },
+  {
+   "x": 719,
+   "y": 2,
+   "w": 37,
+   "h": 31,
+   "area": 497,
+   "id": "raccroche1",
+   "row": 0,
+   "k": 16,
+   "nom": "accroche1",
+   "description": "accroche 1"
+  },
+  {
+   "x": 758,
+   "y": 2,
+   "w": 30,
+   "h": 39,
+   "area": 577,
+   "id": "rsouleve1",
+   "row": 0,
+   "k": 17,
+   "nom": "souleve1",
+   "description": "tenu en l'air par le cou : deux mains agrippées à hauteur du cou, jambes qui pendent, dents serrées, un œil fermé",
+   "touche": [
+    14,
+    16
+   ]
+  },
+  {
+   "x": 790,
+   "y": 2,
+   "w": 32,
+   "h": 33,
+   "area": 605,
+   "id": "rsouleve2",
+   "row": 0,
+   "k": 18,
+   "nom": "souleve2",
+   "description": "tenu par le cou, il s'épuise : tête qui part en arrière, yeux fermés, bouche ouverte, jambes qui battent dans le vide",
+   "touche": [
+    14,
+    16
+   ]
+  },
+  {
+   "x": 824,
+   "y": 2,
+   "w": 45,
+   "h": 36,
+   "area": 702,
+   "id": "rattrape_poing1",
+   "row": 0,
+   "k": 19,
+   "nom": "attrape_poing1",
+   "description": "arrête un coup de poing à mains nues : bras tendu, paume grande ouverte, solide sur ses appuis, l'autre poing armé",
+   "touche": [
+    4,
+    8
+   ],
+   "frappe": [
+    4,
+    8
+   ]
+  },
+  {
+   "x": 2,
+   "y": 49,
+   "w": 35,
+   "h": 32,
+   "area": 600,
+   "id": "rattrape_jambe1",
+   "row": 0,
+   "k": 20,
+   "nom": "attrape_jambe1",
+   "description": "les deux mains serrées sur une cheville devant lui, buste en arrière, talon planté : il tire de toutes ses forces",
+   "frappe": [
+    6,
+    14
+   ]
+  },
+  {
+   "x": 39,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rventre2",
+   "row": 0,
+   "k": 21,
+   "nom": "ventre2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 69,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rtete_arriere1",
+   "row": 0,
+   "k": 22,
+   "nom": "tete_arriere1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 99,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rtete_arriere2",
+   "row": 0,
+   "k": 23,
+   "nom": "tete_arriere2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 129,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rdos1",
+   "row": 0,
+   "k": 24,
+   "nom": "dos1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 159,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rgarde1",
+   "row": 0,
+   "k": 25,
+   "nom": "garde1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 189,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rgarde2",
+   "row": 0,
+   "k": 26,
+   "nom": "garde2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 219,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rprojete1",
+   "row": 0,
+   "k": 27,
+   "nom": "projete1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 249,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rprojete2",
+   "row": 0,
+   "k": 28,
+   "nom": "projete2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 279,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rprojete3",
+   "row": 0,
+   "k": 29,
+   "nom": "projete3",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 309,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rbalaye1",
+   "row": 0,
+   "k": 30,
+   "nom": "balaye1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 339,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rplaque1",
+   "row": 0,
+   "k": 31,
+   "nom": "plaque1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 369,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rplaque2",
+   "row": 0,
+   "k": 32,
+   "nom": "plaque2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 399,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "recrase1",
+   "row": 0,
+   "k": 33,
+   "nom": "ecrase1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 429,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "ra_genoux2",
+   "row": 0,
+   "k": 34,
+   "nom": "a_genoux2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 459,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rse_releve1",
+   "row": 0,
+   "k": 35,
+   "nom": "se_releve1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 489,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rtete2",
+   "row": 0,
+   "k": 36,
+   "nom": "tete2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 519,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rpoings1",
+   "row": 0,
+   "k": 37,
+   "nom": "poings1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 549,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rpoings2",
+   "row": 0,
+   "k": 38,
+   "nom": "poings2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 579,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rmarteau1",
+   "row": 0,
+   "k": 39,
+   "nom": "marteau1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 609,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rmarteau2",
+   "row": 0,
+   "k": 40,
+   "nom": "marteau2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 639,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rmarteau3",
+   "row": 0,
+   "k": 41,
+   "nom": "marteau3",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 669,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rgenou1",
+   "row": 0,
+   "k": 42,
+   "nom": "genou1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 699,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "raccroche2",
+   "row": 0,
+   "k": 43,
+   "nom": "accroche2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 729,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "resquive1",
+   "row": 0,
+   "k": 44,
+   "nom": "esquive1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 759,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "resquive2",
+   "row": 0,
+   "k": 45,
+   "nom": "esquive2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 789,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "ramasse1",
+   "row": 0,
+   "k": 46,
+   "nom": "ramasse1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 819,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "ressuie1",
+   "row": 0,
+   "k": 47,
+   "nom": "essuie1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 849,
+   "y": 49,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "repuise1",
+   "row": 0,
+   "k": 48,
+   "nom": "epuise1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 2,
+   "y": 83,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rsouleve3",
+   "row": 0,
+   "k": 49,
+   "nom": "souleve3",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 32,
+   "y": 83,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "renserre1",
+   "row": 0,
+   "k": 50,
+   "nom": "enserre1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 62,
+   "y": 83,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rlance1",
+   "row": 0,
+   "k": 51,
+   "nom": "lance1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 92,
+   "y": 83,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rflotte1",
+   "row": 0,
+   "k": 52,
+   "nom": "flotte1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 122,
+   "y": 83,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rflotte2",
+   "row": 0,
+   "k": 53,
+   "nom": "flotte2",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 152,
+   "y": 83,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rtraine1",
+   "row": 0,
+   "k": 54,
+   "nom": "traine1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 182,
+   "y": 83,
+   "w": 28,
+   "h": 30,
+   "area": 432,
+   "id": "rbloque_pied1",
+   "row": 0,
+   "k": 55,
+   "nom": "bloque_pied1",
+   "description": "PROVISOIRE",
+   "touche": [
+    8,
+    12
+   ],
+   "frappe": [
+    2,
+    14
+   ]
+  }
+ ]
+}

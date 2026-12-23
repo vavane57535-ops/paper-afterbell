@@ -111,7 +111,7 @@ INTERDIT = {'evan2': {f'r52_{i}' for i in range(6, 20)} | {f'r45_{i}' for i in (
             | {'r53_4', 'r53_5', 'r53_10', 'r44_3', 'r44_11', 'r44_12', 'r30_18', 'r30_19', 'r35_18', 'r35_19', 'r35_20', 'r54_16', 'r54_17'},
             'erzo': {'r18_0', 'r8_13', 'r8_14', 'r8_15', 'r12_24', 'r16_2', 'r16_3', 'r16_4', 'r16_5', 'r16_6', 'r18_1'},
             'tangoc': {'r10_10', 'r10_11', 'r10_12', 'r6_0', 'r6_1', 'r6_2', 'r9_0', 'r2_0', 'r2_1', 'r4_6'}}
-SENS = {'erzo': -1, 'hypererzo': -1}          # -1 : la planche regarde à gauche
+SENS = {'erzo': -1, 'hypererzo': -1, 'erzon': -1}          # -1 : la planche regarde à gauche
 
 
 @lru_cache(None)
