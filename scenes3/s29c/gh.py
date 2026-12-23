@@ -4,6 +4,226 @@ from .base import _e, compo
 from .ab import COURSE_E
 from .d import BOULE_T, COURSE_T, POING_T
 from .f import PIECES, cielO, courO, courseO, rouage
+from engine.compo import _R, _S, _T, _dec
+
+
+# =================================================================== outils de ce fichier
+def cogne(S, k, A, iA, V, iV, xa, ya, e, vers, dec=(0, 0), ra=0., prof=4., tenue=6, v=26., acc=3., monte=0., fond=None, coul='feu',
+          z=((0, 1.16), (4, 1., 'out'), (30, 1.08, 'lin')), roul=0., r=520, R=250, A_=44, var=0, etin=(255, 214, 90), tenu=9, iV2=None,
+          n2=5, leve=0.):
+    """Coup posé au pixel : la victime reste collée `tenue` images au point touché, PUIS elle part, et son corps se dégage
+    de l'attaquant dès les premières images du vol. dec = décalage (px de planche) de la victime par rapport à son point `touche`."""
+    A, iA = pz(A, iA)
+    V, iV0 = pz(V, iV)
+    iV2 = iV2 or APRES.get((V, iV0), iV0)
+    S.cam.z = kf(k, *z)
+    S.cam.r += roul * (1.4 - .4 * clamp(k / 5))
+    xv, yv, X, Y = contact(A, iA, xa, ya, e, vers, V, iV0, -vers, prof=prof, rot=ra)
+    xv, yv = xv + dec[0] * e * vers, yv + dec[1] * e
+
+    def vol(k):
+        q = max(0., k - tenue)
+        i = iV0 if not q else iV2
+        if q > n2 and (V, iV2) in ENVOL:
+            i = 'projete1' if k % 6 < 3 else 'projete2'
+        x = xv + (1.6 * min(k, tenue) + v * q + acc * q * q) * vers
+        if q:                                                    # aucun membre de la victime ne reste dans l'attaquant
+            libre = X + (cote(V, i, -vers, -vers) - 2) * e * vers
+            x = vers * max(vers * x, vers * (xv + (libre - xv) * clamp(q / 3)))
+        return i, x, yv - leve * min(k, tenue) - monte * q, q
+    cadre(S, (A, iA, xa, ya, e, vers), (V, iV0, xv, yv, e, -vers))
+
+    def manque(kk):
+        i, x, _, _ = vol(max(0, kk))
+        return max(0., vers * (x - S.cam.x) + cote(V, i, vers, -vers) * e + 50 - 960 / S.cam.z)
+    S.cam.x += vers * sum(manque(k - n) for n in range(4)) / 4
+    i, x, y, q = vol(k)
+    if fond:
+        fond(S, X, Y)
+    else:
+        decor(S, d=vers * (9 * q + 2.2 * q * q) + .8 * (S.cam.x - 960), v=26 * clamp(q / 4))
+    impact_fort(S, k, X, Y, coul, r=r, var=var, tenu=tenu)
+    g = kf(k, (0, 1.12), (3, 1., 'out'))
+    tr = 5 * (-1) ** k * clamp(1 - k / 6)
+    for n in (2, 1):
+        if q > 1:
+            S.perso(V, i, x - vers * n * (.3 * v + acc * q), y, e, vers=-vers, al=.26 / n)
+    S.perso(V, i, x + tr, y, e, vers=-vers, sx=2 - g, sy=g, rot=.8 * q * vers)
+    S.perso(A, iA, xa + (.9 * min(k, tenue) + 1.5 * q) * vers, ya, e, vers=vers, rot=ra)
+    impact_devant(S, k, X, Y, R, var, etin, A=A_)
+    return X, Y
+
+
+def flou_perso(S, cle, iid, x, y, e, vers, ray, lum=.8):
+    """Perso hors de la zone de netteté (premier plan)."""
+    im = image(cle, iid)
+    cx, _, cy = corps(cle, iid)
+    q = 4
+    b = max(1, int(3 * ray / e))
+    g = cv2.copyMakeBorder(cv2.resize(im, None, fx=q, fy=q, interpolation=cv2.INTER_NEAREST), b * q, b * q, b * q, b * q, cv2.BORDER_CONSTANT)
+    g = g.astype(np.float32)
+    g[..., :3] *= g[..., 3:] / 255. * lum
+    g = np.clip(cv2.GaussianBlur(g, (0, 0), max(.6, ray * q / e)), 0, 255).astype(np.uint8)
+    f = 1 if vers == SENS.get(cle, 1) else -1
+    S._pose(g, S.m() @ _T(x, y) @ _S(e / q * f, e / q) @ _T(-(cx + b) * q, -(cy + b) * q), interp=cv2.INTER_LINEAR, premult=True)
+
+
+def casse(x0, y0, x1, y1, n, amp, *g):
+    """Ligne brisée de (x0, y0) à (x1, y1) : le bord d'une pierre cassée."""
+    rg = alea('casse', *g)
+    L = math.hypot(x1 - x0, y1 - y0) + 1e-6
+    nx, ny = -(y1 - y0) / L, (x1 - x0) / L
+    P = [(x0, y0)]
+    for i in range(1, n):
+        u, o = (i + rg.uniform(-.25, .25)) / n, rg.uniform(-amp, amp)
+        P.append((x0 + (x1 - x0) * u + nx * o, y0 + (y1 - y0) * u + ny * o))
+    return P + [(x1, y1)]
+
+
+def taille(im, P, ep=34, trait=9, tranche=(96, 66, 60)):
+    """Morceau d'un décor cassé suivant le polygone P : la matière, une tranche sombre dessous, un contour."""
+    im = im if im.shape[2] == 4 else cv2.cvtColor(im, cv2.COLOR_BGR2BGRA)
+    Q = np.array(P, np.float32)
+    x0, y0 = np.floor(Q.min(0)).astype(int) - trait - 2
+    x1, y1 = np.ceil(Q.max(0)).astype(int) + trait + ep + 3
+    Q = np.round(Q - [x0, y0]).astype(np.int32)
+    s = cv2.warpAffine(im, np.float32([[1, 0, -x0], [0, 1, -y0]]), (int(x1 - x0), int(y1 - y0)))
+    m = np.zeros(s.shape[:2], np.uint8)
+    cv2.fillPoly(m, [Q], 255, cv2.LINE_AA)
+    m = np.minimum(m, s[..., 3])
+    ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * trait + 1, 2 * trait + 1))
+    bas = np.zeros_like(m)
+    for d in range(0, ep + 1, 4):
+        bas = np.maximum(bas, cv2.warpAffine(m, np.float32([[1, 0, 0], [0, 1, d]]), m.shape[::-1]))
+    o = np.zeros_like(s)
+    for masque, c in ((cv2.dilate(bas, ker), (30, 24, 40)), (bas, bgr(tranche)), (cv2.dilate(m, np.ones((5, 5), np.uint8)), (30, 24, 40))):
+        a = masque[..., None] / 255.
+        o[..., :3] = o[..., :3] * (1 - a) + np.array(c) * a
+        o[..., 3] = np.maximum(o[..., 3], masque)
+    a = m[..., None] / 255.
+    o[..., :3] = o[..., :3] * (1 - a) + s[..., :3] * a
+    c = Q.mean(0)
+    return o, (float(c[0]), float(c[1])), (float(c[0] + x0), float(c[1] + y0))
+
+
+def morceau(S, m, x, y, ech, rot=0., lum=1., p=1., centre=None):
+    """Pose un morceau (résultat de `taille`) : (x, y) = son centre."""
+    im, (cx, cy), _ = m
+    if lum != 1.:
+        im = im.copy()
+        im[..., :3] = (im[..., :3] * lum).astype(np.uint8)
+    S._pose(im, S.m(p) @ _T(x, y) @ _R(rot) @ _S(ech, ech) @ _T(-cx, -cy), interp=cv2.INTER_LINEAR)
+
+
+CAD = 700.                                                       # rayon du cadran entier, dans l'image du décor
+
+
+@lru_cache(None)
+def cadran():
+    """Le cadran de la tour, fêlé, avec ses aiguilles arrêtées."""
+    im = _dec('horloge').copy()
+    for nom, a in (('aiguille_h', 46), ('aiguille_m', 200)):
+        q = _dec(nom)
+        M = _T(700, 700) @ _R(a) @ _T(-q.shape[1] / 2, -q.shape[0] / 2)
+        w = cv2.warpAffine(q, M[:2], (1400, 1400))
+        k = w[..., 3:] / 255.
+        im[..., :3] = im[..., :3] * (1 - k) + w[..., :3] * k
+    rg = alea('felures')
+    for i in range(7):
+        a, x, y = (i + rg.uniform(-.3, .3)) * TAU / 7, 700., 700.
+        for j in range(9):
+            a += rg.uniform(-.45, .45)
+            nx, ny = x + math.cos(a) * 78, y + math.sin(a) * 78
+            cv2.line(im, (int(x), int(y)), (int(nx), int(ny)), (44, 30, 40, 255), 13 - j, cv2.LINE_AA)
+            x, y = nx, ny
+    return im
+
+
+def secteur(a0, a1, *g, r0=0., r1=720.):
+    """Contour d'un quartier de cadran entre deux angles (degrés), bords cassés."""
+    b0, b1 = math.radians(a0), math.radians(a1)
+    c = 700.
+    p = lambda r, b: (c + math.cos(b) * r, c + math.sin(b) * r)
+    arc = [p(r1, b0 + (b1 - b0) * i / 10) for i in range(11)]
+    return casse(*p(r0, b0), *arc[0], 8, 34, a0, *g) + arc[1:-1] + casse(*arc[-1], *p(r0, b1), 8, 34, a1, *g)
+
+
+@lru_cache(None)
+def cadran_entame():
+    """Cadran auquel il manque un quart (emporté par l'explosion de l'horloge)."""
+    return taille(cadran(), secteur(8, 280), 60, 12)
+
+
+@lru_cache(None)
+def quartiers():
+    """Ce qui en reste, en six morceaux."""
+    A = (8, 58, 100, 146, 190, 236, 280)
+    return tuple(taille(cadran(), secteur(a, b, 'q'), 60, 12) for a, b in zip(A, A[1:]))
+
+
+@lru_cache(None)
+def briques(j):
+    """Bloc de maçonnerie de la tour (le mur de l'école, cassé)."""
+    rg = alea('brique', j)
+    x, y = ((1015, 320), (1000, 640), (1030, 1300), (1010, 1620), (1022, 760), (1000, 1760))[j % 6]
+    n = int(rg.integers(7, 10))
+    P = [(x + math.cos(i * TAU / n + .3) * 235 * rg.uniform(.7, 1.05), y + math.sin(i * TAU / n + .3) * 200 * rg.uniform(.7, 1.05)) for i in range(n)]
+    return taille(_dec('mur'), P, 70, 11)
+
+
+@lru_cache(None)
+def pan_de_tour():
+    """Grand pan de brique et de pierre d'angle resté accroché au cadran."""
+    im = cv2.resize(_dec('mur')[1110:1990, 772:1268], None, fx=3., fy=2.2, interpolation=cv2.INTER_LINEAR)
+    P = casse(110, 260, 760, 90, 5, 60, 1) + casse(1290, 170, 1420, 900, 5, 60, 2) + casse(1330, 1560, 620, 1820, 5, 70, 3) + casse(180, 1590, 60, 900, 5, 60, 4)
+    return taille(im, P, 90, 12)
+
+
+def horloge_brisee(S, x, y, e, a):
+    """L'horloge telle que l'explosion de f1 l'a laissée : un quart en moins, rouages à l'air, un pan de tour derrière. e = rayon."""
+    ech = e / CAD
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    P = lambda dx, dy: (x + (dx * c - dy * s) * e, y + (dx * s + dy * c) * e)
+    morceau(S, pan_de_tour(), *P(.05, .02), ech * .92, a, .82)
+    for dx, dy, r, v in ((.34, -.36, .30, 1), (.66, -.62, .22, -1), (.20, -.74, .19, -1), (.74, -.20, .17, 1)):
+        rouage(S, *P(dx, dy), r * e, math.radians(a) + v * S.t * .05 + dx * 9)
+    m = cadran_entame()
+    morceau(S, m, *P((m[2][0] - 700) / CAD, (m[2][1] - 700) / CAD), ech, a)
+
+
+@lru_cache(None)
+def ecole_brisee():
+    """L'école depuis f1 : la tour de l'horloge n'est plus qu'un moignon."""
+    im = _dec('ecole').copy()
+    P = casse(1488, 395, 1912, 300, 9, 34, 'tour')
+    m = np.full(im.shape[:2], 255, np.uint8)
+    Q = np.round(np.array([(1470, -10), (1470, 395)] + P + [(1930, 300), (1930, -10)])).astype(np.int32)
+    cv2.fillPoly(m, [Q], 0)
+    T0 = np.round(np.array(P)).astype(np.int32)
+    cv2.polylines(im, [T0 + [0, 12]], False, (62, 50, 84, 255), 30, cv2.LINE_AA)
+    cv2.polylines(im, [T0], False, (36, 26, 44, 255), 12, cv2.LINE_AA)
+    im[..., 3] = np.minimum(im[..., 3], m)
+    return im
+
+
+@lru_cache(4)
+def _ecole_brisee_premul():
+    q = ecole_brisee().astype(np.float32)
+    q[..., :3] *= q[..., 3:] / 255.
+    return q.astype(np.uint8)
+
+
+def courB(S, hor=560, ox=0., ech=.5, soleil=True, z=0.):
+    """La cour au couchant, l'école avec sa tour cassée (même mise en place que courO)."""
+    S.fond('ciel', 300 + ox * .05, -620, p=.15)
+    S.fond('ville', 200 + ox * .12, base=hor + 26, p=.3)
+    im = _ecole_brisee_premul()
+    S._pose(im, S.m(.45) @ _T(1010 - ox * .3, hor + 22) @ _S(ech, ech) @ _T(-im.shape[1] / 2, -im.shape[0]), interp=cv2.INTER_LINEAR, premult=True)
+    S.fond('arbres', 700 + ox * .4, base=hor + 40, ech=.62, p=.5)
+    S.sol(hor, ox * 1.2, z, haut=900., brume=((206, 222, 236), .75), lum=.80)
+    S.ton(**SOL_OR)
+    if soleil:
+        S.lumiere(960, hor - 60, 900, (255, 170, 70), .6, 'halo', p=.4)
 
 
 @M.plan(2, sons=[(0, 'gravats', .7), (8, 'charge', .9), (8, 'dbz/aura/aura_pulsee_02', .8), (18, 'elec', .6), (24, 'cri', 1.)])
@@ -31,249 +251,407 @@ def g6_a_fond(S):
     S.zfin = 1 + .003 * S.t
 
 
-@M.plan(2.5, sons=[(2, 'gros', 1.2), (20, 'dbz/divers/tonal_court_01', .5), (27, 'mega', 1.3), (27, 'mal', .8)])
+@M.plan(2.5, sons=[(2, 'gros', 1.2), (17, 'claque', .9), (20, 'dbz/divers/tonal_court_01', .5), (27, 'mega', 1.3), (27, 'mal', .8)])
 def g7_coup_de_boule(S):
-    """Le poing de Tango s'écrase sur son front. Erzo ne recule pas. Il l'empoigne : coup de boule."""
+    """Le poing de Tango s'écrase sur son front. Erzo ne recule pas, les bras le long du corps. Il l'empoigne : coup de boule."""
     t = S.t
     h = 27
-    if t < h - 9:
-        S.cam.r = 3
-        S.cam.z = kf(t, (0, 1.12), (4, 1., 'out'), (20, 1.3, 'in2'))
-        S.cam.x = kf(t, (0, 960), (20, 1080))
-        S.cam.y = 520
-        decor(S, z=1.7, lum=.85)
-        xv, yv, X, Y = contact(T, '7_2', 560, 560, 20, 1, E, '8_18', -1, yv=650, prof=4)
-        if t < 12:
-            S.eclat(X, Y, 330, t, 'vert', 3, 10)
-        S.perso(E, '8_18', xv, yv, 20, vers=-1)
-        S.perso(T, '7_2', 560, 560, 20, vers=1)
-        if t > 10:
-            S.ting(xv - 80, yv - 50, 60 + 40 * (t - 10), (255, 120, 60), 1.)
-        impact_devant(S, t, X, Y, 190, A=20)
-        return
+    e = 18
     if t < h:
-        k = t - h + 9
-        S.cam.r = kf(k, (0, 0), (9, 5))
-        S.cam.z = 1.1 + .01 * k
+        S.cam.y = 545
+        S.cam.r = -3                                             # (penché vers eux : leurs pieds sont sur la même ligne)
+        yt = 530
+        xv, yv, X, Y = contact(T, '7_2', 580, yt, e, 1, E, '26_16', -1, yv=yt + 4.4 * e, prof=4)
+    if t < 17:                                                   # il encaisse sans bouger
+        S.cam.z = kf(t, (0, 1.12), (4, 1., 'out'), (17, 1.12, 'in2'))
+        S.cam.x = kf(t, (0, 960), (17, 1000))
         decor(S, z=1.7, lum=.85)
-        S.perso(TN, 'garde1', 700, 610, 20, vers=1)
-        S.perso(EN, 'tete1', 1180 + 5 * k, 610, 21, vers=-1)
+        k = t - 2
+        if k >= 0:
+            S.eclat(X, Y, 330, k, 'vert', 3, 10)
+        S.perso(E, '26_16', xv + (7 * (-1) ** k * clamp(1 - k / 5) if k >= 0 else 0), yv, e, vers=-1)
+        S.perso(T, '7_1' if t < 1 else '7_2', 580 + kf(t, (0, -130), (2, 0, 'lin')), yt, e, vers=1)
+        if t > 8:
+            S.ting(xv - 40, yv - 110, 40 + 26 * (t - 8), (255, 120, 60), .9)
+        impact_devant(S, k, X, Y, 190, A=20)
         return
-    frappe(S, t - h, EN, 'tete2', TN, 'tete_arriere1', 1200, 600, 21, -1, True, 'feu', prof=6, roul=-7, tenu=9, r=600, A_=50, R=270, dy=-1, ejec=8, z=((0, 1.25), (4, 1., 'out'), (16, 1.06)))
+    if t < h:                                                    # il lui attrape le poignet, la tête part en arrière… et il tire
+        k = t - 17
+        S.cam.z = 1.12 - .02 * k
+        S.cam.x = 1000
+        decor(S, z=1.7, lum=.85)
+        fx, fy = repere(EN, 'tete1', 'frappe', -1)
+        tire = kf(k, (5, 0), (10, 1, 'in2'))
+        xt = 580 + 120 * tire                                    # Tango est tiré vers lui
+        xe = xt + (16 - fx) * e + kf(k, (0, -30), (3, 0, 'out'), (7, 24)) - 150 * tire
+        S.perso(T, '7_2', xt, yt, e, vers=1)
+        if k < 9:
+            S.perso(EN, 'tete1', xe, yt - (fy + 1) * e, e, vers=-1)
+        else:                                                    # le front part
+            S.perso(EN, 'tete2', xe - 40, yt + 10, e, vers=-1, rot=9, etire=(0, 1.12), flou=(46, 0))
+        if k < 5:
+            S.onde(xt + 16 * e, yt + 10, 60 + 30 * k, .6 * (1 - k / 5))
+        S.secoue(k, 12, 6)
+        return
+    cogne(S, t - h, EN, 'tete2', TN, 'tete_arriere1', 1190, 600, 19, -1, dec=(4.5, 3.5), ra=9, prof=0, tenue=6, v=30, acc=4, monte=6, leve=3,
+          coul='feu', roul=-6, r=600, R=230, A_=50, z=((0, 1.06), (4, 1., 'out'), (16, 1.05)))
 
 
-@M.plan(3, sons=[(0, 'rafale', 1.2), (14, 'rafale', 1.2), (0, 'cri', 1.), (33, 'mega', 1.2), (34, 'mal', .8)])
+POINGS = {'rafale1': ((-23, -6.5), (-18, 5.4)), 'rafale2': ((-23, 1.2), (-16, -7.6), (-17, 5.3)), 'rafale3': ((-24, 7.5), (-15, -7.6), (-18, -.6))}
+
+
+@M.plan(3, sons=[(0, 'dash', .8), (2, 'rafale', 1.2), (15, 'rafale', 1.2), (0, 'cri', 1.), (33, 'mega', 1.2), (34, 'mal', .8)])
 def g8_deluge(S):
-    """Déluge de poings d'Erzo, puis le dernier le décolle."""
+    """Il le rattrape en plein vol : déluge de poings, puis le dernier le décolle."""
     t = S.t
     h = 30
     if t < h:
-        S.cam.z = kf(t, (0, 1.15), (h, 1.02))
+        S.cam.z = kf(t, (0, 1.12), (h, 1.02))
         S.cam.r = -3 + 1.3 * math.sin(t * .8)
         decor(S, d=-24 * t, v=24)
         x = 1250 - 4 * t
-        n = t // 3
-        ie = 'rafale%d' % (n % 3 + 1)
-        it = ('joue1', 'ventre1', 'joue2', 'tete_arriere1', 'ventre2')[n % 5]
-        xv, yv, X, Y = contact(EN, ie, x, 620, 17, -1, TN, it, 1, prof=5)
-        xt = .35 * xv + .65 * (x - 560)                          # il tressaute à chaque coup sans traverser l'écran
-        S.perso(TN, it, xt + 6 * (t % 2), .4 * yv + .6 * 600, 17, vers=1)
-        S.perso(EN, ie, x, 620, 17, vers=-1)
-        for j in range(2):
-            rg = alea('del', n, j)
-            S.eclat(X + rg.uniform(-60, 60), 580 + rg.uniform(-170, 170), rg.uniform(130, 220), t % 3 + 1 + j, 'feu', n + 9 * j, 8)
-        S.etincelles(X, Y, t % 7, 14, 44, (255, 220, 130), t // 7, dirn=180, ouv=80)
+        e = 17
+        if t < 2:                                                # Tango est encore en l'air, Erzo lui saute dessus
+            S.cone(2300, 640, x + 110 - 70 * t, 620, 40, 260, ORANGE, .7)
+            S.perso(TN, 'projete2' if t else 'projete1', 500 + 40 * t, 600, e, vers=1)
+            S.perso(E, '3_21' if t else '3_20', x + 110 - 70 * t, 620, e, vers=-1, etire=(0, 1.2), flou=(60, 0))
+            return
+        n = (t - 2) // 3
+        k = (t - 2) % 3
+        ie = 'rafale%d' % ((2, 1, 3)[n % 3])
+        it = ('ventre1', 'joue1', 'ventre2', 'ventre1', 'tete_arriere1', 'ventre2')[n % 6]
+        xv, yv, X, Y = contact(EN, ie, x, 620, e, -1, TN, it, 1, prof=5)
+        S.perso(TN, it, xv - 34 - 7 * k, yv - 3 * k, e, vers=1)
+        S.perso(EN, ie, x, 620, e, vers=-1)
+        for j, (dx, dy) in enumerate(POINGS[ie]):                # un éclat au bout de chaque poing dessiné
+            px, py = (X, Y) if j == 0 else (x + dx * e, 620 + dy * e)
+            S.eclat(px, py, 170 if j == 0 else 78, k + 1 + (j > 0), 'feu', n + 9 * j, 8)
+        S.lumiere(X, Y, 50 * (1 - k / 3), BLANC, 1., 'boule')
+        S.etincelles(X, Y, k + 1, 14, 44, (255, 220, 130), n, dirn=180, ouv=80)
         S.secoue(3, 16, 14)
         return
     if t < h + 3:
         S.cam.r = 6
         decor(S)
         S.perso(TN, 'joue2', 700, 610, 19, vers=1)
-        S.perso(EN, 'crochet1', 1300 - 12 * (t - h), 640, 20, vers=-1)
+        S.perso(E, '1_13', 1300 - 12 * (t - h), 620, 21, vers=-1)
         return
     S.cam.r = 6
-    frappe(S, t - h - 3, E, '1_15', TN, 'joue1', 1330, 640, 22, -1, True, 'feu', prof=5, roul=0, tenu=9, r=560, dv=6, A_=50, ejec=12)
+    frappe(S, t - h - 3, E, '1_15', TN, 'joue1', 1330, 640, 21, -1, True, 'feu', prof=5, roul=0, tenu=9, r=560, dv=6, A_=50, ejec=12,
+           z=((0, 1.06), (4, .98, 'out'), (30, 1.04, 'lin')))
 
 
-@M.plan(1.5, sons=[(0, 'grondement', 1.1), (0, 'dbz/divers/craquement_01', .8), (12, 'voix/film2/chann_v2_1', 1.2)])
+CHX = 1340                                                       # la place de Chann dans la cour (g9, g12, g13)
+
+
+@M.plan(1.5, sons=[(0, 'grondement', 1.1), (0, 'dbz/divers/craquement_01', .8), (4, 'gravats', .6), (12, 'voix/film2/chann_v2_1', 1.2)])
 def g9_la_tour_tombe(S):
-    """Au-dessus : un pan entier de la tour se détache. Dessous : Chann."""
+    """L'horloge déjà éventrée finit de tomber de la tour cassée. Dessous : Chann, qui appelle Erzo (à gauche)."""
     t = S.t
-    S.cam.r = -3
-    courO(S, 600, ecole=True)
+    S.cam.r = 3
+    S.cam.z = kf(t, (0, 1.06), (S.n, 1.))
+    courB(S, 690, ech=.45)
+    for j in range(3):                                           # la tour vient de lâcher
+        S.fumee(960 + 90 * (j - 1), 170, 120, t + 3 - 3 * j, 30, var=j, n=10, coul='creme' if j % 2 else 'gris', p=.45)
+    S.debris(960, 170, t + 2, 14, 13, g=.9, ouv=90, taille=(8, 22), p=.45, coul=PIECES)
     k = kf(t, (0, 0), (S.n, 1, 'in2'))
-    y = -40 + 400 * k
-    ombre_ = 260 + 260 * k
-    S.ombre(520, 930, ombre_, .6)
-    S.perso('chann', '9_3' if t < 9 else '30_9' if t % 6 < 3 else '30_10', 520, 930, 7.5, vers=1, anc='p')
-    for dx, dy, r, v in ((-300, -60, 170, 21), (300, -90, 200, 22), (-170, 180, 130, 23), (210, 170, 150, 24), (0, -230, 190, 25)):
-        S.bloc(560 + dx, y + dy, r, .3 * v + .3 * k, v, lum=.82)
-    S.objet('horloge', 560, y, .56, 'c', rot=-14 + 10 * k)
-    S.fissures(560, y, 330, 5, 7, 9, g=.9)
-    S.objet('aiguille_h', 560, y, .56, 'c', rot=46 + 10 * k)
-    S.objet('aiguille_m', 560, y, .56, 'c', rot=-20 + 60 * k)
-    S.debris(560, y + 200, t % 14, 10, 14, var=t // 14, dirn=90, coul=PIECES)
+    y = -130 + 440 * k
+    S.ombre(CHX, 890, 240 + 260 * k, .35 + .35 * k)
+    S.perso('chann', '9_3' if t < 9 else '30_9' if t % 6 < 3 else '30_10', CHX, 890, 8, vers=1, anc='p')
+    for j, (dx, dy, r) in enumerate(((-430, -120, .42), (400, 40, .36), (-330, 230, .28), (380, -270, .4))):
+        morceau(S, briques(j), CHX + dx, y + dy + 90 * k * (j % 2), r, 20 * j + (3 - 2 * j) * t, .92)
+    horloge_brisee(S, CHX - 30, y, 300, -16 + 16 * k)
+    S.debris(CHX, y + 260, t % 14, 10, 14, var=t // 14, dirn=90, coul=PIECES)
     S.titre('Chann: ERZO !', (255, 170, 60))
 
 
 @M.plan(1, sons=[(0, 'dbz/divers/tonal_court_01', .6), (8, 'dash', 1.)])
 def g10_il_choisit(S):
-    """Tango est à sa merci. Il tourne la tête."""
+    """Tango est à sa merci, à genoux. Erzo entend le cri, tourne la tête… et part de l'autre côté, vers Chann."""
     t = S.t
     if t < 9:
-        decor(S, d=2 * t, z=2.4, flou=11, lum=.8)
-        S.perso(E, '1_10' if t < 4 else '25_17', 960, 720, 40, vers=-1 if t < 4 else 1)
-        S.ting(1080, 520, 60 + 50 * t, (255, 220, 150), .8) if t > 4 else None
+        decor(S, d=2 * t, z=2.1, flou=9, lum=.82)
+        S.perso(*((E, '1_10') if t < 4 else (E, '26_17')), 1230, 585, 24, vers=-1 if t < 4 else 1)
+        if t >= 4:
+            S.ting(1325, 440, 40 + 40 * (t - 4), (255, 220, 150), .8)
+        flou_perso(S, TN, 'a_genoux1', 400, 690, 25, 1, 6, .74)
     else:
-        decor(S, d=-140 * t, v=120)
-        x = kf(t, (9, 1200), (S.n, 200, 'in2'))
-        S.cone(2400, 700, x, 520, 40, 260, ORANGE, .8)
-        S.perso(EN, 'poings1', x, 520, 17, vers=-1, etire=(4, 1.25), flou=(60, 6))
+        k = t - 9
+        decor(S, d=140 * t, v=120)
+        x = kf(k, (0, 640), (6, 1720, 'in2'))
+        S.cone(x - 1700, 640, x - 60, 640, 40, 260, ORANGE, .8)
+        S.fumee(x - 330, 900, 150, k * 2 + 2, 20, n=9, dirn=180)
+        S.perso(E, boucle(ids(E, '3_19', '4_1'), k, 2), x, 640, 18, vers=1, flou=(46, 0))
 
 
 @M.plan(2, sons=[(3, 'mega', 1.2), (3, 'crash', 1.3), (3, 'metal_gros', 1.), (8, 'verre_gros', .8)])
 def g11_il_la_brise(S):
+    """Il bondit : son poing traverse le cadran, qui part en quartiers."""
     t = S.t
+    X, Y = 1030, 400
     if t < 2:
-        return S.noir_trace(1700, 1200, 860, 400, var=130, etoile=t == 1, ep=380, coul=(255, 232, 196))
+        return S.noir_trace(230, 1250, X, Y, var=130, etoile=t == 1, ep=380, coul=(255, 232, 196))
     if t == 2:
         return S.blanc()
     k = t - 3
-    S.cam.z = kf(k, (0, 1.25), (5, 1., 'out'), (30, 1.06))
-    S.cam.r = 5
+    S.cam.z = kf(k, (0, 1.22), (5, 1., 'out'), (30, 1.05))
+    S.cam.r = -5
     cielO(S, (0, 0), nuages=False)
-    X, Y = 800, 400
     if k < 8:
-        S.rayons(X, Y, 30, (255, 236, 190), .7 * (1 - k / 8), r0=300)
-    S.eclat(X, Y, 640, k, 'feu', 4, 16, tenu=8)
+        S.rayons(X, Y, 30, (255, 236, 190), .6 * (1 - k / 8), r0=330)
+    S.eclat(X, Y, 640, k, 'feu', 4, 16, tenu=7)
+    u = max(0., k - 3)                                           # 4 images : le cadran entier, éclaté autour du poing
+    ec = 1 + .02 * k
     rg = alea('morceaux')
-    for j in range(13):
-        a, v = rg.uniform(0, TAU), rg.uniform(12, 38)
-        x, y = X + math.cos(a) * (120 + v * k), Y + math.sin(a) * (90 + v * k) + .6 * k * k
-        if j % 4 == 0:
-            rouage(S, x, y, rg.uniform(60, 120), k * .15 + j)
-        else:
-            S.bloc(x, y, rg.uniform(60, 170), k * .06 * (1 if j % 2 else -1) + j, 30 + j, lum=.85)
-    S.debris(X, Y, k, 34, 48, ouv=180, coul=PIECES, taille=(12, 46))
+    e = 320.
+    for j in range(5):
+        a, v = rg.uniform(0, TAU), rg.uniform(18, 34)
+        morceau(S, briques(j), X + math.cos(a) * (250 + v * u), Y + math.sin(a) * (210 + v * u) + .6 * u * u, rg.uniform(.35, .55), 40 * j + u * rg.uniform(-5, 5), .95)
+    for j in range(5):
+        a, v = rg.uniform(0, TAU), rg.uniform(14, 36)
+        rouage(S, X + math.cos(a) * (150 + v * u), Y + math.sin(a) * (130 + v * u) + .65 * u * u, rg.uniform(46, 100), k * .15 + j)
+    for j, m in enumerate(quartiers()):                          # chaque quartier part dans sa propre direction
+        dx, dy = (m[2][0] - 700) / CAD, (m[2][1] - 700) / CAD
+        v = 13 + 7 * (j % 3)
+        r = e * ec + v * u / math.hypot(dx, dy)
+        morceau(S, m, X + dx * r, Y + dy * r + .5 * u * u, e / CAD * (1 + .01 * u), (3.2, -4.1, 2.4, -2.8, 4.4, -3.4)[j] * u)
+    S.debris(X, Y, k, 30, 48, ouv=180, coul=PIECES, taille=(12, 40))
+    px, py = pointe(E, '8_3', 'haut', 1)
+    xe, ye = X - px * 15, Y - (py + 5) * 15
     if k < 11:
-        S.perso(E, '8_3', X + 130, Y + 250, 15, vers=-1)
-    else:
-        S.perso(E, '8_2', X + 130 + 4 * (k - 11), Y + 250, 15, vers=1)
-    S.arc_trainee([(1700 - 60 * i, 1200 - 50 * i) for i in range(12)], 220, ORANGE, .7 * clamp(1 - k / 14))
-    impact_devant(S, k, X, Y, 330, A=56)
+        S.arc_trainee([(xe - 640 + 58 * i, ye + 860 - 78 * i) for i in range(12)], 220, ORANGE, .75 * clamp(1 - k / 10))
+        S.perso(E, '8_3', xe, ye + 1.5 * k, 15, vers=1)
+    else:                                                        # puis il retombe avec les morceaux
+        q = k - 11
+        S.perso(E, '8_4' if q < 3 else '6_15' if q % 6 < 3 else '6_16', xe + 5 * q, ye + 16 + 2.7 * q * q, 15, vers=1)
+    impact_devant(S, k, X, Y, 230, A=56)
 
 
-@M.plan(1, sons=[(3, 'sol', 1.), (8, 'gravats', .9)])
+TAS = ((1640, 850, .46, 14), (300, 890, .62, 8), (1790, 940, .5, -30), (140, 870, .42, 150), (1560, 930, .28, 60))
+
+
+def tas(S, k=99, lum=.92):
+    """Ce qui est tombé de chaque côté de Chann, posé dans la cour (k = images depuis la chute du premier morceau)."""
+    for j, (m, (x, y, r, a)) in enumerate(zip((quartiers()[1], briques(0), briques(3), quartiers()[4], briques(4)), TAS)):
+        q = k - j
+        S.ombre(x, y + 200 * r, 330 * r * clamp(1 + q / 5), .5)
+        morceau(S, m, x, y - max(0, -q) * 190, r, a + (20 * min(0, q)), lum)
+
+
+@M.plan(1, sons=[(2, 'sol', 1.), (3, 'crash', .5), (6, 'gravats', .9), (7, 'pierre', .8), (12, 'dash', .8)])
 def g12_chann_sauve(S):
-    """Les morceaux tombent de chaque côté d'elle."""
+    """Les morceaux tombent de chaque côté de Chann, Erzo se pose près d'elle… et Tango surgit dans son dos."""
     t = S.t
-    courO(S, 560)
-    S.perso('chann', '9_10', 960, 900, 8.5, vers=-1, anc='p', ombre=902)
-    for j, (x, s) in enumerate(((430, 200), (1500, 230), (180, 150), (1780, 160))):
+    S.cam = Cam(1010, 700, kf(t, (0, 1.16), (S.n, 1.24, 'lin')))
+    courB(S, 560)
+    tas(S, t - 2)
+    S.perso('chann', '9_10' if t < 10 else '0_14', CHX, 910, 8.5, vers=1, anc='p', ombre=912)
+    for j, (x, *_) in enumerate(TAS):
         k = t - 2 - j
-        y = 900 - max(0, -k) * 170
-        S.bloc(x, min(860, y), s, j, 40 + j, lum=.85)
         if k >= 0:
-            S.fumee(x, 890, 190, k, 24, var=j, n=11)
-            S.debris(x, 860, k, 8, 26, var=j)
-            S.secoue(k, 30, 9)
+            S.fumee(x, 920, 120, k + 1, 18, var=j, n=9)
+            S.debris(x, 880, k, 7, 26, var=j, coul=PIECES)
+            S.secoue(k, 26, 9)
+    xe = 950
+    if 4 <= t:
+        if t < 7:
+            S.perso(E, '6_17', xe, 910 - 190 * (7 - t), 9.5, vers=1, anc='p', flou=(0, 50))
+        else:
+            for j in (0, 1):
+                S.fumee(xe - 110 + 220 * j, 915, 60, (t - 7) * 1.6, 15, n=8, var=7 + j, dirn=180 * (1 - j))
+            S.perso(E, '6_19' if t < 11 else '26_17', xe, 912, 9.5, vers=1, anc='p', ombre=912)
+    if t >= 12:                                                  # Tango, mains ouvertes, juste derrière lui
+        x = kf(t, (12, 60), (15, 640, 'out'))
+        S.cone(x - 900, 800, x, 800, 20, 170, VERT, .75)
+        S.perso(TN, 'paume1', x, 912, 10, vers=1, anc='p', flou=(40, 0) if t < 14 else None)
 
 
-def enlace(S, x, y, e):
-    """Tango tient Erzo par derrière : Erzo, dos à lui, regarde vers la droite et se débat."""
-    fx, fy = repere(TN, 'enserre1', 'frappe', 1)
-    tx, ty = repere(EN, 'enserre1', 'touche', 1)
-    X, Y = x + fx * e, y + fy * e
-    S.perso(EN, 'enserre1', X - tx * e + 40, Y - ty * e, e, vers=1)
-    S.perso(TN, 'enserre1', x, y, e, vers=1)
-    return X, Y
+@lru_cache(None)
+def _devant_enserre():
+    """Tango (pose enserre1) sans la manche du bras éloigné : on le repasse par-dessus Erzo, qui se retrouve donc ENTRE ses deux bras."""
+    im = image(TN, 'enserre1').copy()
+    im[10:15, 23:30] = 0
+    return im
+
+
+def enlace(S, x, y, e, dx=12.5, haut=1.5):
+    """Tango tient Erzo par derrière : Erzo lui tourne le dos et regarde vers la droite ; le bras de Tango passe devant son ventre."""
+    M_ = S.perso(TN, 'enserre1', x, y, e, vers=1)
+    b = (corps(TN, 'enserre1')[1] - corps(TN, 'enserre1')[2]) - (corps(EN, 'enserre1')[1] - corps(EN, 'enserre1')[2])
+    S.perso(EN, 'enserre1', x + dx * e, y + (b - haut) * e, e, vers=-1)      # dessiné tourné vers la droite sur sa planche
+    S._pose(_devant_enserre(), M_)
+    return x + 17 * e, y + 2 * e
+
+
+def cour_proche(S, d=0., flou=5., zoom=1.55, x=930, y=770, chann='30_9'):
+    """La même cour que g12, cadrée de près derrière eux : Chann et les morceaux du cadran sont toujours là."""
+    c = S.cam
+    S.cam = Cam(x + d, y, zoom + (c.z - 1) * .7, c.r)
+    courB(S, 560)
+    tas(S)
+    if chann:
+        S.perso('chann', chann, CHX, 890, 8.5, vers=1, anc='p', ombre=892)
+    S.cam = c
+    S.im = cv2.GaussianBlur(S.im, (0, 0), max(.6, flou * S.R))
+    S.assombrit(.86)
 
 
 @M.plan(1.5, sons=[(0, 'claque', 1.2), (0, 'dbz/divers/tonal_glisse_01', .4), (4, 'voix/film2/chronox_v2_6', 1.1)])
 def g13_par_derriere(S):
     """Deux bras se referment sur lui, par derrière."""
     t = S.t
-    S.cam.z = kf(t, (0, 1.2), (4, 1., 'out'), (S.n, 1.12))
+    S.cam.z = kf(t, (0, 1.2), (4, 1., 'out'), (S.n, 1.1))
     S.cam.r = -4
-    decor(S, d=1.5 * t, z=1.9, flou=5, lum=.8)
-    X, Y = enlace(S, 800 + 3 * (t % 2), 620, 19)
+    cour_proche(S, d=1.2 * t, chann='30_9' if t % 8 < 4 else '30_10')
+    X, Y = enlace(S, 760 + 3 * (t % 2), 600, 19, haut=1.5 + (t % 4 < 2) * .7)
     if t < 5:
-        S.lumiere(X, Y, 300 * (1 - t / 5), BLANC, 1., 'halo')
+        S.lumiere(X, Y, 260 * (1 - t / 5), BLANC, 1., 'halo')
+        S.secoue(t, 16, 6)
     S.eclairs(X, Y, 300, VERT, 3)
     S.titre('Tango: T\'aurais dû me finir.', TANGO_C)
 
 
-@M.plan(1, sons=[(3, 'mega', 1.3), (3, 'mal', 1.)])
+@M.plan(1, sons=[(1, 'claque', .7), (3, 'mega', 1.3), (3, 'mal', 1.), (11, 'dash', 1.)])
 def g14_ventre(S):
+    """Il le retourne d'une main, arme l'autre… et le poing dans le ventre les emporte tous les deux vers le haut."""
     t = S.t
-    S.cam.r = 6
+    e = 20
+    S.cam.r = 4
     if t < 3:
-        decor(S)
-        S.perso(EN, 'enserre1', 1220, 610, 19, vers=1) if t < 1 else S.perso(EN, 'joue2', 1240, 610, 19, vers=-1)
-        return elan(S, t, 3, T, '7_1', 200, 580, 640, 21, 1, VERT)
-    frappe(S, t - 3, T, '7_2', EN, 'ventre1', 590, 640, 21, 1, True, 'vert', prof=6, dy=-1, roul=0, tenu=12, r=600, etin=(200, 255, 170), A_=52, R=280, ejec=3)
+        cour_proche(S, d=30, chann='30_9')
+        if t < 1:
+            enlace(S, 740, 610, 19)
+        elif t < 2:                                              # il le retourne par l'épaule…
+            hx, hy = repere(TN, 'saisit1', 'frappe', 1)
+            S.perso(EN, 'flotte1', 690 + (hx + 9) * 19, 610 + (hy - 6) * 19, 19, vers=-1)
+            S.perso(TN, 'saisit1', 690, 610, 19, vers=1)
+        else:                                                    # … et Erzo voit arriver le poing
+            S.perso(EN, 'flotte1', 1110, 585, 19, vers=-1)
+            S.perso(T, '7_1', 680, 615, 19, vers=1)
+        return
+    k = t - 3
+    mont = 0. if k < 7 else 13. * (k - 6) ** 2                   # le coup le soulève : ils quittent le sol ensemble
+    S.cam.z = kf(k, (0, 1.16), (4, 1., 'out'))
+    cour_proche(S, d=30, y=770 - .35 * mont, chann='30_10')
+    xa, ya = 640 + 3 * min(k, 6), 640 - mont
+    iV = 'ventre1'                                               # (sur ventre2, sa main dépasserait dans le dos de Tango)
+    xv, yv, X, Y = contact(T, '7_2', xa, ya, e, 1, EN, iV, -1, prof=6)
+    impact_fort(S, k, X, Y, 'vert', r=560, var=0, tenu=6)
+    if mont:
+        S.cone(xa + 160, 1300, xa + 160, ya + 120, 60, 330, VERT, .6)
+    g = kf(k, (0, 1.12), (3, 1., 'out'))
+    S.perso(EN, iV, xv + 6 * (-1) ** k * clamp(1 - k / 6), yv, e, vers=-1, sx=2 - g, sy=g)
+    S.perso(T, '7_2', xa, ya, e, vers=1)
+    impact_devant(S, k, X, Y, 270, 0, (200, 255, 170), A=50)
 
 
-@M.plan(1.5, sons=[(0, 'dbz/charge/charge_montee_02', .7), (14, 'souffle', 1.3), (16, 'cri', .9)])
+def porte(S, iA, x, y, e, tr=0.):
+    """Tango (iA, bras levé) tient Erzo couché sur sa main ; la tête d'Erzo est à DROITE, ses pieds à gauche."""
+    xv, yv, X, Y = contact(TN, iA, x, y, e, 1, EN, 'souleve3', 1, prof=1)
+    S.perso(EN, 'souleve3', xv + tr, yv, e, vers=1)
+    S.perso(TN, iA, x, y, e, vers=1)
+    return xv, yv
+
+
+@M.plan(1.5, sons=[(0, 'dbz/charge/charge_montee_02', .7), (16, 'cri', .9), (18, 'souffle', 1.3)])
 def g15_souleve(S):
-    """Tango l'emporte au-dessus des nuages, à bout de bras."""
+    """Il l'emporte au-dessus des nuages, à bout de bras… et le jette."""
     t = S.t
     S.cam.r = kf(t, (0, 4), (S.n, -8))
-    S.cam.z = kf(t, (0, 1.), (S.n, 1.2, 'in2'))
+    S.cam.z = kf(t, (0, 1.), (S.n, 1.06, 'in2'))
     cielO(S, (0, -60), ny=700)
     S.lumiere(960, 300, 800, (255, 220, 150), .7, 'halo')
-    y = 640 - 2 * t
-    S.cone(930, 1500, 930, y + 120, 30, 200, VERT, .5)
-    S.aura(950, y, 300, 380, 'vert', .8, q=9)
-    colle(S, TN, 'saisit2', 930, y + 60, 15, 1, EN, 'souleve3', prof=1, tr=2 * (t % 2))
-    S.eclairs(960, y - 100, 460, VERT, 4)
+    m = 18
+    y = 700 + kf(t, (0, 520), (6, 0, 'out')) - 1.5 * t               # ils percent les nuages par le bas
+    S.cone(900, 1700, 900, y + 120, 30, 200, VERT, .5 if t < m else .5 * clamp(1 - (t - m) / 4))
+    S.aura(915, y, 270, 360, 'vert', .7, q=9)
+    if t < m - 5:
+        porte(S, 'saisit2', 890, y, 13.5, tr=2 * (t % 2))
+    elif t < m:
+        porte(S, 'lance1', 890 - 8 * (t - m + 5), y - 6, 13.5)         # il arme son lancer
+    else:
+        q = t - m                                                # jeté vers le bas, la tête toujours à droite
+        S.perso(TN, 'lance2', 880, y + 10, 13.5, vers=1)
+        x, yy = 1240 + 34 * q, y + 90 + 95 * q
+        S.cone(1120, y - 160, x, yy, 30, 200, ORANGE, .6)
+        S.perso(EN, 'projete1' if q % 4 < 2 else 'projete2', x, yy, 13.5, vers=-1)
+    if t > 4:
+        S.eclairs(930, y - 60, 430, VERT, 4)
 
 
-def colle_pieds(S, x, y, e):
+def colle_pieds(S, x, y, e, i='ecrase_pieds1'):
     """Les deux semelles de Tango posées en (x, y)."""
-    fx, fy = repere(TN, 'ecrase_pieds1', 'frappe', 1)
-    S.perso(TN, 'ecrase_pieds1', x - fx * e, y - fy * e, e, vers=1)
+    if i == 'ecrase_pieds1':
+        fx, fy = repere(TN, i, 'frappe', 1)
+        S.perso(TN, i, x - fx * e, y - fy * e, e, vers=1)
+    else:                                                        # jambes pliées, il va repousser
+        S.perso(TG, i, x - 2 * e, y, e, vers=1, anc='p')
 
 
-@M.plan(3.93, sons=[(0, 'dash', 1.2), (12, 'gros', 1.1), (13, 'mal', .7), (20, 'dbz/charge/charge_montee_04', .8), (34, 'dash', 1.), (44, 'cri', .8)])
+@M.plan(3.93, sons=[(0, 'dash', 1.2), (12, 'gros', 1.1), (13, 'mal', .7), (20, 'dbz/charge/charge_montee_04', .8), (34, 'dash', 1.), (34, 'gros', .9), (44, 'cri', .8)])
 def g16_chute_finale(S):
-    """La même chute que tout à l'heure, à l'envers des rôles : Erzo dessous, Tango dessus."""
+    """La même chute que tout à l'heure, à l'envers des rôles : Erzo dessous, Tango dessus. L'école puis la cour montent vers eux."""
     t = S.t
-    if t < 30:
-        S.cam.r = kf(t, (0, -10), (30, -4))
-        cielO(S, (0, 140), x0=1200)
-        S.lignes(26, 90, 320, .55, coul=(255, 236, 200))
-        ye = 700 + 14 * math.sin(t * .7)
-        S.cone(1010, ye - 1400, 1010, ye, 30, 420, VERT, .8)
-        i = 'projete1' if t % 8 < 4 else 'projete2'
-        S.perso(EN, i, 1000, ye, 13, vers=-1)
-        tx, ty = repere(EN, i, 'touche', -1)
-        if t < 12:
-            S.perso(TG, '5_11', 1000 + tx * 13, ye - kf(t, (0, 760), (12, 430, 'in2')), 13, vers=1)
-        else:
-            colle_pieds(S, 1000 + tx * 13, ye + (ty - 2) * 13, 13)       # les deux semelles sur le ventre d'Erzo
-            S.lumiere(1000 + tx * 13, ye + ty * 13, 260 * clamp(1 - (t - 12) / 6), BLANC, 1., 'halo') if t < 18 else None
-        S.eclairs(960, 560, 520, VERT, 4)
-        return
-    k, n = t - 30, S.n - 30
-    S.cam.r = kf(k, (0, 24), (n, -6))
-    S.cam.z = kf(k, (0, .55), (n, 3.4, 'in'))
-    S.fond('sol_dessus', 1500, -1300, 1.7, p=1.)
-    S.ton(**SOL_OR)
-    S.ton((.82, .82, .86))
-    S.cam.z = 1.
-    S.concentration(960, 540, 60, 480, .6)
-    e = kf(k, (0, 17), (n, 7, 'lin'))
-    S.ombre(960, 560, 50 + 170 * k / n, .6)
-    S.cone(300, -500, 950, 520, 380, 110, VERT, .8)
+    h1, h2 = 12, 34                                              # les pieds s'écrasent sur son ventre ; il pousse encore
+    e = 12
+    S.cam.r = kf(t, (0, -9), (30, -4), (S.n, 0))
+    ciel_seul(S, (0, 140), x0=1200)
+    hor = kf(t, (36, 2150), (S.n - 1, 690, 'lin'))
+    if t >= 36:
+        S.fond('ville', 200, base=min(hor + 26, 1500), p=1., ech=1.)
+        im = _ecole_brisee_premul()
+        S._pose(im, S.m() @ _T(1010, hor + 22) @ _S(.72, .72) @ _T(-im.shape[1] / 2, -im.shape[0]), interp=cv2.INTER_LINEAR, premult=True)
+        S.fond('arbres', 700, base=hor + 40, ech=.8, p=1.)
+        if hor < 1300:
+            S.sol(hor, 0, 0, haut=900., brume=((206, 222, 236), .75), lum=.80)
+    S.ton(**CIEL_OR)
+    S.lignes(30, 90, 320, .55, coul=(255, 236, 200))
+    ye = kf(t, (0, 850), (h1, 830), (h1 + 3, 880, 'out'), (26, 760), (h2, 740), (h2 + 3, 830, 'out'), (S.n - 1, 800, 'lin')) + 8 * math.sin(t * .7)
+    xe = 1010
     i = 'projete1' if t % 8 < 4 else 'projete2'
-    S.perso(EN, i, 980, 600, e, vers=-1)
     tx, ty = repere(EN, i, 'touche', -1)
-    colle_pieds(S, 980 + tx * e, 600 + (ty - 2) * e, e)
-    S.secoue(1 + t % 2, 6 + 14 * k / n, 6)
+    X, Y = xe + tx * e, ye + ty * e
+    S.cone(X + 20, Y - 1500, X + 20, Y - 60, 30, 320, VERT, .6)
+    if t >= S.n - 12:                                            # le sol arrive
+        S.ombre(xe, 960, kf(t, (S.n - 12, 60), (S.n - 1, 330)), .6)
+    S.perso(EN, i, xe, ye, e, vers=-1)
+    if t < h1:
+        S.perso(TG, '5_11', X, Y - kf(t, (0, 560), (h1, 300, 'in2')), e, vers=1)
+    else:
+        colle_pieds(S, X, Y - 2 * e, e, '10_2' if h2 - 7 <= t < h2 else 'ecrase_pieds1')
+    for h, c in ((h1, 'vert'), (h2, 'vert')):
+        k = t - h
+        if 0 <= k < 12:
+            S.eclat(X, Y, 330, k, c, h, 11, tenu=2)
+            impact_devant(S, k, X, Y, 200, h, (200, 255, 170), A=36)
+    S.eclairs(xe, 560, 520, VERT, 4)
+    if t > h2 + 4:
+        S.secoue(1 + t % 2, 4 + 10 * (t - h2) / (S.n - h2), 6)
 
 
 # =================================================================== H : la musique s'arrête net
+XC, YC = 960, 820                                                # le cratère
+
+
+def cour_defoncee(S, g=1., k=99):
+    """La cour après l'impact : exactement la même dans h1 et h2 (mêmes fissures, mêmes pierres)."""
+    nom, S.g = S.g, 'h1_beton'
+    courB(S, 520)
+    S.ton((.74, .74, .80), (12, 10, 14), .9)
+    S.fissures(XC, YC + 20, 1150, 20, 22, 16, plat=.27, g=g)
+    S.objet('cratere', XC, YC + 30, .95, 'c', sy=.34)
+    S.g = nom
+
+
+def pierres(S, k=99):
+    nom, S.g = S.g, 'h1_beton'
+    S.debris(XC, YC, k, 44, 52, g=1.1, taille=(12, 62), sol=1000)
+    S.g = nom
+
+
+XT, YT = XC - 330, YC + 50                                       # où Tango se tient
+
+
 @M.plan(6.2, sons=[(0, 'explose', 1.6), (0, 'mega', 1.3), (4, 'grondement', .8), (16, 'gravats', 1.), (40, 'cailloux', .8), (70, 'cailloux', .5), (30, 'ambiance/vent/vent_parc_01', .7)])
 def h1_beton(S):
     """Écrasé. Plus de musique : la poussière, les cailloux qui retombent."""
@@ -284,46 +662,42 @@ def h1_beton(S):
         return S.silhouettes([(EN, 'ecrase1', 980, 800, 8, -1, 0), (TN, 'ecrase_pieds1', 950, 640, 8, 1, 0)], x=960, larg=(80 + 60 * (t - 2), 360 + 180 * (t - 2)), sol=890)
     k = t - 9
     S.cam.z = kf(k, (0, 1.3), (12, 1., 'out'), (110, 1.08))
-    courO(S, 520)
-    S.ton((.74, .74, .80), (12, 10, 14), .9)
-    X, Y = 960, 820
-    S.fissures(X, Y + 20, 1150, 20, 22, 16, plat=.27, g=clamp(k / 5))
-    S.objet('cratere', X, Y + 30, .95, 'c', sy=.34)
-    if k > 14:
-        S.perso(EN, 'a_terre1', X + 30, Y + 66, 8, vers=-1, anc='p', lum=.9)
-        S.perso(TG, '10_0' if k > 60 else '8_0', X - 330, Y + 50, 8, vers=1, anc='p', ombre=Y + 52) if k > 40 else None
+    cour_defoncee(S, clamp(k / 5))
+    if k > 8:
+        S.perso(EN, 'a_terre1', XC + 20, YC + 66, 8, vers=1, anc='p', lum=.9)      # la tête reste à droite
+        if k > 12:                                               # Tango a sauté de côté ; il se redresse
+            S.perso(TG, '10_2' if k < 30 else '8_0' if k < 52 else '10_0', XT, YT, 8, vers=1, anc='p', ombre=YT + 2)
     r = kf(k, (0, 200), (14, 900, 'out'), (60, 1100))
-    al = kf(k, (0, 1.), (7, .85), (18, 0.))
+    al = kf(k, (0, 1.), (4, .85), (11, 0.))
     for j in range(9):
         a = math.radians(-180 + 22.5 * j)
-        S.fumee(X + math.cos(a) * r * .85, Y + math.sin(a) * r * .28, 230 + 2 * k, k * .78 + j % 3, 40, var=j, n=15, coul='gris' if j % 2 else 'creme')
-    S.lumiere(X, Y, r, BLANC, al, 'boule', sy=.7)
-    S.onde(X, Y, r * 1.3, .8 * al)
-    S.debris(X, Y, k, 44, 52, g=1.1, taille=(12, 62), sol=1000)
+        S.fumee(XC + math.cos(a) * r * .85, YC + math.sin(a) * r * .28, 230 + 2 * k, k * .9 + j % 3, 27, var=j, n=15, coul='gris' if j % 2 else 'creme')
+    S.lumiere(XC, YC, r, BLANC, al, 'boule', sy=.7)
+    S.onde(XC, YC, r * 1.3, .8 * al)
+    pierres(S, k)
     S.secoue(k, 90, 34)
 
 
 @M.plan(6.4, sons=[(4, 'voix/combat_hommes/effort_tension_homme_03', .5), (20, 'combat/pas/reception_lourde_01', .4), (0, 'ambiance/vent/vent_parc_01', .8)])
 def h2_silence(S):
-    """Gros plan : Erzo ne bouge plus. Tango s'éloigne. Noir."""
+    """Gros plan dans le cratère : Erzo essaie de se relever, retombe. Tango s'éloigne. Noir."""
     t = S.t
     m = 44
     if t < m:
-        S.cam.z = kf(t, (0, 1.), (m, 1.1, 'lin'))
-        S.fond('sol_dessus', 700, -300, 1.6, p=.7)
-        S.ton((.46, .42, .50))
-        S.fissures(960, 760, 900, 22, 14, 18)
-        S.lumiere(700, 200, 900, (255, 190, 120), .3, 'halo')
-        S.perso(EN, 'a_terre2' if 8 < t < 28 else 'a_terre1', 980, 860, 25, vers=-1, anc='p', lum=.92)       # il essaie de se relever… et retombe
-        for j in range(3):
-            S.fumee(300 + 700 * j, 1000, 200, (t * .5 + j * 9) % 34, 34, var=j, n=9, coul='gris')
+        z = kf(t, (0, 2.5), (m, 2.7, 'lin'))
+        S.cam = Cam(XC + 20, YC - 40, z)
+        cour_defoncee(S)
+        S.im = cv2.GaussianBlur(S.im, (0, 0), max(.6, 2.2 * S.R))
+        S.ombre(XC + 10, YC + 64, 210, .55)
+        S.perso(EN, 'a_terre2' if 8 < t < 28 else 'a_terre1', XC + 20, YC + 66, 8.6, vers=1, anc='p', lum=.95)       # il essaie de se relever… et retombe
+        S.secoue(t - 28, 7, 6)
+        for j in range(2):
+            S.fumee(XC - 330 + 660 * j, YC + 120, 60, (t * .5 + j * 9) % 34, 34, var=j, n=9, coul='gris', q=4)
     else:
         k = t - m
-        courO(S, 520)
-        S.ton((.70, .70, .78), (10, 8, 12), .92)
-        S.objet('cratere', 1160, 850, .8, 'c', sy=.34)
-        S.perso(EN, 'a_terre1', 1180, 888, 7.5, vers=-1, anc='p', lum=.86)
-        S.perso(TG, boucle(ids('tango', '4_0', '4_7'), t, 6), 740 - 3.2 * k, 930, 10, vers=-1, anc='p', ombre=932)
-        for j in range(4):
-            S.fumee(200 + 520 * j, 980, 170, (k * .5 + j * 8) % 34, 34, var=j, n=8, coul='gris')
+        S.cam.z = 1.08
+        cour_defoncee(S)
+        S.perso(EN, 'a_terre1', XC + 20, YC + 66, 8, vers=1, anc='p', lum=.9)
+        S.perso(TG, boucle(ids('tango', '4_0', '4_7'), t, 6), XT - 3.2 * k, YT, 8, vers=-1, anc='p', ombre=YT + 2)
+        pierres(S)
         S.assombrit(clamp((S.n - 2 - t) / 26))

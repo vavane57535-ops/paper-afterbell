@@ -65,7 +65,7 @@ rddd###
 
 
 def tete_joue():
-    """Tête de face (dôme et dreads de 7_12) : le museau part à droite, dents serrées, œil gauche fermé, œil droit plissé."""
+    """Tête de face (dôme et dreads de 7_12) : museau ovale de 23_24 poussé à droite, dents serrées de travers, yeux fermés."""
     return txt("""
 ..........rrrrr.........
 .......ddrRRRRRrr.......
@@ -74,22 +74,22 @@ def tete_joue():
 ....drRRRRRRRRRRRRRd....
 ....dRRRrRRRRRRRRRRrd...
 ...drRRrRRRRrRRRRRRRrd..
-...drRRrRRRrRrRRRRrRRd..
-...drRd##RRRRRrRR###RRd.
-..d#rrdR###RRRr##WB#RRd.
-..d#rrdRRR##Rrr#d##rrRd.
-..drrdrRRRrroooOOOooRRRd
-.d#rr#rrRddOYYYYY##OO#Rd
-.d#rd#rrd#oYYYYYYYYYOo#d
-.d#r##r#d##WW#WW#WW#Oo#d
-dd#d.#d..##O#######OOo#d
-dd##.##....#ooOOOOOoo##d
+...drRRrRRRrRrRRRRRRRd..
+...drRd##RRRRRrRRRR##rd.
+..d#rrdR###RRRrRR###RRd.
+..d#rrdRRR##RrrR##RRrrRd
+..drrdrRRRrroOOOOoorRRRd
+.d#rr#rrRddoOYYYYYO##rRd
+.d#rd#rrd#oOYYYY###YOo#d
+.d#r##r#d#oOY###WW#YOo#d
+dd#d.#d..##oO#WW##YOo##d
+dd##.##....#ooO##OOo#..d
 dd#..#......########..dd
 d.#....................d
 """)
 
 
-@pose('erzon', 'joue1', "poing dans la joue : museau écrasé vers la droite, dents serrées, un œil fermé, l'autre plissé, un pied qui décolle",
+@pose('erzon', 'joue1', "poing dans la joue : museau écrasé vers la droite, dents serrées de travers, yeux fermés, un pied qui décolle",
       refs=('23_24', '5_3', '16_10'), touche=(18, 12))
 def _():
     c = Toile(56, 46)
@@ -115,7 +115,7 @@ def _():
 """)
     c.met(tete_joue(), ox + 7, oy)
     # bras gauche laissé en arrière du mouvement (main de 7_12)
-    c.met(ombre(poly(src('erzo', '7_12'), [(8, 22), (9, 23), (9, 28), (0, 28), (0, 20), (5, 20), (9, 20)])), ox - 3, oy - 5)
+    c.met(poly(src('erzo', '7_12'), [(8, 22), (9, 23), (9, 28), (0, 28), (0, 20), (5, 20), (9, 20)]), ox - 3, oy - 5)
     c.dessine(ox + 5, oy + 13, """
   ####rRR##
 ##rrRRRRRr#
@@ -145,160 +145,138 @@ def _():
 #rrd##
 ##
 """)
-    # visage de joue1 (cols 7 et +), glissé à droite dans le dôme de 5_3 ; les deux yeux serrés
-    t = tete_joue()
-    t[:8] = '.'
-    t[:, :7] = '.'
-    c.met(t, ox + 11, oy + 2)
-    c.dessine(ox + 21, oy + 8, """
-RRRRRrRRRRRr
-RRRRRrRRRRRRr
-RRRRRrRR###Rrd
-""")
-    c.dessine(ox + 26, oy + 11, """
-r##RRRR
+    # visage de joue1, plus incliné, dans le dôme de 5_3 abaissé d'un pixel ; museau déporté, bouche de travers
+    c.g[oy:oy + 20, ox + 12:ox + 40] = '.'
+    c.met(rect(src('erzo', '5_3'), 9, 0, 28, 6), ox + 3, oy + 1)
+    c.dessine(ox, oy + 8, """
+           dRRr#RRRRdRRRRRrRRRr
+          dRR##RRR##RRRRRrRRRRRr
+...#qqq.drd#.dRRr#R###RRRrRRR##Rr
+....#WWwqqq#####d#RRr##RRrR###RRrd
+.....#qqWWWqWWdRr#RRroooorr##RRRRd
+.....qWwWWWWqWdRR#rRroYYYOOoorRRRd
+....#WWwWWWWq###r##rdoOYYYYYYO##Rd
+...###qWWwwW#..#rr#d#oOYYYYY##YOo#d
+......#W##W#....dRd###oOY###WW#Oo#d
+.......##W#.....dRWR###oO#WW#OOo#d
+........##......drRWWW##oO##OOo#.d
+             ###RRRRRRRd.#######.d
+         #####rRRRRRRRRr.....ddRRRq#
 """)
     return c.nettoie()
 
 
-def tete_renversee():
-    """Tête basculée en arrière (dôme et dreads de 13_21, colonnes glissées ; museau de 0_27) : nez vers le ciel, œil serré,
-    mâchoire qui claque."""
-    return txt("""
-.#....ddrrr.............
-.##.drRRRRRrr...........
-.###rRRRRRRRRrr.........
-.oOodRRrRRRRRRRr........
-oOYYOd#RRrRRRRRRr.......
-oYYYYod##RRrRRRRRr......
-oYYYYYOrR##RRRRRRRr.....
-#OYYYYYOoorRRRRRRRRr....
-do#WYYYYYYOrdRRRRRRRr...
-d#W##WYYYYOrdRRRrRRRRr..
-droO##WW#YO#rRRRRrRRRr..
-.d#OOO###Y#drRRRRRrRRRr.
-..##oOOOO#d#rRRRRRrRRRr.
-....#####drd#rRRRRrRRRRr
-.......rdrrd#rRRRddRRRRr
-.......rRdrd#rRRRdrRRRRr
-........rrdr##rRRddrRRrr
-.........rd#d#rRR#dRRRdr
-..........#d.#rrr#dRRRdr
-.............#rrd#rRRr#r
-.............#rd##rRRr#d
-.............dr#.#rRrd##
-..............#..#rrr.#.
-.................#rrd.#.
-.................#rrd.#.
-..................#rd...
-..................#dd...
-...................#d...
-...................#....
-""")
-
-
-@pose('erzon', 'tete_arriere1', "uppercut sous le menton : tête projetée en arrière, visage vers le ciel, torse cambré, talons qui quittent le sol, bras ballants derrière",
-      refs=('0_27', '12_8', '13_21'), touche=(8, 12))
+@pose('erzon', 'tete_arriere1', "uppercut sous le menton : tête projetée en arrière, visage vers le ciel, bouche ouverte, torse cambré, talons qui quittent le sol, bras ballants derrière",
+      refs=('0_27', '12_8', '17_14', '17_15'), touche=(9, 12))
 def _():
     c = Toile(60, 60)
-    ox = 6
+    # dreads qui pendent dans le dos (mèches de 0_27 et 17_15), derrière tout le reste
+    c.dessine(17, 10, """
+   rRRdrRRr#
+   #rRRdrRRrd
+   #rRRr#RRRrd
+   d#rRRr#rRRrd
+  #r#rRRrd#rRRd
+  #r#rRRRd#rRRrd
+  #rr#rRRrd#rRrd
+  #rr#rRRrd#rRr#
+   #rd#rRrd#rrr#
+   #rd#rRrd.#rd#
+   #r#.#rrd.#rd
+   #d#.#rrd..#d
+    #...#rd..#d
+    #...#rd...#
+        #r#
+        #d
+         #
+         #
+""")
     # jambes de 12_8, pointes de pieds vers le sol
-    c.met(rect(src('erzo', '12_8'), 16, 28, 28, 40), ox - 6, 1)
-    c.met(tete_renversee(), ox, 0)
-    # torse cambré : poitrine et bassin en avant, jambes qui traînent
-    c.dessine(ox + 3, 13, """
-  ######
-  #dWRRRr
- #dWWRRRr#
- dWWRRRRr#
- dRRRRRRrd#
- dRRRRRRrd#
- #dRRRRRrd#
-  dRRRRRr#
-  #rRRRRrd#
-  #drRRRRrd#
-   #drRRRRRrd#
-    #drRRRRRRr#
-     #dRRrdrRRr#
-      #dRRd#dRRr#
-       #drRd#dRRr#
-        #drrd#rRd#
+    c.met(rect(src('erzo', '12_8'), 16, 23, 28, 40), -8, -2)
+    # tête de 0_27 : œil fermé, bouche ouverte ; torse bombé vers l'avant, reins creusés (17_14)
+    c.dessine(0, 0, """
+         #..ddddddddd
+         ###orRRRRRRrrd
+         ##OOdR##RRRrRrd
+        oOYYYOoR###RdRRrd
+        oOYYYYYOoRRrdRRRrd
+        oOYYYYYYYOrRdRRRRd
+        #OYY####YYOrdRRrRrd
+        #oYY#WWW#YO#rRRrRr#
+        d#OY#rrr#YO#rRRrRrr#
+        d#oO##r#YOo#rRRrRRr#
+        drr##oOOOo##
+         ddr######d
+        rRRrd#rd#
+      rrRWWRRrd
+      rRWWRRRrd
+      dRRRRRRr#
+      dRRRRRr#
+      dRRRRRr#
+       dRRRRr#
+       #rRRRRr#d
+         #rrRRr#
+          dr#Rr#
 """)
     # bras ballant derrière, main ouverte (5_18), devant les dreads
-    c.met(rect(src('erzo', '5_18'), 29, 21, 39, 31), ox - 6, 0)
-    c.dessine(ox + 11, 15, """
-#rRr##
-#RRRRr##
+    c.met(rect(src('erzo', '5_18'), 29, 21, 39, 31), -4, -1)
+    c.dessine(14, 13, """
+#rr##
+#RRRr##
  #dRRRRr##
-  ##drRRRr##
-    ##drRRRr#
-      ##drRRr
-        ##drq
-          ##
+  ###rRRRr##
+     ##drRRr#
+       ##drRr
+         ##dq
+           ##
 """)
     return c.nettoie()
 
 
-def tete_couchee():
-    """Suite de tete_renversee : le visage regarde droit vers le ciel."""
-    return txt("""
-......#.............
-.....##.............
-....oO#.dddd........
-...oOOo#rRRRrr......
-..oYYYYdRRRRRRrr....
-.#OYYYYd#RRRRRRRr...
-d#OYYYYd#RRRRRRRRr..
-d#W#YYYO##RRRRRRRr..
-do#WYYYOr#RRRRRRRRr.
-dO##WYYYo##RRRRRRRr.
-#OO##WYYYorRRRRRRRRr
-#OOO##YYYOrdRRRRRRRr
-.#OOOO#YOordRRRRRRRr
-..##OOOYOrdRRRRRRRRr
-....####ddrRRRRRRRRr
-......##ddrRRRRRRRR.
-""")
-
-
-@pose('erzon', 'tete_arriere2', "suite de tete_arriere1, en l'air : corps en arc, visage vers le ciel, jambes qui traînent dessous, dreads sous la nuque",
-      refs=('17_16', '17_15', '12_8'), touche=(14, 13))
+@pose('erzon', 'tete_arriere2', "suite de tete_arriere1, en l'air : corps en arc, visage vers le ciel, bouche ouverte, bras et jambes qui pendent, dreads sous la nuque",
+      refs=('17_16', '17_15', '12_8', '12_21'), touche=(13, 11))
 def _():
     c = Toile(64, 60)
-    b = src('erzo', '17_16')
-    ox, oy = 4, 6
-    # jambes de 12_8, pointes de pieds vers le sol ; dreads et torse de 17_16
-    c.met(rect(src('erzo', '12_8'), 16, 28, 28, 40), ox - 8, oy)
-    c.met(poly(b, [(16, 15), (22, 15), (30, 15), (41, 15), (41, 35), (24, 35), (24, 24), (24, 21), (16, 21)]), ox, oy)
-    c.met(tete_couchee(), ox + 20, oy + 1)
-    c.dessine(ox + 9, oy + 16, """
-       ##rrrr
-     ##rRRRRWW
-    #rRRRRRRRW
-   #rRRRRRRRRr
-  #rRRRRRRRRRr
- #rRRRRRRRRRd#
- #rRRRRRRRRd#.
-#rRRRrRRRRd#..
-#rRRrdrRRRr#
-#rRRd##rRRr#
-#rRr# #rRRd#
-#rRd# #rRr#
-#rrd# #rRd#
+    # torse et dreads de 17_16, jambes de 12_8 qui pendent
+    c.met(poly(src('erzo', '17_16'), [(14, 15), (22, 15), (41, 15), (41, 35), (24, 35), (24, 23), (14, 21)]), 0, 0)
+    c.met(rect(src('erzo', '12_8'), 16, 22, 28, 40), -8, -1)
+    # tête de 17_16, face au ciel, œil fermé, bouche ouverte
+    c.dessine(8, 5, """
+              #....rrrrr
+              #..rrRRRRRrr
+              o#rRRRRRRRRRr
+             oO#RR##RRRdRRRRr
+             oYYORR###RRdRRRRRr
+             oYYYOoRRRRrdRRrRRRr
+            #oYYYYYorRRrdRRRrRRRr
+            #OY###YYOrrdRRRRrRRRr
+            #O#WW#YYOrdRRRRrRRRRr
+             ##rr#YOo#dRRRrRRRRRr
+              ##oOOo##dRRRrrRRRRr
+        drrrrd##dRRrddRR
+      drRRRRWr##drddrRR
+     drRRRRRWWr#ddrRRrddd
+    drRRRRRRRrrRr#r
+   #drRRRRRrd#rRr#
+  dr##RRRrd###rRr#
+  dr#.#rRr#.dd#rR#
+ drd# #rRd   d#rR#
+ drd. .#Rd.....#dr#
+ drd. .#rRd
 """)
-    # bras ballant, main ouverte (5_18), devant les dreads
-    c.met(rect(src('erzo', '5_18'), 29, 21, 39, 31), ox + 1, oy + 3)
-    c.dessine(ox + 20, oy + 19, """
-#rRRr##
-#rRRRRr##
- #rRRRRRr##
-  ##dRRRRRr#
-    ##dRRRRr#
-      ##dRRrq
-        ##dqq
-          ##
+    # bras ballant : main de 12_21
+    c.met(miroir(poly(src('erzo', '12_21'), [(3, 27), (9, 27), (9, 38), (0, 38), (0, 28)])[:, :14]), 19, -4)
+    c.px((30, 34, '.'), (30, 35, '.'))
+    # pointe de la grande mèche, qui passe à droite de la main ; ombre sous le menton
+    c.dessine(32, 27, """
+#rrd#
+#rrd#
+#rd##
+ #rd
+ #d#
+  #
 """)
-    c.dessine(ox + 30, oy + 31, "..\n..\n..\n..\n..")    # pointes de dreads qui dépassaient sous la main
+    c.px((21, 14, 'd'), (21, 15, 'r'), (22, 15, 'd'), (21, 16, 'd'))
     return c.nettoie()
 
 
@@ -330,7 +308,7 @@ def bras_croises(c, x, y):
     Le regard passe dans le V."""
     c.met(ombre(miroir(POING)), x + 17, y)
     for j, k in enumerate((18, 17, 15, 14, 12, 11, 9, 8, 7)):
-        c.dessine(x + k, y + 9 + j, '#wqq#' if j == 0 else '#dRRr#' if j < 8 else '#drr#')
+        c.dessine(x + k, y + 9 + j, '#wqq#' if j == 0 else '#drrd#' if j < 8 else '#ddr#')
     c.dessine(x + 7, y + 18, ' ###')
     c.met(POING, x, y)
     for j, k in enumerate((4, 4, 6, 7, 9, 10, 12, 13, 15)):
@@ -373,148 +351,98 @@ def _():
 """)
     c.met(sans(src('erzo', '24_5'), (0, 14, 1, 24), (0, 17, 8, 24), (0, 20, 29, 34)), ox, oy)
     bras_croises(c, ox - 5, oy + 6)
-    # le cou, au fond du V
+    # le cou, au fond du V ; bassin et cuisse arrière, fine, qui part de sous le ventre
     c.dessine(ox + 7, oy + 17, """
 ##dr
  ##d
+""")
+    c.dessine(ox - 5, oy + 18, """
+                   #Rr##d#..
+                   #R#Rr#........
+                   RRRd#.............
+                 #rRRRr##..........
+                  #RrdRRr##.....###
+                  #r#.##rRRr####wqq#...
+                       .##dRrggrrwqq#.
+                          ###ggrOW####
 """)
     return c.nettoie()
 
 
 @pose('erzon', 'dos1', "frappé dans le dos (le coup vient de la droite) : bassin projeté en avant, tête, dreads et bras rejetés en arrière, jambes qui traînent",
-      refs=('14_0', '12_21', '18_3'), touche=(9, 20))
+      refs=('18_3', '12_21', '0_27', '14_0'), touche=(8, 19))
 def _():
     c = Toile(60, 56)
-    ox, oy = 8, 4
     # jambes de 12_21, qui traînent derrière
-    c.met(poly(src('erzo', '12_21'), [(17, 26), (24, 26), (28, 26), (36, 26), (36, 39), (19, 39), (17, 30)]), ox - 3, oy + 1)
-    # torse : dos creusé, ventre projeté vers la gauche ; cuisse proche claire, cuisse du fond et queue plus sombres
-    c.dessine(ox, oy + 14, """
-     #########
-    ##WWRRRr#
-   #dWWRRRRr#
-  #dRRRRRRr#
-  #dRRRRRr#
- #dRRRRRr#
- #dRRRRr#
- #dRRRRr#    ddrrrd
- #dRRRRRd#ddrrrrdd
- #drRRRRRrrdd##
-  #dRRRRRRrrrrdd##
-  #drRRRRRrddrrrrrd###
-   #drRRRRRRrd##ddrrrrd
-    ##drRRRRRRRr
-      ##drRRRRRr
-        ##ddrrr#
-          #####
-""")
-    t = tete_renversee()
-    t[14:] = '.'
-    c.met(t, ox, oy)
-    # bouche grande ouverte : le cri (la mâchoire descend)
-    c.dessine(ox, oy + 7, """
-#OYYYYYOoor
-d##WYYYYYYO
-d#d##WYYYYO
-dr#dd##W#YO
- d#Odrrd#YO
-  #OOdrr#O#
-   #OOO##O#
-    ##oOO#
-      ###
-""")
-    # dreads soulevées vers l'arrière
-    c.dessine(ox - 1, oy + 8, """
-              RRRRRRRRrd
-              RRRrRRRRRRrd#
-              RRRRrRRRRRRRrd##
-              RRRRRrRRrrrdddd####
-              RRRRRRrRRRd####
-            #rRRRRRRrrRRRd#
-            ##drRRRRd#drrRRrd#
-             ###ddrrd###ddrrd#
-                ####   ####
+    c.met(poly(src('erzo', '12_21'), [(17, 26), (36, 26), (36, 39), (19, 39), (17, 30)]), -1, -3)
+    # tête de 0_27 qui hurle vers le ciel, dreads de 18_3 soulevées, torse court et creusé dans les reins, cuisse fine
+    c.dessine(0, 0, """
+         #..ddddddddd
+         ###orRRRRRRrrrrdd
+         ##OOdR##RRRRRRRrrrddd
+        oOYYYOoR###RRRRRRRRRrrrdd
+        oOYYYYYOoRRrRRRRRRRRRdd####
+        oOYYYYYYYOrRrRRRRrRRRRrrd
+        #OY####YYOrRRrRRRRrRRRRRrrd
+        #o#WWWW#YOdRRRrRRRdrrrRRRrrrrd
+        d##rrrrr#Yo#RRRrRRRr##ddrrrrrd###
+        d#O#rrr#YOo#rRRRrRRRr#  ####ddd####
+        drr#O##OOo##rRRrdrRRrr#     ###
+         ddr######d##rRrd#drRRr#
+        rRRRr##RRr####rrd#.#drrr#
+       rRWWRRr#RRRRRr#####  ##dd#
+      rRWWRRRr##rRRRRRRRrr##
+      dRWRRRRRr##ddrRRRRRRr#
+      dRRRRRRRr# ####ddrrRRrq
+      drRRRRRRr#    ####ddrq
+       drRRRRRr#  dd     ####
+       #drRRRRr#ddd
+        #ddrRRRrdrrdd
+          ##rRRRrddrrrd##
+            #drRRRr##ddrrrd##
+             ##drR#GG#
+               ##d#GG
+                 #
 """)
     # bras rejeté derrière, main ouverte (14_0)
-    c.met(poly(src('erzo', '14_0'), [(26, 4), (31, 4), (31, 12), (22, 12), (22, 7)]), ox + 3, oy + 7)
-    c.dessine(ox - 1, oy + 14, """
-           rRr##
-           RRRRRr###
-          #rRRRRRRRRr###
-           #ddrrRRRRRRRwq
-            ####ddrrRRRqqw
-                ####ddrwq
-                    ####
-""")
-    c.dessine(ox + 23, oy + 14, """
-wW
-qw
-qw
-""")
+    c.met(poly(src('erzo', '14_0'), [(26, 4), (31, 4), (31, 12), (22, 12), (22, 7)]), 4, 7)
     return c.nettoie()
 
 
-def baisse(g, k):
-    """Incline une tête qui regarde à gauche : chaque colonne descend d'autant plus qu'elle est à gauche (pixels intacts)."""
-    h, w = g.shape
-    n = int(round((w - 1) * k))
-    o = np.full((h + n, w), '.')
-    for x in range(w):
-        d = int(round((w - 1 - x) * k))
-        o[d:d + h, x] = g[:, x]
-    return o
-
-
 @pose('erzon', 'ventre2', "suite de ventre1 : plié en deux autour du poing, le dos s'étire vers la droite, tête basse, bras et jambes tendus vers la gauche",
-      refs=('15_23', '20_2', '16_17'), touche=(33, 18))
+      refs=('15_23', '18_3', '16_17'), touche=(30, 19))
 def _():
     c = Toile(64, 56)
     v = grille('erzon', 'ventre1')
-    ox, oy = 20, 4
-    # pieds de ventre1 (semelles vers le coup)
-    c.met(poly(v, [(11, 21), (23, 21), (23, 35), (5, 35), (5, 25), (11, 25)]), ox - 7, oy + 2)
-    # bras tendu
-    c.met(poly(v, [(0, 12), (18, 12), (18, 17), (11, 18), (10, 23), (0, 23)]), ox - 16, oy + 2)
-    # torse couché vers la droite, hanches au bout, cuisse qui revient vers la gauche
-    c.dessine(ox + 4, oy + 9, """
-          ###
-       ###RRr###
-      #RRRRRRRRr##
- ###  #rRRRRRRRRRrd#
-#WWr###rRRRRRRRRRRrd#
-#WWWRRRRRRRrrrRRRRRrd#
-#dWWRRRRrd####rRRRRrd#
- ##drrrd##    #rRRRRRd#
-   #####       #rRRRRd#
-              #rRRRRrd#
-             #rRRRRRrd#
-           ##rRRRRrd##
-          #rRRRRRrd#
-         #rRRRRrd##
-        #rRRRrdd#
-        #rRrd###
-""")
-    t = poly(v, [(16, 0), (36, 0), (36, 17), (33, 17), (29, 14), (24, 12), (16, 12)])[:18, 16:]
-    c.met(baisse(t, .14), ox, oy)
-    # dreads couchées sur le dos
-    c.dessine(ox + 17, oy + 5, """
-rrd#
-RRRrd##
-rRRRRRrd##
-drrRRRRRrd#
-rd#drrRRRrd##
-r#rrd##ddd##
-#rRRRrd####
-#ddrRRrd#
- ###ddd##
-   ##
-""")
-    # visage redessiné après l'inclinaison : yeux serrés « > < »
-    c.dessine(ox + 1, oy + 5, """
-  RRRrrrRRd
-r#RRrrR##R
-rR##R##RRd
-d#RRRrR##d
-d###ooooWO
+    # pieds et gants de ventre1 (semelles vers le coup)
+    c.met(poly(v, [(11, 20), (22, 20), (24, 24), (24, 35), (4, 35), (4, 25), (11, 25)]), 9, 1)
+    c.met(poly(v, [(0, 8), (16, 8), (13, 14), (11, 17), (10, 23), (0, 23)]), 0, 1)
+    c.dessine(0, 0, """
+                          rrr
+                       rrrRRRrr
+                     rrRRRrRRRRrr
+                   rrRRRRrRrRRRRRrrdd
+                   RRRrrrRRdRRRRRrRRRrrrd
+                 r#RRrrR##RdRRRRrRRRRRrrrdd###
+                 rR##R##RRddRRRRRrRRRRrd####
+                 d#RRRrR##ddRRRdRRrRRRRRrrd
+                 d###ooooWOdRRdrRRrrRRRRRRrrrd
+                 ###YOOYOodrRRdRRr#rRrddddrrrrrd
+                 d#YYYYYYOdRR#dRRr#rRRrd###ddrrrd#
+                 ddOY###OOdRr#rRRrd#rrRrrd# #######
+                 dddO#rr#Orr#d#rRRrd#rrrd###
+                #####O#R#d##RRRr#rrd##d###
+             ####rrdd#rWWrRRRRRr#ddrd#
+            #rrrrrddddrWWRRRRRRRr##dd#
+           #rrdddd###drRRRRRRRRRRr##
+          #dd####  ###ddrRRRRRRRRRr#
+          ##           ##ddrRRRRRRrd#
+                          ###drRRrRRd#
+                            ##rrRRRRd#
+                             #rRRRRr#ddd
+                            ##rRRRrd#  ddr
+                            #rRRRd##     d
+                           ddRRRr#
+                           ddRRr##
 """)
     return c.nettoie()

@@ -109,9 +109,18 @@ dddd         ###
 
 
 def tete_baissee():
-    """Tête de tango 5_13 (baissée, piquants dressés) : 23 x 19 ; le visage se redessine à partir de la ligne 15."""
+    """Tête de tango 5_13 (baissée, piquants dressés) : 23 x 16, la corne raccourcie de 3 px ; le visage se redessine à partir
+    de la ligne 12."""
     e = src('tango', '5_13')
-    return serre(sans(poly(e, [(5, 7), (11, 0), (15, 0), (24, 8), (27, 10), (27, 15), (24, 17), (23, 19), (13, 19), (13, 16), (9, 16), (5, 19)]), (13, 17, 23, 19)))
+    c = Toile(33, 19)
+    c.met(sans(poly(e, [(5, 7), (11, 0), (15, 0), (24, 8), (27, 10), (27, 15), (24, 17), (23, 19), (13, 19), (13, 16), (9, 16), (5, 19)]),
+               (0, 0, 32, 5), (13, 17, 23, 18), (5, 16, 12, 18)), 0, 0)
+    c.dessine(12, 3, """
+###g
+ #GGGg
+  #GGGGg
+""")
+    return serre(c.g)
 
 
 DENTS_BAISSE = """
@@ -127,7 +136,7 @@ oO######oo
 
 
 @pose('tangon', 'ventre2', "la suite : replié en V autour du poing, il décolle, dents serrées, bras et jambes tendus vers l'avant",
-      refs=('8_21', 'tango:5_13', '8_8'), touche=(11, 25))
+      refs=('8_21', 'tango:5_13', '8_8'), touche=(11, 22))
 def _():
     c = Toile(50, 46)
     c.met(loin(botte_semelle()), 28, 19)
@@ -167,14 +176,25 @@ def _():
                  dddddddd
 """)
     c.met(botte_semelle(), 21, 25)
-    c.met(tete_baissee(), 6, 0)
+    c.met(tete_baissee(), 6, 3)
+    # nuque : les mèches retombent sur l'épaule, sans trou
+    c.dessine(6, 15, """
+ddgggggG
+ ##ddd#d
+  ##cC###
+ ##cCCcc#
+""")
     c.dessine(15, 15, DENTS_BAISSE)
     c.met(main_ouverte(), 23, 19)
-    c.dessine(9, 23, """
-   ###cCCCccc###
- ##cCCccccCCCCCc##
- #cc####cccccccc##
-  ##   #########
+    # bras avant : l'épaule, la manche passe devant le ventre, l'avant-bras
+    c.dessine(7, 20, """
+ cCCCc##
+ cCCCCc##
+#cccCCCc#
+ ##ccCCCCc#######
+   ##cCCCccCCCCCCc#
+     ##ccccccccccc#
+       ##########
 """)
     return c
 
@@ -253,63 +273,75 @@ def botte_pendante():
     return serre(poly(src('tango', '5_10'), [(17, 28), (21, 28), (25, 33), (25, 37), (21, 37), (16, 30)]))
 
 
-@pose('tangon', 'tete_arriere2', "la suite de l'uppercut : en l'air, corps en arc, ventre vers le ciel, tête renversée, bras et jambes qui pendent",
-      refs=('8_14', 'tango:10_6', 'tango:5_10'), touche=(18, 17))
+@pose('tangon', 'tete_arriere2', "la suite de l'uppercut : soulevé, le corps en arc part en arrière, tête renversée, bras et jambes qui traînent",
+      refs=('tango:10_6', 'tango:5_10', 'tango:5_14'), touche=(17, 16))
 def _():
-    c = Toile(56, 50)
-    # bras éloigné, lancé en l'air
-    c.met(loin(main_ouverte()), 25, 0)
-    c.dessine(19, 6, """
-      #ccc#
+    c = Toile(56, 52)
+    b = src('tango', '5_10')
+    # bras éloigné : part de derrière l'épaule, lancé en l'air
+    c.met(loin(main_ouverte()), 26, 1)
+    c.dessine(17, 7, """
+         #ccc#
+        #cCc#
+       #cCc#
+      #cCc#
      #cCc#
     #cCc#
    #cCc#
-  #ccc#
+  #cCc#
+ #cCc#
+#ccc#
+""")
+    # jambe éloignée, qui pend
+    c.met(loin(poly(b, [(6, 38), (6, 28), (9, 28), (15, 29), (15, 38)])), 14, 3)
+    c.dessine(21, 25, """
+ dgggd
+ dgggd
+  dggd
+  dggd
+  dggd
+ dggd
+ dggd
+ dggd
+""")
+    # jambe avant, genou plié
+    c.met(botte_pendante(), 31, 32)
+    # torse cambré : épaule à gauche, poitrail vers le ciel, bassin, cuisse
+    c.dessine(7, 16, """
+  #########
+ #cCCc#rfO##
+#cCCCCc##OYY#
+#cCCCCc###OYYY#
+ #cCCCCc###OYYY#
+ ##cCCCCc###OYYg#
+  ##cCCCc####OYgGd
+    ##cCCc###OgGGGgd
+      ##ccc##gGGGGGGgd
+        ####dgGGGGGGGGgd
+            dddgGGGGGGGgd
+              ddddggGGGGgd
+                  dddgGGGd
+                     dgGGd
+                      dgGGd
+                      dgGgd
+                      dgGgd
+                       dGgd
+                       dgd#
+""")
+    # bras avant, qui pend
+    c.dessine(2, 19, """
+     #cCC
+    #cCCc
+    #cCc#
+   #cCc#
+   #cCc#
+  #cCc#
+  #cCc#
  #ccc#
+ #####
 """)
-    # jambe éloignée
-    c.met(loin(botte_pendante()), 29, 26)
-    c.dessine(26, 18, """
-dggggd
- dggggd
-  dgggd
-   dggd
-   dggd
-   dggd
-    dgd
-    dgd
-""")
-    # torse cambré, le ventre en haut
-    c.dessine(15, 12, """
-      #######
-    ##OYYYYO###
-  ##OYYO####OgGGd
- #fO######cc#gGGGGd
-#rf#cCCCCCCc#dgGGGGGd
-##ccCCCCCCcc##ddggGGGGd
-#ccCcc##ccccc#ddddgGGGGd
-#cccc# ##cccc#    ddgGGGd
-#cc##   #####       dgGGd
-                     dGGd
-                     dgGd
-                     dgGd
-                     dgGd
-                      dGd
-""")
-    c.met(botte_pendante(), 36, 25)
-    # bras avant, qui pend sous la tête
-    c.dessine(10, 18, """
-      #cC#
-     #cCc#
-    #cCCc#
-    #cCc#
-   #cCCc#
-   #cCc#
-  #cccc#
-  #####
-""")
-    c.met(main_pendante(), 7, 25)
-    c.met(tete_en_arriere(), 0, 4)
+    c.met(main_pendante(), 0, 27)
+    c.met(tete_en_arriere(), 0, 3)
     return c
 
 
@@ -369,32 +401,36 @@ def botte_plate():
     return serre(rect(src('tangoc', '8_19'), 17, 25, 30, 32))
 
 
-@pose('tangon', 'joue2', "la suite : le buste est parti vers la gauche, déséquilibré, un pied en l'air, les bras battent l'air",
-      refs=('tango:10_7', '8_19', '8_21'), touche=(16, 17))
+@pose('tangon', 'joue2', "la suite : le buste est parti vers la gauche, déséquilibré, un pied qui décolle, les bras battent l'air",
+      refs=('tango:10_7', '8_19', 'tango:7_1'), touche=(16, 17))
 def _():
     c = Toile(56, 50)
-    # bras éloigné, puis jambe levée
+    # bras éloigné, depuis l'épaule cachée par le museau
     c.met(loin(main_ouverte()), 29, 9)
-    c.dessine(20, 15, """
-        ###
-     ###cCc#
-  ###cCCCc##
-  #cCCCc###
-  #cc###
+    c.dessine(16, 15, """
+            ###
+         ###cCc#
+      ###cCCCc##
+  ##cCCCCCc###
+ #ccccc####
+ ######
 """)
-    c.met(loin(botte_semelle()), 38, 18)
-    c.dessine(26, 24, """
-       ddggd##
-   dddgggggdcc
- dggggggggddcc
- dggggddd###
+    # jambe levée, qui perd l'appui (jambe et botte de tango 7_1)
+    j = src('tango', '7_1')
+    c.met(rect(j, 22, 21, 34, 29), 10, 4)
+    c.dessine(25, 23, """
  dddd
+ ggggddd
+ GGGGgggd
+ dgGGGGgg
+   dddgGgd
+      ddd
 """)
     # jambe d'appui
     c.met(botte_plate(), 23, 35)
     c.dessine(23, 27, """
 dgGGGgd
- dgGGGgd
+ dgGGgd
   dgGGgd
    dgGGd
    dgGgd
@@ -410,8 +446,8 @@ dgGGGgd
    ##cCCCcc##OYYO#
      ##cCCcc###OYOg#
        ##cccc###OgGGd
-         #######gGGGGd
-              ##dgGGGGd
+         #######gGGGGgd
+              ##dgGGGGgd
                #ddgGGgd
 """)
     # bras avant, lâché vers le bas
@@ -479,36 +515,23 @@ oO######oo
 """
 
 
-def poing_leve():
-    """Poing avant de tango 1_0, tourné d'un quart de tour (doigts vers le haut) : 7 x 8."""
-    return quart(serre(poly(src('tango', '1_0'), [(19, 17), (21, 16), (25, 16), (26, 19), (26, 22), (22, 22), (19, 20)])))
+POING_GARDE = """
+  ##qq#
+ #wWWWw#
+#WwWWWWq
+#wWqWqWw#
+#WqqwqWw#
+ #Ww####
+"""                                                  # poing levé de tango 6_1
 
 
 @pose('tangon', 'garde1', "bloque : avant-bras croisés devant le visage, repoussé, dents serrées, il s'enfonce sur ses jambes",
-      refs=('tango:6_4', 'tango:6_5', 'tango:1_0'), touche=(27, 13))
+      refs=('tango:6_0', 'tango:6_1', 'tango:5_9'), touche=(27, 13))
 def _():
     c = Toile(50, 50)
     # jambes écartées de 6_5
     e = src('tango', '6_5')
     c.met(rect(e, 0, 22, 24, 32), 6, 3)
-    # avant-bras éloigné : du haut à gauche vers le bas à droite
-    c.met(loin(poing_leve()), 19, 1)
-    c.dessine(20, 8, """
-#ccc#
-#ccc#
- #ccc#
-  #ccc#
-  #ccc#
-   #ccc#
-    #ccc#
-    #cccc#
-     #ccc#
-      #ccc#
-      #ccc#
-     #cccc#
-#####cccc#
-########
-""")
     # torse penché en arrière
     c.dessine(8, 17, """
   #########
@@ -520,27 +543,40 @@ def _():
      #####GGGgd#
       ###GGGGGgd
 """)
-    # avant-bras avant, par-dessus : du bas à gauche vers le haut à droite
-    c.dessine(14, 9, """
-               #cCc#
-              #cCCc#
+    c.met(tete_profil(), 0, 3)
+    c.dessine(12, 10, DENTS_PROFIL)
+    # avant-bras éloigné : coude en bas à droite, poing gris devant le front
+    c.met(loin(txt(POING_GARDE)), 15, 5)
+    c.dessine(17, 11, """
+ #ccc#
+  #ccc#
+   #ccc#
+    #ccc#
+     #ccc#
+      #ccc#
+       #ccc#
+        #ccc#
+    #####ccc#
+    #cccccc#
+    ########
+""")
+    # bras avant, par-dessus : épaule, coude en bas à gauche, avant-bras vers le haut à droite, poing blanc
+    c.dessine(11, 11, """
               #cCc#
-             #cCc#
+             #cCCc#
             #cCCc#
-            #cCc#
            #cCCc#
           #cCCc#
          #cCCc#
         #cCCc#
-      ##cCCc#
- ####cCCCCc#
-#cccCCCCcc#
-#cccccccc#
- ########
+       #cCCc#
+ ####c#cCCc#
+#cCCccCCCc#
+#ccCCCCCc#
+ #ccccc##
+  #####
 """)
-    c.met(poing_leve(), 28, 2)
-    c.met(tete_profil(), 0, 3)
-    c.dessine(12, 10, DENTS_PROFIL)
+    c.met(txt(POING_GARDE), 23, 5)
     return c
 
 
@@ -612,19 +648,20 @@ def _():
       refs=('tango:10_6', '8_21', '8_14'), touche=(21, 24))
 def _():
     c = Toile(56, 46)
-    # bras éloigné
+    # bras éloigné, depuis l'épaule cachée par le museau
     c.met(loin(main_ouverte()), 26, 1)
-    c.dessine(17, 8, """
-        #cC#
+    c.dessine(16, 8, """
+         #cC#
+        #cCc#
+       #cCCc#
        #cCc#
       #cCCc#
       #cCc#
      #cCCc#
      #cCc#
-    #cCCc#
-    #cCc#
+    #cCCc##
    #cCCc#
-   #ccc#
+  #cCc##
 """)
     # torse renversé, ventre vers le haut ; jambe éloignée puis jambe avant
     c.dessine(8, 18, """
@@ -649,8 +686,8 @@ def _():
     # bras avant, en travers
     c.met(main_ouverte(), 28, 12)
     c.dessine(10, 18, """
-                ###
-             ###cCc#
+             ######
+           ####cCc#
          ####cCCCCc#
    ######cCCCCCccc#
  ##cCCCCCCCcccc###
@@ -751,7 +788,7 @@ GGGGGGGGGgd
 
 
 @pose('tangon', 'incruste2', "la suite : assommé contre le mur (à gauche), la tête pend sur la poitrine, bras et jambes mous",
-      refs=('tango:10_2', '5_2', 'tango:5_10'), touche=(16, 20))
+      refs=('tango:10_2', '8_16', 'tango:5_10'), touche=(13, 20))
 def _():
     c = Toile(50, 54)
     e = src('tango', '10_2')
@@ -769,14 +806,14 @@ def _():
     # torse, le dos à plat contre le mur
     c.dessine(6, 17, """
    ##########
- ##cCCccc##rf#
- #cCCCc###fO##
-#cCCc#####OY#
-#cCCc#####OY#
-#cCCc#####OY#
-#cCCcc####OY#
-#ccCCc###OYg#
- #ccCc##OYgd
+ ##ccCCccc#rf#
+ #cc#######fO##
+#cCc##cc###OY#
+#cCc#ccC###OY#
+#cCc#ccC###OY#
+#ccc##cc###OY#
+#ccc##cc##OYg#
+ #cc##c##OYgd
  ##cc###gGGgd
   ####dgGGGGGgdd
      dgGGGGGGGGggd
@@ -788,21 +825,32 @@ def _():
                  dGgd
 """)
     c.met(botte_pendante(), 21, 35)
+    # bras éloigné, mou, qui pend devant les cuisses
+    c.met(loin(main_pendante()), 13, 31)
+    c.dessine(15, 23, """
+#ccc#
+#ccc#
+#ccc#
+#ccc#
+ #ccc#
+ #ccc#
+ #ccc#
+ #ccc#
+""")
     c.met(poly(e, [(1, 11), (1, 7), (4, 1), (13, 0), (18, 3), (22, 5), (22, 12), (20, 14), (11, 14), (9, 13), (4, 13), (3, 14)]), 6, 4)
     c.dessine(16, 16, VISAGE_SONNE)
-    # bras avant, resté coincé dans le mur
-    c.dessine(0, 13, """
- #cCc#
- #cCc#
-  #cCc#
-  #cCc#
-   #cCc#
+    # bras avant, qui pend le long du corps
+    c.dessine(6, 18, """
    #cCCc#
-    #cCCc#
-     #cCCc#
-      #cCc##
-      #####
-      #cCCc
+  #cCCCc#
+  #cCCc#
+  #cCCc#
+  #cCc#
+ #cCCc#
+ #cCc#
+ #cCc#
+ #cCc#
+ #ccc#
 """)
-    c.met(quart(main_ouverte()), 0, 4)
+    c.met(main_pendante(), 3, 27)
     return c

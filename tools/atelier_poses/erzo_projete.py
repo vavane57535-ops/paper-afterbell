@@ -38,8 +38,6 @@ def _tete_vol(c, x, y):
 
 
 _JAMBE_HAUT = serre(quart(rect(src('erzo', '15_1'), 14, 29, 26, 40), -1))
-_JAMBE_LONGUE = serre(quart(rect(src('erzo', '21_10'), 0, 27, 11, 48), -1))
-_JAMBE_LONGUE = sans(_JAMBE_LONGUE, (15, 8, 21, 12), (15, 3, 21, 4))
 _JAMBE_BAS = serre(poly(src('erzo', '17_15'), [(0, 20), (18, 20), (20, 24), (10, 33), (0, 30)]))
 _MAIN = serre(miroir(rect(src('erzo', '5_13'), 30, 13, 40, 20)))        # main molle, doigts vers la gauche
 _MAIN[0, 8:] = list('##.')
@@ -47,25 +45,31 @@ _MAIN[1, 9:] = list('w#')
 _MAIN[2, 10] = '#'
 
 
+def _corps_vol(c, x, y):
+    """Corps cambré de projete1/2, à dessiner AVANT la tête : petit torse rond et son croissant blanc, épaule proche, cou
+    sombre qui passe derrière la mâchoire, bassin, départ des cuisses, bras éloigné qui pend dessous."""
+    c.dessine(x, y, """
+     ####RRr##
+    #rRW#RRRrd#
+ ####rRWWrRRRrdd#
+ dddddrRRWrRRRdddd
+ RRRRRRRRRRdrrRrdd
+ ###rRRRRRRRRRRrdd#
+    #rRRRRRRRRrrd#
+    #ddrRRRRrrd##
+   #rrd#dddddd#
+  #rrdd# #rrd#
+ #drrd# #rrd#
+""")
+
+
 @pose('erzon', 'projete1', "projeté en arrière : vole sur le dos, dos vers la droite, bras, jambes et dreads qui traînent vers la gauche, hurle de douleur", refs=('21_1', '17_17', '17_16'), touche=(23, 15))
 def _():
     c = Toile(54, 34)
     c.met(_sombre(_JAMBE_BAS), 0, 16)
-    c.met(_sombre(_MAIN), 11, 21)
-    _tete_vol(c, 29, 3)
-    # torse de 21_1
-    c.met(poly(src('erzo', '21_1'), [(11, 11), (19, 11), (19, 16), (11, 16)]), 8, 2)
     c.met(_JAMBE_HAUT, 5, 8)
     c.met(_MAIN, 11, 0)
-    # cuisse, bras proche qui remonte devant l'épaule, bras éloigné sous le torse
-    c.dessine(15, 12, """
- ###
- dddddr
- RRRRRR
- ###rRR
-   #drR
-   #rdd
-""")
+    # bras proche levé
     c.dessine(21, 3, """
  ##
 rRR#
@@ -74,18 +78,11 @@ rRRr#
  #RRr#
   #RRr#
    #RR#
-   #RR#
-   #RR#
-  #rRr#
-   RRRr#
-   RRRr#
-   RRRrd
 """)
-    c.dessine(20, 17, """
-   ##rrd#
-    #rd#
-   #rd#
-  #rdd#
+    _corps_vol(c, 15, 10)
+    _tete_vol(c, 29, 3)
+    c.met(_sombre(_MAIN), 11, 21)
+    c.dessine(20, 21, """
  #qd##
 """)
     return c
@@ -94,26 +91,10 @@ rRRr#
 @pose('erzon', 'projete2', "le même vol une fraction plus tard : bras, jambes et dreads ont bougé (à alterner avec projete1, en calant les deux sur `touche`)", refs=('21_1', '17_17'), touche=(22, 13))
 def _():
     c = Toile(54, 34)
-    _tete_vol(c, 29, 3)
-    # les pointes des dreads ondulent
-    for y in range(20, 33):
-        d = (y - 18) // 2
-        l = c.g[y, 26:50].copy()
-        c.g[y, 20:50] = '.'
-        c.g[y, 26 - d:50 - d] = l
     c.met(_sombre(_JAMBE_BAS), 1, 17)
-    c.met(_sombre(_MAIN), 13, 22, sous=True)
-    c.met(poly(src('erzo', '21_1'), [(11, 11), (19, 11), (19, 16), (11, 16)]), 8, 2)
     c.met(_JAMBE_HAUT, 3, 9)
     c.met(_MAIN, 8, 2)
-    c.dessine(13, 13, """
- ####
- ddddddr
- RRRRRRRR
- #####rRR
-     #drR
-     #rdd
-""")
+    # bras proche levé, un peu plus bas et plus tendu
     c.dessine(18, 4, """
  ##
  rr##
@@ -121,93 +102,145 @@ def _():
  #RRRr#
   ##RRr#
     #RRr#
-     #RR#
      #RRr#
-     #rRR#
-      RRRr#
-      RRRr#
-      RRRrd
 """)
-    c.dessine(20, 17, """
-   ##rrd#
-    #rrd#
-    #rd#
-   #rrd#
-   #rd#
-  #qd#
+    _corps_vol(c, 15, 11)
+    c.dessine(13, 13, """
+ ##
+ dd
+ RR
+ ##
+""")
+    t = Toile(54, 34)
+    _tete_vol(t, 29, 3)
+    # les pointes des dreads ondulent
+    for y in range(22, 33):
+        d = (y - 19) // 3
+        l = t.g[y, 28:50].copy()
+        t.g[y, 20:50] = '.'
+        t.g[y, 28 - d:50 - d] = l
+    t.g[:, :27][t.g[:, :27] != '.'] = '.'
+    c.met(t.g, 0, 0)
+    c.met(_sombre(_MAIN), 12, 22)
+    c.dessine(20, 22, """
+ #qd##
 """)
     return c
 
 
-@pose('erzon', 'projete3', "expulsé très fort : corps replié en C, dos en avant vers la droite, bras et jambes tendus ensemble vers la gauche", refs=('15_23', '21_10', '16_18'), touche=(24, 19))
+@pose('erzon', 'projete3', "expulsé très fort : plié en deux, bassin en tête vers la droite, bras, jambes et dreads qui traînent ensemble vers la gauche, hurle", refs=('15_24', '17_15', '16_18'), touche=(27, 25))
 def _():
-    e = src('erzo', '15_23')
-    c = Toile(46, 40)
-    # membres éloignés, un peu décalés derrière les autres
-    c.met(_sombre(_MAIN), 2, 7)
-    c.met(_sombre(_JAMBE_LONGUE), 0, 20)
-    c.met(_JAMBE_LONGUE, 4, 16)
-    c.met(_MAIN, 5, 11)
-    # dos rond, hanches ramenées vers l'avant, deux jambes fines
-    c.dessine(18, 13, """
- #drr#ddRRr#rrd#
- #rWWr#d#RRr##rd#
- drRRRr#d#RRr#rd#
- #drRRRR##dRr#d#
-  ##drRRRr#drd#
-    #drRRRRr#d#
-    ##drRRRRr#
- dddddrRRRRRRr#
- RRRRRRRRRRRrr#
- ######rRRRRRd#
-  ####drRRRRrd#
-dddddrrRRRRrd#
-rrrrrrrrrrdd#
-############
+    c = Toile(52, 48)
+    # dreads de 17_17, retournées : le vent les rabat par-dessus la tête
+    d = bascule(poly(src('erzo', '17_17'), [(6, 23), (27, 23), (27, 38), (6, 38)]))
+    c.met(sans(serre(d), (0, 8, 8, 9)), 20, 0)
+    c.dessine(18, 6, """
+#dd
+.#ddrrrrd#
+  ##drrRRrrr
 """)
-    c.dessine(12, 25, """
- ddddddddd
-rrrrrrrrrr
-#########
+    c.met(_sombre(_JAMBE_BAS), 4, 30)
+    c.met(_sombre(_MAIN), 8, 7)
+    c.dessine(18, 10, """
+##
+#r#
+rrd
+drd
+##
 """)
-    # bras tendus
-    c.dessine(12, 11, """
-   #####
-  #rrrrr#
-   ddddd##
-    #######
-    RRRRRRRR
-    rrRRRRRRd
-    ######rd
+    c.met(_JAMBE_HAUT, 7, 22)
+    # torse plié, dos rond, bassin, cuisse proche ; cuisse éloignée dessous
+    c.dessine(17, 20, """
+              rRRRr##
+           WWrRRRRRrr#
+           #WWRRRRRRr#
+            #RRRRRRRr#
+            #drRRRRrd#
+      ##    #ddRRRRrd#
+ #######    #drRRRRRrd#
+ ddddrrr####ddrRdRRRRrd#
+ RRRRRRRrrrrrRRrdRRRRrd#
+ ####rRRRRRRRRRRrRRRrd#
+     ##drrrRRRRrrrrdd#
+       ##dddddddddd##
+       #rrdd#######
+      #rrd#
+     #rrd#
 """)
-    c.px((22, 14, 'R'), (23, 15, 'd'), (24, 16, 'W'), (25, 16, 'W'), (24, 17, 'W'))
-    tete = poly(e, [(12, 7), (13, 2), (17, 0), (25, 0), (31, 6), (31, 14), (28, 14), (27, 10), (22, 14), (19, 12), (16, 13), (12, 10)])
-    c.met(tete, 6, 1)
-    c.dessine(18, 4, """
-rRRRRrrrrR
-#RRRRrRR##
-R##RR##RRR
-#RRRRrRR##
+    t = poly(src('erzo', '15_24'), [(12, 3), (14, 2), (17, 0), (25, 0), (30, 6), (30, 10), (27, 12), (22, 11), (21, 13), (16, 13), (12, 10)])
+    c.met(t, 9, 8)
+    # yeux serrés de douleur
+    c.dessine(21, 11, """
+ddRRRrrrRr
+drRRRRrRRR
+###RR###RR
+rRRRRRRRRR
+###ooooOOd
 """)
-    c.px((26, 8, 'O'), (27, 8, 'O'), (34, 15, '#'), (35, 15, '.'), (36, 15, '.'), (37, 15, '.'),
-         (17, 23, 'd'),
-         (21, 26, 'd'), (22, 26, 'd'), (22, 27, '.'), (12, 28, '#'), (13, 28, '.'), (14, 28, '.'))
+    # nuque, menton
+    c.dessine(37, 14, """
+RRRr
+#Rrd
+#rd#
+#d#.
+##..
+..
+..
+""")
+    c.dessine(24, 19, """
+O#rr#Odr#dRR
+#O###O#d#rRRRr##
+ #####
+""")
+    # bras proche, sous le menton, jusqu'à la main
+    c.met(_MAIN, 9, 16)
+    c.dessine(19, 20, """
+###
+rRRr###
+rRRRRRr##
+##rRRRRRRr
+  ##rrRRRr#
+    ##drrd#
+      ####
+""")
+    c.px((31, 3, 'd'), (18, 7, '#'), (22, 20, '#'), (23, 20, '#'))
     return c
 
 
-@pose('erzon', 'balaye1', "jambes fauchées : corps à l'horizontale au-dessus du sol, pieds partis en l'air vers la gauche, yeux écarquillés, bouche ouverte", refs=('21_1', '16_18'), touche=(9, 17))
+def _main_levee():
+    """Main ouverte levée de 16_19 (doigts vers le haut, pouce vers la gauche) et son poignet : l'avant-bras part en (8, 10)."""
+    return serre(sans(rect(src('erzo', '16_19'), 6, 0, 15, 9), (15, 9, 15, 9)))
+
+
+@pose('erzon', 'balaye1', "jambes fauchées : corps à l'horizontale au-dessus du sol, pieds partis en l'air vers la gauche, yeux écarquillés, bouche ouverte", refs=('21_1', '16_19'), touche=(9, 21))
 def _():
     b = src('erzo', '21_1')
-    c = Toile(46, 44)
-    # main éloignée lancée vers le haut, derrière la tête
-    c.met(_sombre(rect(src('erzo', '16_18'), 16, 0, 23, 9)), 11, 3)
+    c = Toile(46, 46)
     # jambe éloignée puis corps de 21_1 (tête, dreads, torse, jambe et bras proches)
-    c.met(_sombre(poly(b, [(0, 0), (10, 0), (14, 12), (14, 15), (0, 15)])), 2, 17)
-    c.met(sans(b, (28, 21, 36, 26), (12, 16, 17, 23)), 4, 8)
-    c.dessine(21, 12, """
+    c.met(_sombre(poly(b, [(0, 0), (10, 0), (14, 12), (14, 15), (0, 15)])), 2, 21)
+    # bras éloigné lancé vers le haut, de l'épaule à la main
+    c.met(_sombre(_main_levee()), 9, 1)
+    c.dessine(14, 10, """
+  #rd#
+  #rrd#
+   #rrd#
+   #rrd#
+    #rrd#
+    #rrd#
+    #rrd#
+    #rrd#
+    #rrd#
+    #rrd#
+   #rrd#
+   #rrd
+  #rrd
+  #rrd
+""")
+    c.met(sans(b, (28, 21, 36, 26), (12, 16, 17, 23)), 4, 12)
+    c.dessine(21, 16, """
 ##dddrrRRRR
-o#dWWWWrrrR
-oOWWWWWWRRR
+o#ddWWWrrrR
+oOdWWWWWrRR
 #OYWB#WWrRR
 #OYYWWWrdRR
 #YYYYOrrRRR
@@ -219,8 +252,8 @@ OYYYYYYOrdR
   #####
 """)
     # poitrine, puis cuisse éloignée qui rejoint la hanche
-    c.px((18, 20, 'W'), (19, 20, 'W'), (20, 20, 'r'), (19, 21, 'W'), (24, 25, '.'), (25, 25, '#'), (26, 25, 'd'))
-    c.dessine(12, 24, """
+    c.px((20, 21, '#'), (18, 24, 'W'), (19, 24, 'W'), (20, 24, 'r'), (19, 25, 'W'), (24, 29, '.'), (25, 29, '#'), (26, 29, 'd'))
+    c.dessine(12, 28, """
      #ddr#
     #drrd#
    #drrd#
@@ -231,126 +264,153 @@ dddd#...
 ####....
 .....
 """)
+    # pointes des dreads
+    c.dessine(29, 31, """
+ #drRRr#rrd
+ #drRr#rrd#
+ #drrd#rrd#
+ #drrd#rd#
+  #drd#rd#
+   #d##d#
+    #.##
+""")
     return c
 
 
-@pose('erzon', 'ecrase1', "s'écrase sur le dos : dos et dreads écrasés au sol, jambes et bras qui rebondissent en l'air, visage vers le ciel, bouche ouverte", refs=('17_16', '17_17', '21_1'), touche=(20, 20))
+@pose('erzon', 'ecrase1', "s'écrase sur le dos : dos et dreads aplatis au sol, bras étalés de chaque côté, jambes qui rebondissent en l'air, visage vers le ciel, hurle", refs=('16_5', '17_17', '21_1'), touche=(21, 19))
 def _():
-    c = Toile(58, 46)
-    # bras éloigné levé derrière la tête
-    c.met(_sombre(sans(rect(src('erzo', '16_18'), 16, 0, 23, 9), (23, 9, 23, 9))), 25, 17)
-    _tete_vol(c, 29, 26)
-    c.g[43:] = '.'
-    # dreads étalées à plat sur le sol
-    c.dessine(27, 40, """
-  #drrrrRddRRrrrdRRRr#dd##
- ##ddddrrrrrrrrdddRRRRRRrrd#
-#############################
+    b = src('erzo', '16_5')
+    c = Toile(66, 46)
+    # bras éloigné étalé au sol, derrière les jambes
+    _main_au_sol(c, 8, 30)
+    # tête vers le ciel
+    _tete_vol(c, 34, 18)
+    c.g[35:] = '.'
+    # jambes de 16_5, un peu repliées (tibias vers l'avant), et bassin
+    j = sans(rect(b, 0, 0, 18, 21), (12, 6, 18, 21), (17, 4, 18, 6), (0, 20, 6, 21))
+    c.met(rect(j, 0, 13, 18, 21), 16, 13)
+    c.met(rect(j, 0, 10, 18, 12), 15, 13)
+    c.met(rect(j, 0, 0, 18, 9), 14, 13)
+    c.px((23, 25, '#'), (23, 26, '#'))
+    # torse cambré, cou, bras proche étalé devant les dreads
+    c.dessine(22, 28, """
+             .
+  #R    ####
+  #Rd##rRRWW##
+ ##rRRRRRRRWWrd##
+ #rRRRRRRRRRRRrdd#
+ #rRRRRRRRRrdRRRR####
+ #drRRRRRRRrdRRRRRRRRR
+ ##ddrrrrrrrddrrrrrrrr
+   ###################
 """)
-    # jambe éloignée à la verticale, jambe proche vers la gauche
-    j = src('erzo', '17_17')
-    c.met(_sombre(rect(j, 0, 0, 14, 11)), 11, 17)
-    c.met(_sombre(rect(j, 0, 10, 5, 17)), 11, 18)
-    c.met(poly(src('erzo', '17_16'), [(0, 0), (8, 0), (15, 14), (15, 18), (0, 15)]), 3, 20)
-    c.met(_MAIN, 17, 23)
-    # bras proche levé, torse à plat, cuisse
-    c.dessine(24, 29, """
-  ##
- rRR#
- RRRr#
- #RRr#
- #RRr#
- #RRr#
- RRRr#
+    # dreads écrasées, pointes étalées sur le sol
+    c.dessine(44, 32, """
+ RRRRrdRRRrRr#
+ RRRrrdRRRRRr##
+RRRRrdRRRRRRrrdd##
+rrrrrddrrrrrdddddd##
+####################
 """)
-    c.dessine(15, 36, """
-Rr#.##rrRRRr#
-dRr#rrRRRWWRr
-#dRrRRRRRRWRr
-.#dRRRRRRRRRr
-..#drRRRrrrrrr
-...#dddrrddddd
-....##########
-""")
+    # main proche à plat, doigts vers la droite
+    m = miroir(_bout_de_main())
+    m[m == 'w'], m[m == 'q'] = 'W', 'w'
+    c.met(serre(m), 42, 30)
     return c
 
 
-@pose('erzon', 'plaque1', "dos plaqué violemment contre un mur situé à droite : dos, dreads et mains à plat contre le mur, tête renversée, œil serré, bouche ouverte", refs=('16_18', '7_7'), touche=(14, 17))
+def _main_haute():
+    """Main de 18_4, bras tendu vers le haut : doigts et pouce bien visibles, poignet en bas (9 x 11)."""
+    return serre(rect(src('erzo', '18_4'), 7, 0, 15, 10))
+
+
+@pose('erzon', 'plaque1', "dos plaqué violemment contre un mur situé à droite : dreads écrasées contre le mur, un bras projeté en l'air, l'autre main à plat, tête renversée, bouche ouverte", refs=('16_18', '18_4'), touche=(15, 21))
 def _():
     e = src('erzo', '16_18')
-    c = Toile(38, 44)
-    # jambes de 16_18 (la jambe pendante un peu ramenée vers l'avant), torse et tête
-    c.met(rect(e, 0, 19, 13, 28), 5, 2)
-    c.met(rect(e, 15, 20, 24, 32), 1, 3)
-    c.met(rect(e, 7, 5, 22, 19), 6, 2)
-    # main basse à plat contre le mur
-    c.met(serre(rect(src('erzo', '7_7'), 19, 17, 28, 25)), 24, 22)
-    # tête renversée, dreads aplaties contre le mur, main haute
-    c.dessine(5, 2, """
-                    #q....q#
-                    #Wq..qW#
-                    #qwqqww#
-                    qWWWWWw#
-                    qWWWWWq#
-            ddrrrrr.qwWWWqw#
-           dRR##RRrr##qq#ww#
-           r##RRRRRRr#WW#ww#
-        ##ooo##RdRRRr##q##r#
-        ##YYYYYOdRRr#ww#rRr#
-        oYYYYYYYdrRr###RRRr#
-        oYY####YddOdRdRRRRr#
-        oY#rrr#YdOOdRdRrRRr#
-        dO#drr#OOOdR#RRdRRr#
-        dOY###OrddR#dRR#RRr#
-         #OOOrWWrR#r#Rd#RRr#
-         #oOdWRRRr#r#r#drRr#
-         d#odRRRRr#r##rdrRr#
-         dd#dRRRRr#r#rdd#Rr#
-         ddd#rRRrr#drdd#RRd#
+    c = Toile(38, 46)
+    # main éloignée à plat contre le mur, à hauteur de hanche
+    c.met(_sombre(bascule(_main_haute())), 20, 25)
+    # jambes de 16_18 (la jambe pendante un peu ramenée vers l'avant), torse
+    c.met(rect(e, 15, 20, 24, 32), -5, 6)
+    c.met(rect(e, 0, 19, 12, 28), 1, 5)
+    c.met(rect(e, 7, 14, 17, 20), 1, 5)
+    # tête renversée qui hurle, bras proche levé devant les dreads écrasées
+    c.dessine(8, 10, """
+    ddrrrrr
+   dRR##RRrr   #RRr#
+   r##RRRRRRr #RRr#..
+##ooo##RdRRRr#RRr##rd
+##YYYYYOdRRr#RRr#rRr#
+oYYYYYYYdrR#RRr#rRRrd
+oYY####YddO#RRr#RRd#.
+oY#rrr#YdO#RRrdrRr#rd
+dO#drr#OOd#RRr#RRdrRd
+dOY###OrddrRR#rRr#Rr#
+ #OOOrWWrRRRr#RRdrRrd
+ #oOdWRRRrRr#rRr#RRrd
+ d#odRRRRRr##RRdrRrd#
+ dd#dRRRRrr#rRr#RRd#.
+ ddd#rRRrrd#RRd#Rrd#
+   #ddrrrd##rr##rd#.
+    ####rrd##drr#d#
+         ###d#rrd#
+            ##
 """)
-    for y, v in ((25, 'q'), (26, 'w'), (27, 'q')):
-        c.px((31, y, v), (32, y, '#'), (33, y, '.'))
+    c.met(_main_haute(), 20, 0)
     return c
 
 
-@pose('erzon', 'plaque2', "encastré dans le mur : la tête retombe, un œil entrouvert, bras et jambes ballants", refs=('7_7', '11_21'))
+@pose('erzon', 'plaque2', "sonné, encore collé au mur : la tête tombe sur la poitrine, les bras et les jambes pendent, les dreads restent écrasées contre le mur", refs=('26_14', '14_13'), touche=(11, 20))
 def _():
-    b = src('erzo', '7_7')
-    t = src('erzo', '11_21')
-    c = Toile(38, 44)
-    c.met(rect(b, 0, 14, 18, 37), 2, 4)
-    c.met(rect(b, 19, 26, 28, 37), 2, 4)
-    c.met(rect(b, 19, 16, 28, 25), -1, 6)
-    c.met(poly(t, [(2, 0), (23, 0), (23, 19), (17, 19), (14, 15), (2, 16)]), 3, 3)
-    # paupière lourde, bouche entrouverte
-    c.dessine(9, 11, """
-   RR
-   rR
- rrrdr
- R###O
-d#WBWOY
-oOOOOOY
-OY##rYO
+    b = src('erzo', '26_14')
+    c = Toile(40, 48)
+    # jambes molles de 14_13, pointes des pieds vers le bas
+    c.met(sans(rect(src('erzo', '14_13'), 0, 25, 21, 43), (12, 25, 16, 27)), 5, 0)
+    # torse et bras éloigné de 26_14
+    c.met(sans(rect(b, 0, 18, 12, 25), (7, 22, 12, 25)), 3, 2)
+    # tête tombée sur la poitrine
+    c.met(rect(b, 0, 0, 22, 17), 2, 2)
+    # dreads étalées contre le mur, pointes en haut et en bas
+    c.dessine(21, 5, """
+     #
+    #d
+   #rd
+ rd#rrd
+ RrrRr#
+ RrdRrd
+ rr#Rrd
+ dr#Rr#
+ dRdRrd
+ #RdRrd
+ #RdRr#
+ #rrRrd
+ r#rRrd
+ r#rRr#
+ r##rrd
+ rd#rd#
+  #.#d
+    ##
 """)
-    # dreads aplaties contre le mur
-    c.dessine(19, 8, """
-    rRr#
-  RRRRr#
-  RRRRr#
-   dRRr#
-  RdRrd#
-  rRdrr#
-  rddRr#
-  rr#Rr#
-#ddr#dr#
-#d#r#dr#
-RR#d#dr#
-####d#d#
-   #dd#
+    # épaule et bras proche qui pend, ventre qui rejoint les cuisses
+    c.dessine(11, 20, """
+      drRRr#
+      dd#RRr#
+  rRRRd##rRr#
+  drRRRd##rRr#
+   drRRd#.#rRd#
+   .#RRd# ###
 """)
-    for y, v in ((25, 'q'), (26, 'w'), (27, 'q')):
-        c.px((25, y, v), (26, y, '#'), (27, y, '.'))
-    c.px((27, 28, '.'))
+    # main éloignée, molle
+    c.dessine(4, 23, """
+.. #wWw##
+. ##wWw#
+.#WqWw#...
+.#WWww#...
+. #qw#.
+   ##.
+""")
+    c.met(poly(b, [(15, 23), (19, 23), (20, 25), (20, 30), (13, 30), (13, 26)]), 6, 2)
+    c.px((16, 20, 'R'), (16, 21, 'R'))
     return c
 
 
@@ -453,6 +513,16 @@ def _():
 #.
 """)
     c.px((14, 11, '.'), (14, 12, '.'), (15, 12, '.'), (39, 18, '.'), (39, 19, '#'))
+    # bras éloigné d'une seule épaisseur, de l'épaule au poignet
+    c.dessine(14, 16, """
+ #rrrd##
+#rrrd##
+#rrrd#
+rrd##
+d##
+""")
+    # pli entre la fesse et la cuisse, reste gris dans les dreads
+    c.px((28, 14, 'r'), (37, 18, 'd'), (36, 19, 'd'), (35, 20, 'd'), (35, 21, 'r'), (36, 20, 'r'), (34, 21, 'd'))
     return c
 
 
@@ -523,6 +593,14 @@ def _corps_a_genoux(c, dy=0):
 """)
 
 
+def _creux_du_cou(c, x, y):
+    """Ferme le trou entre le bras éloigné, le menton et la poitrine."""
+    c.dessine(x, y, """
+#rRR
+###
+""")
+
+
 @pose('erzon', 'a_genoux1', "un genou à terre, une main sur le ventre, l'autre poing au sol, tête baissée, essoufflé", refs=('26_9', '1_20', '1_19'))
 def _():
     c = Toile(40, 34)
@@ -540,6 +618,13 @@ def _():
   r#O#r#Oo#d
    ##ooo##rd
 """)
+    # yeux serrés qui plongent vers le nez
+    c.dessine(10, 11, """
+ RRRRRRRR#
+ R##RRR##R
+ #RRRR#RR
+""")
+    _creux_du_cou(c, 14, 19)
     return c
 
 
@@ -553,6 +638,7 @@ def _():
  ##rrrr#
  #rrrdd#
 """)
+    _creux_du_cou(c, 14, 19)
     return c
 
 

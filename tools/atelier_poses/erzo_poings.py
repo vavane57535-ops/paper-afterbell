@@ -245,86 +245,86 @@ def _():
 """, serre(rect(src('erzo', '8_11'), 30, 7, 43, 15)))
 
 
-@pose('erzon', 'marteau1', "en l'air, cambré en arrière, les deux poings joints levés au-dessus de la tête, prêt à abattre",
-      refs=('18_15', '14_0', '10_2'))
+@pose('erzon', 'marteau1', "en l'air, cambré en arrière, les deux poings joints ramenés derrière le crâne, prêt à abattre",
+      refs=('14_17', '14_14', '26_21'))
 def _():
-    c = Toile(48, 60)
-    h = src('erzo', '18_15')
-    j = src('erzo', '14_0')
-    X, Y = -6, 14
-    # poing éloigné et son bras, derrière la tête
-    haut = rect(miroir(quart(poing(), -1)), 0, 0, 8, 10)
-    c.dessine(18, 11, """
- #rrd
- #rrd
- #rrd
-#rrd#
-#rrd#
+    c = Toile(40, 60)
+    X, Y = 4, 10
+    # torse bombé et jambes rejetées en arrière de 14_14
+    c.met(rect(src('erzo', '14_14'), 0, 20, 20, 43), X, Y)
+    # tête et mèches au vent de 14_17 ; ses deux mains ouvertes sont enlevées, le crâne est refermé
+    c.met(sans(rect(src('erzo', '14_17'), 0, 0, 26, 19), (5, 0, 6, 3), (14, 0, 20, 2), (13, 3, 20, 6), (12, 5, 12, 6), (13, 7, 20, 7),
+               (14, 8, 19, 10)), X, Y)
+    c.dessine(X + 12, Y + 2, """
+rrd
+ RRrd
+ RRRRd
+RRRRRRd
+RRRRRRr#
+ rRRRRRr
+  rRRRRR
+  drRRRR
+  #drRRR
 """)
-    c.met(loin(haut), 17, 0)
-    # jambes repliées vers l'arrière de 14_0
-    c.met(sans(rect(j, 12, 18, 31, 33), (12, 18, 13, 18)), X + 4, Y + 1)
-    # tête, mèches et torse bombé de 18_15 ; ses bras et ses jambes sont enlevés
-    c.met(sans(h, (0, 0, 10, 24), (11, 12, 11, 24), (12, 13, 13, 24), (14, 14, 14, 24), (15, 17, 15, 22), (28, 17, 36, 27), (15, 20, 36, 44), (23, 19, 36, 44)), X, Y)
-    # bras avant tendu vers le haut, de l'épaule au poing
-    c.dessine(12, 11, """
-           #RR#
-           #RR#
-           #RR#
-           #RR#
-          #RRr#
-          #RRr#
-         #RRr#
-         #RRr#
-        #RRr#
-        #RRr#
-       #RRr#
-       #RRr#
-      #RRr#
+    # avant-bras qui sort des mèches, derrière le crâne
+    c.dessine(X + 14, Y + 2, """
       #RRr#
      #RRr#
      #RRr#
     #RRr#
-  ##RRRr#
- #rRRRr#
- rRRRr#
-  RRR#
+    #RRr#
+   #RRr#
+  ##Rr#
+   #d#
 """)
-    c.met(haut, 22, 0)
+    # poing éloigné, dans l'ombre, noué derrière l'autre
+    c.dessine(X + 13, Y - 7, """
+  ######
+ #qwwwqq##
+#wwwwwwq
+#wwqwww#
+#wwwqqw
+#qwwwww
+ #qwwwq#
+  #qqqqq#
+   #####
+""")
+    # poing proche : le poing levé de 26_21
+    p = serre(sans(rect(src('erzo', '26_21'), 14, 0, 23, 9), (14, 0, 16, 1), (14, 2, 14, 2), (14, 4, 14, 9), (15, 6, 15, 9), (16, 8, 16, 9), (17, 9, 17, 9)))
+    c.met(p, X + 18, Y - 7)
     return c.nettoie()
 
 
 @pose('erzon', 'marteau2', "abat les deux poings joints devant lui vers le bas, corps plié en deux, traînée courte en arc",
-      refs=('12_21', '12_22', '25_24'), frappe=(7, 32))
+      refs=('12_21', '12_22', '25_9'), frappe=(7, 32))
 def _():
     c = Toile(56, 48)
     h = src('erzo', '12_21')
     X, Y = 13, 3
     # tête, dos et jambes de 12_21 ; le bras d'origine et le bras gris derrière la tête sont enlevés
     c.met(sans(h, (0, 0, 21, 3), (0, 24, 12, 38), (8, 23, 12, 23)), X, Y)
-    # traînée courte : l'arc descend de devant le front jusqu'aux poings
-    c.dessine(0, 9, """
-             qq
-           qww
-          wWw
-         wWw q
-        wWWwqw
-       wWWWwWw
-      qWWWwWw
-      wWWWWw q
-     qWWWWWwqw
-     wWWWWWwWw
-    qWWWWWWww
-    wWWWWWWw
-    wWWWWWww
-   qWWWWWWwq
-   wWWWWWwwq
-   wWWWWWwq
-   qWWWWWwwq
-   qWWWWWwwq
-   qwWWWWwqq
-    qwWWWwwwq
-     qwwwwwwq
+    # traînée courte : celle de 25_9 retournée, l'arc descend de devant le front jusqu'aux poings
+    c.dessine(1, 8, """
+         q
+       qwq
+      qWwq
+     wWwqq
+    qWwwWq
+    wWwwWwq
+   wWWwWWwq
+   qWwwWWwq
+  wWWwwWWwq
+  qWWwWWWwq
+  wWwwWWWwq
+ qWWwwWWWwq
+ wWWwWWWWwq
+ wWwwWWWwwq
+qWWwwWWWwwq
+wWWwWWWWwq
+wWwwWWWwwq
+qwwwWWwwqq
+qwwwWwwwqq
+ qwwwwwqq
 """)
     # les deux poings joints
     p = serre(sans(rect(h, 0, 29, 9, 38), (8, 29, 9, 29)))
@@ -344,70 +344,53 @@ def _():
 
 
 @pose('erzon', 'marteau3', "arrivé au sol, accroupi, les deux poings joints plantés au sol devant lui, jambe arrière tendue",
-      refs=('2_1', '10_2', '12_21'))
+      refs=('28_15', '1_20', '12_21'))
 def _():
     c = Toile(56, 34)
-    h = src('erzo', '2_1')
-    X = 11
-    # jambe arrière de 2_1, éloignée, et sa cuisse
-    c.met(sans(rect(h, 22, 15, 29, 25), (22, 15, 22, 16), (18, 15, 21, 25)), X + 6, 0)
-    c.met(rect(h, 18, 20, 21, 25), X + 6, 0)
-    c.dessine(X + 18, 16, """
-######
-rRRRddd###
-rRRRRRRRdddd
-d#drRRRRRRRrd
- ####dddrRr#
-    #####dd#
+    h = src('erzo', '28_15')
+    X = 12
+    # tête, mèches, jambe avant et jambe arrière tendue de 28_15 ; ses deux mains sont enlevées
+    c.met(sans(h, (0, 11, 3, 12), (0, 13, 1, 13), (0, 14, 3, 15), (4, 15, 4, 15), (0, 16, 7, 21), (8, 16, 22, 21), (15, 14, 22, 21)), X, 0)
+    # torse penché, poitrail, hanche
+    c.dessine(X + 7, 14, """
+      ##RRR###
+  rrWrRRRRRRr#
+  ##WRRRRRRRrd#
+  #WRRRRRRRRRr#
+  ##rRRRRRRRRr#
+    #ddrRRRRR##
+  #dR####rRRr#
+  #dR#..##drRd#
+  #dR#...##dr##
 """)
-    # pied avant de 10_2, à plat sous le corps
-    c.met(rect(src('erzo', '10_2'), 18, 26, 28, 34), 2, -9)
-    # tête et dos de 2_1 ; ses mains ouvertes sont enlevées
-    c.met(sans(h, (0, 17, 9, 25), (10, 18, 29, 25), (20, 15, 29, 18)), X, 0)
-    c.px((X + 28, 16, '#'))
-    # sourcil froncé
-    c.px((X + 8, 8, 'r'), (X + 7, 9, 'r'), (X + 6, 10, 'r'), (X + 6, 9, 'R'))
-    # les deux poings joints
+    # les deux poings joints, posés au sol
     p = serre(sans(rect(src('erzo', '12_21'), 0, 29, 9, 38), (8, 29, 9, 29)))
-    c.met(loin(p), 1, 15)
-    c.met(p, 6, 16)
-    # bras tendus sous le menton
+    c.met(loin(p), 1, 19)
+    c.met(p, 6, 20)
+    # bras tendu vers le sol
     c.dessine(13, 16, """
-         ##
-      ##rRRr
-   ##rRRRRr#
- ##rRRRRrd#
-#qRRRrd##
-##qr##
-  ##
+        ##
+      ##RRr
+    ##RRRRr
+  ##RRRRr##
+ #RRRrd##
+ qRrd##
+ Ww##
+ ##
 """)
     return c.nettoie()
 
 
 @pose('erzon', 'genou1', "coup de genou vers la gauche : genou en avant, jambe repliée dessous, la main tire l'adversaire vers lui",
-      refs=('18_15', '14_0'), frappe=(8, 18))
+      refs=('18_15', '14_0'), frappe=(6, 19))
 def _():
     c = Toile(52, 48)
     h = src('erzo', '18_15')
     X = 8
     # tête, torse, jambe d'appui et main arrière de 18_15 ; sa jambe levée et sa main avant sont enlevées
     c.met(sans(h, (0, 0, 10, 24), (11, 12, 11, 24), (11, 14, 14, 24), (15, 17, 15, 22)), X, 0)
-    # pied de la jambe repliée (vraie image 14_0)
-    c.met(sans(rect(src('erzo', '14_0'), 21, 20, 32, 33), (21, 25, 22, 33), (23, 25, 23, 33)), -3, 4)
-    # cuisse vers la gauche, genou, tibia replié
-    c.dessine(11, 15, """
-  ###
- #rRr#####
-#rRRRRrrrr###dr
-#RRRRRRRRRRrrRR
-#RRRRRRRRRRRRRR
-#rRRRrddddrrRRR
- #rRRr#####ddrr
-  #rRRd#  ####
-  #drRRd
-   #drrrGG
-    ##dd#
-""")
+    # pied de la jambe repliée (vraie image 14_0), talon ramené sous la cuisse
+    c.met(sans(rect(src('erzo', '14_0'), 21, 20, 32, 33), (21, 25, 22, 33), (23, 25, 23, 33)), -4, 2)
     # main avant qui tire l'adversaire, bras tendu depuis l'épaule
     c.met(sans(rect(h, 3, 4, 11, 13), (3, 9, 3, 13), (4, 13, 4, 13)), 0, 1)
     c.dessine(11, 11, """
@@ -416,10 +399,74 @@ RRr##
 rRRRRr###
 ##rRRRRRr##d
   ##rrRRRRRrr
-     ##rrRRRRR
+    ###rrRRRRR
        ####drRR
 """)
+    # cuisse, genou en pointe, tibia replié dessous
+    c.dessine(9, 17, """
+  #######
+ #rRRRRRR####
+#rRRRRRRRRRRRRrr
+#RRRRRRRRRRRRRRR
+#rRRrddddddrrRRR
+ #rRRr#######ddr
+  #rRRr##
+   #rrRRr
+    ##ddr
+      ###
+""")
     c.px((24, 18, 'W'), (25, 18, 'W'), (25, 17, 'w'))
+    return c.nettoie()
+
+
+_TETE_CONTRE = """
+...................rrrrrrrr............
+.................rrRRRRRRRRrd..........
+...............drRRRRRRRRRRRRd.........
+..............drRRRRRRRRRRRRRRd........
+.............drRRRrrRRRRRRRrRRRdd......
+............dRrRRrRRRRRrRRRRdRRrdd.....
+............drRRRRRrRrRRrRRRdrRR#dd#...
+............drRRRRrRrRrRRrRRR#RRR#.....
+"""
+
+
+@pose('erzon', 'contre1', "contre-frappe croisée : son poing part à gauche dans la joue de l'autre au moment où un poing lui écrase la joue ; un œil fermé, dents serrées, il tient sur ses jambes",
+      refs=('10_2', '25_29', '1_14'), frappe=(0, 17), touche=(23, 15))
+def _():
+    c = Toile(56, 44)
+    b = src('erzo', '10_2')
+    Y = 3
+    # bras tendu, torse et jambes très écartées de 10_2
+    c.met(poly(b, [(0, 12), (14, 12), (14, 14), (27, 14), (30, 18), (31, 20), (38, 21), (44, 26), (44, 35), (18, 35), (18, 30), (23, 22), (23, 17), (0, 21)]), 0, Y)
+    c.dessine(13, 17, """
+ #############
+#RRRRRRRRRRRRR
+#RRRRRRRRRRRRR
+#dddddddddrRRR
+ ##########wWRRRRr#
+           #WRRRRRr#
+           #drRRRRd#
+""")
+    # tête repoussée vers l'arrière, mèches emportées : 25_29, visage redessiné
+    t = Toile(28, 21)
+    e = src('erzo', '25_29')
+    t.met(sans(rect(e, 0, 0, 27, 19), (0, 16, 14, 19), (15, 16, 15, 16), (15, 17, 15, 19), (0, 13, 3, 15), (0, 11, 1, 12)), 0, 0)
+    t.dessine(0, 7, """
+.drRRRRrRrRrRRr
+.d#RRRrR###RdRRd
+.dR##RrRRW##dRRR
+.d#RRrRr#BWWrrRR
+..#dddrr##ddrdRRR
+...#ooooooooodrRR
+...#oYYYYYYYYOodR
+....##oYYYYYYYYOo#
+.....#Y#WW#WW#WYOo#
+.....#oO#######OOo#
+....##ooOOOOOOoo##
+     ##########
+""")
+    c.met(t.g, 19, 2)
     return c.nettoie()
 
 

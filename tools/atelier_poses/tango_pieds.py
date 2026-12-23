@@ -234,11 +234,11 @@ def _():
 
 
 # ------------------------------------------------------------------ lot 4 : écrase à pieds joints, genou, coude
-@pose('tangon', 'ecrase_pieds1', "tombe à pieds joints sur quelqu'un : jambes serrées et tendues, bras levés écartés, regard vers le bas, sourire",
-      refs=('8_12', '8_6'), frappe=(21, 40))
+@pose('tangon', 'ecrase_pieds1', "tombe à pieds joints sur quelqu'un : jambes serrées, genoux souples, bras levés écartés, regard vers le bas, sourire",
+      refs=('8_12', 'tango:5_9'), frappe=(22, 42))
 def _():
     b = src('tangoc', '8_12')
-    c = Toile(34, 46)
+    c = Toile(44, 46)
     y = 1
     c.met(sans(rect(b, 0, 0, 30, 24), (0, 15, 9, 21), (6, 15, 8, 15)), 1, y)
     c.met(rect(b, 0, 15, 6, 21), 1, y - 7)                                    # poing arrière, levé
@@ -251,25 +251,27 @@ def _():
      ##CCC
        ###
 """)
-    # deux jambes serrées, bottes côte à côte, semelles à plat (bottes de face de tango 10_0)
+    # deux jambes serrées et fines, genoux un peu pliés ; bottes côte à côte, semelles inclinées vers le bas
     c.dessine(12, 25, """
   ##GGgd#
-  #dGGggd#
-  #dGgddgd#
-   dGgd#dgd#
-   #dGgd#dgd#
-    dGgd##dgd#
-    #dGgd##dgd#
-     #dGgd##ggd#
-     #ndgn##ngdn#
-     #vCcn##nccn#
-      ####  ####
-     #nnnn##dddd#
-    #cvVVvc#nvvnc#
-    #cCVVCc#cvvcc#
-    #ccCCCc#ccccc#
-    #vVVVVV#vvvvv#
-     ######  #####
+  dGGGggd
+  dGGggdgd
+   dGggddgd
+    dGgd#dgd
+     dGgd#dgd
+     dGgd#dgd
+     dGgd##dgd
+     dGgd.#dgd
+    #dGg#.#dg#
+    #dg##.#d##
+    #wvv###qnn#
+   #ccnnv##ncnv#
+   #cCCVVv#ccvvn#
+   #ccCCVVn#ccvvvn#
+   #nccCCCCn#cccccc#
+    #vvncCCcc#nvvccc#
+     ##vVVVvv###nvvv#
+       #######  #####
 """)
     c.px((18, 21, 'Y'), (19, 21, 'W'), (20, 21, 'W'), (21, 21, 'w'))
     return c
@@ -292,16 +294,17 @@ def _():
     c.met(rect(j, 7, 24, 18, 35), x + 3, y - 3)                               # jambe d'appui
     c.met(_botte_pend(), x + 20, y + 21)
     c.dessine(x + 16, y + 14, """
-           ####
-        ###gGGg#
+           ###
+        ###gGG##
      ##dgGGGGGGg#
    #ggGGGGggGGGd#
-  #GGGGgddddGGGd#
-  #dGGgd###dGGgd#
+  #GGGGgddddGGgd#
+  #dGGgd###dGGd#
  #dGgd# #dGGgd#
  dGgd# #dGgd##
 """)
-    c.px((x + 24, y + 10, '#'), (x + 24, y + 11, '#'), (x + 25, y + 10, '.'))
+    # contour de la joue, sans le reste du bras de 10_3
+    c.px((28, 11, '.'), (28, 12, '.'), (28, 13, '.'), (27, 13, 'd'), (26, 13, 'g'), (27, 14, '.'), (26, 14, 'd'), (26, 15, '.'), (25, 15, '#'))
     # bras éloigné, plus sombre, lui aussi rejeté en arrière
     c.dessine(x + 3, y + 17, """
           ##
@@ -315,53 +318,82 @@ def _():
 
 
 @pose('tangon', 'coude1', "coup de coude vers la droite : buste lancé, avant-bras replié, poing contre la poitrine",
-      refs=('7_2', '8_7'), frappe=(33, 17))
+      refs=('7_2', '8_7'), frappe=(34, 17))
 def _():
     b = src('tangoc', '7_2')
     c = Toile(40, 34)
     c.met(sans(b, (19, 14, 38, 19), (25, 13, 38, 19), (32, 12, 38, 19)), 0, 0)
-    c.dessine(15, 13, """
-          ####
-    ####ccCCCC##
-  rccCCCCCCCCCCc#
-ccc####cccCCCCCCc#
- ###cc#.. ##cCCCCc#
- #qqq##..##cCCCCc#
-#qWWWq###cCCCcc##
-#WWWWWwcCCCcc##
-#WWwWWwcccc##
- #qWWwq####
-  ####
+    # bras à l'horizontale (clair dessus), coude en pointe, avant-bras replié dessous, poing contre la poitrine
+    c.dessine(14, 13, """
+           ####
+ ##########CCCC###
+ frccCCCCCCCCCCCCc##
+ ##ccccccccccccCCCCc#
+ ############..#ccCc#
+  ##qqq#......#cccc#
+  #WWWWq##..##cccc#
+ #WWwWWWw###cccc##
+ #WWWwWWwcccc###
+  #qWWWq#####
+   ####
 """)
     return c
 
 
 
 # ------------------------------------------------------------------ lot 5 : coup de pied retourné
-@pose('tangon', 'tournant1', "coup de pied retourné : dos à moitié tourné, regard par-dessus l'épaule, jambe repliée, semelle prête à partir",
-      refs=('tango:9_2', '8_8', '10_7'))
+@pose('tangon', 'tournant1', "coup de pied retourné, armé : le dos tourné, regard par-dessus l'épaule, genou contre la poitrine, semelle vers l'adversaire",
+      refs=('tango:9_2', '8_8', '7_7'))
 def _():
-    h, a, j = src('tango', '9_2'), src('tangoc', '8_8'), src('tangoc', '10_7')
-    c = Toile(46, 42)
-    c.met(rect(j, 7, 23, 18, 35), 3, 1)                                        # jambe d'appui
-    c.met(rect(a, 2, 19, 12, 30), 3, -2)                                       # bras qui pend
-    c.met(sans(rect(h, 0, 0, 22, 14), (9, 14, 22, 14)), 4, 2)
-    c.dessine(12, 16, """
-  ##gGGG######
-  #gGg#cCCCCc#####
- #dgGd#cCCCCc#dgGGg#
-  #dGg#cCCCc#dGGGGGg#
-   #dg#cCCc#dGGGggGGd#
-    #d#cCc#dGGGgd#dGGd#
-     ##cc##dGGgd##dGGd#
-      ####dGGgd##dGGd#
-      #gG#dGgd# #dGGd#
-      #Gg##dd# #dGgd#
-     #dGd# ##  #dGgg
-               #dGGG
-                ###
+    h, a, j, k = src('tango', '9_2'), src('tangoc', '8_8'), src('tangoc', '10_7'), src('tangoc', '7_7')
+    c = Toile(46, 46)
+    c.met(rect(j, 7, 24, 18, 35), 2, 3)                                        # jambe d'appui
+    # torse de dos : épaules, omoplates, bas de veste arrondi
+    c.dessine(8, 15, """
+  ###########
+ #ccCCcccCCrf#
+#cCCCCc#cCCcf#
+#cCCCc##cCCCc#
+#ccCCcc#ccCCc#
+ #cccCc##ccCc#
+ #ccccc#ccccc#
+  #ccc##cccc##
+   #########
 """)
-    c.met(rect(j, 27, 19, 36, 26)[19:27, 27:37], 29, 24)                       # botte armée, semelle à droite
+    # botte de tournant2 (7_7), semelle à droite
+    c.met(sans(rect(k, 30, 8, 38, 20), (30, 8, 30, 13), (31, 12, 32, 13)), 1, 5)
+    # jambe armée : cuisse remontée contre le corps, genou, tibia vers l'adversaire
+    c.dessine(15, 13, """
+       ####
+      #GGGg##
+     #GGGGGGg##
+     #GGGGGGGGg##
+     #GGGggGGGGGGg
+    #GGGgd#dgGGGGg
+    #GGGgd# #dgGGg
+    #GGGgd#   #dgg
+   #GGGgd#      ##
+   #GGGgd#
+  #dGGGgd#
+ #dGGGgd#
+#dGGGGgd#
+#dGGGgd#
+ #dGGd#
+ #dGgd
+""")
+    c.met(sans(rect(h, 0, 0, 22, 14), (9, 14, 22, 14)), 4, 2)
+    c.px((33, 17, '#'), (33, 18, '#'))
+    # bras avant ramené contre le corps
+    c.dessine(5, 17, """
+   ####
+  #cCCc#
+ #cCCc#
+ #cCc#
+#cCCc#
+#cCc#
+ #cc##
+""")
+    c.met(serre(rect(a, 3, 25, 10, 30)), 6, 23)
     return c
 
 

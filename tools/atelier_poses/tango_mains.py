@@ -34,15 +34,29 @@ C#WWWWWWWw#
     return c.nettoie()
 
 
+# main qui porte : doigts repliés sur ce qu'elle tient, pouce à droite (gant de tangoc 10_4 : 9 px de large, ombre en bas)
+_PORTE = """
+  ##.##
+ #WW#WW##
+#WWqWWqWW#
+#WWqWWqWqW#
+#WWWWWWWqW#
+#wWWWWWWWW#
+ #wWWWWWw#
+ #qwwWwq#
+  #####
+"""
+
+
 @pose('tangon', 'saisit2', "bras levé à la verticale : il porte quelqu'un d'une seule main au-dessus de lui, l'autre main à la hanche, méprisant",
-      refs=('tango:10_0', '10_4'), frappe=(6, 3))
+      refs=('tango:10_0', '10_4'), frappe=(5, 3))
 def _():
     s = src('tango', '10_0')
     c = Toile(46, 56)
-    c.met(rect(s, 0, 0, 23, 14), 8, 10)                       # tête haute, méprisante
-    c.met(rect(s, 0, 15, 6, 20), 8, 10)                       # mèches qui pendent
-    c.met(rect(s, 8, 24, 27, 37), 8, 10)                      # jambes, pieds joints
-    c.dessine(19, 25, """
+    y = 8
+    c.met(rect(s, 0, 0, 23, 14), 6, y)                        # tête haute, méprisante
+    c.met(rect(s, 8, 24, 27, 37), 6, y)                       # jambes, pieds joints
+    c.dessine(17, y + 15, """
 ##rf##ooO#
 #Cc#OY#cC##
 #C##OY#CCCc#
@@ -53,40 +67,37 @@ def _():
   #Gd#wWwq##
   #Gg##wwq#
 """)
-    c.dessine(18, 34, '..')
-    # bras levé, devant les piquants
-    c.dessine(12, 9, """
- #####
+    c.dessine(16, y + 24, '..')
+    # bras levé : poignet, coude plié devant les piquants, épaule
+    c.dessine(4, 8, """
+ #ccc#
  #cCc#
  #cCc#
  #cCc#
- #cCc#
- #cCc#
- #cCc#
- ##cCc#
-  #cCc#
-  #cCc#
-  #cCc#
-  ##cCc#
-   #cCc#
-   #cCc#
-   ##cCc#
-    #cCc#
-    ##cCc#
-     #cCc#
-      ##c#
+ #cCCc#
+ #cCCc#
+ #cCCCc#
+ #ccCCCc#
+  #ccCCCc#
+  ##ccCCCc#
+    #ccCCCc#
+     #ccCCCc#
+      #ccCCCc#
+       #ccCCCc#
+        #ccCCCc#
+         ##cccccc
+           ##cccc
+             ####
 """)
-    c.dessine(8, 0, """
- ##.##....##
-#WW#WW#..#WW#
-#Ww#WW#.#WWw#
-#WW#WWW##WWw#
- #WWWWWWWWw#
- #wWWWWWWWq#
-  #qWWWWwq#
-   #qwwq##
-    ####
-""")
+    c.dessine(6, 17, '''
+ d#
+dgG#
+dgGg#
+dgg.d#
+dgd..
+dd...
+''')
+    c.met(txt(_PORTE), 3, 0)
     return c.nettoie()
 
 
@@ -150,19 +161,24 @@ def _():
       ##########
 """)
     c.met(sans(rect(s, 0, 0, 22, 16), (9, 14, 22, 16), (21, 8, 22, 16)), 2, 1)
+    # poing éloigné (gris) puis main avant refermée dessus
     c.dessine(28, 10, """
-    ###
-  ##wwq##
- #qwwwwqq#
- #w#w#w#w#
-##w#w#w#W#
-###W#W#WW#
- #WWWWWWW#
- #WWWWWWWw#
-C#WWWWWWw#
-C#qWWWWq#
- ##qwwq#
    ####
+ ##wwwq#
+c#wwwwwq#
+c#wwwwqq#
+###wwqq##
+""")
+    c.dessine(28, 14, """
+   ##qq###
+  #WW##WW##
+ ##WWWWWqWW#
+ #WWWWqWWqW#
+C#WWWWqWWqW#
+C#wWWWWWWWw#
+##qwWWWWww#
+  ##qqwq##
+    ####
 """)
     return c.nettoie()
 
@@ -213,12 +229,15 @@ def _():
     #qww#
      ###
 """)
-    c.met(sans(rect(t, 0, 0, 22, 18), (3, 15, 10, 18), (19, 14, 22, 18), (0, 17, 11, 18), (6, 14, 7, 14)), 4, 6)
-    # bouche ouverte : il reprend son souffle
-    c.dessine(15, 21, """
-dYo##oYO
-#oYmmYYO
+    # la tête de 10_2, posée sur les épaules
+    c.met(sans(rect(t, 0, 0, 22, 18), (3, 15, 10, 18), (19, 14, 22, 18), (0, 17, 11, 18), (6, 14, 7, 14)), 4, 9)
+    # bouche entrouverte : il reprend son souffle
+    c.dessine(15, 24, """
+oYYYYYYO
+#oYYmmO#
+ #oOOo#
 """)
+    c.px((19, 31, '#'), (19, 32, '#'))
     return c.nettoie()
 
 
@@ -294,8 +313,22 @@ def _():
     return c.nettoie()
 
 
-@pose('tangon', 'lance1', "prêt à lancer : bras armé derrière la tête, main ouverte vers le haut, l'autre bras devant pour viser",
-      refs=('10_5', '5_12'), frappe=(6, 3))
+# la même main, penchée vers l'arrière
+_ARMEE = """
+  ###
+ #WWW##
+#WWWqWW#
+#qWWWqWW#
+#WqWWWqWW#
+#WWWWWWWW#
+ #wWWWWWw#
+  #qwWWwq#
+   ##qq##
+"""
+
+
+@pose('tangon', 'lance1', "prêt à lancer : bras armé en arrière, main à demi refermée derrière la tête, l'autre bras devant pour viser",
+      refs=('10_5', '10_4'), frappe=(5, 4))
 def _():
     s = src('tangoc', '10_5')
     c = Toile(44, 52)
@@ -310,54 +343,42 @@ def _():
   d#..dg##
       d#
 """)
-    c.dessine(6, 12, """
-   #cCc#
-   #cCc#
-   #cCc#
+    c.dessine(4, 15, """
+  #ccc#
   #cCc#
-  #cCc#
-  #cCc#
- #cCc#
- #cCc#
- #cCCc###
- #ccCCCcc###
-  ##ccCCCCCc##
-    ###ccCCCCCc
-       ###ccCCc
-          #####
+  #cCCc#
+   #cCc#
+   #cCCc#
+   #ccCCc###
+    #ccCCCCcc###
+     ##ccCCCCCCc##
+       ###ccCCCCCCc
+          ###cccCCc
+             ######
 """)
-    c.dessine(5, 3, """
- ##.##....##
-#WW#WW#..#WW#
-#Ww#WW#.#WWw#
-#WW#WWW##WWw#
- #WWWWWWWWw#
- #wWWWWWWWq#
-  #qWWWWwq#
-   #qwwq##
-    ####
-""")
+    c.met(txt(_ARMEE), 2, 7)
     return c.nettoie()
 
 
 @pose('tangon', 'lance2', "vient de lancer : buste jeté en avant, bras lancé vers la droite et vers le bas, main ouverte",
-      refs=('7_2', '8_7', 'tango:1_6'), frappe=(38, 21))
+      refs=('7_2', '8_15', 'tango:1_6'), frappe=(35, 23))
 def _():
     s = src('tangoc', '7_2')
     c = Toile(48, 40)
     c.met(sans(s, (19, 14, 38, 19), (25, 12, 38, 13)), 0, 0)
+    # main lancée de tangoc 8_15, doigts écartés
+    c.met(serre(rect(src('tangoc', '8_15'), 25, 22, 35, 29)), 29, 20)
     c.dessine(17, 13, """
         #
  ####ccc###
 frccCCCCcc##
 c##ccCCCCCCcc#
-c####ccCCCCCCc
-c## ####ccCCCC
-##     ##ccCCC
-         ##ccc
+c####ccCCCCCCc#
+c## ####ccCCCCc#
+##     ##ccCCcc#
+         ##ccc#
            ###
 """)
-    c.dessine(29, 15, _LANCEE)
     return c.nettoie()
 
 
@@ -460,14 +481,14 @@ def _():
  ddgGGGGmmGGmmmGgYGGGddd
  dgggggGGGmmRRRmGGgGGGGd
 dgg#dddgGGGGmmmmmmmmmGGd
-d#  dgGGGGGGgGGGmmRrmGgd
+d#  dgGGGGGGgGGGmmRrmGGd
    dgGGGGGGGgddddgmmmGd
-  dggGGGGgGG#GGGG#GGGGd
-  dgggggd#oogd####dGGGd
-  dd#ddd##oYYogGGgOodGd
-   d ####oOYOYYYYYYo##
-       ##OoYYYYooYO#
-        ##oOOYYYOo##
+  dggGGGGgGGG####GGGGGd
+  dgggggddggGGGGG#GgGGd
+  dd#ddd###oOOOOOO##gd#
+   d ######oYYYYYYY#o#
+        ###oYYoooYYo#
+         ###oOOOOOo##
           #########
 """)
     return c.nettoie()
@@ -478,12 +499,14 @@ d#  dgGGGGGGgGGGmmRrmGgd
 def _():
     c = Toile(54, 26)
     _couche(c)
-    c.dessine(32, 18, """
-      ####
- ####qwwww##
-#cCc#wwwwwww#
-#ccc#qwwqwwqw#
- ############
+    # avant-bras éloigné, sous le menton
+    c.dessine(27, 17, """
+  ####
+ ##ccc##.####
+ .#cCCc#qwwww##
+  #cccc#wwwwwww#
+  ##ccc#qwwqwwqw#
+   #############
 """)
     c.met(sans(rect(src('tango', '10_2'), 0, 0, 22, 18), (3, 15, 10, 18), (19, 14, 22, 18), (0, 17, 11, 18), (6, 14, 7, 14)), 14, 1)
     c.dessine(18, 15, """
@@ -499,3 +522,58 @@ def _():
 """)
     c.px((25, 16, 'o'), (26, 16, 'W'), (27, 16, 'w'), (28, 16, 'W'))      # dents serrées
     return c.nettoie()
+
+
+@pose('tangon', 'contre1', "contre croisé : bras tendu à droite, le poing chez l'autre, pendant qu'un poing lui écrase la joue ; yeux serrés, dents serrées, il tient bon",
+      refs=('7_2', 'tango:10_7', '8_19'), frappe=(40, 17), touche=(18, 16))
+def _():
+    b, p, e = src('tangoc', '8_19'), src('tangoc', '7_2'), src('tango', '10_7')
+    c = Toile(48, 44)
+    c.met(rect(b, 0, 21, 30, 33), 4, 6)                                        # jambes écartées
+    # bras éloigné, resté en arrière
+    m = poly(b, [(0, 14), (10, 13), (10, 18), (7, 20), (0, 20)])
+    for x, y in (('w', 'q'), ('W', 'w')):
+        m = np.where(m == x, y, m)
+    c.met(m, 0, 7)
+    # buste penché en arrière, bande de poitrine
+    c.dessine(8, 19, """
+ #########
+#cCCc##rf###
+#cCCcc##fO##
+ #ccCcc##OY#
+ #ccCCcc##OY#
+  ##ccCc##OY#
+   ##cCcc#OYg#
+    ##ccc##OgG#
+      ####gGGgg
+""")
+    # bras tendu (clair dessus, sombre dessous) et poing de 7_2
+    c.dessine(11, 15, """
+                 ####
+              ###CCC#
+           ###CCCCCC#
+        ###CCCCCCccc#
+ #######CCCCCCccc####
+#cCCCCCCCCCccc###
+#cCCCCCCccc###
+#ccCCCccc###
+ #cccc###
+""")
+    c.met(rect(p, 29, 12, 38, 19), 3, 2)
+    # tête de 10_7 repoussée à gauche ; visage : yeux serrés, dents serrées, joue enfoncée
+    c.met(poly(e, [(5, 9), (18, 0), (25, 0), (22, 5), (27, 8), (26, 13), (19, 15), (8, 15), (6, 12)]), 1, 0)
+    c.dessine(5, 11, """
+   mRRRmdmmmmGgGmmd
+   dmmmgGGGgGGgGGGgdd
+   gG##GGGG##gGGGGgdd
+  dgGGG#GG#GGGgGgd#
+ ##oG##GG##GGOo#
+ oOOOYYYOGGOYo#
+oOY#####YOOYO#
+oY#WqWqW#OYYo#
+oO#qWqWq#oYYo#
+ oO#####oOOOo#
+  oooooo#####
+""")
+    c.px((27, 13, '.'))
+    return c

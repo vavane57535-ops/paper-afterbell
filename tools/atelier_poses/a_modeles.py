@@ -49,4 +49,27 @@ rd##
 ##
 """)
     c.px((22, 9, 'O'), (23, 9, 'O'), (35, 14, '#'), (36, 14, '.'), (37, 14, '.'), (35, 15, '.'))
+    # creux entre le menton et l'épaule, pointe de la dernière mèche, pli de la cuisse
+    c.dessine(23, 14, "dd##RRr#rrd#..")
+    c.dessine(32, 15, "rd#..")
+    c.px((21, 23, '#'))
+    # chaussure éloignée d'un seul tenant : bord net, cheville qui passe derrière l'autre pied
+    c.dessine(6, 26, """
+      ..
+ rrr..###
+#WWRrr#gg#
+#qqWWRr#g##
+#qqqqwrO###
+ #qqqqwO###
+  #qqqqwO##
+   ##qqqwr#
+     ##qqw#
+      #qqq#
+       ###
+""")
+    # second gant (bras proche, caché par le premier) : il dépasse derrière, plus sombre
+    m = serre(sans(rect(src('erzo', '20_2'), 0, 19, 10, 28), (10, 19, 10, 20)))
+    m[m == 'w'] = 'q'
+    m[m == 'W'] = 'w'
+    c.met(m, 5, 10, sous=True)
     return c.nettoie()
