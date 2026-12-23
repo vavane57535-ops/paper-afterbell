@@ -234,16 +234,16 @@ def g6_a_fond(S):
         decor(s, lum=.6)
         s.ton((.62, 1., .80))
         aura_x = 560
-        s.aura(aura_x, 560, 420 + 12 * (s.t % 3), 560, 'vert', .95, q=10)
-        s.perso(TG, '5_14' if s.t > 6 else '5_13', aura_x, 620, 18, vers=1)
+        s.aura(aura_x, 535, 420 + 12 * (s.t % 3), 560, 'vert', .95, q=10)
+        s.perso(TG, '5_14' if s.t > 6 else '5_13', aura_x, 590, 16.5, vers=1)
         s.eclairs(aura_x, 600, 520, VERT, 5)
         s.debris(aura_x, 1040, s.t, 12, 24, g=.2, ouv=50)
 
     def d(s):
         s.cam.r = 3
         decor(s, lum=.68)
-        s.aura(1420, 560, 420 + 12 * (s.t % 3), 560, 'feu', .95, q=10)
-        s.perso(EN, 'cri1' if s.t % 4 < 2 else 'cri2', 1420, 640, 18, vers=-1)
+        s.aura(1420, 535, 420 + 12 * (s.t % 3), 560, 'feu', .95, q=10)
+        s.perso(EN, 'cri1' if s.t % 4 < 2 else 'cri2', 1420, 590, 16.5, vers=-1)
         s.eclairs(1420, 600, 520, (255, 190, 90), 5)
         s.debris(1420, 1040, s.t, 12, 24, g=.2, ouv=50)
     S.partage(g, d, 1090, 830)
@@ -293,7 +293,7 @@ def g7_coup_de_boule(S):
             S.onde(xt + 16 * e, yt + 10, 60 + 30 * k, .6 * (1 - k / 5))
         S.secoue(k, 12, 6)
         return
-    cogne(S, t - h, EN, 'tete2', TN, 'tete_arriere1', 1190, 600, 19, -1, dec=(4.5, 3.5), ra=9, prof=0, tenue=6, v=30, acc=4, monte=6, leve=3,
+    cogne(S, t - h, EN, 'tete2', TN, 'tete_arriere1', 1215, 548, 18, -1, dec=(4.5, 3.5), ra=9, prof=0, tenue=6, v=30, acc=4, monte=6, leve=3,
           coul='feu', roul=-6, r=600, R=230, A_=50, z=((0, 1.06), (4, 1., 'out'), (16, 1.05)))
 
 
@@ -333,12 +333,12 @@ def g8_deluge(S):
     if t < h + 3:
         S.cam.r = 6
         decor(S)
-        S.perso(TN, 'joue2', 700, 610, 19, vers=1)
-        S.perso(E, '1_13', 1300 - 12 * (t - h), 620, 21, vers=-1)
+        S.perso(TN, 'joue2', 700, 585, 19, vers=1)
+        S.perso(E, '1_13', 1300 - 12 * (t - h), 590, 20, vers=-1)
         return
     S.cam.r = 6
-    frappe(S, t - h - 3, E, '1_15', TN, 'joue1', 1330, 640, 21, -1, True, 'feu', prof=5, roul=0, tenu=9, r=560, dv=6, A_=50, ejec=12,
-           z=((0, 1.06), (4, .98, 'out'), (30, 1.04, 'lin')))
+    frappe(S, t - h - 3, E, '1_15', TN, 'joue1', 1330, 645, 20, -1, True, 'feu', prof=5, roul=0, tenu=9, r=560, dv=6, A_=50, ejec=12,
+           z=((0, 1.02), (4, .97, 'out'), (30, 1.02, 'lin')))
 
 
 CHX = 1340                                                       # la place de Chann dans la cour (g9, g12, g13)
@@ -406,15 +406,15 @@ def g11_il_la_brise(S):
     e = 320.
     for j in range(5):
         a, v = rg.uniform(0, TAU), rg.uniform(18, 34)
-        morceau(S, briques(j), X + math.cos(a) * (250 + v * u), Y + math.sin(a) * (210 + v * u) + .6 * u * u, rg.uniform(.35, .55), 40 * j + u * rg.uniform(-5, 5), .95)
+        morceau(S, briques(j), X + math.cos(a) * (250 + v * u), Y + math.sin(a) * (210 + v * u) + 1.05 * u * u, rg.uniform(.35, .55), 40 * j + u * rg.uniform(-5, 5), .95)
     for j in range(5):
         a, v = rg.uniform(0, TAU), rg.uniform(14, 36)
-        rouage(S, X + math.cos(a) * (150 + v * u), Y + math.sin(a) * (130 + v * u) + .65 * u * u, rg.uniform(46, 100), k * .15 + j)
+        rouage(S, X + math.cos(a) * (150 + v * u), Y + math.sin(a) * (130 + v * u) + 1.1 * u * u, rg.uniform(46, 100), k * .15 + j)
     for j, m in enumerate(quartiers()):                          # chaque quartier part dans sa propre direction
         dx, dy = (m[2][0] - 700) / CAD, (m[2][1] - 700) / CAD
         v = 13 + 7 * (j % 3)
         r = e * ec + v * u / math.hypot(dx, dy)
-        morceau(S, m, X + dx * r, Y + dy * r + .5 * u * u, e / CAD * (1 + .01 * u), (3.2, -4.1, 2.4, -2.8, 4.4, -3.4)[j] * u)
+        morceau(S, m, X + dx * r, Y + dy * r + 1.05 * u * u, e / CAD * (1 + .01 * u), (3.2, -4.1, 2.4, -2.8, 4.4, -3.4)[j] * u)
     S.debris(X, Y, k, 30, 48, ouv=180, coul=PIECES, taille=(12, 40))
     px, py = pointe(E, '8_3', 'haut', 1)
     xe, ye = X - px * 15, Y - (py + 5) * 15
@@ -500,7 +500,7 @@ def cour_proche(S, d=0., flou=5., zoom=1.55, x=930, y=770, chann='30_9'):
 def g13_par_derriere(S):
     """Deux bras se referment sur lui, par derrière."""
     t = S.t
-    S.cam.z = kf(t, (0, 1.2), (4, 1., 'out'), (S.n, 1.1))
+    S.cam.z = kf(t, (0, 1.1), (4, 1., 'out'), (S.n, 1.08))
     S.cam.r = -4
     cour_proche(S, d=1.2 * t, chann='30_9' if t % 8 < 4 else '30_10')
     X, Y = enlace(S, 760 + 3 * (t % 2), 600, 19, haut=1.5 + (t % 4 < 2) * .7)
@@ -531,9 +531,9 @@ def g14_ventre(S):
         return
     k = t - 3
     mont = 0. if k < 7 else 13. * (k - 6) ** 2                   # le coup le soulève : ils quittent le sol ensemble
-    S.cam.z = kf(k, (0, 1.16), (4, 1., 'out'))
+    S.cam.z = kf(k, (0, 1.08), (4, 1., 'out'))
     cour_proche(S, d=30, y=770 - .35 * mont, chann='30_10')
-    xa, ya = 640 + 3 * min(k, 6), 640 - mont
+    xa, ya = 640 + 3 * min(k, 6), 605 - mont
     iV = 'ventre1'                                               # (sur ventre2, sa main dépasserait dans le dos de Tango)
     xv, yv, X, Y = contact(T, '7_2', xa, ya, e, 1, EN, iV, -1, prof=6)
     impact_fort(S, k, X, Y, 'vert', r=560, var=0, tenu=6)
@@ -644,9 +644,25 @@ def cour_defoncee(S, g=1., k=99):
 
 
 def pierres(S, k=99):
-    nom, S.g = S.g, 'h1_beton'
-    S.debris(XC, YC, k, 44, 52, g=1.1, taille=(12, 62), sol=1000)
-    S.g = nom
+    """Les pavés arrachés retombent, chacun à sa place, et n'en bougent plus."""
+    rg = alea('h1_beton', 'pierres')
+    z = S._ech()
+    L = []
+    for i in range(46):
+        a, v = math.radians(-90 + rg.uniform(-70, 70)), 52 * rg.uniform(.4, 1.)
+        vx, vy, g = math.cos(a) * v * 1.25, math.sin(a) * v, 1.25
+        sol = rg.uniform(935, 1035) if i % 3 else rg.uniform(700, 760)
+        fin = (-vy + math.sqrt(vy * vy + 2 * g * (sol - YC))) / g if sol > YC else (-vy + math.sqrt(max(0., vy * vy - 2 * g * (YC - sol)))) / g
+        s, ro, w = rg.uniform(12, 58) * (1. if i % 3 else .5), rg.uniform(0, 6), rg.uniform(-.35, .35)
+        n = int(rg.integers(4, 7))
+        L.append((sol, vx, vy, g, fin, s, ro, w, [rg.uniform(.6, 1.) for _ in range(n)], i))
+    for sol, vx, vy, g, fin, s, ro, w, f, i in sorted(L):
+        t = min(k, fin)
+        X, Y = S.ecran(XC + vx * t, YC + vy * t + .5 * g * t * t)
+        r = ro + w * t
+        q = np.round([(X + math.cos(r + j * TAU / len(f)) * s * z * f[j], Y + math.sin(r + j * TAU / len(f)) * s * z * f[j]) for j in range(len(f))]).astype(np.int32)
+        cv2.fillPoly(S.im, [q], bgr(((150, 140, 134), (112, 104, 102), (186, 176, 166))[i % 3]))
+        cv2.polylines(S.im, [q], True, (20, 16, 18), max(1, int(3 * z)))
 
 
 XT, YT = XC - 330, YC + 50                                       # où Tango se tient
@@ -691,13 +707,11 @@ def h2_silence(S):
         S.ombre(XC + 10, YC + 64, 210, .55)
         S.perso(EN, 'a_terre2' if 8 < t < 28 else 'a_terre1', XC + 20, YC + 66, 8.6, vers=1, anc='p', lum=.95)       # il essaie de se relever… et retombe
         S.secoue(t - 28, 7, 6)
-        for j in range(2):
-            S.fumee(XC - 330 + 660 * j, YC + 120, 60, (t * .5 + j * 9) % 34, 34, var=j, n=9, coul='gris', q=4)
     else:
         k = t - m
         S.cam.z = 1.08
         cour_defoncee(S)
         S.perso(EN, 'a_terre1', XC + 20, YC + 66, 8, vers=1, anc='p', lum=.9)
         S.perso(TG, boucle(ids('tango', '4_0', '4_7'), t, 6), XT - 3.2 * k, YT, 8, vers=-1, anc='p', ombre=YT + 2)
-        pierres(S)
+        pierres(S, 999)
         S.assombrit(clamp((S.n - 2 - t) / 26))

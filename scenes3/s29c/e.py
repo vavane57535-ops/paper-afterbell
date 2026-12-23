@@ -83,6 +83,22 @@ def morceaux(genre, coupe):
     return _cerne(g), _cerne(ht[:int(coupe + 60)]), _cerne(bs)
 
 
+def ecr(S, P):
+    return np.round([S.ecran(*q) for q in P]).astype(np.int32)
+
+
+def rend_le_ciel(S, ciel, P):
+    """Remet dans le polygone P l'image d'avant le mur : ni fissure ni trou ne déborde sur le ciel."""
+    m = np.zeros((S.H, S.W), np.uint8)
+    cv2.fillPoly(m, [ecr(S, P)], 255)
+    S.im[m > 0] = ciel[m > 0]
+
+
+def gauche(x):
+    """Tout ce qui est à gauche de l'arête x."""
+    return [(-2600, -2000), (x, -2000), (x, 3200), (-2600, 3200)]
+
+
 def pose_im(S, im, x, y, rot=0., flou=None):
     """Pose une image de décor fabriquée ici, (x, y) = milieu du haut."""
     h, w = im.shape[:2]
@@ -94,6 +110,7 @@ def aiguille(S, nom, piv, x, y, s, rot, teinte=((16, 60, 60), .18, .9)):
     S._pose(im, S.m() @ compo._T(x, y) @ compo._R(rot) @ compo._S(s, s) @ compo._T(-piv[0], -piv[1]), interp=cv2.INTER_LINEAR, premult=True)
 
 
+HAUT_CIEL = (18, 114, 193)
 XH, YH, SH = 470, 350, .25                       # le cadran de l'école dans la vue de la ville (centre, échelle)
 
 
@@ -134,7 +151,7 @@ def e1_decolle(S):
         xv, yv, _, _ = contact(TN, 'uppercut2', xa, ya, e, 1, EN, 'tete_arriere1', -1)
         cadre(S, (TN, 'uppercut2', xa, ya, e, 1), (EN, 'tete_arriere1', xv, yv, e, -1))
         decor(S)
-        S.perso(EN, 'flotte1', xv + 10, yv - 36 * (4 - t), e, vers=-1, rot=6, flou=(0, 30))
+        S.perso(EN, 'flotte1', xv + 10, yv - 26 * (4 - t), e, vers=-1, rot=6, flou=(0, 30))
         S.perso(TN, 'uppercut1', xa - 40 + 10 * t, pieds(TN, 'uppercut1', pieds_y(TN, 'uppercut2', ya, e), e), e, vers=1)
         return
     k = t - 4
@@ -356,8 +373,11 @@ def e6_sur_les_toits(S):
         S.onde(X, Y, 120 + 120 * t, .8 * (1 - t / 6), (210, 255, 210))
     if t > 3:
         S.cone(xa - 1500, ya - 90, xa - 40, ya, 24, 230, VERT, .8 * clamp(1 - k4 / 4 if k4 > 0 else (t - 3) / 3))
+    if k4 >= 0:                                                   # tout le pignon part en briques, derrière lui
+        with glisse(S, -56 * k4):
+            S.debris(dos, 640, k4, 34, 46, var=3, dirn=-60, ouv=110, taille=(16, 66), coul=((150, 84, 66), (110, 58, 48), (150, 146, 142)))
     tr = 5 * (-1) ** t if t < 5 or k < 4 else 0
-    S.perso(EN, iV, xv + tr, yv, e, vers=-1, rot=0 if k4 < 0 else 5 * k4, flou=(30, 0) if k4 > 0 else None)
+    S.perso(EN, iV, xv + tr, yv, e, vers=-1, rot=0 if k4 < 0 else 5 * k4, flou=(14, 0) if k4 > 0 else None)
     S.perso(TN, iA, xa, ya, e, vers=1)
     if t < 6:
         impact_devant(S, t, X, Y, 210, 0, (200, 255, 170), A=34)
@@ -365,7 +385,7 @@ def e6_sur_les_toits(S):
         q = t - h
         if 0 <= q < 16:
             with glisse(S, -56 * q):
-                S.debris(dos, 640, q, 16 if i < 3 else 34, 34 if i < 3 else 46, var=i, dirn=-60, ouv=110, taille=(12, 40) if i < 3 else (16, 66), coul=((150, 84, 66), (110, 58, 48), (150, 146, 142)))
+                S.debris(dos, 640, q, 16 if i < 2 else 9 if i < 3 else 0, 34, var=i, dirn=-60, ouv=110, taille=(12, 40), coul=((150, 84, 66), (110, 58, 48), (150, 146, 142)))
             S.secoue(q, 34 if i < 3 else 60, 8)
 
 
@@ -482,10 +502,11 @@ def e9_les_deux_pieds(S):
     t = S.t
     h = 3
     S.cam.r = kf(t, (0, -2), (S.n, -5))
-    S.cam.z = kf(t, (0, 1.), (h, 1.06), (S.n, 1.2, 'in2'))
+    S.cam.z = kf(t, (0, 1.), (h, 1.04), (S.n, 1.12, 'in2'))
     S.fond('ciel', 1400, -470, p=.15)
     S.fond('ville', 600, base=1180, p=.3, ech=1.1)
     nuit(S)
+    ciel = S.im.copy()
     mur_profil(S, 1330, 200)
     e = 22
     for j, dy in enumerate((-88, 88)):                            # les deux sillons creusés dans e8
@@ -494,6 +515,7 @@ def e9_les_deux_pieds(S):
     if t >= h:
         for y, v in ((400, 1), (690, 2)):
             S.fissures(1360, y, 430, v, 10, 12, g=.55 * clamp((t - h + 1) / 3) + .45 * clamp((t - 9) / 3))
+        rend_le_ciel(S, ciel, gauche(1330))
     x = 1330 - 110 / 15 * e                                       # même prise que dans e8, vue de plus près
     if t < 2:
         S.perso(E, '13_19', x - 6 * t, 560, e, vers=1)
@@ -523,7 +545,7 @@ def e10_tango_plonge(S):
     S.cam.r = kf(t, (0, -4), (S.n, -9))
     cielN(S, (90, 0), ny=700)
     S.lignes(40, 0, 300, .7, coul=(190, 255, 210))
-    x = kf(t, (0, -150), (8, 620, 'out'), (S.n, 980, 'in2'))
+    x = kf(t, (0, 40), (8, 620, 'out'), (S.n, 980, 'in2'))
     e = kf(t, (0, 9), (S.n, 20, 'in2'))
     S.cone(x - 1500, 460, x, 540, 40, 30 * e if t < 15 else 24 * e, VERT, .9)
     S.perso(T, BOULE_T[t % 4] if t < 15 else '4_0', x, 540, e, vers=1, lueur=(VERT, 28, .9), etire=(0, 1.12) if 15 <= t < 18 else None)
@@ -569,23 +591,14 @@ def e12_se_propulse(S):
     ciel = S.im.copy()
     mur_profil(S, 1330, 200)
 
-    def ecr(P):
-        return np.round([S.ecran(*q) for q in P]).astype(np.int32)
-
-    def rend_le_ciel(P):                                          # rien du mur (ni fissure, ni trou) ne déborde sur le ciel
-        m = np.zeros((S.H, S.W), np.uint8)
-        cv2.fillPoly(m, [ecr(P)], 255)
-        S.im[m > 0] = ciel[m > 0]
-
     def patate(x, y, rx, ry, var, n=18):
         rg = alea('arrache', var)
         return [(x + math.cos(i * TAU / n) * rx * rg.uniform(.74, 1.1), y + math.sin(i * TAU / n) * ry * rg.uniform(.78, 1.08)) for i in range(n)]
-    gauche = [(-2600, -2000), (1330, -2000), (1330, 3200), (-2600, 3200)]
     cx, _, cy = corps(EN, 'accroche1')
     xa = 1338 - (compo.image(EN, 'accroche1').shape[1] - 1 - cx) * 17
     if t < h:
         S.fissures(1400, 540, 700, 6, 14, 12, g=t / h)
-        rend_le_ciel(gauche)
+        rend_le_ciel(S, ciel, gauche(1330))
         S.perso(EN, 'accroche1', xa + 4 * t, 560, 17, vers=-1, sx=1 - .035 * t)
         S.lumiere(xa, 560, 300 + 60 * t, (255, 150, 60), .8, 'halo')
         S.perso(EN, 'accroche1', xa + 4 * t, 560, 17, vers=-1, sx=1 - .035 * t, al=.8)
@@ -593,16 +606,16 @@ def e12_se_propulse(S):
     g = kf(k, (0, .55), (5, 1., 'out'))
     S.fissures(1500, 540, 760, 6, 14, 12)
     for f, c in ((1.07, (216, 200, 190)), (1., (20, 24, 34))):    # la brique arrachée, l'intérieur sombre…
-        cv2.fillPoly(S.im, [ecr(patate(1420, 540, 330 * g * f, 430 * g * f, 11))], bgr(c))
+        cv2.fillPoly(S.im, [ecr(S, patate(1420, 540, 330 * g * f, 430 * g * f, 11))], bgr(c))
     B = patate(1330, 540, 215 * g, 340 * g, 12)
-    rend_le_ciel(B)                                               # … et le ciel qui entre par l'arête emportée
-    cv2.polylines(S.im, [ecr(B)], True, bgr((168, 104, 86)), max(2, int(12 * S.R)), cv2.LINE_AA)
-    rend_le_ciel(gauche)
+    rend_le_ciel(S, ciel, B)                                               # … et le ciel qui entre par l'arête emportée
+    cv2.polylines(S.im, [ecr(S, B)], True, bgr((168, 104, 86)), max(2, int(12 * S.R)), cv2.LINE_AA)
+    rend_le_ciel(S, ciel, gauche(1330))
     S.eclat(1400, 540, 700, k, 'feu', 5, 14, tenu=5)
     S.debris(1400, 540, k, 40, 52, dirn=-150, ouv=110, taille=(18, 80), coul=((168, 92, 74), (120, 62, 52), (214, 190, 172)))
     for j in range(5):
         S.fumee(1520 + 60 * j, 230 + 160 * j, 270, k + j, 30, var=j, n=13, dirn=0)
-    x = kf(k, (0, 1000), (2, 900), (17, -1500, 'in2'))
+    x = kf(k, (0, 1000), (2, 900), (17, -1300, 'in2'))
     S.cone(1330, 540, x, 540, 200, 160, ORANGE, .85 * clamp(1.6 - k / 18))
     S.perso(EN, 'accroche2' if k < 2 else 'poings1' if k % 6 < 3 else 'poings2', x, 540, 16, vers=-1, etire=(0, 1. if k < 2 else 1.25), flou=(60, 0) if k >= 2 else None)
     S.onde(1330, 540, 160 + 120 * k, .8 * clamp(1 - k / 12))
@@ -622,8 +635,14 @@ def e13_plein_ventre(S):
     K = 21                                                        # tenu jusque-là, puis la charge repart
     Z = ((0, 1.3), (4, 1., 'out'), (38, 1.14, 'lin'))
     if k < K:
-        X, Y = frappe(S, k, EN, 'poings1' if k % 6 < 3 or k < 14 else 'poings2', TN, 'ventre1', 1390, 600, 21, -1, eclair_rouge if k < 14 else lambda s, x, y: (decor(s, d=-7 * (k - 14) ** 1.6), s.lignes(14, 180, 320, .5, coul=(255, 220, 190))), 'feu', prof=9, dv=3, ejec=0., roul=-3, tenu=20, r=680, A_=60, R=320, z=Z)
-        S.cone(2600, Y, X + 260, Y, 60, 420, ORANGE, .55 * clamp(1 - k / 24))
+        def derriere(s, x, y):                                    # la traînée de sa charge passe DERRIÈRE eux
+            if k < 14:
+                eclair_rouge(s, x, y)
+            else:
+                decor(s, d=-7 * (k - 14) ** 1.6)
+                s.lignes(14, 180, 320, .5, coul=(255, 220, 190))
+            s.cone(2600, y, x + 260, y, 60, 420, ORANGE, .55 * clamp(1 - k / 24))
+        X, Y = frappe(S, k, EN, 'poings1' if k % 6 < 3 or k < 14 else 'poings2', TN, 'ventre1', 1390, 600, 21, -1, derriere, 'feu', prof=9, dv=3, ejec=0., roul=-3, tenu=20, r=680, A_=60, R=320, z=Z)
         for j in range(3):
             q = k - 5 * j
             if 0 <= q < 13:
@@ -637,11 +656,11 @@ def e13_plein_ventre(S):
     cadre(S, (EN, 'poings1', xa, 600, 21, -1), (TN, 'ventre1', xv, yv, 21, 1))
     decor(S, d=-7 * 7 ** 1.6 - 90 * q)
     S.lignes(22, 172, 340, .7, coul=(255, 220, 190))
-    u = _e(clamp(q / 13), 'in2')
+    u = _e(clamp(q / 16), 'in2')
     e = 21 - 9 * u
     x, y = xa + 26 * math.sin(clamp(q / 4) * math.pi) - 2500 * u, 600 + 90 * u     # un petit recul, puis l'accélération
     S.cone(x + 2600, y - 300, x + 10 * e, y, 80, 20 * e, ORANGE, .8 * clamp(q / 4))
-    if q < 14:
+    if q < 16:
         S.aura(x + 6 * e, y, 22 * e, 18 * e, 'feu', .85 * clamp(q / 4), q=9, vent=1.6)
         X, Y = colle(S, EN, 'poings1' if t % 4 < 2 else 'poings2', x, y, e, -1, TN, 'ventre2', prof=8)
         S.lumiere(X, Y, 340, (255, 200, 120), .55, 'halo')
@@ -662,16 +681,17 @@ def e14_comete(S):
         decor(S, d=-130 * t, flou=7, lum=.9)
         S.lignes(40, 174, 420, .8, coul=(255, 226, 196))
         S.lumiere(1300, 480, 1100, (255, 130, 50), .55, 'halo')
-        x, y = vise(EN, 'cri1', 14, 15, 960 - 4 * t, 470, 46, -1)
-        S.perso(EN, 'cri1' if t % 6 < 3 else 'cri2', x + 5 * (t % 2), y + 4 * (t // 2 % 2), 46, vers=-1)
+        x, y = vise(EN, 'cri1', 14, 15, 960 - 4 * t, 500, 50, -1)
+        S.perso(EN, 'cri1' if t % 6 < 3 else 'cri2', x + 5 * (t % 2), y + 4 * (t // 2 % 2), 50, vers=-1)
         S.titre('Erzo: ÇA, ÇA MARCHE AUSSI !', ERZO_C)
         return
     k = t - 11
-    S.cam.r = kf(k, (0, -6), (28, -19))
-    S.cam.z = kf(k, (0, 1.5), (9, 1., 'out'), (28, .94))
+    S.cam.r = kf(k, (0, -6), (28, -16))
+    S.cam.z = kf(k, (0, 1.5), (9, 1.04, 'out'), (28, 1.))
+    S.aplat(HAUT_CIEL)                                            # très penchée : pas de coin noir au-dessus du ciel peint
     cielN(S, (-130, 0), ny=640)
     if k > 14:                                                    # la ville monte vers eux
-        S.fond('ville', 900 - 40 * k, base=kf(k, (14, 2150), (28, 1560, 'out')), ech=1.5, p=.5, teinte=((16, 40, 60), .25, .5))
+        S.fond('ville', 900 - 40 * k, base=kf(k, (14, 2000), (28, 1300, 'out')), ech=1.5, p=.5, teinte=((14, 50, 92), .45, .55))
     S.lignes(22, 180 + S.cam.r, 360, .6, coul=(255, 220, 190))
     x, y = kf(k, (0, 1010), (28, 800, 'lin')) + 10 * math.sin(t * .5), 520 + 8 * math.sin(t * .7)
     e = kf(k, (0, 16), (28, 13.5))
@@ -682,36 +702,36 @@ def e14_comete(S):
     S.titre('Erzo: ÇA, ÇA MARCHE AUSSI !', ERZO_C)
 
 
-@M.plan(2, sons=[(0, 'dash', .9), (9, 'crash', .9), (14, 'crash', .9), (19, 'crash', 1.), (30, 'metal_gros', .5)])
+@M.plan(2, sons=[(0, 'dash', .9), (9, 'crash', .9), (14, 'crash', .9), (19, 'crash', 1.), (24, 'flamme', .8)])
 def e15_traverse_la_ville(S):
-    """Plan très large : la comète rase les toits, fait sauter les cheminées et remonte droit sur l'horloge de l'école."""
+    """Plan très large : la comète plonge, rase les toits, fait sauter les cheminées et vire vers l'horloge de l'école."""
     t = S.t
     S.cam.z = kf(t, (0, 1.), (S.n, 1.35, 'in2'))
     S.cam.x = kf(t, (0, 960), (S.n, 760))
     S.cam.y = kf(t, (0, 540), (S.n, 500))
     ville_horloge(S, 145, 300)
-    P = lambda q: kf(q, (0, (1960, 60)), (9, (1500, 560), 'lin'), (14, (1230, 640), 'lin'), (19, (980, 640), 'lin'), (S.n, (560, 400), 'lin'))
+    P = lambda q: kf(q, (0, (1880, 60)), (9, (1570, 520), 'lin'), (14, (1410, 620), 'lin'), (19, (1290, 650), 'lin'), (S.n, (1116, 663), 'lin'))
 
-    def pos(q):                                                   # trajectoire lissée : une plongée puis une remontée
+    def pos(q):                                                   # trajectoire lissée : une plongée, puis elle vire vers la caméra
         a = [P(clamp(q + d, 0, S.n)) for d in (-3, -1.5, 0, 1.5, 3)]
-        return sum(p[0] for p in a) / 5, sum(p[1] for p in a) / 5
-    H = (9, 14, 19)
-    for i, h in enumerate(H):
+        w = clamp((S.n - q) / 6)                                  # la dernière image tombe pile sur la première de e16
+        return tuple(sum(p[i] for p in a) / 5 * w + P(min(q, S.n))[i] * (1 - w) for i in (0, 1))
+    for i, h in enumerate((9, 14, 19)):
         k = t - h
-        X, Y = pos(h)[0], 700
+        X, Y = pos(h)[0], pos(h)[1] + 90
         if 0 <= k < 24:
             S.fumee(X, Y, 120, k, 24, var=i, n=12)
             S.debris(X, Y - 20, k, 16, 24, var=i, dirn=-110, taille=(7, 24), coul=((150, 84, 66), (110, 58, 48), (90, 96, 116)))
             S.eclat(X, Y - 30, 150, k, 'feu', i, 9)
             S.secoue(k, 12, 6)
-    S.arc_trainee([pos(t - 1.2 * j) for j in range(14, -1, -1)], 84, ORANGE, .95)
     x, y = pos(t)
-    a, b = pos(t - 1), pos(t + 1)
-    r = clamp(math.degrees(math.atan2(-(b[1] - a[1]), -(b[0] - a[0]))), -40, 30)
-    S.lumiere(x, y, 200, (255, 150, 60), .9, 'halo')
-    e = 3.4
-    colle(S, EN, 'poings1' if t % 4 < 2 else 'poings2', x + 40, y, e, -1, TN, 'ventre2', prof=8)
-    S.lumiere(x - 30, y, 46, BLANC, .8, 'boule')
+    e = kf(t, (0, 3.4), (16, 4.2), (S.n, 12.6, 'in2'))
+    S.arc_trainee([pos(t - 1.2 * j) for j in range(14, -1, -1)], 84 + 14 * (e - 3.4), ORANGE, .95)
+    S.lumiere(x, y, 200 + 14 * e, (255, 150, 60), .7, 'halo')
+    if e > 5:
+        S.aura(x, y, 22 * e, 17 * e, 'feu', .8 * clamp((e - 5) / 3), q=8, vent=1.5)
+    X, Y = colle(S, EN, 'poings1' if t % 6 < 3 else 'poings2', x, y, e, -1, TN, 'ventre2', prof=8)
+    S.lumiere(X, Y, 14 * e, (255, 220, 150), .6, 'halo')
 
 
 @M.plan(3, sons=[(0, 'dash', 1.), (24, 'mega', 1.3), (24, 'metal_gros', 1.4), (24, 'verre_gros', 1.), (36, 'dbz/divers/craquement_01', 1.)])
@@ -750,9 +770,9 @@ def e16_l_horloge(S):
     x, y, X, Y = contact(EN, iE, 0, 0, e, -1, TN, iT, 1, prof=6)
     xe, ye = xv - x, yv - y                                       # Erzo arrive exactement là où ses poings touchent
     S.cone(xe + 1500, ye - 60, xe, ye, 40, 230, ORANGE, .7 * clamp(1 - k / 14)) if k < 14 else None
+    S.debris(xv + 40, 540, k, 26, 38, coul=((240, 236, 220), (200, 150, 60), (90, 80, 90)))
     S.perso(TN, iT, xv - 3 * (k % 2), yv, e, vers=1)
     S.perso(EN, iE, xe - 3 * (k % 2), ye, e, vers=-1)
     if k > 9:
         S.lumiere(xv + 40, 560, 200 + 70 * (k - 9), (255, 200, 90), clamp((k - 9) / 12), 'halo')
-    S.debris(xv + 40, 540, k, 22, 34, coul=((240, 236, 220), (200, 150, 60), (90, 80, 90)))
     impact_devant(S, k, xe + X, ye + Y, 330, A=56)

@@ -195,7 +195,7 @@ def d6_pied_ventre(S):
         comme(S, 'd5_fauche', decor, S, d=d0)
         S.perso(EN, 'balaye1', 440 + 60 * t, 700 - 20 * t, 17.5, vers=1)
         return elan(S, t, 2, T, '10_5', 1900, 1120, 700, 18, -1, VERT)
-    frappe(S, t - 2, T, '10_7', EN, 'ventre1', 1090, 700, 18, -1, fond_comme(S, 'd5_fauche', t - 2, -1, 7, d0), 'vert', prof=8, dy=-1, roul=6, tenu=9, etin=(190, 255, 170), ejec=7)
+    frappe(S, t - 2, T, '10_7', EN, 'ventre1', 1090, 700, 18, -1, fond_comme(S, 'd5_fauche', t - 2, -1, 7, d0), 'vert', prof=8, dy=-1, roul=6, tenu=9, etin=(190, 255, 170), ejec=7, z=((0, 1.05), (4, .88, 'out'), (30, .92, 'lin')))
 
 
 @M.plan(1, sons=[(0, 'dash', 1.), (10, 'dash', .8)])
@@ -237,7 +237,8 @@ def d8_talon(S):
         S.perso(EN, 'dos1', x, yv - 60 + 8 * t, e, vers=-1, rot=-12, ombre=sol)
         S.perso(TN, 'talon1', xa - 8 + 2 * t, ya - 46 + 6 * t, e, vers=1, ombre=sol)
         return
-    frappe(S, t - 4, TN, 'talon2', EN, 'nuque1', xa, ya, e, 1, fond_comme(S, ECOLE_D, t - 4, 1, 0.), 'vert', roul=6, tenu=8, r=480, etin=(190, 255, 170), A_=36, dy=5., dv=.6, da=.4, ejec=0., R=210, ombre=sol)
+    frappe(S, t - 4, TN, 'talon2', EN, 'nuque1', xa, ya, e, 1, fond_comme(S, ECOLE_D, t - 4, 1, 0.), 'vert', roul=3.5, tenu=8, r=480, etin=(190, 255, 170), A_=36, dy=5., dv=.6, da=.4, ejec=0., R=210, ombre=sol,
+           z=((0, .89), (4, .87, 'out'), (30, .93, 'lin')))
 
 
 @M.plan(2, sons=[(0, 'coup', 1.), (8, 'gros', .8), (16, 'coup', 1.), (24, 'gros', 1.), (8, 'aie', .5), (27, 'sol', .8)])
@@ -268,8 +269,8 @@ def d9_quatre_coups(S):
             impact_fort(S, k, X, Y, 'vert', r=430, var=3, tenu=3)
         S.perso(EN, 'tete_arriere2', xv, Y + 6 * e + kf(k, (-2, 20), (0, 0), (3, 330, 'in2')), e, vers=-1, rot=6, flou=(0, 60) if k == 2 else None, ombre=sol)
     else:
+        S.debris(xv + 60, sol - 30, k - 2, 16, 34, var=9, g=1.4, ouv=80, taille=(10, 34))
         S.perso(EN, 'ecrase1', xv + 80, sol + 8, e, vers=-1, anc='p', sy=1. if k > 3 else .9, ombre=sol)
-        S.debris(xv, sol - 10, k - 3, 14, 26, var=9, g=1.4, taille=(10, 34))
     S.perso(T, '11_0' if k < 0 else '11_1' if k < 2 else '11_2', xt, yt, e, vers=1, anc='p', ombre=sol)
     if k >= 0:
         impact_devant(S, k, X, Y, 230, 3, (200, 255, 170), A=20)
@@ -496,10 +497,14 @@ def d15_faux_noire(S):
         S.cone(x - 1500, 420, x, 560, 20, 260, VERT, .7) if t < h - 2 else None
         i = '1_19' if t < 4 else '1_18' if t < 6 else '0_9'
         S.perso(E, i, 1330 - 6 * t, pieds(E, i, 985, e), e, vers=-1, ombre=985)
-        S.perso(TN, 'tournant1', x, 625, e, vers=1, ombre=985)
+        if t < 5:                                    # il arrive en courant, puis pivote sur sa jambe d'appui
+            c = COURSE_T[(t // 2) % 6]
+            S.perso(T, c, x, pieds(T, c, 985, e), e, vers=1, ombre=985, flou=(50, 0))
+        else:
+            S.perso(TN, 'tournant1', x, pieds(TN, 'tournant1', 985, e), e, vers=1, ombre=985)
         return
     k = t - h
-    frappe(S, k, TN, 'tournant2', EN, 'joue1', 680, 625, e, 1, fond_comme(S, S.g, k, 1, 6.5, 40), 'vert', roul=-8, tenu=14, r=600, etin=(200, 255, 170), A_=46, R=270, ejec=6.5, z=((0, 1.2), (4, 1., 'out'), (30, 1.08)))
+    frappe(S, k, TN, 'tournant2', EN, 'joue1', 680, 625, e, 1, fond_comme(S, S.g, k, 1, 6.5, 40), 'vert', roul=-5, tenu=14, r=600, etin=(200, 255, 170), A_=46, R=270, ejec=6.5, z=((0, 1.05), (4, .93, 'out'), (30, .97)))
 
 
 @M.plan(3, sons=[(0, 'corps', 1.), (0, 'gravats', .5), (6, 'voix/combat_hommes/effort_tension_homme_01', .7), (10, 'ambiance/vent/vent_parc_01', .5)])

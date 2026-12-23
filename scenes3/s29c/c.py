@@ -1,6 +1,67 @@
 """Acte C (refrain 1) : Erzo prend le dessus — temps 36 à 92."""
 from .base import *
+from .base import _e
 from .ab import BOULE_F, COURSE_E, COURSE_F
+
+LIEU.update(c7='cour', c9='cour', c10='cour')
+PARC = 2340.                                      # c6 à c11 : le même coin du jardin (c6 y arrive en courant)
+
+
+def plante(c, i, px, py, X, Y, e, vers, rot=0., sx=1., sy=1.):
+    """Où poser le centre du perso pour que son pixel de planche (px, py) tombe exactement en (X, Y)."""
+    cx, _, cy = corps(c, i)
+    f = 1 if vers == compo.SENS.get(c, 1) else -1
+    a, b, r = (px + .5 - cx) * f * e * sx, (py + .5 - cy) * e * sy, math.radians(rot)
+    return X - a * math.cos(r) + b * math.sin(r), Y - a * math.sin(r) - b * math.cos(r)
+
+
+def point(c, i, px, py, x, y, e, vers, rot=0., sx=1., sy=1.):
+    """L'inverse : où tombe à l'écran le pixel (px, py) d'un perso centré en (x, y)."""
+    a, b = plante(c, i, px, py, 0., 0., e, vers, rot, sx, sy)
+    return x - a, y - b
+
+
+def jardin(S, d=0., v=0., hor=700, z=1.75, dy=0., lum=.95):
+    """Le coin de jardin de c6 à c11 : toujours la même haie et la même allée ; la caméra s'y déplace de d px."""
+    c = S.cam
+    S.cam = Cam(960, 640 + dy + (c.y - 540) * .8, z + (c.z - 1) * .8, c.r)
+    course(S, max(v, 1.), hor=hor, t=(PARC + d) / max(v, 1.), lignes=False)
+    S.cam = c
+    if lum < 1:
+        S.assombrit(lum)
+
+
+def coup(S, k, A, V, X, Y, e, vers, suite=(), v=(0., 0., 0.), tenu=5, da=1.2, ra=0., rv=0., sol=None, coul='feu', r=430, R=230, A_=26,
+         var=0, tient=9, versV=None, apres=(), dirn=None, eV=None, rayons=True):
+    """Coup porté au pixel. A et V = (planche, image, px, py) : le point qui frappe est posé sur le point frappé, en (X, Y).
+    Ils restent collés `tenu` images, puis la victime part, v = (vitesse vers l'avant du coup, vitesse verticale, gravité),
+    en changeant de pose : suite = ((k, image), ...). apres = la même chose pour l'attaquant. sol = y où ses pieds s'arrêtent."""
+    (cA, iA, ax, ay), (cV, iV, vx, vy) = A, V
+    eV, versV = eV or e, versV or -vers
+    X += da * min(k, 12) * vers
+    xa, ya = plante(cA, iA, ax, ay, X, Y, e, vers, ra)
+    xv, yv = plante(cV, iV, vx, vy, X, Y, eV, versV)
+
+    def ou(k):
+        q = max(0., k - tenu)
+        i = iV
+        for k0, j in suite:
+            i = j if k >= k0 else i
+        y = yv + v[1] * q + .5 * v[2] * q * q
+        return i, xv + v[0] * q * vers, min(y, pieds(cV, i, sol, eV)) if sol else y, q
+    impact_fort(S, k, X, Y, coul, r=r, var=var, tenu=tient, dirn=dirn, ray=rayons)
+    i, x, y, q = ou(k)
+    if q > 1 and abs(v[0]) + abs(v[1]) > 12:
+        for n in (2, 1):
+            j, xx, yy, _ = ou(k - n)
+            S.perso(cV, i, xx, yy, eV, vers=versV, rot=rv * clamp(q / 6), al=.24 / n)
+    g = kf(k, (0, 1.12), (3, 1., 'out'))                          # écrasé par le choc, puis il reprend sa forme
+    S.perso(cV, i, x + 5 * (-1) ** k * clamp(1 - k / 6), y, eV, vers=versV, rot=rv * clamp(q / 6), sx=2 - g, sy=g)
+    for k0, j in apres:
+        iA = j if k >= k0 else iA
+    S.perso(cA, iA, xa, ya if not (apres and sol and k >= apres[0][0]) else pieds(cA, iA, sol, e), e, vers=vers, rot=ra)
+    impact_devant(S, k, X, Y, R, var, A=A_)
+    return x, y
 
 
 @M.plan(2, sons=[(0, 'mega', 1.), (0, 'crash', 1.1), (2, 'mal', .8), (12, 'cailloux', .7)])
@@ -44,69 +105,110 @@ def c2_erzo_fonce(S):
 
 @M.plan(1, sons=[(6, 'souffle', 1.2)])
 def c3_poing_geant(S):
-    """Le poing vient droit sur nous."""
+    """Le poing vient droit sur nous : à la dernière image, le gant remplit le cadre."""
     t = S.t
-    decor(S, z=kf(t, (0, 1.7), (S.n, 2.3, 'in')), flou=kf(t, (0, 2), (S.n, 14, 'in')), lum=.8)
-    e = kf(t, (0, 13), (5, 17), (S.n, 74, 'in'))
-    i = '24_7' if t > 4 else '24_10'
+    u = kf(t, (4, 0.), (S.n - 1, 1., 'in'))
+    decor(S, z=1.7 + .6 * u, flou=2 + 12 * u, lum=.8)
     S.cam.r = kf(t, (0, 4), (S.n, -8))
-    S.perso(E, i, kf(t, (0, 900), (5, 960), (S.n, 1880, 'in')), kf(t, (0, 560), (S.n, 380, 'in')), e, vers=-1)
+    e = kf(t, (0, 13), (4, 15.5, 'out')) if t < 4 else 15.5 + 66 * u
+    i, g = ('24_6', (5, 22)) if t < 3 else ('24_10', (9, 15)) if t < 5 else ('24_7', (10, 15))
+    X, Y = 900 + 60 * u, kf(t, (0, 600), (4, 560), (S.n - 1, 540))
+    if t > 6:                                                    # le poing traîne sa lumière derrière lui
+        S.lumiere(X, Y, 9 * e, ORANGE, .55 * u + .2)
+    S.perso(E, i, *plante(E, i, *g, X, Y, e, -1), e, vers=-1)
+    S.secoue(3, 16 * u, 14)
 
 
-@M.plan(2, sons=[(2, 'mega', 1.), (2, 'crash', 1.2), (0, 'pop', .7), (14, 'gravats', .9), (18, 'verre_gros', .7)])
+@M.plan(2, sons=[(2, 'mega', 1.), (2, 'crash', 1.2), (0, 'pop', .7), (14, 'gravats', .9), (18, 'dash', .9), (18, 'verre_gros', .6)])
 def c4_mur_explose(S):
-    """Le faux Evan s'est baissé : le poing traverse le mur."""
+    """Le poing traverse le mur : le faux Evan a glissé dessous et file à droite ; Erzo se retourne et le prend en chasse."""
     t = S.t
     if t < 2:
         return S.noir_etoile(620, 470, 620, inv=t == 1)
     k = t - 2
     S.cam.z = kf(k, (0, 1.22), (5, 1., 'out'), (30, 1.05))
-    S.cam.r = 5
+    S.cam.r = kf(k, (0, 5), (12, 5), (22, 1))
     mur_file(S, 0, ton=(.86, .80, .82))
-    trou(S, 470, 430, kf(k, (0, 260), (5, 430, 'out')), 8, 1., (150, 200, 236))
+    S.fond('sol_course', 900, 812, 1.15, p=1.)
+    trou(S, 470, 400, kf(k, (0, 260), (5, 400, 'out')), 8, 1., (150, 200, 236))
     S.eclat(470, 430, 560, k, 'sable', 2, 15, tenu=5, dirn=180)
-    S.debris(430, 430, k, 34, 46, dirn=190, ouv=70, taille=(18, 74), coul=((206, 184, 168), (160, 134, 124), (236, 220, 206)))
+    S.debris(430, 430, k, 34, 46, dirn=190, ouv=70, taille=(18, 74), coul=((206, 184, 168), (160, 134, 124), (236, 220, 206)), sol=930)
     for j in range(5):
         S.fumee(420 - 90 * j, 330 + 120 * (j % 3), 260, k + j * 1.5, 30, var=j, n=13, dirn=180)
-    S.perso(E, '1_15', 960, 600, 16, vers=-1, rot=3)
-    # lui file dessous
-    x = kf(k, (0, 640), (12, 1100, 'in2'), (22, 2300, 'in2'))
-    S.cone(x - 700, 930, x, 900, 10, 130, CYAN, .8)
-    S.perso(F, '34_1' if k < 6 else COURSE_F[t % 4], x, 880, 11, vers=1, etire=(0, 1.15))
+    sol, e = 935, 15.5
+    if k < 11:                                                   # le poing reste planté dans le trou
+        S.perso(E, '1_15', *plante(E, '1_15', 3, 17, 610, sol - 19 * e, e, -1), e, vers=-1, ombre=sol)
+    elif k < 17:                                                 # demi-tour sur place
+        i, v = ('24_6', -1) if k < 14 else ('1_19', 1)
+        S.perso(E, i, 960, sol, e, vers=v, anc='p', ombre=sol)
+    else:                                                        # départ en trombe
+        xe = kf(k, (17, 960), (30, 2330, 'in2'))
+        S.cone(960, 760, xe, 760, 20, 200, ORANGE, .8)
+        S.perso(E, COURSE_E[k // 2 % 6], xe, sol, e, vers=1, anc='p', etire=(0, 1. + .02 * (k - 17)), ombre=sol)
+        for j in range(3):
+            S.fumee(920 - 70 * j, sol - 20, 150, k - 17 + j, 20, var=20 + j, n=10, dirn=190)
+    # lui, au premier plan : une glissade, puis la course
+    x = kf(k, (0, 470), (6, 1090, 'out'), (15, 2350, 'in2'))
+    S.cone(x - 700, 950, x - 40, 930, 10, 130, CYAN, .8)
+    S.perso(F, '31_17' if k < 8 else COURSE_F[t % 4], x, 985, 14.5, vers=1, anc='p')
+    if k < 9:
+        S.fumee(x - 160, 970, 120, 2 + k % 6, 20, var=30, n=8, dirn=200)
     S.secoue(k, 60, 16)
 
 
-@M.plan(4, sons=[(0, 'dash', .8), (8, 'gros', .9), (24, 'bloc', 1.), (40, 'gros', 1.), (54, 'souffle', .8)])
+@M.plan(4, sons=[(0, 'dash', .8), (8, 'gros', .9), (13, 'souffle', .8), (24, 'bloc', 1.), (40, 'gros', 1.), (54, 'souffle', .9)])
 def c5_course_au_mur(S):
-    """Course-poursuite le long de la façade : trois chocs, en plein sprint."""
-    t = S.t
+    """Course-poursuite le long de la façade : Erzo rattrape le faux Evan (poing contre poing), l'autre saute par-dessus lui,
+    revient (pied contre pied), dernier choc (poing contre poing), puis il se lance en toupie."""
+    t, e, sol = S.t, 10.5, 885
     S.cam.r = kf(t, (0, 5), (S.n, -5))
     S.cam.z = 1.04 + .04 * math.sin(t * .1)
     mur_file(S, 118, ech=.62, y=-120)
     S.fond('sol_course', 118 * t, 830, 1., flou=(88, 1))
-    # ils se rapprochent, se cognent, s'écartent
-    H = (8, 24, 40)
-    d = min([abs(t - h) if t >= h - 5 else 99 for h in H] + [99])
-    ec = kf(t, (0, 430), (8, 150, 'in2'), (16, 400, 'out'), (24, 150, 'in2'), (32, 400, 'out'), (40, 150, 'in2'), (52, 560, 'out'), (S.n, 700))
-    c = 1000 + 60 * math.sin(t * .12)
+    H, tenu = (8, 24, 40), 4
     n = sum(t >= h for h in H)
     kk = t - H[n - 1] if n else 99
-    ia = ('29_0', '30_9', '32_1')[max(0, n - 1)] if kk < 7 else COURSE_F[t % 4]
-    ie = ('1_14', '9_11', '10_3')[max(0, n - 1)] if kk < 7 else COURSE_E[t // 2 % 6]
-    yb = 700 - (90 * math.sin(clamp((t - 16) / 16) * math.pi))
-    xf, xe = c - ec, c + ec
-    S.cone(xf - 900, yb + 10, xf, yb, 10, 150, CYAN, .7)
-    S.cone(xe - 900 if kk >= 7 else xe + 700, yb + 10, xe, yb, 10, 150, ORANGE, .7)
-    if kk < 12:
-        S.eclat(c, yb - 20, 330, kk, ('feu', 'bleu', 'feu')[n - 1], n, 11, tenu=3)
-        S.onde(c, yb, 100 + 80 * kk, .55 * (1 - kk / 12))
-    vf = 1
-    S.perso(F, ia, xf, yb, 10.5, vers=vf)
-    S.perso(E, ie, xe, yb, 10.5, vers=-1 if kk < 7 else 1)
-    if kk < 5:
-        impact_devant(S, kk, c, yb - 10, 150, n, A=24)
-    if d < 3 and t < H[-1] + 1:
-        S.zfin = 1.05
+    # (image, pixel qui frappe) de chacun, sens du faux Evan, point de contact
+    C = ((F, '29_0', 36, 18, E, '1_14', 2, 17, -1, 985, 706), (F, '30_9', 29, 9, E, '9_11', 2, 15, 1, 985, 640), (F, '32_1', 41, 17, E, '10_3', 2, 17, 1, 985, 700))
+    ce, re, rf = COURSE_E[t // 2 % 6], pieds(E, '3_19', sol, e), pieds(F, '17_0', sol, e)
+    if kk < tenu:
+        cF, iF, fx, fy, cE, iE, ex, ey, vf, X, Y = C[n - 1]
+        X += 4 * (-1) ** t
+        (xf, yf), (xe, ye), ve = plante(cF, iF, fx, fy, X, Y, e, vf), plante(cE, iE, ex, ey, X, Y, e, -vf), -vf
+    elif n == 0:                                                 # Erzo remonte sur lui
+        xf, xe, vf, ve = kf(t, (0, 1420), (8, 1215, 'in2')), kf(t, (0, 420), (8, 690, 'in2')), 1 if t < 6 else -1, 1
+        iF, iE, yf, ye = COURSE_F[t % 4] if t < 6 else '28_2', ce if t < 7 else '1_13', rf, re
+    elif n == 1:                                                 # saute-mouton : la boule passe au-dessus d'Erzo
+        u = clamp((t - 12) / 9)
+        xf, yf, vf = kf(t, (12, 1200), (21, 640, 'lin'), (24, 790, 'in2')), rf - 330 * math.sin(math.pi * u), 1
+        iF = BOULE_F[t % 4] if t < 21 else '28_14'
+        xe, ye, ve = kf(t, (12, 720), (21, 1230), (24, 1190)), re, 1 if t < 20 else -1
+        iE = ce if t < 20 else '9_8'
+        ye = re if t < 20 else pieds(E, '9_8', sol, e)
+    elif n == 2:
+        xf, yf, vf = kf(t, (28, 830), (33, 620, 'out'), (40, 720, 'in2')), rf, 1
+        xe, ye, ve = kf(t, (28, 1180), (33, 1350, 'out'), (40, 1240, 'in2')), re, 1 if t < 37 else -1
+        iF, iE = COURSE_F[t % 4] if t < 38 else '28_2', ce if t < 37 else '1_13'
+    else:                                                        # il décroche, accélère et part en toupie ; Erzo freine et lui fait face
+        xf, yf, vf = kf(t, (44, 710), (52, 500, 'out'), (S.n, 800, 'in2')), rf, 1
+        iF = COURSE_F[t % 4] if t < 54 else boucle(ids('evan2', '37_18', '37_25'), t - 54, 1)
+        xe, ye, ve = kf(t, (44, 1240), (52, 1440, 'out'), (S.n, 1470)), re, 1 if t < 53 else -1
+        iE = ce if t < 53 else '1_12'
+        if t >= 53:
+            ye = pieds(E, iE, sol, e)
+            for j in range(3):
+                S.fumee(xe - 60 - 90 * j, sol - 12, 84, (t - 53 + 4 * j) % 14, 14, var=j, n=7, dirn=190)
+    if kk >= tenu:
+        S.cone(xf - 900 * (1 if iF not in BOULE_F else .4), yf + (10 if iF not in BOULE_F else 120), xf - 30, yf, 10, 150, CYAN, .7)
+        S.cone(xe - 900, ye + 10, xe - 30, ye, 10, 150, ORANGE, .7)
+    if n and kk < 12:
+        X, Y = C[n - 1][-2:]
+        S.eclat(X, Y, 300, kk, ('feu', 'bleu', 'feu')[n - 1], n, 11, tenu=2)
+        S.onde(X, Y, 100 + 80 * kk, .55 * (1 - kk / 12))
+    S.perso(F, iF, xf, yf, e, vers=vf)
+    S.perso(E, iE, xe, ye, e, vers=ve)
+    if n and kk < 5:
+        impact_devant(S, kk, X, Y, 130, n, A=24)
 
 
 @M.plan(1, sons=[(0, 'souffle', 1.), (6, 'dash', .7)])
@@ -115,183 +217,272 @@ def c6_toupie(S):
     t = S.t
     S.cam.r = -4
     pres(S, 130)
-    x = kf(t, (0, 260), (S.n, 860, 'in2'))
-    S.cone(x - 900, 560, x, 560, 60, 360, CYAN, .7)
-    S.perso(F, boucle(ids('evan2', '37_18', '37_25'), t, 2), x, 560, 17, vers=1)
+    x, y = kf(t, (0, 260), (S.n, 860, 'in2')), kf(t, (0, 580), (S.n, 520, 'in2'))
+    S.cone(x - 900, y + 20, x, y, 60, 360, CYAN, .7)
+    S.perso(F, boucle(ids('evan2', '37_18', '37_25'), t, 2), x, y, 17, vers=1)
 
 
-@M.plan(1.5, sons=[(2, 'bloc', 1.3), (2, 'gros', .7), (10, 'garde', 1.), (8, 'voix/film2/erzo_v2_2', 1.)])
+@M.plan(1.5, sons=[(2, 'bloc', 1.3), (2, 'gros', .7), (10, 'garde', 1.), (3, 'voix/film2/erzo_v2_2', 1.)])
 def c7_bloque_la_jambe(S):
     """L'avant-bras d'Erzo arrête tout net."""
-    t = S.t
+    t, e, X, Y = S.t, 16, 925, 470
+    S.cam.r = -5
     if t < 2:
-        S.cam.r = -5
-        decor(S)
-        S.perso(EN, 'bloque_pied1', 1330, 620, 19, vers=-1)
-        return elan(S, t, 2, F, '37_20', 0, 560, 600, 19, 1, CYAN)
+        jardin(S)
+        S.perso(EN, 'bloque_pied1', *plante(EN, 'bloque_pied1', 2, 11, X, Y, e, -1), e, vers=-1)
+        return elan(S, t, 2, F, '37_20', 0, 560, 450, e, 1, CYAN)
     k = t - 2
-    frappe(S, k, F, '33_4', EN, 'bloque_pied1', 610, 610, 19, 1, True, 'bleu', prof=5, rv=0, dv=.7, da=.7, roul=-5, tenu=12, etin=(255, 240, 190), ejec=0.)
-    S.titre('Erzo: Je t\'ai eu.', ERZO_C) if k > 5 else None
+    S.cam.z = kf(k, (0, 1.14), (4, 1., 'out'), (24, 1.05, 'lin'))
+    jardin(S)
+    coup(S, k, (F, '33_4', 40, 18), (EN, 'bloque_pied1', 3, 11), X, Y, e, 1, coul='bleu', tient=12, da=.7, r=400)
+    je_t_ai_eu(S)
 
 
-@M.plan(2.5, sons=[(0, 'claque', 1.), (2, 'souffle', .8), (12, 'souffle', 1.), (22, 'souffle', 1.2), (31, 'mega', 1.), (31, 'sol', 1.2)])
+def je_t_ai_eu(S):
+    """La réplique, sur un voile sombre : elle reste de c7 jusqu'au début du tournoiement."""
+    c, S.cam = S.cam, Cam()
+    S.ombre(960, 985, 640, .62)
+    S.cam = c
+    S.titre('Erzo: Je t\'ai eu.', ERZO_C)
+
+
+# Erzo pendant le tournoiement, tous les 45° à partir de la gauche : (planche, image, sens, pixel des mains)
+TOUR_E = ((EN, 'attrape_jambe1', -1, 6, 15), (E, '17_7', -1, 5, 8), (E, '17_8', -1, 17, 11), (E, '17_7', 1, 5, 8),
+          (EN, 'attrape_jambe1', 1, 6, 15), (E, '17_13', 1, 6, 23), (E, '17_12', -1, 17, 19), (E, '17_13', -1, 6, 23))
+
+
+def au_bout_des_bras(S, X, Y, a, e, al=1., vertical=False):
+    """Le faux Evan tenu par la cheville en (X, Y), le corps tendu par la vitesse dans la direction a (degrés)."""
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    v = 1 if c < 0 else -1                                       # la tête est toujours au bout, les pieds dans les mains d'Erzo
+    if vertical:
+        rot, sx = -math.degrees(math.atan2(s, abs(c))) * v, 1.
+    else:
+        rot, sx = -(clamp(math.degrees(math.atan2(.3 * s, max(abs(c), .4))), -32, 32) - 12) * v, max(.55, abs(c))
+        e *= 1 + .2 * s
+    S.perso(F, '26_7', *plante(F, '26_7', 33, 5, X, Y, e, v, rot, sx), e, vers=v, rot=rot, sx=sx, al=al, teinte=(CYAN, .4) if al < 1 else None)
+
+
+@M.plan(2.5, sons=[(0, 'claque', 1.), (5, 'souffle', .8), (14, 'souffle', 1.), (22, 'souffle', 1.2), (31, 'mega', 1.), (31, 'sol', 1.2)])
 def c8_marteau(S):
-    """Il garde la jambe, fait deux tours et l'écrase par terre."""
-    t = S.t
-    h = 31
+    """Il garde la jambe, le fait tourner autour de lui, le passe par-dessus sa tête et l'écrase par terre."""
+    t, h, sol, e = S.t, 31, 900, 12.
     if t == h:
         return S.blanc()
     if t < h:
-        S.cam.r = kf(t, (0, 0), (h, 14, 'in2'))
-        S.cam.z = kf(t, (0, 1.2), (6, 1.02, 'out'), (h, 1.15, 'in2'))
-        course(S, 0, hor=620, lignes=False)
-        if t < 5:                                                   # d'abord : les deux mains sur la cheville
-            xv, yv, X, Y = contact(F, '33_4', 560, 640, 13, 1, EN, 'attrape_jambe1', -1)
-            fx, fy = repere(EN, 'attrape_jambe1', 'frappe', -1)
-            S.perso(F, '33_4', 560, 640, 13, vers=1)
-            S.perso(EN, 'attrape_jambe1', X - fx * 13, Y - fy * 13, 13, vers=-1)
-            return
-        a0 = kf(t, (0, 0.), (h - 7, 540 + 0., 'in2'), (h, 900., 'lin'))
-        L = []
-        for j in range(5, -1, -1):
-            a = math.radians(a0 - j * (3 + t * .7))
-            z = math.sin(a)
-            haut = kf(t, (h - 7, 0), (h, 0))
-            L.append((z, '53_2' if math.cos(a) < 0 else '53_3', 960 + 440 * math.cos(a), 620 + 120 * z - haut, 9.5 + 3.4 * z,
-                      1 if math.cos(a) < 0 else -1, 1. if j == 0 else .5 - .08 * j))
-        for dv in (0, 1):
-            for z, im, x, y, e, v, al in L:
-                if (z >= 0) == bool(dv):
-                    S.perso(F, im, x, y, e, vers=v, al=al, teinte=(CYAN, .4) if al < 1 else None)
-            if dv == 0:
-                S.perso(E, f'17_{6 + int((a0 - 180) / 45 + .5) % 8}', 960, 700, 12, vers=-1, ombre=890)
-        S.lumiere(960, 880, 620 + 20 * (t % 3), CREME, .45, 'anneau', sy=.24)
+        S.cam.r = kf(t, (0, -5), (6, 0), (h, 8, 'in2'))
+        S.cam.z = kf(t, (0, 1.3), (6, 1.04, 'out'), (22, 1.04), (27, .84))
+        S.cam.y = kf(t, (0, 600), (6, 560), (22, 560), (27, 470))
+        jardin(S, hor=680, z=1.4)
+        if t < 14:
+            je_t_ai_eu(S)
+        if t < 5:                                                # d'abord : les deux mains sur la cheville
+            i = 'attrape_jambe1'
+            x, y = 960 + (0, 0, 0, 14, 30)[t], pieds(EN, i, sol, e)
+            X, Y = point(EN, i, 6, 15, x, y, e, -1)
+            S.ombre(x, sol, 170, .4)
+            S.perso(F, '33_4', *plante(F, '33_4', 36, 18, X, Y, e, 1), e, vers=1)
+            return S.perso(EN, i, x, y, e, vers=-1)
+        S.ombre(960, sol, 300, .4)
+        S.lumiere(960, sol - 6, 560 + 20 * (t % 3), CREME, .4, 'anneau', sy=.24)
         for j in range(2):
-            S.fumee(960 + (-420, 420)[j], 900, 130, (t + j * 9) % 27, 26, var=j + t // 27, n=8)
-        return
+            S.fumee(960 + (-420, 420)[j], sol, 130, (t + j * 9) % 27, 26, var=j + t // 27, n=8)
+        if t < 26:                                               # un tour et demi, à plat
+            a0 = 180 + 540 * _e((t - 5) / 21, 'in2')
+            va = 2 * 540 * (t - 5) / 21 ** 2
+            c, i, v, px, py = TOUR_E[int(round((a0 - 180) / 45)) % 8]
+            y = pieds(c, i, sol, e)
+            X, Y = point(c, i, px, py, 960, y, e, v)
+            devant = math.sin(math.radians(a0)) > .35
+            if devant:
+                S.perso(c, i, 960, y, e, vers=v)
+            for j in range(4, 0, -1):                            # la traînée du corps qui tourne
+                a = a0 - j * va * .24
+                if a > 180:
+                    q = math.radians(a)
+                    au_bout_des_bras(S, 960 + 170 * math.cos(q), Y + 40 * math.sin(q) - 40 * math.sin(math.radians(a0)), a, e, .46 - .09 * j)
+            au_bout_des_bras(S, X, Y, a0, e)
+            if not devant:
+                S.perso(c, i, 960, y, e, vers=v)
+            return
+        k = t - 26                                               # par-dessus la tête, de la droite à la gauche
+        th = (12, 50, 92, 130, 158)[k]
+        i, v, px, py = (('attrape_jambe1', 1, 6, 15), ('marteau1', 1, 20, 6), ('marteau1', -1, 20, 6), ('marteau1', -1, 18, 6), ('lance1', -1, 5, 12))[k]
+        y = pieds(EN, i, sol, e)
+        X, Y = point(EN, i, px, py, 960, y, e, v)
+        S.croissant(960, Y + 60, 470, 0, -th, 150, CYAN, .5)
+        au_bout_des_bras(S, X, Y, -th, e, vertical=True)
+        return S.perso(EN, i, 960, y, e, vers=v)
     k = t - h - 1
-    S.cam.z = kf(k, (0, 1.3), (6, 1.1, 'out'))
-    S.cam.y = 600
-    course(S, 0, hor=620, lignes=False)
-    S.fissures(700, 900, 620, 2, 14, 12, plat=.3)
-    S.fumee(700, 880, 420, k + 2, 22, n=26, plat=.6)
-    S.eclat(700, 850, 520, k, 'feu', 4, 12, dirn=-90)
-    S.perso(F, '49_3', 700, 800 - 14 * k, 11, vers=1, rot=-6)
-    S.perso(EN, 'lance1' if k < 9 else 'crochet3', 1130, 890, 12, vers=-1, anc='p', ombre=892)
-    S.debris(700, 880, k, 22, 44)
+    S.cam.z, S.cam.y = kf(k, (0, 1.25), (6, 1.06, 'out')), 590
+    jardin(S, hor=680, z=1.4)
+    S.fissures(640, 912, 620, 2, 14, 12, plat=.3)
+    S.fumee(640, 890, 420, k + 2, 22, n=26, plat=.6)
+    S.eclat(660, 860, 520, k, 'feu', 4, 12, dirn=-90)
+    xe = 1080
+    y = pieds(EN, 'lance1', 905, e)
+    X, Y = point(EN, 'lance1', 5, 17, xe, y, e, -1)
+    if k < 3:                                                    # le dos dans les dalles, la cheville encore dans les mains
+        S.perso(F, '10_3', plante(F, '10_3', 31, 13, X, Y, e, 1)[0], pieds(F, '10_3', 925, e), e, vers=1)
+    else:                                                        # il rebondit
+        S.perso(F, '10_2', X - 190 - 5 * (k - 3), pieds(F, '10_2', 915, e) - 34 * (k - 2) + 1.5 * (k - 2) ** 2, e, vers=1, rot=6 * (k - 3))
+    S.perso(EN, 'lance1', xe, y, e, vers=-1, ombre=905)
+    S.debris(640, 890, k, 22, 44)
     S.secoue(k, 60, 14)
 
 
 @M.plan(1, sons=[(3, 'gros', 1.2), (4, 'aie', .7)])
 def c9_crochet_corps(S):
-    t = S.t
+    """Il rebondit encore : crochet dans le ventre, il se plie en deux."""
+    t, e, X, Y = S.t, 16, 820, 680
+    S.cam.r = kf(t, (0, 2), (3, 6))
     if t < 3:
-        S.cam.r = 6
-        decor(S)
-        S.perso(F, '50_3', 700, 560, 18, vers=1)
-        elan(S, t, 3, EN, 'crochet1', 1900, 1250, 640, 18, -1, ORANGE)
+        jardin(S, d=-120)
+        x, y = plante(F, '50_0', 17, 22, X, Y, e, 1)
+        S.perso(F, '10_2' if t < 1 else '53_3', x - 30 + 10 * t, y + 60 - 30 * t, e, vers=1, rot=18 - 6 * t)
+        elan(S, t, 3, EN, 'crochet1', 1640, 1260, 690, e, -1, ORANGE)
         return
-    frappe(S, t - 3, EN, 'crochet2', F, '50_0', 1200, 640, 19, -1, True, 'feu', prof=8, yv=560, rv=-6, dy=-1.5, roul=6, tenu=8)
+    k = t - 3
+    S.cam.z = kf(k, (0, 1.14), (4, 1., 'out'), (13, 1.05, 'lin'))
+    jardin(S, d=-120 - 9 * max(0, k - 5))
+    coup(S, k, (EN, 'crochet2', 2, 18), (F, '50_0', 17, 22), X, Y, e, -1, ((6, '50_1'),), (11, -5, .8), sol=930, tient=8, da=2.)
 
 
 @M.plan(1, sons=[(3, 'gros', 1.2), (3, 'aie', .6)])
 def c10_direct_visage(S):
-    t = S.t
+    """Plié en deux, il prend le direct en pleine figure."""
+    t, e, X, Y = S.t, 20, 830, 560
+    S.cam.r = -6
+    x, y = plante(F, '48_1', 23, 13, X, Y, e, 1)
     if t < 3:
-        S.cam.r = -6
-        decor(S, d=-90 * t, v=90)
-        elan(S, t + 1, 3, E, '1_6', 2000, 1180, 470, 26, -1, ORANGE, w=(40, 420))
+        jardin(S, d=-330 - 20 * t, v=20)
+        S.perso(F, '50_1' if t < 2 else '50_2', x + 10, pieds(F, '50_1', 950, e), e, vers=1)
+        elan(S, t, 3, E, '1_6', 2150, 1330, 570, e, -1, ORANGE, w=(40, 380))
         return
-    frappe(S, t - 3, E, '1_15', F, '48_1', 1330, 640, 22, -1, True, 'feu', prof=5, yv=710, rv=13, roul=-7, tenu=8, r=520)
+    k = t - 3
+    S.cam.z = kf(k, (0, 1.12), (4, 1., 'out'), (13, 1.05, 'lin'))
+    jardin(S, d=-400 - 14 * max(0, k - 5))
+    coup(S, k, (E, '1_15', 2, 17), (F, '48_1', 23, 13), X, Y, e, -1, ((8, '53_1'),), (20, 0, 0), sol=965, tient=8, r=500, rv=-7)
 
 
-@M.plan(1.5, sons=[(2, 'gros', 1.1), (2, 'mal', .6), (14, 'dash', .7)])
+@M.plan(1.5, sons=[(2, 'gros', 1.1), (2, 'mal', .6), (8, 'dash', .8)])
 def c11_pied_menton(S):
-    """Coup de pied au menton : il décolle."""
-    t = S.t
-    if t < 2:
-        S.cam.r = 4
-        decor(S)
-        S.perso(F, '48_2', 760, 600, 18, vers=1)
-        return elan(S, t, 2, E, '9_9', 1700, 1260, 660, 18, -1, ORANGE)
+    """Le pied remonte sous le menton : la tête part en arrière, il décolle ; la caméra recule et le suit."""
+    t, e, sol = S.t, 15, 935
     k = t - 2
-    if k < 13:
-        frappe(S, k, E, '9_11', F, '49_1', 1220, 660, 18, -1, True, 'feu', prof=5, yv=470, rv=4, dy=-4, roul=4, tenu=7)
-        return
-    k -= 13
-    S.cam.r = 6
-    pres(S, 90, -1)
-    y = 470 - 60 * k
-    S.cone(700, 1200, 640, y, 40, 230, CYAN, .8)
-    S.perso(F, '49_2', 640, y, 13, vers=1, etire=(90, 1.25))
-    S.perso(E, '9_12', 1220, 660, 13, vers=-1)
+    S.cam.z = kf(k, (0, 1.12), (4, 1., 'out'), (6, .98), (15, .74))
+    S.cam.y = kf(k, (0, 560), (6, 530), (16, 390))
+    S.cam.r = kf(k, (0, 4), (18, 1))
+    jardin(S, d=-560)
+    X = 850
+    if k < 0:                                                    # sonné, debout ; Erzo arme le pied au ras du sol
+        S.perso(F, '53_1', X - 60, sol, e, vers=1, anc='p')
+        x = 1190 - 50 * t
+        S.cone(x + 700, 780, x, 700, 20, 200, ORANGE, .7)
+        return S.perso(E, '18_17', x, sol, e, vers=-1, anc='p')
+    iE, px, py = ('18_16', 2, 18) if k < 2 else ('18_15', 2, 12)
+    ye = pieds(E, iE, sol, e) - 8 * min(k, 6)
+    xe = X + 290
+    Xc, Yc = point(E, iE, px, py, xe, ye, e, -1)
+    iF, fx, fy = ('77_13', 14, 16) if k < 2 else ('77_14', 15, 17)
+    x, y = plante(F, iF, fx, fy, Xc + 14, Yc, e, 1)
+    q = max(0, k - 6)
+    if q:                                                        # il décolle, en arrière
+        iF = '77_14' if q < 2 else '26_4' if q < 5 else '26_5' if q < 8 else '26_6'
+        x, y = x - 7 * q, y - 25 * q - 1.3 * q * q
+        S.cone(Xc - 10, Yc + 60, x + 10, y + 120, 30, 190, CYAN, .75)
+    impact_fort(S, k, Xc, Yc, 'feu', r=430, tenu=5, dirn=-90)
+    if k < 6:
+        S.croissant(xe - 40, ye, 330, 70, 190, 110, BLANC, .8 * clamp(1 - k / 6))
+    S.perso(F, iF, x, y, e, vers=1, etire=(90, 1. + .02 * min(q, 8)))
+    if k < 11:
+        S.perso(E, iE, xe, ye, e, vers=-1)
+    else:                                                        # retombé sur ses pieds, il le regarde partir
+        S.perso(E, '18_17' if k < 13 else '0_16', xe, sol, e, vers=-1, anc='p', ombre=sol)
+    impact_devant(S, k, Xc, Yc, 220, A=28)
 
 
-@M.plan(1.5, sons=[(0, 'pop', 1.), (6, 'pop', .8), (12, 'pop', .8), (18, 'dash', .6)])
+@M.plan(1.5, sons=[(0, 'souffle', .6), (6, 'pop', 1.), (12, 'pop', .8), (18, 'pop', .8), (19, 'dash', .6)])
 def c12_disparait(S):
-    """Il disparaît, réapparaît partout. Erzo ne bouge pas : il écoute."""
+    """Il retombe… et disparaît en l'air, réapparaît partout. Erzo ne bouge pas : il écoute."""
     t = S.t
-    S.cam.z = kf(t, (0, 1.), (S.n, 1.3, 'in2'))
+    S.cam.z = kf(t, (0, 1.), (S.n, 1.06, 'in2'))
     cour(S, 520, ecole=False)
-    S.ton((.62, .68, .92))
-    P = [(330, 700, 6), (1610, 640, 5), (700, 960, 9), (1500, 980, 9.5)]
+    S.ton((.85, .88, .98))
+    P = [(430, 470, 6.5), (1580, 700, 7), (430, 820, 8.5), (1490, 830, 9)]
     n = min(3, t // 6)
     x, y, e = P[n]
     k = t - 6 * n
+    if n == 0:
+        y = -120 + 118 * t
+        S.cone(x + 30, y - 900, x, y, 10, 130, CYAN, .7)
     for j, (a, b, c) in enumerate(P[:n]):
-        S.perso(F, '5_1', a, b, c, vers=1 if a < 960 else -1, al=.28, teinte=(CYAN, .8))
+        S.perso(F, '5_1' if j else '25_30', a, b, c, vers=1 if a < 960 else -1, al=.28, teinte=(CYAN, .8))
         S.cone(a, b, *P[j + 1][:2], 4, 26, CYAN, .4)
-    S.perso(E, '0_13', 960, 860, 9, vers=-1, anc='p', ombre=862)
-    S.perso(F, COURSE_F[t % 4], x, y, e, vers=1 if x < 960 else -1, sx=.3 if k == 0 else 1.)
-    if k < 4:
+    S.perso(E, '0_13', 960, 860, 9, vers=-1 if t < 20 else 1, anc='p', ombre=862)
+    S.perso(F, '25_30' if n == 0 else COURSE_F[t % 4], x, y, e, vers=1 if x < 960 else -1, sx=.3 if k == 0 and n else 1.,
+            ombre=890 if n == 0 else None)
+    if n and k < 4:
         S.lumiere(x, y, 200, CYAN, .8 * (1 - k / 4))
 
 
-@M.plan(2, sons=[(0, 'dash', .9), (9, 'souffle', 1.2), (12, 'mega', 1.), (12, 'aie', .8)])
+@M.plan(2, sons=[(0, 'dash', .9), (9, 'souffle', 1.2), (12, 'mega', 1.), (12, 'aie', .8), (26, 'corps', .7)])
 def c13_revers(S):
-    """Coup dans son dos… il l'attendait : revers du poing sans se retourner."""
-    t = S.t
-    h = 12
+    """Coup dans son dos… il l'attendait : revers du poing en pivotant."""
+    t, h, e = S.t, 12, 17.
+    xe, ye, rE = 1190, 575, 14
+    X, Y = point(E, '25_24', 33, 26, xe, ye, e, 1, rE)
+    xv, yv = plante(F, '48_2', 18, 14, X, Y, e, 1)
     if t < h:
         S.cam.r = kf(t, (0, -3), (h, 4))
-        S.cam.z = kf(t, (0, 1.), (h, 1.16))
+        S.cam.z = kf(t, (0, 1.), (h, 1.1))
         decor(S, d=3 * t)
-        x = kf(t, (0, -300), (h, 560, 'in2'))
-        S.cone(x - 1200, 380, x, 520, 20, 220, CYAN, .9)
-        S.perso(F, '31_13', x, 520, 15, vers=1, etire=(8, 1.15))
-        S.perso(E, '25_19' if t < 7 else '25_20', 1230, 600, 18, vers=1)
-        if t > 5:
-            S.ting(1330, 450, 90 + 30 * (t - 5), (255, 220, 120), .9)
+        x, y = kf(t, (0, -300), (h, xv, 'in2')), kf(t, (0, 420), (h, yv - 40, 'in2'))
+        S.cone(x - 1200, y - 140, x, y, 20, 220, CYAN, .9)
+        S.perso(F, '31_13', x, y, e, vers=1, etire=(8, 1.12))
+        i = '25_19' if t < 6 else '25_20' if t < 9 else '25_22'
+        S.perso(E, i, xe, pieds(E, i, 930, e), e, vers=1)
+        if 5 < t < 10:
+            S.ting(xe + 60, 440, 90 + 30 * (t - 5), (255, 220, 120), .9)
         return
     if t == h:
         return S.blanc()
     if t < h + 3:
-        return S.noir_trace(1500, 660, 720, 470, var=3, etoile=t == h + 2, ep=300)
+        return S.noir_trace(1560, 380, X, Y, var=3, etoile=t == h + 2, ep=300)
     k = t - h - 3
-    S.cam.z = kf(k, (0, 1.2), (4, 1., 'out'), (20, 1.07))
-    S.cam.r = -6
-    decor(S, d=-6 * k)
-    X, Y = 800, 520
-    impact_fort(S, k, X, Y, 'feu', r=560, tenu=12)
-    S.croissant(1100, 600, 420, 20, 210, 170, BLANC, .85 * clamp(1 - k / 7)) if k < 7 else None
-    S.perso(F, '48_2', 610 - 4 * k, 540, 18, vers=1, rot=-12)
-    S.perso(E, '25_24' if k < 8 else '25_25', 1130, 600, 19, vers=-1)
-    impact_devant(S, k, X, Y, 260, A=34)
+    S.cam.z = kf(k, (0, 1.16), (4, 1., 'out'), (20, 1.04))
+    S.cam.r = -5
+    decor(S, d=36 - 5 * max(0, k - 5))
+    impact_fort(S, k, X, Y, 'feu', r=520, tenu=8)
+    q = max(0, k - 5)                                            # la tête part, il tombe à la renverse et glisse sur le dos
+    i = '48_2' if k < 5 else '53_1' if k < 7 else '53_2' if k < 9 else '53_3' if k < 12 else '53_7'
+    x, y = xv - 46 * q + .9 * q * q, min(yv - 14 * q + 3.2 * q * q, pieds(F, i, 965, e)) if q else yv
+    if k > 11:
+        for j in range(3):
+            S.fumee(x + 130 + 90 * j, 955, 100, k - 11 + 2 * j, 18, var=j, n=8)
+    S.perso(F, i, x + 6 * (-1) ** k * clamp(1 - k / 5), y, e, vers=1)
+    if k < 7:
+        S.croissant(xe - 20, ye - 10, 330, -60, -205, 150, BLANC, .8 * clamp(1 - k / 7))
+        S.perso(E, '25_24', xe, ye, e, vers=1, rot=rE)
+    else:
+        S.perso(E, '25_25', xe, pieds(E, '25_25', 930, e), e, vers=1)
+    impact_devant(S, k, X, Y, 250, A=34)
 
 
-@M.plan(2, sons=[(0, 'cri', 1.), (8, 'mega', .9), (8, 'sol', 1.3), (12, 'grondement', .8), (18, 'crash', .9)])
+@M.plan(2, sons=[(0, 'cri', 1.), (8, 'mega', .9), (8, 'sol', 1.3), (12, 'grondement', .8), (21, 'crash', .9)])
 def c14_frappe_le_sol(S):
-    """Les deux poings dans le sol : une vague de dalles court jusqu'au faux Evan."""
+    """Les deux poings dans le sol : une vague de dalles court jusqu'au faux Evan et le jette en l'air."""
     t = S.t
     h = 8
     S.cam.r = -3
     S.cam.z = kf(t, (0, 1.25), (h, 1.05, 'in2'), (S.n, 1.))
     cour(S, 470, ecole=False)
+    e, sol = 9.5, 885
     if t < h:
         y = kf(t, (0, 470), (h, 730, 'in'))
-        S.cone(1420, y - 700, 1420, y, 30, 220, ORANGE, .8)
+        S.cone(1420, y - 700, 1420, y - 60, 30, 200, ORANGE, .8)
         S.perso(EN, 'marteau1', 1420, y, 11, vers=-1, etire=(90, 1.15))
-        S.perso(F, '54_2', 420, 800, 9, vers=1, ombre=880)
+        S.perso(F, '54_2', 420, sol, e, vers=1, anc='p', ombre=sol)
         return
     k = t - h
     S.fissures(1420, 880, 520, 5, 13, 12, plat=.28)
@@ -306,12 +497,13 @@ def c14_frappe_le_sol(S):
         dal = np.array([(x - 60, 890), (x - 88 - 16 * u, 890 - H), (x + 26, 890 - H * 1.12), (x + 66, 890)])
         S.dalle([S.ecran(*p) for p in dal], 0, 3 + j, .9 if j % 2 else 1.)
         S.fumee(x, 880, 130, q, 20, var=j, n=9)
-    f = clamp((k - 13) / 4)
-    yf = 800 - kf(k, (13, 0), (24, 560, 'out'))
-    if k > 13:
-        S.cone(330, 900, 390, yf, 10, 160, CYAN, .7)
-        S.debris(380, 860, k - 13, 18, 40)
-    S.perso(F, '54_2' if k < 13 else '49_1', 390, yf, 9 + 1.5 * f, vers=1, ombre=880)
+    q = k - 12                                                   # la dalle qui se dresse sous lui le soulève, de l'image même où elle sort
+    i = '54_2' if q < 1 else '25_30' if q % 6 < 3 else '25_31'
+    y = sol if q < 1 else sol - kf(q, (0, 0), (12, 570, 'out'))
+    if q > 0:
+        S.cone(400, 900, 410, y - 90, 10, 150, CYAN, .7)
+        S.debris(390, 860, q, 18, 40)
+    S.perso(F, i, 420, y, e, vers=1, anc='p', rot=-8 * clamp(q / 6), ombre=sol if q < 1 else None)
     S.perso(EN, 'marteau3', 1420, 890, 11, vers=-1, anc='p', ombre=892)
     if k < 6:
         S.lumiere(1330, 860, 500 * (1 - k / 6), (255, 230, 170), 1., 'halo')
@@ -319,158 +511,217 @@ def c14_frappe_le_sol(S):
     S.secoue(k, 44, 24)
 
 
-@M.plan(3, sons=[(0, 'flamme', 1.), (4, 'charge', .5), (15, 'cri', 1.), (17, 'mega', 1.1), (17, 'flamme', 1.2), (18, 'mal', .8)])
+@M.plan(3, sons=[(0, 'flamme', 1.), (4, 'charge', .5), (15, 'cri', 1.), (17, 'mega', 1.1), (17, 'flamme', 1.2), (18, 'mal', .8), (24, 'dash', .9), (31, 'corps', .5), (46, 'effort', .7)])
 def c15_uppercut_feu(S):
-    """Uppercut enflammé, au moment où il retombe."""
+    """Il charge son poing ; quand l'autre retombe, uppercut enflammé dans le ventre : il part dans le ciel. Erzo lève la tête."""
     t = S.t
-    h = 17
+    h, e, sol = 17, 13., 985
     if t < h - 3:
-        S.cam.z = kf(t, (0, 1.), (h, 1.35, 'in2'))
-        S.cam.x, S.cam.y = 1010, 600
+        S.cam.z = kf(t, (0, 1.), (h, 1.3, 'in2'))
+        S.cam.x, S.cam.y = kf(t, (0, 1010), (h, 1080)), kf(t, (0, 600), (h, 660))
         S.cam.r = -5
-        decor(S, flou=5, lum=kf(t, (0, .85), (h, .5)))
-        S.perso(E, '10_4', 1090, 620, 20, vers=-1)
-        S.lumiere(1010, 700, 220 + 30 * (t % 2) + 12 * t, (255, 150, 40), .9)
-        S.aura(1000, 690, 210 + 6 * t, 230 + 6 * t, 'feu', .9, q=9)
-        S.perso(E, '10_4', 1090, 620, 20, vers=-1, al=.55)
-        S.etincelles(1000, 700, t % 9, 14, 30, (255, 190, 80), t // 9)
+        decor(S, flou=5, lum=kf(t, (0, .85), (h, .55)))
+        X, Y = point(E, '10_4', 23, 22, 1040, 620, 20, -1)       # le gant de derrière : celui qui va frapper
+        S.lumiere(X, Y, 260 + 16 * t + 30 * (t % 2), (255, 140, 40), .9)
+        S.aura(X, Y - 20, 170 + 7 * t, 210 + 9 * t, 'feu', .95, q=9)
+        S.perso(E, '10_4', 1040, 620, 20, vers=-1)
+        S.aura(X, Y - 6 * t, 96 + 4 * t, 130 + 9 * t, 'feu', .9, q=6)        # le gant brûle, de plus en plus haut
+        S.lumiere(X, Y, 90 + 4 * t, (255, 190, 90), .6, 'halo')
+        S.etincelles(X, Y, t % 9, 14, 26, (255, 190, 80), t // 9, dirn=-90, ouv=80)
         return
+    X, Y = 985, 385                                              # le point du choc
     if t < h:
         k = t - h + 3
-        S.cam.z, S.cam.r = 1.05, -2 + 3 * k                       # le poing part du sol
-        decor(S, z=1.6, hor=860, lum=.8)
-        S.perso(F, '49_1', 1000, 250 + 30 * k, 15, vers=1)
-        S.cone(1010, 1300, 1010, 760, 60, 200, ORANGE, .8)
-        return S.perso(E, '10_5', 1040, 780 - 26 * k, 15, vers=-1, etire=(90, 1.08 + .04 * k))
+        S.cam.r = -2 + 3 * k                                     # le poing part du sol
+        decor(S, z=1.6, hor=760, lum=.85)
+        x, y = plante(F, '50_0', 16, 22, X, Y, e, 1)
+        S.cone(x, y - 900, x, y - 330 + 110 * k, 10, 130, CYAN, .6)
+        S.perso(F, '25_31', x, y - 300 + 110 * k, e, vers=1)
+        x, y = 1100, pieds(E, '10_5', sol - 30 * k, e)
+        S.cone(x - 170, y + 420, x - 150, y, 60, 180, ORANGE, .8)
+        return S.perso(E, '10_5', x, y, e, vers=-1, etire=(90, 1.04 + .03 * k))
     k = t - h
-    S.cam.z = kf(k, (0, 1.24), (4, 1., 'out'), (30, 1.12, 'lin'))
-    S.cam.r = 7
-    cadre(S, (E, '10_6', 1020, 790, 15, -1), (F, '49_1', 1000, 290, 15, 1), marge=20)
-    decor(S, z=1.6, hor=860, lum=.8)
-    y = 790 - 2.2 * k
-    xv, yv, X, Y = contact(E, '10_6', 1020, y, 15, -1, F, '49_1', 1, yv=y - 330, prof=2, ou='haut')
-    Y += 40
-    impact_fort(S, k, X, Y, 'feu', r=600, tenu=17, dirn=-90)
-    S.arc_trainee([(1240 - 40 * i + 14 * i * 0, 1100 - 60 * i) for i in range(9)], 250, ORANGE, .8 * clamp(1 - k / 16))
-    S.perso(F, '49_1', X - 34, Y - 190 - 2 * k, 15, vers=1, rot=-10)
-    S.perso(E, '10_6' if k < 20 else '10_7', 1020, y, 15, vers=-1)
-    S.aura(X, Y + 10, 190, 230, 'feu', .95 * clamp(1.3 - k / 24), q=8)
-    S.etincelles(X, Y, k % 12, 22, 44, (255, 200, 90), k // 12, dirn=-90, ouv=80)
-    impact_devant(S, k, X, Y, 270, A=40)
+    m = 8                                                        # collés au poing pendant 8 images
+    S.cam.r = kf(k, (0, 7), (m, 6), (18, 0))
+    S.cam.z = kf(k, (0, 1.14), (4, 1., 'out'), (m, 1.), (15, .6), (21, .6), (27, 1.08))
+    S.cam.y = kf(k, (m, 540), (15, 330), (21, 340), (27, 660))
+    S.cam.x = kf(k, (20, 960), (27, 1030))
+    decor(S, z=1.6, hor=760, lum=.85, dy=(S.cam.y - 540) * .8)
+    Yc = Y - 3 * min(k, m)
+    x, y = plante(F, '50_0', 16, 22, X, Yc, e, 1)
+    q = max(0, k - m)
+    if q:                                                        # propulsé : la caméra le suit
+        y -= 34 * q + 2.6 * q * q
+        x -= 6 * q
+        S.cone(X - 10, Yc + 60, x + 10, y + 60, 40, 220, ORANGE, .85)
+    impact_fort(S, k, X, Yc, 'feu', r=480, tenu=8, dirn=-90)
+    if y > -900:
+        S.perso(F, '50_0' if q < 1 else '51_1' if q < 4 else '26_5' if q < 7 else '26_6', x + 6 * (-1) ** k * clamp(1 - k / 6), y, e, vers=1,
+                etire=(90, 1 + .03 * min(q, 6)))
+    if k < m + 3:
+        i = '10_6'
+        xe, ye = plante(E, i, 13, 6, X, Yc, e, -1)
+        S.perso(E, i, xe, ye, e, vers=-1)
+        S.aura(X, Yc + 10, 120, 150, 'feu', .8 * clamp(1.4 - k / 9), q=8)
+    else:                                                        # il retombe sur ses pieds, lève la tête, puis se ramasse pour sauter
+        i = '10_7' if k < 13 else '11_22' if k < 16 else '0_16' if k < 27 else '11_22' if k < 30 else '21_10'
+        ye = kf(k, (m + 3, sol - 40), (13, sol, 'in2')) if k < 30 else sol - 90 * (k - 29)
+        S.perso(E, i, 1030, ye, e, vers=-1, anc='p', ombre=sol)
+        if k >= 13:
+            S.fumee(1030, sol - 10, 150, k - 13, 16, var=7, n=12, plat=.6)
+        if k >= 29:
+            S.fumee(1030, sol - 10, 190, k - 29, 16, var=8, n=14, plat=.6)
+    S.etincelles(X, Yc, k % 12, 22, 44, (255, 200, 90), k // 12, dirn=-90, ouv=80) if k < 14 else None
+    impact_devant(S, k, X, Yc, 250, A=40)
 
 
-@M.plan(2, sons=[(0, 'dash', 1.), (12, 'effort', .8), (12, 'pierre', .9), (22, 'pierre', .9)])
+@M.plan(2, sons=[(0, 'dash', 1.), (10, 'pierre', .9), (12, 'effort', .8), (20, 'pierre', .9), (27, 'cri', .7)])
 def c16_monte(S):
-    """Vu de dessus : le sol s'éloigne. Erzo grimpe en sautant de bloc en bloc."""
+    """Vu de dessus : le faux Evan dérive vers le ciel ; Erzo grimpe de bloc en bloc et arrive à portée de poing."""
     t = S.t
     S.cam.r = kf(t, (0, -8), (S.n, 10))
-    z = kf(t, (0, 1.9), (S.n, .72, 'out'))
-    S.cam.z = z
+    S.cam.z = kf(t, (0, 1.9), (S.n, .72, 'out'))
     S.fond('sol_dessus', 300, -500, 1.1, p=1.)
     S.ton((.62, .60, .70))
     S.cam.z = 1.
-    S.concentration(900, 520, 70, 520, .6)
+    S.cam.r = 0
+    S.concentration(900, 520, 70, 560, .5)
     rg = alea('blocs')
     B = []
     for j in range(16):
         a, r0 = rg.uniform(0, TAU), rg.uniform(180, 420)
         q = 1 + (t * .055) * rg.uniform(.7, 1.5)
         B.append((960 + math.cos(a) * r0 * q * 1.5, 540 + math.sin(a) * r0 * q, rg.uniform(34, 72) * q, rg.uniform(0, 6) + t * .05))
-    B += [(1290, 800, 120, 1.), (720, 640, 140, 2.2), (1160, 400, 160, .4)]
+    B1, B2 = (1330, 850, 130, 1.), (900, 800, 150, 2.2)          # les deux blocs qui lui servent de marches
     for j, (x, y, s, ro) in enumerate(B):
-        S.bloc(x, y, s, ro, j)
-    p = kf(t, (0, (1500, 1150)), (10, (1290, 730), 'out'), (12, (1290, 730)), (20, (720, 560), 'out'), (22, (720, 560)), (30, (1160, 320), 'out'), (99, (1160, 320)))
-    a = kf(max(0, t - 3), (0, (1500, 1150)), (10, (1290, 730), 'out'), (12, (1290, 730)), (20, (720, 560), 'out'), (22, (720, 560)), (30, (1160, 320), 'out'), (99, (1160, 320)))
-    e = kf(t, (0, 8), (S.n, 13))
-    S.cone(*a, *p, 30, 170, ORANGE, .8)
-    S.perso(E, '21_10' if t % 10 < 8 else '11_22', *p, e, vers=-1 if (t < 21) else 1)
-    for h, x, y in ((12, 1290, 800), (22, 720, 640)):
+        S.bloc(x, y, s, ro, j, lum=.8)
+    for j, (x, y, s, ro) in enumerate((B1, B2)):
+        S.bloc(x, y + kf(t - (10, 20)[j], (0, 0), (3, 26, 'out'), (12, 60)), s, ro, 16 + j)
+    # lui : il monte sur le dos, toujours au-dessus
+    xf, yf = kf(t, (0, 860), (12, 690, 'out'), (S.n, 650)), kf(t, (0, 560), (12, 290, 'out'), (S.n, 330)) + 8 * math.sin(t * .5)
+    ef = kf(t, (0, 7), (14, 11, 'out'), (S.n, 12.5))
+    S.cone(980, 640, xf + 10, yf, 6, 13 * ef, CYAN, .75)
+    S.perso(F, '26_6', xf, yf, ef, vers=1, rot=-8 + 10 * math.sin(t * .2))
+    # Erzo : trois bonds
+    K = ((0, (1560, 1200)), (9, (1330, 770), 'out'), (11, (1330, 770)), (19, (900, 700), 'out'), (21, (900, 700)), (28, (1090, 400), 'out'), (S.n, (1035, 370)))
+    p, a = kf(t, *K), kf(max(0, t - 3), *K)
+    e = kf(t, (0, 7.5), (S.n, 12.5))
+    S.cone(*a, *p, 30, 150, ORANGE, .8)
+    pose = 9 <= t < 12 or 19 <= t < 22
+    S.perso(E, '11_22' if pose else '21_10' if t < 27 else '7_18', *p, e, vers=1 if 21 <= t < 27 else -1, rot=8 if t >= 27 else 0)
+    for h, x, y in ((9, 1330, 850), (19, 900, 800)):
         if 0 <= t - h < 14:
-            S.fumee(x, y, 130, t - h, 14, var=h, n=9)
+            S.fumee(x, y - 4, 100, t - h, 12, var=h, n=9, plat=.6)
             S.debris(x, y, t - h, 8, 20, var=h)
 
 
 @M.plan(3, sons=[(0, 'gros', 1.), (12, 'gros', 1.), (24, 'gros', 1.1), (36, 'mega', .8), (1, 'aie', .5), (25, 'aie', .6)])
 def c17_combo_aerien(S):
-    """Quatre coups en l'air, de quatre côtés."""
+    """Quatre coups en l'air : poing dans le ventre, pied dans le dos, genou, uppercut qui l'envoie encore plus haut."""
     t = S.t
     n = min(3, t // 12)
     k = t - n * 12
-    A, V, sens, col = (('erzon:crochet2', '50_1', -1, None), ('9_11', '48_1', 1, None), ('erzon:genou1', '53_3', -1, None), ('1_14', '49_0', 1, None))[n]
-    S.cam.r = (6, -10, 12, -5)[n]
-    ciel_seul(S, (90 * sens, 0), x0=1300 * n)
-    frappe(S, k, E, A, F, V, 960 - sens * 260, 620, (17, 14, 20, 17)[n], sens, False, 'feu', prof=6, yv=(600, 560, 560, 640)[n],
-           rv=(8, 12, 10, 8)[n], roul=0, tenu=4, r=(430, 380, 480, 470)[n], var=n, A_=30, dy=(-2, 0, 3, 0)[n])
+    #   l'attaquant et son point qui frappe | la victime et le point frappé | contact | échelle | sens du coup, sens de la victime | suite | vitesse
+    A, V, X, Y, e, sens, vv, suite, v, rv = (
+        ((E, '7_18', 2, 18), (F, '50_1', 16, 21), 800, 590, 17, -1, 1, (), (12, -4, .6), 0),
+        ((E, '18_17', 2, 31), (F, '26_3', 12, 17), 960, 640, 15, 1, 1, ((8, '26_4'),), (14, -5, 0.), 0),
+        ((EN, 'genou1', 10, 19), (F, '51_1', 14, 23), 900, 640, 17, 1, -1, ((7, '50_3'),), (16, -12, 0.), 0),
+        ((E, '15_19', 5, 4), (F, '26_5', 17, 13), 850, 420, 15, -1, 1, ((8, '26_6'),), (4, -40, 0.), 0))[n]
+    S.cam.r = (6, -8, 10, -5)[n]
+    S.cam.z = kf(k, (0, 1.14), (4, 1., 'out'), (12, 1.04, 'lin'))
+    ciel_seul(S, (90 * sens, 0) if n < 3 else (0, 60), x0=1300 * n)
+    coup(S, k, A, V, X, Y, e, sens, suite, v, versV=vv, tient=4, r=(430, 380, 460, 480)[n], var=n, A_=30, rv=rv, dirn=-90 if n == 3 else None)
 
 
 @M.plan(2, sons=[(0, 'dash', .5), (4, 'dbz/charge/charge_montee_03', .6), (16, 'cri', 1.1)])
 def c18_contre_jour(S):
-    """Tout en haut, à contre-jour : les deux poings levés."""
+    """Tout en haut, à contre-jour : les deux poings levés ; le faux Evan monte droit dessous."""
     t = S.t
-    S.cam.z = kf(t, (0, 1.), (S.n, 1.18, 'in2'))
+    S.cam.z = kf(t, (0, 1.), (S.n, 1.08, 'in2'))
     S.cam.r = kf(t, (0, 5), (S.n, -2))
     S.fond('ciel', 900 + 3 * t, -330, 1.2, p=.2)
     S.lumiere(960, 330, 900, (255, 236, 190), 1., 'halo')
     S.lumiere(960, 330, 230, BLANC, 1., 'boule')
     S.rayons(960, 330, 18, (255, 244, 210), .5, r0=210, ep=34, pas=4)
     S.fond('nuages_pres', 14 * t, 760, p=.9)
-    y = kf(t, (0, 640), (14, 420, 'out'), (S.n, 400))
-    if t > 10:
-        S.lumiere(960, y - 250, 200 + 9 * (t - 10), (255, 150, 50), .9)
-    S.perso(EN, 'marteau1', 960, y, 15, vers=-1, lum=.32, contour=(255, 236, 190))
-    S.perso(F, '53_3', 640, kf(t, (0, 1010), (S.n, 930)), 9, vers=1, lum=.6)
-    if t > S.n - 5:
-        S.zfin = 1 + .12 * (t - S.n + 5)
+    y = kf(t, (0, 760), (12, 455, 'out'), (24, 462, 'lin'), (S.n, 520, 'in2'))
+    X, Y = point(EN, 'marteau1', 20, 7, 1080, y, 13, -1)
+    if t > 8:                                                    # la lumière se ramasse dans les poings
+        S.lumiere(X, Y, 190 + 8 * (t - 8), (255, 150, 50), .9)
+    arme = kf(t, (12, 0), (20, 12, 'out'), (S.n - 4, 14), (S.n, 6, 'in2'))    # il s'arme en arrière, puis bascule
+    S.perso(EN, 'marteau1', 1080, y, 13, vers=-1, rot=arme, lum=kf(t, (0, .32), (S.n, .5)), contour=(255, 236, 190))
+    if t > 12:
+        S.lumiere(*point(EN, 'marteau1', 20, 7, 1080, y, 13, -1, arme), 60 + 5 * (t - 12), (255, 170, 70), .8, 'halo')
+    xf, yf, e = kf(t, (0, 660), (S.n, 700)), kf(t, (0, 1240), (11, 900, 'out'), (S.n, 750)), kf(t, (0, 10), (S.n, 13.5))
+    S.cone(xf - 30, yf + 900, xf, yf + 40, 10, 150, CYAN, .6)
+    S.perso(F, '26_6', xf, yf, e, vers=1, rot=-6 + .4 * t, lum=.7, contour=(255, 236, 190))
+    if t > S.n - 4:
+        S.secoue(2, 10, 14)
 
 
-@M.plan(1.5, sons=[(3, 'mega', 1.2), (3, 'mal', .8)])
+@M.plan(1.5, sons=[(3, 'mega', 1.2), (3, 'mal', .8), (11, 'dash', .8)])
 def c19_marteau_poings(S):
+    """Les deux poings dans le ventre : il se casse en V et repart vers le sol."""
     t = S.t
     if t == 0:
         return S.blanc()
     if t < 3:
-        return S.noir_trace(1100, -200, 900, 640, var=9, etoile=t == 2, ep=330)
+        return S.noir_trace(1100, -200, 830, 610, var=9, etoile=t == 2, ep=330)
     k = t - 3
-    S.cam.z = kf(k, (0, 1.25), (4, 1., 'out'), (20, 1.1))
-    S.cam.r = 10
+    S.cam.z = kf(k, (0, 1.1), (4, 1., 'out'), (20, 1.04))
+    S.cam.r = 8
     decor(S, d=8 * k)
     S.lignes(18, 90, 260, .5 * clamp(1 - k / 12))
-    fx, fy = repere(EN, 'marteau2', 'frappe', -1)
-    X, Y = 860, 610 + 3 * k
-    impact_fort(S, k, X, Y, 'feu', r=600, tenu=12, dirn=90)
-    q = max(0, k - 7) ** 1.7 * 9                                   # il part droit vers le bas
-    S.perso(F, '50_0' if k < 7 else '50_1', X - 90, Y + 150 + q, 17, vers=1, rot=-8, sy=.9 if k < 4 else 1.)
-    S.perso(EN, 'marteau2', X - fx * 18, Y - fy * 18, 18, vers=-1)
-    impact_devant(S, k, X, Y, 260, A=44)
+    X, Y, e = 830, 610 + 3 * min(k, 8), 16.5
+    impact_fort(S, k, X, Y, 'feu', r=560, tenu=9, dirn=90)
+    q = max(0, k - 7)                                            # il part droit vers le bas
+    x, y = plante(F, '10_3', 18, 12, X, Y, e, 1)
+    y += 9 * q ** 1.7
+    if q:
+        S.cone(x + 20, y - 1100, x, y - 60, 20, 200, CYAN, .8)
+    S.perso(F, '10_3' if k < 9 else '10_2', x, y, e, vers=1, sy=.88 if k < 4 else 1.)
+    S.perso(EN, 'marteau2', *plante(EN, 'marteau2', 10, 31, X, Y, e, -1), e, vers=-1)
+    impact_devant(S, k, X, Y, 250, A=44)
 
 
-@M.plan(3, sons=[(0, 'dash', 1.1), (24, 'dash', 1.), (30, 'cri', 1.)])
+@M.plan(3, sons=[(0, 'dash', 1.1), (22, 'coup', .8), (24, 'dash', 1.), (30, 'cri', 1.)])
 def c20_chute(S):
-    """Piqué : le faux Evan tombe, Erzo juste au-dessus, le sol monte."""
+    """Piqué : Erzo le rattrape, lui plante le poing dans le ventre et l'enfonce jusqu'au sol."""
     t = S.t
+    iF = '10_3' if t % 8 < 4 else '10_2'
     if t < 24:
         S.cam.r = 8
         ciel_seul(S, (0, 130), x0=700)
         S.lignes(26, 90, 300, .55)
-        yf, ye = 700 + 14 * math.sin(t * .7), kf(t, (0, -120), (24, 330, 'out'))
-        S.cone(1010, yf - 1300, 900, yf, 20, 260, CYAN, .85)
-        S.cone(1140, ye - 1200, 1060, ye, 20, 260, ORANGE, .85)
-        S.perso(F, '53_3' if t % 8 < 4 else '53_2', 900, yf, 12, vers=1, rot=6 * math.sin(t))
-        S.perso(E, '7_18', 1060, ye, 13, vers=-1, rot=34)
-    else:
-        k = t - 24
-        S.cam.r = kf(k, (0, -20), (24, 6))
-        S.cam.z = kf(k, (0, .62), (24, 2.6, 'in2'))
-        S.fond('sol_dessus', 600, -1100, 1.6, p=1.)
-        S.ton((.72, .68, .74))
-        z = S.cam.z
-        S.cam.z = 1.
-        S.concentration(960, 540, 90, 420, .9)
-        e = kf(k, (0, 16), (24, 7.5))
-        S.ombre(960, 560, 60 + 130 * k / 24, .55)
-        S.cone(1500, -260, 930, 560, 330, 90, CYAN, .7)
-        S.perso(F, '53_2', 930, 560, e, vers=1, rot=8 * math.sin(t))
-        S.perso(E, '7_18', 1070, 390, e * 1.15, vers=-1, rot=34)
+        e = 12.5
+        X, Y = 900, 690 + 10 * math.sin(t * .7)
+        xf, yf = plante(F, '10_3', 18, 12, X, Y, e, 1)
+        d = kf(t, (0, -560), (8, -190, 'out'), (15, -150), (22, 0, 'in'))                       # le poing descend sur lui
+        xe, ye = plante(E, '12_22', 5, 40, X, Y + d, e, -1)
+        S.cone(xf + 120, yf - 1300, xf, yf - 70, 20, 200, CYAN, .85)
+        S.cone(xe + 170, ye - 1200, xe + 60, ye - 130, 20, 170, ORANGE, .85)
+        S.perso(F, iF if t < 20 else '10_3', xf, yf, e, vers=1, rot=6 * math.sin(t * .8) * clamp((22 - t) / 6))
+        S.perso(E, '12_22', xe, ye, e, vers=-1)
+        if t >= 22:
+            S.eclat(X, Y, 260, t - 22, 'feu', 1, 9)
+            impact_devant(S, t - 22, X, Y, 130, A=18)
+        return
+    k = t - 24
+    S.cam.r = kf(k, (0, -20), (24, 6))
+    S.cam.z = kf(k, (0, .62), (24, 2.6, 'in2'))
+    S.fond('sol_dessus', 600, -1100, 1.6, p=1.)
+    S.ton((.72, .68, .74))
+    S.cam.z, S.cam.r = 1., 0
+    S.concentration(960, 540, 90, 440, .9)
+    e, rot = kf(k, (0, 15), (24, 8)), kf(k, (0, -10), (24, 8))
+    X, Y = 930 + 5 * (-1) ** t, 580
+    S.ombre(960, 640, 60 + 130 * k / 24, .55)
+    xf, yf = plante(F, '10_3', 18, 12, X, Y, e, 1, rot)
+    xe, ye = plante(E, '12_22', 5, 40, X, Y, e, -1, rot)
+    S.cone(xe + 620, -300, xe + 3 * e, ye - 3 * e, 330, 12 * e, CYAN, .7)
+    S.perso(F, '10_3', xf, yf, e, vers=1, rot=rot)
+    S.perso(E, '12_22', xe, ye, e, vers=-1, rot=rot)
+    S.lumiere(X, Y, 11 * e, (255, 170, 60), .5 + .2 * (t % 2))
 
 
 @M.plan(3.5, sons=[(0, 'explose', 1.3), (0, 'mega', 1.), (6, 'grondement', 1.), (18, 'gravats', 1.), (30, 'verre_gros', .6)])
@@ -479,11 +730,18 @@ def c21_impact_sol(S):
     t = S.t
     if t == 0:
         return S.blanc()
-    if t < 6:
-        return S.silhouettes([(F, '53_2', 930, 800 - 10, 7, 1, 0), (E, '11_21', 1030, 640, 7.5, -1, 0)], x=960, larg=(90 + 40 * t, 420 + 160 * t), sol=880)
-    if t == 6:
-        return S.blanc()
-    k = t - 7
+    if t < 4:                                                    # trois images : le poing, le corps plié, un liseré blanc entre les deux
+        def f():
+            S.im[:] = 0
+            q = [((960 - 420 - 200 * t) * S.R, 0), ((960 + 420 + 200 * t) * S.R, 0), ((960 + 130 + 60 * t) * S.R, S.H), ((960 - 130 - 60 * t) * S.R, S.H)]
+            cv2.fillPoly(S.im, [np.round(q).astype(np.int32)], (255, 255, 255), cv2.LINE_AA)
+            S.cam = Cam()
+            X, Y, e = 940, 700, 11
+            S.perso(F, '10_3', *plante(F, '10_3', 18, 12, X, Y, e, 1), e, vers=1, plat=NOIR, contour=BLANC)
+            S.perso(E, '12_22', *plante(E, '12_22', 5, 40, X, Y - 10, e, -1), e, vers=-1, plat=NOIR, contour=BLANC)
+        S.remplace = f
+        return
+    k = t - 4
     S.cam.z = kf(k, (0, 1.25), (10, 1., 'out'), (50, 1.05))
     cour(S, 560)
     X, Y = 960, 800
