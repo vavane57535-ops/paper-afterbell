@@ -112,8 +112,8 @@ export class Actor {
   constructor(idle) { this.idle = idle || N; this.pose = { ...N, ...this.idle }; this.q = []; this.ox = 0; this.oy = 0; this.shake = 0; this.flash = 0; this.alpha = 1; this.t = Math.random() * 9; this.ko = false; this.sq = 0; this.vs = 0; this.vent = 0; this.vv = 0; this.trace = []; this.rot = 0; }
   P(p) { return typeof p === 'string' ? (p === 'idle' ? { ...N, ...this.idle } : POSES[p] || N) : p; }
   clear() { this.q = []; this.rot = 0; return this; }
-  act(name, dx = 0, vite = 1) { // rend le temps (s) jusqu'à l'impact
-    if (this.ko) return 0; const S = SEQ[name] || SEQ.main; this.clear(); let T = 0, hit = 0; for (const k of S) { const m = MELEE.has(name); this.q.push({ to: this.P(k.p), dur: k.d / vite, e: k.e, ox: m ? k.ox * dx : k.ox * Math.sign(dx || 1), oy: k.oy || 0, sq: k.sq, spin: k.spin, arc: k.arc, tourne: k.tourne, tr: k.tr }); T += k.d / vite; if (k.t) hit = T; } return hit;
+  act(name, dx = 0, o = 1) { // rend le temps (s) jusqu'à l'impact ; o = vitesse, ou { vite, hold } pour garder la pose finale un peu plus longtemps
+    if (this.ko) return 0; const vite = typeof o === 'number' ? o : o.vite || 1, hold = o.hold || 0; const S = SEQ[name] || SEQ.main; this.clear(); let T = 0, hit = 0; for (const k of S) { const m = MELEE.has(name); this.q.push({ to: this.P(k.p), dur: k.d / vite, e: k.e, ox: m ? k.ox * dx : k.ox * Math.sign(dx || 1), oy: k.oy || 0, sq: k.sq, spin: k.spin, arc: k.arc, tourne: k.tourne, tr: k.tr }); T += k.d / vite; if (k.t) hit = T; } if (hold && this.q.length > 1) this.q[this.q.length - 2].dur += hold; return hit;
   }
   hit(s = 1) { if (this.ko) return; this.clear(); this.shake = .34 * s; this.flash = .13; this.vs = 5 * s; this.q.push({ to: POSES.hurt, dur: .06, e: 'out', ox: -24 * s }, { to: POSES.hurt, dur: .17, ox: -28 * s }, { to: this.P('idle'), dur: .34, e: 'io', ox: 0 }); }
   fall() { this.ko = true; this.clear(); this.q.push({ to: POSES.hurt, dur: .12, e: 'out', ox: -30, oy: -26 }, { to: POSES.ko, dur: .36, e: 'in', ox: -56, sq: 1 }); }

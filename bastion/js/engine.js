@@ -186,7 +186,7 @@ export class Game {
 
   /* ── ennemis ── */
   plan(e, avance) { // e.next : ce tour, e.apres : le suivant (visible pour Ashura)
-    const d = ENEMIES[e.k], ai = e.p2 && d.phase2.ai || d.ai; let k; e.next = avance ? null : e.apres; if (ai.seq) { const n = ai.seq.length; e.i = e.i == null || e.i >= n ? 0 : (e.i + 1) % n; k = ai.seq[e.i]; if (d.mv[k].call && this.foes().length >= 4) { e.i = (e.i + 1) % n; k = ai.seq[e.i]; } } else if (ai.open && !e.hist.length) k = ai.open; else { const w = { ...ai.rnd }, h = e.hist; if (h.length > 1 && h[h.length - 1] === h[h.length - 2] && Object.keys(w).length > 1) delete w[h[h.length - 1]]; if (h.length && !d.mv[h[h.length - 1]].a && Object.keys(w).length > 1) delete w[h[h.length - 1]]; if (this.foes().length >= 4) for (const q in w) if (d.mv[q].call && Object.keys(w).length > 1) delete w[q]; k = this.weighted(w); }
+    const d = ENEMIES[e.k], ai = e.p2 && d.phase2.ai || d.ai; let k; e.next = avance ? null : e.apres; if (ai.seq) { const n = ai.seq.length; e.i = e.i == null || e.i >= n ? 0 : (e.i + 1) % n; k = ai.seq[e.i]; if (d.mv[k].call && this.foes().length >= this.cap()) { e.i = (e.i + 1) % n; k = ai.seq[e.i]; } } else if (ai.open && !e.hist.length) k = ai.open; else { const w = { ...ai.rnd }, h = e.hist; if (h.length > 1 && h[h.length - 1] === h[h.length - 2] && Object.keys(w).length > 1) delete w[h[h.length - 1]]; if (h.length && !d.mv[h[h.length - 1]].a && Object.keys(w).length > 1) delete w[h[h.length - 1]]; if (this.foes().length >= this.cap()) for (const q in w) if (d.mv[q].call && Object.keys(w).length > 1) delete w[q]; k = this.weighted(w); }
     e.hist.push(k); if (e.hist.length > 3) e.hist.shift(); e.apres = this.mkNext(e, k); if (e.next) this.vise(e, e.next);
   }
   mkNext(e, k) { const m = ENEMIES[e.k].mv[k], dm = this.mult().dmg, N = { k, n: m.n }; if (m.a) { N.a = Math.round(m.a[0] * dm); N.x = m.a[1] || 1; N.z = Array.from({ length: N.x }, () => this.int(0, 2)); if (m.z) N.z = Array.from({ length: N.x }, (_, i) => m.z[i % m.z.length]); N.cache = m.cache || (this.s.act % ACTS.length > 1 && this.r() < .25) ? 1 : 0; } N.ic = [m.a && 'atk', (m.b || m.ballb) && 'def', (m.me || m.balls || m.soin) && 'buff', (m.pl || m.add || m.wipe || m.fx && !m.a) && 'debuff', m.call && 'call', m.charge && 'charge'].filter(Boolean); if (m.ment) N.faux = m.ment; return N; }
@@ -210,7 +210,8 @@ export class Game {
     if (m.b) this.foeBlock(e, m.b * (1 + (s.players.length - 1) * .5)); if (m.me) for (const [k, n] of m.me) this.st(e, k, n); if (m.ballb) this.foes().forEach(f => this.foeBlock(f, m.ballb)); if (m.balls) this.foes().forEach(f => this.st(f, 'str', m.balls)); if (m.leech && dealt) this.foeHeal(e, dealt); if (m.soin) this.foeHeal(e, m.soin * this.mult().hp); if (m.self) this.hurt(e, m.self, { pierce: 1 });
     if (m.fx) m.fx(this, e, on, dealt); if (m.call) for (const k of [].concat(m.call)) this.invoque(k);
   }
-  invoque(k) { if (this.foes().length >= 4) return; const f = this.mkFoe(k); this.s.combat.foes.push(f); this.emit({ k: 'summon', f: clone(f) }); this.foeHook(f, 'start'); this.plan(f, 1); if (this.s.combat.phase === 'player') this.plan(f); return f; }
+  cap() { return this.s.players.length > 1 ? 4 : 3; }
+  invoque(k) { if (this.foes().length >= this.cap()) return; const f = this.mkFoe(k); this.s.combat.foes.push(f); this.emit({ k: 'summon', f: clone(f) }); this.foeHook(f, 'start'); this.plan(f, 1); if (this.s.combat.phase === 'player') this.plan(f); return f; }
 
   /* ── récompenses et hors combat ── */
   win() {

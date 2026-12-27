@@ -6,24 +6,24 @@ CLES.simon = {
   vol: ['', () => 'Tu peux retourner ta main une fois de plus', (x, v) => { x.s.flip += v; }], ami: ['', () => 'Tes [Amis] attaquent tout de suite', x => amis(x.g, x.p)]
 };
 const PMAX = 3;
-export function recrute(g, p, k, n) { const L = p.c.sys.amis; if (L.length >= PMAX) L.shift(); const a = { id: 'a' + g.s.uid++, k, n, c: 2 }; L.push(a); g.emit({ k: 'ami', p: p.id, a: a.id, m: k, n }); }
+export function recrute(g, p, k, n) { const L = p.c.sys.amis; if (L.length >= PMAX) L.shift(); const a = { id: 'a' + g.s.uid++, k, n, c: 3 }; L.push(a); g.emit({ k: 'ami', p: p.id, a: a.id, m: k, n }); }
 export function amis(g, p) { for (const a of p.c.sys.amis.slice()) { const f = g.foes(); if (!f.length || p.hp <= 0) return; const e = g.rand(f), d = a.n + (p.st.sp_leader_des_4_ninjas || 0); g.emit({ k: 'amiAtk', p: p.id, a: a.id, t: e.id }); g.hurt(e, d, { src: p, sort: 'ami' }); } }
 const face = (g, p, q, f) => { const d = CARDS[q.id]; if (f && d.verso) q.id = d.verso; else if (!f && d.recto) q.id = d.recto; };
 export function retourne(g, p) { const s = p.c.sys; s.face ^= 1; s.vu = (s.vu || 0) + 1; for (const q of p.c.hand) face(g, p, q, s.face); g.emit({ k: 'flip', p: p.id, f: s.face }); g.fire(p, 'flip'); }
 SYS.simon = {
-  nom: 'Double visage', aide: ['Chaque carte a deux faces. Une fois par tour, retourne ta main : Simon laisse la place à Shoda.', 'Les cartes de Simon ajoutent de la Conviction. Quand elle atteint les PV restants d’un ennemi, il devient ton Ami et se bat avec toi pendant 2 combats.', 'Shoda cogne plus fort, mais chacun de ses coups retire 2 de Conviction.', 'Si Simon n’a pas attaqué de tout le tour, chaque coup qu’il reçoit ajoute 4 de Conviction à l’agresseur.'],
+  nom: 'Double visage', aide: ['Chaque carte a deux faces. Une fois par tour, retourne ta main : Simon laisse la place à Shoda.', 'Les cartes de Simon ajoutent de la Conviction. Quand elle atteint les PV restants d’un ennemi, il devient ton Ami et se bat avec toi pendant 3 combats.', 'Shoda cogne plus fort, mais chacun de ses coups retire 2 de Conviction.', 'Si Simon n’a pas attaqué de tout le tour, chaque coup qu’il reçoit ajoute 5 de Conviction à l’agresseur.'],
   ini(g, p, s) { s.face = 0; s.flip = 1; s.vu = 0; s.amis = (p.rc.amis || []).map(a => ({ ...a, id: 'a' + g.s.uid++ })); }, tour(g, p, s) { s.flip = 1 + (p.st.sp_deux_ames ? 1 : 0); s.vu = 0; if (s.bang) { while (s.bang-- > 0) g.addCard(p, 's_flashbang', 'hand'); s.bang = 0; } },
   pioche(g, p, q) { face(g, p, q, p.c.sys.face); }, rend(q) { face(null, null, q, 0); }, fin(g, p) { amis(g, p); }, gagne(g, p, s) { p.rc.amis = s.amis.map(({ k, n, c }) => ({ k, n, c: c - 1 })).filter(a => a.c > 0); }, tombe(g, p) { p.rc.amis = []; },
-  coup(g, p, d, o) { if (o.atk && o.src && !p.c.atk && o.src.hp > 0) g.st(o.src, 'conv', 4 + (p.st.sp_meilleur_pote_avec_le_dan || 0), p); return d; },
-  h: { touche(x, o) { if (x.s.face && o.e.st.conv && x.p.hp > 0) x.g.st(o.e, 'conv', -Math.min(2, o.e.st.conv)); }, rachat(x, o) { if (o.src === x.p) { const e = o.e, d = ENEMIES[e.k]; recrute(x.g, x.p, e.m, Math.min(11, 3 + Math.round((d.hp[0] + d.hp[1]) / 2 / 11))); } } },
+  coup(g, p, d, o) { if (o.atk && o.src && !p.c.atk && o.src.hp > 0) g.st(o.src, 'conv', 5 + (p.st.sp_meilleur_pote_avec_le_dan || 0), p); return d; },
+  h: { touche(x, o) { if (x.s.face && o.e.st.conv && x.p.hp > 0) x.g.st(o.e, 'conv', -Math.min(2, o.e.st.conv)); }, rachat(x, o) { if (o.src === x.p) { const e = o.e, d = ENEMIES[e.k]; recrute(x.g, x.p, e.m, Math.min(14, 4 + Math.round((d.hp[0] + d.hp[1]) / 2 / 10))); } } },
   acts: { flip(g, p, a, s) { if (s.flip <= 0) return false; s.flip--; retourne(g, p); } }
 };
-HEROES.simon = { name: 'Simon', full: 'Simon Barnes', hp: 74, col: '#6d5cff', col2: '#1d1636', role: 'Deux visages dans un seul corps', diff: 2, relic: 'protheses', deck: ['s_coup_de_poing*4', 's_garde*4', 's_eh_on_peut_parler*2', 's_cheese'], quote: 'Simon s’en sort toujours !', desc: 'Parle aux ennemis jusqu’à ce qu’ils deviennent tes amis… ou laisse Shoda, l’ombre qui vit en toi, régler ça.' };
+HEROES.simon = { name: 'Simon', full: 'Simon Barnes', hp: 82, col: '#6d5cff', col2: '#1d1636', role: 'Deux visages dans un seul corps', diff: 2, relic: 'protheses', deck: ['s_coup_de_poing*4', 's_garde*4', 's_eh_on_peut_parler*2', 's_cheese'], quote: 'Simon s’en sort toujours !', desc: 'Parle aux ennemis jusqu’à ce qu’ils deviennent tes amis… ou laisse Shoda, l’ombre qui vit en toi, régler ça.' };
 const P = (...a) => pw('simon', ...a);
 add('simon', [
-  ['Coup de poing', 'A0', 1, { d: [6, 9] }, { pz: 'poing', dos: ['Main-lame', 'A0', 1, { d: [9, 12] }, { ic: 'epee', pz: 'taille' }] }],
+  ['Coup de poing', 'A0', 1, { d: [7, 10] }, { pz: 'poing', dos: ['Main-lame', 'A0', 1, { d: [9, 12] }, { ic: 'epee', pz: 'taille' }] }],
   ['Garde', 'S0', 1, { b: [5, 8] }, { pz: 'bloc', ic: 'bouclier', dos: ['Parapluie blindé', 'S0', 1, { b: [4, 6], ep: [2, 3] }, { pz: 'bloc', ic: 'bouclier' }] }],
-  ['Eh, on peut parler ?', 'S0', 1, { co: [7, 10] }, { ic: 'bulle', pz: 'parle', dos: ['Je ne suis pas un pantin.', 'A0', 1, { d: [6, 8], fa: 1 }, { ic: 'fissure', pz: 'crie' }] }],
+  ['Eh, on peut parler ?', 'S0', 1, { co: [9, 12] }, { ic: 'bulle', pz: 'parle', dos: ['Je ne suis pas un pantin.', 'A0', 1, { d: [7, 9], fa: 1 }, { ic: 'fissure', pz: 'crie' }] }],
   ['Cheese !', 'S1', 1, { co: [4, 6], fa: [1, 2] }, { ic: 'photo', pz: 'parle', dos: ['Photo compromettante', 'S1', 1, { vu: [2, 3], c: 1 }, { ic: 'photo' }] }],
   ['Moi, j’aime la vitesse.', 'S1', 0, { c: [1, 2] }, { ic: 'vent', pz: 'esquive', dos: ['Course dans le noir', 'A1', 0, { d: [4, 7] }, { ic: 'vent', pz: 'glisse' }] }],
   ['Batte de jambe', 'A1', 1, { d: [8, 11] }, 'Si tu as retourné ta main ce tour, pioche 1 carte', x => { if (x.s.vu) x.draw(1); }, { pz: 'pied', ic: 'pied', dos: ['Coup de batte', 'A1', 2, { d: [16, 21], vu: 1 }, { pz: 'abat', ic: 'eclat' }] }],

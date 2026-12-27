@@ -1,6 +1,6 @@
 // Réseau. L'hôte fait autorité : il reçoit les actions et diffuse { état, événements }.
 // Deux transports : serveur WebSocket (server.js) si la page en vient, sinon pair à pair avec PeerJS.
-const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', PRE = 'paperbastion-v1-';
+const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', PRE = 'paperbastion-v2-';
 export const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b => ALPHA[b % ALPHA.length]).join('');
 export const cleanCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
 const ERR = { full: 'Ce salon est complet.', nohost: 'Aucun salon avec ce code. Vérifie les lettres, ou demande à l’hôte de rouvrir son salon.', offline: 'Le service de mise en relation est injoignable. Vérifie ta connexion, puis réessaie.', taken: 'Ce code est déjà pris.', direct: 'Le salon existe, mais la connexion directe entre vos deux réseaux ne passe pas. Mettez-vous tous les deux en wifi, ou laisse l’autre créer le salon.', blocked: 'Cette version se joue seul : la page n’a pas le droit de se connecter à d’autres joueurs. Le jeu à plusieurs marche depuis la version hébergée sur le web.' };
@@ -9,6 +9,7 @@ export const errText = c => ERR[c] || ERR.offline;
 let mode = null; // 'ws' | 'peer'
 export async function detect() {
   if (mode) return mode; const q = new URLSearchParams(location.search).get('reseau'); if (q === 'ws' || q === 'peer') return mode = q;
+  if (location.protocol === 'file:') return mode = 'peer';
   try { const c = new AbortController(), t = setTimeout(() => c.abort(), 2500), r = await fetch('api/bastion', { signal: c.signal, cache: 'no-store' }); clearTimeout(t); if (r.ok && (await r.text()).trim() === 'paper-bastion') return mode = 'ws'; } catch (e) { }
   return mode = 'peer';
 }

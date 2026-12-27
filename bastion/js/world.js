@@ -10,7 +10,7 @@ export const KEYWORDS = {
 const R = (id, n, r, ic, d, h, o) => { RELICS[id] = { n, r, ic, d, h, ...o }; }; export const RELICS = {};
 R('protheses', 'Prothèses militaires', 0, 'prothese', 'Pioche 1 carte de plus au premier tour. Une fois par acte, au lieu de tomber, Simon s’accroche à 1 PV et son Instinct se réveille.', { draw1: x => x.draw(1) });
 R('bracelet_obsidienne', 'Prothèse aux griffes', 0, 'griffe', 'Tous les ennemis commencent le combat avec 4 d’encre sous les pieds.', { start: x => x.foes('encre', 4) });
-R('gants_electriques', 'Gants électriques chéris', 0, 'gant', 'Commence chaque combat avec 6 Charge.', { start: x => { if (x.p.hero === 'usayuko') x.s.ch = 6; } });
+R('gants_electriques', 'Gants électriques chéris', 0, 'gant', 'Commence chaque combat avec 10 Charge.', { start: x => { if (x.p.hero === 'usayuko') x.s.ch = 10; } });
 R('lrs', 'L.R.S.', 0, 'droneS', 'Commence chaque combat avec une pièce gratuite au hasard et 1 Sang-froid.', { draw1: x => { if (x.p.hero === 'ashura') { x.s.sf = 1; x.add(x.g.pickCard('ashura', c => c.t === 'I' && c.r < 3), 'hand', 1, { cz: 0, tmp: 1 }); } } });
 R('gant_silva', 'Gant-grappin', 0, 'grappin', 'Au premier tour, pioche 1 carte de plus et tourne le ciel une fois de plus.', { draw1: x => { if (x.p.hero === 'silva') x.s.tr++; x.draw(1); } });
 R('boombox', 'Boombox', 0, 'son', 'Commence chaque combat avec FRAPPER() déjà installé.', { start: x => { if (x.p.hero === 'lysia') { const c = CARDS.y_frapper; x.s.pr[0] = { u: x.g.s.uid++, id: 'y_frapper', up: 0, v: { pd: c.v.pd[0] }, tmp: 1 }; } } });
