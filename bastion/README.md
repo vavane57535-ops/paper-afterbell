@@ -33,7 +33,7 @@ Deux façons d'héberger, choisies automatiquement :
 Pour la refabriquer, il faut le SDK Android (`platforms;android-35`, `build-tools;35.0.0`), un JDK et une clé de signature :
 
 ```sh
-ANDROID_HOME=/chemin/sdk CLE=/chemin/cle.jks CLE_PASSE=motdepasse CODE=2 VERSION=1.1 sh android/build.sh
+ANDROID_HOME=/chemin/sdk CLE=/chemin/cle.jks CLE_PASSE=motdepasse CODE=3 VERSION=1.2 sh android/build.sh
 ```
 
 Android n'accepte une mise à jour que si elle est signée avec la même clé et si `CODE` augmente. La clé n'est pas dans le dépôt, et ne doit pas y être.
@@ -55,6 +55,7 @@ Android n'accepte une mise à jour que si elle est signée avec la même clé et
 - `node test/tour.mjs <dossier> 1440 810 ashura`, `node test/tailles.mjs <dossier>`, `node test/play.mjs <dossier>` : captures d'écran
 - `node test/pages.mjs` : arrivée par le lien depuis un hébergement statique et le service public PeerJS
 - `node test/cartes.mjs 412 892` : vérifie que le texte de chaque carte tient dans son cadre
+- `node test/geste.mjs` : cartes jouées d'un geste sec, quand un téléphone lent rate des mouvements
 - `PEERJS=<chemin de peerjs> node test/veille.mjs` : version téléphone, bouton Retour, appli mise en veille pendant une partie en ligne
 - `node test/marathon.mjs` : parties entières accélérées dans le navigateur, pour trouver les erreurs tardives
 

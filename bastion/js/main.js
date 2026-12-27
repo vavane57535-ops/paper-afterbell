@@ -23,7 +23,7 @@ const me = (s = app.s) => s && s.players.find(p => p.id === app.me), inGame = ()
 // Avant Chrome 123, le navigateur dessine le contour du texte par-dessus les lettres (paint-order ignoré en HTML) : on le remplace par des ombres.
 const chrome = +(navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1];
 if (chrome && chrome < 123) for (const f of document.styleSheets) for (const r of f.cssRules) {
-  const c = r.style && r.style.getPropertyValue('-webkit-text-stroke').trim(); if (!c) continue; const [w, ...col] = c.split(' '), n = parseFloat(w) / 2, un = w.replace(/[\d.]+/, ''), L = [];
+  const c = r.style && (r.style.getPropertyValue('-webkit-text-stroke') || r.style.getPropertyValue('-webkit-text-stroke-width')).trim(); if (!c) continue; const [w, ...col] = (c.includes(' ') ? c : c + ' var(--ink)').split(' '), n = parseFloat(w) / 2, un = w.replace(/[\d.]+/, ''), L = [];
   if (n) for (const k of n > .3 && un === 'rem' ? [1, .55] : [1]) for (let i = 0; i < 16; i++) { const q = i * Math.PI / 8; L.push(`${(Math.cos(q) * n * k).toFixed(3)}${un} ${(Math.sin(q) * n * k).toFixed(3)}${un} 0 ${col.join(' ')}`); }
   r.style.setProperty('-webkit-text-stroke', '0'); r.style.textShadow = L.join(',') || 'none';
 }
@@ -322,6 +322,7 @@ document.addEventListener('pointermove', e => {
 });
 document.addEventListener('pointerup', e => {
   clearTimeout(longT); if (!down || down.id !== e.pointerId) return; const d = down, s = app.sel; down = null; scene.hot = null; if (!s || s.u !== d.u) return;
+  const v = V2(e); if (s.drag || Math.hypot(v.x - d.x, v.y - d.y) > 14) { s.drag = true; s.x = v.x; s.y = v.y; } // là où le doigt se lève : sur un téléphone lent, le dernier mouvement reçu est loin derrière
   if (s.drag) { const c = selDef(), h = c && scene.hitAt(s.x, s.y, cibles(c)); s.drag = false; if (c && (c.tgt === 'e' || (c.tgt === 'ally' && multi()))) { if (h) jouer(h.id); else { app.sel = null; drawHand(); } } else if (s.y < app.handY - 10) jouer(null); else { app.sel = null; drawHand(); } }
   else if (d.was) { const c = selDef(), f = scene.all('foe').filter(x => !x.dead && !x.gone); hideTip(); if (c && (c.tgt === 'e' ? f.length === 1 : c.tgt === 'ally' ? !multi() : 1)) jouer(c.tgt === 'e' ? f[0].id : null); else { app.sel = null; drawHand(); } }
 });
@@ -335,7 +336,7 @@ document.addEventListener('pointerdown', e => { const b = e.target.closest('[dat
 document.addEventListener('pointerup', e => { const a = appui; appui = null; if (!a || a.b.isConnected) return; const t = document.elementFromPoint(e.clientX, e.clientY), b = t && t.closest('[data-a]'); if (b && sig(b) === a.s) { lance.t = performance.now(); lance(b); } });
 document.addEventListener('click', e => { if (performance.now() - (lance.t || -1e3) < 60) return; lance(e.target.closest('[data-a]')); });
 document.addEventListener('input', e => { const k = e.target.dataset.k; if (e.target.type === 'range' && k) { app.opt[k] = +e.target.value; store.set('opt', app.opt); snd.vol({ sfx: app.opt.sfx, mus: app.opt.mus }); } });
-$('#cine').addEventListener('pointerdown', skipCine); document.addEventListener('contextmenu', e => { if (inGame()) e.preventDefault(); if (app.sel) { app.sel = null; down = null; hideTip(); drawAll(); } });
+$('#cine').addEventListener('pointerdown', skipCine); document.addEventListener('contextmenu', e => { if (inGame()) e.preventDefault(); if (app.sel && e.pointerType !== 'touch' && !(down && down.touch)) { app.sel = null; down = null; hideTip(); drawAll(); } });
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') { if (e.key === 'Enter' && app.modal && app.modal.w === 'rejoindre') cmds.entrer(); return; } if ($('#cine').classList.contains('on')) { if (['Escape', ' ', 'Enter'].includes(e.key)) skipCine(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.matches('.card[role=button]:not(#hand .card)')) { e.preventDefault(); return document.activeElement.click(); }
