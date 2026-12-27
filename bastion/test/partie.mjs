@@ -3,7 +3,7 @@
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; const { chromium } = createRequire('/opt/')('playwright');
 const root = path.resolve(import.meta.dirname, '..'), T = { js: 'text/javascript', html: 'text/html', css: 'text/css', woff2: 'font/woff2' }, [hs, actes = 4, cine = 0, w = 1280, h = 720] = process.argv.slice(2), amis = (process.env.AMIS || '').split(',').filter(Boolean);
 const s = http.createServer((q, r) => { const u = q.url.split('?')[0], f = path.join(root, u === '/' ? 'index.html' : decodeURIComponent(u)); fs.readFile(f, (e, b) => { if (e) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', T[f.split('.').pop()] || 'application/octet-stream'); r.end(b); }); }).listen(0);
-const b = await chromium.launch(); let ko = 0;
+const b = await chromium.launch({ executablePath: process.env.CHROME }); let ko = 0;
 await Promise.all(hs.split(',').map(async hero => {
   const p = await (await b.newContext({ viewport: { width: +w, height: +h } })).newPage(), err = []; p.on('console', m => m.type() === 'error' && err.push(m.text().slice(0, 600))); p.on('pageerror', e => err.push(e.stack.slice(0, 600))); await p.goto(`http://localhost:${s.address().port}/`); await p.waitForFunction(() => document.querySelector('#boot.off'));
   const R = await p.evaluate(async ([hero, actes, cine, amis]) => {
