@@ -40,7 +40,7 @@ Deux façons d'héberger, choisies automatiquement :
 - `node test/bot.mjs 20 simon+lun` : parties simulées, pour l'équilibrage (`sh test/sims.sh 20` pour tous les groupes)
 - `node test/e2e.mjs` : partie en ligne à trois navigateurs, avec déconnexions
 - `node test/tour.mjs <dossier> 1440 810 ashura`, `node test/tailles.mjs <dossier>`, `node test/play.mjs <dossier>` : captures d'écran
-
+- `node test/pages.mjs` : arrivée par le lien depuis un hébergement statique et le service public PeerJS
 - `node test/marathon.mjs` : parties entières accélérées dans le navigateur, pour trouver les erreurs tardives
 
 Tous sauf le premier demandent Playwright.
