@@ -1,0 +1,48 @@
+# Paper Bastion
+
+Jeu de cartes roguelike en 2D papier, seul ou en coopération en ligne jusqu'à quatre. Il reprend le principe de *Breach the Bastion* (Roblox) : 3 mana par tour, un deck qu'on construit de combat en combat, des reliques, des potions, une carte à embranchements et un boss au bout de chaque acte.
+
+Page statique, sans étape de construction : tout est dessiné et sonorisé par le code.
+
+## Les huit personnages
+
+| Personnage | Mécanique |
+| --- | --- |
+| Simon | Élan : chaque carte jouée nourrit ses gros coups. Doute : un ennemi qui doute assez abandonne. |
+| Lun | Goudron : un poison qui ignore le Blocage, souvent payé en PV. |
+| Usayuko | Rage et Épines : encaisser rend plus fort. |
+| Ashura | Drones : ils agissent seuls à la fin du tour. |
+| Silva | Étoiles et gadgets : cailloux et pétards à 0 mana. |
+| Lysia | Batterie : le mana non dépensé se garde, pour des décharges et des boucliers d'équipe. |
+| Miles | Viseur et Douleur : coups critiques, et dégâts payés plus tard. |
+| Daniel | Cultures : on sème, on protège, on récolte. |
+
+## Jouer à plusieurs
+
+Une personne crée un salon et envoie le lien (ou le code à 5 caractères). L'hôte fait tourner la partie ; les autres envoient leurs actions. Un joueur déconnecté est joué automatiquement jusqu'à son retour, et l'hôte peut recharger sa page puis « Continuer » : le salon rouvre avec le même code.
+
+Deux façons d'héberger, choisies automatiquement :
+
+- **Hébergement statique en https** (GitHub Pages par exemple) : connexion directe entre navigateurs avec PeerJS. Certains réseaux très fermés (entreprise, école) peuvent la bloquer.
+- **Serveur Node** : `npm install && npm start`, puis `http://localhost:8080`. Tout passe par ce serveur, donc aucun problème de réseau entre joueurs. Le port se règle avec `PORT`.
+
+## Fichiers
+
+- `js/engine.js` : règles (sans affichage, état en JSON, hasard reproductible)
+- `js/cards.js`, `js/world.js` : cartes, héros, reliques, potions, ennemis, événements
+- `js/rig.js`, `js/heroes.js`, `js/monsters.js`, `js/icons.js`, `js/art.js` : dessins
+- `js/scene.js`, `js/cine.js`, `js/audio.js` : scène de combat, cinématiques, sons et musique
+- `js/net.js`, `server.js` : réseau
+- `js/main.js` : écrans et commandes
+
+## Tests
+
+- `node test/bot.mjs 20 simon+lun` : parties simulées, pour l'équilibrage (`sh test/sims.sh 20` pour tous les groupes)
+- `node test/e2e.mjs` : partie en ligne à trois navigateurs, avec déconnexions
+- `node test/tour.mjs <dossier> 1440 810 ashura`, `node test/tailles.mjs <dossier>`, `node test/play.mjs <dossier>` : captures d'écran
+
+Les trois derniers demandent Playwright.
+
+## Crédits
+
+Polices Lilita One et Grandstander (OFL), PeerJS (MIT) : licences dans `vendor/`.

@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:"Lilita One";src:url(../vendor/lilita-one.woff2)}@font-face{font-family:Grandstander;src:url(../vendor/grandstander.woff2);font-weight:100 900}</style><body style="margin:0"><canvas id=c></canvas>
+<script type=module>
+import {Scene} from '../js/scene.js'; const q=new URLSearchParams(location.search);
+await Promise.all([document.fonts.load('30px "Lilita One"'),document.fonts.load('30px Grandstander')]);
+const s=new Scene(c),W=innerWidth,H=innerHeight,k=q.get('v')?900/900:1;s.bg=q.get('bg')||'ecole';s.resize(W,H,1,{ground:H*(+q.get('g')||.64),top:110,port:H>W});
+const hs=(q.get('h')||'simon').split(','),fs=(q.get('f')||'gomme').split(',');s.sync(hs.map((h,i)=>({id:'p'+i,hero:h,hp:9,st:{},c:{drones:h=='ashura'?[{k:'A',u:1},{k:'S',u:2},{k:'T',u:3}]:[],crops:h=='daniel'?[{k:'ble',t:0},{k:'citrouille',t:1},{k:'fraise',t:0}]:[]}})),fs.map((k,i)=>({id:'e'+i,k,hp:9,st:{},as:'lun'})),'p0');
+for(let i=0;i<30;i++)s.frame(1/30);const f=s.get('e0'),h=s.get('p0');s.fx.num(f.x,f.cy,'24','#ffe27a',70);s.fx.slash(f.x,f.cy);s.fx.bits(f.x,f.cy,['#fff','#e2413a']);s.fx.shield(h.x,h.cy);h.attack('taille',f.x);for(let i=0;i<9;i++)s.frame(1/30);console.log(s.cost);const n=performance.now();for(let i=0;i<40;i++)s.frame(0.0001);console.error('ms/image',((performance.now()-n)/40).toFixed(1))
+</script>

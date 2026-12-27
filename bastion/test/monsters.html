@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#3a3360"><canvas id=c></canvas>
+<script type=module>
+import {MON,drawMonster,drawDrone,drawCrop} from '../js/monsters.js'; import {ENEMIES} from '../js/world.js';
+const q=new URLSearchParams(location.search),a=+q.get('a')||0,ids=(q.get('m')||Object.keys(ENEMIES).join()).split(','),W=300,H=370,n=+q.get('n')||6;
+c.width=W*n;c.height=H*Math.ceil((ids.length+1)/n);const x=c.getContext('2d');
+ids.forEach((id,i)=>{x.save();x.translate((i%n)*W+W/2,((i/n|0)+1)*H-20);const k=Math.min(1.1,270/ENEMIES[id].w,330/ENEMIES[id].ht);x.scale(k,k);drawMonster(x,id,1,{a,as:'usayuko',ex:q.get('ex')||'n',p2:q.get('p2')});x.restore()});
+const i=ids.length;x.save();x.translate((i%n)*W,((i/n|0)+1)*H-30);['T','A','S'].forEach((k,j)=>{x.save();x.translate(50+j*90,-200);drawDrone(x,k,1);x.restore()});['ble','citrouille','fraise','cafe'].forEach((k,j)=>{for(const g of [0,1]){x.save();x.translate(40+j*70,-90+g*80);drawCrop(x,k,g,1);x.restore()}});x.restore()
+</script>

@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#3a3360"><canvas id=c></canvas>
+<script type=module>
+import {ART,drawHero} from '../js/heroes.js'; import {POSES} from '../js/rig.js';
+const q=new URLSearchParams(location.search),ids=(q.get('h')||Object.keys(ART).join()).split(','),ps=(q.get('p')||'idle').split(','),k=+q.get('k')||1;
+const W=300*k,H=370*k;c.width=ids.length*W;c.height=ps.length*H;const x=c.getContext('2d');
+ids.forEach((id,i)=>ps.forEach((p,j)=>{x.save();x.translate(i*W+W/2,j*H+H-24*k);x.scale(k,k);const f=p.split(':');drawHero(x,id,f[0]=='idle'?{...POSES.idle,...ART[id].idle}:POSES[f[0]],{t:1,form:f[1]});x.restore()}));document.title='ok'
+</script>
