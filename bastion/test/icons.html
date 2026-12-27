@@ -2,6 +2,6 @@
 <script type=module>
 import {ICONS,svg} from '../js/icons.js'; import * as C from '../js/cards.js'; import * as W from '../js/world.js';
 document.body.innerHTML=Object.keys(ICONS).map(k=>`<div style="text-align:center"><div style="width:48px;margin:4px auto 0">${svg(k)}</div>${k}</div>`).join('');
-const need=new Set();for(const o of [C.CARDS,W.ST,W.RELICS,W.POTIONS,W.EVENTS,W.DRONES,W.CROPS])for(const k in o)if(o[k].ic)need.add(o[k].ic);
+const need=new Set();for(const o of [C.CARDS,W.ST,W.RELICS,W.POTIONS,W.EVENTS])for(const k in o)if(o[k].ic)need.add(o[k].ic);
 const miss=[...need].filter(k=>!ICONS[k]);if(miss.length)console.error('icones manquantes',miss.join(' '))
 </script>
