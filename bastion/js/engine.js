@@ -6,6 +6,7 @@ import { RELICS, POTIONS, EVENTS, BLESSINGS } from './world.js';
 import { ENEMIES, ACTS, SECRET } from './foes.js';
 
 export const ROWS = 8, COLS = 5, HAND_MAX = 10, PROTO = 2;
+export const MANA_MAX = 6; // jamais plus de 6 mana d'un coup, quelles que soient les reliques
 export const DIFS = [{ n: 'Normal', d: 'Déjà exigeant : une équipe distraite n’ira pas loin.', hp: 1, dmg: 1 }, { n: 'Difficile', d: 'Ennemis plus solides et plus violents, moins de soins.', hp: 1.16, dmg: 1.16 }, { n: 'Cauchemar', d: 'Pour ceux qui ont déjà vu la fin. Les élites et les boss ont une capacité de plus.', hp: 1.34, dmg: 1.32 }];
 const clone = o => JSON.parse(JSON.stringify(o)), up1 = n => Math.max(0, Math.floor(n + 1e-6));
 
@@ -61,7 +62,9 @@ export class Game {
 
   /* ── actions ── */
   act(pid, a) { const p = this.P(pid), s = this.s; if (!p || !a) return false; const f = this['a_' + a.k]; if (typeof f !== 'function') return false; const ok = f.call(this, p, a) !== false; if (s.phase === 'bless' && p.blessed && !p.ready && !p.pk && !p.of) this.setReady(p); this.settle(); return ok; }
-  settle() { for (let i = 0; i < 60; i++) { const s = this.s, w = s.players.find(p => p.away && this.waiting(p)); if (!w || !s.players.some(p => !p.away)) break; if (s.phase === 'combat') { if (w.c.choice) this.resolveChoice(w, this.choicePool(w).slice(0, w.c.choice.n).map(c => c.u)); this.valide(w); } else { w.pk = w.of = null; this.setReady(w); } } }
+  // Une pioche peut mélanger la défausse pendant qu'on y choisit une carte : le choix se réduit alors à ce qui reste
+  reduitChoix() { for (const p of this.s.players) { const h = p.c && p.c.choice; if (!h) continue; h.n = Math.min(h.n, this.choicePool(p).length); if (h.n <= 0) { p.c.choice = null; this.emit({ k: 'chosen', p: p.id }); } } }
+  settle() { this.reduitChoix(); for (let i = 0; i < 60; i++) { const s = this.s, w = s.players.find(p => p.away && this.waiting(p)); if (!w || !s.players.some(p => !p.away)) break; if (s.phase === 'combat') { if (w.c.choice) this.resolveChoice(w, this.choicePool(w).slice(0, w.c.choice.n).map(c => c.u)); this.valide(w); } else { w.pk = w.of = null; this.setReady(w); } } }
   waiting(p) { const s = this.s; if (s.phase === 'combat') return s.combat.phase === 'player' && p.hp > 0 && !p.c.ended; if (s.phase === 'map') return false; return ['bless', 'reward', 'shop', 'rest', 'event', 'treasure', 'choix'].includes(s.phase) && !p.ready; }
   setReady(p) { if (p.pk || p.of) return false; p.ready = 1; this.emit({ k: 'ready', p: p.id }); if (this.s.players.every(q => q.ready)) this.advance(); }
   // Reprendre sa validation hors combat, tant que quelqu'un d'autre n'a pas fini
@@ -103,13 +106,13 @@ export class Game {
     if (!p.c) return; const x = this.ctx(p); for (const r of p.relics.slice()) { const h = RELICS[r].h; if (h && h[hook]) { h[hook](x, 1, arg); if (hook !== 'play') this.emit({ k: 'relic', p: p.id, r }); } } for (const k of Object.keys(p.st)) { const d = ST[k]; if (p.st[k] && d && d.h && d.h[hook]) d.h[hook](x, p.st[k], arg); } const S = this.sys(p); if (S.h && S.h[hook]) S.h[hook](x, arg);
   }
   foeHook(e, k, ...a) { const h = ENEMIES[e.k].h; if (h && h[k]) return h[k](this, e, ...a); }
-  gain(p, n) { const S = this.sys(p); if (S.gain) S.gain(this, p, n); else p.c.mana = Math.max(0, p.c.mana + n); this.emit({ k: 'mana', p: p.id, n: p.c.mana }); }
+  gain(p, n) { const S = this.sys(p); if (S.gain) S.gain(this, p, n); else p.c.mana = Math.max(0, Math.min(Math.max(MANA_MAX, p.c.mana), p.c.mana + n)); this.emit({ k: 'mana', p: p.id, n: p.c.mana }); }
   relv(p, f) { return p.relics.reduce((n, r) => n + (RELICS[r][f] || 0), 0); }
   beginTurn() {
     const s = this.s, C = s.combat; if (s.phase !== 'combat') return; C.turn++; C.phase = 'player'; C.cartes = 0; this.emit({ k: 'turn', n: C.turn });
     for (const p of this.up()) {
       const c = p.c, S = this.sys(p); if (p.st.garde1) this.st(p, 'garde1', -1); else if (!p.st.fond && p.block) { p.block = 0; this.emit({ k: 'blk', t: p.id, a: 0, bl: 0 }); }
-      const bon = this.relv(p, 'mana') + (p.st.manaup || 0) + (p.st.manap || 0) - (p.st.fatigue || 0); delete p.st.manap; delete p.st.fatigue; if (!S.sansMana) c.mana = 3 + bon; c.ended = false; c.played = 0; c.atk = 0; if (S.tour) S.tour(this, p, c.sys, bon);
+      const bon = Math.min(1, this.relv(p, 'mana')) + (p.st.manaup || 0) + (p.st.manap || 0) - (p.st.fatigue || 0); delete p.st.manap; delete p.st.fatigue; if (!S.sansMana) c.mana = Math.min(MANA_MAX, 3 + bon); /* le mana non dépensé est toujours perdu */ c.ended = false; c.played = 0; c.atk = 0; if (S.tour) S.tour(this, p, c.sys, bon);
       const n = (S.main || 5) + this.relv(p, 'draw') + (p.st.pioche || 0) + (p.st.piochep || 0) - (p.st.silence || 0); delete p.st.piochep; delete p.st.silence; this.draw(p, Math.max(1, n)); this.fire(p, 'turnStart'); if (C.turn === 1) this.fire(p, 'draw1'); if (S.apresPioche) S.apresPioche(this, p, c.sys); c.perte = c.lostHp; c.lostHp = false; if (this.over()) return;
     }
     for (const e of this.foes()) { this.foeHook(e, 'tour'); if (this.over()) return; }
@@ -219,12 +222,12 @@ export class Game {
     for (const p of s.players) {
       if (p.hp > 0) { const S = this.sys(p); if (S.gagne) S.gagne(this, p, p.c.sys); for (const r of p.relics) { const h = RELICS[r].h; if (h && h.combatEnd) h.combatEnd(this.ctx(p)); } } if (p.hp <= 0) p.hp = Math.ceil(p.max * .2); p.block = 0; p.st = {}; p.c = null; p.ready = 0;
       const base = kind === 'boss' ? this.int(80, 95) : kind === 'elite' ? this.int(28, 38) : this.int(12, 20), gold = Math.round(base * (1 + this.relv(p, 'or'))); p.gold += gold; p.rw = { gold, cards: this.offerCards(p, kind), potion: this.r() < (kind === 'combat' ? .32 : .5) ? this.rand(Object.keys(POTIONS)) : null, relic: kind === 'elite' ? this.rollRelic(p) : null };
-      if (kind === 'boss' && !s.secret && (s.act + 1) % ACTS.length) { p.rw.brel = this.shuffle(Object.keys(RELICS).filter(r => RELICS[r].r === 4 && !this.has(p, r))).slice(0, 3); p.hp = Math.min(p.max, p.hp + Ctx0(p, s)); }
+      if (kind === 'boss' && !s.secret && (s.act + 1) % ACTS.length) { { let m = p.relics.some(r => RELICS[r].gm); p.rw.brel = this.shuffle(Object.keys(RELICS).filter(r => RELICS[r].r === 4 && !this.has(p, r))).filter(r => { if (!RELICS[r].gm) return true; if (m) return false; m = true; return true; }).slice(0, 3); } p.hp = Math.min(p.max, p.hp + Ctx0(p, s)); }
     } s.combat = null; s.phase = 'reward'; this.emit({ k: 'phase' });
   }
   pool(h) { return Object.values(CARDS).filter(c => c.h === h && !c.recto && c.r >= 1 && c.r <= 3); } pickCard(h, f) { const l = this.pool(h).filter(f || (() => 1)); return l.length ? this.rand(l).id : 'n_chili_dog'; }
   offerCards(p, kind, rar) { const n = Math.max(1, 3 + this.relv(p, 'choix')), out = []; for (let i = 0; i < n * 20 && out.length < n; i++) { const r = rar || (kind === 'boss' ? 3 : +this.weighted(kind === 'elite' ? { 1: 42, 2: 42, 3: 16 } : { 1: 60, 2: 33, 3: 7 })), id = this.pickCard(this.r() < .12 && !rar ? 'neutre' : p.hero, c => c.r === r); if (!out.some(c => c.id === id)) out.push({ id, up: this.has(p, 'compas_circle') || this.r() < .07 * (this.s.act % ACTS.length) ? 1 : 0 }); } return out; }
-  rollRelic(p, r) { const own = k => this.has(p, k), t = r || +this.weighted({ 1: 50, 2: 33, 3: 17 }); for (const k of [t, 2, 1, 3]) { const l = Object.keys(RELICS).filter(i => RELICS[i].r === k && !own(i) && (!RELICS[i].pour || RELICS[i].pour === p.hero)); if (l.length) return this.rand(l); } return null; }
+  rollRelic(p, r) { const own = k => this.has(p, k), t = r || +this.weighted({ 1: 50, 2: 33, 3: 17 }); for (const k of [t, 2, 1, 3]) { const l = Object.keys(RELICS).filter(i => RELICS[i].r === k && !own(i) && !(RELICS[i].gm && p.relics.some(q => RELICS[q].gm)) && (!RELICS[i].pour || RELICS[i].pour === p.hero)); if (l.length) return this.rand(l); } return null; }
   giveRelic(p, r) { if (!r || this.has(p, r)) return; p.relics.push(r); if (RELICS[r].pickup) RELICS[r].pickup(this, p); this.emit({ k: 'gain', p: p.id, r }); } gainRelic(p, r) { const k = this.rollRelic(p, r); if (!k) { p.gold += 50; return '50 pièces'; } this.giveRelic(p, k); return RELICS[k].n; }
   gainPotion(p, id) { if (p.potions.length < 3) p.potions.push(id || this.rand(Object.keys(POTIONS))); } gold(p, n) { p.gold = Math.max(0, p.gold + n); } addDeck(p, id, up = 0) { p.deck.push({ u: this.s.uid++, id, up }); } loseOut(p, n) { p.hp = Math.max(1, p.hp - n); }
   pick(p, why, n) { const l = this.pickPool(p, why); if (l.length) p.pk = { why, n: Math.min(n, l.length) }; } pickPool(p, why) { return p.deck.filter(q => why === 'upgrade' ? !q.up && CARDS[q.id].t !== 'X' : why === 'dup' ? CARDS[q.id].t !== 'X' : true); } offer(p, r) { p.of = this.offerCards(p, 'combat', r); } upRand(p, n) { this.shuffle(this.pickPool(p, 'upgrade')).slice(0, n).forEach(q => q.up = 1); }

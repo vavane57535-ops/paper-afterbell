@@ -185,3 +185,5 @@ body.bas #plat { gap: .4rem; } body.bas .sl { min-height: 3.2rem; } body.bas .ci
 @media (prefers-reduced-motion: reduce) { .boit, .pb.pret { animation: none; } }
 
 .aide > p { max-width: 96ch; }
+
+body.port .nd.boss { width: 22rem; height: 22rem; margin: -13rem -11rem; }

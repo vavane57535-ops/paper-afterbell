@@ -7,6 +7,7 @@ export const KEYWORDS = {
   'Encre': 'Ce que coûte une carte de Lun : ses propres PV. Une fois versée, elle forme une flaque.', 'Jaillir': 'Vide une flaque ennemie : dégâts qui ignorent le Blocage.', 'Jaillit': 'Quand une flaque ennemie explose.', 'Garde': 'Se pose sur Haut, Milieu ou Bas. Bonne zone : encaisse le double et déclenche sa Parade.', 'Gardes': 'Cartes à poser sur Haut, Milieu ou Bas avant le tour ennemi.', 'Parade': 'Se déclenche si la garde était dans la bonne zone.', 'Charge': 'Tout ce que tes gardes encaissent. 60 au maximum. S’use un peu à chaque tour.', 'Ordre': 'S’exécute au début de ton prochain tour.', 'Ordres': 'S’exécutent au début de ton prochain tour.',
   'Déclenche': 'Fait partir toutes les pièces du circuit, de gauche à droite.', 'Sang-froid': 'À 6, Ashura peut lancer son Éveil : le circuit part deux fois sans se vider.', 'Critique': 'Quand tu arrêtes le viseur dans la zone rouge.', 'Douleur': 'Les PV que Miles perdra à la fin de son prochain tour, s’il ne l’efface pas avant.', 'Élan': 'Dégâts en plus par coup, jusqu’à la fin du tour.'
 };
+// gm : relique à mana. On ne peut en avoir qu'une seule, sinon les tours deviennent interminables.
 const R = (id, n, r, ic, d, h, o) => { RELICS[id] = { n, r, ic, d, h, ...o }; }; export const RELICS = {};
 R('protheses', 'Prothèses militaires', 0, 'prothese', 'Pioche 1 carte de plus au premier tour. Une fois par acte, au lieu de tomber, Simon s’accroche à 1 PV et son Instinct se réveille.', { draw1: x => x.draw(1) });
 R('bracelet_obsidienne', 'Prothèse aux griffes', 0, 'griffe', 'Tous les ennemis commencent le combat avec 4 d’encre sous les pieds.', { start: x => x.foes('encre', 4) });
@@ -68,21 +69,21 @@ R('fusil', 'Fusil au mur', 3, 'pistolet', 'Au 5e tour, 40 dégâts à l’ennemi
 R('os_rechange', 'Os de rechange', 3, 'os', 'Une seule fois dans la partie : au lieu de tomber, relève-toi avec la moitié de tes PV.');
 R('lycoris', 'Lycoris rouge', 3, 'fleur', 'Quand un ennemi tombe, tous les autres prennent 10 dégâts.', { kill: x => x.brutAll(10) });
 R('scalp', 'Mèche de l’Entité', 3, 'balance', 'Le premier malus de chaque tour est annulé.', { turnStart: x => { if (!x.n('resil')) x.me('resil', 1); } });
-R('horloge', 'Horloge arrêtée au 5', 3, 'horloge', 'Le 5e tour de chaque combat : +2 mana, pioche 3.', { turnStart: x => { if (x.turn === 5) { x.mana(2); x.draw(3); } } });
+R('horloge', 'Horloge arrêtée au 5', 3, 'horloge', 'Le 5e tour de chaque combat : +1 mana, pioche 3.', { turnStart: x => { if (x.turn === 5) { x.mana(1); x.draw(3); } } });
 R('cloche_or', 'Cloche en or', 3, 'cloche', 'Au premier tour, tu pioches 3 cartes et gagnes 1 mana.', { draw1: x => { x.draw(3); x.mana(1); } });
 R('ruban', 'Ruban de Bleuette', 3, 'noeud', 'Garder 10 Blocage ou plus à la fin du tour donne 1 Force (4 fois par combat).', { start: x => { x.p.rc.rub = 0; }, turnEnd: x => { if (x.p.block >= 10 && x.p.rc.rub < 4) { x.p.rc.rub++; x.me('str', 1); } } });
 R('coeur_robot', 'Cœur de Voltage', 3, 'batterie', 'Se relève une fois par combat avec 30 % de ses PV… mais commence chaque combat avec 1 Fragile.', { start: x => { x.me('reboot', 1); x.me('frail', 1); } });
 // boss
-R('couronne', 'Couronne de la princesse', 4, 'couronne', '+1 mana par tour. Les ennemis commencent avec 1 Force.', { start: x => x.g.foes().forEach(e => x.g.st(e, 'str', 1)) }, { mana: 1 });
-R('ficelles', 'Ficelles du Sourire', 4, 'noeud', '+1 mana par tour. Pioche 1 carte de moins.', null, { mana: 1, draw: -1 });
-R('oeil_malice', 'Œil de la malice', 4, 'oeil', '+1 mana par tour. Perds 2 PV au début de chaque combat et ne peux plus voir les pièces : 30 % d’or en moins.', { start: x => x.lose(2) }, { mana: 1, or: -.3 });
+R('couronne', 'Couronne de la princesse', 4, 'couronne', '+1 mana par tour. Les ennemis commencent avec 1 Force.', { start: x => x.g.foes().forEach(e => x.g.st(e, 'str', 1)) }, { mana: 1, gm: 1 });
+R('ficelles', 'Ficelles du Sourire', 4, 'noeud', '+1 mana par tour. Pioche 1 carte de moins.', null, { mana: 1, draw: -1, gm: 1 });
+R('oeil_malice', 'Œil de la malice', 4, 'oeil', '+1 mana par tour. Perds 2 PV au début de chaque combat et ne peux plus voir les pièces : 30 % d’or en moins.', { start: x => x.lose(2) }, { mana: 1, or: -.3, gm: 1 });
 R('sac_sans_fond', 'Sac sans fond', 4, 'sac', 'Pioche 2 cartes de plus par tour.', null, { draw: 2 });
 R('coeur_noir', 'Cœur noir', 4, 'coeur', '3 Force au début de chaque combat. −12 PV max.', { start: x => x.me('str', 3) }, { pickup: (g, p) => { p.max -= 12; p.hp = Math.min(p.hp, p.max); } });
 R('porte', 'Porte qui ferme bien', 4, 'maison', 'Ton Blocage ne disparaît plus entre les tours, dans la limite de 15.', { start: x => x.me('fond', 1), turnStart: x => { if (x.p.block > 15) x.p.block = 15; } });
 R('manuel', 'Manuel d’Ashura', 4, 'livre', 'Améliore toutes tes cartes de départ.', null, { pickup: (g, p) => p.deck.forEach(q => { if (CARDS[q.id].r === 0) q.up = 1; }) });
 R('banquet', 'Nappe du grand banquet', 4, 'gateau', '+25 PV max, et récupère tous tes PV.', null, { pickup: (g, p) => { p.max += 25; p.hp = p.max; } });
 R('clochette', 'Clochette des Abysses', 4, 'cloche', 'Trois reliques communes. Ton deck reçoit un Doute.', null, { pickup: (g, p) => { for (let i = 0; i < 3; i++) g.gainRelic(p, 1); g.addDeck(p, 'x_m_doute'); } });
-R('metro', 'Métronome', 4, 'metronome', 'Tous les 2 tours, +2 mana. Le premier tour, −1.', { turnStart: x => { if (x.turn % 2 === 0) x.mana(2); else if (x.turn === 1) x.mana(-1); } });
+R('metro', 'Métronome', 4, 'metronome', 'Un tour sur deux, +1 mana et pioche 1 carte.', { turnStart: x => { if (x.turn % 2 === 0) { x.mana(1); x.draw(1); } } }, { gm: 1 });
 
 export const POTIONS = {
   eau_benite: { n: 'Eau bénite', ic: 'fiole', col: '#9fd8ff', tgt: 'e', d: '26 dégâts à un ennemi.', fx: x => x.brut(26) }, chimera: { n: 'Chimera Blood', ic: 'fiole', col: '#c23a5a', tgt: '', d: '3 Force. Perds 5 PV.', fx: x => { x.lose(5); x.me('str', 3); } }, extincteur: { n: 'Extincteur', ic: 'spray', col: '#e4474f', tgt: '', d: 'Affaibli 3 à tous.', fx: x => x.foes('weak', 3) }, poivre: { n: 'Spray au poivre', ic: 'spray', col: '#ffb04a', tgt: '', d: 'Vulnérable 3 à tous.', fx: x => x.foes('vuln', 3) },
