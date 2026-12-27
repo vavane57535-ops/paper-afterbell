@@ -1,6 +1,6 @@
 // DANIEL — une ferme et une cuisine. Il plante, il récolte, il marie deux ingrédients dans la marmite, et le plat du jour change le combat.
 import { CLES, SYS, HEROES, CARDS, add, pw } from '../cards.js';
-export const ING = { ble: ['Blé', 'ble', 1], oeuf: ['Œuf', 'plein', 1], carotte: ['Carotte', 'pion', 1], pomme: ['Pomme', 'fraise', 2], citrouille: ['Citrouille', 'citrouille', 2], herbe: ['Herbes', 'fleur', 1] }, IG = Object.keys(ING);
+export const ING = { ble: ['Blé', 'ble', 1], oeuf: ['Œuf', 'oeuf', 1], carotte: ['Carotte', 'carotte', 1], pomme: ['Pomme', 'fraise', 2], citrouille: ['Citrouille', 'citrouille', 2], herbe: ['Herbes', 'fleur', 1] }, IG = Object.keys(ING);
 const cle = (a, b) => [a, b].sort((x, y) => IG.indexOf(x) - IG.indexOf(y)).join('+'); export const RECETTES = {}; export const plat = (a, b) => RECETTES[cle(a, b)];
 const plante = (g, p, k, n = 1) => { const s = p.c.sys; for (let i = 0; i < n; i++) { const z = s.par.findIndex(c => !c); if (z < 0) return; s.par[z] = { g: k, n: Math.max(1, ING[k][2] - (p.st.dp_engrais ? 1 : 0)) }; g.emit({ k: 'plante', p: p.id, z, g: k }); } }, range = (g, p, k, n = 1) => { const s = p.c.sys; for (let i = 0; i < n; i++) if (s.ing.length < 8) { s.ing.push(k); g.emit({ k: 'recolte', p: p.id, g: k }); } };
 const pousse = (g, p, t = 1) => { const s = p.c.sys; s.par.forEach((c, z) => { if (!c) return; c.n -= t; if (c.n <= 0) { s.par[z] = null; range(g, p, c.g, 1 + (p.st.dp_main_verte ? 1 : 0)); } }); };

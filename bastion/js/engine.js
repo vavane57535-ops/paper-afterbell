@@ -1,7 +1,7 @@
 // Moteur de règles. Aucun affichage : l'hôte l'exécute, diffuse l'état et une liste d'événements à animer.
 import { CARDS, HEROES, SYS } from './cards.js';
 import './heros/tous.js';
-import { ST } from './statuts.js';
+import { ST, accord } from './statuts.js';
 import { RELICS, POTIONS, EVENTS, BLESSINGS } from './world.js';
 import { ENEMIES, ACTS, SECRET } from './foes.js';
 
@@ -204,7 +204,7 @@ export class Game {
   foeBlock(e, n) { n = Math.round(n); if (n <= 0) return; e.block += n; this.emit({ k: 'blk', t: e.id, a: n, bl: e.block }); } foeHeal(e, n) { const a = Math.min(Math.round(n), e.max - e.hp); if (a > 0) { e.hp += a; this.emit({ k: 'heal', t: e.id, a, hp: e.hp }); } }
   foeMove(e) {
     const N = e.next, m = ENEMIES[e.k].mv[N.k], s = this.s; let tg = (N.tg || []).map(i => this.P(i)).filter(p => p && p.hp > 0); if (m.a && !tg.length) tg = this.up().slice(0, 1);
-    this.emit({ k: 'move', e: e.id, n: m.n, t: m.a ? 'atk' : m.pl || m.add || m.fx ? 'debuff' : m.charge ? 'charge' : 'buff', cine: m.cine || 0, say: m.say || 0, an: m.an || 0, tg: tg.map(p => p.id) }); if (m.wipe) tg.forEach(p => { if (p.block) { p.block = 0; this.emit({ k: 'blk', t: p.id, a: 0, bl: 0 }); } });
+    this.emit({ k: 'move', e: e.id, n: m.n, t: m.a ? 'atk' : m.pl || m.add || m.fx ? 'debuff' : m.charge ? 'charge' : 'buff', cine: m.cine ? e.next.k || 1 : 0, say: m.say || 0, an: m.an || 0, tg: tg.map(p => p.id) }); if (m.wipe) tg.forEach(p => { if (p.block) { p.block = 0; this.emit({ k: 'blk', t: p.id, a: 0, bl: 0 }); } });
     let dealt = 0; if (m.a) for (let i = 0; i < N.x; i++) for (const p of tg) { if (e.hp <= 0 || e.gone || p.hp <= 0) continue; dealt += this.pain(p, up1(this.calcFoe(e, p, N.a) * (this.foeHook(e, 'degat', p) ?? 1)), { src: e, atk: 1, z: N.z[i], perce: m.perce }); if (p.st.thorns && e.hp > 0) this.hurt(e, p.st.thorns, { src: p }); if (this.s.phase !== 'combat') return; } if (e.hp <= 0 || e.gone) return;
     const on = (m.a ? tg : this.up()).filter(p => p.hp > 0); if (m.pl) for (const p of on) for (const [k, n] of m.pl) this.st(p, k, n, e); if (m.add) for (const p of on) for (let i = 0; i < m.add[1]; i++) this.addCard(p, m.add[0], m.add[2] || 'disc');
     if (m.b) this.foeBlock(e, m.b * (1 + (s.players.length - 1) * .5)); if (m.me) for (const [k, n] of m.me) this.st(e, k, n); if (m.ballb) this.foes().forEach(f => this.foeBlock(f, m.ballb)); if (m.balls) this.foes().forEach(f => this.st(f, 'str', m.balls)); if (m.leech && dealt) this.foeHeal(e, dealt); if (m.soin) this.foeHeal(e, m.soin * this.mult().hp); if (m.self) this.hurt(e, m.self, { pierce: 1 });
@@ -245,5 +245,5 @@ const Ctx0 = (p, s) => Math.ceil((p.max - p.hp) * [.65, .5, .4][s.dif || 0]);
 /* Texte d'une carte, avec les valeurs réelles si on est en combat. */
 export function cardText(g, p, q, e) {
   const d = CARDS[q.id], live = g && p && p.c, raw = d.v, base = k => Array.isArray(raw[k]) ? raw[k][q.up] : raw[k], v = g && p ? g.values(p, q, e) : Object.fromEntries(Object.keys(raw).map(k => [k, base(k)])), fin = (k, n) => !live ? n : ['d', 'da', 'dr', 'pd', 'pa', 'rd'].includes(k) && d.t !== 'S' ? g.calc(p, k === 'd' ? e : null, n).d : ['b', 'ba', 'bt', 'pb', 'rb'].includes(k) ? g.calcBlock(p, n) : n;
-  return d.txt.replace(/\{\+([^}]*)\}/g, (_, t) => q.up ? t : '').replace(/\{(\w+)\}/g, (_, k) => { const b = base(k) ?? 0, n = fin(k, v[k] ?? b); return `<b class="${n > b ? 'hi' : n < b ? 'lo' : q.up && Array.isArray(raw[k]) && raw[k][1] !== raw[k][0] ? 'hi' : ''}">${n}</b>`; }).replace(/\[([^\]]+)\]/g, '<i>$1</i>');
+  return accord(d.txt.replace(/\{\+([^}]*)\}/g, (_, t) => q.up ? t : '').replace(/\{(\w+)\}/g, (_, k) => { const b = base(k) ?? 0, n = fin(k, v[k] ?? b); return `<b class="${n > b ? 'hi' : n < b ? 'lo' : q.up && Array.isArray(raw[k]) && raw[k][1] !== raw[k][0] ? 'hi' : ''}">${n}</b>`; }).replace(/\[([^\]]+)\]/g, '<i>$1</i>'));
 }

@@ -8,7 +8,7 @@ import { WebSocketServer } from 'ws';
 
 const root = path.dirname(fileURLToPath(import.meta.url)), PORT = +process.env.PORT || 8080;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
-const PUBLIC = /^\/(index\.html|(js|css|vendor)\/[\w.-]+)$/;
+const PUBLIC = /^\/(index\.html|(js|css|vendor)\/([\w-]+\/)?[\w.-]+)$/;
 const server = http.createServer(async (req, res) => {
   let p; try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch (e) { res.writeHead(400).end(); return; }
   if (p === '/api/bastion') { res.writeHead(200, { 'content-type': 'text/plain', 'cache-control': 'no-store' }).end('paper-bastion'); return; }
