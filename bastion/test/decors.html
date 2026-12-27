@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#222"><canvas id=c></canvas>
+<script type=module>
+import {paintBg,LIEUX} from '../js/decors.js';
+const q=new URLSearchParams(location.search),ids=(q.get('b')||Object.keys(LIEUX).join()).split(','),W=+q.get('w')||1600,H=+q.get('h')||900,k=+q.get('k')||.4,n=+q.get('n')||3;
+c.width=W*k*n;c.height=H*k*Math.ceil(ids.length/n);const x=c.getContext('2d');
+ids.forEach((id,i)=>{const o=document.createElement('canvas');o.width=W*k;o.height=H*k;const y=o.getContext('2d');y.scale(k,k);const G=H*(+q.get('g')||.62);try{for(const p of [0,1,2])paintBg(y,id,W,H,G,p)}catch(e){console.error(id,e.message)}x.drawImage(o,(i%n)*W*k,(i/n|0)*H*k)});document.title='ok'
+</script>

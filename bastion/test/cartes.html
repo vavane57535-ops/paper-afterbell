@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#241a48"><div id=c style="display:flex;flex-wrap:wrap;gap:6px;width:1560px"></div>
+<script type=module>
+// ?ids=a,b,c ou ?h=simon&n=24&o=0 : illustrations de cartes ; ?av=1 : portraits
+import '../js/heros/tous.js'; import {CARDS,HL} from '../js/cards.js'; import {cardArt,avatar,foeImg,tete} from '../js/art.js'; import {BEST} from '../js/bestiaire.js';
+const q=new URLSearchParams(location.search);const L=q.get('av')?[...HL.map(h=>avatar(h)),...HL.map(h=>avatar(h,'a')),...['elly','clara','crazie','claire','katie'].map(tete),...Object.keys(BEST).map(k=>foeImg(k))]:(q.get('ids')?q.get('ids').split(','):Object.values(CARDS).filter(d=>d.h===(q.get('h')||'simon')).map(d=>d.id).slice(+q.get('o')||0,(+q.get('o')||0)+(+q.get('n')||32))).map(cardArt);
+for(const u of L){const i=new Image;i.src=u;i.style.cssText='height:'+(q.get('k')||118)+'px;border-radius:6px';c.append(i)}await Promise.all([...c.children].map(i=>i.decode().catch(()=>0)));document.title='ok'
+</script>

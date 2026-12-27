@@ -1,6 +1,8 @@
-<!doctype html><meta charset=utf8><style>@font-face{font-family:"Lilita One";src:url(../vendor/lilita-one.woff2)}@font-face{font-family:Grandstander;src:url(../vendor/grandstander.woff2);font-weight:100 900}canvas{display:block}</style><body style="margin:0;background:#333;display:grid;gap:4px">
+<!doctype html><meta charset=utf8><style>@font-face{font-family:"Lilita One";src:url(../vendor/lilita-one.woff2)}</style><body style="margin:0;background:#222"><canvas id=c></canvas>
 <script type=module>
-import {frameAt,CINES} from '../js/cine.js'; import {CARDS} from '../js/cards.js'; const q=new URLSearchParams(location.search);await Promise.all([document.fonts.load('30px "Lilita One"'),document.fonts.load('30px Grandstander')]);
-const ids=q.get('c').split(','),ts=(q.get('t')||'0.6,1.5,2.2,2.6,3.2').split(',').map(Number),W=+q.get('w')||1600,H=+q.get('hh')||900,k=+q.get('k')||.2;document.body.style.gridTemplateColumns=`repeat(${ts.length},${W*k}px)`;
-for(const id of ids){const cd=Object.values(CARDS).find(c=>c.cine===id);for(const t of ts){const cv=document.createElement('canvas');cv.width=W*k;cv.height=H*k;document.body.append(cv);const o={id,hero:cd?cd.h:null,name:cd?cd.name:'La Grande Cloche',foes:[{id:'e1',k:'agrafo'},{id:'e2',k:'avion'}],foe:'cloche',col2:'#3a1030',col:id=='intro'?'#c9892f':undefined,t:'e1',total:1284,party:['simon','daniel','lun'],W,H,k};if(['instinct','pacte'].includes(id))o.total=0;frameAt(cv,o,t)}}
+// ?h=héros&n=nom&p=plan1,plan2…  ou ?foe=ennemi ; une vignette par instant
+import '../js/heros/tous.js'; import {frameAt} from '../js/cine.js'; const q=new URLSearchParams(location.search); await document.fonts.load('30px "Lilita One"');
+const W=+q.get('w')||1500,H=+q.get('hh')||860,k=+q.get('k')||.3,T=(q.get('t')||'.4,.8,1.2,1.6,2,2.4,2.8,3.2,3.6').split(',').map(Number),n=+q.get('c')||4;c.width=W*k*n;c.height=H*k*Math.ceil(T.length/n);const x=c.getContext('2d');
+const d=q.get('foe')?{foe:q.get('foe'),id:q.get('id')||'x',an:q.get('an'),party:['simon','lun','miles']}:{hero:q.get('h')||'simon',forme:q.get('face')?1:0,foes:(q.get('f')||'miller,copie').split(',').map((m,i)=>({k:m,id:'e'+i})),t:q.get('seul')?'e0':null,party:['simon','lun','daniel','silva']};
+T.forEach((t,i)=>{const o=document.createElement('canvas');try{frameAt(o,{...d,W,H,k,name:q.get('n')||'Nom du coup',total:87,plan:q.get('p')?q.get('p').split(','):null},t)}catch(e){console.error(t,e.stack)}x.drawImage(o,(i%n)*W*k,(i/n|0)*H*k)});document.title='ok'
 </script>
