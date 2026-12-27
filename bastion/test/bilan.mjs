@@ -1,0 +1,2 @@
+// Bilan par rencontre : PV perdus en moyenne et taux de défaite. bilan.mjs héros parties [difficulté]
+import { partie } from './bot.mjs'; const [, , h, N = 20, D = 0] = process.argv, T = {}; for (let i = 0; i < N; i++) { const r = partie([h], 5000 + i * 13, { dif: +D }); for (const [k, l] of Object.entries(r.log.perte)) { const t = T[k] = T[k] || { n: 0, s: 0, m: 0 }; for (const v of l) { t.n++; t.s += Math.max(v, -10); } } if (r.mort) T[r.mort].m++; } for (const [k, t] of Object.entries(T)) console.log([h, k, t.n, t.s, t.m].join('\t'));

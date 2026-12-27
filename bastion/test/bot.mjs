@@ -1,50 +1,56 @@
-// Robot glouton : simule des parties entières pour vérifier les règles et l'équilibrage.
-import { Game } from '../js/engine.js'; import { CARDS, HEROES } from '../js/cards.js'; import { ENEMIES } from '../js/world.js';
+// Robot joueur : pour chaque coup possible, il imagine la fin du tour et garde le meilleur. Sert à vérifier les règles et à régler la difficulté.
+import { Game } from '../js/engine.js'; import { CARDS, HL } from '../js/cards.js'; import { ST } from '../js/statuts.js'; import { RECETTES, plat } from '../js/heros/daniel.js'; import { motif } from '../js/heros/silva.js';
+const pouvoirs = Object.keys(ST).filter(k => ST[k].pw);
 const score = (g, me) => {
-  const s = g.s; if (s.phase === 'over') return -1e5; if (s.phase !== 'combat') return 1e5 + s.players.reduce((n, p) => n + p.hp * 4, 0);
-  const p = g.P(me); let v = 0, inc = 0;
-  for (const e of g.foes()) { v -= 30 + e.hp * 1 ; v += Math.min(e.hp, (e.st.tar || 0) * 3.2) + (e.st.vuln ? 4 : 0) + (e.st.weak ? 5 : 0) + (e.st.mark || 0) * 4 + Math.min(e.hp, (e.st.doubt || 0) * .9) - e.block * .5 - (e.st.str || 0) * 3 + (e.st.stun ? 14 : 0);
-    if (e.next?.a && e.next.tg.includes(me) && !e.st.stun) for (let i = 0; i < e.next.x; i++) if (i >= 0) inc += g.calcFoe(e, p, e.next.a); }
-  if (p.st.evade) inc *= .5; let bl = p.block + (p.st.plate || 0); (p.c.drones || []).forEach(d => { if (d.k === 'T') bl += 3; });
-  v -= Math.max(0, inc - bl) * 2.2; v += p.hp * 2.2 - (p.st.pain || 0) * 1.4; v += Math.min(bl, inc) * .1;
-  v += (p.st.str || 0) * 6 + (p.st.dex || 0) * 5 + (p.st.elan || 0) * 2.2 + (p.st.rage || 0) * 2 + (p.st.star || 0) * 1.6 + (p.st.batt || 0) * 2.2 + (p.st.thorns || 0) * 2 + (p.st.plate || 0) * 5 + (p.st.calib || 0) * 7;
-  for (const k of ['instinct','avance','musique','cafard','aduz','vide','pacte','intouch','hyper','tenace','amis','newton','pioche','manaup','stratege','fronde','lactee','lacher','gener','utile','reboot','image','oeilv','festin','engourdi','perfec','engrais','fond','maison','pere']) if (p.st[k]) v += 13;
-  v += p.c.drones.length * 7 + p.c.crops.length * 7 + p.c.mana * .5 + p.c.hand.length * .6; return v;
+  const s = g.s; if (s.phase === 'over') return -1e5; if (s.phase !== 'combat') return 1e5 + s.players.reduce((n, p) => n + p.hp * 5, 0); const p = g.P(me); if (p.hp <= 0) return -5e4; let v = p.hp * 2.2 + (p.hp < 20 ? (p.hp - 20) * 2 : 0);
+  for (const e of g.s.combat.foes) if (e.hp > 0 && !e.gone) { v -= 34 + (e.hp - Math.min(e.hp, (e.st.conv || 0) * .8)) * 1.35 + (e.st.evade || 0) * 7; v += (e.st.vuln || 0) * 3 + (e.st.weak || 0) * 3 + (e.st.brul || 0) * 1.4 + (e.st.encre || 0) * 1.1 - (e.st.str || 0) * 4 - e.block * .3 + (e.st.stun ? 12 : 0) + (e.st.mark || 0) * 2; }
+  v += p.block * .15 + (p.st.str || 0) * 7 + (p.st.dex || 0) * 6 + (p.st.thorns || 0) * 1.4 + (p.st.plate || 0) * 4 + (p.st.evade || 0) * 9 + (p.st.resil || 0) * 3 + (p.st.manap || 0) * 5 + (p.st.piochep || 0) * 3 + (p.st.sursis ? 16 : 0) + (p.st.reboot ? 20 : 0); for (const k of pouvoirs) if (p.st[k]) v += 14 + 2 * Math.min(6, p.st[k]);
+  const y = p.c && p.c.sys; if (y) { if (y.amis) y.amis.forEach(a => { v += a.n * 2; }); if (y.fl) v += y.fl * 1.5; if (y.ch != null && p.hero === 'usayuko') v += y.ch * .7; if (y.pr) y.pr.forEach(q => { if (q) v += 9 + (q.v.pd || q.v.pa || q.v.pb || 4) * .9; }); if (p.hero === 'lysia') v -= Math.max(0, y.ch - 4) * 2; if (y.c) y.c.forEach(q => { if (q) v += (q.v.pd || q.v.pa || q.v.pb || 4) * .8; }); if (y.sf) v += y.sf * 1.4; if (y.dt) v -= y.dt * 2; if (y.ing) v += y.ing.length * 5 + y.par.filter(Boolean).length * 4; if (y.ord) v += y.ord.length * 4; if (y.g) v += y.g.filter(Boolean).length; }
+  return v;
 };
-export function botAct(g, me) {
+const note = (h, me, fin) => { const p = h.P(me), m0 = p.c ? p.c.mana : 0, main = p.c ? p.c.hand.length : 0; if (fin && h.s.phase === 'combat' && h.s.combat.phase === 'player' && p.hp > 0 && !p.c.ended) h.act(me, { k: 'end' }); return score(h, me) + (h.s.phase === 'combat' ? m0 * .6 + main * .2 : 0); };
+const choix = (h, me) => { const p = h.P(me); if (h.s.phase === 'combat' && p.c && p.c.choice) h.act(me, { k: 'choose', us: meilleurs(h, p) }); };
+const meilleurs = (g, p) => { const pool = g.choicePool(p), bad = ['exhaust', 'discard'].includes(p.c.choice.kind), val = q => CARDS[q.id].t === 'X' ? -5 : CARDS[q.id].r % 9 + CARDS[q.id].cost[0] * .3; return pool.slice().sort((a, b) => (val(a) - val(b)) * (bad ? 1 : -1)).slice(0, p.c.choice.n).map(q => q.u); };
+const essai = (js, me, a, fin) => { const h = new Game(JSON.parse(js)); if (h.act(me, a) === false) return -1e9; choix(h, me); return note(h, me, fin); };
+function sysActs(g, p) { // actions propres au héros
+  const s = p.c.sys, L = [], f = g.foes(); if (p.hero === 'simon' && s.flip > 0) L.push({ a: 'flip' }); if (p.hero === 'lun' && s.abs > 0) { if (s.fl > 2) L.push({ a: 'absorbe' }); f.forEach(e => e.st.encre > 3 && L.push({ a: 'absorbe', t: e.id })); } if (p.hero === 'ashura' && s.c.some(Boolean)) { f.forEach(e => { if (p.c.mana > 0) L.push({ a: 'declic', t: e.id }); if (s.sf >= 6) L.push({ a: 'eveil', t: e.id }); }); }
+  if (p.hero === 'silva' && s.tr > 0) L.push({ a: 'tourne' }); if (p.hero === 'daniel' && s.cu > 0) for (let i = 0; i < s.ing.length; i++) for (let j = i + 1; j < s.ing.length; j++) L.push({ a: 'cuisine', i, j }); return L;
+}
+const LARGEUR = +process.env.LARGEUR || 8, AUDACE = +process.env.CRIT || .5;
+function coups(g, me, o) { // tous les coups utiles depuis cet état
+  const p = g.P(me), L = [], vus = new Set(), F = g.foes(); for (const q of p.c.hand) { if (g.playable(p, q)) continue; const d = CARDS[q.id], key = q.id + q.up + (q.rt || '') + (q.cz ?? ''); if (vus.has(key)) continue; vus.add(key); const T = d.tgt === 'e' ? F.map(e => e.id) : d.tgt === 'ally' ? g.up().map(x => x.id) : [me], Q = d.vise ? (((g.s.combat.turn * 7 + q.u * 13) % 100) / 100 < AUDACE ? 2 : 1) : 1; for (const t of T) { if (d.t === 'G') for (const z of [0, 1, 2]) { if (!p.c.sys.g[z]) L.push({ k: 'play', u: q.u, t, z, q: 1 }); } else L.push({ k: 'play', u: q.u, t, q: Q }); } }
+  for (const b of sysActs(g, p)) L.push({ k: 'sys', ...b }); return L;
+}
+const leger = s => JSON.stringify({ ...s, map: null, path: [], rs: (s.rs ^ 0x5f3759df) | 0 });
+function meilleurPlan(g, me, solo) { // recherche en faisceau sur le tour entier
+  const js0 = leger(g.s); let best = { v: note(new Game(JSON.parse(js0)), me, solo) + .05, l: [] }, front = [{ js: js0, l: [] }]; for (let k = 0; k < 9 && front.length; k++) { const suite = [], vus = new Set(); for (const f of front) { const h0 = new Game(JSON.parse(f.js)); for (const a of coups(h0, me)) { const h = new Game(JSON.parse(f.js)); if (h.act(me, a) === false) continue; choix(h, me); const fini = h.s.phase !== 'combat' || h.P(me).hp <= 0, js = fini ? '' : JSON.stringify(h.s), cle = fini ? Math.random() + '' : h.foes().map(e => e.hp + JSON.stringify(e.st)).join() + h.P(me).hp + '/' + h.P(me).block + h.P(me).c.mana + h.P(me).c.hand.map(q => q.id).sort().join() + JSON.stringify(h.P(me).c.sys).replace(/"u":\d+/g, ''); if (vus.has(cle)) continue; vus.add(cle); const v = note(h, me, solo) - (k + 1) * .02, l = [...f.l, a]; if (v > best.v) best = { v, l }; if (!fini) suite.push({ js, l, v }); } } front = suite.sort((a, b) => b.v - a.v).slice(0, LARGEUR); }
+  return best;
+}
+const plans = new WeakMap();
+export function botAct(g, me, o = {}) {
   const s = g.s, p = g.P(me);
   if (s.phase === 'combat') {
-    if (p.c.choice) { const pool = g.choicePool(p), bad = p.c.choice.kind !== 'fetch' && p.c.choice.kind !== 'retain'; const o = pool.slice().sort((a, b) => ((CARDS[a.id].r % 9) - (CARDS[b.id].r % 9)) * (bad ? 1 : -1)); return g.act(me, { k: 'choose', us: o.slice(0, p.c.choice.n).map(q => q.u) }); }
-    if (p.c.ended || p.hp <= 0) return false;
-    let best = null, bv = score(g, me) + .01; const js = JSON.stringify(s), seen = new Set();
-    for (const q of p.c.hand) { if (g.playable(p, q)) continue; const d = CARDS[q.id], key = q.id + q.up; if (seen.has(key)) continue; seen.add(key);
-      for (const t of d.tgt === 'e' ? g.foes().map(e => e.id) : [me]) { const h = new Game(JSON.parse(js)); h.act(me, { k: 'play', u: q.u, t }); const v = score(h, me); if (v > bv) { bv = v; best = { k: 'play', u: q.u, t }; } } }
-    if (best) return g.act(me, best);
-    if (s.combat.kind !== 'combat' && p.potions.length) { const t = g.foes()[0]; if (g.act(me, { k: 'pot', i: 0, t: t && t.id }) || g.act(me, { k: 'pot', i: 0, t: me })) return true; }
+    if (p.c.choice) return g.act(me, { k: 'choose', us: meilleurs(g, p) }); if (p.c.ended || p.hp <= 0 || s.combat.phase !== 'player') return false; const solo = g.up().length === 1; let P = plans.get(g); if (!P || P.me !== me || P.t !== s.combat.turn || !P.l.length && !P.fini) P = null;
+    if (!P) { const b = meilleurPlan(g, me, solo); P = { me, t: s.combat.turn, l: b.l, v: b.v, fini: 1 }; }
+    if (P.l.length) { const a = P.l.shift(), main = p.c.hand.length; plans.set(g, P); if (g.act(me, a) !== false) { if (g.s.phase === 'combat' && p.c && (p.c.hand.length >= main || p.c.choice || g.foes().length !== P.n && P.n)) plans.delete(g); if (P.n = g.s.phase === 'combat' ? g.foes().length : 0, !P.l.length) plans.delete(g); return true; } plans.delete(g); return botAct(g, me, o); } plans.delete(g);
+    if ((s.combat.kind !== 'combat' || p.hp < p.max * .35) && p.potions.length) { const js = leger(s), base = P.v; for (let i = 0; i < p.potions.length; i++) { const t = g.foes()[0], v = essai(js, me, { k: 'pot', i, t: t && t.id }, solo), w = essai(js, me, { k: 'pot', i, t: me }, solo); if (Math.max(v, w) > base + 6 || p.hp < p.max * .3) { if (g.act(me, { k: 'pot', i, t: v >= w ? t.id : me }) !== false) return true; } } }
     return g.act(me, { k: 'end' });
   }
-  if (p.pk) { const l = g.pickPool(p, p.pk.why); const o = l.slice().sort((a, b) => p.pk.why === 'remove' ? (CARDS[a.id].t === 'X' ? -5 : CARDS[a.id].r) - (CARDS[b.id].t === 'X' ? -5 : CARDS[b.id].r) : CARDS[b.id].r - CARDS[a.id].r); return g.act(me, { k: 'pick', u: o[0].u }); }
-  if (p.of) return g.act(me, { k: 'offer', i: 0 });
-  if (p.ready) return false;
+  const val = c => (CARDS[c.id].t === 'X' ? -9 : CARDS[c.id].r) + (c.up ? .5 : 0);
+  if (p.pk) { const l = g.pickPool(p, p.pk.why).slice().sort((a, b) => p.pk.why === 'remove' ? val(a) - val(b) : val(b) - val(a)); return g.act(me, { k: 'pick', u: l[0].u }); } if (p.of) return g.act(me, { k: 'offer', i: 0 }); if (p.ready) return false;
   switch (s.phase) {
-    case 'bless': return g.act(me, { k: 'bless', i: 0 });
-    case 'map': { if (s.votes[me]) return false; const o = g.reachable().map(id => g.node(id)); const w = n => ({ combat: 5, event: 4, elite: p.hp > p.max * .7 ? 6 : 0, rest: p.hp < p.max * .6 ? 9 : 3, shop: p.gold > 150 ? 7 : 2, treasure: 8, boss: 1 })[n.t]; return g.act(me, { k: 'vote', n: o.sort((a, b) => w(b) - w(a))[0].id }); }
-    case 'reward': { const w = p.rw; if (w.relic) return g.act(me, { k: 'rw', w: 'relic' }); if (w.brel) return g.act(me, { k: 'rw', w: 'brel', i: 0 }); if (w.potion && p.potions.length < 3) return g.act(me, { k: 'rw', w: 'potion' }); if (w.cards) { const i = w.cards.map((c, i) => [CARDS[c.id].r + (CARDS[c.id].t === 'P' ? .3 : 0) + g.r() * .5, i]).sort((a, b) => b[0] - a[0])[0][1]; return g.act(me, p.deck.length < 24 ? { k: 'rw', w: 'card', i } : { k: 'rw', w: 'skip' }); } return g.act(me, { k: 'ready' }); }
-    case 'shop': { const S = p.shop; for (const w of ['relics', 'cards']) for (let i = 0; i < S[w].length; i++) if (!S[w][i].x && S[w][i].g <= p.gold && g.act(me, { k: 'buy', w, i })) return true; if (!S.rm && p.gold >= S.rmg) return g.act(me, { k: 'buy', w: 'rm' }); return g.act(me, { k: 'ready' }); }
-    case 'rest': if (!p.resto) return g.act(me, { k: 'rest', o: p.hp < p.max * .65 ? 'sleep' : 'smith' }) || g.act(me, { k: 'rest', o: 'sleep' }); return g.act(me, { k: 'ready' });
-    case 'event': if (!p.evr) { for (const i of [0, 1, 2]) if (g.act(me, { k: 'event', i: (i + g.int(0, 1)) % 3 })) return true; } return g.act(me, { k: 'ready' });
-    case 'treasure': if (!p.chest) return g.act(me, { k: 'chest' }); return g.act(me, { k: 'ready' });
+    case 'bless': return g.act(me, { k: 'bless', i: 0 }); case 'choix': return g.act(me, { k: 'destin', i: 0 });
+    case 'map': { if (s.votes[me]) return false; const w = { rest: p.hp < p.max * .55 ? 9 : 2, elite: p.hp > p.max * .7 ? 6 : -4, treasure: 7, shop: p.gold > 120 ? 6 : 2, event: 5, combat: 4, boss: 9 }; return g.act(me, { k: 'vote', n: g.reachable().slice().sort((a, b) => w[g.node(b).t] - w[g.node(a).t])[0] }); }
+    case 'reward': { const w = p.rw; if (w.relic) return g.act(me, { k: 'rw', w: 'relic' }); if (w.brel && w.brel.length) return g.act(me, { k: 'rw', w: 'brel', i: 0 }); if (w.potion && p.potions.length < 3) return g.act(me, { k: 'rw', w: 'potion' }); if (w.cards && p.deck.length < 24) { let b = 0; w.cards.forEach((c, i) => { if (val(c) + (p.deck.filter(q => q.id === c.id).length ? -.4 : 0) > val(w.cards[b])) b = i; }); return g.act(me, { k: 'rw', w: 'card', i: b }); } return g.act(me, { k: 'ready' }); }
+    case 'shop': { const S = p.shop; if (!S.rm && p.gold >= S.rmg) return g.act(me, { k: 'buy', w: 'rm' }); const r = S.relics.findIndex(q => !q.x && q.g <= p.gold); if (r >= 0) return g.act(me, { k: 'buy', w: 'relics', i: r }); const c = S.cards.findIndex(q => !q.x && q.g <= p.gold && CARDS[q.id].r > 1); if (c >= 0) return g.act(me, { k: 'buy', w: 'cards', i: c }); return g.act(me, { k: 'ready' }); }
+    case 'rest': if (!p.resto && p.hp < p.max * .6) return g.act(me, { k: 'rest', o: 'sleep' }); if (!p.resto && g.pickPool(p, 'upgrade').length) return g.act(me, { k: 'rest', o: 'smith' }); return g.act(me, { k: 'ready' }); case 'treasure': if (!p.chest) return g.act(me, { k: 'chest' }); return g.act(me, { k: 'ready' }); case 'event': if (!p.evr) { for (const i of [g.int(0, 2), 0, 1, 2]) if (g.act(me, { k: 'event', i })) return true; } return g.act(me, { k: 'ready' });
   } return false;
 }
-export function run(heroes, seed, asc = 0) {
-  const g = Game.create(heroes.map((h, i) => ({ id: 'p' + i, name: h, hero: h })), { seed, asc }); let n = 0; const log = [];
-  while (g.s.phase !== 'over' && g.s.phase !== 'victory' && n++ < 9000) { let did = false; for (const p of g.s.players) if (botAct(g, p.id)) did = true; const ev = g.take(); for (const e of ev) if (e.k === 'combat') log.cur = e.foes.map(f => f.k).join('+'); if (!did) throw new Error('bloqué en ' + g.s.phase + ' ' + JSON.stringify(g.s.players.map(p => [p.ready, p.pk, p.of, p.c && p.c.ended]))); 
-    for (const p of g.s.players) { if (Number.isNaN(p.hp) || p.hp > p.max) throw new Error('PV invalides ' + p.hp + '/' + p.max + ' ' + p.hero); if (p.c) for (const k in p.st) if (Number.isNaN(p.st[k]) || p.st[k] === undefined) throw new Error('statut ' + k); } }
-  return { g, n, end: g.s.phase, act: g.s.act, floor: g.s.floor, last: log.cur, cut: n >= 9000 };
+export function partie(heros, seed, o = {}) {
+  const g = Game.create(heros.map((h, i) => ({ id: 'p' + i, name: 'J' + i, hero: h })), { seed, dif: o.dif || 0 }), t0 = Date.now(); let n = 0, sterile = 0; const log = { perte: {}, tours: [] }; let hp0 = 0, cb = null;
+  while (n++ < 60000) { const s = g.s; if (s.phase === 'over' || s.phase === 'victory') break; if (s.act * 100 + (s.map ? s.path.length : 0) > (o.max || 1e9)) break; let ok = false; for (const p of s.players) { if (s.phase === 'combat' && !cb) { cb = s.combat.foes.map(f => f.k).join('+'); hp0 = p.hp; } if (botAct(g, p.id, o)) { ok = true; const ev = g.take(); if (o.ev) o.ev(ev, g); if (cb && g.s.phase !== 'combat') { log.tours.push(cb); (log.perte[cb] = log.perte[cb] || []).push(hp0 - (g.s.phase === 'over' ? 0 : g.s.players[0].hp)); if (g.s.phase === 'over') log.mort = cb; cb = null; } if (g.s.phase !== s.phase) break; } } if (!ok) { if (++sterile > 3) { throw Error('bloqué : ' + s.phase + ' ' + JSON.stringify(s.players.map(p => [p.ready, p.pk, p.of, p.c && p.c.choice]))); } } else sterile = 0; }
+  return { win: g.s.phase === 'victory', act: g.s.act, floor: g.s.floor, tue: g.s.phase === 'over' ? g.s.combat.foes.map(f => f.k).join('+') + ' T' + g.s.combat.turn : '', kind: g.s.lastKind, ms: Date.now() - t0, mort: log.mort, log, g };
 }
 if (process.argv[1].endsWith('bot.mjs')) {
-  const N = +process.argv[2] || 12, multi = process.argv[3]; 
-  const groups = multi ? multi.split(',').map(g => g.split('+')) : Object.keys(HEROES).map(h => [h]); // ex. : node test/bot.mjs 20 simon,lun+daniel
-  for (const H of groups) { const r = []; for (let i = 0; i < N; i++) r.push(run(H, 1000 + i * 77)); const lose = {}; r.filter(x => x.end === 'over').forEach(x => lose[x.last] = (lose[x.last] || 0) + 1);
-    console.log(H.join('+').padEnd(12), 'victoires', r.filter(x => x.end === 'victory').length + '/' + N, 'étage moyen', (r.reduce((n, x) => n + x.floor, 0) / N).toFixed(1), 'coupées', r.filter(x => x.cut).length, JSON.stringify(lose)); }
+  const [, , qui = 'tous', N = 6, dif = 0, seed0 = 100] = process.argv, L = qui === 'tous' ? HL.map(h => [h]) : [qui.split(',')]; for (const h of L) { const r = []; for (let i = 0; i < N; i++) { try { r.push(partie(h, +seed0 + i * 17, { dif: +dif })); } catch (e) { console.log(h.join(), 'graine', +seed0 + i * 17, e.stack.split('\n').slice(0, 5).join('\n')); process.exitCode = 1; } } const w = r.filter(x => x.win).length, a = [0, 1, 2, 3].map(k => r.filter(x => !x.win && x.act === k).length); console.log(h.join('+').padEnd(9), `gagné ${w}/${r.length}`, 'morts par acte', a.join('/'), 'salle moy.', (r.reduce((s, x) => s + x.floor, 0) / r.length).toFixed(1), (r.reduce((s, x) => s + x.ms, 0) / 1000).toFixed(0) + 's', r.filter(x => x.tue).map(x => x.tue).slice(0, 6).join(' | ')); }
 }

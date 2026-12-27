@@ -1,221 +1,125 @@
-// Statuts, reliques, potions, ennemis, rencontres, événements. Données + petits effets.
-// Crochets : start, turnStart, turnEnd, play, hurt, allyHurt, kill, combatEnd, pickup → (x, n, arg)
-export const ST = {
-  str: { n: 'Force', ic: 'poing', g: 1, d: 'Ses attaques infligent {n} dégâts de plus par coup.' },
-  dex: { n: 'Agilité', ic: 'plume', g: 1, d: 'Ses cartes donnent {n} Blocage de plus.' },
-  vuln: { n: 'Vulnérable', ic: 'fissure', g: 0, dec: 1, d: 'Subit 50 % de dégâts d’attaque en plus. {n} tour(s).' },
-  weak: { n: 'Affaibli', ic: 'chaine', g: 0, dec: 1, d: 'Inflige 25 % de dégâts d’attaque en moins. {n} tour(s).' },
-  frail: { n: 'Fragile', ic: 'papier', g: 0, dec: 1, d: 'Gagne 25 % de Blocage en moins. {n} tour(s).' },
-  tar: { n: 'Goudron', ic: 'goutte', g: 0, d: 'Perd {n} PV au début de son tour, sans que le Blocage protège. Puis diminue de 1.' },
-  doubt: { n: 'Doute', ic: 'bulle', g: 0, d: 'S’il atteint ses PV restants, l’ennemi abandonne le combat.' },
-  mark: { n: 'Viseur', ic: 'cible', g: 0, d: 'Les {n} prochains coups sur cette cible sont critiques (+50 %).' },
-  stun: { n: 'Étourdi', ic: 'spirale', g: 0, d: 'Passe son prochain tour.' },
-  thorns: { n: 'Épines', ic: 'epine', g: 1, d: 'Renvoie {n} dégâts à chaque coup reçu.' },
-  plate: { n: 'Blindage', ic: 'bouclier', g: 1, d: 'Gagne {n} Blocage à la fin de son tour.' },
-  evade: { n: 'Esquive', ic: 'plume', g: 1, d: 'Annule totalement les {n} prochains coups.' },
-  ritual: { n: 'Obsession', ic: 'flamme', g: 1, d: 'Gagne {n} Force à la fin de chaque tour.' },
-  regen: { n: 'Régénération', ic: 'coeur', g: 1, d: 'Récupère {n} PV à la fin de son tour, puis diminue de 1.' },
-  resil: { n: 'Résilience', ic: 'etoile', g: 1, d: 'Annule les {n} prochains malus.' },
-  silence: { n: 'Silence', ic: 'croix', g: 0, d: 'Pioche {n} carte(s) de moins au prochain tour.' },
-  elan: { n: 'Élan', ic: 'vent', g: 1, d: '+1 par carte jouée. Nourrit les cartes de Simon. Divisé par deux à la fin du tour.' },
-  rage: { n: 'Rage', ic: 'flamme', g: 1, d: '+{n} dégâts par coup. Baisse de 2 à la fin du tour.' },
-  calib: { n: 'Calibrage', ic: 'engrenage', g: 1, d: 'Les drones font {n} de plus.' },
-  star: { n: 'Étoiles', ic: 'etoile', g: 1, d: '+1 par Compétence jouée. Paie les cartes à étoiles.' },
-  batt: { n: 'Batterie', ic: 'batterie', g: 1, d: 'Charge électrique (12 au maximum). Paie les cartes à batterie.' },
-  pain: { n: 'Douleur', ic: 'eclat', g: 0, d: 'À la fin de ton tour, perds la moitié de cette Douleur en PV.' },
-  cafard: { n: 'Increvable', ic: 'bouclier', g: 1, d: 'Perdre des PV donne {n} Blocage.', h: { lose: (x, n) => x.block(n, null, 1) } },
-  musique: { n: 'Musique à fond', ic: 'note', g: 1, d: '+{n} Élan au début du tour.', h: { turnStart: (x, n) => x.me('elan', n) } },
-  instinct: { n: 'Instinct', ic: 'oeil', g: 1, one: 1, d: 'Attaques +50 %. Perd 2 PV à la fin du tour.', h: { turnEnd: x => x.lose(2) } },
-  avance: { n: 'Dix pas d’avance', ic: 'eclair', g: 1, d: 'Toutes les 4 cartes jouées : +1 mana, pioche 1.', h: { play: (x, n) => { if (x.c.played % 4 === 0) { x.mana(n); x.draw(n); } } } },
-  aduz: { n: 'Prothèse d’Aduz', ic: 'engrenage', g: 1, d: 'Chaque coup applique {n} Goudron.' },
-  piquant: { n: 'Me touche pas', ic: 'epine', g: 1, d: 'Les agresseurs prennent {n} Goudron par coup ce tour-ci.' },
-  vide: { n: 'Corps vide', ic: 'losange', g: 1, one: 1, d: '1 Esquive un tour sur deux.', h: { turnStart: x => { if (x.s.combat.turn % 2 === 0) x.me('evade', 1); } } },
-  pacte: { n: 'Le pacte', ic: 'fragment', g: 1, one: 1, d: 'Le Goudron des ennemis ne diminue plus.' },
-  intouch: { n: 'Intouchable', ic: 'plume', g: 1, one: 1, d: 'Aucun PV perdu au tour d’avant : +1 mana, pioche 1.', h: { turnStart: x => { if (x.s.combat.turn > 1 && !x.c.lostHp) { x.mana(1); x.draw(1); } } } },
-  hyper: { n: 'Hyperactif', ic: 'eclair', g: 1, d: 'Gagner de la Rage donne {n} Blocage.' },
-  tenace: { n: 'Fureur tenace', ic: 'flamme', g: 1, one: 1, d: 'La Rage ne baisse plus.' },
-  amis: { n: 'Pas mes amis', ic: 'coeur', g: 1, d: 'Toi ou un allié blessé : +{n} Rage et 5 dégâts à l’agresseur.', h: { hurt: (x, n, a) => { x.me('rage', n); if (a.src && a.src.hp > 0) x.g.hurt(a.src, 5, { src: x.p }); }, allyHurt: (x, n, a) => { x.me('rage', n); if (a.src && a.src.hp > 0) x.g.hurt(a.src, 5, { src: x.p }); } } },
-  newton: { n: 'Fluide non newtonien', ic: 'goutte', g: 1, d: 'Les coups de plus de 8 dégâts sont réduits de {n}.' },
-  pioche: { n: 'Pioche +', ic: 'livre', g: 1, d: 'Pioche {n} carte(s) de plus par tour.' },
-  piochep: { n: 'Prochaine pioche', ic: 'livre', g: 1, d: '+{n} cartes au prochain tour.' },
-  manap: { n: 'Mana en réserve', ic: 'losange', g: 1, d: '+{n} mana au prochain tour.' },
-  manaup: { n: 'Cœur étoilé', ic: 'etoile', g: 1, d: '+{n} mana à chaque tour.' },
-  stratege: { n: 'Stratège', ic: 'livre', g: 1, one: 1, d: 'Les drones agissent aussi au début du tour.' },
-  fronde: { n: 'Lanceur amélioré', ic: 'caillou', g: 1, d: 'Cailloux et Pétards : +{n} dégâts.' },
-  lactee: { n: 'Voie lactée', ic: 'etoile', g: 1, d: '+{n} Étoile au début du tour.', h: { turnStart: (x, n) => x.me('star', n) } },
-  lacher: { n: 'Ne rien lâcher', ic: 'bouclier', g: 1, d: 'Caillou ou Pétard joué : {n} Blocage.', h: { play: (x, n, c) => { if (c.id === 'v_caillou' || c.id === 'v_petard') x.block(n, null, 1); } } },
-  gener: { n: 'Générateur', ic: 'batterie', g: 1, d: '+{n} Batterie au début du tour.', h: { turnStart: (x, n) => x.me('batt', n) } },
-  utile: { n: 'Toujours utile', ic: 'coeur', g: 1, d: 'Carte à Batterie jouée : {n} Blocage à toute l’équipe.', h: { play: (x, n, c) => { if (x.def(c).bc) x.blockAll(n, 1); } } },
-  reboot: { n: 'Redémarrage', ic: 'ecran', g: 1, d: 'Revient à 30 % PV en tombant à 0.' },
-  image: { n: 'Image soignée', ic: 'cravate', g: 1, d: 'Poser un Viseur donne {n} Blocage.' },
-  oeilv: { n: 'Œil-viseur', ic: 'cible', g: 1, d: '{n} Viseur sur tous les ennemis au début du tour.', h: { turnStart: (x, n) => x.foes('mark', n) } },
-  festin: { n: 'Le festin', ic: 'croc', g: 1, d: 'Un ennemi tombe : +5 PV et 2 Force.', h: { kill: (x, n) => { x.heal(5 * n); x.me('str', 2 * n); } } },
-  engourdi: { n: 'Engourdi', ic: 'oeil', g: 1, one: 1, d: 'Tous les dégâts deviennent de la Douleur, payée par tiers.' },
-  perfec: { n: 'Perfectionniste', ic: 'regle', g: 1, one: 1, d: 'Critiques ×2.' },
-  garde1: { n: 'Clôture', ic: 'bouclier', g: 1, d: 'Le Blocage reste au prochain tour.' },
-  engrais: { n: 'Engrais', ic: 'fiole', g: 1, d: 'Récoltes : +{n}.' },
-  fond: { n: 'Fondations', ic: 'maison', g: 1, one: 1, d: 'Le Blocage ne disparaît plus.' },
-  maison: { n: 'Grande maisonnée', ic: 'maison', g: 1, d: 'Plante une culture au hasard au début du tour.', h: { turnStart: (x, n) => { for (let i = 0; i < n; i++) x.plant(x.g.rand(['ble', 'citrouille', 'fraise', 'cafe'])); } } },
-  pere: { n: 'Figure paternelle', ic: 'coeur', g: 1, d: 'Toi ou un allié blessé : {n} Blocage pour vous deux.', h: { hurt: (x, n) => x.block(n, null, 1), allyHurt: (x, n, a) => { x.block(n, null, 1); x.block(n, a.who, 1); } } },
-};
-
-export const DRONES = {
-  T: { n: 'Drone terrestre', ic: 'droneT', d: 'Fin du tour : 3 Blocage. Déclenché : 7 Blocage.' },
-  A: { n: 'Drone aérien', ic: 'droneA', d: 'Fin du tour : 4 dégâts à l’ennemi le plus faible. Déclenché : 9 dégâts.' },
-  S: { n: 'Drone araignée', ic: 'droneS', d: 'Fin du tour : 2 dégâts et 1 Vulnérable au hasard. Déclenché : 1 Affaibli et 1 Vulnérable à tous.' },
-};
-export const CROPS = {
-  ble: { n: 'Blé', ic: 'ble', t: 2, d: '10 Blocage pour toute l’équipe.' },
-  citrouille: { n: 'Citrouille', ic: 'citrouille', t: 3, d: '20 dégâts à l’ennemi le plus solide.' },
-  fraise: { n: 'Fraises', ic: 'fraise', t: 2, d: '3 PV pour l’équipe, pioche 1 carte.' },
-  cafe: { n: 'Café', ic: 'cafe', t: 1, d: '+2 mana.' },
-};
+// Reliques, potions, événements, bénédictions, mots-clés.
+// Crochets : start, turnStart, draw1, play, touche, hurt, allyHurt, lose, kill, turnEnd, combatEnd, pickup, flip, parade, circuit, ligne, critique, plat → (x, n, arg)
+import { CARDS } from './cards.js'; import { COMBOS } from './heros/ashura.js';
 export const KEYWORDS = {
-  'Blocage': 'Absorbe les dégâts jusqu’au début de ton prochain tour.', 'Épuise': 'Retirée du combat après usage.', 'Éphémère': 'S’épuise si elle est encore en main à la fin du tour.',
-  'Étourdit': ST.stun.d, 'Cailloux': 'Attaque à 0 mana, 4 dégâts, s’épuise.', 'Pétards': 'Attaque à 0 mana, 3 dégâts à tous, s’épuise.', 'Étoile': ST.star.d,
-  'Drones aériens': DRONES.A.d, 'Échec': 'Carte injouable qui encombre ta main.',
+  'Blocage': 'Absorbe les dégâts jusqu’au début de ton prochain tour.', 'Épuise': 'Retirée du combat après usage.', 'Éphémère': 'S’épuise si elle est encore en main à la fin du tour.', 'Reste en main': 'N’est pas défaussée à la fin du tour.', 'Étourdit': 'La cible passe son prochain tour. Un boss ne peut l’être qu’une fois tous les trois tours.',
+  'Conviction': 'Quand elle atteint les PV restants d’un ennemi, il baisse les armes et devient ton Ami.', 'Ami': 'Attaque à la fin de chacun de tes tours. Reste pendant 2 combats. 3 au maximum.', 'Amis': 'Attaquent à la fin de chacun de tes tours. Restent pendant 2 combats. 3 au maximum.', 'Flashbang': '0 mana : Affaiblit et rend Vulnérable tous les ennemis.',
+  'Encre': 'Ce que coûte une carte de Lun : ses propres PV. Une fois versée, elle forme une flaque.', 'Jaillir': 'Vide une flaque ennemie : dégâts qui ignorent le Blocage.', 'Jaillit': 'Quand une flaque ennemie explose.', 'Garde': 'Se pose sur Haut, Milieu ou Bas. Bonne zone : encaisse le double et déclenche sa Parade.', 'Gardes': 'Cartes à poser sur Haut, Milieu ou Bas avant le tour ennemi.', 'Parade': 'Se déclenche si la garde était dans la bonne zone.', 'Charge': 'Tout ce que tes gardes encaissent. 60 au maximum. S’use un peu à chaque tour.', 'Ordre': 'S’exécute au début de ton prochain tour.', 'Ordres': 'S’exécutent au début de ton prochain tour.',
+  'Déclenche': 'Fait partir toutes les pièces du circuit, de gauche à droite.', 'Sang-froid': 'À 6, Ashura peut lancer son Éveil : le circuit part deux fois sans se vider.', 'Critique': 'Quand tu arrêtes le viseur dans la zone rouge.', 'Douleur': 'Les PV que Miles perdra à la fin de son prochain tour, s’il ne l’efface pas avant.', 'Élan': 'Dégâts en plus par coup, jusqu’à la fin du tour.'
 };
-for (const s of Object.values(ST)) KEYWORDS[s.n] = s.d.replace('{n} tour(s).', 'Baisse de 1 par tour.').replace(/\{n\}/g, 'X');
-for (const s of [...Object.values(DRONES), ...Object.values(CROPS)]) KEYWORDS[s.n] = s.d;
-
-/* ───────── RELIQUES ───────── r: 0 départ, 1, 2, 3, 4 boss */
-export const RELICS = {
-  protheses: { n: 'Prothèses militaires', r: 0, ic: 'prothese', d: 'Commence chaque combat avec 3 Élan. Une fois par acte, au lieu de tomber, Simon s’accroche à 1 PV et son Instinct se réveille.', h: { start: x => x.me('elan', 3) } },
-  sang_noir: { n: 'Sang noir', r: 0, ic: 'goutte', d: 'Quand une attaque fait perdre des PV à Lun, l’agresseur prend 3 Goudron. Les ennemis commencent avec 1 Goudron.', h: { start: x => x.foes('tar', 1), hurt: (x, n, a) => { if (a.src && a.src.hp > 0) x.g.st(a.src, 'tar', 3, x.p); } } },
-  plaques: { n: 'Plaques métalliques', r: 0, ic: 'bouclier', d: 'Commence chaque combat avec 2 Épines. Quand toi ou un allié perd des PV sur une attaque : +1 Rage.', h: { start: x => x.me('thorns', 2), hurt: x => x.me('rage', 1), allyHurt: x => x.me('rage', 1) } },
-  casque: { n: 'Casque audio', r: 0, ic: 'casque', d: 'Commence chaque combat avec un Drone aérien déployé.', h: { start: x => x.drone('A') } },
-  gants: { n: 'Gants spéciaux', r: 0, ic: 'gant', d: 'Commence chaque combat avec 3 Cailloux en main et 1 Étoile.', h: { start: x => x.me('star', 1), draw1: x => x.add('v_caillou', 'hand', 3) } },
-  prise: { n: 'Queue-prise', r: 0, ic: 'prise', d: 'Commence chaque combat avec 4 Batterie. À la fin du tour, chaque mana restant donne 2 Batterie.', h: { start: x => x.me('batt', 4), turnEnd: x => { if (x.c.mana > 0) x.me('batt', x.c.mana * 2); } } },
-  asymbolie: { n: 'Asymbolie', r: 0, ic: 'oeil', d: 'Un tiers des dégâts d’attaque subis devient de la Douleur, payée plus tard. Quand un ennemi tombe, efface 4 Douleur.', h: { kill: x => { if (x.p.st.pain) x.me('pain', -Math.min(4, x.p.st.pain)); } } },
-  couronne_fleurs: { n: 'Couronne de fleurs', r: 0, ic: 'fleur', d: 'Commence chaque combat avec du Blé planté. Soigne 5 PV à la fin de chaque combat.', h: { start: x => x.plant('ble'), combatEnd: x => x.g.heal(x.p, 5) } },
-
-  trombone: { n: 'Trombone tordu', r: 1, ic: 'trombone', d: 'Commence chaque combat avec 1 Force.', h: { start: x => x.me('str', 1) } },
-  taillecrayon: { n: 'Taille-crayon de poche', r: 1, ic: 'taillecrayon', d: 'Ta première attaque de chaque combat inflige 8 dégâts de plus.' },
-  gourde: { n: 'Gourde cabossée', r: 1, ic: 'gourde', d: 'Soigne 5 PV à la fin de chaque combat.', h: { combatEnd: x => x.g.heal(x.p, 5) } },
-  brouillon: { n: 'Cahier de brouillon', r: 1, ic: 'livre', d: 'Commence chaque combat avec 10 Blocage.', h: { draw1: x => x.block(10, null, 1) } },
-  billes: { n: 'Sac de billes', r: 1, ic: 'caillou', d: 'Au début du combat, applique 1 Vulnérable à tous les ennemis.', h: { start: x => x.foes('vuln', 1) } },
-  lampe: { n: 'Lampe de poche', r: 1, ic: 'lampe', d: '+1 mana au premier tour de chaque combat.', h: { draw1: x => x.mana(1) } },
-  sacados: { n: 'Sac à dos', r: 1, ic: 'sac', d: 'Pioche 2 cartes de plus au premier tour.', h: { draw1: x => x.draw(2) } },
-  goulot: { n: 'Gomme porte-bonheur', r: 1, ic: 'gomme', d: 'Commence chaque combat avec 1 Résilience.', h: { start: x => x.me('resil', 1) } },
-  ticket: { n: 'Ticket de cantine', r: 1, ic: 'ticket', d: '+10 PV max.', pickup: (g, p) => { p.max += 10; p.hp += 10; } },
-  tirelire: { n: 'Tirelire', r: 1, ic: 'piece', d: '+30 % de pièces gagnées.' },
-  metronome: { n: 'Métronome', r: 2, ic: 'metronome', d: 'Toutes les 3 attaques jouées dans un tour : 6 Blocage.', h: { play: (x, n, c) => { if (x.def(c).t === 'A' && x.c.atk % 3 === 0) x.block(6, null, 1); } } },
-  encrier: { n: 'Encrier sans fond', r: 2, ic: 'encrier', d: 'Toutes les 8 cartes jouées : +1 mana et pioche 1 carte.', h: { play: x => { x.p.rc.encrier = ((x.p.rc.encrier || 0) + 1) % 8; if (!x.p.rc.encrier) { x.mana(1); x.draw(1); } } } },
-  cle: { n: 'Clé du casier', r: 2, ic: 'cle', d: 'Une carte de plus au choix après chaque combat.' },
-  sifflet: { n: 'Sifflet', r: 2, ic: 'sifflet', d: 'Au tour 2, gagne 15 Blocage.', h: { turnStart: x => { if (x.s.combat.turn === 2) x.block(15, null, 1); } } },
-  photo: { n: 'Photo de groupe', r: 2, ic: 'photo', d: 'Contre les élites et les boss, commence avec 2 Force.', h: { start: x => { if (x.s.combat.kind !== 'combat') x.me('str', 2); } } },
-  ciseaux: { n: 'Ciseaux à bouts ronds', r: 2, ic: 'ciseaux', d: 'Commence chaque combat avec 3 Épines.', h: { start: x => x.me('thorns', 3) } },
-  the: { n: 'Thé glacé', r: 2, ic: 'gourde', d: 'Le mana non dépensé est gardé pour le tour suivant.' },
-  licorne: { n: 'Pansement licorne', r: 2, ic: 'pansement', d: 'La première fois que tu passes sous 50 % PV dans un combat, soigne 10 PV.', h: { lose: x => { if (x.p.hp > 0 && x.p.hp < x.p.max / 2 && !x.c.licorne) { x.c.licorne = 1; x.heal(10); } } } },
-  aile: { n: 'Aile en papier', r: 2, ic: 'plume', d: 'Commence chaque combat avec 1 Esquive.', h: { start: x => x.me('evade', 1) } },
-  origami: { n: 'Cœur en origami', r: 3, ic: 'coeur', d: 'Une seule fois : au lieu de tomber à 0 PV, reviens à 50 %.' },
-  plumeor: { n: 'Plume d’or', r: 3, ic: 'plume', d: 'Les cartes proposées après les combats sont améliorées.' },
-  masque: { n: 'Masque souriant', r: 3, ic: 'masque', d: 'Au début de chaque tour : +1 Force, mais perds 1 PV.', h: { turnStart: x => { x.me('str', 1); x.lose(1); } } },
-  livre: { n: 'Livre interdit', r: 3, ic: 'livre', d: 'Tes Pouvoirs coûtent 1 de moins.' },
-  clocher: { n: 'Cloche fêlée', r: 3, ic: 'cloche', d: 'Tous les 3 tours, gagne 2 mana.', h: { turnStart: x => { if (x.s.combat.turn % 3 === 0) x.mana(2); } } },
-  aiguille: { n: 'Aiguille à coudre', r: 3, ic: 'griffe', d: 'Commence chaque combat avec 4 Blindage.', h: { start: x => x.me('plate', 4) } },
-
-  brisee: { n: 'Couronne brisée', r: 4, ic: 'couronne', d: '+1 mana par tour. Une carte de moins au choix après les combats.', mana: 1 },
-  chaine: { n: 'Chaîne de casier', r: 4, ic: 'chaine', d: '+1 mana par tour. Se reposer ne soigne plus que 10 %.', mana: 1 },
-  ombre: { n: 'Œil de l’ombre', r: 4, ic: 'oeil', d: '+1 mana par tour. Les ennemis commencent avec 1 Force.', mana: 1, h: { start: x => x.foes('str', 1) } },
-  contrat: { n: 'Contrat d’Agetha', r: 4, ic: 'fragment', d: '+1 mana par tour. Ajoute 2 Devoirs en retard à ton deck.', mana: 1, pickup: (g, p) => { g.addDeck(p, 'retard'); g.addDeck(p, 'retard'); } },
-  sablier: { n: 'Sablier renversé', r: 4, ic: 'sablier', d: 'Au début de ton tour, 5 dégâts à tous les ennemis.', h: { turnStart: x => x.g.foes().slice().forEach(e => x.g.hurt(e, 5, { src: x.p })) } },
-  craie: { n: 'Craie infinie', r: 4, ic: 'craie', d: 'Pioche 2 cartes de plus par tour.', draw: 2 },
-};
+const R = (id, n, r, ic, d, h, o) => { RELICS[id] = { n, r, ic, d, h, ...o }; }; export const RELICS = {};
+R('protheses', 'Prothèses militaires', 0, 'prothese', 'Pioche 1 carte de plus au premier tour. Une fois par acte, au lieu de tomber, Simon s’accroche à 1 PV et son Instinct se réveille.', { draw1: x => x.draw(1) });
+R('bracelet_obsidienne', 'Prothèse aux griffes', 0, 'griffe', 'Tous les ennemis commencent le combat avec 4 d’encre sous les pieds.', { start: x => x.foes('encre', 4) });
+R('gants_electriques', 'Gants électriques chéris', 0, 'gant', 'Commence chaque combat avec 6 Charge.', { start: x => { if (x.p.hero === 'usayuko') x.s.ch = 6; } });
+R('lrs', 'L.R.S.', 0, 'droneS', 'Commence chaque combat avec une pièce gratuite au hasard et 1 Sang-froid.', { draw1: x => { if (x.p.hero === 'ashura') { x.s.sf = 1; x.add(x.g.pickCard('ashura', c => c.t === 'I' && c.r < 3), 'hand', 1, { cz: 0, tmp: 1 }); } } });
+R('gant_silva', 'Gant-grappin', 0, 'grappin', 'Au premier tour, pioche 1 carte de plus et tourne le ciel une fois de plus.', { draw1: x => { if (x.p.hero === 'silva') x.s.tr++; x.draw(1); } });
+R('boombox', 'Boombox', 0, 'son', 'Commence chaque combat avec FRAPPER() déjà installé.', { start: x => { if (x.p.hero === 'lysia') { const c = CARDS.y_frapper; x.s.pr[0] = { u: x.g.s.uid++, id: 'y_frapper', up: 0, v: { pd: c.v.pd[0] }, tmp: 1 }; } } });
+R('asymbolie', 'Asymbolie', 0, 'oeil', 'Tes trois premiers critiques de chaque combat donnent 4 Blocage.', { start: x => { x.s.asy = 0; }, critique: x => { if (++x.s.asy <= 3) x.block(4); } });
+R('lanterne', 'Lanterne', 0, 'lampe', 'Commence chaque combat avec 6 Blocage. Récupère 4 PV à la fin du combat.', { draw1: x => x.block(6, null, 1), combatEnd: x => x.heal(4) });
+// communes
+R('flashbang', 'Dernière flashbang', 1, 'soleil', 'Au début du combat, tous les ennemis sont Affaiblis 1.', { start: x => x.foes('weak', 1) });
+R('casque', 'Casque audio', 1, 'casque', 'Commence chaque combat avec 1 Résilience.', { start: x => x.me('resil', 1) });
+R('photo4', 'Photo des 4 Ninjas', 1, 'photo', 'Au début du combat, toute l’équipe gagne 5 Blocage.', { draw1: x => x.blockAll(5, 1) });
+R('baskets', 'Baskets bénites', 1, 'chaussure', 'Pioche 2 cartes de plus au premier tour.', { draw1: x => x.draw(2) });
+R('chapeau', 'Chapeau du surveillant', 1, 'couronne', 'Commence chaque combat avec 10 Blocage.', { draw1: x => x.block(10, null, 1) });
+R('trombone', 'Trombone tordu', 1, 'trombone', 'Commence chaque combat avec 1 Force.', { start: x => x.me('str', 1) });
+R('bonnet', 'Bonnet gris', 1, 'plume', 'Commence chaque combat avec 1 Agilité.', { start: x => x.me('dex', 1) });
+R('jumelles', 'Jumelles de Daniel', 1, 'oeil', 'Au début du combat, tous les ennemis sont Vulnérables 1.', { start: x => x.foes('vuln', 1) });
+R('tasse', 'Tasse cassée de Connor', 1, 'cafe', 'Récupère 4 PV à la fin de chaque combat.', { combatEnd: x => x.heal(4) });
+R('scotch', 'Plaque scotchée', 1, 'pansement', 'La première fois que tu perds des PV sur une attaque : 9 Blocage.', { start: x => { x.p.rc.scotch = 0; }, hurt: x => { if (!x.p.rc.scotch) { x.p.rc.scotch = 1; x.block(9, null, 1); } } });
+R('batte_jason', 'Batte de Jason', 1, 'epee', 'Ta première Attaque de chaque combat inflige aussi 7 dégâts à tous.', { start: x => { x.p.rc.jason = 0; }, play: (x, n, q) => { if (!x.p.rc.jason && CARDS[q.id].t === 'A') { x.p.rc.jason = 1; x.brutAll(7); } } });
+R('sachet', 'Sachet de graines', 1, 'ble', '+8 PV max.', null, { pickup: (g, p) => { p.max += 8; p.hp += 8; } });
+R('piece_trouee', 'Pièce trouée', 1, 'piece', '25 % de pièces en plus après chaque combat.', null, { or: .25 });
+R('collier', 'Collier fusionné', 1, 'chaine', 'Quand un ennemi tombe, gagne 4 Blocage.', { kill: x => x.block(4, null, 1) });
+R('masque_renard', 'Masque de renard', 1, 'masque', 'Tous les 10 tours joués, gagne 1 Esquive.', { turnStart: x => { x.p.rc.ren = (x.p.rc.ren || 0) + 1; if (x.p.rc.ren >= 10) { x.p.rc.ren = 0; x.me('evade', 1); } } });
+R('conserves', '35 boîtes de conserve', 1, 'plein', 'À la fin d’un combat, si tu as moins de la moitié de tes PV, récupères-en 9.', { combatEnd: x => { if (x.p.hp < x.p.max / 2) x.heal(9); } });
+R('briquet', 'Briquet tempête', 1, 'flamme', 'Au début du combat, tous les ennemis ont 3 Brûlure.', { start: x => x.foes('brul', 3) });
+R('livre_poussin', 'Un des 20 poussins', 1, 'chouette', 'Tous les 3 tours, inflige 8 dégâts à un ennemi au hasard.', { turnStart: x => { if (x.turn % 3 === 0) { const f = x.g.foes(); if (f.length) x.brut(8, x.g.rand(f)); } } });
+R('pyjama', 'Pyjama « Aim for the weak »', 1, 'cible', 'Appliquer 3 dégâts de plus aux ennemis Affaiblis.', { touche: (x, n, o) => { if (o.e.st.weak && o.e.hp > 0 && !o.e.gone) x.brut(3, o.e); } });
+R('sifflet', 'Bâton à clochette de Clara', 1, 'cloche', 'Au début du 2e tour, toute l’équipe récupère 3 PV.', { turnStart: x => { if (x.turn === 2) x.healAll(3); } });
+R('badge', 'Badge « meilleur surveillant du mois »', 1, 'papier', 'Tout coûte 25 % de moins chez les marchands.');
+// peu communes
+R('batte_miller', 'Batte de Miller', 2, 'poing', 'La première fois de chaque tour que tu joues 3 Attaques : 1 Force.', { play: (x, n, q) => { if (CARDS[q.id].t === 'A' && x.c.atk === 3) x.me('str', 1); } });
+R('pelle_xister', 'Pelle de Xister', 2, 'pelle', 'Tu peux aussi creuser au repos : chaque repos te donne en plus 25 pièces.', null);
+R('dague', 'Dague bénite', 2, 'epee', 'Tous les 8 coups portés, un coup bonus de 10.', { touche: (x, n, o) => { x.p.rc.dag = (x.p.rc.dag || 0) + 1; if (x.p.rc.dag >= 8) { x.p.rc.dag = 0; if (o.e.hp > 0 && !o.e.gone) x.brut(10, o.e); } } });
+R('pioche_loup', 'Pioche de la Werewolf', 2, 'fourche', 'Jouer 5 cartes dans un tour en fait piocher 1.', { play: x => { if (x.c.played === 5) x.draw(1); } });
+R('corde', 'Corde de ∆iden', 2, 'noeud', 'Au 3e tour, étourdit un ennemi au hasard (sauf boss).', { turnStart: x => { if (x.turn === 3) { const f = x.g.foes().filter(e => !e.boss); if (f.length) x.g.st(x.g.rand(f), 'stun', 1, x.p); } } });
+R('compas_circle', 'Compas de Miss Circle', 2, 'regle', 'Les cartes gagnées après un combat sont déjà améliorées.');
+R('parapluie', 'Parapluie du Fake Simon', 2, 'bouclier', 'À la fin du tour, si tu n’as pas de Blocage, gagnes-en 7.', { turnEnd: x => { if (!x.p.block) x.block(7, null, 1); } });
+R('livre_vole', 'Livre volé', 2, 'livre', 'Tes Pouvoirs coûtent 1 de moins.');
+R('nappe', 'Nappe-voile', 2, 'papier', 'Tous les 3 tours, gagne 1 Esquive.', { turnStart: x => { if (x.turn % 3 === 0) x.me('evade', 1); } });
+R('promesse', 'Promesse du petit doigt', 2, 'coeur', 'Commence chaque combat avec 3 Blindage. Et si Alice s’en souvenait ?', { start: x => x.me('plate', 3) }, { pickup: g => { g.s.flags.promesse = 1; } });
+R('photo_kc', 'Photo « I miss you. K & C. »', 2, 'photo', 'Quand un allié ou toi tombe à moins de 25 % de ses PV, il gagne 14 Blocage (une fois par combat).', { start: x => { x.p.rc.kc = 0; }, hurt: x => kc(x, x.p), allyHurt: (x, n, o) => kc(x, o.who) }); const kc = (x, w) => { if (!x.p.rc.kc && w.hp < w.max / 4) { x.p.rc.kc = 1; x.block(14, w, 1); } };
+R('console', 'Console à 40 %', 2, 'manette', '+1 mana au tour 1 et au tour 4.', { draw1: x => x.mana(1), turnStart: x => { if (x.turn === 4) x.mana(1); } });
+R('page', 'Page déchirée', 2, 'papier', 'Tu as une carte de plus à choisir après chaque combat.', null, { choix: 1 });
+R('hamac', 'Hamac', 2, 'lune', 'Dormir améliore aussi une carte au hasard.');
+R('pendentif', 'Pendentif d’amitié d’Agetha', 2, 'coeur', 'Quand un allié perd des PV sur une attaque, vous gagnez tous les deux 4 Blocage. En solo : quand toi tu en perds.', { allyHurt: (x, n, o) => { x.block(4, null, 1); x.block(4, o.who, 1); }, hurt: x => { if (!x.allies.length) x.block(4, null, 1); } });
+R('bandeau', 'Bandeau', 2, 'oeil', 'Épines 3 au début du combat.', { start: x => x.me('thorns', 3) });
+R('cle_rose', 'Clé USB rose', 2, 'cle', 'Tous les 4 tours, +1 mana et pioche 1.', { turnStart: x => { if (x.turn % 4 === 0) { x.mana(1); x.draw(1); } } });
+R('cache_oeil', 'Cache-œil', 2, 'cible', 'Au début du combat, l’ennemi le plus solide a 3 coups critiques « dans le viseur ».', { start: x => { const e = x.fort(); if (e) x.g.st(e, 'mark', 3, x.p); } });
+R('moemoe', 'Chat MoeMoe', 2, 'coeur', 'Récupère 2 PV quand tu joues un Pouvoir, et 2 PV à la fin du combat.', { play: (x, n, q) => { if (CARDS[q.id].t === 'P') x.heal(2); }, combatEnd: x => x.heal(2) });
+R('overboard', 'Overboard', 2, 'roue', 'Si tu finis ton tour avec 4 cartes jouées ou plus : 5 Blocage.', { turnEnd: x => { if (x.c.played >= 4) x.block(5, null, 1); } });
+R('boite_connor', 'Boîte Connor', 2, 'coffre', 'Quand tu l’obtiens : 3 potions.', null, { pickup: (g, p) => { for (let i = 0; i < 3; i++) g.gainPotion(p); } });
+R('crocs', 'Croc de Fen', 2, 'croc', 'Quand un ennemi tombe, récupère 2 PV.', { kill: x => x.heal(2) });
+// rares
+R('gants_divins', 'Gants divins', 3, 'gant', 'Commence chaque combat avec 2 Force et 1 Agilité.', { start: x => { x.me('str', 2); x.me('dex', 1); } });
+R('delta', 'Fragment de delta', 3, 'fragment', 'Au début de chaque tour, inflige 4 dégâts à tous les ennemis.', { turnStart: x => x.brutAll(4) });
+R('fusil', 'Fusil au mur', 3, 'pistolet', 'Au 5e tour, 40 dégâts à l’ennemi le plus solide.', { turnStart: x => { if (x.turn === 5) x.brut(40, x.fort()); } });
+R('os_rechange', 'Os de rechange', 3, 'os', 'Une seule fois dans la partie : au lieu de tomber, relève-toi avec la moitié de tes PV.');
+R('lycoris', 'Lycoris rouge', 3, 'fleur', 'Quand un ennemi tombe, tous les autres prennent 10 dégâts.', { kill: x => x.brutAll(10) });
+R('scalp', 'Mèche de l’Entité', 3, 'balance', 'Le premier malus de chaque tour est annulé.', { turnStart: x => { if (!x.n('resil')) x.me('resil', 1); } });
+R('horloge', 'Horloge arrêtée au 5', 3, 'horloge', 'Le 5e tour de chaque combat : +2 mana, pioche 3.', { turnStart: x => { if (x.turn === 5) { x.mana(2); x.draw(3); } } });
+R('cloche_or', 'Cloche en or', 3, 'cloche', 'Au premier tour, tu pioches 3 cartes et gagnes 1 mana.', { draw1: x => { x.draw(3); x.mana(1); } });
+R('ruban', 'Ruban de Bleuette', 3, 'noeud', 'Garder 10 Blocage ou plus à la fin du tour donne 1 Force (4 fois par combat).', { start: x => { x.p.rc.rub = 0; }, turnEnd: x => { if (x.p.block >= 10 && x.p.rc.rub < 4) { x.p.rc.rub++; x.me('str', 1); } } });
+R('coeur_robot', 'Cœur de Voltage', 3, 'batterie', 'Se relève une fois par combat avec 30 % de ses PV… mais commence chaque combat avec 1 Fragile.', { start: x => { x.me('reboot', 1); x.me('frail', 1); } });
+// boss
+R('couronne', 'Couronne de la princesse', 4, 'couronne', '+1 mana par tour. Les ennemis commencent avec 1 Force.', { start: x => x.g.foes().forEach(e => x.g.st(e, 'str', 1)) }, { mana: 1 });
+R('ficelles', 'Ficelles du Sourire', 4, 'noeud', '+1 mana par tour. Pioche 1 carte de moins.', null, { mana: 1, draw: -1 });
+R('oeil_malice', 'Œil de la malice', 4, 'oeil', '+1 mana par tour. Perds 2 PV au début de chaque combat et ne peux plus voir les pièces : 30 % d’or en moins.', { start: x => x.lose(2) }, { mana: 1, or: -.3 });
+R('sac_sans_fond', 'Sac sans fond', 4, 'sac', 'Pioche 2 cartes de plus par tour.', null, { draw: 2 });
+R('coeur_noir', 'Cœur noir', 4, 'coeur', '3 Force au début de chaque combat. −12 PV max.', { start: x => x.me('str', 3) }, { pickup: (g, p) => { p.max -= 12; p.hp = Math.min(p.hp, p.max); } });
+R('porte', 'Porte qui ferme bien', 4, 'maison', 'Ton Blocage ne disparaît plus entre les tours, dans la limite de 15.', { start: x => x.me('fond', 1), turnStart: x => { if (x.p.block > 15) x.p.block = 15; } });
+R('manuel', 'Manuel d’Ashura', 4, 'livre', 'Améliore toutes tes cartes de départ.', null, { pickup: (g, p) => p.deck.forEach(q => { if (CARDS[q.id].r === 0) q.up = 1; }) });
+R('banquet', 'Nappe du grand banquet', 4, 'gateau', '+25 PV max, et récupère tous tes PV.', null, { pickup: (g, p) => { p.max += 25; p.hp = p.max; } });
+R('clochette', 'Clochette des Abysses', 4, 'cloche', 'Trois reliques communes. Ton deck reçoit un Doute.', null, { pickup: (g, p) => { for (let i = 0; i < 3; i++) g.gainRelic(p, 1); g.addDeck(p, 'x_m_doute'); } });
+R('metro', 'Métronome', 4, 'metronome', 'Tous les 2 tours, +2 mana. Le premier tour, −1.', { turnStart: x => { if (x.turn % 2 === 0) x.mana(2); else if (x.turn === 1) x.mana(-1); } });
 
 export const POTIONS = {
-  soin: { n: 'Sirop d’Elly', ic: 'fiole', col: '#e0506a', tgt: 'ally', d: 'Soigne 25 % des PV max d’un allié (ou de toi).', fx: x => x.heal(Math.ceil((x.a || x.p).max * .25), x.a || x.p) },
-  mana: { n: 'Soda bleu', ic: 'fiole', col: '#5b8cff', d: '+2 mana.', fx: x => x.mana(2) },
-  force: { n: 'Boisson énergisante', ic: 'fiole', col: '#ff8a3c', d: '+2 Force pour ce combat.', fx: x => x.me('str', 2) },
-  bloc: { n: 'Colle forte', ic: 'fiole', col: '#cfd8e6', d: '14 Blocage.', fx: x => x.block(14, null, 1) },
-  feu: { n: 'Fiole acide', ic: 'fiole', col: '#9be24a', tgt: 'e', d: '22 dégâts à un ennemi.', fx: x => x.g.hurt(x.e, 22, { src: x.p }) },
-  goudron: { n: 'Encre épaisse', ic: 'fiole', col: '#1d2036', tgt: 'e', d: '8 Goudron à un ennemi.', fx: x => x.foe('tar', 8) },
-  pioche: { n: 'Pages volantes', ic: 'fiole', col: '#f3e3b0', d: 'Pioche 3 cartes.', fx: x => x.draw(3) },
-  bombe: { n: 'Bombe à eau', ic: 'fiole', col: '#53c7d8', d: '11 dégâts à tous les ennemis.', fx: x => x.g.foes().slice().forEach(e => x.g.hurt(e, 11, { src: x.p })) },
-  fumee: { n: 'Fumigène', ic: 'fiole', col: '#8f8aa3', d: '1 Esquive.', fx: x => x.me('evade', 1) },
-  peur: { n: 'Sueur froide', ic: 'fiole', col: '#b06ad6', tgt: 'e', d: '3 Vulnérable et 3 Affaibli.', fx: x => { x.foe('vuln', 3); x.foe('weak', 3); } },
+  eau_benite: { n: 'Eau bénite', ic: 'fiole', col: '#9fd8ff', tgt: 'e', d: '26 dégâts à un ennemi.', fx: x => x.brut(26) }, chimera: { n: 'Chimera Blood', ic: 'fiole', col: '#c23a5a', tgt: '', d: '3 Force. Perds 5 PV.', fx: x => { x.lose(5); x.me('str', 3); } }, extincteur: { n: 'Extincteur', ic: 'spray', col: '#e4474f', tgt: '', d: 'Affaibli 3 à tous.', fx: x => x.foes('weak', 3) }, poivre: { n: 'Spray au poivre', ic: 'spray', col: '#ffb04a', tgt: '', d: 'Vulnérable 3 à tous.', fx: x => x.foes('vuln', 3) },
+  frigy: { n: 'Fiole de Frigy', ic: 'fiole', col: '#8ad4ff', tgt: 'e', d: 'Étourdit un ennemi.', fx: x => x.foe('stun', 1) }, frigo: { n: 'Frigo de 500 kg', ic: 'coffre', col: '#cfd6e8', tgt: '', d: '18 dégâts à tous.', fx: x => x.brutAll(18) }, fromage: { n: 'Fromage de Crazie', ic: 'fromage', col: '#ffd23f', tgt: '', d: 'Récupère 14 PV. Même hors combat.', hors: 1, fx: x => x.g.heal(x.p, 14) }, poulet: { n: 'Poulet volé', ic: 'hotdog', col: '#e0a05a', tgt: '', d: '+5 PV max. Même hors combat.', hors: 1, fx: x => { x.p.max += 5; x.g.heal(x.p, 5); } },
+  barbe: { n: 'Barbe à papa', ic: 'gateau', col: '#ff9ed0', tgt: '', d: '1 Esquive et 1 Résilience.', fx: x => { x.me('evade', 1); x.me('resil', 1); } }, cafe: { n: 'Café de la vie scolaire', ic: 'cafe', col: '#8a5a3a', tgt: '', d: '+2 mana.', fx: x => x.mana(2) }, conserve: { n: 'Boîte de conserve', ic: 'plein', col: '#9ab07a', tgt: '', d: '18 Blocage.', fx: x => x.block(18, null, 1) }, telephone: { n: 'Téléphone à 12 %', ic: 'ecran', col: '#5b9bf0', tgt: '', d: 'Pioche 4 cartes.', fx: x => x.draw(4) }, chili: { n: 'Chili dog', ic: 'hotdog', col: '#d8572a', tgt: '', d: 'Toute l’équipe récupère 8 PV.', hors: 1, fx: x => x.g.up().forEach(p => x.g.heal(p, 8)) }, brique: { n: 'Brique de jus', ic: 'gourde', col: '#7ed08a', tgt: '', d: '3 Agilité.', fx: x => x.me('dex', 3) }, megaphone: { n: 'Mégaphone', ic: 'son', col: '#ffe45c', tgt: '', d: 'Toute l’équipe gagne 2 Force.', fx: x => x.team('str', 2) }, colle: { n: 'Tube de colle', ic: 'goutte', col: '#e8e0ff', tgt: 'e', d: 'L’ennemi perd 4 Force.', fx: x => x.foe('str', -4) }
 };
 
-/* ───────── ENNEMIS ─────────
- move: a:[dégâts, coups], all, b: blocage, me:[[st,n]] sur soi, pl:[[st,n]] sur les cibles, add:[carte,n], fx(x), charge: annonce, cine */
-export const ENEMIES = {};
-const E = (id, n, hp, mv, ai, o = {}) => { ENEMIES[id] = { id, n, hp, mv, ai, w: 150, ht: 170, ...o }; };
-
-// Acte 1 : l'école après la cloche
-E('avion', 'Avion de papier', [12, 15], { pique: { n: 'Piqué', a: [5] }, boucle: { n: 'Looping', a: [2, 2], b: 3 } }, { rnd: { pique: 3, boucle: 2 } }, { w: 110, ht: 90, fly: 90 });
-E('gomme', 'Gomme vorace', [36, 41], { mordre: { n: 'Mordre', a: [10] }, effacer: { n: 'Effacer', a: [6], wipe: 1 }, miettes: { n: 'Miettes', b: 7, me: [['str', 2]] } }, { open: 'mordre', rnd: { mordre: 3, effacer: 2, miettes: 2 } }, { w: 170, ht: 140 });
-E('cisaille', 'Cisaille', [28, 33], { clac: { n: 'Clac clac', a: [4, 2] }, aiguiser: { n: 'Aiguiser', b: 5, me: [['str', 2]] }, coupe: { n: 'Couper net', a: [9] } }, { rnd: { clac: 3, aiguiser: 2, coupe: 2 } }, { w: 130, ht: 170, fly: 40 });
-E('griffes', 'Taille-griffes', [34, 39], { copeaux: { n: 'Copeaux', a: [7], add: ['tache', 1] }, carapace: { n: 'Carapace', b: 9, me: [['thorns', 1]] }, pince: { n: 'Pince', a: [11] } }, { rnd: { copeaux: 3, carapace: 2, pince: 2 } }, { w: 170, ht: 130 });
-E('agrafo', 'Agrafosaure', [42, 47], { agrafer: { n: 'Agrafer', a: [8], pl: [['frail', 1]] }, rafale: { n: 'Rafale d’agrafes', a: [3, 3] }, croque: { n: 'Croquer', a: [12] } }, { seq: ['agrafer', 'rafale', 'croque'] }, { w: 190, ht: 150 });
-E('compas', 'Le Compas', [84, 90], { pointe: { n: 'Pointe', a: [15] }, tour: { n: 'Révolution', a: [5, 2], all: 1 }, trace: { n: 'Tracer', pl: [['vuln', 2]], me: [['str', 2]] } }, { seq: ['trace', 'pointe', 'tour'] }, { w: 170, ht: 260, elite: 1 });
-E('surveillant', 'Le Surveillant', [92, 98], { silence: { n: 'Silence !', pl: [['weak', 2], ['frail', 2]], b: 8 }, colle: { n: 'Heure de colle', a: [17] }, regle: { n: 'Coups de règle', a: [6, 2] }, appel: { n: 'Faire l’appel', call: 'avion', b: 6 } }, { seq: ['silence', 'colle', 'regle', 'appel'] }, { w: 170, ht: 290, elite: 1 });
-E('cloche', 'La Grande Cloche', [168, 168], { tinte: { n: 'Tintement', a: [7, 2] }, resonne: { n: 'Résonance', b: 12, me: [['str', 2]] }, sonne: { n: 'Sonnerie', a: [12], all: 1, pl: [['vuln', 1]] }, charge: { n: 'Elle prend son élan…', charge: 1, b: 14 }, driing: { n: 'DRIIIING', a: [24], all: 1, cine: 'cloche' } }, { seq: ['tinte', 'sonne', 'resonne', 'charge', 'driing'] }, { w: 300, ht: 330, boss: 1 });
-// Acte 2 : le monde coloré
-E('baveur', 'Encrier baveur', [46, 52], { crache: { n: 'Cracher', a: [9], add: ['tache', 1] }, flaque: { n: 'Flaque', b: 10, me: [['regen', 4]] }, vomi: { n: 'Débordement', a: [5, 2], all: 1 } }, { rnd: { crache: 3, flaque: 2, vomi: 2 } }, { w: 160, ht: 150 });
-E('pinceau', 'Pinceau fou', [40, 46], { peinture: { n: 'Coup de peinture', a: [10], pl: [['vuln', 1]] }, couche: { n: 'Trois couches', a: [4, 3] }, vernis: { n: 'Vernis', b: 8, me: [['str', 2]] } }, { rnd: { peinture: 3, couche: 3, vernis: 2 } }, { w: 120, ht: 220 });
-E('crayon', 'Crayon-soldat', [28, 33], { charge: { n: 'Charge', a: [8] }, rang: { n: 'Serrer les rangs', ballb: 7 }, mine: { n: 'Mine cassée', a: [5], add: ['agrafe', 1] } }, { rnd: { charge: 4, rang: 2, mine: 2 } }, { w: 100, ht: 190 });
-E('seringue', 'Seringue ailée', [30, 35], { pique: { n: 'Piqûre', a: [7], pl: [['vuln', 1]] }, dope: { n: 'Dopage', balls: 2 }, vide: { n: 'Prise de sang', a: [9], leech: 1 } }, { rnd: { pique: 3, dope: 2, vide: 2 } }, { w: 130, ht: 120, fly: 100 });
-E('prototype', 'Prototype raté', [68, 76], { bras: { n: 'Bras-masse', a: [15] }, surchauffe: { n: 'Surchauffe', a: [22], self: 6 }, reboot: { n: 'Mise à jour', b: 12, me: [['str', 2]] } }, { seq: ['bras', 'reboot', 'surchauffe'] }, { w: 190, ht: 230 });
-E('bocal', 'Spécimen n° 7', [132, 140], { tentacule: { n: 'Tentacules', a: [7, 2] }, bulle: { n: 'Formol', pl: [['weak', 2], ['tar', 3]], b: 12 }, eclate: { n: 'Éclats de verre', a: [13], all: 1, add: ['agrafe', 1] } }, { seq: ['bulle', 'tentacule', 'eclate', 'tentacule'] }, { w: 210, ht: 280, elite: 1 });
-E('epouvantail', 'L’Épouvantail', [126, 134], { terreur: { n: 'Terreur', pl: [['frail', 2], ['weak', 1]], add: ['murmure', 1] }, corbeaux: { n: 'Corbeaux', a: [3, 5] }, faux: { n: 'Coup de faux', a: [21] } }, { seq: ['terreur', 'faux', 'corbeaux', 'faux'] }, { w: 220, ht: 300, elite: 1 });
-E('hyuto', 'L’Ombre de Hyuto', [270, 270], { scalpel: { n: 'Scalpel', a: [8, 2], pl: [['vuln', 1]] }, experience: { n: 'Expérience', me: [['str', 2]], b: 14, add: ['echec', 1] }, anesthesie: { n: 'Anesthésie', a: [10], all: 1, pl: [['silence', 2]] }, prepare: { n: 'Il enfile ses gants…', charge: 1, b: 18 }, dissection: { n: 'Dissection', a: [32], cine: 'hyuto' }, assistant: { n: 'Assistant', call: 'seringue' } }, { seq: ['assistant', 'scalpel', 'experience', 'anesthesie', 'prepare', 'dissection'] }, { w: 260, ht: 370, boss: 1 });
-// Acte 3 : la dimension ténébreuse
-E('oeil', 'Œil d’encre', [54, 60], { rayon: { n: 'Rayon', a: [15] }, fixe: { n: 'Fixer', pl: [['vuln', 2], ['frail', 1]] }, larmes: { n: 'Larmes noires', a: [6, 2], all: 1 } }, { rnd: { rayon: 3, fixe: 2, larmes: 2 } }, { w: 160, ht: 160, fly: 70 });
-E('main', 'Main noyée', [72, 80], { ecrase: { n: 'Écraser', a: [20] }, agrippe: { n: 'Agripper', a: [9], pl: [['weak', 2]], b: 8 }, griffe: { n: 'Griffer', a: [6, 3] } }, { rnd: { ecrase: 3, agrippe: 3, griffe: 2 } }, { w: 190, ht: 230 });
-E('masque', 'Masque rieur', [48, 54], { rire: { n: 'Fou rire', add: ['tache', 2], me: [['str', 2]] }, grimace: { n: 'Grimaces', a: [5, 3] }, crache: { n: 'Rictus', a: [13], pl: [['weak', 1]] } }, { open: 'rire', rnd: { rire: 1, grimace: 3, crache: 3 } }, { w: 140, ht: 170, fly: 60 });
-E('page', 'Page arrachée', [36, 42], { coupure: { n: 'Coupures', a: [6, 2] }, pli: { n: 'Se replier', b: 12, me: [['str', 1]] }, lame: { n: 'Lame de papier', a: [13] } }, { rnd: { coupure: 3, pli: 2, lame: 3 } }, { w: 120, ht: 190, fly: 30 });
-E('juge', 'Le Juge plié', [176, 184], { verdict: { n: 'Verdict', pl: [['vuln', 2], ['weak', 2]], b: 14 }, sentence: { n: 'Sentence', a: [11, 2] }, marteau: { n: 'Marteau', a: [28] }, code: { n: 'Code pénal', me: [['str', 3]], add: ['retard', 1] } }, { seq: ['verdict', 'marteau', 'code', 'sentence'] }, { w: 220, ht: 310, elite: 1 });
-E('double', 'Double d’encre', [166, 174], { copie: { n: 'Imitation', a: [8, 3] }, reflet: { n: 'Reflet', b: 18, me: [['str', 2]] }, vole: { n: 'Voler la vedette', a: [18], leech: 1 }, toi: { n: '« Je suis toi »', pl: [['frail', 2], ['vuln', 1]], add: ['murmure', 1] } }, { seq: ['toi', 'copie', 'vole', 'reflet'] }, { w: 160, ht: 300, elite: 1 });
-E('yiero', 'Yiero', [400, 400], { griffes: { n: 'Griffes', a: [10, 2] }, sourire: { n: 'Le sourire', pl: [['weak', 2], ['frail', 2]], b: 16 }, murmure: { n: 'Murmures', a: [7, 2], all: 1, add: ['murmure', 1] }, inspire: { n: 'Il avale la lumière…', charge: 1, b: 22 }, nuit: { n: 'Nuit totale', a: [34], all: 1, cine: 'yiero' }, pacte: { n: 'Le pacte', me: [['str', 3]], add: ['tache', 2] } }, { seq: ['griffes', 'sourire', 'murmure', 'pacte', 'inspire', 'nuit'] }, { w: 460, ht: 460, boss: 1, phase2: { hp: .5, st: [['str', 3], ['resil', 2]], say: 'Hm hm hm… Encore un peu de lumière ?' } });
-
-export const ACTS = [
-  { n: 'L’école après la cloche', bg: 'ecole', easy: [['gomme'], ['avion', 'avion', 'avion'], ['cisaille'], ['griffes']], hard: [['agrafo'], ['cisaille', 'avion'], ['gomme', 'avion', 'avion'], ['griffes', 'cisaille'], ['agrafo', 'avion']], elite: [['compas'], ['surveillant']], boss: ['cloche'] },
-  { n: 'Le monde coloré', bg: 'colore', easy: [['baveur'], ['crayon', 'crayon'], ['pinceau']], hard: [['prototype'], ['crayon', 'crayon', 'crayon'], ['pinceau', 'seringue'], ['baveur', 'seringue'], ['baveur', 'pinceau']], elite: [['bocal'], ['epouvantail']], boss: ['hyuto'] },
-  { n: 'La dimension ténébreuse', bg: 'vide', easy: [['oeil'], ['page', 'page'], ['masque']], hard: [['main'], ['masque', 'oeil'], ['page', 'page', 'page'], ['main', 'masque'], ['oeil', 'page', 'page']], elite: [['juge'], ['double']], boss: ['yiero'] },
-];
-
-/* ───────── ÉVÉNEMENTS ───────── fx(g,p) → texte de résultat */
+const V = (l, d, fx, ok) => ({ l, d, fx, ok }), aGold = n => (g, p) => p.gold >= n, rel = (g, p, r) => 'Tu obtiens : ' + g.gainRelic(p, r) + '.', don = (g, p, k) => { if (g.has(p, k)) return rel(g, p, 2); g.giveRelic(p, k); return `Tu obtiens : ${RELICS[k].n}.`; };
 export const EVENTS = {
-  stand: { n: 'Le stand de chili dogs', ic: 'hotdog', t: 'Un stand encore chaud, au milieu du couloir. Personne derrière le comptoir. Une odeur de paradis.', o: [
-    { l: 'Manger de tout', d: 'Soigne 30 % des PV', fx: (g, p) => { g.heal(p, Math.ceil(p.max * .3)); return 'Tu repars le ventre plein et la moustache orange.'; } },
-    { l: 'En emporter', d: 'Gagne 2 potions', fx: (g, p) => { g.gainPotion(p); g.gainPotion(p); return 'Les sauces ont une drôle de couleur. Tant mieux.'; } },
-    { l: 'Vider la caisse', d: '+70 pièces, ajoute un Devoir en retard', fx: (g, p) => { g.gold(p, 70); g.addDeck(p, 'retard'); return 'Le ticket de caisse indique ton nom. Bizarre.'; } }] },
-  piano: { n: 'Le piano désaccordé', ic: 'note', t: 'Dans la salle de musique, les touches s’enfoncent toutes seules. Il manque une note à la fin.', o: [
-    { l: 'Jouer la note', d: 'Améliore 1 carte', fx: (g, p) => { g.pick(p, 'upgrade', 1); return 'La mélodie se termine enfin.'; } },
-    { l: 'Improviser', d: 'Améliore 2 cartes au hasard, perds 7 PV', fx: (g, p) => { g.loseOut(p, 7); g.upRand(p, 2); return 'Le couvercle s’est refermé sur tes doigts. Mais quel solo.'; } },
-    { l: 'Partir', d: 'Rien', fx: () => 'La note manquante te suit dans l’escalier.' }] },
-  agetha: { n: 'Une amie trop gentille', ic: 'fragment', t: 'Agetha te sourit et te tend un contrat déjà rempli. « Entre amis, on ne lit pas les petites lignes, si ? »', o: [
-    { l: 'Signer', d: 'Gagne une relique, ajoute un Murmure', fx: (g, p) => { g.addDeck(p, 'murmure'); return 'Tu reçois : ' + g.gainRelic(p) + '. Le sourire ne bouge plus.'; } },
-    { l: 'Lire les petites lignes', d: '+35 pièces', fx: (g, p) => { g.gold(p, 35); return 'Une clause te devait de l’argent. Agetha fait la moue.'; } }] },
-  labo: { n: 'Le laboratoire d’Aduz', ic: 'fiole', t: 'Des notes partout, une écriture serrée. Sur l’établi, une machine attend encore quelqu’un.', o: [
-    { l: 'Lancer la machine', d: 'Duplique 1 carte', fx: (g, p) => { g.pick(p, 'dup', 1); return 'Deux feuilles sortent, identiques jusqu’aux ratures.'; } },
-    { l: 'Se brancher dessus', d: '+8 PV max, perds 10 PV', fx: (g, p) => { p.max += 8; g.loseOut(p, 10); return 'Ça pique. Ça tient.'; } },
-    { l: 'Lire les notes', d: 'Retire 1 carte', fx: (g, p) => { g.pick(p, 'remove', 1); return 'Certaines pages valent mieux arrachées.'; } }] },
-  village: { n: 'Le village à repeindre', ic: 'palette', t: 'Des maisons de travers, des volets qui grincent. Il suffirait d’un peu de couleur.', o: [
-    { l: 'Donner un coup de main', d: 'Perds 6 PV, retire 1 carte', fx: (g, p) => { g.loseOut(p, 6); g.pick(p, 'remove', 1); return 'Une façade de moins à faire peur.'; } },
-    { l: 'Se reposer sur un banc', d: 'Soigne 20 % des PV', fx: (g, p) => { g.heal(p, Math.ceil(p.max * .2)); return 'Quelqu’un t’observe depuis le toit. Sans bouger. Depuis longtemps.'; } }] },
-  casier: { n: 'Le casier qui frappe', ic: 'cle', t: 'Toc. Toc. Toc. Ça vient de l’intérieur du casier 113.', o: [
-    { l: 'Ouvrir', d: '50 % : une relique. 50 % : perds 12 PV', fx: (g, p) => { if (g.r() < .5) return 'Un cadeau attendait là : ' + g.gainRelic(p) + '.'; g.loseOut(p, 12); return 'C’était un poing. Au bout, un bras. Au bout, rien.'; } },
-    { l: 'Frapper en retour', d: '+45 pièces', fx: (g, p) => { g.gold(p, 45); return 'Trois pièces, puis dix, puis toute la monnaie glissent sous la porte.'; } }] },
-  distrib: { n: 'Le distributeur maudit', ic: 'ecran', t: 'Il ne prend pas les pièces. Il prend autre chose. L’écran affiche ton prénom.', o: [
-    { l: 'Payer 40 pièces', d: 'Une carte rare au choix', ok: (g, p) => p.gold >= 40, fx: (g, p) => { g.gold(p, -40); g.offer(p, 3); return 'La trappe s’ouvre.'; } },
-    { l: 'Payer avec du sang', d: 'Perds 9 PV, une carte rare au choix', fx: (g, p) => { g.loseOut(p, 9); g.offer(p, 3); return 'Il en rend la monnaie. Tu préfères ne pas regarder.'; } },
-    { l: 'Le débrancher', d: 'Une potion', fx: (g, p) => { g.gainPotion(p); return 'Il tombe quand même une canette.'; } }] },
-  fragment: { n: 'Un caillou qui parle', ic: 'fragment', t: 'Il est par terre. Il est joli. Il connaît ton nom, et il a une proposition à te faire.', o: [
-    { l: 'Le ramasser', d: '+2 cartes rares dans ton deck, ajoute 2 Murmures', fx: (g, p) => { for (let i = 0; i < 2; i++) g.addDeck(p, g.pickCard(p.hero, c => c.r === 3)); g.addDeck(p, 'murmure'); g.addDeck(p, 'murmure'); return '« Hm hm hm… » Tu te sens plus fort. Tu te sens moins seul.'; } },
-    { l: 'Le jeter très loin', d: 'Soigne 15 % des PV', fx: (g, p) => { g.heal(p, Math.ceil(p.max * .15)); return 'Quelque part, un fou rire vexé.'; } }] },
-  photo: { n: 'La photo de classe', ic: 'photo', t: 'Tout le monde y est. Un visage est gratté. Au dos, une date qui n’est pas encore arrivée.', o: [
-    { l: 'La garder', d: '+6 PV max', fx: (g, p) => { p.max += 6; p.hp += 6; return 'Tu la glisses contre ton cœur.'; } },
-    { l: 'La recoller', d: 'Améliore 1 carte', fx: (g, p) => { g.pick(p, 'upgrade', 1); return 'Le visage gratté sourit un peu.'; } }] },
+  poussins: { n: 'Les vingt poussins', ic: 'chouette', pnj: 'crazie', act: [0, 1, 2], t: 'Vingt poussins courent dans le couloir. Crazie et Skary les cherchent partout en hurlant.', o: [V('Les ramener un par un', 'Perds 6 PV. Une relique.', (g, p) => { g.loseOut(p, 6); return '« MERCI D’AVOIR PRIS MES POUSSINS ! » ' + rel(g, p); }), V('En garder un', 'Un poussin. Une carte Retard.', (g, p) => { g.addDeck(p, 'x_m_retard'); return don(g, p, 'livre_poussin'); }), V('Les laisser courir', '30 pièces trouvées dans la paille.', (g, p) => { g.gold(p, 30); return 'Vingt petites paires d’yeux te regardent partir.'; })] },
+  miller: { n: 'Mauvais Miller', ic: 'poing', act: [1, 2], t: 'Quelqu’un avec le visage de Miller te barre la route. Il ne cligne pas des yeux.', o: [V('Le frapper d’abord', 'Perds 9 PV. Une carte rare.', (g, p) => { g.loseOut(p, 9); g.offer(p, 3); return 'La copie se défait comme du papier mouillé.'; }), V('Lui parler', '1 chance sur 2 : une relique, ou 1 Doute.', (g, p) => { if (g.r() < .5) return rel(g, p, 2); g.addDeck(p, 'x_m_doute'); return 'Il sourit. Tu te demandes encore pourquoi.'; })] },
+  pancakes: { n: 'Pancakes dans la grange', ic: 'gateau', pnj: 'claire', bg: 'ferme', t: 'Ça sent la vanille. Claire et Engel ont mis la table pour dix-sept personnes.', o: [V('S’asseoir', 'Récupère 35 % de tes PV.', (g, p) => { g.heal(p, p.max * .35); return 'Tu ne savais plus que le silence pouvait être confortable.'; }), V('Aider en cuisine', '+7 PV max.', (g, p) => { p.max += 7; p.hp += 7; return 'Mr. Farine explose. Tout le monde rit.'; }), V('Piquer la recette', 'Améliore 1 carte.', (g, p) => { g.pick(p, 'upgrade', 1); return 'Un œuf, deux œufs, et un secret.'; })] },
+  gorge: { n: 'Une lame sous la gorge', ic: 'epee', bg: 'ferme', act: [1, 2, 3], t: 'Il fait noir. Une lanterne s’allume, et une lame se pose sous ton menton. « Ce n’était pas une question. »', o: [V('Dire la vérité', 'Retire 1 carte de ton deck.', (g, p) => { g.pick(p, 'remove', 1); return 'Daniel baisse sa lame. « Tu es le bienvenu ici. »'; }), V('Mentir', 'Gagne 90 pièces et 1 Heures de colle.', (g, p) => { g.gold(p, 90); g.addDeck(p, 'x_m_colle'); return 'Il a fait semblant de te croire. C’est pire.'; })] },
+  table: { n: 'La table dans les bois', ic: 'marmite', bg: 'foret', act: [1], t: 'Une table dressée au milieu de la neige. Quatre assiettes. Une seule est encore chaude.', o: [V('Manger', '1 chance sur 2 : +10 PV max, ou perds 10 PV.', (g, p) => { if (g.r() < .5) { p.max += 10; p.hp += 10; return 'C’était délicieux. Tu décides de ne pas demander ce que c’était.'; } g.loseOut(p, 10); return 'Ton ventre te dit que non.'; }), V('Prendre les couverts', 'Trois potions, ou presque.', (g, p) => { g.gainPotion(p); g.gainPotion(p); return 'Deux fioles étaient cachées dans la soupière.'; })] },
+  fourche: { n: 'La fourche', ic: 'fourche', act: [1, 2], t: 'La route se sépare. Trois arcs de pierre, et des pas qui n’ont pas l’air humains.', o: [V('L’arc fissuré', 'Améliore 2 cartes au hasard. Perds 7 PV.', (g, p) => { g.loseOut(p, 7); g.upRand(p, 2); return 'Il s’écroule derrière toi. Juste derrière.'; }), V('L’arc fleuri', 'Une carte peu commune.', (g, p) => { g.offer(p, 2); return 'Les fleurs se tournent vers toi quand tu passes.'; }), V('Faire demi-tour', '45 pièces.', (g, p) => { g.gold(p, 45); return 'Quelqu’un avait eu la même idée. Il a laissé son sac.'; })] },
+  lac: { n: 'Le grand lac', ic: 'vague', bg: 'foret', act: [1, 2], t: 'Un message gravé sur le ponton : « 1/7 ». Quelque chose brille sous la glace.', o: [V('Plonger', 'Perds 12 PV. Une relique rare.', (g, p) => { g.loseOut(p, 12); return 'L’eau te rend ce qu’elle avait pris. ' + rel(g, p, 3); }), V('Regarder son reflet', 'Duplique 1 carte.', (g, p) => { g.pick(p, 'dup', 1); return 'Ton reflet a bougé avant toi.'; })] },
+  peurnoir: { n: '« N’ayez pas peur du noir »', ic: 'lune', pnj: 'katie', t: 'La phrase est peinte sur le mur, signée K & C. En dessous, une photo de deux enfants.', o: [V('Prendre la photo', 'La photo « I miss you. K & C. »', (g, p) => don(g, p, 'photo_kc')), V('Laisser la photo, garder la phrase', 'Retire 1 carte et récupère 8 PV.', (g, p) => { g.heal(p, 8); g.pick(p, 'remove', 1); return 'Tu y penseras la prochaine fois que tout s’éteint.'; })] },
+  lef: { n: 'Le F', ic: 'papier', act: [0], t: 'Une copie rouge à ton nom. Un F énorme. Au bout du couloir, un compas racle le mur.', o: [V('Refaire le devoir', 'Améliore 1 carte. 1 Papier froissé dans ton deck.', (g, p) => { g.addDeck(p, 'x_papier'); g.pick(p, 'upgrade', 1); return 'Pour une fois, tu as montré les étapes.'; }), V('Falsifier la note', '1 chance sur 2 : 110 pièces, ou perds 10 PV.', (g, p) => { if (g.r() < .5) { g.gold(p, 110); return 'Un A. Presque crédible.'; } g.loseOut(p, 10); return '« Ramenez-vous en cours, bande de minables ! »'; }), V('Courir', 'Rien. Mais vivant.', () => 'Tu bats ton record du couloir.')] },
+  toque: { n: 'Alice toque à la porte', ic: 'coeur', act: [0], t: 'Trois petits coups. « La vie ou la mort ? » demande une voix d’enfant.', o: [V('« La vie »', 'Promets-lui, avec le petit doigt.', (g, p) => { g.s.flags.promesse = 1; return 'Elle serre très fort. ' + don(g, p, 'promesse'); }), V('« La mort »', 'Perds 10 PV. Une carte rare.', (g, p) => { g.loseOut(p, 10); g.offer(p, 3); return 'Elle rit. Longtemps.'; }), V('Ne pas ouvrir', 'Rien ne se passe. Pour l’instant.', () => 'Les pas s’éloignent. Puis reviennent. Puis s’éloignent.')] },
+  cachecache: { n: 'Cache-cache', ic: 'oeil', act: [0, 2], t: '« Un, deux, trois… » Quelqu’un compte. Ce n’est pas ton tour de chercher.', o: [V('Se cacher dans un casier', 'Récupère 12 PV. 1 Encre renversée dans ton deck.', (g, p) => { g.heal(p, 12); g.addDeck(p, 'x_encre'); return 'Il restait de la place. Et quelque chose qui respirait.'; }), V('Tricher', '70 pièces. Perds 6 PV.', (g, p) => { g.gold(p, 70); g.loseOut(p, 6); return '« Trouvé. »'; })] },
+  cookies: { n: 'Cookies pour le surveillant', ic: 'gateau', pnj: 'elly', act: [0], t: 'Elly te tend une assiette. « Apporte-lui ça. Et reviens entier, mon infirmerie, c’est pas une base d’opération ! »', o: [V('Livrer les cookies', 'Le badge « meilleur surveillant du mois ».', (g, p) => don(g, p, 'badge')), V('Les manger', '+6 PV max et 1 Doute.', (g, p) => { p.max += 6; p.hp += 6; g.addDeck(p, 'x_m_doute'); return 'Ils étaient comptés. Évidemment.'; })] },
+  extinction: { n: 'Extinction des feux', ic: 'lampe', act: [0, 1], t: 'Les néons claquent un par un. Il en reste un, juste au-dessus d’un sac oublié.', o: [V('Courir vers le sac', 'Perds 5 PV. Une potion et 40 pièces.', (g, p) => { g.loseOut(p, 5); g.gainPotion(p); g.gold(p, 40); return 'Quelque chose t’a frôlé. Ça avait des ongles.'; }), V('Attendre dans le noir', 'Améliore 1 carte.', (g, p) => { g.pick(p, 'upgrade', 1); return 'Tes yeux s’habituent. Dommage pour ce qu’ils voient.'; })] },
+  telephone: { n: 'Le téléphone sous les décombres', ic: 'ecran', act: [2, 3], t: 'Il sonne. 12 % de batterie. Le numéro affiché est le tien.', o: [V('Décrocher', 'Une relique peu commune et 1 Doute.', (g, p) => { g.addDeck(p, 'x_m_doute'); return '« Ne rentre pas par la porte. » ' + rel(g, p, 2); }), V('Prendre la batterie', 'Trois potions au plus.', (g, p) => { for (let i = 0; i < 2; i++) g.gainPotion(p); return 'Silence. Enfin.'; })] },
+  enigme: { n: 'L’énigme', ic: 'question', act: [1, 2, 3], t: '« Je ne suis pas vivant, et pourtant j’accueille ceux qui sont dans le besoin. Qui suis-je ? =} »', o: [V('Un hôpital', 'La bonne réponse…', (g, p) => { p.max += 5; g.heal(p, p.max * .3); return 'Le sourire s’élargit. « Bien joué. » +5 PV max, et quelqu’un soigne tes blessures.'; }), V('Un cimetière', '…ou pas.', (g, p) => { g.loseOut(p, 8); return '« Presque ! =} » Le sol s’ouvre un peu.'; }), V('Une école', '…ou pas.', (g, p) => { g.addDeck(p, 'x_m_retard'); return '« Tu y crois encore ? =} »'; })] },
+  revenir: { n: 'Entrer ou revenir', ic: 'spirale', act: [2, 3], t: 'Un portail s’est ouvert dans une porte de placard. De l’autre côté, il fait hier.', o: [V('Entrer', 'Remplace 1 carte : retire-en 1, puis choisis-en une rare.', (g, p) => { g.pick(p, 'remove', 1); g.offer(p, 3); return 'Tu ressors avec un souvenir qui n’est pas à toi.'; }), V('Refermer', 'Récupère 15 PV.', (g, p) => { g.heal(p, 15); return 'Certaines portes sont mieux fermées.'; })] },
+  fantome: { n: 'La fille fantôme', ic: 'masque', pnj: 'clara', act: [1, 3], t: 'Elle ne touche pas le sol. « Pour être un héros, il suffit d’avoir quelqu’un à ses côtés. »', o: [V('Lui donner la main', 'Le bâton à clochette de Clara.', (g, p) => don(g, p, 'sifflet')), V('Lui demander un conseil', 'Améliore 1 carte et récupère 6 PV.', (g, p) => { g.heal(p, 6); g.pick(p, 'upgrade', 1); return 'Elle répond avant que tu aies fini ta question.'; })] },
+  cathedrale: { n: 'Interrogatoire', ic: 'balance', bg: 'cathedrale', act: [3], t: 'Une voix tombe du plafond : « Qu’as-tu fait de ceux qui t’ont suivi ? »', o: [V('« Je les ai protégés »', 'Perds 10 % de tes PV max. Une relique rare.', (g, p) => { const n = Math.ceil(p.max * .1); p.max -= n; p.hp = Math.min(p.hp, p.max); return 'La balance penche. ' + rel(g, p, 3); }), V('Se taire', 'Retire 2 cartes.', (g, p) => { g.pick(p, 'remove', 2); return 'Le silence aussi est une réponse.'; })] },
+  livre: { n: 'Le livre annoté', ic: 'livre', act: [0, 2, 3], t: 'Dans la marge, l’écriture d’Ashura : « Page 22 : ils font toujours la même erreur. »', o: [V('Lire en entier', 'Améliore 2 cartes. Perds 8 PV.', (g, p) => { g.loseOut(p, 8); g.pick(p, 'upgrade', 2); return 'Vingt-deux minutes. Pile.'; }), V('Voler le livre', 'Le livre volé et 1 Heures de colle.', (g, p) => { g.addDeck(p, 'x_m_colle'); return don(g, p, 'livre_vole'); })] },
+  noir: { n: 'Noir total', ic: 'lune', act: [2, 3], t: 'Tu tends la main. Quelqu’un la prend. Tu es seul dans cette pièce.', o: [V('Serrer', '1 chance sur 2 : une relique rare, ou perds 14 PV.', (g, p) => { if (g.r() < .5) return 'La main est chaude. ' + rel(g, p, 3); g.loseOut(p, 14); return 'La main est froide.'; }), V('Lâcher', '60 pièces.', (g, p) => { g.gold(p, 60); return 'Elle a laissé quelque chose dans ta paume.'; })] },
+  nappe: { n: 'La nappe blanche', ic: 'papier', act: [0, 2], t: 'Silva a eu « une idée géniale » : descendre du toit avec une nappe en guise de voile.', o: [V('Sauter', 'La nappe-voile. Perds 8 PV.', (g, p) => { g.loseOut(p, 8); return '« Yikes. » ' + don(g, p, 'nappe'); }), V('Prendre l’escalier', '25 pièces et un peu de dignité.', (g, p) => { g.gold(p, 25); return 'En bas, Silva est dans une poubelle. Vivant.'; })] },
+  pizza: { n: 'Pizza de Mr. GRIN', ic: 'fromage', act: [0, 1, 2], t: 'Livreur : personne. Carton : tiède. Mot : « Pour service rendu. Ne demandez pas lequel. »', o: [V('Partager', 'Toute l’équipe récupère 10 PV.', (g, p) => { g.s.players.forEach(q => g.heal(q, 10)); return 'La dernière part disparaît pendant que vous débattez.'; }), V('Tout manger', '+4 PV max, récupère 14 PV.', (g, p) => { p.max += 4; g.heal(p, 14); return 'Aucun regret.'; })] },
+  machine: { n: 'Distributeur de la vie scolaire', ic: 'piece', act: [0, 2], t: 'Il avale les pièces et rend ce qu’il veut.', o: [V('Miser 40 pièces', 'Une relique commune.', (g, p) => { g.gold(p, -40); return 'Clonk. ' + rel(g, p, 1); }, aGold(40)), V('Le secouer', '1 chance sur 2 : 2 potions, ou perds 7 PV.', (g, p) => { if (g.r() < .5) { g.gainPotion(p); g.gainPotion(p); return 'Jackpot.'; } g.loseOut(p, 7); return 'Il t’est tombé dessus. Comme dans les statistiques.'; })] },
+  convaincre: { n: 'Convaincre Miller', ic: 'bulle', act: [2], t: 'Le vrai, cette fois. Il a mal, et il fait tout pour que ça ne se voie pas.', o: [V('S’asseoir à côté de lui', 'Récupère 12 PV et retire 1 carte.', (g, p) => { g.heal(p, 12); g.pick(p, 'remove', 1); return '« La pitié me dégoûte. » Il ne se lève pas pour autant.'; }), V('Lui proposer un duel amical', 'Perds 10 PV. La batte de Miller.', (g, p) => { g.loseOut(p, 10); return don(g, p, 'batte_miller'); })] },
+  bal: { n: 'Le bal continue', ic: 'note', bg: 'bal', act: [0], t: 'La musique joue encore. Les danseurs n’ont pas de visage, mais ils ont le rythme.', o: [V('Danser', 'Une carte peu commune. Perds 5 PV.', (g, p) => { g.loseOut(p, 5); g.offer(p, 2); return 'On t’applaudit. Personne n’a de mains.'; }), V('Aller au buffet', 'Une potion et 20 pièces.', (g, p) => { g.gainPotion(p); g.gold(p, 20); return 'Le punch bouge tout seul. Tu prends la bouteille.'; })] },
+  moemoe: { n: 'MoeMoe', ic: 'coeur', act: [0, 1, 2, 3], t: 'Un chat s’assoit sur ton sac et refuse d’en bouger.', o: [V('L’adopter', 'Le chat MoeMoe. −25 pièces de croquettes.', (g, p) => { g.gold(p, -25); return don(g, p, 'moemoe'); }), V('Le caresser et repartir', 'Récupère 10 PV.', (g, p) => { g.heal(p, 10); return 'Ronron.'; })] }
 };
-
 export const BLESSINGS = [
-  { l: '+8 PV max', fx: (g, p) => { p.max += 8; p.hp += 8; } },
-  { l: '100 pièces', fx: (g, p) => g.gold(p, 100) },
-  { l: 'Retire 1 carte de ton deck', fx: (g, p) => g.pick(p, 'remove', 1) },
-  { l: 'Améliore 1 carte', fx: (g, p) => g.pick(p, 'upgrade', 1) },
-  { l: 'Une relique commune', fx: (g, p) => g.gainRelic(p, 1) },
-  { l: 'Une carte rare au choix', fx: (g, p) => g.offer(p, 3) },
-  { l: 'Trois potions', fx: (g, p) => { for (let i = 0; i < 3; i++) g.gainPotion(p); } },
-  { l: 'Une relique rare, mais −10 PV max', fx: (g, p) => { p.max -= 10; p.hp = Math.min(p.hp, p.max); g.gainRelic(p, 3); } },
+  { l: '+8 PV max', ic: 'coeur', fx: (g, p) => { p.max += 8; p.hp += 8; } }, { l: '100 pièces', ic: 'piece', fx: (g, p) => g.gold(p, 100) }, { l: 'Retire 1 carte de ton deck', ic: 'gomme', fx: (g, p) => g.pick(p, 'remove', 1) }, { l: 'Améliore 1 carte', ic: 'haut', fx: (g, p) => g.pick(p, 'upgrade', 1) }, { l: 'Une relique commune', ic: 'coffre', fx: (g, p) => g.gainRelic(p, 1) }, { l: 'Une carte rare au choix', ic: 'etoile', fx: (g, p) => g.offer(p, 3) }, { l: 'Trois potions', ic: 'fiole', fx: (g, p) => { for (let i = 0; i < 3; i++) g.gainPotion(p); } }, { l: 'Une relique rare, mais −10 PV max', ic: 'fragment', fx: (g, p) => { p.max -= 10; p.hp = Math.min(p.hp, p.max); g.gainRelic(p, 3); } }
 ];
+export { COMBOS };
