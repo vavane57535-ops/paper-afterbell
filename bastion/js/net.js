@@ -3,7 +3,7 @@
 const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', PRE = 'paperbastion-v1-';
 export const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b => ALPHA[b % ALPHA.length]).join('');
 export const cleanCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
-const ERR = { full: 'Ce salon est complet.', nohost: 'Aucun salon avec ce code. Vérifie les lettres, ou demande à l’hôte de rouvrir son salon.', offline: 'Le service de mise en relation est injoignable. Vérifie ta connexion, puis réessaie.', taken: 'Ce code est déjà pris.', blocked: 'Cette page ne peut pas ouvrir de connexion vers d’autres joueurs. Ouvre le jeu depuis son adresse web.' };
+const ERR = { full: 'Ce salon est complet.', nohost: 'Aucun salon avec ce code. Vérifie les lettres, ou demande à l’hôte de rouvrir son salon.', offline: 'Le service de mise en relation est injoignable. Vérifie ta connexion, puis réessaie.', taken: 'Ce code est déjà pris.', blocked: 'Cette version se joue seul : la page n’a pas le droit de se connecter à d’autres joueurs. Le jeu à plusieurs marche depuis la version hébergée sur le web.' };
 export const errText = c => ERR[c] || ERR.offline;
 
 let mode = null; // 'ws' | 'peer'

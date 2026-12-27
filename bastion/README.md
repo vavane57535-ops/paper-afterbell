@@ -41,7 +41,9 @@ Deux façons d'héberger, choisies automatiquement :
 - `node test/e2e.mjs` : partie en ligne à trois navigateurs, avec déconnexions
 - `node test/tour.mjs <dossier> 1440 810 ashura`, `node test/tailles.mjs <dossier>`, `node test/play.mjs <dossier>` : captures d'écran
 
-Les trois derniers demandent Playwright.
+- `node test/marathon.mjs` : parties entières accélérées dans le navigateur, pour trouver les erreurs tardives
+
+Tous sauf le premier demandent Playwright.
 
 ## Crédits
 
