@@ -5,6 +5,7 @@ export function unlock() {
   const K = window.AudioContext || window.webkitAudioContext; if (!K) return;
   try { A = new K(); const cp = A.createDynamicsCompressor(); cp.threshold.value = -16; cp.ratio.value = 5; out = A.createGain(); out.gain.value = .8; out.connect(cp); cp.connect(A.destination); sfxG = A.createGain(); musG = A.createGain(); sfxG.connect(out); musG.connect(out); vol(on); nb = A.createBuffer(1, A.sampleRate, A.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; timer = setInterval(tick, 60); } catch (e) { A = null; }
 }
+document.addEventListener('visibilitychange', () => { if (A) document.hidden ? A.suspend() : A.resume(); }); // rien ne joue en arrière-plan
 export function vol(v) { on = { ...on, ...v }; if (A) { sfxG.gain.value = on.sfx * .9; musG.gain.value = on.mus * .34; } }
 const env = (g, t, a, d, v) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, v), t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
 function tone(f0, f1, d, o = {}) { const t = A.currentTime + (o.at || 0), s = A.createOscillator(), g = A.createGain(); s.type = o.w || 'triangle'; s.frequency.setValueAtTime(f0, t); s.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d); env(g, t, o.a || .004, d, o.v || .4); let n = s; if (o.lp) { const f = A.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; s.connect(f); n = f; } n.connect(g); g.connect(o.g || sfxG); s.start(t); s.stop(t + d + .08); }

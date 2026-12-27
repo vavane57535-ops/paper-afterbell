@@ -26,6 +26,18 @@ Deux façons d'héberger, choisies automatiquement :
 - **Hébergement statique en https** (GitHub Pages par exemple) : connexion directe entre navigateurs avec PeerJS. Certains réseaux très fermés (entreprise, école) peuvent la bloquer.
 - **Serveur Node** : `npm install && npm start`, puis `http://localhost:8080`. Tout passe par ce serveur, donc aucun problème de réseau entre joueurs. Le port se règle avec `PORT`.
 
+## Application Android
+
+`android/paper-bastion.apk` s'installe sur Android 7 ou plus récent. Le jeu est embarqué : le mode solo marche sans connexion. À plusieurs, l'application passe par PeerJS, comme la version hébergée en statique : on peut donc jouer ensemble depuis l'une et l'autre, avec le code du salon.
+
+Pour la refabriquer, il faut le SDK Android (`platforms;android-35`, `build-tools;35.0.0`), un JDK et une clé de signature :
+
+```sh
+ANDROID_HOME=/chemin/sdk CLE=/chemin/cle.jks CLE_PASSE=motdepasse CODE=2 VERSION=1.1 sh android/build.sh
+```
+
+Android n'accepte une mise à jour que si elle est signée avec la même clé et si `CODE` augmente. La clé n'est pas dans le dépôt, et ne doit pas y être.
+
 ## Fichiers
 
 - `js/engine.js` : règles (sans affichage, état en JSON, hasard reproductible)
@@ -34,6 +46,7 @@ Deux façons d'héberger, choisies automatiquement :
 - `js/scene.js`, `js/cine.js`, `js/audio.js` : scène de combat, cinématiques, sons et musique
 - `js/net.js`, `server.js` : réseau
 - `js/main.js` : écrans et commandes
+- `android/` : application Android (une WebView plein écran), icône et script de fabrication
 
 ## Tests
 
@@ -41,6 +54,8 @@ Deux façons d'héberger, choisies automatiquement :
 - `node test/e2e.mjs` : partie en ligne à trois navigateurs, avec déconnexions
 - `node test/tour.mjs <dossier> 1440 810 ashura`, `node test/tailles.mjs <dossier>`, `node test/play.mjs <dossier>` : captures d'écran
 - `node test/pages.mjs` : arrivée par le lien depuis un hébergement statique et le service public PeerJS
+- `node test/cartes.mjs 412 892` : vérifie que le texte de chaque carte tient dans son cadre
+- `PEERJS=<chemin de peerjs> node test/veille.mjs` : version téléphone, bouton Retour, appli mise en veille pendant une partie en ligne
 - `node test/marathon.mjs` : parties entières accélérées dans le navigateur, pour trouver les erreurs tardives
 
 Tous sauf le premier demandent Playwright.
