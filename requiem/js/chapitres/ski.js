@@ -101,7 +101,7 @@ function bond(c, x) {
     if (auRavin(e.p, 3.4)) { S.ajoute('ravin'); c.ouvert = 0; c.pis = 0; S.loc.pist = []; S.effet('casse', { p: e.p.toArray(), n: 24, c: '#a9d4ee' }); S.apres(.02, () => c.etourdi(6.5 - S.diff, 'etourdi')); if (S.une('rav')) S.apres(1, () => S.dit('loup', 'Ce trou… n\'était pas dans les règles…')); } else if (!eu) { S.apres(.02, () => { c.etourdi(3.3 - .4 * S.diff, 'a_genoux'); c.ouvert = 1; }); }
   });
 }
-const lancePioche = (c, x) => { const S = c.S, e = c.e; c.suite(async (att, j) => { S.geste(e, 'lance', { vitesse: .8 }); c.vise = x; S.evenement('ligne', { a: e.id, b: x.id, d: .8 }); await att(.62); c.vise = null; if (!j.on) return; const p = e.os('main_D'), d = x.centre().addScaledVector(x.v, .25).sub(p).normalize().multiplyScalar(19); S.projectile({ m: 'hache', p: p.toArray(), v: d.toArray(), g: 1, vie: 1.8, de: e.id, deg: 22, ia: 1 }); S.son('vent', e.p); await att(.6); }); };
+const lancePioche = (c, x) => { const S = c.S, e = c.e; c.suite(async (att, j) => { S.geste(e, 'lance', { vitesse: .8 }); c.vise = x; S.evenement('ligne', { a: e.id, b: x.id, d: .8 }); await att(.62); c.vise = null; if (!j.on) return; const p = e.os('main_D'), d = x.centre().addScaledVector(x.v, .25).sub(p).normalize().multiplyScalar(19); S.projectile({ m: 'hache', p: p.toArray(), v: d.toArray(), g: 1, vie: 1.8, de: e.id, deg: 22, ia: 1 }); S.son('lance', e.p); await att(.6); }); };
 const LOUP1 = {
   vit: [2, 3.7, 5.3], vue: 20, angle: 78, ouie: 1, portee: 2.1, degats: 22, attaques: ['bete_griffe'], recup: 1.7, cherche: 4.5, memoire: 1, tourne: 4.4, portes: false, lourd: 1, marge: .5, marche: .6,
   proie: x => !x.a('invisible') && x.p.z < 30, debut(c) { const f = c.voit.bind(c); c.voit = x => { if (x.heros !== 'locky' && plat(c.e.p, x.p) > 7.5) return 0; const k = f(x); return k && plat(c.e.p, x.p) > 4 && boise(c.S, c.e.p, x.p) ? 0 : k; }; c.fl = 6; },
@@ -640,7 +640,7 @@ const CINES4 = {
     mus(S, null); C.son('fusil', g(-30, -16), { portee: 120 }); S.jeu.rendu.r.noir = 1; S.jeu.noirVers = 1; await C.attend(1.5); await C.dit('koshi', 'Merde…', 1.6); await C.attend(.6);
     // elle rentre chez elle, en sifflotant
     k.montre(false); hh.visible = false; const w = await C.acteur('aiden', { p: g(-27, -15), r: -2.4, humeur: 'calme' }); k.fin('accroupi_repos'); k.geste('a_terre', { boucle: true, tenir: true }); k.humeur('dort'); k.montre(true); k.apres = () => { const a = w.r, P = k.P.racine; P.position.set(w.p.x - Math.sin(a) * .22 + Math.cos(a) * .5, w.p.y + w.H * .8, w.p.z - Math.cos(a) * .22 - Math.sin(a) * .5); P.rotation.y = a - P2; }; c.place(g(-25.4, -13), -2.4); S.lum({ jour: 0, nuit: 1, aube: 0, feux: 0 }, 9); brume(.03, .034, .10, .035); const T = g(-31.4, -20.6);
-    C.plan({ de: pt(S, -23.4, 1, -10.4), a: pt(S, -23.6, 1.1, -10.8), vers: leve(g(-29, -17), 1.1), d: 9, f: 40, libre: true, cle: .25 }); w.va(T, .95).catch(() => { }); c.va(g(-29.6, -18.4), .95).catch(() => { }); C.noir(0, 2.4); await C.attend(1.2); C.son('sifflote', w.p, { portee: 60 }); await C.attend(4.4); await C.noir(1, 2);
+    C.plan({ de: pt(S, -23.4, 1, -10.4), a: pt(S, -23.6, 1.1, -10.8), vers: leve(g(-29, -17), 1.1), d: 9, f: 40, libre: true, cle: .25 }); w.va(T, .95).catch(() => { }); c.va(g(-29.6, -18.4), .95).catch(() => { }); C.noir(0, 2.4); await C.attend(1.2); C.son('sifflote', w.p, { duree: 9, portee: 60 }); await C.attend(4.4); await C.noir(1, 2);
   }
 };
 const CINES5 = {
