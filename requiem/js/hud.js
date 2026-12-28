@@ -5,7 +5,9 @@ import { reglages as R, TACTILE } from './reglages.js';
 import { ICONES } from './icones.js';
 const $ = (s, r = document) => r.querySelector(s), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }, v = new THREE.Vector3();
 // à la française : jamais de « ! » ou de « ? » seul en début de ligne
-export const fr = t => typeof t === 'string' ? t.replace(/ (?=[!?:;»])/g, '\u00a0').replace(/« /g, '«\u00a0') : t;
+// et « (E) » devient la vraie touche du joueur, ou le nom du bouton sur téléphone
+const CLE = { E: ['interagir', 'bouton main'], F: ['lampe', 'bouton lampe'], Q: ['pouvoir1', '1er pouvoir'], R: ['pouvoir2', '2e pouvoir'], X: ['pouvoir3', '3e pouvoir'] };
+export const fr = t => typeof t === 'string' ? t.replace(/\(([EFQRX])(?=\)| en boucle\))/g, (m, k) => '(' + (TACTILE ? CLE[k][1] : touche(CLE[k][0]))).replace(/([Cc])lic gauche/g, (m, c) => TACTILE ? (c === 'C' ? 'B' : 'b') + 'outon poing' : m).replace(/ (?=[!?:;»])/g, '\u00a0').replace(/« /g, '«\u00a0') : t;
 export class Hud {
   constructor(jeu) { this.jeu = jeu; const r = this.r = $('#hud'); this.e = Object.fromEntries([...r.querySelectorAll('[id]')].map(e => [e.id, e])); this.mk = new Map(); this.tr = new Map(); this.fil = []; }
   montre(oui) { this.r.classList.toggle('on', oui); }
