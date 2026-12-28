@@ -1,0 +1,8 @@
+// La qualité ne baisse jamais toute seule, même après une série d'accrocs. node test/qualite.mjs [dossier du jeu]
+import { createRequire } from 'module'; import { spawn } from 'child_process'; import path from 'path'; const { chromium } = createRequire('/opt/')('playwright');
+const port = 9500 + Math.floor(Math.random() * 400), srv = spawn('node', ['server.js'], { cwd: path.resolve(process.argv[2] || path.join(import.meta.dirname, '..')), env: { ...process.env, PORT: port } }); await new Promise(r => srv.stdout.once('data', r));
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); await p.goto(`http://localhost:${port}/`); await p.waitForFunction(() => window.__pb && document.querySelector('#boot.off'));
+const etat = () => p.evaluate(async () => { const { gfx } = await import('./js/rig.js'); return JSON.stringify({ ombres: gfx.shade, largeur: __pb.scene.cv.width }); });
+await p.evaluate(() => { Object.assign(__pb.opt, { cine: 0, sfx: 0, mus: 0 }); __pb.essai('lun', { seed: 5, foe: ['pique', 'ombre'], remplir: 1 }); const f = () => { requestAnimationFrame(f); if (window.accroc) { const t = performance.now(); while (performance.now() - t < 70); } }; f(); });
+await p.waitForTimeout(1200); const avant = await etat(); let apres; for (let i = 0; i < 8; i++) { await p.evaluate(() => { window.accroc = 1; }); await p.waitForTimeout(3500); await p.evaluate(() => { window.accroc = 0; }); await p.waitForTimeout(1500); apres = await etat(); console.log('accroc', i + 1, apres); if (apres !== avant) break; }
+console.log(apres === avant ? 'qualité intacte' : 'ÉCHEC : la qualité a baissé'); await b.close(); srv.kill(); process.exit(apres === avant ? 0 : 1);

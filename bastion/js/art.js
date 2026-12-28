@@ -1,11 +1,11 @@
 // Vignettes : portraits, illustrations de cartes, têtes d'ennemis. Rendues une fois puis gardées.
-import { POSES, SEQ, INK } from './rig.js';
+import { POSES, SEQ, INK, gfx } from './rig.js';
 import { drawHero, ART } from './heroes.js';
 import { BEST, TAILLE, drawFoe, estMarionnette, artDe } from './bestiaire.js';
 import { drawIcon } from './icons.js';
 import { CARDS, HEROES } from './cards.js';
 const mem = new Map(), TAU = Math.PI * 2;
-function make(key, w, h, fn) { let u = mem.get(key); if (u) return u; const c = document.createElement('canvas'); c.width = w; c.height = h; try { fn(c.getContext('2d'), w, h); } catch (e) { console.error('vignette', key, e); } u = c.toDataURL('image/webp', .86); mem.set(key, u); return u; }
+function make(key, w, h, fn) { let u = mem.get(key); if (u) return u; const c = document.createElement('canvas'); c.width = w; c.height = h; const g = gfx.shade; gfx.shade = true; try { fn(c.getContext('2d'), w, h); } catch (e) { console.error('vignette', key, e); } gfx.shade = g; u = c.toDataURL('image/webp', .86); mem.set(key, u); return u; }
 export const hcol = h => HEROES[h] ? [HEROES[h].col, HEROES[h].col2] : h === 'neutre' ? ['#8d86a3', '#3b3552'] : ['#4a4458', '#1d1828'];
 export const cvars = h => { const [a, b] = hcol(h); return `--c:${a};--c2:${b}`; };
 const fond = (c, w, h, a, b) => { const g = c.createLinearGradient(0, 0, w * .4, h); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, w, h); };

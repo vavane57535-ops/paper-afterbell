@@ -1,7 +1,7 @@
 {
   "name": "paper-bastion",
   "productName": "Paper Bastion",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Jeu de cartes en papier découpé, seul ou à plusieurs",
   "main": "main.js",
   "private": true

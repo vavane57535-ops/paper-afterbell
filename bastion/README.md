@@ -51,7 +51,7 @@ Les deux côtés doivent avoir une version compatible du jeu ; sinon l'hôte ref
 Pour la refabriquer, il faut le SDK Android (`platforms;android-35`, `build-tools;35.0.0`), un JDK et une clé de signature :
 
 ```sh
-ANDROID_HOME=/chemin/sdk CLE=/chemin/cle.jks CLE_PASSE=motdepasse CODE=5 VERSION=2.2 sh android/build.sh
+ANDROID_HOME=/chemin/sdk CLE=/chemin/cle.jks CLE_PASSE=motdepasse CODE=6 VERSION=2.3 sh android/build.sh
 ```
 
 Android n'accepte une mise à jour que si elle est signée avec la même clé et si `CODE` augmente. La clé n'est pas dans le dépôt, et ne doit pas y être.
@@ -75,6 +75,7 @@ Android n'accepte une mise à jour que si elle est signée avec la même clé et
 - `node test/partie.mjs simon,lun` : parties entières dans le vrai affichage (`AMIS=silva,miles` pour plusieurs joueurs)
 - `node test/panneaux.mjs` : gestes de chaque personnage, à la souris et au doigt
 - `node test/e2e.mjs` : partie en ligne à trois navigateurs, avec annulations et déconnexions
+- `node test/qualite.mjs` : la qualité ne baisse jamais toute seule
 - `SYSTEME=linux node pc/build.mjs /tmp/pb && xvfb-run -a node test/croise.mjs /tmp/pb/paper-bastion` : application PC et version téléphone dans la même partie
 - `node test/pages.mjs` : arrivée par le lien depuis un hébergement statique et le service public PeerJS
 - `node test/cartes.mjs 412 892` : le texte de chaque carte tient dans son cadre
