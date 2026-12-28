@@ -1,7 +1,7 @@
 // Salon en ligne : chaque appareil est relié directement à tous les autres. La signalisation ne sert qu'à se trouver ;
 // si elle tombe, la partie continue. Une liaison coupée se répare toute seule (nouveau chemin, puis relais par un ami commun).
 const SIG = new URLSearchParams(location.search).get('sig') || 'wss://0.peerjs.com/peerjs', MAX = 6, PRE = 'pprq2-';
-const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }, { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }];
+const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }, { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478', 'turn:eu-0.turn.peerjs.com:3478?transport=tcp'], username: 'peerjs', credential: 'peerjsp' }];
 const LET = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; export const codeNeuf = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b => LET[b % LET.length]).join('');
 const jeton = () => Math.random().toString(36).slice(2) + Date.now().toString(36), maintenant = () => performance.now();
 export class Reseau {
