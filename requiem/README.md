@@ -20,7 +20,7 @@ Deux versions qui jouent ensemble avec le même code de salon : un zip pour PC W
 | La chute d'Alice | Octobre 2025 à janvier 2026 | Le jardin, la ville en ruine, le Titan |
 | Partenaires | Avril 2026 | Le cabaret de l'Underground, dos à dos |
 | Les Abysses | Avril et mai 2026 | Les quatre domaines, puis Yiero |
-| La ferme | Juillet à septembre 2026 | La famille Pepperman |
+| La ferme | Juillet à septembre 2026 | Une ville vide, une fuite de nuit, un duel à l'oreille dans le noir, puis les au revoir |
 
 Chaque chapitre a ses propres règles, ses cinématiques et ses points de reprise. Les personnages que personne ne prend sont joués par l'ordinateur ; au-delà de l'effectif de la scène, des renforts deviennent disponibles.
 
