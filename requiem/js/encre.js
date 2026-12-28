@@ -33,11 +33,12 @@ void main(){
  #endif
  a *= uTeinte; if (uEncre > 0.) { float m = nz(vW * 9. + uT * .3) * .6 + nz(vW * 23.) * .4; a = mix(a, vec3(.004, .003, .006), smoothstep(m - .06, m + .02, uEncre * 1.1)); }
  vec3 N = normalize(vN), V = normalize(cameraPosition - vW); float k = clamp(length(uDirL) * 1.55, 0., 1.); vec3 L = uDirL / max(length(uDirL), 1e-4);
- float ao = vE.r, b = (ao - .80) * 1.15, s = smoothstep(-.015, .035, dot(N, L) * .9 + b); vec3 om = vec3(.70, .64, .92); vec3 lum = uAmb * mix(mix(vec3(1.), om, .55) * (1. - .55 * k) * mix(.72, 1., smoothstep(.35, .75, ao)), vec3(1.05 + .75 * k), s);
+ float ao = vE.r, b = (ao - .80) * 1.15, s = smoothstep(-.015, .035, dot(N, L) * .9 + b); vec3 om = vec3(.70, .64, .92); vec3 lum = uAmb * mix(mix(vec3(1.), om, .55) * (1. - .55 * k) * mix(.72, 1., smoothstep(.35, .75, ao)), vec3(1.05 + .75 * k), s), plein = uAmb * (1.05 + .75 * k);
  float sp = 0.; vec3 H = normalize(L + V); sp += smoothstep(.955, .97, dot(N, H)) * s;
- for (int i = 0; i < ${NL}; i++) { if (i >= uNL) break; vec3 l; vec3 c = lampe(i, vW, N, l); float z = smoothstep(-.01, .05, dot(N, l) * .9 + b); lum += c * z; sp += smoothstep(.96, .975, dot(N, normalize(l + V))) * z * min(1., dot(c, vec3(.33))); }
- { vec3 l = uCle.xyz - vW; float d = length(l); lum += vec3(1., .95, .98) * uCle.w * (.25 + .75 * smoothstep(-.01, .05, dot(N, l / d) * .9 + b)) / (1. + d * d * .03); }
- float mm = max(lum.r, max(lum.g, lum.b)); if (mm > .27) lum *= (.27 + .16 * (1. - exp((.27 - mm) / .16))) / mm;
+ for (int i = 0; i < ${NL}; i++) { if (i >= uNL) break; vec3 l; vec3 c = lampe(i, vW, N, l); float z = smoothstep(-.01, .05, dot(N, l) * .9 + b); lum += c * z; plein += c; sp += smoothstep(.96, .975, dot(N, normalize(l + V))) * z * min(1., dot(c, vec3(.33))); }
+ { vec3 l = uCle.xyz - vW; float d = length(l); vec3 c = vec3(1., .95, .98) * uCle.w / (1. + d * d * .03); lum += c * (.25 + .75 * smoothstep(-.01, .05, dot(N, l / d) * .9 + b)); plein += c; }
+ // épaule : l'exposition suit la pleine lumière, l'ombre garde donc son écart ; les blancs plafonnent plus bas pour rester dessinés
+ float g = smoothstep(.45, .9, min(a.r, min(a.g, a.b))), k0 = .27 - .05 * g, k1 = .16 - .07 * g, mm = max(plein.r, max(plein.g, plein.b)); if (mm > k0) lum *= (k0 + k1 * (1. - exp((k0 - mm) / k1))) / mm;
  vec3 col = a * lum;
  #ifdef CONTOUR
  col = uCont.x < 0. ? a * lum * .10 + vec3(.0045, .003, .008) : uCont * (lum * .85 + .03); col = mix(col, uMarque, step(.001, dot(uMarque, vec3(1.))));
