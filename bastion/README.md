@@ -34,9 +34,15 @@ Deux façons d'héberger, choisies automatiquement :
 
 ## Version PC
 
-`pc/paper-bastion-pc.html` contient tout le jeu dans un seul fichier : un double-clic l'ouvre dans le navigateur. Elle joue avec l'application Android, avec le code du salon. Pour la refabriquer : `npm install --no-save esbuild && node pc/build.mjs pc/paper-bastion-pc.html`.
+Un zip pour Windows 10 et 11 (64 bits) : on l'extrait, on lance `Paper Bastion.exe`. Le jeu s'ouvre dans sa propre fenêtre, sans navigateur ni installation, et joue avec l'application Android grâce au code du salon. F11 met en plein écran. Réduite, la fenêtre de l'hôte continue de faire tourner la partie.
 
-Les deux côtés doivent avoir la même version du jeu ; sinon l'hôte refuse l'entrée et le dit.
+Le zip dépasse la taille permise par GitHub pour un fichier, il n'est donc pas dans le dépôt. Pour le fabriquer (Node 22, `zip` et `unzip`) :
+
+```sh
+npm install --no-save esbuild resedit && node pc/build.mjs Paper-Bastion-PC.zip
+```
+
+Les deux côtés doivent avoir une version compatible du jeu ; sinon l'hôte refuse l'entrée et le dit.
 
 ## Application Android
 
@@ -45,7 +51,7 @@ Les deux côtés doivent avoir la même version du jeu ; sinon l'hôte refuse l'
 Pour la refabriquer, il faut le SDK Android (`platforms;android-35`, `build-tools;35.0.0`), un JDK et une clé de signature :
 
 ```sh
-ANDROID_HOME=/chemin/sdk CLE=/chemin/cle.jks CLE_PASSE=motdepasse CODE=4 VERSION=2.1 sh android/build.sh
+ANDROID_HOME=/chemin/sdk CLE=/chemin/cle.jks CLE_PASSE=motdepasse CODE=5 VERSION=2.2 sh android/build.sh
 ```
 
 Android n'accepte une mise à jour que si elle est signée avec la même clé et si `CODE` augmente. La clé n'est pas dans le dépôt, et ne doit pas y être.
@@ -60,7 +66,7 @@ Android n'accepte une mise à jour que si elle est signée avec la même clé et
 - `js/plateaux.js` : panneaux propres à chaque personnage
 - `js/net.js`, `server.js` : réseau
 - `js/main.js` : écrans et commandes
-- `pc/`, `android/` : version PC en un fichier, application Android
+- `pc/`, `android/` : application Windows (Electron), application Android
 
 ## Tests
 
@@ -69,7 +75,7 @@ Android n'accepte une mise à jour que si elle est signée avec la même clé et
 - `node test/partie.mjs simon,lun` : parties entières dans le vrai affichage (`AMIS=silva,miles` pour plusieurs joueurs)
 - `node test/panneaux.mjs` : gestes de chaque personnage, à la souris et au doigt
 - `node test/e2e.mjs` : partie en ligne à trois navigateurs, avec annulations et déconnexions
-- `node test/croise.mjs pc/paper-bastion-pc.html` : version PC et version téléphone dans la même partie
+- `SYSTEME=linux node pc/build.mjs /tmp/pb && xvfb-run -a node test/croise.mjs /tmp/pb/paper-bastion` : application PC et version téléphone dans la même partie
 - `node test/pages.mjs` : arrivée par le lien depuis un hébergement statique et le service public PeerJS
 - `node test/cartes.mjs 412 892` : le texte de chaque carte tient dans son cadre
 - `node test/geste.mjs` : cartes jouées d'un geste sec, quand un téléphone lent rate des mouvements

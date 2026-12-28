@@ -1,7 +1,8 @@
 // Marionnettes en papier découpé : squelette, passes de dessin, poses et animations.
 export const INK = '#1b1530';
 const cache = new Map();
-export const P2 = d => { let p = cache.get(d); if (!p) cache.set(d, p = new Path2D(d)); return p; };
+// Les tracés animés changent à chaque image : on vide la réserve avant qu'elle ne remplisse la mémoire du téléphone
+export const P2 = d => { let p = cache.get(d); if (!p) { if (cache.size > 4000) cache.clear(); cache.set(d, p = new Path2D(d)); } return p; };
 const D = Math.PI / 180;
 export const gfx = { shade: true, rim: true };
 export const vent = { w: 0 }; // vent relatif : ce que les cheveux et tissus ressentent quand le corps bouge

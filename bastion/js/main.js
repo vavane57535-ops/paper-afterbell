@@ -49,7 +49,7 @@ const platH = () => { const p = me(app.V.s || app.s); return p ? { silva: 158, u
 function relayout() { const L = layoutFor(app.V.phase); if (!scene.L || L.ground !== scene.L.ground || L.top !== scene.L.top) { scene.L = L; scene.plans = null; } scene.layout(); }
 function titleCast() {
   const { W, H, port } = app; scene.cast = null; if (app.scr === 'titre') { scene.cast = HL.map((h, i) => { const u = scene.actor(h), row = port ? i >> 2 : 0, n = port ? 4 : 8, j = port ? i % 4 : i; u.s = port ? .82 : Math.min(1, W / 1650) * (H < 780 ? .74 : 1); u.x = W * (j + .5) / n * .96 + W * .02; u.y = port ? H * .5 + row * 270 * .82 : H * .8 - (i % 2 ? 26 : 0); u.z = u.y; return u; }); }
-  if (app.scr === 'choix') { const u = scene.actor(app.hero, 1); u.s = port ? clamp((H * .3) / 330, .7, 1.35) : clamp((H - 330) / 370, .9, 1.7); u.x = port ? W * .5 : (W - 700) * .5; u.y = port ? 150 + 330 * u.s + (app.net ? 90 : 0) : H - 215; u.z = 0; scene.cast = [u]; }
+  if (app.scr === 'choix') { const u = scene.actor(app.hero, 1); u.s = port ? clamp((H * .3) / 330, .7, 1.35) : clamp((H - 330) / 370, .9, 1.7); u.x = port ? W * .5 : (W - 700) * .5; u.y = port ? 178 + 330 * u.s + (app.net ? 90 : 0) : H - 215; u.z = 0; scene.cast = [u]; }
 }
 
 /* ═════════ Cartes et infobulles ═════════ */
