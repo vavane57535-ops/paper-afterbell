@@ -8,7 +8,7 @@ const V3 = THREE.Vector3, a = new V3(), b = new V3(), c = new V3(), HAUT = new V
 export const VITESSES = { bas: 1.05, marche: 2.15, course: 4.35 };
 export class Joueur {
   constructor(jeu, e, heros) {
-    Object.assign(this, { jeu, e, h: HEROS[heros] || HEROS.simon, heros, yaw: e.ry, pit: 0, souffle: 1, occ: 0, elans: [], file: [], bon: {}, inv: 0, vis: 0, lampe: false, pile: 100, gel: false, sec: 0, roulis: 0, dirige: null, phase: 0, amp: 0, poseY: 0, oeil: 1.45, peur: 0, retient: 0, air: 1, sac: { piles: 1, fusees: 1, soins: 1 }, pris: new Set(), blessure: 0, capt: null, mort: 0, lagY: 0, lagP: 0, focus: 0, chute: 0 });
+    Object.assign(this, { jeu, e, h: HEROS[heros] || HEROS.simon, heros, yaw: e.ry, pit: 0, souffle: 1, occ: 0, elans: [], file: [], bon: {}, inv: 0, vis: 0, lampe: true, pile: 100, gel: false, sec: 0, roulis: 0, dirige: null, phase: 0, amp: 0, poseY: 0, oeil: 1.45, peur: 0, retient: 0, air: 1, sac: { piles: 1, fusees: 1, soins: 1 }, pris: new Set(), blessure: 0, capt: null, mort: 0, lagY: 0, lagP: 0, focus: 0, chute: 0 });
     e.local = true; e.pvMax = 100; e.pv = 100; if (this.h.allure) e.allure = this.h.allure; this.cap = this.h.cap.map(k => ({ ...k, n: k.charges || 1, t: 0 })); this.camC = new V3(); this.centre = e.p.clone(); this.poseY = e.p.y; this.dirL = new V3(0, 0, 1); this.bras = new Bras(jeu); const pr = P => { P.origine = P.mail.geometry; corpsSeul(P); P.cacheOmbre = true; P.moi = true; this.bras.pose(P); P.anim.surPas = null; }; if (e.perso) pr(e.perso); e.surPret = () => pr(e.perso);
   }
   get S() { return this.jeu.scene; } get E() { return this.jeu.entrees; }

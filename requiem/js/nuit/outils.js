@@ -41,3 +41,19 @@ const JAUNE = new THREE.Color('#ffcf3a');
 // ── sonnerie, radio, tout ce qui tourne jusqu'à ce qu'on l'arrête (chez tout le monde) ──
 export function boucle(S, id, n, p, oui, o = {}) { const B = S.boucles ||= new Map(), b = B.get(id); if (oui && !b) B.set(id, S.jeu.son.joue(n, { p: p.clone ? p.clone() : v(...p), boucle: true, ...o }) || { stop() { } }); else if (!oui && b) { b.stop(o.f ?? .1); B.delete(id); } }
 export const finBoucles = S => { S.boucles?.forEach(b => b.stop?.(.2)); S.boucles?.clear(); };
+
+// tirage propre à la partie : le même pour tout le monde
+export const sort = (S, k, n) => { const x = Math.sin((S.v.graine || .37) * 917.3 + k * 78.233) * 43758.5453; return Math.floor((x - Math.floor(x)) * n); };
+// un morceau du collier
+export function fragment(S, f, p, o = {}) { const N = ['hopital', 'ferme', 'foret', 'montagne', 'labo', 'abysses'].indexOf(f) + 1; return unique(S, 'fragment', { modele: a2(S, 'frag' + N) ? 'frag' + N : 'cristal', p, portee: 2, large: .6, prio: 1, duree: o.duree ?? 1.4, geste: 'ramasse', son: 'fragment', texte: 'Prendre le fragment', eclaire: { c: '#ff2a3a', f: .8, r: 3.2, dec: [0, .25, 0] }, ...o, fait(S, q, j) { S.mets('frag', { ...S.v.frag, [f]: 1 }); S.jeu.lampes.delete('o.fragment'); S.evenement('fragment', { f, id: j?.id }); o.fait?.(S, q, j); } }); }
+// tout le monde est sorti (ou presque : on n'attend pas éternellement)
+export function sortie(S, dt, dehors, vers, t = 16) { const D = S.joueurs(true), n = D.filter(dehors).length, L = S.loc; if (n) L.sort = (L.sort || 0) + dt; if (n && (n === D.length || L.sort > t) && !L.parti) { L.parti = 1; vers(); } }
+// une frayeur montée à la main : quelqu'un, là, tout près, un instant
+export function surgit(S, n, p, ry, o = {}) { const J = S.jeu, P = J.peur, e = P.montre(n, p, ry, { geste: 'agrippe', ...o }); if (!e) return; const son = J.son; son.joue('sursaut', { v: 1 }); if (o.cri !== 0) son.joue(o.cri || 'cri_aigu', { v: .95 }); J.secoue(o.sec ?? 1.1); P.choc(1); if (o.flash !== 0) J.eclair(J.cam.position.clone().add(v(0, -.35, 0)), '#ffd9c0', 1.5, o.t || .55); const t1 = o.t || .55; P.joue((dt, t) => { e.vise.copy(J.cam.position); if (o.vers) { const d = J.cam.position.clone().setY(e.p.y).sub(e.p), l = d.length(); if (l > .85) e.p.addScaledVector(d, Math.min(1, dt * o.vers / l)); } return t > t1 && (J.joueur.panne = Math.max(J.joueur.panne || 0, o.noir ?? .45), true); }, [e], o.fin); return e; }
+export const pres = (S, p, r) => S.jeu.joueur.e.p.distanceTo(Array.isArray(p) ? v(...p) : p) < r;
+// ce qu'une créature tient en main (chez tout le monde)
+const eu = new THREE.Euler(), qt = new THREE.Quaternion(), dv = new V3();
+export function tenu(S, x, n, r = [-Math.PI / 2, 0, 0], d = [0, 0, 0], os = 'main_D') { if (!x?.perso || !a2(S, n)) return; let m = x.mTenu; if (!m || m.lieu !== S.monde) { m = x.mTenu = S.monde.objet(n, {}); m.lieu = S.monde; const M = S.monde; (x.sons ||= []).push({ stop: () => M.retire(m) }); } const b = x.perso.os.get(os); if (!b) return; m.visible = !x.masque && x.perso.racine.visible; b.getWorldPosition(m.position); b.getWorldQuaternion(m.quaternion).multiply(qt.setFromEuler(eu.set(...r))); m.position.add(dv.set(...d).applyQuaternion(m.quaternion)); }
+// un trou dans le sol : du noir, et rien dessous
+export function gouffre(S, p, l, h, r = 0) { const m = new THREE.Mesh(new THREE.PlaneGeometry(l, h), new THREE.MeshBasicMaterial({ color: 0 })); m.rotation.set(-Math.PI / 2, 0, r); m.position.copy(p).y += .025; S.jeu.scene3.add(m); (S.gouffres ||= []).push(m); return m; }
+export const finGouffres = S => { S.gouffres?.forEach(m => { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); }); S.gouffres = null; };
