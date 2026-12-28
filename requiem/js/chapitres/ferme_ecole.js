@@ -7,6 +7,7 @@ export const mesure = p => { let m = 1e9, r = 0; for (const [s, x, z, dx, dz, L]
 const suitTot = (S, id, p) => { const L = S.loc.tot ||= {}, s = mesure(p), q = L[id] ||= { s, n: s > LB * .6 ? s - LB : s }; let d = s - q.s; if (d > LB / 2) d -= LB; if (d < -LB / 2) d += LB; q.s = s; q.n += d; return q.n; };
 // ── décor : les portes et les casiers de toute l'école ──
 export function poseEcole(S) {
+  S.retireObjet('mur_cui'); S.objet('mur_cui', { p: [30.7, 0, 8.8], boite: [.3, 3, 2.4], vue: false }); /* porte extérieure de la cuisine : sans elle, on tombe hors du décor */
   const jour = S.etape?.id === 'chariot'; for (const [n, m, s, l] of PORTES) if (n !== 'cf_no' && n !== 'cf_se' && n !== 'hall') double(S, n, m, s, l, { ouvert: /patio/.test(n) ? 1 : 0, verrou: /patio/.test(n) ? 0 : 1, fixe: /patio/.test(n) }); double(S, 'cf_no', 'porte_coupe_feu', 1, 1.2, { ouvert: 1, fixe: 1, plus: { si: () => false } }); double(S, 'cf_se', 'porte_coupe_feu', 1, 1.2, { ouvert: 1, fixe: 1, plus: { si: () => false } }); double(S, 'hall', 'grande_porte', 1, 1.5, { verrou: 1 });
   for (const [n, m, s] of SIMPLES) { const R = S.repere('p_' + n); S.porte('p_' + n, R.p, R.r, { modele: m, sens: s, l: 1.1, verrou: n !== 'reserve' || !jour, verrouillee: n !== 'reserve' || !jour, plus: { nav: true } }); }
   for (let i = 1; i < 11; i++) { const R = S.repere('cache' + i); S.objet('cas' + i, { modele: 'casier_cachette', p: R.p, r: R.r, boite: [.66, 2, .5] }); } S.objet('cloche', { modele: 'sonnerie_coupee', p: [0, 2.9, -10.55], r: 0 });
