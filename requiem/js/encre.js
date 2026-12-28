@@ -42,7 +42,7 @@ void main(){
  #ifdef CONTOUR
  col = uCont.x < 0. ? a * lum * .10 + vec3(.0045, .003, .008) : uCont * (lum * .85 + .03); col = mix(col, uMarque, step(.001, dot(uMarque, vec3(1.))));
  #else
- col += sp * vE.g * lum * .55; float fr = 1. - max(dot(N, V), 0.); col += uRim * smoothstep(.60, .66, fr * (.55 + .6 * max(0., dot(N, normalize(vec3(-V.z, .9, V.x)) )))) * mix(.5, 1., ao) * (a * .6 + .4); col += a * vE.b * 3.; col += uLueur * (.25 + pow(fr, 2.)); col = mix(col, vec3(1.), uFlash);
+ col += sp * vE.g * lum * .55; float fr = 1. - max(dot(N, V), 0.); col += uRim * smoothstep(.60, .66, fr * (.55 + .6 * max(0., dot(N, normalize(vec3(-V.z, .9, V.x)) )))) * mix(.5, 1., ao) * (a * .6 + .4); col += a * vE.b * 3.; col += uLueur * (.25 + pow(fr, 2.)); col = mix(col, vec3(.74, .68, .8), uFlash);
  #endif
  col = mix(col, col * vec3(.72, .86, 1.15) + vec3(.02, .03, .05) * nz(vW * 14.), uFroid); col = brume(col, vW, cameraPosition); sortie = vec4(pow(max(col, 0.), vec3(uGam)), 1.); }`;
 export function materiaux(carte, visage) {
