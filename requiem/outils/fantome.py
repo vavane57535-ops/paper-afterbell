@@ -43,12 +43,12 @@ def fabrique():
         points(c, [(-28, -.02), (-20, .22), (-44, .44), (-30, .70), (-60, 1.02)], 3.4); points(c, [(30, .36), (96, .28), (120, .62), (70, .78), (22, .66), (30, .36)], 3.2); points(c, [(120, -.02), (140, .42), (180, .5)], 3.2); points(c, [(-180, .5), (-150, .62), (-120, .98)], 3.2)
         tri(c, -24, .33, 1.05, .2); tri(c, 74, .29, .8, 2.); tri(c, 118, .64, .9, .8); tri(c, -34, .73, .8, 1.2); tri(c, 24, .665, .7, .4)
         for a in (-100, -66, 8, 52, 100, 150): c.trait([(a, .62), (a + 3, .8), (a, .98)], 4.2)
-    m = robe('robe', [(sy + .012, .044, .042), (sy - .022, .090, .066), (sy - .09, .108, .082), (hy + .16, .110, .092), (hy + .02, .140, .124), (hy - .12, .186, .170), (y1, .222, .205)], pr, buste(s, y1, lx=.07, k=.45), n=NR, anneaux=13, dur=.05, lueur=LU); M.append(ourlet(m, NR, .050, .012, irr=.35))
+    m = robe('robe', [(sy + .012, .044, .042), (sy - .022, .090, .066), (sy - .09, .108, .082), (hy + .16, .110, .092), (hy + .02, .140, .124), (hy - .12, .186, .170), (y1, .222, .205)], pr, buste(s, y1, lx=.07, k=.18), n=NR, anneaux=13, dur=.05, lueur=LU); M.append(ourlet(m, NR, .050, .012, irr=.35))
     # lanières qui s'effilochent
     def pl(c): c.fond(PAP3); c.degrade(.0, .2, OMB, .8, 0.); c.degrade(.45, 1., PAP, 0., 1.); c.trait([(60, .1), (86, .5), (90, .9)], 3.6); c.trait([(124, .15), (100, .6), (92, .92)], 3.); c.trait([(270, .1), (270, .9)], 3.6)
     for j in range(11):
         a = math.radians(j * 360 / 11 + 9); r = .185 + .012 * math.sin(j * 2.2); L = .235 + .055 * math.sin(j * 2.7 + .6); X = V3(math.sin(a), 0, math.cos(a) * .92); T_ = V3(math.cos(a), 0, -math.sin(a)) * (.030 * math.sin(j * 1.9)); P = [X * r * .93 + V3(0, y1 + .065, 0), X * r * 1.05 + V3(0, y1 - .03, 0) + T_ * .4, X * r * 1.12 + V3(0, y1 - .03 - L * .45, 0) + T_, X * r * (.98 + .16 * math.sin(j * 3.1)) + V3(0, y1 - .03 - L, 0) - T_ * .8]
-        at = chaine('lan%d_' % j, P, 2, 'bassin', raide=24, max=.7, poids=.3) if j % 2 == 0 else buste(s, y1, lx=.07, k=.45); M.append(lame('laniere', P, [.050, .052 + .008 * math.sin(j), .032, 0], .20, X, pl, at, n=8, c=6, feuille='laniere', lueur=LU))
+        at = chaine('lan%d_' % j, P, 2, 'bassin', raide=24, max=.7, poids=.3) if j % 2 == 0 else buste(s, y1, lx=.07, k=.18); M.append(lame('laniere', P, [.050, .052 + .008 * math.sin(j), .032, 0], .20, X, pl, at, n=8, c=6, feuille='laniere', lueur=LU))
     # col rond et ruban
     for g in (1, -1):
         A = np.linspace(6, 172, 9); G = np.array([[V3(math.sin(math.radians(q)) * (.046 + .064 * u) * g * 1.05, sy + .016 - .014 * u - .050 * u * u - .012 * math.cos(math.radians(q)) * u, math.cos(math.radians(q)) * (.044 + .046 * u) + .004) for q in A] for u in np.linspace(0, 1, 4)]); M.append(nappe('colr', G, .010, lambda c: (c.fond(PAP), c.ligne([(.0, .86), (1., .86)], 2.4), c.degrade(0, .5, PAP3, .8, 0.)), ['torse', 'cou'], envers=g > 0, lueur=LU))

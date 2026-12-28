@@ -3,6 +3,7 @@ import sys; from mobilier import *
 m = Monde('internat', 9, couches=('normal', 'nuit', 'alarme', 'salon'), ciel={'nuit': (('#2a3a72', .16), ('#4a4a86', .10), ('#0a0a14', .0))}, volume=(.75, .8)); P = Mobilier(m)
 H, HS = 3., 3.9; VI = ('platre', '#cdbfd9'); BAS = (1.05, 'bois', '#5b4a72'); CH = [('platre', '#c9d0e2'), ('platre', '#e0cdd6'), ('platre', '#cfd8cc'), ('platre', '#ddd2c4')]
 for n, a, b in (('accueil', (-20, 0, -5), (-10, H, 5)), ('couloir', (-10, 0, -1.6), (22, H, 1.6)), ('ch101', (-9.4, 0, 1.6), (-3.6, H, 7.4)), ('eau1', (-3.6, 0, 1.6), (-.4, H, 7.4)), ('ch102', (-.4, 0, 1.6), (5.4, H, 7.4)), ('ch103', (6., 0, 1.6), (12., H, 7.4)), ('eau2', (12., 0, 1.6), (15.2, H, 7.4)), ('ch104', (15.2, 0, 1.6), (21.2, H, 7.4)), ('ch105', (-9.4, 0, -7.4), (-3.6, H, -1.6)), ('laverie', (-3.6, 0, -7.4), (2.4, H, -1.6)), ('ch106', (2.4, 0, -7.4), (8.4, H, -1.6)), ('ch107', (9., 0, -7.4), (15., H, -1.6)), ('salon', (22, 0, -8), (40, HS, 8)), ('issue', (40, 0, 3.4), (49, H, 6.6))): m.zone(n, a, b)
+m.zone('dehors', (49, 0, -1), (62, 9, 11), ext=True)
 Z = {z['nom']: i for i, z in enumerate(m.zones)}
 def dans(n): m.z = Z[n]; return m.zones[m.z]
 # sols et plafonds
@@ -55,6 +56,9 @@ P('comptoir', (35.6, 0, -4.6), 0, l=3.6, col='#6a4a5e'); P('comptoir', (37.72, 0
 [P('guirlande', (31, HS - .3, z_), 0, l=6., fleche=.5, n=14) for z_ in (-3.4, 3.4)]
 # issue de secours
 dans('issue'); m.mur((40, 3.4), (49, 3.4), H, A=None, B=VI, bas=(None, BAS)); m.mur((49, 6.6), (40, 6.6), H, A=None, B=VI, bas=(None, BAS)); m.mur((49, 3.4), (49, 6.6), H, trous=[(.5, 2.7, 0, 2.3)], A=VI, bas=BAS); porte_mur(m, P, 49, 5, 'z', 2.2); P('enseigne', (48.86, 2.65, 5), -90, l=.7, h=.27, lueur=1.); P('extincteur', (44, .7, 3.52)); P('affiche', (45.4, 1.6, 6.49), 180, img='plan', l=.8, h=.58); P('carton', (47.8, 0, 3.8)); P('banc', (43., 0, 6.2), 180)
+# parvis derrière l'issue
+dans('dehors'); m.sol(49, -1, 62, 11, -.02, 'herbe', '#4a5a50'); m.sol(49, 3.8, 57, 6.2, -.005, 'dalle', '#6d6a80'); [P('sapin', (x, 0, z_), g.uniform(0, 360), h=h_, neige=0, graine=i) for i, (x, z_, h_) in enumerate(((52, .6, 5), (55.5, 9.6, 6), (58, 2, 6.5), (59.5, 6.5, 7), (52.5, 9.4, 5.5), (56, -.2, 6)))]; P('lampadaire', (53.4, 0, 7.2), 180); m.lampe((53.4, 4.1, 6.3), '#ffdca8', 3., 'nuit', r=.12, halo=.6)
+[P('porte', (-20, 0, z_), r, vitre=1, l=1.1, col='#5a4c66') for z_, r in ((1.1, 90), (-1.1, -90))]
 # ── lumières ──
 neons(m, P, [(-17.5, 0), (-12.5, 0), (-15, 3.2)], H, 0, 1.7); neons(m, P, [(x, 0) for x in (-7.5, -3, 1.5, 6, 10.5, 15, 19.5)], H, 0, 1.55, mort=(2, 5)); neons(m, P, [(42.5, 5), (46.5, 5)], H, 0, 1.5)
 m.lampe((-14, 1.35, -2.7), '#ffcf94', 1.1, 'normal', r=.08); m.lampe((20.4, 1.15, -1.2), '#ffcf94', 1., 'normal', r=.08)
@@ -71,7 +75,7 @@ for x, y, z_ in ((-15, H, .4), (-5.4, H, 0), (4., H, 0), (13., H, 0), (44.5, H, 
 for x, z_ in ((24.6, -.8), (37.4, 4.6)): P('gyrophare', (x, HS, z_)); m.lampe((x, HS - .2, z_), '#ff2a20', .95, 'alarme', r=.1, halo=.5)
 # objets mobiles du chapitre
 [P.cle('porte', _nom=f'porte{k}', num=str(k), col=c) for k, c in ((101, '#7a6a86'), (102, '#86607c'), (103, '#5f5a80'), (104, '#6a7a78'), (105, '#7a6a86'), (106, '#86706a'), (107, '#6a6f8a'))]
-P.cle('porte', _nom='porte_eau', col='#7a86a0'); P.cle('porte', _nom='porte_vitree', vitre=1, l=1.1, col='#5a4c66'); P.cle('armoire', _nom='cachette', l=1., col='#77605f'); P.cle('pieu_encre', _nom='barriere', h=2.5, graine=11)
+P.cle('porte_metal', _nom='porte_sortie', l=1.1, col='#6a5a78'); P.cle('porte', _nom='porte_eau', col='#7a86a0'); P.cle('porte', _nom='porte_vitree', vitre=1, l=1.1, col='#5a4c66'); P.cle('armoire', _nom='cachette', l=1., col='#77605f'); P.cle('pieu_encre', _nom='barriere', h=2.5, graine=11)
 @meuble(None)
 def trousseau(): F = Forme(); F.tube([(math.cos(a) * .05, .012, math.sin(a) * .05) for a in np.linspace(0, 6.28, 15)], .006, 6, 'metal', '#d8c27a', bouts=False); [(F.boite((x, .01, .1), (.018, .008, .09), 'metal', c, .002), F.boite((x + .012, .01, .13), (.02, .008, .012), 'metal', c, .002)) for x, c in ((-.03, '#d8c27a'), (.0, '#c9c5d3'), (.03, '#d8c27a'))]; return F
 @meuble(None)

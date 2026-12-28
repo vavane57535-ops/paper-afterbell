@@ -17,6 +17,7 @@ def fabrique():
     # coulures du torse et de la taille : nappe à longues gouttes
     lon = lambda a: .50 + .34 * tri(np.asarray(a) * 5 / 360. + .1) + .26 * tri(np.asarray(a) * 8 / 360. + .37) + .10 * np.sin(np.radians(np.asarray(a) * 2 + 40)); S0 = cloche(hy + .20, hy - .46, (.046, .205), (.042, .195), 1.25, 7, .026); S = lambda a, t: S0(a, np.asarray(t) * lon(a)); L = A.pans('go', S, (20, 80, 140, 200, 260, 320), (.25, .60, 1.), 2, cuisse, raide=40, amorti=5, max=.7, poids=1.)
     A.aj(nappe('coulee', S, 0, 360, 48, 5, .010, lambda c: (c.fond(NOIR), *[c.trait([(q, .1), (q + 6, .5), (q + 3, .9)], 7, LUIS if i % 2 == 0 else NOIR2, (.05, 1, .05)) for i, q in enumerate(range(12, 360, 30))]), ['bassin', 'colonne', *L], '#08070d', ferme=True, dur=.05))
+    for i, (q, l_, r) in enumerate(((20, .16, .022), (80, .24, .026), (200, .20, .024), (320, .22, .024))): j = (20, 80, 140, 200, 260, 320).index(q); o = S(np.array(float(q)), np.array(.94)); Q = [V3(o), V3(o) - V3(0, l_ * .5, 0), V3(o) - V3(0, l_, 0)]; l = A.chaine(f'ou{i}_', L[2 * j + 1], Q, 2, raide=26, amorti=3.6, max=.9, poids=1.5); A.aj(corde('goutte', Q, [r * 1.3, r * .5, r * .36, r * .78, r * .86, .0008], pn, ('chaine', [L[2 * j + 1], *l]), n=6, anneaux=9, fin=1.3, feuille='coulure', **G))
     # bras démesurés, le droit plus épais, doigts en filets
     a, b, w = A.P('bras_G'), A.P('avant_G'), A.P('main_G'); no = V3(math.sin(ANG), math.cos(ANG), 0)
     for g, e in ((1, 1.), (-1, 1.32)):
