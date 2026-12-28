@@ -1,7 +1,7 @@
 // Fenêtre de la version PC. Le jeu est dans le dossier jeu/, servi par une adresse interne sécurisée (micro et modules autorisés).
 const { app, BrowserWindow, Menu, net, protocol, screen, shell } = require('electron'), path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
 const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) || '').slice(n.length + 3), memoire = () => path.join(app.getPath('userData'), 'fenetre.json'), JEU = path.join(__dirname, 'jeu');
-for (const [k, v] of [['autoplay-policy', 'no-user-gesture-required'], ['disable-features', 'WebRtcHideLocalIpsWithMdns'], ['force_high_performance_gpu'], ['ignore-gpu-blocklist'], ['disable-background-timer-throttling'], ['disable-renderer-backgrounding'], ['disable-backgrounding-occluded-windows']]) app.commandLine.appendSwitch(k, v);
+for (const [k, v] of [['autoplay-policy', 'no-user-gesture-required'], ['disable-features', 'WebRtcHideLocalIpsWithMdns'], ['force_high_performance_gpu'], ['ignore-gpu-blocklist'], ['disable-background-timer-throttling'], ['disable-renderer-backgrounding'], ['disable-backgrounding-occluded-windows'], ['disable-component-update']]) app.commandLine.appendSwitch(k, v);
 protocol.registerSchemesAsPrivileged([{ scheme: 'jeu', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: true, codeCache: true } }]);
 Menu.setApplicationMenu(null); let f = null;
 const lis = () => { try { return JSON.parse(fs.readFileSync(memoire(), 'utf8')); } catch { return {}; } };
