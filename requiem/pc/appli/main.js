@@ -1,5 +1,5 @@
 // Fenêtre de la version PC. Le jeu est dans le dossier jeu/, servi par une adresse interne sécurisée (micro et modules autorisés).
-const { app, BrowserWindow, Menu, net, protocol, screen, shell } = require('electron'), path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
+const { session, app, BrowserWindow, Menu, net, protocol, screen, shell } = require('electron'), path = require('node:path'), fs = require('node:fs'), { pathToFileURL } = require('node:url');
 const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) || '').slice(n.length + 3), memoire = () => path.join(app.getPath('userData'), 'fenetre.json'), JEU = path.join(__dirname, 'jeu');
 for (const [k, v] of [['autoplay-policy', 'no-user-gesture-required'], ['disable-features', 'WebRtcHideLocalIpsWithMdns'], ['force_high_performance_gpu'], ['ignore-gpu-blocklist'], ['disable-background-timer-throttling'], ['disable-renderer-backgrounding'], ['disable-backgrounding-occluded-windows'], ['disable-component-update']]) app.commandLine.appendSwitch(k, v);
 protocol.registerSchemesAsPrivileged([{ scheme: 'jeu', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: true, codeCache: true } }]);
@@ -15,4 +15,4 @@ function ouvre() {
   f.once('ready-to-show', () => f.show()); f.on('close', range); f.on('closed', () => { f = null; }); const q = arg('requete'); f.loadURL('jeu://app/index.html' + (q ? '?' + q : '')); // --requete= : pour les tests
 }
 if (!app.requestSingleInstanceLock() && !arg('requete')) app.quit();
-else { app.on('second-instance', () => { if (f) { if (f.isMinimized()) f.restore(); f.focus(); } }); app.whenReady().then(ouvre); app.on('window-all-closed', () => app.quit()); }
+else { app.on('second-instance', () => { if (f) { if (f.isMinimized()) f.restore(); f.focus(); } }); app.whenReady().then(() => { const s = session.defaultSession; s.setSpellCheckerEnabled(false); s.setSpellCheckerLanguages([]); /* sinon un dictionnaire est téléchargé au premier lancement */ ouvre(); }); app.on('window-all-closed', () => app.quit()); }
