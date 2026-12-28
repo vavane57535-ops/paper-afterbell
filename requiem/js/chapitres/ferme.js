@@ -1,0 +1,1 @@
+export const ferme = { id: 'ferme', titre: 'La ferme', date: 'Août 2026', sous: '', lieu: 'essai', depart: [-6.5, 0, 0, 1.5708], roles: ['ashura', 'daniel'], renforts: ['lysia', 'ashura', 'daniel', 'lun'], monte() { }, ias: {}, cines: {}, etapes: [{ id: 'a', nom: 'À venir', debut(S) { S.objectif('À venir'); } }] };

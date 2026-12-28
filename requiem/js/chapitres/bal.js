@@ -1,0 +1,1 @@
+export const bal = { id: 'bal', titre: "Le bal d'Halloween", date: '30 et 31 octobre 2024', sous: '', lieu: 'essai', depart: [-6.5, 0, 0, 1.5708], roles: ['simon', 'usayuko'], renforts: ['lysia', 'ashura', 'daniel', 'lun'], monte() { }, ias: {}, cines: {}, etapes: [{ id: 'a', nom: 'À venir', debut(S) { S.objectif('À venir'); } }] };

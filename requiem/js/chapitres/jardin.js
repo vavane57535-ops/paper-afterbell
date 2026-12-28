@@ -1,0 +1,1 @@
+export const jardin = { id: 'jardin', titre: 'Le jardin', date: 'Octobre 2025 à janvier 2026', sous: '', lieu: 'essai', depart: [-6.5, 0, 0, 1.5708], roles: ['daniel', 'simon'], renforts: ['lysia', 'ashura', 'daniel', 'lun'], monte() { }, ias: {}, cines: {}, etapes: [{ id: 'a', nom: 'À venir', debut(S) { S.objectif('À venir'); } }] };

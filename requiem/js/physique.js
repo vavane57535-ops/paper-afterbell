@@ -1,13 +1,13 @@
 // Collisions, lignes de vue et chemins dans un lieu.
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
-const V3 = THREE.Vector3, ray = new THREE.Ray(), seg = new THREE.Line3(), box = new THREE.Box3(), a = new V3(), b = new V3(), c = new V3(), d = new V3(), BAS = new V3(0, -1, 0);
+const V3 = THREE.Vector3, ray = new THREE.Ray(), seg = new THREE.Line3(), box = new THREE.Box3(), a = new V3(), b = new V3(), c = new V3(), d = new V3(), BAS = new V3(0, -1, 0), HAUT = new V3(0, 1, 0);
 export class Physique {
   constructor(monde) {
     const J = monde.J, B = monde.bin, C = J.col, g = this.g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(B, C.v[0], C.v[1] / 4).slice(), 3)); this.mats = new Uint8Array(B, C.m[0], C.m[1]); const n = C.n * 3, ix = new Uint32Array(n); for (let i = 0; i < n; i++) ix[i] = i; g.setIndex(new THREE.BufferAttribute(ix, 1)); this.bvh = new MeshBVH(g, { targetLeafSize: 8, indirect: true });
     this.boites = new Set(); const N = J.nav; this.N = N; this.nx = new Uint16Array(B, N.x[0], N.n); this.nz = new Uint16Array(B, N.z[0], N.n); this.nh = new Float32Array(B, N.h[0], N.n); this.nv = new Int32Array(B, N.v[0], N.n * 8); this.nm = new Uint8Array(B, N.m[0], N.n); this.gr = new Map(); for (let i = 0; i < N.n; i++) { const k = this.nx[i] * 4096 + this.nz[i]; const l = this.gr.get(k); l ? l.push(i) : this.gr.set(k, [i]); } this.cout = new Float32Array(N.n); this.vu = new Int32Array(N.n); this.pere = new Int32Array(N.n); this.gen = 0; this.ferme = new Uint8Array(N.n);
   }
-  // boîte mobile (porte, armoire…) : {c:Vector3, h:Vector3, r:angle Y, actif, vue:bloque la vue, nav:bloque les chemins}
+  // boîte mobile (porte, armoire…) : {c:Vector3, h:Vector3, r:angle Y, actif, vue:bloque la vue, nav:bloque les chemins, sol:on peut marcher dessus}
   boite(o) { o = { r: 0, actif: true, vue: true, nav: true, ...o }; this.boites.add(o); this.bloque(o); return o; }
   retire(o) { if (this.boites.delete(o)) this.refaitNav(); }
   active(o, oui) { if (o.actif !== oui) { o.actif = oui; this.refaitNav(); } }
@@ -17,7 +17,7 @@ export class Physique {
   rayBoite(o, dir, q) { const co = Math.cos(q.r), si = Math.sin(q.r), x = o.x - q.c.x, z = o.z - q.c.z, ox = x * co - z * si, oz = x * si + z * co, oy = o.y - q.c.y, dx = dir.x * co - dir.z * si, dz = dir.x * si + dir.z * co, dy = dir.y; let t0 = 0, t1 = 1e9; for (const [p, v, h] of [[ox, dx, q.h.x], [oy, dy, q.h.y], [oz, dz, q.h.z]]) { if (Math.abs(v) < 1e-7) { if (Math.abs(p) > h) return null; continue; } let u = (-h - p) / v, w = (h - p) / v; if (u > w) [u, w] = [w, u]; t0 = Math.max(t0, u); t1 = Math.min(t1, w); if (t0 > t1) return null; } return t0; }
   vue(p, q) { d.copy(q).sub(p); const l = d.length(); if (l < .01) return true; return !this.rayon(p, d.multiplyScalar(1 / l), l - .05); }
   // sol le plus haut sous (x, z) entre y+haut et y−bas
-  sol(x, y, z, haut = .5, bas = 1) { ray.origin.set(x, y + haut, z); ray.direction.copy(BAS); const h = this.bvh.raycastFirst(ray, THREE.DoubleSide, 0, haut + bas); return h && Math.abs(h.face.normal.y) > .5 ? { y: y + haut - h.distance, n: h.face.normal, mat: this.mats[h.faceIndex] } : null; }
+  sol(x, y, z, haut = .5, bas = 1) { ray.origin.set(x, y + haut, z); ray.direction.copy(BAS); const h = this.bvh.raycastFirst(ray, THREE.DoubleSide, 0, haut + bas); let r = h && Math.abs(h.face.normal.y) > .5 ? { y: y + haut - h.distance, n: h.face.normal, mat: this.mats[h.faceIndex] } : null; for (const q of this.boites) if (q.sol && q.actif) { const t = q.c.y + q.h.y; if (t > y + haut || t < y - bas || r && t <= r.y) continue; const co = Math.cos(q.r), si = Math.sin(q.r), X = x - q.c.x, Z = z - q.c.z; if (Math.abs(X * co - Z * si) <= q.h.x && Math.abs(X * si + Z * co) <= q.h.z) r = { y: t, n: HAUT, mat: q.mat ?? 16, boite: q }; } return r; }
   /* Déplace un corps debout. e : {p, v, r, H, ausol, mat}. marche : hauteur franchissable. */
   bouge(e, dt, marche = .4) {
     const n = Math.max(1, Math.ceil(Math.hypot(e.v.x, e.v.y, e.v.z) * dt / (e.r * .5))), h = dt / n; e.mur = null;
@@ -32,7 +32,7 @@ export class Physique {
     const r = e.r, y0 = e.p.y + marche + r * .3, y1 = Math.max(y0 + .01, e.p.y + e.H - r * .6); seg.start.set(e.p.x, y0, e.p.z); seg.end.set(e.p.x, y1, e.p.z); box.makeEmpty(); box.expandByPoint(seg.start); box.expandByPoint(seg.end); box.min.addScalar(-r); box.max.addScalar(r); let bouge = false;
     this.bvh.shapecast({ intersectsBounds: q => q.intersectsBox(box), intersectsTriangle: t => { const l = t.closestPointToSegment(seg, a, b); if (l < r) { c.copy(b).sub(a); if (l < 1e-5) t.getNormal(c); c.y = 0; const m = c.length(); if (m < 1e-5) return; c.multiplyScalar((r - l) / m); seg.start.add(c); seg.end.add(c); bouge = true; e.mur = (e.mur || new V3()).copy(c).normalize(); } } });
     if (bouge) { e.p.x = seg.start.x; e.p.z = seg.start.z; }
-    for (const q of this.boites) { if (!q.actif || e.p.y > q.c.y + q.h.y - .05 || e.p.y + e.H < q.c.y - q.h.y) continue; const co = Math.cos(q.r), si = Math.sin(q.r), x = e.p.x - q.c.x, z = e.p.z - q.c.z, lx = x * co - z * si, lz = x * si + z * co, cx = Math.max(-q.h.x, Math.min(q.h.x, lx)), cz = Math.max(-q.h.z, Math.min(q.h.z, lz)); let dx = lx - cx, dz = lz - cz, l = Math.hypot(dx, dz); if (l >= r) continue; if (l < 1e-5) { const ex = q.h.x - Math.abs(lx), ez = q.h.z - Math.abs(lz); if (ex < ez) { dx = Math.sign(lx) || 1; dz = 0; l = -ex; } else { dz = Math.sign(lz) || 1; dx = 0; l = -ez; } const k = r - l; dx *= k; dz *= k; } else { const k = (r - l) / l; dx *= k; dz *= k; } e.p.x += dx * co + dz * si; e.p.z += -dx * si + dz * co; bouge = true; e.mur = (e.mur || new V3()).set(dx * co + dz * si, 0, -dx * si + dz * co).normalize(); }
+    for (const q of this.boites) { if (!q.actif || e.p.y > q.c.y + q.h.y - (q.sol ? marche : .05) || e.p.y + e.H < q.c.y - q.h.y) continue; const co = Math.cos(q.r), si = Math.sin(q.r), x = e.p.x - q.c.x, z = e.p.z - q.c.z, lx = x * co - z * si, lz = x * si + z * co, cx = Math.max(-q.h.x, Math.min(q.h.x, lx)), cz = Math.max(-q.h.z, Math.min(q.h.z, lz)); let dx = lx - cx, dz = lz - cz, l = Math.hypot(dx, dz); if (l >= r) continue; if (l < 1e-5) { const ex = q.h.x - Math.abs(lx), ez = q.h.z - Math.abs(lz); if (ex < ez) { dx = Math.sign(lx) || 1; dz = 0; l = -ex; } else { dz = Math.sign(lz) || 1; dx = 0; l = -ez; } const k = r - l; dx *= k; dz *= k; } else { const k = (r - l) / l; dx *= k; dz *= k; } e.p.x += dx * co + dz * si; e.p.z += -dx * si + dz * co; bouge = true; e.mur = (e.mur || new V3()).set(dx * co + dz * si, 0, -dx * si + dz * co).normalize(); }
     return bouge;
   }
   // ── chemins ──

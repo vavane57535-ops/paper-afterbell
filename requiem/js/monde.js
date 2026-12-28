@@ -8,7 +8,7 @@ const VS = /*glsl*/`
 precision highp float; precision highp sampler3D;
 in vec4 couleur; in vec4 mat4x; uniform float uT, uNeon; uniform vec3 uVent; uniform vec2 uUVd;
 #ifndef OBJET
-in vec2 carte; in vec4 bords; out vec2 vL; out vec4 vBord;
+in vec2 carte; in vec4 bords; out vec2 vL; out vec4 vBord; uniform lowp sampler2D uCarteL; out vec3 vSom;
 #endif
 #ifdef USE_INSTANCING
 in vec3 teinte;
@@ -28,7 +28,7 @@ void main(){ vMat = mat4x.x; vGenre = mat4x.w; vLueur = mat4x.y / 255.; if (vLue
  vC *= uTeinteS; vId = fract(modelMatrix[3].x * 1.37 + modelMatrix[3].z * 2.11);
  #endif
  #ifndef OBJET
- vL = carte; vBord = bords;
+ vL = carte; vBord = bords; vSom = mat4x.w == 2. ? textureLod(uCarteL, carte, 0.).rgb : vec3(0.); // grand maillage : une valeur de lumière par sommet
  #endif
  p = modelMatrix * p; vN = normalize(mat3(modelMatrix) * n); if (mat4x.z > 0.) { float s = mat4x.z / 255.; p.xyz += uVent * s * (.10 * sin(uT * 1.7 + p.x * .7 + p.z * .9) + .04 * sin(uT * 4.3 + p.x * 2.1 + p.y * 3.)); }
  vW = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }`;
@@ -36,7 +36,7 @@ const FS = /*glsl*/`
 precision highp float; precision highp sampler2DArray; precision highp sampler3D; precision highp sampler2DShadow;
 flat in float vMat, vGenre, vId; in float vLueur, vAo; in vec3 vN, vW, vC; in vec2 vUv; out vec4 sortie;
 #ifndef OBJET
-in vec2 vL; in vec4 vBord; uniform sampler2D uCarteL;
+in vec2 vL; in vec4 vBord; in vec3 vSom; uniform sampler2D uCarteL;
 #endif
 uniform sampler2DArray uMat; uniform sampler2D uAff; uniform sampler3D uVA, uVB; uniform samplerCube uCube; uniform float uTaille[32]; uniform vec3 uVo, uVd, uVn, uCubeA, uCubeB, uTeinteM, uMarque; uniform vec4 uCubeP; uniform float uT, uHach, uSuie, uMouille, uEmis, uAlpha; uniform vec4 uCap[${NC}], uCapD[${NC}];
 ${LAMPES}
@@ -52,7 +52,7 @@ void main(){
  float mo = uMouille * smoothstep(.5, .9, N.y); t.g = mix(t.g, 1., mo * .8); a *= 1. - mo * .35;
  vec3 lum;
  #ifndef OBJET
- lum = vGenre == 1. ? volume(vW, N) : texture(uCarteL, vL).rgb;
+ lum = vGenre == 1. ? volume(vW, N) : vGenre == 2. ? vSom : texture(uCarteL, vL).rgb;
  #else
  lum = volume(vW, N) * vAo;
  #endif

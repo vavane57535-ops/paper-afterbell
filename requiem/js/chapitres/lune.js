@@ -1,0 +1,1 @@
+export const lune = { id: 'lune', titre: 'Lune de sang', date: '27 au 30 mars 2025', sous: '', lieu: 'essai', depart: [-6.5, 0, 0, 1.5708], roles: ['simon', 'silva'], renforts: ['lysia', 'ashura', 'daniel', 'lun'], monte() { }, ias: {}, cines: {}, etapes: [{ id: 'a', nom: 'À venir', debut(S) { S.objectif('À venir'); } }] };

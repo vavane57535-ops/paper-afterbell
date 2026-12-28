@@ -1,0 +1,1 @@
+export const couleur = { id: 'couleur', titre: 'La frontière de couleur', date: '7 au 9 février 2025', sous: '', lieu: 'essai', depart: [-6.5, 0, 0, 1.5708], roles: ['simon', 'silva'], renforts: ['lysia', 'ashura', 'daniel', 'lun'], monte() { }, ias: {}, cines: {}, etapes: [{ id: 'a', nom: 'À venir', debut(S) { S.objectif('À venir'); } }] };
