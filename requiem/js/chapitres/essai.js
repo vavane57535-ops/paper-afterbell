@@ -1,10 +1,11 @@
-// Bac à sable pour les tests du moteur.
+// Bac à sable pour les essais : ?ch=essai&lieu=ecole
+import { CHASSE, CORPS, lache } from '../monstres.js';
+import { Parc } from '../vehicules.js';
+import { emprunte } from '../nuit/outils.js';
+const Q = new URLSearchParams(location.search);
 export const essai = {
-  id: 'essai', titre: 'Essai', date: 'Quelque part', sous: 'Bac à sable', lieu: 'essai', depart: [-6.5, 0, 0, 1.5708], roles: ['simon', 'lysia'], renforts: ['usayuko', 'ashura', 'silva', 'daniel', 'lun', 'alice'],
-  monte(S) { }, ias: { ombre: { vit: [1, 2, 3.6], degats: 14 } },
-  cines: { intro: async (C, S) => { const d = { p: [-6.5, 0, 0], r: 1.57 }; await C.acteur('simon', { p: d.p, r: d.r, humeur: 'peur' }); C.gros('simon', { cote: .5, d: 1.2, t: 4 }); await C.dit('simon', "T'as entendu ?", 2); } },
-  etapes: [
-    { id: 'a', nom: 'Début', cine: 'intro', debut(S) { S.objectif('Avance dans le couloir'); S.allies(['simon', 'lysia']); S.cree('o1', { modele: 'simon', nom: 'Ombre', controle: 1, type: 'ombre', p: [3, 0, 0], ry: -1.57, pv: 60 }); }, maj(S) { if (S.v['mort.o1']) S.suite(); } },
-    { id: 'b', nom: 'Fin', debut(S) { S.objectif('Bravo'); S.apres(3, () => S.suite()); } }
-  ]
+  id: 'essai', titre: 'Essai', date: '', sous: '', lieu: Q.get('lieu') || 'ecole', depart: Q.get('dep') || 'depart', roles: ['simon', 'usayuko', 'ashura', 'lysia', 'silva', 'daniel', 'lun'], brume: [.004, .0045, .006, .03], regles: { frayeurs: Q.has('calme') ? 0 : 1 },
+  quand: Object.fromEntries(['monteV', 'descendV', 'poseV', 'placeV', 'pleinV', 'chocV'].map(k => [k, (S, d, de) => S.parc?.quand(k, d, de)])), surVar(S, k, x) { if (k.startsWith('V.')) S.parc?.change(k.slice(2), x); },
+  async monte(S) { await emprunte(S); S.parc = new Parc(S); S.jeu.peur.prepare(['alice', 'eleve', 'soldat']); window.essaiM = { parc: S.parc, lache: (...a) => lache(S, ...a), CORPS }; }, ias: CHASSE,
+  etapes: [{ id: 'a', nom: 'Essai', debut(S) { S.objectif('Essai'); } }]
 };

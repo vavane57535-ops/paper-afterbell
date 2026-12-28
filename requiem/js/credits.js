@@ -4,7 +4,7 @@ export const CREDITS = [
  "Inspiré de Fundamental Paper Education.",
  "Moteur : three.js, three-mesh-bvh (licence MIT).",
  "Capture de mouvement : Carnegie Mellon University (mocap.cs.cmu.edu).",
- "Polices : Londrina Solid, Kalam (licence OFL).",
+ "Polices : IM Fell English, IM Fell Double Pica SC, Barlow Condensed, Rock Salt, Covered By Your Grace, Kalam (licence OFL).",
  "Sons et musiques libres, coupés, mélangés et retouchés pour le jeu ; le reste est fabriqué par synthèse. Licences : creativecommons.org (CC0 1.0, CC BY 3.0, CC BY 4.0).",
  "Adam_N (CC0, freesound.org, recueil ESC-50) : Breathing_scared",
  "AderuMoro (CC BY 3.0, freesound.org, recueil ESC-50) : Shaky breaths - frightened scared young lady girl teenager",

@@ -1,15 +1,3 @@
-import { prologue } from './prologue.js';
-import { pirate } from './pirate.js';
-import { bal } from './bal.js';
-import { ski } from './ski.js';
-import { couleur } from './couleur.js';
-import { exil } from './exil.js';
-import { lune } from './lune.js';
-import { alice } from './alice.js';
-import { sourire } from './sourire.js';
-import { jardin } from './jardin.js';
-import { partenaires } from './partenaires.js';
-import { abysses } from './abysses.js';
-import { ferme } from './ferme.js';
 import { essai } from './essai.js';
-export const CHAPITRES = [prologue, pirate, bal, ski, couleur, exil, lune, alice, sourire, jardin, partenaires, abysses, ferme, ...(new URLSearchParams(location.search).has('ch') ? [essai] : [])]; CHAPITRES.fond = 'internat';
+import { nuit } from '../nuit/index.js';
+export const CHAPITRES = [nuit, ...(new URLSearchParams(location.search).has('ch') ? [essai] : [])]; CHAPITRES.fond = 'internat';

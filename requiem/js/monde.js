@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { matieres, TAILLES } from './matieres.js';
 import { LAMPES, commun } from './encre.js';
 export const NC = 6; // ombres portées des personnages
-export const cadre = { uExp: { value: 1 }, uCap: { value: Array.from({ length: NC }, () => new THREE.Vector4(0, -99, 0, 0)) }, uCapD: { value: Array.from({ length: NC }, () => new THREE.Vector4(0, 1, 0, 0)) }, uCube: { value: null }, uCubeA: { value: new THREE.Vector3() }, uCubeB: { value: new THREE.Vector3() }, uCubeP: { value: new THREE.Vector4() }, uHach: { value: 1 }, uSuie: { value: 0 }, uMouille: { value: 0 }, uTeinteM: { value: new THREE.Color(1, 1, 1) }, uVent: { value: new THREE.Vector3(1, 0, .4) } };
+export const cadre = { uExp: { value: 1 }, uCap: { value: Array.from({ length: NC }, () => new THREE.Vector4(0, -99, 0, 0)) }, uCapD: { value: Array.from({ length: NC }, () => new THREE.Vector4(0, 1, 0, 0)) }, uCube: { value: null }, uCubeA: { value: new THREE.Vector3() }, uCubeB: { value: new THREE.Vector3() }, uCubeP: { value: new THREE.Vector4() }, uHach: { value: 0 }, uSuie: { value: .75 }, uMouille: { value: 0 }, uTeinteM: { value: new THREE.Color(1, 1, 1) }, uVent: { value: new THREE.Vector3(1, 0, .4) } };
 const VS = /*glsl*/`
 precision highp float; precision highp sampler3D;
 in vec4 couleur; in vec4 mat4x; uniform float uT, uNeon; uniform vec3 uVent; uniform vec2 uUVd;
@@ -41,6 +41,8 @@ in vec2 vL; in vec4 vBord; in vec3 vSom; uniform sampler2D uCarteL;
 uniform sampler2DArray uMat; uniform sampler2D uAff; uniform sampler3D uVA, uVB; uniform samplerCube uCube; uniform float uTaille[32]; uniform vec3 uVo, uVd, uVn, uCubeA, uCubeB, uTeinteM, uMarque; uniform vec4 uCubeP; uniform float uT, uHach, uSuie, uMouille, uEmis, uAlpha; uniform vec4 uCap[${NC}], uCapD[${NC}];
 ${LAMPES}
 vec3 volume(vec3 p, vec3 n){ vec3 q = ((p + n * .16 - uVo) / uVd + .5) / uVn; q = q.xzy; vec3 a = texture(uVA, q).rgb; vec3 b = texture(uVB, q).xyz; return a * max(1. + 1.7 * dot(b, n), .12); }
+float ha2(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float grain2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(ha2(i), ha2(i + vec2(1., 0.)), f.x), mix(ha2(i + vec2(0., 1.)), ha2(i + 1.), f.x), f.y); }
 float capsules(vec3 p, vec3 n){ float s = 1.; for (int i = 0; i < ${NC}; i++) { vec4 C = uCap[i]; if (C.w <= 0.) continue; vec3 v = p - C.xyz; if (dot(v.xz, v.xz) > 16. * C.w * C.w) continue; vec4 D = uCapD[i]; vec3 a = vec3(0., C.w * .92, 0.), r = D.xyz; // distance entre le rayon vers la lumière et l'axe du corps
   float aa = dot(a, a), ar = dot(a, r), av = dot(a, v), rv = dot(r, v), den = aa - ar * ar; float h = clamp((av - rv * ar) / max(den, 1e-4), .10, 1.); float t = max(h * ar - rv, 0.); vec3 d = v + r * t - a * h; float l = length(d), R = C.w * .15 + t * .10; s *= 1. - D.w * smoothstep(R * 1.35 + .02, R * .55, l) * smoothstep(C.w * 2.4, C.w * .4, t); float c = length(v.xz) / (C.w * .26); s *= 1. - .55 * exp(-min(c * c, 30.)) * smoothstep(.35, 0., abs(v.y)) * step(.4, n.y); } return s; }
 void main(){
@@ -49,6 +51,9 @@ void main(){
  #endif
  int m = int(vMat + .5); vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N; vec3 V = cameraPosition - vW; float dist = length(V); V /= dist; vec4 t; vec3 a;
  if (m >= 250) { t = texture(uAff, vUv); if (t.a < .5) discard; a = pow(t.rgb, vec3(2.2)) * vC; t = vec4(.78, .12, 0., 1.); } else { t = texture(uMat, vec3(vUv / uTaille[m], float(m))); a = vC * (t.r / .76) * uTeinteM; }
+ vec3 na = abs(N); vec2 h = na.y > .6 ? vW.xz : (na.x > na.z ? vW.zy : vW.xy);
+ { float cr = grain2(h * .55) * .55 + grain2(h * 2.3 + 7.) * .3 + grain2(h * 9. + 3.) * .15; float sa = smoothstep(.42, .78, cr) * uSuie; a *= mix(vec3(1.), vec3(.42, .37, .31), sa); t.g *= 1. - sa * .6; // salissures
+   if (dist < 9.) { float hh = t.r * .7 - t.b * .5 + cr * .12; vec3 dx = dFdx(vW), dy = dFdy(vW), r1 = cross(dy, N), r2 = cross(N, dx); float de = dot(dx, r1); vec3 gr = sign(de) * (dFdx(hh) * r1 + dFdy(hh) * r2); N = normalize(abs(de) * N - gr * .016 * (1. - dist / 9.)); } } // relief sous la lampe
  float mo = uMouille * smoothstep(.5, .9, N.y); t.g = mix(t.g, 1., mo * .8); a *= 1. - mo * .35;
  vec3 lum;
  #ifndef OBJET
@@ -59,18 +64,15 @@ void main(){
  lum *= capsules(vW + N * .01, N); float ton = dot(lum, vec3(.3, .5, .2)) ; vec3 dyn = vec3(0.); vec3 sp = vec3(0.); float b = t.g;
  for (int i = 0; i < 6; i++) { if (i >= uNL) break; vec3 L; vec3 c = lampe(i, vW, N, L); float nl = max(dot(N, L), 0.); dyn += c * nl; sp += c * pow(max(dot(N, normalize(L + V)), 0.), mix(12., 220., b)) * mix(.05, 1.4, b * b) * step(1e-4, nl); }
  lum += dyn; float tt = dot(lum, vec3(.3, .5, .2)) * uExp1();
- // hachures à la plume dans la pénombre
- vec3 na = abs(N); vec2 h = na.y > .6 ? vW.xz : (na.x > na.z ? vW.zy : vW.xy); float on = sin(h.x * 2.3 + h.y * 1.3) * .5 + sin(h.x * 6.1 - h.y * 4.3) * .22 + sin(h.x * 17. + h.y * 13.) * .05; float cr = (h.x + h.y * .82) * 15. + on, fw = fwidth(cr); float l1 = abs(fract(cr) - .5) * 2.; float gr = .5 + .5 * sin(h.x * 1.9 - h.y * 2.7 + sin(h.y * 3.1) * 1.3); float so = (1. - smoothstep(.05, .30, tt)) * mix(.45, 1., gr); float ha = smoothstep(1. - so * .5, 1. - so * .5 + .22 + fw * 1.5, l1) * uHach * (1. - smoothstep(.30, .85, fw)) * .34;
- float ink = t.b;
+ float ink = t.b * .62;
  #ifndef OBJET
- if (vGenre == 0.) { float d = min(min(vBord.x, vBord.y), min(vBord.z, vBord.w)); float w = .0075 + .004 * sin(h.x * 7. + h.y * 5.) + .002 * sin(h.x * 31. - h.y * 23.); float px = fwidth(vUv.x) + fwidth(vUv.y); w = max(w, px * .8); ink = max(ink, (1. - smoothstep(w * .55, w * 1.15 + px * .5, d)) * .92 / (1. + px * 14.)); }
+ if (vGenre == 0.) { float d = min(min(vBord.x, vBord.y), min(vBord.z, vBord.w)); ink = max(ink, (1. - smoothstep(0., .16, d)) * .34); } // crasse dans les angles
  #endif
- vec3 col = a * lum; vec3 enc = vec3(.010, .007, .018); col = mix(col, col * .07 + enc * min(1., tt * 2. + .25), ink); col *= 1. - ha;
+ vec3 col = a * lum; col = mix(col, col * .16, ink);
  // reflets de la pièce
  vec3 R = reflect(-V, N); vec3 A = (uCubeA - vW) / R, B = (uCubeB - vW) / R; vec3 F3 = max(A, B); float f = min(min(F3.x, F3.y), F3.z); vec3 dd = vW + R * f - uCubeP.xyz; vec3 dans = step(uCubeA - .3, vW) * step(vW, uCubeB + .3); float fr = pow(1. - max(dot(N, V), 0.), 4.); vec3 re = textureLod(uCube, dd, mix(4.2, .0, b)).rgb * uCubeP.w * dans.x * dans.y * dans.z; float kr = b * b * mix(.10, .85, fr) * (1. - ink * .6); col = mix(col, re, clamp(kr, 0., 1.)); col += sp * (1. - ink);
  col += a * vLueur * uEmis * (1. - ink); col += uMarque * (.35 + .65 * pow(1. - max(dot(N, V), 0.), 1.5));
- vec3 fN = abs(dFdx(vN)) + abs(dFdy(vN)); float plat = step(fN.x + fN.y + fN.z, 2e-4), pl = abs(fract(dot(N, vW) * 14.) - .5) * 2.6 * plat * (m == 10 || m == 30 || m == 31 || m == 18 || m == 17 || m == 21 || m == 22 || m == 13 && vGenre == 0. ? 0. : 1.); // deux plans parallèles décalés d'un centimètre se séparent d'un trait
- sortie = vec4(brume(col, vW, cameraPosition), dot(N, vec3(.31, .57, .83)) * 1.0 + vId * 2.4 + float(m) * .013 + pl); }`.replace('uExp1()', 'uExpM').replace('uniform float uT,', 'uniform float uExpM, uT,');
+ sortie = vec4(brume(col, vW, cameraPosition), 1.); }`.replace('uExp1()', 'uExpM').replace('uniform float uT,', 'uniform float uExpM, uT,');
 const VSO = 'void main(){ vec4 p = vec4(position, 1.);\n#ifdef USE_INSTANCING\np = instanceMatrix * p;\n#endif\ngl_Position = projectionMatrix * viewMatrix * modelMatrix * p; }';
 export const matOmbre = () => new THREE.ShaderMaterial({ vertexShader: VSO, fragmentShader: 'void main(){ gl_FragColor = vec4(1.); }', side: THREE.DoubleSide, colorWrite: false });
 const plein = (fs, u) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, vertexShader: 'out vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: 'precision highp float; precision highp sampler3D; in vec2 v; out vec4 s;' + fs, depthTest: false, depthWrite: false });
@@ -104,7 +106,7 @@ export class Monde {
  void main(){ vec3 N = normalize(vN), V = normalize(cameraPosition - vW); if (dot(N, V) < 0.) N = -N; float fr = pow(1. - dot(N, V), 3.); vec3 q = ((vW - uVo) / uVd + .5) / uVn; vec3 l = texture(uVA, q.xzy).rgb; vec3 c = vC * l * .10; for (int i = 0; i < 6; i++) { if (i >= uNL) break; vec3 L; vec3 k = lampe(i, vW, N, L); c += k * (pow(max(dot(N, normalize(L + V)), 0.), 180.) * 1.5 + .015); } float r1 = abs(fract((vW.x + vW.y + vW.z) * .9) - .5); float st = smoothstep(.10, .085, r1) + smoothstep(.032, .024, abs(r1 - .16)); c += l * st * .16; vec3 R = reflect(-V, N); vec3 A = (uCubeA - vW) / R, B = (uCubeB - vW) / R, F = max(A, B); c += textureLod(uCube, vW + R * min(min(F.x, F.y), F.z) - uCubeP.xyz, 0.).rgb * uCubeP.w * mix(.06, .6, fr); s = vec4(brume(c, vW, cameraPosition), mix(.10, .5, fr) + st * .05); }` }); }
   // ── objet mobile (porte, casier, caisse…) ──
   objet(nom, o = {}) { const d = this.objets[nom]; if (!d) { console.warn('objet inconnu', nom); return new THREE.Group(); } const u = { ...this.u, uMarque: { value: new THREE.Color(0, 0, 0) }, uAlpha: { value: 1 }, uTeinteS: { value: new THREE.Color(1, 1, 1) }, uEmis: { value: 2.2 }, uUVd: { value: new THREE.Vector2() } }; if (o.teinte) u.uTeinteS.value.set(o.teinte); const m = new THREE.Mesh(d.g, this.M({ OBJET: 1, SEUL: 1, FONDU: 1 }, u, { side: THREE.DoubleSide })); m.u = u; m.nom = nom; m.userData.mobile = 1; if (d.gv) { const v = new THREE.Mesh(d.gv, this.mVerre); v.renderOrder = 5; m.add(v); } if (o.p) m.position.set(...o.p); if (o.r) m.rotation.y = o.r; this.racine.add(m); return m; }
-  retire(m) { m.removeFromParent(); m.material.dispose(); }
+  retire(m) { m.removeFromParent(); m.traverse(q => q.userData.mobile && q.material.dispose()); }
   // ── lumière ──
   couche(nom, k) { const i = this.J.couches.indexOf(nom); if (i >= 0) this.poids[i] = k; }
   compose(force) {
