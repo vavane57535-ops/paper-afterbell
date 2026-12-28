@@ -9,5 +9,5 @@ for (const n of noms) for (const v of vues) for (const t of ps || [0]) {
   m.position.x = (i - (N - 1) / 2) * ec; m.rotation.y = ang[v] ?? +v; S.add(m); if (b) { const A = new Animateur(b, m, os, x), e = A.joue(q.get('c'), { fondu: .001, tenir: 1, sortie: .001 }); for (let k = 0; k < 3; k++) A.maj(.02); if (e) e.t = t * e.c.dur; A.maj(1e-6); for (let z = 0; z < 25; z++) A.souple(1 / 60); } m.updateMatrixWorld(true); i++;
 }
 if (nuit) { commun.uNL.value = 1; commun.uLP.value[0].set(1.2, 1.3, 2.4, 9); commun.uLC.value[0].set(2.6, 2.4, 2.1, 0); commun.uLD.value[0].set(0, 0, 0, -2); }
-const sol = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshBasicMaterial({ color: srgb(nuit ? '#1d1929' : '#8f86ae') })); sol.rotation.x = -Math.PI / 2; S.add(sol);
+const sol = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshBasicMaterial({ color: srgb(nuit ? '#1d1929' : '#8f86ae') })); sol.rotation.x = -Math.PI / 2; if (!q.get('sanssol')) S.add(sol);
 const z = +(q.get('z') || 1), y = +(q.get('y') || .82), C = new THREE.PerspectiveCamera(20, W / H, .05, 100); C.position.set(+(q.get('x') || 0), y + (z > 1.4 ? .02 : .22), 6.2 / z); C.lookAt(+(q.get('x') || 0), y, 0); R.render(S, C); console.warn('triangles', R.info.render.triangles); window.pret = true;

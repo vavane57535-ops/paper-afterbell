@@ -1,0 +1,1 @@
+{ "name": "paper-requiem", "version": "1.0.0", "private": true, "description": "Mode histoire du RP en coopération, horreur et action", "type": "module", "dependencies": { "three": "0.188.0", "three-mesh-bvh": "*" }, "devDependencies": { "esbuild": "*", "resedit": "*" } }

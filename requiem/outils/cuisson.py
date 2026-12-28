@@ -20,7 +20,7 @@ def eclaire(l, P, N, rg, S, sphere=False):
     v = l['p'] - P; d2 = (v * v).sum(1); m = d2 < l['portee'] ** 2
     if not sphere: m &= (v * N).sum(1) > -.15 * (l['type'] == 'plaque') * l['t'][0] * 4
     if l['type'] == 'spot': m &= (-v @ l['d']) > l['cone'] * np.sqrt(d2) * .98
-    if l['type'] == 'plaque': m &= -(v @ -l['R'][:, 1]) < .02
+    if l['type'] == 'plaque': m &= (v @ l['R'][:, 1]) > -.02
     k = np.nonzero(m)[0]
     if not len(k): return None
     acc = np.zeros(len(k)); Dm = np.zeros((len(k), 3)); n = len(k)
@@ -28,7 +28,7 @@ def eclaire(l, P, N, rg, S, sphere=False):
         if l['type'] == 'plaque': a = ((i + rg.random(n)) / S - .5) * l['t'][0]; b = (rg.random(n) - .5) * l['t'][1]; q = l['p'] + a[:, None] * l['R'][:, 0] + b[:, None] * l['R'][:, 2]
         else: q = rg.normal(size=(n, 3)); q = l['p'] + q / np.linalg.norm(q, axis=1, keepdims=True) * l['r'] * np.cbrt(rg.random((n, 1)))
         w = q - P[k]; dist = np.maximum(np.linalg.norm(w, axis=1), .02); w /= dist[:, None]; f = np.ones(n) if sphere else np.maximum((w * N[k]).sum(1), 0); f = f / np.maximum(dist, .12) ** 2 * np.maximum(1 - (dist / l['portee']) ** 4, 0) ** 2
-        if l['type'] == 'plaque': c = -(w @ -l['R'][:, 1]); c = (w @ l['R'][:, 1]); f *= np.clip(c, 0, 1) * .92 + .08
+        if l['type'] == 'plaque': c = w @ l['R'][:, 1]; f *= np.clip(c, 0, 1) * .92 + .08
         if l['type'] == 'spot': c = -(w @ l['d']); f *= np.clip((c - l['cone']) / (1 - l['cone']) * 2.2, 0, 1) ** 1.2
         z = f > 1e-6; f[z] *= ~cache(P[k][z], w[z], dist[z] * .985 - .01); acc += f; Dm += w * f[:, None]
     return k, acc / S, Dm / np.maximum(np.linalg.norm(Dm, axis=1, keepdims=True), 1e-9)
