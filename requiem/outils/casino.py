@@ -102,17 +102,17 @@ def tete_c(k=0): F = Forme(); tete_convive(F, k); return F
 # ── le croupier : quatre bras, un masque de porcelaine ──
 @meuble(None)
 def croupier():
-    F = Forme(); F.tour((0, .3, 0), [(.3, 0), (.26, .5), (.24, .8), (.36, 1.22), (.3, 1.4), (.1, 1.5), (.075, 1.62)], 16, 'tissu', '#17121f'); F.tour((0, .32, .012), [(.31, .4), (.27, .6), (.25, .82), (.345, 1.12)], 16, 'velours', VIN); F.boite((0, 1.4, .27), (.16, .42, .05), 'tissu', IVOIRE, .02, (-14, 0, 0)); [F.boule((0, y, .3), .018, 6, 'metal', ORO) for y in (.86, .98, 1.1, 1.22)]; [F.cyl((s * .02, 1.62, .27), (s * .15, 1.66 - .01, .24), .012, .055, 6, 'velours', ROUGE) for s in (-1, 1)]
-    for s in (-1, 1): F.tube([(s * .33, 1.55, 0), (s * .62, 1.24, .1), (s * .5, 1.02, .5)], [.09, .07, .055], 8, 'tissu', IVOIRE); F.tube([(s * .3, 1.35, 0), (s * .56, 1.0, .02), (s * .9, .9, .3)], [.085, .065, .05], 8, 'tissu', IVOIRE); [F.cyl(a, b, .075, n=8, mat='velours', col=VIN) for a, b in (((s * .58, 1.2, .14), (s * .55, 1.15, .22)), ((s * .66, .98, .1), (s * .7, .965, .14)))]
+    F = Forme(); F.tour((0, .3, 0), [(.3, 0), (.26, .5), (.24, .8), (.36, 1.22), (.3, 1.4), (.1, 1.5), (.075, 1.62)], 16, 'tissu', '#17121f'); F.tour((0, .32, .012), [(.31, .4), (.27, .6), (.25, .82), (.345, 1.12)], 16, 'velours', VIN); F.boite((0, 1.4, .27), (.16, .42, .05), 'tissu', '#8f8494', .02, (-14, 0, 0)); [F.boule((0, y, .3), .018, 6, 'metal', ORO) for y in (.86, .98, 1.1, 1.22)]; [F.cyl((s * .02, 1.62, .27), (s * .15, 1.66 - .01, .24), .012, .055, 6, 'velours', ROUGE) for s in (-1, 1)]
+    for s in (-1, 1): F.tube([(s * .33, 1.55, 0), (s * .62, 1.24, .1), (s * .5, 1.02, .5)], [.09, .07, .055], 8, 'tissu', '#8f8494'); F.tube([(s * .3, 1.35, 0), (s * .56, 1.0, .02), (s * .9, .9, .3)], [.085, .065, .05], 8, 'tissu', '#8f8494'); [F.cyl(a, b, .075, n=8, mat='velours', col=VIN) for a, b in (((s * .58, 1.2, .14), (s * .55, 1.15, .22)), ((s * .66, .98, .1), (s * .7, .965, .14)))]
     return F
 @meuble(None, True, True)
 def croupier_tete():
-    F = Forme(); F.boule((0, .2, 0), (.19, .25, .2), 14, 'tissu', '#17121f'); F.boule((0, .2, .05), (.175, .23, .17), 14, 'faience', '#f4efe6')
+    F = Forme(); F.boule((0, .2, 0), (.19, .25, .2), 14, 'tissu', '#17121f'); F.boule((0, .2, .05), (.175, .23, .17), 14, 'faience', '#c9bfb8')
     F.mail([(x + .072, y + .25, .222 - .9 * x * x) for x, y in pique(.06)] + [(.072, .25, .226)], [(24, i, (i + 1) % 24) for i in range(24)] + [(24, (i + 1) % 24, i) for i in range(24)], 'uni', ENC, False); F.tube([(-.115, .25, .19), (-.075, .275, .212), (-.03, .25, .22)], .011, 5, 'uni', ENC); F.tube([(-.11, .13, .185), (-.05, .085, .212), (.04, .08, .212), (.12, .15, .182)], .012, 5, 'uni', ROUGE); [F.cyl((x, .1 + abs(x) * .18, .2), (x, .07 + abs(x) * .2, .208), .004, n=4, col=ENC) for x in (-.08, -.03, .02, .07)]
     F.tour((0, .36, .0), [(.21, 0), (.2, .05), (.1, .09), (0, .1)], 14, 'cuir', '#17121f'); F.mail([(math.cos(a) * r, .385 + (r - .2) * -.25, math.sin(a) * r) for r in (.2, .36) for a in np.linspace(.35, pi - .35, 9)], [t for i in range(8) for t in ((i, i + 10, i + 9), (i, i + 1, i + 10))], 'plastique', FEUTRE, True); return F
 @meuble(None)
 def gant():
-    F = Forme(); F.boule((0, 0, 0), (.055, .03, .06), 8, 'tissu', '#f4efe6'); [F.tube([(x, .004, .04), (x * 1.3, .012, .1), (x * 1.4, -.012, .145)], [.016, .015, .011], 5, 'tissu', '#f4efe6') for x in (-.036, -.012, .012, .036)]; F.tube([(.045, 0, 0), (.085, 0, .04)], [.017, .012], 5, 'tissu', '#f4efe6'); F.cyl((0, 0, -.05), (0, .01, -.09), .042, .048, 8, 'tissu', IVOIRE); return F
+    F = Forme(); F.boule((0, 0, 0), (.055, .03, .06), 8, 'tissu', '#bdb3b4'); [F.tube([(x, .004, .04), (x * 1.3, .012, .1), (x * 1.4, -.012, .145)], [.016, .015, .011], 5, 'tissu', '#bdb3b4') for x in (-.036, -.012, .012, .036)]; F.tube([(.045, 0, 0), (.085, 0, .04)], [.017, .012], 5, 'tissu', '#bdb3b4'); F.cyl((0, 0, -.05), (0, .01, -.09), .042, .048, 8, 'tissu', '#8f8494'); return F
 # ── salle ──
 @meuble('propre')
 def banquette(R=1.5, col=VIN):
@@ -208,6 +208,10 @@ def arbre_noir(h=6., graine=0):
     for i in range(9): k = g.uniform(1.6, 4.6); q = int(k); o = P_[q] + (P_[q + 1] - P_[q]) * (k - q); a = i * 2.4 + g.uniform(-.4, .4); l = (5.4 - k) * .42 * g.uniform(.7, 1.2); u = np.array([math.cos(a), .45, math.sin(a)]); m_ = o + u * l * .55; F.tube([o, m_, m_ + (u + g.uniform(-.5, .5, 3)) * l * .6], [.055, .032, .006], 4, 'ecorce', '#2a2238'); F.tube([m_, m_ + (np.array([-math.sin(a), .7, math.cos(a)])) * l * .4], [.025, .004], 3, 'ecorce', '#2a2238')
     return F
 @meuble(None)
+def clef_coulisses(): F = Forme(); F.tube([(math.cos(a) * .05, .2 + math.sin(a) * .05, 0) for a in np.linspace(0, 2 * pi, 13)], .009, 5, 'metal', ORO, bouts=False); F.cyl((0, .15, 0), (0, -.04, 0), .01, n=6, mat='metal', col=ORO); [F.boite((.022, y, 0), (.036, .018, .012), 'metal', ORO, .002) for y in (-.03, .0)]; F.prisme([(math.cos(pi / 2 + k * pi / 5) * (.075 if k % 2 == 0 else .032) + .07, math.sin(pi / 2 + k * pi / 5) * (.075 if k % 2 == 0 else .032) + .08) for k in range(10)], .012, 'metal', ROUGE, 'z', lueur=.2); return F
+@meuble(None)
+def coupe_vin(): F = Forme(); F.tour((0, 0, 0), [(0, 0), (.05, 0), (.05, .01), (.008, .02), (.008, .1), (.045, .16), (.04, .24), (.036, .235), (0, .12)], 10, 'faience', '#cfd8ff'); F.cyl((0, .15, 0), (0, .2, 0), .036, .041, 10, 'uni', '#b01f3c'); return F
+@meuble(None)
 def siege(h=.48, col=VIN): F = Forme(); F.cyl((0, h - .07, 0), (0, h, 0), .17, n=12, mat='cuir', col=col); F.cyl((0, .02, 0), (0, h - .06, 0), .025, n=6, mat='metal', col=ORO2); F.cyl((0, 0, 0), (0, .025, 0), .18, .16, 12, 'metal', ORO2); return F
 # ── poche de Miller ──
 @meuble(None, ombre=False)
@@ -239,6 +243,16 @@ def fusil_miller():
 def eclat_rouge(): F = Forme(); F.mail([(0, .16, 0), (.05, .02, .03), (-.045, .03, .035), (0, .0, -.05), (.012, -.13, 0)], [(0, 2, 1), (0, 1, 3), (0, 3, 2), (4, 1, 2), (4, 3, 1), (4, 2, 3)], 'uni', '#ff2a3a', False, lueur=.95); return F
 @meuble(None)
 def prothese(): F = Forme(); F.cyl((0, .0, 0), (0, .16, 0), .07, .06, 9, 'metal_peint', '#3a3548'); F.cyl((0, .16, 0), (0, .5, 0), .028, n=8, mat='metal', col='#cfc8da'); [F.tube([(math.cos(t) * .045, .18 + t * .012, math.sin(t) * .045) for t in np.linspace(0, 24, 40)], .008, 4, 'metal', '#8a859c')]; F.boite((0, .55, .05), (.11, .09, .27), 'metal_peint', '#c2303e', .03); return F
+
+@meuble(None)
+def pioche():
+    F = Forme(); F.cyl((0, -.42, 0), (0, .78, 0), .026, .022, 8, 'metal_peint', '#2a2f48'); [F.cyl((0, y, 0), (0, y + .05, 0), .034, n=8, mat='caoutchouc' if 0 else 'metal_peint', col='#151828') for y in (-.38, -.28, -.18, -.08)]; F.boite((0, .8, 0), (.11, .13, .12), 'metal_peint', '#3a4268', .02)
+    F.prisme([(.05, .76), (.3, .8), (.62, .62), (.36, .87), (.05, .86)], .05, 'metal', '#c8d2ee', 'z'); F.prisme([(-.05, .76), (-.05, .86), (-.36, .87), (-.62, .62), (-.3, .8)], .05, 'metal', '#c8d2ee', 'z')
+    F.boite((0, .8, .065), (.05, .05, .012), 'uni', BLEU, lueur=1.); F.boite((0, .8, -.065), (.05, .05, .012), 'uni', BLEU, lueur=1.); return F
+
+@meuble(None)
+def telephone():
+    F = Forme(); F.boite((0, 0, 0), (.075, .15, .012), 'metal_peint', '#241c38', .008); F.boite((0, 0, .0072), (.064, .134, .001), 'uni', '#dfe8ff', lueur=.9); F.cyl((.02, .055, -.009), (.02, .055, -.005), .008, n=8, mat='uni', col='#ffffff', lueur=1.); return F
 
 @meuble(None, ombre=False)
 def oeil_bleu(iris=BLEU, blanc='#0c1c44'):
@@ -354,8 +368,8 @@ def casino():
     m.zone('salle', (-15.2, 0, -.2), (15.2, 7.4, 31.2)); m.zone('coulisses', (-41.6, 0, -6), (-18.4, 3.2, 35.2)); m.zone('poche', (CX - 32, -4, CZ - 25), (CX + 32, 15, CZ + 33), ext=True); m.zone('foret', (-14, -1, -54), (14, 9, -26), ext=True)
     salle(m, P, g); coulisses(m, P, g); poche(m, P, g); foret(m, P, g)
     for n, p, r in (('depart', (0, 0, 2.2), 0), ('siege', (0, 0, 11.5), 0), ('croupier', (0, 0, 14.05), 180), ('alice', (-12.4, 0, 2.6), 0)): m.repere(n, p, r)
-    for n, p, r in (('bar', (13.2, 0, 12.), -90), ('miroir', (7.4, 0, 12.4), -90), ('coulisse', (-12.7, 0, 30), 180), ('boucle', (-30, 0, 2.2), 0), ('poche', (CX, 0, CZ - 9), 0), ('foret', (0, 0, -40), 0), ('scene', (0, 1, 26.6), 180)): m.repere(n, p, r, hors=True)
-    for a in (dict(nom='croupier', f='croupier'), dict(nom='croupier_tete', f='croupier_tete'), dict(nom='gant', f='gant'), dict(nom='nappe', f='fantome_nappe'), dict(nom='mannequin_c', f='mannequin'), dict(nom='mannequin_n', f='mannequin', tete=0, habit='#2a2340'), dict(nom='loge', f='porte', col='#7a3a4a'), dict(nom='porte_c', f='porte_metal', col='#4a3a5a', l=1.4), dict(nom='horloge_c', f='horloge'), dict(nom='chaise_c', f='chaise'), dict(nom='cadre_c', f='cadre_carte'), dict(nom='oeil_bleu', f='oeil_bleu'), dict(nom='oeil_rouge', f='oeil_bleu', iris='#ff2a3a', blanc='#3a0a14'), dict(nom='affiche_c', f='affiche', img='carte2', l=.6), dict(nom='affiche_d', f='affiche', img='carte_dos', l=.6), dict(nom='de', f='de_geant'), dict(nom='case_b', f='case_plate', c='#d9cfe4'), dict(nom='case_n', f='case_plate', c='#2c2444'), dict(nom='fusil', f='fusil_miller'), dict(nom='eclat', f='eclat_rouge'), dict(nom='prothese', f='prothese'), dict(nom='pile_r', f='pile_jetons', n=5), dict(nom='pile_o', f='pile_jetons', n=5, col=ORO), dict(nom='pile_v', f='pile_jetons', n=5, col='#4a3a9a'), dict(nom='pieu', f='pieu_encre', h=2.2), dict(nom='porte_noire', f='porte_seule')): n, f = a.pop('nom'), a.pop('f'); P.cle(f, _nom=n, **a)
+    for n, p, r in (('bar', (13.2, 0, 12.), -90), ('miroir', (7.4, 0, 12.4), -90), ('coulisse', (-12.7, 0, 30), 180), ('boucle', (-30, 0, 2.2), 0), ('poche', (CX, 0, CZ - 9), 0), ('foret', (0, 0, -40), 0), ('scene', (0, 1, 26.6), 180)): m.repere(n, p, r, **({} if n in ('boucle', 'poche', 'foret') else {'hors': True}))
+    for a in (dict(nom='croupier', f='croupier'), dict(nom='croupier_tete', f='croupier_tete'), dict(nom='gant', f='gant'), dict(nom='nappe', f='fantome_nappe'), dict(nom='gueridon_c', f='gueridon_nappe'), dict(nom='mannequin_c', f='mannequin'), dict(nom='mannequin_n', f='mannequin', tete=0, habit='#2a2340'), dict(nom='loge', f='porte', col='#7a3a4a'), dict(nom='porte_c', f='porte_metal', col='#4a3a5a', l=1.4), dict(nom='horloge_c', f='horloge'), dict(nom='chaise_c', f='chaise'), dict(nom='cadre_c', f='cadre_carte'), dict(nom='oeil_bleu', f='oeil_bleu'), dict(nom='oeil_rouge', f='oeil_bleu', iris='#ff2a3a', blanc='#3a0a14'), dict(nom='affiche_c', f='affiche', img='carte2', l=.6), dict(nom='affiche_d', f='affiche', img='carte_dos', l=.6), dict(nom='de', f='de_geant'), dict(nom='case_b', f='case_plate', c='#d9cfe4'), dict(nom='case_n', f='case_plate', c='#2c2444'), dict(nom='fusil', f='fusil_miller'), dict(nom='pioche', f='pioche'), dict(nom='telephone', f='telephone'), dict(nom='eclat', f='eclat_rouge'), dict(nom='prothese', f='prothese'), dict(nom='pile_r', f='pile_jetons', n=5), dict(nom='pile_o', f='pile_jetons', n=5, col=ORO), dict(nom='pile_v', f='pile_jetons', n=5, col='#4a3a9a'), dict(nom='clef_c', f='clef_coulisses'), dict(nom='verre_c', f='coupe_vin'), dict(nom='pieu', f='pieu_encre', h=2.2), dict(nom='porte_noire', f='porte_seule')): n, f = a.pop('nom'), a.pop('f'); P.cle(f, _nom=n, **a)
     for k in range(6): P.cle('tete_c', _nom=f'tete{k}', k=k)
-    open('/tmp/claude-0/s/899193827464/scratchpad/abx/tetes.json', 'w').write(repr(TETES)); m.cuire(apercu='apercu' in sys.argv)
+    m.cuire(apercu='apercu' in sys.argv)
 if __name__ == '__main__': casino()
