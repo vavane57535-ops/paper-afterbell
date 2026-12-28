@@ -53,7 +53,7 @@ void main(){
  if (m >= 250) { t = texture(uAff, vUv); if (t.a < .5) discard; a = pow(t.rgb, vec3(2.2)) * vC; t = vec4(.78, .12, 0., 1.); } else { t = texture(uMat, vec3(vUv / uTaille[m], float(m))); a = vC * (t.r / .76) * uTeinteM; }
  vec3 na = abs(N); vec2 h = na.y > .6 ? vW.xz : (na.x > na.z ? vW.zy : vW.xy);
  { float cr = grain2(h * .55) * .55 + grain2(h * 2.3 + 7.) * .3 + grain2(h * 9. + 3.) * .15; float sa = smoothstep(.42, .78, cr) * uSuie; a *= mix(vec3(1.), vec3(.42, .37, .31), sa); t.g *= 1. - sa * .6; // salissures
-   if (dist < 9.) { float hh = t.r * .7 - t.b * .5 + cr * .12; vec3 dx = dFdx(vW), dy = dFdy(vW), r1 = cross(dy, N), r2 = cross(N, dx); float de = dot(dx, r1); vec3 gr = sign(de) * (dFdx(hh) * r1 + dFdy(hh) * r2); N = normalize(abs(de) * N - gr * .016 * (1. - dist / 9.)); } } // relief sous la lampe
+   if (dist < 9.) { float hh = t.r * .7 - t.b * .5 + cr * .12; vec3 dx = dFdx(vW), dy = dFdy(vW), r1 = cross(dy, N), r2 = cross(N, dx); float de = dot(dx, r1); vec3 gr = sign(de) * (dFdx(hh) * r1 + dFdy(hh) * r2); vec3 N2 = abs(de) * N - gr * .016 * (1. - dist / 9.); float n2 = dot(N2, N2); if (n2 > 1e-24 && n2 < 1e24) N = N2 * inversesqrt(n2); } } // relief sous la lampe
  float mo = uMouille * smoothstep(.5, .9, N.y); t.g = mix(t.g, 1., mo * .8); a *= 1. - mo * .35;
  vec3 lum;
  #ifndef OBJET
@@ -70,9 +70,9 @@ void main(){
  #endif
  vec3 col = a * lum; col = mix(col, col * .16, ink);
  // reflets de la pièce
- vec3 R = reflect(-V, N); vec3 A = (uCubeA - vW) / R, B = (uCubeB - vW) / R; vec3 F3 = max(A, B); float f = min(min(F3.x, F3.y), F3.z); vec3 dd = vW + R * f - uCubeP.xyz; vec3 dans = step(uCubeA - .3, vW) * step(vW, uCubeB + .3); float fr = pow(1. - max(dot(N, V), 0.), 4.); vec3 re = textureLod(uCube, dd, mix(4.2, .0, b)).rgb * uCubeP.w * dans.x * dans.y * dans.z; float kr = b * b * mix(.10, .85, fr) * (1. - ink * .6); col = mix(col, re, clamp(kr, 0., 1.)); col += sp * (1. - ink);
+ vec3 R = reflect(-V, N); vec3 A = (uCubeA - vW) / R, B = (uCubeB - vW) / R; vec3 F3 = max(A, B); float f = min(min(F3.x, F3.y), F3.z); vec3 dd = vW + R * f - uCubeP.xyz; vec3 dans = step(uCubeA - .3, vW) * step(vW, uCubeB + .3); float fr = pow(1. - max(dot(N, V), 0.), 4.); vec3 re = textureLod(uCube, dd, mix(4.2, .0, b)).rgb * uCubeP.w * dans.x * dans.y * dans.z; if (any(isnan(re)) || any(isinf(re))) re = vec3(0.); float kr = b * b * mix(.10, .85, fr) * (1. - ink * .6); col = mix(col, re, clamp(kr, 0., 1.)); col += sp * (1. - ink);
  col += a * vLueur * uEmis * (1. - ink); col += uMarque * (.35 + .65 * pow(1. - max(dot(N, V), 0.), 1.5));
- sortie = vec4(brume(col, vW, cameraPosition), 1.); }`.replace('uExp1()', 'uExpM').replace('uniform float uT,', 'uniform float uExpM, uT,');
+ if (any(isnan(col)) || any(isinf(col))) col = vec3(0.); sortie = vec4(brume(col, vW, cameraPosition), 1.); }`.replace('uExp1()', 'uExpM').replace('uniform float uT,', 'uniform float uExpM, uT,');
 const VSO = 'void main(){ vec4 p = vec4(position, 1.);\n#ifdef USE_INSTANCING\np = instanceMatrix * p;\n#endif\ngl_Position = projectionMatrix * viewMatrix * modelMatrix * p; }';
 export const matOmbre = () => new THREE.ShaderMaterial({ vertexShader: VSO, fragmentShader: 'void main(){ gl_FragColor = vec4(1.); }', side: THREE.DoubleSide, colorWrite: false });
 const plein = (fs, u) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, vertexShader: 'out vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: 'precision highp float; precision highp sampler3D; in vec2 v; out vec4 s;' + fs, depthTest: false, depthWrite: false });

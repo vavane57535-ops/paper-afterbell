@@ -11,14 +11,14 @@ export const plusPres = (S, p, max = 99) => { let m = null, d = max; for (const 
 export const CORPS = {
   belier: { modele: 'belier', nom: 'Le Bélier Noir', trait: .16, sous: 1.5, r: .55, poids: 8, lourd: 1, saccade: 14, sang: .5, allure: 'bete', humeur: 'rage', cri: 'hurle', criRepere: 'hurle', criDoute: 'gronde', aura: 26, face: 1.5, mise: 'os_brises', visage: .02 },
   controle: { modele: 'eleve1', nom: '', controle: 1, r: .26, saccade: 8, tic: .6, sang: .75, allure: 'raide', cri: 'cri_etouffe', criRepere: 'os_craque', pas: 'pas_dur', aura: 9, tete: [.15, 0, .5] },
-  sourire: { modele: 'miller', nom: 'Le Sourire', r: .3, saccade: 13, tic: .35, humeur: 'fou', cri: 'rire_grave', criRepere: 'rire_grave', aura: 22 },
-  locky: { modele: 'locky', nom: 'Miss Locky', r: .35, poids: 2.5, saccade: 11, tic: .8, sang: .8, allure: 'zombi', cri: 'locky_cri', criRepere: 'locky_cri', criDoute: 'flaire', aura: 20, os: { avant_D: 2.1, avant_G: 2.1, main_D: 2.3, main_G: 2.3 }, pas: 'griffes_sol', face: 1.1 },
-  entite: { modele: 'fantome', nom: '', r: .32, saccade: 12, tic: .7, sang: .2, allure: 'flotte', muet: 1, cri: 'cri_aigu', criRepere: 'cri_aigu', aura: 13, teinte: '#6a6472', eteint: .12, os: { cou: 1.6, avant_D: 1.5, avant_G: 1.5 } },
-  alice: { modele: 'alice', nom: 'Alice', r: .3, poids: 3, saccade: 12, tic: .5, sang: .45, allure: 'dame', humeur: 'sourire', cri: 'cri_monte', criRepere: 'alice_souffle', pas: 'alice_pas', aura: 24, vpas: 1.3 },
+  sourire: { modele: 'miller', nom: 'Le Sourire', r: .3, saccade: 13, tic: .35, humeur: 'rictus', yeux: .5, horrible: 1, cri: 'rire_grave', criRepere: 'rire_grave', aura: 22 },
+  locky: { modele: 'locky', nom: 'Miss Locky', r: .35, poids: 2.5, saccade: 11, tic: .8, sang: .8, allure: 'zombi', humeur: 'creux', horrible: 1, yeux: .5, cri: 'locky_cri', criRepere: 'locky_cri', criDoute: 'flaire', aura: 20, os: { avant_D: 2.1, avant_G: 2.1, main_D: 2.3, main_G: 2.3 }, pas: 'griffes_sol', face: 1.1 },
+  entite: { modele: 'fantome', nom: '', r: .32, saccade: 12, tic: .7, sang: .2, allure: 'flotte', muet: 1, cri: 'cri_aigu', criRepere: 'cri_aigu', aura: 13, teinte: '#4a4650', eteint: .12, humeur: 'creux', horrible: 1, yeux: .5, os: { cou: 1.6, avant_D: 1.5, avant_G: 1.5 } },
+  alice: { modele: 'alice', nom: 'Alice', r: .3, poids: 3, saccade: 12, tic: .5, sang: .45, allure: 'dame', humeur: 'sourire', horrible: 1, yeux: .8, cri: 'cri_monte', criRepere: 'alice_souffle', pas: 'alice_pas', aura: 24, vpas: 1.3 },
   alice_vraie: { modele: 'alice_vraie', nom: 'Alice', r: .5, poids: 9, lourd: 1, saccade: 13, tic: .4, sang: .8, allure: 'dame', humeur: 'rage', cri: 'hurle', criRepere: 'hurle', pas: 'alice_pas', aura: 34, face: 1.5, mise: 'os_brises' },
-  traqueur: { modele: 'simon', nom: '', controle: 1, r: .28, poids: 1.6, saccade: 13, tic: .5, sang: .95, allure: 'boite', humeur: 'vide', cri: 'cri_etouffe', criRepere: 'os_craque', aura: 18, pas: 'pas_lourd', mise: 'os_brises' },
-  fen: { modele: 'loup', nom: '', r: .5, poids: 6, lourd: 1, saccade: 15, sang: .6, allure: 'quadru', cri: 'fen_grogne', criRepere: 'fen_grogne', criDoute: 'flaire', aura: 26, face: 1.4 },
-  veilleur: { modele: 'ashura', nom: '', r: .28, poids: 2, saccade: 10, tic: .9, encre: 1, sang: .2, allure: 'zombi', humeur: 'vide', cri: 'cri_aigu', criRepere: 'cri_aigu', aura: 16, muet: 1, yeux: 1.6 },
+  traqueur: { modele: 'simon', nom: '', controle: 1, r: .28, poids: 1.6, saccade: 13, tic: .5, sang: .95, allure: 'boite', humeur: 'creux', horrible: 1, yeux: .5, cri: 'cri_etouffe', criRepere: 'os_craque', aura: 18, pas: 'pas_lourd', mise: 'os_brises' },
+  fen: { modele: 'loup', nom: '', r: .5, poids: 6, lourd: 1, saccade: 15, sang: .6, allure: 'quadru', cri: 'fen_grogne', criRepere: 'fen_grogne', criDoute: 'flaire', aura: 26, face: 1.4, humeur: 'creux', horrible: 1, yeux: .7 },
+  veilleur: { modele: 'ashura', nom: '', r: .28, poids: 2, saccade: 10, tic: .9, encre: 1, sang: .2, allure: 'zombi', humeur: 'creux', horrible: 1, cri: 'cri_aigu', criRepere: 'cri_aigu', aura: 16, muet: 1, yeux: 1.6 },
   yiero: { modele: 'yiero', nom: 'Yiero', r: .8, poids: 12, saccade: 12, sang: .4, cri: 'yiero', criRepere: 'yiero', aura: 40, face: 1.8 },
   squelette: { modele: 'soldat', nom: '', r: .26, saccade: 9, tic: 1, sang: .95, allure: 'boite', cri: 'os_craque', criRepere: 'os_craque', pas: 'os_craque', aura: 9, tete: [.3, 0, .8] }
 };
@@ -37,7 +37,7 @@ export const CHASSE = {
   alice_vraie: { vit: [1.8, 3.2, 5.2], vue: 34, angle: 110, ouie: 1.4, portee: 2.3, elan: .34, recup: 2, attaques: ['alice_griffe'], gesteBond: 'alice_griffe', cherche: 16, memoire: 4, lourd: 1, marge: .7, tourne: 3.4 },
   // suit les traces : le sang, la boue. Boite, mais ne se fatigue pas.
   traqueur: { vit: [1.5, 2.3, 3.7], vue: 12, angle: 50, ouie: 1, portee: 1.5, elan: .34, recup: 2.2, attaques: ['hache'], gesteBond: 'hache', cherche: 16, memoire: 2.5, regie: 1, oubli: 26, flaire: 'flaire', lourd: 1 },
-  fen: { vit: [1.6, 3.6, 6.2], vue: 20, angle: 70, ouie: 1.35, portee: 1.9, elan: .3, recup: 2.6, attaques: ['quadru_bond'], gesteBond: 'quadru_bond', cherche: 12, regie: 1, oubli: 18, marge: .6, lourd: 1, flaire: 'flaire' },
+  fen: { vit: [1.6, 3.6, 6.2], vue: 20, angle: 70, ouie: 1.35, portee: 1.9, elan: .3, recup: 2.6, attaques: ['quadru_bond'], gesteBond: 'quadru_bond', gestePrise: 'quadru_bond', gesteMort: 'bete_griffe', cherche: 12, regie: 1, oubli: 18, marge: .6, lourd: 1, flaire: 'flaire' },
   // n'existe que dans le noir : la lumière le cloue sur place, l'obscurité le libère
   veilleur: { vit: [1.5, 3, 4.4], vue: 24, angle: 170, ouie: 1.1, portee: 1.1, elan: .12, recup: 1.6, attaques: ['agrippe'], cherche: 10, regie: 1, oubli: 14, decide(c, dt) { const S = c.S, e = c.e, l = S.clarte(a.copy(e.p).setY(e.p.y + 1)); if (l > .42 || eclaire(S, e, 13)) { gel(c); c.pris2 = (c.pris2 || 0) + dt; if (c.pris2 > 5.5) { c.pris2 = 0; c.effraye(e.p); c.repu = 9; } return true; } return false; } },
   squelette: { vit: [.9, 1.6, 2.6], vue: 13, angle: 80, ouie: 1.2, portee: 1, elan: .2, recup: 1.8, attaques: ['agrippe'], cherche: 8 }

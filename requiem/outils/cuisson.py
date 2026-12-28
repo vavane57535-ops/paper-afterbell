@@ -163,7 +163,7 @@ def cuire(M, qualite=1., apercu=False, echelle_max=None):
     for i in range(nz):
         for j in range(i + 1, nz):
             a, b = M.zones[i], M.zones[j]; e = np.maximum(0, np.maximum(np.array(a['a']) - b['b'], np.array(b['a']) - a['b']))
-            if np.linalg.norm(e) > 90: continue
+            if np.linalg.norm(e) > getattr(M, 'vismax', 90): continue
             if np.linalg.norm(e) < .4: vis[i, j] = vis[j, i] = True; continue
             if not len(a['pts']) or not len(b['pts']): continue
             n = 500; p, q = a['pts'][rg.integers(len(a['pts']), size=n)] + rg.uniform(-.3, .3, (n, 3)), b['pts'][rg.integers(len(b['pts']), size=n)] + rg.uniform(-.3, .3, (n, 3)); v = q - p; l = np.linalg.norm(v, axis=1); o.append(p); d.append(v / l[:, None]); L.append(l); I += [i] * n; J += [j] * n
@@ -175,7 +175,7 @@ def cuire(M, qualite=1., apercu=False, echelle_max=None):
     for p in M.pans:
         if p['solide']: o, u, v = p['o'], p['u'], p['v']; ct.append(np.array([[o, o + u, o + u + v], [o, o + u + v, o + v]])); cm.append(np.full(2, p['mat']))
     for t in M.terrains:
-        if t['solide']: ct.append(t['V'][t['f']]); cm.append(t['mat'].ravel()[t['f'][:, 0]])
+        if t['solide']: f = t['f'] if 'utile' not in t else t['f'][t['utile'](t['V'][t['f']].mean(1))]; ct.append(t['V'][f]); cm.append(t['mat'].ravel()[f[:, 0]])
     for g in M.decors.values():
         if g['solide']: ct.append(g['v'][g['f']]); cm.append(g['x'][g['f'][:, 0], 0])
     for F in M.fixes.values(): [sol_boite(c, h, R, 5) for c, h, R in F.boites]
@@ -199,7 +199,7 @@ def praticable(M, ct, mn, mx):
         q = o[act].copy(); q[:, 1] = y[act]; h = s.run(q.astype('f4'), np.tile(dn, (len(q), 1)), output=True); ok = h['primID'] >= 0; act = act[ok]; hy = q[ok, 1] - h['tfar'][ok]; ny = n[h['primID'][ok], 1]; y[act] = hy - .02; m = ny > .62
         if m.any():
             p = q[ok][m].copy(); p[:, 1] = hy[m] + .05; lib = s.run(p.astype('f4'), np.tile(up, (len(p), 1)), np.full(len(p), 1.45, 'f4'), query='OCCLUDED') != 0; a = act[m][lib]; C.append(np.stack([X[a], Z[a], hy[m][lib]], 1))
-    C = np.concatenate(C); o = np.lexsort((C[:, 2], C[:, 1], C[:, 0])); C = C[o]; gx, gz, gh = C[:, 0].astype(int), C[:, 1].astype(int), C[:, 2]; par = {}
+    C = np.concatenate(C); C = C[M.navsi(mn[0] + (C[:, 0] + .5) * pas, mn[2] + (C[:, 1] + .5) * pas, C[:, 2])] if hasattr(M, 'navsi') else C; o = np.lexsort((C[:, 2], C[:, 1], C[:, 0])); C = C[o]; gx, gz, gh = C[:, 0].astype(int), C[:, 1].astype(int), C[:, 2]; par = {}
     for i in range(len(C)): par.setdefault((gx[i], gz[i]), []).append(i)
     col = np.full((nx, nz, 8), -1); [col.__setitem__((a[0], a[1], slice(0, min(8, len(b)))), b[:8]) for a, b in par.items()]
     V = np.full((len(C), 8), -1); DI = [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (-1, 1), (-1, -1), (1, -1)]; ctr = np.stack([mn[0] + (gx + .5) * pas, gh, mn[2] + (gz + .5) * pas], 1)
@@ -225,7 +225,7 @@ def praticable(M, ct, mn, mx):
     return dict(x=gx, z=gz, h=gh, v=V, m=np.minimum(marge * pas * 20, 255), nx=nx, nz=nz, pas=pas, o=mn)
 def nt3(t): n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
 def ecrit(M, nav, ct, cm, vis, tot, n_tex, n_carte, T, at, nb, P, tourne, W, H, y_dec, VA, VB, dims, pv, mn, dit):
-    os.makedirs(D.RES, exist_ok=True); nc = len(M.couches); B = []; off = 0; J = dict(nom=M.nom, couches=M.couches, carte=[W, H], zones=[{k: v for k, v in z.items() if k != 'pts'} for z in M.zones], reperes=M.rep, brouillard=M.brouillard, portes=M.portes, max=[])
+    os.makedirs(D.RES, exist_ok=True); nc = len(M.couches); B = []; off = 0; J = dict(nom=M.nom, couches=M.couches, carte=[W, H], zones=[{k: v for k, v in z.items() if k != 'pts'} for z in M.zones], reperes=M.rep, brouillard=M.brouillard, portes=M.portes, max=[], **getattr(M, 'extra', {}))
     def met(a, t):
         nonlocal off; b = np.ascontiguousarray(a, t).tobytes(); r = [off, len(b)]; B.append(b); off += len(b)
         if off % 4: q = 4 - off % 4; B.append(b'\0' * q); off += q
