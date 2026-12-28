@@ -46,6 +46,23 @@ def brancard():
     F.solide((0, .45, 0), (.62, .9, 1.9)); return F
 @meuble(None)
 def engrenage(n=11, r=.09, col='#b9c0d2'): F = Forme(); F.cyl((0, 0, 0), (0, .02, 0), r, n=22, mat='metal', col=col); [F.boite((math.cos(a) * r, .01, math.sin(a) * r), (.026, .02, .02), 'metal', col, .002, (0, -math.degrees(a), 0)) for a in np.linspace(0, 2 * np.pi, n, endpoint=False)]; F.cyl((0, -.004, 0), (0, .028, 0), r * .28, n=12, mat='metal', col='#5a6078'); return F
-[P.cle(n, _nom=n) for n in ('telecommande', 'drone_casse', 'portable', 'borne', 'trousse_soin', 'feuille_perso', 'cle_usb', 'carton_fete', 'brancard', 'engrenage')]
+@meuble(None)
+def fusil_pompe(): F = Forme(); F.boite((0, -.05, -.24), (.042, .11, .3), 'bois', '#8a4f34', .016, (-14, 0, 0)); F.boite((0, -.075, -.385), (.046, .14, .03), 'plastique', '#17121f', .008, (-14, 0, 0)); F.boite((0, .01, .04), (.05, .085, .3), 'metal_peint', '#2f3140', .01); F.cyl((0, .03, .16), (0, .03, .74), .017, n=12, mat='metal', col='#767d92'); F.cyl((0, -.012, .16), (0, -.012, .62), .016, n=10, mat='metal', col='#565c70'); F.cyl((0, -.012, .3), (0, -.012, .48), .031, n=12, mat='bois', col='#8a4f34'); F.cyl((0, .03, .735), (0, .03, .75), .021, n=12, mat='metal', col='#3a3f4c'); F.boite((0, -.055, .02), (.012, .05, .07), 'metal', '#3a3f4c', .004); F.boule((0, .052, .72), .006, 6, 'uni', '#ff6a8a', lueur=.4); [F.cyl((.03, .012, z), (.03, .042, z), .009, n=8, mat='uni', col='#c2303e') for z in (-.05, -.022, .006)]; return F
+@meuble(None)
+def chapeau_sorciere(): F = Forme(); F.cyl((0, 0, 0), (0, .02, 0), .34, n=22, mat='tissu', col='#2b1a3a'); F.cyl((0, .015, 0), (.03, .24, -.02), .19, .09, 16, 'tissu', '#2b1a3a'); F.cyl((.03, .24, -.02), (.13, .38, -.05), .09, .012, 12, 'tissu', '#2b1a3a'); F.cyl((0, .02, 0), (0, .06, 0), .192, n=18, mat='tissu', col='#ff9b45'); return F
+@meuble(None)
+def chapeau_citrouille(): F = Forme(); [F.boule((math.cos(a) * .07, .1, math.sin(a) * .07), (.11, .12, .11), 9, 'uni', '#d9702a') for a in np.arange(0, 6.2, 1.047)]; F.cyl((0, .19, 0), (.03, .28, .01), .024, .014, 7, 'ecorce', '#4f6a3a'); return F
+@meuble(None)
+def cornes(): F = Forme(); [F.tube([(s * .13, 0, 0), (s * .17, .09, .01), (s * .15, .19, .04)], .026, 8, 'uni', '#c2303e') for s in (1, -1)]; F.tube([(-.15, 0, 0), (0, .05, 0), (.15, 0, 0)], .012, 6, 'plastique', '#17121f'); return F
+@meuble(None)
+def cape_vampire():
+    """Cape ouverte, col montant, à poser derrière les épaules (origine : la nuque)."""
+    F = Forme(); n = 9; X = np.linspace(-1, 1, n); V = [(x * w, y, z - .05 * (1 - x * x) - .02 * math.cos(x * 12)) for y, w, z in ((.1, .16, .02), (0, .18, -.05), (-.3, .3, -.14), (-.72, .42, -.2)) for x in X]; T = [t for j in range(3) for i in range(n - 1) for a in (j * n + i,) for t in ((a, a + 1, a + n + 1), (a, a + n + 1, a + n))]; F.mail(V, T, 'velours', '#7a1a2c'); F.mail([(x, y, z - .012) for x, y, z in V], [(a, c, b) for a, b, c in T], 'velours', '#17121f'); return F
+@meuble(None)
+def masque_blanc():
+    """Le masque de Locky : bois peint, deux fentes."""
+    F = Forme(); F.boule((0, 0, 0), (.15, .19, .05), 14, 'bois', '#efe9f4'); [F.boite((x, .03, .045), (.06, .014, .02), 'uni', '#17121f', 0, (0, 0, -s * 10)) for x, s in ((-.055, 1), (.055, -1))]; F.tube([(-.13, .02, -.01), (-.2, .0, -.1)], .006, 5, 'tissu', '#6a5a7a'); F.tube([(.13, .02, -.01), (.2, .0, -.1)], .006, 5, 'tissu', '#6a5a7a'); return F
+[P.cle(n, _nom=n) for n in ('chapeau_sorciere', 'chapeau_citrouille', 'cornes', 'cape_vampire', 'masque_blanc')]
+[P.cle(n, _nom=n) for n in ('telecommande', 'drone_casse', 'portable', 'borne', 'trousse_soin', 'feuille_perso', 'cle_usb', 'carton_fete', 'brancard', 'engrenage', 'fusil_pompe')]
 P.cle('citrouille', _nom='citrouille'); P.cle('fanions', l=3.4, _nom='fanions_fete'); P.cle('guirlande', l=3.4, n=12, cols='#ff9b45,#c98aff,#ffb45a', _nom='guirlande_fete'); P.cle('table', l=1.6, prof=.75, _nom='table_ninja')
 m.repere('depart', (0, 0, 0), 0); m.cuire(apercu='apercu' in sys.argv)
