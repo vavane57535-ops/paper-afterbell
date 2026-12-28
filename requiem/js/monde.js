@@ -42,7 +42,7 @@ uniform sampler2DArray uMat; uniform sampler2D uAff; uniform sampler3D uVA, uVB;
 ${LAMPES}
 vec3 volume(vec3 p, vec3 n){ vec3 q = ((p + n * .16 - uVo) / uVd + .5) / uVn; q = q.xzy; vec3 a = texture(uVA, q).rgb; vec3 b = texture(uVB, q).xyz; return a * max(1. + 1.7 * dot(b, n), .12); }
 float capsules(vec3 p, vec3 n){ float s = 1.; for (int i = 0; i < ${NC}; i++) { vec4 C = uCap[i]; if (C.w <= 0.) continue; vec3 v = p - C.xyz; if (dot(v.xz, v.xz) > 16. * C.w * C.w) continue; vec4 D = uCapD[i]; vec3 a = vec3(0., C.w * .92, 0.), r = D.xyz; // distance entre le rayon vers la lumière et l'axe du corps
-  float aa = dot(a, a), ar = dot(a, r), av = dot(a, v), rv = dot(r, v), den = aa - ar * ar; float h = clamp((av - rv * ar) / max(den, 1e-4), .10, 1.); float t = max(h * ar - rv, 0.); vec3 d = v + r * t - a * h; float l = length(d), R = C.w * .15 + t * .10; s *= 1. - D.w * smoothstep(R * 1.35 + .02, R * .55, l) * smoothstep(C.w * 2.4, C.w * .4, t); float c = length(v.xz) / (C.w * .26); s *= 1. - .55 * exp(-c * c) * smoothstep(.35, 0., abs(v.y)) * step(.4, n.y); } return s; }
+  float aa = dot(a, a), ar = dot(a, r), av = dot(a, v), rv = dot(r, v), den = aa - ar * ar; float h = clamp((av - rv * ar) / max(den, 1e-4), .10, 1.); float t = max(h * ar - rv, 0.); vec3 d = v + r * t - a * h; float l = length(d), R = C.w * .15 + t * .10; s *= 1. - D.w * smoothstep(R * 1.35 + .02, R * .55, l) * smoothstep(C.w * 2.4, C.w * .4, t); float c = length(v.xz) / (C.w * .26); s *= 1. - .55 * exp(-min(c * c, 30.)) * smoothstep(.35, 0., abs(v.y)) * step(.4, n.y); } return s; }
 void main(){
  #ifdef FONDU
  { float q = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))); if (q > uAlpha) discard; }

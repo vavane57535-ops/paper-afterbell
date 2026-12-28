@@ -348,7 +348,7 @@ def poche(m, P, g):
     for a in range(len(R) - 1): I += [t for i in range(n) for t in ((a * n + i, a * n + (i + 1) % n, (a + 1) * n + (i + 1) % n), (a * n + i, (a + 1) * n + (i + 1) % n, (a + 1) * n + i))]
     F.mail(V, I, 'roche', '#3a2f58', False)
     for k, (x, z) in enumerate(((-11, -7.5), (11, -7.5), (-11, 7.5), (11, 7.5))): P('pilier_jetons', (CX + x, 0, CZ + z), 0, h=(6.4, 4.2, 5., 7.2)[k], ray=1.05, graine=k, casse=1)
-    P('roue_geante', (CX, 9.5, CZ + 28), 180, 1.45, solide=False); P('porte_seule', (CX, 0, CZ - 14.4), 0)
+    P('roue_geante', (CX, 9.5, CZ + 28), 180, 1.45, solide=False)
     for k in range(20): a = k * 2.4 + .3; r = 21 + 9 * g.random(); y = g.uniform(-3, 13); P('carte_geante', (CX + math.cos(a) * r * 1.1, y, CZ + math.sin(a) * r), (g.uniform(-35, 35), g.uniform(0, 360), g.uniform(-40, 40)), g.uniform(.7, 1.5), solide=False, img=f'carte{k % 4}')
     for k in range(9): a = k * .698 + .5; r = 23 + 5 * g.random(); P('de_geant', (CX + math.cos(a) * r, g.uniform(-3, 9), CZ + math.sin(a) * r), (g.uniform(0, 90), g.uniform(0, 90), g.uniform(0, 90)), g.uniform(.9, 2.2), solide=False)
     for k in range(7): a = k * .9 + .1; P('pilier_jetons', (CX + math.cos(a) * 25, g.uniform(-9, -3), CZ + math.sin(a) * 23), (g.uniform(-20, 20), 0, g.uniform(-20, 20)), h=7., ray=1.3, graine=k % 3, casse=1, solide=False)
