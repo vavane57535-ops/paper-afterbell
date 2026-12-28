@@ -52,11 +52,11 @@ export class Animateur {
     if (this.apres) this.apres(this, dt); this.souple(dt);
   }
   souple(dt) {
-    if (!this.ch.length || dt <= 0) return; this.racine.updateMatrixWorld(true); const vent = this.vent || 0, n = Math.min(3, Math.ceil(dt / .017)), h = dt / n; for (const c of this.ch) { const par = c.k[0].b.parent; let P = par;
+    if (!this.ch.length || dt <= 0) return; this.racine.updateMatrixWorld(true); const rm = this.racine.matrixWorld.elements, sol = rm[13] + .045 * (this.racine.scale.y || 1), vent = this.vent || 0, n = Math.min(3, Math.ceil(dt / .017)), h = dt / n; for (const c of this.ch) { const par = c.k[0].b.parent; let P = par;
       for (const k of c.k) {
         k.b.quaternion.copy(k.q0); k.b.updateMatrixWorld(true); a3.setFromMatrixPosition(k.b.matrixWorld); k.b.getWorldQuaternion(A); b3.copy(k.ax).applyQuaternion(A); const L = k.L * (this.racine.scale.y || 1); c3.copy(b3).multiplyScalar(L).add(a3); if (!k.init || k.p.distanceToSquared(c3) > 9 * L * L + 1) { k.p.copy(c3); k.v.set(0, 0, 0); k.init = true; }
         for (let i = 0; i < n; i++) { d3.copy(c3).sub(k.p).multiplyScalar(c.raide); d3.y -= c.poids * 9.8 * .35; if (vent) d3.x += vent * Math.sin(this.t * 2.3 + k.p.y * 3) * 3, d3.z += vent * Math.cos(this.t * 1.7) * 2; k.v.addScaledVector(d3, h).multiplyScalar(Math.exp(-c.amorti * h)); k.p.addScaledVector(k.v, h); }
-        d3.copy(k.p).sub(a3); const l = d3.length() || 1; d3.multiplyScalar(1 / l); const an = b3.angleTo(d3); if (an > c.max) d3.lerp(b3, 1 - c.max / an).normalize(); k.p.copy(a3).addScaledVector(d3, L); B.setFromUnitVectors(b3, d3); C.copy(A).premultiply(B); k.b.parent.getWorldQuaternion(A).invert(); k.b.quaternion.copy(A.multiply(C)); k.b.updateMatrixWorld(true);
+        d3.copy(k.p).sub(a3); const l = d3.length() || 1; d3.multiplyScalar(1 / l); const an = b3.angleTo(d3); if (an > c.max) d3.lerp(b3, 1 - c.max / an).normalize(); if (a3.y + d3.y * L < sol) { const y = Math.max(-1, Math.min(.25, (sol - a3.y) / L)); let hx = d3.x, hz = d3.z, hl = Math.hypot(hx, hz); if (hl < .12) { hx = a3.x - rm[12] || b3.x || .01; hz = a3.z - rm[14] || b3.z || .01; hl = Math.hypot(hx, hz) || 1; } const q = Math.sqrt(Math.max(0, 1 - y * y)) / hl; d3.set(hx * q, y, hz * q); k.v.y = Math.max(0, k.v.y); } k.p.copy(a3).addScaledVector(d3, L); B.setFromUnitVectors(b3, d3); C.copy(A).premultiply(B); k.b.parent.getWorldQuaternion(A).invert(); k.b.quaternion.copy(A.multiply(C)); k.b.updateMatrixWorld(true);
       } }
   }
 }
