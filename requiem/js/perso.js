@@ -22,7 +22,7 @@ export class Perso {
   ombre(oui) { this.mail.material = oui ? mOmbre : this.plein; this.contour.visible = !oui; }
   controle(oui) { const v = this.visage; if (!v) return; v.F = oui ? CONTROLE : this.x.visage; v.sale = true; }
   humeur(h) { this.visage?.humeur(h); }
-  lumiere(monde, dt, k = 1) { const u = this.u, b = this.lisse ? 1 - Math.exp(-dt * 8) : 1; this.p.copy(this.racine.position); this.p.y += this.H * .6; monde.eclairage(this.p, this.amb, this.dir); this.lisse = 1; this.dir.y *= .5; k *= 1.25; const m = Math.max(this.amb.r, this.amb.g, this.amb.b); u.uAmb.value.lerp(this.amb.multiplyScalar(k), b); u.uDirL.value.lerp(this.dir, b); const r = u.uRim.value, q = .35 * m + .012; r.setRGB(q * .92, q * .86, q * 1.25); }
+  lumiere(monde, dt, k = 1) { const u = this.u, b = this.lisse ? 1 - Math.exp(-dt * 8) : 1; this.p.copy(this.racine.position); this.p.y += this.H * .6; monde.eclairage(this.p, this.amb, this.dir); this.lisse = 1; this.dir.y *= .5; let m = Math.max(this.amb.r, this.amb.g, this.amb.b); const s = m > .28 ? (.28 + .22 * (1 - Math.exp((.28 - m) / .22))) / m : 1; this.mL = m; k *= 1.25 * s; m *= s; u.uAmb.value.lerp(this.amb.multiplyScalar(k), b); u.uDirL.value.lerp(this.dir, b); const r = u.uRim.value, q = .35 * m + .012; r.setRGB(q * .92, q * .86, q * 1.25); }
   maj(dt, vitesse = 0, dir = 0) { this.anim.maj(dt, vitesse, dir); if (this.visage?.maj(dt)) this.tv.needsUpdate = true; }
   fin(dt) { this.anim.souple(dt); }
   libere() { this.racine.removeFromParent(); this.plein.dispose(); this.contour.material.dispose(); this.tv?.dispose(); this.mail.skeleton.dispose(); }

@@ -67,7 +67,7 @@ for x, z_ in ((26., .2), (30.6, 0), (36.4, 1.6), (35.6, -4.4), (25., 4.8)): P('s
 m.lampe((22.75, .5, -5.2), '#ff8a3a', 2., 'salon', r=.2, halo=.5); m.lampe((39.1, 1.1, -2.6), '#a9c4ff', .8, 'salon', r=.15)
 # lune, blocs de secours
 m.lampe((0, 0, 0), '#a4b8ff', 1.7, 'nuit', 'soleil', r=.012, dir=(-.35, -.62, -.78)); m.lampe((0, 0, 0), '#8ea6f0', .5, 'nuit', 'soleil', r=.02, dir=(.2, -.7, .7))
-for x, y, z_ in ((-19.7, 2.5, 0), (21.6, 2.55, 0), (39.6, 2.45, 5), (48.6, 2.45, 5)): m.lampe((x, y, z_), '#3dff9a', .42, 'nuit', r=.08)
+for x, y, z_ in ((-19.7, 2.5, 0), (21.6, 2.55, 0), (39.6, 2.45, 5), (48.6, 2.45, 5)): m.lampe((x, y, z_), '#3dff9a', .15, 'nuit', r=.08)
 # alarme : gyrophares rouges
 @meuble(None, False)
 def gyrophare(): F = Forme(); F.cyl((0, 0, 0), (0, -.04, 0), .09, n=12, mat='metal_peint', col=SOMBRE); F.tour((0, -.16, 0), [(0, 0), (.05, .01), (.075, .06), (.075, .12)], 12, 'plastique', '#ff3a34'); return F

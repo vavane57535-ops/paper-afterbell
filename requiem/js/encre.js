@@ -1,11 +1,11 @@
 // Rendu « dessin en 3D » des personnages : aplats, ombre franche, contour à l'encre, liseré de lumière.
 import * as THREE from 'three';
 export const NL = 6; // lampes mobiles
-export const commun = { uLP: { value: Array.from({ length: NL }, () => new THREE.Vector4()) }, uLC: { value: Array.from({ length: NL }, () => new THREE.Vector4()) }, uLD: { value: Array.from({ length: NL }, () => new THREE.Vector4(0, -1, 0, -2)) }, uNL: { value: 0 }, uOm: { value: null }, uOmM: { value: new THREE.Matrix4() }, uOmP: { value: new THREE.Vector4(0, 0, 0, 0) }, uBr: { value: new THREE.Vector4(0, 0, 0, 0) }, uBrH: { value: new THREE.Vector4(0, 1, 0, 0) }, uT: { value: 0 }, uHaut: { value: 900 }, uGam: { value: 1 } };
+export const commun = { uLP: { value: Array.from({ length: NL }, () => new THREE.Vector4()) }, uLC: { value: Array.from({ length: NL }, () => new THREE.Vector4()) }, uLD: { value: Array.from({ length: NL }, () => new THREE.Vector4(0, -1, 0, -2)) }, uNL: { value: 0 }, uOm: { value: null }, uOmM: { value: new THREE.Matrix4() }, uOmP: { value: new THREE.Vector4(0, 0, 0, 0) }, uBr: { value: new THREE.Vector4(0, 0, 0, 0) }, uBrH: { value: new THREE.Vector4(0, 1, 0, 0) }, uT: { value: 0 }, uHaut: { value: 900 }, uGam: { value: 1 }, uCle: { value: new THREE.Vector4(0, 0, 0, 0) } };
 export const LAMPES = /*glsl*/`
 uniform vec4 uLP[${NL}]; uniform vec4 uLC[${NL}]; uniform vec4 uLD[${NL}]; uniform int uNL; uniform highp sampler2DShadow uOm; uniform mat4 uOmM; uniform vec4 uOmP; uniform vec4 uBr; uniform vec4 uBrH;
 float ombreL(vec3 w, vec3 n){ if (uOmP.x < .5) return 1.; vec4 p = uOmM * vec4(w + n * .02, 1.); vec3 q = p.xyz / p.w * .5 + .5; if (q.x < 0. || q.y < 0. || q.x > 1. || q.y > 1. || p.w < 0.) return 1.; float s = 0., e = uOmP.y; q.z -= uOmP.z; s += texture(uOm, q + vec3(-e, -e * .4, 0.)); s += texture(uOm, q + vec3(e * .4, -e, 0.)); s += texture(uOm, q + vec3(e, e * .4, 0.)); s += texture(uOm, q + vec3(-e * .4, e, 0.)); return s * .25; }
-vec3 lampe(int i, vec3 w, vec3 n, out vec3 L){ vec4 P = uLP[i], C = uLC[i], D = uLD[i]; vec3 v = P.xyz - w; float d = length(v); L = v / max(d, 1e-3); float a = max(1. - pow(d / P.w, 4.), 0.); a = a * a / (max(d * d, .5) * .35 + 1.) * smoothstep(-.4, 1.1, d); if (D.w > -1.5) { float c = dot(-L, D.xyz), q = clamp((c - D.w) / (1. - D.w), 0., 1.); a *= smoothstep(0., .22, q) * (.30 + .55 * smoothstep(.1, .75, q) + .5 * smoothstep(.72, .95, q) - .10 * smoothstep(.06, 0., abs(q - .62))); } if (i == 0) a *= ombreL(w, n); return C.rgb * a; }
+vec3 lampe(int i, vec3 w, vec3 n, out vec3 L){ vec4 P = uLP[i], C = uLC[i], D = uLD[i]; vec3 v = P.xyz - w; float d = length(v); L = v / max(d, 1e-3); float a = max(1. - pow(d / P.w, 4.), 0.); a = a * a / (max(d * d, .5) * .35 + 1.) * smoothstep(-.4, 1.1, d); if (D.w > -1.5) { a *= .34 + .66 * smoothstep(.4, 4.5, d); float c = dot(-L, D.xyz), q = clamp((c - D.w) / (1. - D.w), 0., 1.); a *= smoothstep(0., .22, q) * (.30 + .55 * smoothstep(.1, .75, q) + .5 * smoothstep(.72, .95, q) - .10 * smoothstep(.06, 0., abs(q - .62))); } if (i == 0) a *= ombreL(w, n); return C.rgb * a; }
 vec3 brume(vec3 c, vec3 w, vec3 cam){ vec3 v = w - cam; float d = length(v); float h = uBr.w * mix(1., clamp(exp(-(w.y - uBrH.x) * uBrH.y), 0., 4.), uBrH.z); return mix(uBr.rgb, c, exp(-d * h)); }`;
 const VS = /*glsl*/`
 #include <common>
@@ -20,7 +20,7 @@ void main(){ vUv = uv; vUv1 = uv1; vE = _encre; vec3 objectNormal = normal, sil 
  #endif
  vW = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }`;
 const FS = /*glsl*/`
-precision highp float; in vec3 vN, vW; in vec2 vUv, vUv1; in vec4 vE; out vec4 sortie; uniform sampler2D uCarte, uVis; uniform float uGam, uAVis, uT, uAlpha, uGlitch, uEncre, uFlash, uFroid; uniform vec3 uCont; uniform vec3 uAmb, uDirL, uRim, uTeinte, uLueur, uMarque;
+precision highp float; in vec3 vN, vW; in vec2 vUv, vUv1; in vec4 vE; out vec4 sortie; uniform sampler2D uCarte, uVis; uniform float uGam, uAVis, uT, uAlpha, uGlitch, uEncre, uFlash, uFroid; uniform vec4 uCle; uniform vec3 uCont; uniform vec3 uAmb, uDirL, uRim, uTeinte, uLueur, uMarque;
 ${LAMPES}
 vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
 float hash(vec3 p){ p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
@@ -36,6 +36,8 @@ void main(){
  float ao = vE.r, b = (ao - .80) * 1.15, s = smoothstep(-.015, .035, dot(N, L) * .9 + b); vec3 om = vec3(.70, .64, .92); vec3 lum = uAmb * mix(mix(vec3(1.), om, .55) * (1. - .55 * k) * mix(.72, 1., smoothstep(.35, .75, ao)), vec3(1.05 + .75 * k), s);
  float sp = 0.; vec3 H = normalize(L + V); sp += smoothstep(.955, .97, dot(N, H)) * s;
  for (int i = 0; i < ${NL}; i++) { if (i >= uNL) break; vec3 l; vec3 c = lampe(i, vW, N, l); float z = smoothstep(-.01, .05, dot(N, l) * .9 + b); lum += c * z; sp += smoothstep(.96, .975, dot(N, normalize(l + V))) * z * min(1., dot(c, vec3(.33))); }
+ { vec3 l = uCle.xyz - vW; float d = length(l); lum += vec3(1., .95, .98) * uCle.w * (.25 + .75 * smoothstep(-.01, .05, dot(N, l / d) * .9 + b)) / (1. + d * d * .03); }
+ float mm = max(lum.r, max(lum.g, lum.b)); if (mm > .27) lum *= (.27 + .16 * (1. - exp((.27 - mm) / .16))) / mm;
  vec3 col = a * lum;
  #ifdef CONTOUR
  col = uCont.x < 0. ? a * lum * .10 + vec3(.0045, .003, .008) : uCont * (lum * .85 + .03); col = mix(col, uMarque, step(.001, dot(uMarque, vec3(1.))));
