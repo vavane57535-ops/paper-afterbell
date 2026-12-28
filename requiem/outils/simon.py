@@ -1,75 +1,96 @@
-from corps import *
-def fabrique(q=1.):
-    s = rig(H=1.52, tete=.355, epaule=.13, hanche=.07, jambe=.45, bras=.215, avant=.2, main=.08, pied=.155); P, h = s.P, s.hh; pcs = []; sy, hy = s.sy, s.hy
-    for i in range(1, 5): pass
-    # chaînes de cheveux : longue crinière en pics dans le dos, épi au sommet
-    c0 = np.array([0, s.ny + .62 * h, -.36 * h]); ch = []
-    for j, (x, n) in enumerate(((0, 'a'), (.2, 'b'), (-.2, 'c'))):
-        a = c0 + np.array([x * h, .06 * h * (1 if j == 0 else -1), 0]); b = a + np.array([x * .35 * h, -.12 * h, -.34 * h]); d = b + np.array([x * .3 * h, -.36 * h, -.22 * h]); e = d + np.array([0, -.36 * h, -.06 * h]); s.os(f'ch_{n}1', 'tete', a, b); s.os(f'ch_{n}2', f'ch_{n}1', b, d); s.os(f'ch_{n}3', f'ch_{n}2', d, e); ch.append([f'ch_{n}1', f'ch_{n}2', f'ch_{n}3'])
-    ep0 = sur_crane(s, 0, 88, 1.0); s.os('ep_1', 'tete', ep0, ep0 + np.array([.02, .16, -.02]) * 1.)
-    PE = '#e9e2f1'
-    pk = peau(PE, '#ddcfe6')
-    pcs.append(sculpte('peau', tete_sdf(s), (-.21, s.sy - .06, -.2), (.21, s.H + .01, .22), .0042 / q, 3600, pk, ['tete', 'cou', 'torse'], ao=1))
-    lo, hi = boite_main(s); m = sculpte('main', main_sdf(s), lo, hi, .0026 / q, 1300, pk, ['avant_G', 'main_G', 'doigts_G', 'pouce_G']); pcs += [m, en_miroir(m)]
-    # ── veste : corps sombre, manches claires
-    a, e, w = P['bras_G'], P['avant_G'], P['main_G']; d = V(*s.d); hem = hy - .015
-    tr_ = lambda p: tronc(p, [hem, hem + .035, hy + .06, sy - .10, sy - .03, sy + .012], [.136, .152, .146, .136, .108, .064], [.096, .110, .106, .098, .082, .06], [0, 0, .002, .004, -.002, -.006], .02, 2.25)
-    mn_ = lambda q: tube(q, [a - d * .035, a + d * .04, (a + e) / 2, e + V(0, 0, -.006), (e + w) / 2, w - d * .03], [.050, .058, .060, .060, .064, .05], 12)
-    def veste(p):
-        q = miroir(p); t = tr_(p); m = mn_(q); k = ss(-.01, .03, t - m); y = p[..., 1]; n = bruit(p, 7, 11); taille = np.exp(-((y - hem - .06) / .055) ** 2) * drape(y * 78 + np.sin(p[..., 0] * 13) * 1.2 + n * 1.4) * .006; aiss = np.exp(-((q[..., 0] - .10) / .045) ** 2 - ((y - sy + .12) / .08) ** 2) * drape((q[..., 0] * .8 + y) * 95 + n) * .006; return U(t, m, .028) + plis_bras(p, s, amp=.010) * k + (taille + aiss) * (1 - k)
-    def pv(p, n, A):
-        q = miroir(p); u = (q - V(*a)) @ d; kt = tr_(p) - mn_(q); c, r, z, b = tissu('#35303f', '#1b1723', .8)(p, n); c2 = tissu('#ddd3e6', '#a79bb8', .82)(p, n)[0]; S = ss(.0008, .0032, kt)[:, None]; c = c * (1 - S) + c2 * S; c = trait(c, kt - .002, w=.0032); Hh = b.copy() - .0015 * np.exp(-((kt - .002) / .003) ** 2)
-        zip_ = np.abs(p[..., 0]) * (n[..., 2] > .2) + 9 * (n[..., 2] <= .2); dents = (np.sin(p[..., 1] * 900) > 0); c = bande(c, zip_, '#8f879c', .0065); c = mix(c, hexa('#d9d3e2') * np.ones_like(c), (dents & (zip_ < .0045)).astype(F)); c = trait(c, zip_ - .0085, w=.0014); Hh = Hh + .0012 * (zip_ < .0065)
-        po = np.abs((q[..., 0] - .072) * .8 + (p[..., 1] - hem - .075) * .45); po = np.where((np.abs(p[..., 1] - hem - .075) < .034) & (n[..., 2] > .2), po, 9); c = trait(c, po, '#0f0c15', .003); Hh = Hh - .0015 * (po < .003); ep = np.abs(p[..., 1] - (sy - .055)); c = trait(c, np.where((q[..., 0] < .11) & (np.abs(n[..., 2]) > .25), ep, 9), w=.0012, f=.55); return c, r, z, Hh
-    pcs.append(sculpte('veste', veste, (-.44, hem - .02, -.16), (.44, sy + .05, .16), .0046 / q, 4600, pv, ['bassin', 'colonne', 'torse', 'cou', 'epaule_G', 'bras_G', 'avant_G', 'epaule_D', 'bras_D', 'avant_D']))
-    cote = lambda q, k: .0016 * np.cos(k)
-    def bords(p):
-        q = miroir(p); t = tronc(p, [hem - .038, hem - .03, hem + .012], [.146, .150, .146], [.104, .109, .106], None, .008, 2.25); an = np.arctan2(p[..., 2], p[..., 0]); t = t + .0014 * np.cos(an * 74); m = cap(q, w - d * .036, w - d * .002, .042, .0365); f = V(0, 0, 1); g = np.cross(d, f); r = q - V(*w); m = m + .0012 * np.cos(np.arctan2(r @ f, r @ g) * 26); return np.minimum(t, np.maximum(m, np.abs((q - V(*(w - d * .019))) @ d) - .021))
-    pcs.append(sculpte('bords', bords, (-.36, hem - .06, -.13), (.36, sy - .1, .13), .0034 / q, 2200, tissu('#8d8499', '#554d63', .9), ['bassin', 'colonne', 'avant_G', 'main_G', 'avant_D', 'main_D']))
-    # ── capuche claire rabattue, cordons
-    def capuche(p):
-        q = miroir(p); a = tore(p, (0, sy + .012, -.012), .073, .021, 1, (1.05, 1, 1.0)); a = np.where(p[..., 2] > .03, a + (p[..., 2] - .03) * .25, a); b = ell(p, (0, sy - .035, -.108), (.092, .07, .052)); b = moins(b, ell(p, (0, sy + .02, -.105), (.066, .055, .036)), .02); return U(a, b, .035) - .003 * np.clip(crete(p, 20, 21, 1), -.3, 1)
-    pcs.append(sculpte('capuche', capuche, (-.13, sy - .13, -.19), (.13, sy + .06, .11), .0038 / q, 1700, tissu('#e8e1ef', '#9f93b1', .88), ['torse', 'cou']))
-    def cordons(p): q = miroir(p); return np.minimum(tube(q, [(.034, sy + .004, .062), (.037, sy - .04, .088), (.034, sy - .10, .101)], [.0042, .004, .004], 8), cap(q, (.034, sy - .10, .101), (.034, sy - .118, .1015), .0055))
-    pcs.append(sculpte('cordons', cordons, (-.06, sy - .14, .04), (.06, sy + .03, .13), .0022, 420, tissu('#cfc5da', '#8f84a0', .7), ['torse']))
-    # ── broche en étoile de ninja
-    cb = np.array([.066, sy - .075, .1]); etoile = []
-    def broche(p):
-        q = (p - V(*cb)) @ roty(-.32); r = np.hypot(q[..., 0], q[..., 1]); an = np.arctan2(q[..., 1], q[..., 0]) + .25 - r * 6; k = np.abs(((an / (math.pi / 2)) % 1) - .5) * 2; lim = .0135 + .034 * k ** 3.2; d = np.maximum((r - lim) * .55, np.abs(q[..., 2]) - .0045 * (1 - .55 * np.clip(r / .045, 0, 1))); return np.maximum(d, .0055 - r)
-    pcs.append(sculpte('broche', broche, cb - .055, cb + .055, .0016, 900, lambda p, n, A: (np.tile(hexa('#d8dbe8'), (len(p), 1)), np.full(len(p), .28), np.full(len(p), .42), bruit(p, 200) * .0002), ['torse']))
-    # ── pantalon ample
-    k, an = P['jambe_G'], P['pied_G']
-    def pant(p):
-        q = miroir(p); t = tronc(p, [hy - .095, hy - .05, hy + .015, hy + .03], [.105, .113, .100, .096], [.082, .088, .078, .074], None, .02, 2.2); l = tube(q, [(s.ha * .98, hy - .03, 0), (s.ha * 1.03, (hy + k[1]) / 2, .004), (k[0] * 1.04, k[1], .008), (k[0] * 1.12, (k[1] + an[1]) / 2, -.004), (an[0] * 1.06, an[1] + .065, -.004)], [.085, .084, .082, .090, .074], 12); return entrejambe(U(t, l, .03) + plis_jambe(p, s, .013), p, s)
-    def pp(p, n, A):
-        q = miroir(p); c, r, z, b = tissu('#6b6572', '#3b3643', .9)(p, n); lat = np.abs(p[..., 2] + .002) + 9 * (n[..., 0] * np.sign(p[..., 0]) < .25); c = bande(c, lat, '#e4dcec', .0105); c = trait(c, lat - .0105, w=.0016); c = trait(c, lat - .0, '#8b8097', .0012, .6); fr = np.where((n[..., 2] > .2) & (p[..., 1] > hy - .06), np.abs(p[..., 0]), 9); c = trait(c, fr, w=.0014, f=.6); return c, r, z, b
-    pcs.append(sculpte('pantalon', pant, (-.2, .06, -.14), (.2, hy + .04, .14), .0045 / q, 3400, pp, ['bassin', 'cuisse_G', 'jambe_G', 'pied_G', 'cuisse_D', 'jambe_D', 'pied_D']))
-    def cheville(p): q = miroir(p); t = cap(q, (an[0], an[1] + .012, -.012), (an[0] * 1.03, an[1] + .062, -.008), .044, .052); t = np.maximum(t, np.abs(q[..., 1] - an[1] - .036) - .03); return t + .0013 * np.cos(np.arctan2(q[..., 2] + .01, q[..., 0] - an[0]) * 30)
-    pcs.append(sculpte('chevilles', cheville, (-.15, an[1] - .02, -.09), (.15, an[1] + .09, .07), .0034, 900, tissu('#4b4553', '#2b2633', .9), ['jambe_G', 'pied_G', 'jambe_D', 'pied_D']))
-    # ── baskets
-    se, ti, la, x, L, hb, W = basket(s, gros=1.28); lo, hi = boite_pied(s, 1.28); os = ['pied_G', 'orteil_G']
-    def pse(p, n, A): c = np.tile(hexa('#e6dff0'), (len(p), 1)); c = bande(c, np.abs(p[..., 1] - .017), '#2a2433', .0035); c = bande(c, p[..., 1], '#3a3344', .007); return c, np.full(len(p), .7), np.zeros(len(p)), bruit(p, 120) * .0004
-    def pti(p, n, A):
-        c, r, z, b = tissu('#2b2633', '#141019', .55)(p, n); c = bande(c, ell(p, (x, .03, L * .72), (.05, .05, .045)), '#efe9f5', 0); c = trait(c, ell(p, (x, .03, L * .72), (.05, .05, .045)), w=.002); g = np.abs(p[..., 1] - .062 + (p[..., 2]) * .28) + 9 * (np.abs(n[..., 0]) < .35) + 9 * (p[..., 2] > .055); c = bande(c, g, '#efe9f5', .008); c = trait(c, g - .008, w=.0014)
-        for i in range(4): t = i / 3; o = np.linalg.norm(miroir(p) * 0 + p - V(0, 0, 0) - V(0, 0, 0), axis=-1) * 0 + np.minimum(*[np.linalg.norm(p - V(x + sgn * W * (.56 - .1 * t), hb * (.93 + .42 * t) - .008, L * (.44 - .3 * t)), axis=-1) for sgn in (1, -1)]); c = bande(c, o, '#e39a4e', .0065)
-        return c, r, z, b
-    for nm, f, tr, pe, st in (('semelle', se, 800, pse, .0034), ('tige', ti, 1500, pti, .0032), ('lacets', la, 700, tissu('#f1ecf6', '#b5aac3', .8), .002)): t = sculpte(nm, f, lo, hi, st, tr, pe, os); pcs += [t, en_miroir(t)]
-    # ── cheveux
-    pc = peint_cheveux('#241f2e', '#3d3550', '#100d16', '#7a6b98', .5); L_ = []; add = lambda m, o=None: L_.append((*m, o or ['tete']))
-    calotte = sculpte('calotte', lambda p: np.maximum(crane(s, .05)(p), -(p[..., 1] - (s.ny + .50 * h) + np.maximum(p[..., 2], -.10 * h) * -.95)), (-.22, s.ny + .1 * h, -.24), (.22, s.H + .04, .22), .005, 900, lambda p, n, A: (np.tile(hexa('#15121c'), (len(p), 1)), np.full(len(p), .7), np.zeros(len(p)), None), ['tete']); pcs.append(calotte)
-    M = lambda az, el, dd, lg, **k: add(pousse(s, az, el, dd, lg, n=k.pop('n', 12), c=10, r=1.07, **{**dict(hors=.06, ep=.26, creux=.35, profil=[.55, .95, 1, .9, .62, .3, .02]), **k}))
-    # frange en grandes mèches qui se chevauchent et tombent entre les yeux
-    for az, el, dd, lg in ((-6, 62, [(-.03, -.08, .13), (-.05, -.24, .055), (.03, -.25, -.02)], .19), (15, 64, [(.05, -.06, .12), (.06, -.22, .05), (-.02, -.17, -.01)], .18), (-28, 60, [(-.09, -.08, .11), (-.05, -.26, .04), (.03, -.27, -.02)], .20), (37, 60, [(.11, -.08, .09), (.05, -.26, .03), (-.02, -.25, -.01)], .20), (-50, 58, [(-.12, -.06, .06), (-.05, -.28, .02), (.03, -.30, .0)], .18), (58, 58, [(.12, -.06, .05), (.05, -.28, .02), (-.03, -.28, .0)], .18), (6, 80, [(.02, .02, .20), (.03, -.16, .13), (.05, -.24, .02)], .15)): M(az, el, dd, lg)
-    for sg in (1, -1):
-        for az, el, dd, lg in ((92, 44, [(.1, -.12, .0), (.05, -.28, .0), (-.01, -.3, .03)], .18), (112, 34, [(.1, -.14, -.06), (.07, -.28, -.05), (.04, -.26, -.02)], .19), (84, 66, [(.2, .0, .0), (.17, -.13, -.04), (.13, -.16, -.03)], .19)): M(sg * az, el, [(sg * a_, b_, c_) for a_, b_, c_ in dd], lg)
-    # dessus : pics balayés vers l'arrière, comme sur le dessin
-    for az, el, dd, lg in ((30, 82, [(.14, .10, -.02), (.2, .04, -.14), (.18, -.05, -.14)], .22), (-30, 82, [(-.12, .11, -.02), (-.17, .08, -.16), (-.14, -.02, -.18)], .22), (100, 70, [(.2, .08, -.08), (.26, .0, -.14), (.2, -.08, -.12)], .22), (-100, 70, [(-.2, .08, -.08), (-.24, .0, -.16), (-.16, -.1, -.14)], .22), (0, 90, [(.02, .14, -.08), (.05, .10, -.24), (.06, .0, -.26)], .23), (150, 60, [(.16, .08, -.18), (.2, .0, -.26), (.14, -.12, -.2)], .24), (-150, 60, [(-.15, .08, -.18), (-.18, .02, -.27), (-.1, -.12, -.22)], .24), (180, 66, [(0, .1, -.2), (.03, .03, -.3), (.03, -.1, -.26)], .25), (126, 44, [(.18, .0, -.14), (.18, -.12, -.2), (.08, -.22, -.14)], .22), (-126, 44, [(-.18, .0, -.14), (-.18, -.12, -.2), (-.08, -.22, -.14)], .22)): M(az, el, dd, lg, ep=.42, n=12, profil=[.6, 1, 1, .85, .6, .3, .02])
-    # crinière du dos, longue et pointue
-    for i, (x0, y0, bas, lg, cc, dx) in enumerate(((0, .70, -.80, .27, 0, .05), (.17, .62, -.62, .25, 1, .12), (-.17, .62, -.62, .25, 2, -.12), (.27, .50, -.42, .21, 1, .22), (-.27, .50, -.42, .21, 2, -.22), (.09, .48, -1.0, .24, 0, .02), (-.10, .46, -.92, .23, 0, -.06), (.20, .36, -.74, .20, 1, .10), (-.20, .36, -.74, .20, 2, -.10), (0, .30, -.84, .20, 0, .0))):
-        b0 = np.array([x0 * h, s.ny + y0 * h, -.30 * h]); pts = [b0, b0 + np.array([x0 * .4, .02, -.18]) * h, b0 + np.array([x0 * .8 + dx * .3, bas * .25, -.36]) * h, b0 + np.array([x0 * .9 + dx * .8, bas * .62, -.38]) * h, b0 + np.array([x0 * .8 + dx * 1.7, bas, -.26 + .05 * (i % 3)]) * h]; add(meche(pts, lg * h, ep=.40, n=15, c=10, haut=(0, .5, -1), creux=.3, profil=[.5, .9, 1, .95, .8, .55, .28, .02]), ch[cc])
-    ah = meche([ep0 - np.array([0, .02, 0]), ep0 + np.array([-.01, .07, .02]), ep0 + np.array([-.03, .14, .0]), ep0 + np.array([.015, .185, -.02]), ep0 + np.array([.08, .15, -.02])], .02, ep=.6, n=16, haut=(0, 0, 1), profil=[1, 1, .95, .9, .65, .05]); add(ah, ['ep_1'])
-    pcs.append(assemble('cheveux', L_, pc, ['tete']))
-    # ── casque clair dans les cheveux
-    def casque(p): q = miroir(p); b = tore(p, (0, s.ny + .55 * h, -.02 * h), .47 * h, .017 * h, 2, (1, 1.02, 1)); b = np.maximum(b, s.ny + .5 * h - p[..., 1]); b = np.maximum(np.abs((p[..., 2] + .02 * h)) - .035 * h, np.maximum(np.abs(np.hypot(p[..., 0], (p[..., 1] - s.ny - .55 * h) / 1.02) - .47 * h) - .014 * h, s.ny + .5 * h - p[..., 1])) - .003; e = cap(q, (.40 * h, s.ny + .45 * h, -.02 * h), (.50 * h, s.ny + .45 * h, -.02 * h), .095 * h, .085 * h); e = np.maximum(e, np.abs(q[..., 0] - .45 * h) - .045 * h) - .002; return U(b, e, .008)
-    pcs.append(sculpte('casque', casque, (-.21, s.ny + .28 * h, -.06), (.21, s.H + .045, .05), .0036, 1500, lambda p, n, A: (bande(np.tile(hexa('#e9e3f1'), (len(p), 1)), np.abs(np.abs(p[..., 0]) - .435 * h), '#4a4356', .012 * h), np.full(len(p), .38), np.zeros(len(p)), bruit(p, 90) * .0001), ['tete']))
-    return s, pcs, dict(nom='Simon', visage=dict(trait='#17121f', oeil=dict(x=.168, y=.56, l=.102, h=.088, r=.076, t=.021, iris='#5b4f74', iris2='#8d7cae', lueur='#b49bff', monte=.10, cerne='#8f7ea6'), sourcil=dict(l=.092, e=.018, y=.026, col='#1d1827'), bouche=dict(y=.795, l=.062, t=.009), base=dict(h=.78, m=.45, asy=.6)), chaines=[[*c] for c in ch] + [['ep_1']])
+"""Simon, d'après sa fiche dessinée : tête large, pointes massives, baggy anguleux, étoile de lancer."""
+from trait import *
+ENCRE = '#1b1424'; NOIR, VESTE, CLAIR, PANT, GRIS = '#2c2438', '#322a40', '#e9e2ee', '#625d6b', '#a39dac'
+def fabrique():
+    s = rig(H=1.50, tete=.33, epaule=.125, hanche=.084, jambe=.45, bras=.2, avant=.19, main=.080, pied=.19, cou=.03); M = []; ny, hy, sy = s.ny, s.hy, s.sy; Hc = V3(0, ny + .163, -.004); R = V3(.176, .166, .168)
+    def tp(az, el, r=1.): a, e = math.radians(az), math.radians(el); return Hc + R * r * V3(math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))
+    # ── tête ──
+    tete = boule('tete', Hc, R, CLAIR, 'tete', n=32, m=22, deforme=lambda d: np.stack([1 + .03 * np.exp(-((d[:, 1] + .25) / .35) ** 2), np.where(d[:, 1] < 0, .97, 1.), 1 - .05 * np.maximum(d[:, 2], 0) ** 4], 1)); tete.face = (2.3, Hc[1] + R[1], R[1] * 2); M.append(tete)
+    M.append(tuyau('cou', [(0, ny + .05, -.01), (0, sy - .06, -.012)], [(0, .05, .048), (1, .056, .05)], CLAIR, ['tete', 'cou', 'torse'], n=12, anneaux=4, plume=.5))
+    # ── cheveux ──
+    def pc(c):
+        c.fond(NOIR); c.degrade(.0, .55, '#40354f', .55, 0.)
+        for a, e in ((52, 3.4), (90, 4.6), (128, 3.)): c.trait([(a, .16), (a + (90 - a) * .3, .55), (90 + (a - 90) * .25, .93)], e, ENCRE, (.2, 1, .1))
+        c.trait([(232, .1), (262, .5), (270, .9)], 4, ENCRE); c.trait([(300, .15), (285, .6), (272, .92)], 3.4, ENCRE)
+    calotte = boule('calotte', Hc + [0, .006, -.006], R * [1.075, 1.085, 1.09], NOIR, 'tete', n=28, m=18, deforme=lambda d: 1 - .17 * ss(.0, .16, d[:, 2] - .30 - .62 * np.maximum(d[:, 1], 0) ** 1.4 + .35 * np.maximum(-d[:, 1], 0)) * ss(-1.2, -.6, -np.abs(d[:, 1]))); M.append(calotte)
+    L = lambda nom, P, w, ep=.42, att='tete', n=10, **k: M.append(lame(nom, P, w, ep, ('c', Hc - [0, .02, .02]), pc, att, n=n, **k))
+    ch = {}
+    def os_ch(nom, pts):
+        l = []; p = 'tete'
+        for i in range(len(pts) - 1): o = f'{nom}{i}'; s.os(o, p, pts[i], pts[i + 1]); p = o; l.append(o)
+        ch[nom] = l; return ('chaine', ['tete', *l])
+    # grandes pointes vers l'arrière
+    def pique(nom, P, w, ep=.5, n=10): a = os_ch('ch_' + nom, [P[1], P[2], P[3]] if len(P) > 3 else [P[1], P[2]]); L(nom, P, w, ep, a, n)
+    pique('haut', [tp(0, 72, .98), tp(180, 84, 1.34), tp(180, 56, 1.80), tp(180, 40, 2.62)], [.09, .150, .115, 0], .46)
+    for g, S in ((1, 'G'), (-1, 'D')):
+        pique('sup' + S, [tp(58 * g, 62, .98), tp(106 * g, 60, 1.34), tp(126 * g, 40, 1.86), tp(130 * g, 28, 2.62)], [.07, .128, .098, 0], .48)
+        pique('mil' + S, [tp(86 * g, 30, .98), tp(112 * g, 20, 1.32), tp(124 * g, 4, 1.80), tp(128 * g, -4, 2.50)], [.06, .120, .090, 0], .48)
+        pique('bas' + S, [tp(108 * g, 0, .98), tp(134 * g, -16, 1.24), tp(142 * g, -36, 1.66), tp(144 * g, -46, 2.36)], [.05, .100, .074, 0], .48)
+    pique('nuque', [tp(180, 10, 1.0), tp(180, -14, 1.32), tp(180, -36, 1.72), tp(180, -46, 2.42)], [.07, .120, .088, 0], .44)
+    # frange
+    L('fr0', [tp(8, 70, 1.05), tp(4, 44, 1.17), tp(-4, 20, 1.17), tp(-5, -7, 1.12)], [.045, .066, .046, 0], .34)
+    L('fr1', [tp(-16, 72, 1.05), tp(-30, 46, 1.17), tp(-47, 26, 1.20), tp(-66, 12, 1.24), tp(-86, 10, 1.60)], [.05, .068, .056, .04, 0], .36, n=12)
+    L('fr2', [tp(26, 70, 1.05), tp(32, 44, 1.18), tp(40, 22, 1.19), tp(33, -1, 1.13)], [.045, .062, .046, 0], .34)
+    L('fr3', [tp(50, 62, 1.05), tp(60, 38, 1.18), tp(66, 14, 1.2), tp(58, -14, 1.14)], [.04, .056, .042, 0], .34)
+    L('fr4', [tp(-48, 60, 1.03), tp(-60, 34, 1.15), tp(-66, 8, 1.17), tp(-57, -14, 1.13)], [.04, .052, .038, 0], .34)
+    for g, S in ((1, 'G'), (-1, 'D')):  # longues mèches des tempes, bout retroussé
+        P = [tp(80 * g, 26, 1.05), tp(76 * g, -4, 1.16), tp(70 * g, -34, 1.22), tp(58 * g, -58, 1.42), tp(46 * g, -56, 1.62)]; a = os_ch('ch_tempe' + S, [P[1], P[2], P[3]]); L('tempe' + S, P, [.036, .046, .040, .022, 0], .42, a, 12)
+        P = [tp(100 * g, 6, 1.04), tp(98 * g, -26, 1.18), tp(94 * g, -50, 1.42), tp(104 * g, -58, 1.72)]; L('mech' + S, P, [.036, .046, .03, 0], .42, a, 10)
+    # grande mèche en croissant
+    P = [(.012, 1.485, .035), (-.052, 1.555, .04), (-.066, 1.640, .034), (-.012, 1.715, .02), (.065, 1.728, .01), (.118, 1.700, .004)]; a = os_ch('ch_epi', [P[0], P[2], P[4]]); M.append(lame('epi', P, [.008, .021, .027, .024, .014, 0], .55, (.35, .1, 1), pc, a, n=16))
+    # ── casque audio ──
+    A = [Hc + R * 1.175 * V3(math.sin(q), math.cos(q), .16 + .10 * math.cos(q)) for q in np.radians(np.linspace(-84, 84, 15))]; M.append(tuyau('arceau', A, [(0, .017, .007), (.5, .021, .008), (1, .017, .007)], CLAIR, 'tete', n=8, anneaux=16, sq=4, devant=(0, 0, 1), lisse_chemin=1, brille=.5))
+    for g in (1, -1):
+        o = Hc + [g * R[0] * 1.20, -.004, .020]; ct = [(-.034, -.060), (.034, -.060), (.047, -.044), (.047, .044), (.034, .060), (-.034, .060), (-.047, .044), (-.047, -.044)]; M.append(extrude('coque', ct, .030, .008, (o, (0, 0, -g), (0, 1, 0)), lambda c: (c.fond(CLAIR), c.forme([(.27, .2), (.73, .2), (.80, .3), (.80, .7), (.73, .8), (.27, .8), (.2, .7), (.2, .3)], '#cfc7d6', trait=3)), 'tete', brille=.4)); M.append(extrude('coussin', [(x * .9, y * .9) for x, y in ct], .022, .006, (o - [g * .024, 0, 0], (0, 0, -g), (0, 1, 0)), VESTE, 'tete'))
+    # ── gilet ──
+    def pg(c):
+        c.fond(VESTE)
+        for a in (-62, 62): c.trait([(a * 1.06, .30), (a * .98, .44), (a * .72, .52)], 4.2)  # plis de poitrine
+        c.trait([(10, .60), (30, .53), (47, .43)], 4.6); c.trait([(12, .80), (34, .73), (56, .70)], 4.6); c.trait([(-12, .56), (-22, .60), (-34, .58)], 4.); c.trait([(60, .90), (72, .80), (78, .66)], 3.6)
+        for g in (1, -1): c.forme([(g * 38, .68), (g * 45, .665), (g * 56, .875), (g * 49, .89)], '#241d30', trait=4)
+        for g in (1, -1): c.trait([(g * 100, .22), (g * 96, .5), (g * 100, .98)], 3.6)
+        c.trait([(180 - 26, .18), (180 - 60, .22)], 4); c.trait([(-154, .18), (-120, .22)], 4); c.ligne([(-180, .16), (180, .16)], .1); c.trait([(150, .45), (170, .52), (178, .50)], 4); c.trait([(-130, .7), (-150, .76), (-172, .74)], 4)
+        c.forme([(-7.5, -.02), (7.5, -.02), (7.5, 1.02), (-7.5, 1.02)], '#241d30'); n = 21
+        for i in range(n): t = .02 + i / n; c.forme([(-5.2, t), (5.2, t), (5.2, t + .028), (-5.2, t + .028)], GRIS)
+        for g in (1, -1): c.ligne([(g * 7.5, 0), (g * 7.5, 1)], 3)
+    M.append(tuyau('gilet', [(0, sy + .012, -.012), (0, hy + .075, 0)], [(0, .062, .058, 0, 0), (.055, .108, .076), (.12, .137, .090), (.24, .144, .099), (.50, .136, .100), (.78, .138, .098), (1, .146, .104)], pg, ['bassin', 'colonne', 'torse'], n=26, anneaux=16, sq=2.45, net=.5, bouts=(True, True), dur=.05))
+    M.append(tuyau('bas_gilet', [(0, hy + .092, 0), (0, hy + .040, 0)], [(0, .146, .104), (.12, .152, .110), (.88, .152, .110), (1, .140, .10)], lambda c: (c.fond(GRIS), c.cotes(.0, 1., 40, 3, pente=5)), ['bassin', 'colonne'], n=26, anneaux=5, sq=2.45, net=1))
+    # col de sweat clair, capuche dans le dos
+    for i, (y, r, e, h) in enumerate(((sy + .020, .088, .021, .030), (sy - .004, .110, .020, .027))):
+        q = np.radians(np.linspace(-158, 158, 20)) + math.pi; P = [(math.sin(a) * r * 1.03, y + .018 * (1 - math.cos(a)) / 2 * (1 if i == 0 else .7) - .026 * (max(0, math.cos(a)) ** 3), math.cos(a) * r * .92 - .008) for a in np.radians(np.linspace(14, 346, 22))]; M.append(tuyau(f'col{i}', P, [(0, .010, h * .8), (.08, e, h), (.5, e * 1.2, h * 1.15), (.92, e, h), (1, .010, h * .8)], lambda c: (c.fond(CLAIR), c.trait([(0, .1), (20, .3), (0, .5), (-20, .7), (0, .92)], 3), c.trait([(70, .15), (55, .34)], 3), c.trait([(60, .85), (75, .66)], 3)), ['cou', 'torse'], n=10, anneaux=22, devant=(0, 1, 0), lisse_chemin=1, dur=.02))
+    M.append(boule('capuche', (0, sy - .045, -.115), (.118, .082, .058), lambda c: (c.fond(CLAIR), c.trait([(-150, .45), (180 - 360, .62)], 4), c.trait([(150, .45), (180, .62)], 4), c.trait([(170, .3), (150, .5), (120, .6)], 3.5), c.trait([(-170, .3), (-150, .5), (-120, .6)], 3.5)), 'torse', n=20, m=12, deforme=lambda d: np.stack([1 - .25 * np.maximum(-d[:, 1], 0), np.ones(len(d)), np.ones(len(d))], 1)))
+    # tirette de fermeture + étoile
+    M.append(extrude('tirette', [(-.012, .030), (.012, .030), (.026, -.028), (-.026, -.028)], .012, .004, ((-.022, sy - .075, .102), (1, .12, .1), (-.1, 1, -.12)), lambda c: (c.fond('#a9a3b2'), c.forme([(.34, .55), (.62, .55), (.68, .78), (.30, .78)], VESTE, trait=4)), 'torse', brille=.6))
+    et = []
+    for k in range(4): a = math.radians(45 + 90 * k + 8); e = .082 if k in (0, 1) else .062; et += [(math.cos(a) * e, math.sin(a) * e), (math.cos(a + .30) * e * .62, math.sin(a + .30) * e * .62), (math.cos(a + .785) * .026, math.sin(a + .785) * .026), (math.cos(a + 1.27) * (.062 if k in (1, 2) else .082) * .62, math.sin(a + 1.27) * (.062 if k in (1, 2) else .082) * .62)]
+    def pe(c): c.fond('#f4eff8'); m = np.array(et); mn, mx = m.min(0), m.max(0); o = (0 - mn) / (mx - mn); q = lambda r, n=20: [(o[0] + math.cos(a) * r / (mx - mn)[0], 1 - o[1] - math.sin(a) * r / (mx - mn)[1]) for a in np.linspace(0, 2 * np.pi, n)]; c.forme(q(.017), '#4d4460', trait=4)
+    M.append(extrude('etoile', et, .018, .005, ((.066, sy - .100, .100), (1, 0, -.35), (0, 1, .10)), pe, 'torse', brille=.8))
+    # ── manches ──
+    a, b, w = s.P['bras_G'], s.P['avant_G'], s.P['main_G']; d = s.d; P = [a - d * .035 + [0, .004, 0], a, b, w - d * .004]
+    def pm(c):
+        c.fond(CLAIR)
+        for A in (0, 175): c.trait([(A - 50, .50), (A - 8, .455), (A + 26, .50), (A + 58, .475)], 4.4, plein=(.1, 1, .8, .1)); c.trait([(A + 20, .555), (A + 48, .575)], 3.4)
+        c.trait([(-20, .80), (18, .83), (50, .80)], 4); c.trait([(130, .74), (158, .79), (178, .78)], 4); c.trait([(70, .16), (88, .24), (84, .34)], 3.6); c.trait([(-100, .2), (-84, .28)], 3.4); c.trait([(-70, .87), (-40, .84)], 3.4)
+    m = tuyau('manche_G', P, [(0, .044, .046), (.10, .059, .060), (.26, .060, .059), (.42, .054, .054), (.49, .046, .048), (.55, .061, .060), (.72, .064, .062), (.86, .067, .064), (.95, .063, .060), (1, .050, .048)], pm, ['torse', 'epaule_G', 'bras_G', 'avant_G'], n=18, anneaux=20, net=.75, dur=.022); M += [m, reflet(m)]
+    m = tuyau('poignet_G', [w - d * .018, w + d * .016], [(0, .046, .044), (.2, .049, .047), (.85, .046, .044), (1, .036, .034)], lambda c: (c.fond(CLAIR), c.ligne([(-180, .14), (180, .14)], 2.4), c.cotes(.2, .95, 18, 2)), 'avant_G', n=16, anneaux=4, net=1); M += [m, reflet(m)]
+    M += mains(s, CLAIR, ep=1.35)
+    # ── pantalon ──
+    h, k, an = s.P['cuisse_G'], s.P['jambe_G'], s.P['pied_G']
+    def pp(c):
+        c.fond(PANT)
+        c.trait([(-52, .10), (-20, .16), (16, .14)], 5); c.trait([(-60, .20), (-30, .235), (-8, .22)], 4.2); c.trait([(-30, .45), (4, .50), (38, .46)], 4.6); c.trait([(-14, .555), (16, .585)], 3.8); c.trait([(-60, .86), (-22, .70), (14, .685), (22, .80)], 5.2, plein=(.1, 1, .9, .2)); c.trait([(28, .92), (44, .80), (58, .76)], 4.4); c.trait([(-40, .95), (-10, .88), (16, .91)], 4.6)
+        c.trait([(150, .16), (178, .22)], 4.6); c.trait([(-178, .22), (-140, .12)], 4.6); c.trait([(140, .52), (172, .47), (180, .48)], 4.6); c.trait([(-180, .48), (-140, .54)], 4.4); c.trait([(-160, .62), (-130, .58)], 3.8); c.trait([(130, .9), (160, .74), (180, .76)], 5); c.trait([(-180, .85), (-150, .92), (-120, .84)], 4.6)
+        z = [(0, 0), (.07, 5), (.46, 0), (.50, -8), (.56, 4), (.88, -4), (.93, 8), (1, 2)]; g = [(90 + o, t) for t, o in z]; c.forme([(a - 15, t) for a, t in g] + [(a + 15, t) for a, t in g[::-1]], CLAIR); c.ligne([(a - 15, t) for a, t in g], 4.6); c.ligne([(a + 15, t) for a, t in g], 4.6)
+    m = tuyau('jambe_G', [h + [-.006, .062, 0], h + [.006, -.05, .002], k + [.016, 0, .006], an + [.016, .150, .004]], [(0, .084, .104), (.16, .096, .110), (.38, .092, .102), (.47, .078, .090), (.55, .098, .108), (.74, .108, .114), (.88, .122, .124), (.95, .108, .110), (1, .060, .062)], pp, ['bassin', 'cuisse_G', 'jambe_G'], n=20, anneaux=20, sq=2.3, net=.7, dur=.03); m.v[:, 0] = np.maximum(m.v[:, 0], .006); M += [m, reflet(m)]
+    M.append(tuyau('hanches', [(0, hy + .066, 0), (0, hy - .062, 0)], [(0, .142, .102), (.45, .150, .108), (.8, .125, .098), (1, .06, .07)], lambda c: (c.fond(PANT), c.trait([(-46, .42), (-8, .72), (8, .72)], 5), c.trait([(56, .44), (20, .60), (-10, .78)], 4.6), c.forme([(22, .16), (56, .16), (56, .40), (22, .38)], PANT, trait=3.4)), 'bassin', n=24, anneaux=6, sq=2.4, net=.6))
+    m = tuyau('cheville_G', [an + [.012, .185, .004], an + [.006, .088, .006]], [(0, .060, .062), (.25, .068, .070), (.8, .066, .068), (1, .058, .060)], lambda c: (c.fond('#7d7787'), c.cotes(0, 1, 22, 3, pente=4)), 'jambe_G', n=16, anneaux=5, net=1); M += [m, reflet(m)]
+    # pan de chemise à damier
+    def pk(c):
+        c.fond('#4a4058')
+        for i in range(10):
+            for j in range(8):
+                if (i + j) % 2: c.forme([(i / 10, j / 8), ((i + 1) / 10, j / 8), ((i + 1) / 10, (j + 1) / 8), (i / 10, (j + 1) / 8)], '#2c2438')
+    M.append(extrude('pan', [(-.075, .05), (.055, .05), (.040, -.028), (-.030, -.074), (-.082, -.110)], .008, .002, ((-.120, hy - .002, .122), (.86, 0, .50), (.02, 1, -.02)), pk, ['bassin', 'cuisse_D']))
+    for m in chaussure(s, dessus='#2e2639', L=.315, l=.072, h=.060, tige=.185): M += [m, reflet(m)]
+    V_ = dict(trait=ENCRE, peau=CLAIR, oeil=dict(x=.205, y=.535, l=.158, h=.130, iris='#5a5266', pupille='#2a2333', rx=.34, ry=.80, repos=.42, queue=.10, iy=-.18, vers=.05), base=dict(c=.8, w=1., rx=0), bouche=dict(y=.80, l=.085, t=.011))
+    return s, M, dict(nom='Simon', visage=V_, chaines=list(ch.values()), souples={c[0]: dict(raide=150, amorti=9, max=.45) for c in ch.values()}, encre=ENCRE)
