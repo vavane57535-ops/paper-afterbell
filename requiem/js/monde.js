@@ -8,7 +8,7 @@ const VS = /*glsl*/`
 precision highp float; precision highp sampler3D;
 in vec4 couleur; in vec4 mat4x; uniform float uT, uNeon; uniform vec3 uVent; uniform vec2 uUVd;
 #ifndef OBJET
-in vec2 carte; in vec4 bords; out vec2 vL; out vec4 vBord; uniform lowp sampler2D uCarteL; out vec3 vSom;
+in vec2 carte; in vec4 bords; out vec2 vL; out vec4 vBord; uniform sampler2D uCarteL; out vec3 vSom;
 #endif
 #ifdef USE_INSTANCING
 in vec3 teinte;
