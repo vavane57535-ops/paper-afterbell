@@ -105,7 +105,7 @@ def fabrique():
     M.append(tuyau('fourche', [(0, hy + .05, 0), (0, hy - .055, 0)], [(0, .125, .102), (.6, .130, .098), (1, .06, .07)], PANT, 'bassin', n=18, anneaux=4, sq=2.3, net=.6))
     M.append(tuyau('jarretiere', [h * [-1, 1, 1] + V3(-.004, -.135, .002), h * [-1, 1, 1] + V3(-.004, -.175, .002)], [(0, .080, .092), (1, .078, .090)], lambda c: (c.fond(NUIT2), c.ligne([(-180, .5), (180, .5)], 3, SANGLE)), 'cuisse_D', n=16, anneaux=2, net=1)); M.append(extrude('etui', [(-.030, .06), (.034, .06), (.030, -.05), (.012, -.085), (-.020, -.085), (-.032, -.04)], .040, .010, (h * [-1, 1, 1] + V3(-.092, -.150, .008), (0, 0, 1), (.06, 1, 0)), lambda c: (c.fond(NUIT2), c.ligne([(0, .35), (1, .30)], 5, SANGLE), c.forme([(.3, .10), (.7, .10), (.7, .24), (.3, .24)], METAL, trait=4)), 'cuisse_D'))
     # ── rangers ──
-    M_ = chaussure(s, semelle='#8791ac', dessus=NUIT2, langue=GILET, oeillets=None, L=.330, l=.074, h=.068, tige=.18); M += [q for m in M_[:4] for q in (m, reflet(m))]
+    M_ = chaussure(s, semelle='#4d5672', dessus=NUIT2, langue=GILET, oeillets=None, L=.330, l=.074, h=.068, tige=.18); M += [q for m in M_[:4] for q in (m, reflet(m))]
     def pbo(c): c.fond(NUIT2); [(c.forme([(-190, t), (190, t), (190, t + .11), (-190, t + .11)], GILET, trait=4), c.forme([(28, t - .02), (58, t - .02), (58, t + .13), (28, t + .13)], METAL, trait=3.4)) for t in (.14, .42, .70)]; c.trait([(-20, .28), (0, .34), (18, .28)], 3.6)
     M += deux(tuyau('tige_G', [an + [.004, .290, .000], an + [.004, .160, .004], an + [.004, .060, .008]], [(0, .074, .076), (.06, .082, .085), (.5, .068, .074), (1, .066, .074)], pbo, ['jambe_G', 'pied_G'], n=16, anneaux=7, net=.3, brille=.35, dur=.02))
     # ── queue de démon, dard bleu ──

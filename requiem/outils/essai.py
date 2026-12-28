@@ -21,6 +21,6 @@ m.pose('tableau', (-4.86, 1.75, 5), 90, solide=False)
 for i in range(22): m.pose('casier', (-7.6 + i * .42, 0, -1.36), 0) if i not in (9, 10) else None
 for x in (-5.5, -1.5, 2.5, 6.5): m.pose('neon', (x, H - .03, 0), 0); m.lampe((x, H - .08, 0), '#fff3e2', 2.2, 'normal', 'plaque', taille=(1.16, .12), halo=.5)
 for x in (-3, 0.5): m.pose('neon', (x, H - .03, 4), 90); m.pose('neon', (x, H - .03, 6.8), 90); [m.lampe((x, H - .08, z), '#fff3e2', 2.2, 'normal', 'plaque', taille=(1.16, .12), rot=90, halo=.5) for z in (4, 6.8)]
-m.lampe((0, 0, 0), '#8fa4ff', .5, 'nuit', 'soleil', r=.012, dir=(-.35, -.75, -.9)); m.lampe((-7.8, 2.6, 0), '#ff3020', 2.5, 'alarme', r=.08, halo=.5); m.lampe((3.8, 2.7, 0), '#ff3020', 2.5, 'alarme', r=.08, halo=.5)
+m.lampe((0, 0, 0), '#8fa4ff', .5, 'nuit', 'soleil', r=.012, dir=(-.35, -.75, -.9)); m.lampe((-7.8, 2.6, 0), '#ff3020', 1.1, 'alarme', r=.08, halo=.5); m.lampe((3.8, 2.7, 0), '#ff3020', 1.1, 'alarme', r=.08, halo=.5)
 m.repere('depart', (0, 0, 0), 180); m.repere('classe', (0, 0, 7.8), 180)
 m.cuire(apercu='apercu' in sys.argv)

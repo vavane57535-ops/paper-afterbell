@@ -2,7 +2,7 @@
 from ski import *
 ENCRE = '#14111e'; POIL, SOMBRE, CLAIR, PATTE, BANDE, COL, COL2, OSS, FER, FER2, GRIFFE, NEZ, OREILLE, GUEULE = '#4f5877', '#2c3047', '#a3abc9', '#2a2c40', '#e6e0ee', '#6b3048', '#4a2036', '#e4dccb', '#7f889f', '#59617a', '#f1edf5', '#14111b', '#8a6480', '#3a1c30'
 def fabrique():
-    s = rig(H=3.2, tete=.60, epaule=.54, hanche=.24, jambe=.44, bras=.68, avant=.64, main=.26, pied=.52, cou=.10); cheville(s, .17); bouge(s, ['cou'], (0, -.03, .12)); bouge(s, ['tete'], (0, -.14, .42)); M = []; hy, sy = s.hy, s.sy; Hc = s.P['tete'] + V3(0, .17, .02); R = V3(.335, .285, .295); tp = sur(Hc, R); chs = []; sou = {}; T3 = ['bassin', 'colonne', 'torse']
+    s = rig(H=3.2, tete=.60, epaule=.54, hanche=.24, jambe=.44, bras=.58, avant=.51, main=.24, pied=.52, cou=.10); cheville(s, .17); bouge(s, ['cou'], (0, -.03, .12)); bouge(s, ['tete'], (0, -.14, .42)); M = []; hy, sy = s.hy, s.sy; Hc = s.P['tete'] + V3(0, .17, .02); R = V3(.335, .285, .295); tp = sur(Hc, R); chs = []; sou = {}; T3 = ['bassin', 'colonne', 'torse']
     # ── dessins de la fourrure ──
     pn = fond_grad(SOMBRE, '#1c1d2d', .5, ((60, 13), (118, 10)), ENCRE, '#3f4666'); pp = fond_grad(POIL, SOMBRE, .62, ((66, 11),), ENCRE); pk = fond_grad(CLAIR, '#7d86a8', .5, ((64, 9),), ENCRE)
     def pi(nom, P, w, ep=.5, i0=None, p=pn, n=9, att='tete', racine='tete', fe='cri', de=None, **k):
@@ -31,7 +31,7 @@ def fabrique():
             w = np.interp(u, [0, .4, .85, 1], [.165, .118, .086, .058]); p = j0 + (j1 - j0) * u + V3(g * w * .80, .018, 0); M.append(cone('croc', [p, p + V3(g * .010, h * .55, .008), p + V3(g * .004, h, 0)], r, GRIFFE, 'machoire', n=5, plume=1., brille=.6))
         for x in (.032,): p = m1 + V3(g * x, -.030, -.005); M.append(cone('croc', [p, p + V3(0, -.035, .012), p + V3(-g * .004, -.066, .006)], .017, GRIFFE, 'tete', n=5, plume=.9, brille=.6))
         # arcades sombres
-        M.append(lame('arcade', [tp(7 * g, 6, 1.02), tp(22 * g, 22, 1.10), tp(44 * g, 31, 1.13), tp(66 * g, 40, 1.24)], [.022, .046, .040, 0], .7, ('c', Hc), SOMBRE, 'tete', n=7, c=6, plume=1.6))
+        M.append(lame('arcade', [tp(13 * g, 11, 1.02), tp(26 * g, 25, 1.10), tp(46 * g, 33, 1.13), tp(68 * g, 42, 1.26)], [.022, .046, .040, 0], .7, ('c', Hc), SOMBRE, 'tete', n=7, c=6, plume=1.6))
         # joues en pointes
         for az, el, L_, w in ((78, -8, .40, .085), (82, -36, .36, .085), (64, -62, .30, .075)): a = tp(az * g, el, .98); o = nz((a - Hc) / R); M.append(lame('joue', [a - o * .05, a + o * .10 + V3(0, .0, -.05), a + o * .22 + V3(0, -.05, -.14), a + o * L_ + V3(0, -.13, -.24)], [w * .7, w, w * .7, 0], .5, (0, .5, 1), pk, 'tete', n=7, c=6, feuille='poilc', plume=1.8))
     # ── oreilles immenses ──
@@ -58,21 +58,21 @@ def fabrique():
             for a, t in ((84, .34), (100, .50), (78, .64), (130, .40), (150, .60)): c.trait([(g * a - 9, t - .025), (g * a, t + .035), (g * a + 9, t - .03)], 10, lisse=False)
         c.forme([(185, -.1), (150, .1), (164, .25), (148, .38), (166, .52), (156, .66), (180, .9), (185, .9)], SOMBRE); c.forme([(-185, -.1), (-150, .1), (-164, .25), (-148, .38), (-166, .52), (-156, .66), (-180, .9), (-185, .9)], SOMBRE)
         for i in range(3): c.trait([(16 + i * 9, .40 + i * .012), (30 + i * 9, .47 + i * .012), (40 + i * 9, .56 + i * .012)], 12, '#8e4a5e', (.1, 1, .1))
-    M.append(tuyau('buste', [(0, sy + .02, -.03), (0, 2.28, -.05), (0, 1.98, -.01), (0, 1.70, .02), (0, hy - .10, -.02)], [(0, .24, .20), (.10, .44, .33), (.30, .535, .43), (.52, .43, .36), (.72, .31, .28), (.86, .34, .30), (1, .28, .24)], pb, T3, n=26, anneaux=18, sq=2.2, net=.45, plume=2., dur=.09, lisse_chemin=1))
+    M.append(tuyau('buste', [(0, sy + .02, -.03), (0, 2.28, -.05), (0, 1.98, -.01), (0, 1.70, .02), (0, hy - .10, -.02)], [(0, .24, .20), (.10, .44, .33), (.30, .535, .43), (.52, .43, .36), (.72, .31, .28), (.86, .34, .30), (1, .28, .24)], pb, T3, n=22, anneaux=14, sq=2.2, net=.45, plume=2., dur=.09, lisse_chemin=1))
     # poitrail en pointes claires
     for y, r, rz, A, L_, w in ((2.33, .34, .36, (-34, 0, 34), .42, .13), (2.12, .40, .41, (-50, -18, 18, 50), .40, .125), (1.90, .38, .37, (-34, 0, 34), .36, .115)): rang(M, 'poitrail', (0, y, -.01), r, rz, A, L_, w, pk, ['torse', 'colonne'], d=(0, -1, .10), feuille='poilc', plume=1.7, ep=.34, ouvre=.20)
     # dos : pics de la nuque aux reins
     for i, (y, z, l, w) in enumerate(((2.58, -.18, .74, .19), (2.34, -.32, .78, .20), (2.06, -.38, .66, .18), (1.80, -.32, .50, .15))):
         P = [(0, y + .06, z + .12), (0, y + .10, z - .16), (0, y + .02, z - .40 * l / .7), (0, y - .10, z - l)]; pi('dos%d' % i, P, [w * .7, w, w * .7, 0], .55, 1, att='torse', racine='torse' if y > 2 else 'colonne', de=(0, 1, -.4))
         for g in (1, -1):
-            if i < 3: a = V3((.20 + .05 * (i == 1)) * g, y - .02, z + .06); M.append(lame('dosl', [a + V3(-.03 * g, .02, .10), a + V3(.07 * g, .06, -.12), a + V3(.13 * g, -.02, -.32), a + V3(.20 * g, -.16, -.56)], [w * .6, w * .82, w * .55, 0], .5, (.7 * g, .7, -.4), pn, 'torse' if y > 2 else 'colonne', n=8, feuille='cri', plume=2.))
+            if i < 3: a = V3((.20 + .05 * (i == 1)) * g, y - .02, z + .06); M.append(lame('dosl', [a + V3(-.03 * g, .02, .10), a + V3(.07 * g, .06, -.12), a + V3(.13 * g, -.02, -.32), a + V3(.20 * g, -.16, -.56)], [w * .6, w * .82, w * .55, 0], .5, (.7 * g, .7, -.4), pn, 'torse' if y > 2 else 'colonne', n=7, feuille='cri', plume=2.))
     # ── col déchiré ──
     dent = lambda a: -.15 + .15 * np.abs(((a / 24) % 2) - 1) * 2 * (.6 + .4 * np.sin(a * 3.1))
     def pc(c):
         c.fond(COL); c.degrade(.35, 1., COL2, 0., 1.); c.ligne([(0, .12), (360, .12)], 9); c.cotes(.0, .10, 60, 6, ENCRE, 0)
         for a in (60, 110, 150, 205, 250, 305): c.trait([(a, .2), (a + 8, .55), (a - 2, .9)], 12)
         for a, t in ((85, .5), (228, .45), (285, .6)): c.forme([(a - 5, t), (a, t - .07), (a + 6, t + .02), (a + 1, t + .08)], ENCRE); c.ligne([(a - 9, t - .06), (a + 9, t - .08)], 7, BANDE); c.ligne([(a - 9, t + .08), (a + 10, t + .06)], 7, BANDE)
-    M.append(ouvert('col', [(sy + .13, .30, .27, .06, 14), (sy + .02, .32, .31, .03, 18), (sy - .10, .50, .41, -.02, 20), (sy - .24, .66, .50, -.03, 24)], .030, pc, ['torse', 'cou', 'epaule_G', 'epaule_D'], n=30, bas=dent, anneaux=8, plume=1.8, dur=.07))
+    M.append(ouvert('col', [(sy + .13, .30, .27, .06, 14), (sy + .02, .32, .31, .03, 18), (sy - .10, .50, .41, -.02, 20), (sy - .24, .66, .50, -.03, 24)], .030, pc, ['torse', 'cou', 'epaule_G', 'epaule_D'], n=30, bas=dent, anneaux=6, plume=1.8, dur=.07))
     for g in (1, -1): M.append(extrude('revers', [(-.02, .10), (.13, .16), (.20, -.02), (.10, -.26), (.05, -.10)] if g > 0 else [(.02, .10), (-.13, .16), (-.20, -.02), (-.13, -.20), (-.04, -.12)], .030, .008, ((.13 * g, sy + .03, .365), (1, 0, -.35 * g), (0, 1, -.30)), lambda c: (c.fond(COL), c.trait([(.2, .2), (.5, .5), (.5, .9)], 10)), 'torse', plume=1.6, feuille='rev%d' % g))
     # ── bras ──
     a, b, w = s.P['bras_G'], s.P['avant_G'], s.P['main_G']; d = s.d; no = V3(math.sin(ANG), math.cos(ANG), 0)
@@ -81,16 +81,16 @@ def fabrique():
         for A, t in ((-20, .22), (30, .30), (80, .20), (-70, .34), (120, .30), (170, .22), (10, .60), (70, .66), (140, .60), (-120, .62)): c.trait([(A - 13, t - .022), (A, t + .03), (A + 13, t - .025)], 10, lisse=False)
     m = tuyau('bras_G', [a - d * .16 + V3(0, .02, 0), a, b, w + d * .02], [(0, .15, .17), (.12, .220, .235), (.28, .200, .205), (.50, .135, .140), (.62, .160, .165), (.82, .185, .185), (1, .115, .115)], pa, ['torse', 'epaule_G', 'bras_G', 'avant_G'], n=16, anneaux=14, net=.5, dur=.07, plume=2.); M += [m, miroite(m)]
     B = []; rang(B, 'epaule', a + d * .02, .20, .22, (-70, -20, 30, 80, 130), (.50, .42), .125, pn, ['epaule_G', 'bras_G'], d=nz(d + no * .10), X=no, Z=(0, 0, 1), feuille='cri', plume=1.9, ouvre=.42)
-    rang(B, 'coude', b - d * .10, .12, .13, (90, 150, 210, -150 + 360), .42, .095, pn, ['bras_G', 'avant_G'], d=nz(-d * .35 + no * .2 + V3(0, 0, -1)), X=no, feuille='cri', plume=1.8)
+    rang(B, 'coude', b - d * .10, .12, .13, (110, 160, 210), .42, .095, pn, ['bras_G', 'avant_G'], d=nz(-d * .35 + no * .2 + V3(0, 0, -1)), X=no, feuille='cri', plume=1.8)
     rang(B, 'poignet', b + d * .24, .165, .165, np.arange(7) * 360 / 7, (.44, .38), .115, pp, ['avant_G'], d=d, X=no, feuille='poil', plume=1.8, ouvre=.42)
     M += B + [miroite(q) for q in B]
-    for g in 'GD': M += patte(s, g, PATTE, GRIFFE, doigts=3, taille=1.08, Lg=.72, plume=1.7, gros=1.18)
+    for g in 'GD': M += patte(s, g, PATTE, GRIFFE, doigts=3, taille=1.10, Lg=.62, plume=1.7, gros=1.18)
     # bandage au bras droit
     q = lambda u: b + d * u
     for u, t in ((.0, .2), (.075, -.15), (.14, .1)): P = [q(u) + no * math.cos(z) * .172 + V3(0, 0, 1) * math.sin(z) * .176 + d * .03 * math.sin(z + t * 9) for z in np.linspace(0, 2 * math.pi, 15)]; r = sangle('bandeb', P, [nz(p - q(u)) for p in P], .042, .020, lambda c: (c.fond(BANDE), c.ligne([(.5, 0), (.45, 1)], 5), c.trait([(.1, .2), (.9, .3)], 5), c.trait([(.1, .7), (.9, .62)], 5)), ['bras_G', 'avant_G'], ferme=True, plume=1.2, dur=.07); M.append(miroite(r))
     # ── bandages du visage ──
     def pd(c): c.fond(BANDE); c.ligne([(.5, 0), (.40, .3), (.58, .6), (.5, 1)], 5); [c.trait([(.02, x), (.5, x + .012), (.98, x - .01)], 5) for x in (.12, .33, .52, .71, .88)]
-    for n_, h, w_, k in (((.12, 1, .30), .165, .046, 1.05), ((-.26, 1, .16), .172, .042, 1.07)): P, N = tour(Hc, R, n_, h, k); M.append(sangle('bande', P, N, w_, .018, pd, 'tete', ferme=True, plume=1.3))
+    for n_, h, w_, k in (((.12, 1, .34), .192, .046, 1.05), ((-.26, 1, .20), .196, .042, 1.07)): P, N = tour(Hc, R, n_, h, k); M.append(sangle('bande', P, N, w_, .018, pd, 'tete', ferme=True, plume=1.3))
     for u, i_ in ((.40, .02), (.55, -.02)): C_ = m0 + ax * lm * u + V3(0, 0, 0); r0 = np.interp(u, [0, .25, .55, .86], [.165, .142, .116, .106]) + .012; r1 = np.interp(u, [0, .25, .55, .86], [.105, .098, .088, .084]) + .014; P = [C_ + V3(*(lambda x, z: (x, z, 0))(*ellipse(z, r0, r1, 2.7))) + ax * i_ * math.sin(math.radians(z)) * 1.4 for z in np.linspace(-118, 118, 13)]; M.append(sangle('bandem', P, [nz(p - C_) for p in P], .038, .016, pd, 'tete', plume=1.2))
     o = tp(-128, 22, 1.10); P = [o, o + V3(-.12, -.10, -.14), o + V3(-.18, -.34, -.20), o + V3(-.30, -.55, -.16), o + V3(-.28, -.78, -.22)]; a_ = chaine_os(s, 'bandage', P[1:]); chs.append(a_); sou[a_[0]] = dict(raide=40, amorti=4, max=.8, poids=.8); M.append(sangle('boutb', P, (-.8, .2, -.5), [.045, .045, .04, .045, .02], .014, pd, ('chaine', ['tete', *a_]), m=11, plume=1.3))
     # ── jambes ──
@@ -98,9 +98,9 @@ def fabrique():
     def pj(c):
         c.fond(POIL); c.degrade(.55, .95, SOMBRE, 0., 1.)
         for A, t in ((0, .18), (50, .26), (100, .16), (150, .28), (-150, .2), (-60, .3), (20, .38), (80, .44), (140, .46)): c.trait([(A - 12, t - .02), (A, t + .028), (A + 12, t - .022)], 10, lisse=False)
-    m = tuyau('jambe_G', [h + V3(.0, .16, -.02), h + V3(.03, -.10, 0), k + V3(.02, 0, .02), an + V3(.01, .02, -.01)], [(0, .18, .23), (.16, .245, .285), (.36, .200, .225), (.52, .140, .160), (.66, .125, .140, 0, -.04), (.82, .098, .110, 0, -.06), (1, .110, .115)], pj, ['bassin', 'cuisse_G', 'jambe_G'], n=18, anneaux=16, sq=2.2, net=.5, dur=.07, plume=2.); m.v[:, 0] = np.maximum(m.v[:, 0], .012); M += [m, miroite(m)]
-    B = []; rang(B, 'cuisse', h + V3(.04, -.12, -.01), .215, .255, (50, 100, 150), (.46, .40), .135, pp, ['cuisse_G'], d=(.12, -1, -.05), feuille='poil', plume=1.8, ouvre=.30); rang(B, 'genou', k + V3(.02, .02, .02), .13, .15, (20, 80, 200, 150), .34, .10, pn, ['cuisse_G', 'jambe_G'], d=(.1, -1, -.2), feuille='cri', plume=1.8, ouvre=.35); rang(B, 'botte', an + V3(.01, .30, -.05), .095, .105, (0, 60, 120, 180, 240, 300), (.30, .26), .095, pn, ['jambe_G'], feuille='cri', plume=1.7, ouvre=.40); M += B + [miroite(q) for q in B]
-    M += rang([], 'hanche', (0, hy + .16, 0), .30, .27, (30, 75, 120, -30, -75, -120), (.44, .38), .135, pp, ['bassin', 'colonne'], feuille='poil', plume=1.8, ouvre=.30)
+    m = tuyau('jambe_G', [h + V3(.0, .16, -.02), h + V3(.03, -.10, 0), k + V3(.02, 0, .02), an + V3(.01, .02, -.01)], [(0, .18, .23), (.16, .245, .285), (.36, .200, .225), (.52, .140, .160), (.66, .125, .140, 0, -.04), (.82, .098, .110, 0, -.06), (1, .110, .115)], pj, ['bassin', 'cuisse_G', 'jambe_G'], n=16, anneaux=12, sq=2.2, net=.5, dur=.07, plume=2.); m.v[:, 0] = np.maximum(m.v[:, 0], .012); M += [m, miroite(m)]
+    B = []; rang(B, 'cuisse', h + V3(.04, -.12, -.01), .215, .255, (50, 100, 150), (.46, .40), .135, pp, ['cuisse_G'], d=(.12, -1, -.05), feuille='poil', plume=1.8, ouvre=.30); rang(B, 'genou', k + V3(.02, .02, .02), .13, .15, (20, 80, 150), .34, .10, pn, ['cuisse_G', 'jambe_G'], d=(.1, -1, -.2), feuille='cri', plume=1.8, ouvre=.35); rang(B, 'botte', an + V3(.01, .30, -.05), .095, .105, (0, 60, 120, 180, 240, 300), (.30, .26), .095, pn, ['jambe_G'], feuille='cri', plume=1.7, ouvre=.40); M += B + [miroite(q) for q in B]
+    M += rang([], 'hanche', (0, hy + .16, 0), .30, .27, (30, 75, 118, 158, -30, -75, -118, -158), (.44, .38), .135, pp, ['bassin', 'colonne'], feuille='poil', plume=1.8, ouvre=.30)
     # pieds
     x0 = an[0] + .01; B = [tuyau('pied', [(x0, .115, an[2] - .14), (x0, .13, an[2] + .06), (x0 + .01, .085, an[2] + .30)], [(0, .085, .080), (.35, .125, .115), (.8, .150, .085), (1, .125, .060)], PATTE, ['pied_G', 'orteil_G'], n=12, anneaux=6, devant=(0, 1, 0), sq=2.6, net=.6, plume=1.7, dur=.03)]
     for x in (-.088, 0, .088): p = V3(x0 + .01 + x, .066, an[2] + .31 - abs(x) * .4); B.append(boule('orteil', p, (.058, .062, .090), PATTE, 'orteil_G', n=9, m=7, plume=1.4)); B.append(cone('griffe', [p + V3(0, .012, .05), p + V3(x * .15, .030, .13), p + V3(x * .25, -.052, .215)], .034, GRIFFE, 'orteil_G', n=6, plume=1.1, brille=.5))

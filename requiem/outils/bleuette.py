@@ -1,16 +1,16 @@
 """Bleuette, élève : toute mince, queue-de-cheval bleue jusqu'aux chevilles, grande frange qui avale l'œil droit, nœud géant, blazer court, bras gauche en prothèse, bottines à talons."""
 from uniformes import *
 from ashura import coque
-PEAU, CHEV, PROF, CLAIR, BLEU, NUIT, NUIT2, BLANC, GRIS, METAL, METAL2 = '#f1ecf7', '#6f8fd8', '#3f56a4', '#a9c0f2', '#2f55c8', '#2f2a44', '#221d33', '#f0ebf6', '#8f86a3', '#a9a4b8', '#4a445c'
+PEAU, CHEV, PROF, CLAIR, BLEU, NUIT, NUIT2, BLANC, GRIS, METAL, METAL2 = '#f1ecf7', '#93a7dc', '#4d62ab', '#bccbf0', '#2f55c8', '#2f2a44', '#221d33', '#f0ebf6', '#8f86a3', '#a9a4b8', '#4a445c'
 def fabrique():
     p = Perso(1.52, tete=.335, R=(.176, .162, .165), epaule=.100, hanche=.068, jambe=.470, bras=.195, avant=.185, main=.076, pied=.165, cou=.038); s, ny, hy, sy, d = p.s, p.ny, p.hy, p.sy, p.d; p.tete(PEAU, joue=.02, menton=.99)
     # ── cheveux ──
-    p.cheveux = pcheveux(CHEV, PROF, racine=CLAIR); fr = pcheveux(CHEV, PROF, traits=3, t=.6, ep=4); long_ = pcheveux(CHEV, PROF, racine=CLAIR, traits=2, ep=6, t=.55); p.calotte(CHEV, (1.09, 1.10, 1.12))
+    p.cheveux = pcheveux(CHEV, PROF, racine=CLAIR); fr = pcheveux(CHEV, PROF, traits=2, t=.6, ep=3.6); long_ = pcheveux(CHEV, PROF, racine=CLAIR, traits=2, ep=6, t=.55); p.calotte(CHEV, (1.09, 1.10, 1.12))
     # chignon d'attache haut, à sa gauche, et immense queue en quatre pans
     base = p.tp(168, 48, 1.22)
-    for i, (x, z, w, y, tw) in enumerate(((.02, -.30, .100, .20, .10), (.16, -.24, .095, .30, .24), (-.12, -.25, .095, .26, -.20), (.06, -.17, .080, .42, .06))): p.meche(f'queue{i}', [base + [x * .1, -.02, .02], base + [x * .35, .075, -.075 + z * .1], base + [x * .7, .02, -.150 + z * .25], V3(x * 1.0 + .02, 1.10, z), V3(x * 1.35 + .02, .82, z * 1.02), V3(x * 1.2 + .02, .55, z * .95), V3(x * 1.7 + .02, y + .06, z * .9), V3(x * 1.7 + tw, y - .06, z * .72)], [.030, w * .72, w * 1.05, w * 1.12, w * 1.1, w * .98, w * .62, 0], .48, peint=long_, os=5, i0=2, suit='torse', n=16, raide=70, amorti=6, max=.5, poids=.7, feuille='queue', taille=(.22, 1.1))
+    for i, (x, z, w, y, tw) in enumerate(((.02, -.30, .100, .27, .10), (.16, -.24, .095, .36, .24), (-.12, -.25, .095, .33, -.20), (.06, -.17, .080, .46, .06))): p.meche(f'queue{i}', [base + [x * .1, -.02, .02], base + [x * .35, .075, -.075 + z * .1], base + [x * .7, .02, -.150 + z * .25], V3(x * 1.0 + .02, 1.10, z), V3(x * 1.35 + .02, .82, z * 1.02), V3(x * 1.2 + .02, .55, z * .95), V3(x * 1.7 + .02, y + .06, z * .9), V3(x * 1.7 + tw, y - .06, z * .72)], [.030, w * .72, w * 1.05, w * 1.12, w * 1.1, w * .98, w * .62, 0], .48, peint=long_, os=5, i0=3, suit='cou', n=16, raide=70, amorti=6, max=.5, poids=.7, feuille='queue', taille=(.22, 1.1))
     p.plus(tuyau('elastique', [base + [0, -.028, .034], base + [0, .012, -.012]], [(0, .052, .052), (.5, .060, .060), (1, .054, .054)], NUIT2, 'tete', n=12, anneaux=3, net=1, devant=(0, .5, .8)))
-    p.plus(noeud('noeud_tete', base + [0, .050, -.002], (1, .08, .05), (0, .85, -.5), (0, -.5, -.85), .170, 'tete', BLEU))
+    p.plus(noeud('noeud_tete', base + [0, .050, .006], (1, .08, .05), (0, .97, -.22), (0, -.22, -.97), .170, 'tete', BLEU))
     for g in (1, -1): p.meche(f'pan_n{g}', [base + [.02 * g, .03, -.03], base + [.075 * g, -.045, -.105], base + [.125 * g, -.16, -.120], base + [.150 * g, -.25, -.105]], [.018, .036, .042, .030], .2, peint=lambda c: (c.fond(BLEU), c.trait([(90, .1), (86, .7)], 4)), os=2, i0=0, n=8, dehors=(.3, .1, -1), feuille='pan', plume=.8, raide=70, poids=.8)
     # frange immense à droite, mèche fine à gauche
     p.meche('fr1', [(22, 72, 1.05), (-2, 56, 1.24), (-22, 34, 1.34), (-34, 6, 1.36), (-34, -24, 1.32), (-24, -52, 1.24), V3(-.055, ny - .035, .175)], [.050, .092, .112, .110, .088, .050, 0], .36, peint=fr, n=15, feuille='frange', taille=(.2, .36)); p.meche('fr2', [(-14, 70, 1.05), (-40, 50, 1.26), (-58, 24, 1.34), (-66, -6, 1.36), (-66, -38, 1.36), V3(-.165, ny - .10, .098), V3(-.120, ny - .20, .140)], [.05, .088, .096, .088, .070, .046, 0], .36, peint=fr, n=15, os=2, i0=4, feuille='frange', taille=(.2, .36))
@@ -29,7 +29,7 @@ def fabrique():
     # ── jupe à volant bleu, collants ──
     p.jupe(NUIT, NUIT2, .072, .505, (.110, .092), (.232, .208), 11, peint=lambda c: (c.ligne([(-180, .84), (180, .84)], 12, BLEU), c.ligne([(-180, .72), (180, .72)], 3.4, '#8f9fd0')))
     p.plus(tuyau('ceinture', [(0, hy + .092, 0), (0, hy + .052, 0)], [(0, .104, .086), (.15, .112, .094), (.85, .116, .098), (1, .108, .090)], NUIT2, 'bassin', n=20, anneaux=4, sq=2.3, net=1))
-    p.jambes('collant', lambda c: (c.fond('#cfc6de'), c.trait([(-34, .56), (2, .60), (32, .56)], 4), c.trait([(84, .3), (90, .7)], 3.4)), [(0, .054, .072), (.2, .055, .066), (.52, .037, .044), (.60, .040, .047), (.8, .035, .041), (1, .032, .038)], bas=.17, n=14, anneaux=10); p.hanches('#cfc6de', .095, .080, plume=0, y0=.02)
+    p.jambes('collant', lambda c: (c.fond('#4b4369'), c.trait([(-34, .56), (2, .60), (32, .56)], 4), c.trait([(84, .3), (90, .7)], 3.4)), [(0, .054, .072), (.2, .055, .066), (.52, .037, .044), (.60, .040, .047), (.8, .035, .041), (1, .032, .038)], bas=.17, n=14, anneaux=10); p.hanches(NUIT2, .095, .080, plume=0, y0=.02)
     # ── bras droit : manche de blazer ; bras gauche : prothèse ──
     def pm(c): c.fond(NUIT); plis_manche(c, '#6a6088', 4); c.bande(.88, .93, BLEU); c.ligne([(-180, .93), (180, .93)], 3)
     p.manche('manche', pm, [(0, .034, .038), (.10, .049, .052), (.32, .050, .050), (.48, .044, .046), (.56, .050, .050), (.85, .058, .058), (1, .060, .060)], cote='D', fin=-.012)

@@ -1,2 +1,3 @@
 import { essai } from './essai.js';
-export const CHAPITRES = [essai]; CHAPITRES.fond = 'essai';
+import { alice } from './alice.js';
+export const CHAPITRES = [alice, essai]; CHAPITRES.fond = 'internat';

@@ -41,11 +41,11 @@ class Perso:
         C, _ = le_long(np.array(pts, float), np.linspace(0, 1, n + 1)); l = []; q = pere
         for i in range(n): p.s.os(f'{nom}{i}', q, C[i], C[i + 1]); q = f'{nom}{i}'; l.append(q)
         p.ch.append(l); p.so[l[0]] = {**dict(raide=110, amorti=7.5, max=.5, poids=.6), **reg}; return l
-    def tete(p, peau, joue=.03, menton=.97, envergure=2.3, n=30, m=20, cou=(.050, .056), **k):
+    def tete(p, peau, joue=.03, menton=.97, envergure=2.3, n=28, m=17, cou=(.050, .056), **k):
         t = boule('tete', p.Hc, p.R, peau, 'tete', n=n, m=m, deforme=lambda d: np.stack([1 + joue * np.exp(-((d[:, 1] + .25) / .35) ** 2), np.where(d[:, 1] < 0, menton, 1.), 1 - .05 * np.maximum(d[:, 2], 0) ** 4], 1), **k); t.face = (envergure, p.Hc[1] + p.R[1], p.R[1] * 2); p.plus(t)
         if cou: p.plus(tuyau('cou', [(0, p.ny + .05, -.01), (0, p.sy - .06, -.012)], [(0, cou[0], cou[0] * .96), (1, cou[1], cou[1] * .92)], peau, ['tete', 'cou', 'torse'], n=12, anneaux=4, plume=.5))
         return t
-    def calotte(p, col, k=(1.08, 1.09, 1.10), haut=.62, bas=.30, dy=.008, n=22, m=13, **q): return p.plus(boule('calotte', p.Hc + [0, dy, -.008], p.R * k, col, 'tete', n=n, m=m, deforme=lambda d: 1 - .19 * ss(.0, .16, d[:, 2] - bas - haut * np.maximum(d[:, 1], 0) ** 1.4 + .35 * np.maximum(-d[:, 1], 0)), **q))
+    def calotte(p, col, k=(1.08, 1.09, 1.10), haut=.62, bas=.30, dy=.008, n=20, m=12, **q): return p.plus(boule('calotte', p.Hc + [0, dy, -.008], p.R * k, col, 'tete', n=n, m=m, deforme=lambda d: 1 - .19 * ss(.0, .16, d[:, 2] - bas - haut * np.maximum(d[:, 1], 0) ** 1.4 + .35 * np.maximum(-d[:, 1], 0)), **q))
     def meche(p, nom, P, w, ep=.42, peint=None, os=0, i0=1, n=10, c=8, sym=False, pere='tete', suit=None, dehors=None, feuille=None, taille=(.12, .24), **k):
         """Mèche massive ; os : nombre d'os souples (0 : rigide), à partir du point i0 ; suit='torse' : la partie souple suit le dos et non la tête (cheveux très longs). Réglages de souplesse : raide, amorti, max, poids."""
         reg = {q: k.pop(q) for q in ('raide', 'amorti', 'max', 'poids') if q in k}; r = None
@@ -78,17 +78,17 @@ class Perso:
         def W(v): t = np.clip((y0 - v[:, 1]) / (y0 - y1), 0, 1); x = np.clip(v[:, 0] / (r1[0] * .5), -1, 1); q = ss(.05, 1., t) * mou; g = .5 + .5 * np.sign(x) * np.abs(x) ** .8; return np.stack([1 - q, q * g, q * (1 - g)], 1) + 1e-6
         m.att = Libre(['bassin', 'cuisse_G', 'cuisse_D'], W); return p.plus(m)
     def pans(p, nom, a0, a1, y0, y1, r0, r1, peint, doublure, na=12, nt=5, centre=0., sq=2.4, ep=.008, bas=None, mou=.72, os=0, sym=False, **k):
-        """Basques de veste, pans de manteau : portion de tour entre deux angles, qui suit les cuisses. bas(A) : décalage vertical de l'ourlet."""
+        """Basques de veste, pans de manteau : portion de tour entre deux angles ; devant et côtés collent vite aux cuisses, le dos suit mollement. bas(A) : décalage vertical de l'ourlet."""
         y0 = p.hy + y0
         def S(A, T): t = np.radians(A); q = (np.abs(np.cos(t)) ** sq + np.abs(np.sin(t)) ** sq) ** (-1 / sq); u = T ** 1.1; rx, rz = r0[0] + (r1[0] - r0[0]) * u, r0[1] + (r1[1] - r0[1]) * u; y = y0 + (y1 - y0) * T + (bas(A) * T ** 2 if bas else 0); return np.stack([np.sin(t) * q * rx, y, np.cos(t) * q * rz + centre * u], -1)
-        def W(v): t = np.clip((y0 - v[:, 1]) / (y0 - y1), 0, 1); x = np.clip(v[:, 0] / (r1[0] * .55), -1, 1); q = ss(.05, 1., t) * mou; g = .5 + .5 * np.sign(x) * np.abs(x) ** .8; return np.stack([1 - q, q * g, q * (1 - g)], 1) + 1e-6
+        def W(v): t = np.clip((y0 - v[:, 1]) / (y0 - y1), 0, 1); x = np.clip(v[:, 0] / (r1[0] * .30), -1, 1); av = ss(-.7, .15, v[:, 2] / r0[1]); q = ss(.03, 1., np.clip(t / (1 - .62 * av), 0, 1)) * (mou + (.97 - mou) * av); g = .5 + .5 * np.sign(x) * np.abs(x) ** .8; return np.stack([1 - q, q * g, q * (1 - g)], 1) + 1e-6
         L = nappe(nom, S, a0, a1, na, nt, ep, peint, Libre(['bassin', 'cuisse_G', 'cuisse_D'], W), doublure, **k)
         if sym: L = L + [Morceau(m.nom + '_r', m.v * [-1, 1, 1], m.f[:, ::-1], m.n * [-1, 1, 1], m.uv, m.taille, m.peint, m.att, m.plume, feuille=m.feuille, a=m.a, dur=m.dur) for m in L]
         return p.plus(L)
     def col(p, tables, peint, doublure=None, ep=.010, na=36, nt=5, bombe=.012, att=('cou', 'torse', 'epaule_G', 'epaule_D'), a=(-180, 180), nom='col', **k):
         """Col, pèlerine, capuche posée : tables = (angles, rx0, rz0, y0, rx1, rz1, y1) ; hauteurs relatives aux épaules."""
         T_ = [np.asarray(t, float) for t in tables]
-        def S(A, T): q = np.abs(A); t = np.radians(A); f = [np.interp(q, T_[0], z) for z in T_[1:]]; b = np.sin(np.pi * T) * bombe; return np.stack([np.sin(t) * (f[0] + (f[3] - f[0]) * T), p.sy + f[2] + (f[5] - f[2]) * T ** 1.2 + b, np.cos(t) * (f[1] + (f[4] - f[1]) * T) - .008], -1)
+        def S(A, T): q = np.abs((np.asarray(A) + 180) % 360 - 180); t = np.radians(A); f = [np.interp(q, T_[0], z) for z in T_[1:]]; b = np.sin(np.pi * T) * bombe; return np.stack([np.sin(t) * (f[0] + (f[3] - f[0]) * T), p.sy + f[2] + (f[5] - f[2]) * T ** 1.2 + b, np.cos(t) * (f[1] + (f[4] - f[1]) * T) - .008], -1)
         return p.plus(nappe(nom, S, *a, na, nt, ep, peint, list(att), doublure, ferme=a == (-180, 180), **{'dur': .04, **k}))
     def bourrelet(p, r, y, ep, haut, peint, ouv=8, att=('cou', 'torse'), pente=.03, n=10, anneaux=22, z=-.010, nom='bourrelet', **k):
         """Écharpe, col roulé mou, encolure : boudin autour du cou, plus bas devant."""
@@ -99,26 +99,33 @@ class Perso:
     def cravate(p, col, sombre, y=-.012, z=.082, L=.20, w=.026, dz=(.012, .016), peint=None, dx=0., n=9):
         def pc(c): c.fond(col); (peint(c) if peint else c.trait([(60, .1), (84, .34)], 3, p.e)); c.trait([(268, .1), (270, .9)], 3, p.e)
         o = V3(dx * .3, p.sy + y, z); p.plus(lame('cravate', [o + [0, -.012, .002], o + [dx * .4, -L * .45, dz[0]], o + [dx * .8, -L * .80, dz[1]], o + [dx, -L, dz[1]]], [w * .55, w * .82, w * 1.15, .0], .26, (0, .05, 1), pc, ['torse', 'colonne'], n=n, net=.8, feuille='cravate', plume=.8, dur=.04)); p.plus(tuyau('noeud_cravate', [o + [0, .018, -.006], o + [0, -.020, .004]], [(0, w * .95, w * .62), (1, w * .62, w * .55)], col, 'torse', n=8, anneaux=2, net=1, plume=.7, sq=3))
-    def mains(p, col, ep=1.15, griffe=0., tris=2100, cote='GD', **k):
-        L = mains(p.s, col, ep, griffe, tris, **k); p.M += [m for m, g in zip(L, 'GD') if g in cote]; return L
-    def souliers(p, cuir, semelle, L=.29, l=.070, h=.036, talon=0., bout=.092, tige=.120, col=None, bride=None, boucle=None, dessin=None, sq=2.6, dx=.004, vernis=.5):
+    def mains(p, col, ep=1.15, griffe=0., tris=2100, cote='GD', brille=0., **k):
+        L = mains(p.s, col, ep, griffe, tris, **k); [setattr(m, 'brille', brille) for m in L]; p.M += [m for m, g in zip(L, 'GD') if g in cote]; return L
+    def souliers(p, cuir, semelle, L=.29, l=.070, h=.036, talon=0., bout=.092, tige=.120, col=None, bride=None, boucle=None, dessin=None, sq=2.6, dx=.004, vernis=.5, pointe=0.):
         """Soulier rond : semelle, talon éventuel, empeigne, bride ; tige : hauteur au cou-de-pied."""
         o = p.s.P['pied_G']; x0, z0 = o[0] + dx, o[2] - L * .30; A = ['pied_G', 'orteil_G']; y = lambda z: h + talon * (1 - ss(.30, .62, z)); st = [(z, w, (0 if z < .26 or z > .55 or not talon else y(z) - h * .9) if z < .93 else .010 + (z - .93) * .22, y(z)) for z, w in ((0, .60), (.05, .82), (.18, .92), (.29, .88), (.42, .84), (.58, .95), (.74, 1.), (.88, .90), (.96, .66), (1., .42))]
-        p.plus(loft('semelle', st, x0, z0, L, l, semelle, A, sq=5, n=12), sym=True); e = lambda z: y(z) - .006; hz = [(.03, .56, e(0), y(0) + tige * .72), (.10, .74, e(.1), y(.1) + tige * .92), (.24, .80, e(.24), y(.24) + tige), (.38, .79, e(.38), y(.38) + tige * .92), (.52, .84, e(.52), y(.52) + max(tige * .62, bout * .92)), (.68, .92, e(.68), y(.68) + bout), (.82, .88, e(.82), y(.82) + bout * .96), (.92, .70, e(.92), y(.92) + bout * .74), (.985, .42, e(.98) + .006, y(.98) + bout * .40)]
+        fin = lambda S: [(z, w * (1 - pointe * max(0, (z - .42) / .58) ** 1.4), *r) for z, w, *r in S]
+        p.plus(loft('semelle', fin(st), x0, z0, L, l, semelle, A, sq=5, n=12), sym=True); e = lambda z: y(z) - .006; hz = [(.03, .56, e(0), y(0) + tige * .72), (.10, .74, e(.1), y(.1) + tige * .92), (.24, .80, e(.24), y(.24) + tige), (.38, .79, e(.38), y(.38) + tige * .92), (.52, .84, e(.52), y(.52) + max(tige * .62, bout * .92)), (.68, .92, e(.68), y(.68) + bout), (.82, .88, e(.82), y(.82) + bout * .96), (.92, .70, e(.92), y(.92) + bout * .74), (.985, .42, e(.98) + .006, y(.98) + bout * .40)]
         def ps(c):
             c.fond(cuir)
             if dessin: dessin(c)
             for g in (.0, 1.): q = lambda t: 1 - t if g else t; c.trait([(.46, q(.20)), (.56, q(.36)), (.60, q(.5))], 3.4, p.e, (.2, 1, 1))
-        p.plus(loft('empeigne', hz, x0, z0, L, l, ps, A, sq=sq, n=14, brille=vernis), sym=True)
+        p.plus(loft('empeigne', fin(hz), x0, z0, L, l, ps, A, sq=sq, n=14, brille=vernis), sym=True)
         if col: p.plus(tuyau('col_soulier', [(x0, y(.24) + tige * 1.10, z0 + L * .23), (x0, y(.24) + tige * .55, z0 + L * .23)], [(0, l * .86, L * .185), (1, l * .84, L * .20)], col, 'pied_G', n=14, anneaux=2, net=1, bouts=(True, False)), sym=True)
         if bride:
             for i, zz in enumerate(bride if isinstance(bride, (list, tuple)) else [.44]): yb = np.interp(zz, [q[0] for q in hz], [q[3] for q in hz]); wb = np.interp(zz, [q[0] for q in hz], [q[1] for q in hz]) * l; p.plus(tuyau('bride', [(x0 - wb * 1.04, y(zz) + .012, z0 + zz * L), (x0 - wb * .86, yb * .86, z0 + zz * L), (x0, yb + .005, z0 + zz * L + .004), (x0 + wb * .86, yb * .86, z0 + zz * L), (x0 + wb * 1.04, y(zz) + .012, z0 + zz * L)], [(0, .006, .015), (1, .006, .015)], cuir, 'pied_G', n=6, anneaux=9, lisse_chemin=1, devant=(0, 0, 1), sq=4, plume=.7, brille=vernis), sym=True)
             if boucle: p.plus(boule('boucle', (x0 + wb * .92, yb * .80, z0 + zz * L), (.010, .015, .015), boucle, 'pied_G', n=8, m=6, plume=.6, brille=.7), sym=True)
         return x0, z0
-    def baskets(p, **k):
-        for m in chaussure(p.s, **k): p.plus(m, sym=True)
-    def fini(p, nom, visage, **k):
+    def baskets(p, lacet='#e6e0ea', barres=3, L=.285, l=.062, h=.052, tige=.17, **k):
+        """Grosses baskets, laçage simplifié en barres."""
+        for m in chaussure(p.s, L=L, l=l, h=h, tige=tige, **{**k, 'oeillets': None}):
+            if m.nom != 'lacet': p.plus(m, sym=True)
+        o = p.s.P['pied_G']; x0, z0 = o[0] + .004, o[2] - L * .30; z = np.array([.035, .10, .20, .32, .45, .58, .72, .86, .95]); hz = np.array([.118, .135, .145, .142, .122, .098, .078, .062, .046]) * tige / .17 * .95; w = np.array([.60, .74, .78, .76, .78, .84, .84, .66, .40]) * l
+        for i in range(barres): u = .45 + i * .26 / max(1, barres - 1); y = np.interp(u, [0, .5, 1], [.055, .045, .055]) * h / .055 + np.interp(u, z, hz); b = np.interp(u, z, w) * .70; c = V3(x0, y, z0 + u * L); p.plus(tuyau('lacet', [c + [-b, -.026, -.006], c + [-b * .55, .003, 0], c + [b * .55, .003, 0], c + [b, -.026, -.006]], [(0, .007, .009), (1, .007, .009)], lacet, 'pied_G', n=6, anneaux=4, plume=.6, lisse_chemin=.5), sym=True)
+    def fini(p, nom, visage, epais=1., **k):
+        for m in p.M: m.plume = np.asarray(m.plume) * epais
         V = dict(trait=p.e, **visage); return p.s, p.M, dict(nom=nom, visage=V, chaines=p.ch, souples=p.so, encre=p.e, **k)
+def cone(nom, o, dir_, l, r, peint, att, n=6, **k): o = V3(o); return tuyau(nom, [o - nz(V3(dir_)) * r * .4, o + nz(V3(dir_)) * l], [(0, r, r), (1, .0008, .0008)], peint, att, n=n, anneaux=2, net=1, devant=(.12, .2, 1) if abs(nz(V3(dir_))[2]) < .8 else (0, 1, 0), **{'plume': .7, **k})
 def feuille_papier(nom, o, x, y, l, h, att, n=5, enc=ENCRE, col='#f4f0f8', plume=.6):
     """Copie d'élève lignée."""
     return extrude(nom, [(-l, -h), (l, -h), (l, h), (-l, h)], .006, .001, (o, x, y), lambda c: (c.fond(col), *[c.ligne([(.14, .18 + i * .64 / n), (.86 - .2 * (i % 2), .18 + i * .64 / n)], 3, enc) for i in range(n)]), att, plume=plume)

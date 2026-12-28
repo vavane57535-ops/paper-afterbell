@@ -45,9 +45,9 @@ def bras_droits(A, haut=.040, bas=.012): a, b, w = A.P('bras_G'), A.P('avant_G')
 def pointe(A, nom, cles, peint, haut=.03, bas=0., x=0., n=12, anneaux=14, **k):
     """Jambe qui finit en pointe : cles = [(t, rx, rz)] de la hanche au sol."""
     h, g, an = A.P('cuisse_G'), A.P('jambe_G'), A.P('pied_G'); m = tuyau(nom, [h + [0, haut, 0], g + [x * .5, 0, 0], V3(an[0] + x, bas, an[2])], cles, peint, ['bassin', 'cuisse_G', 'jambe_G'], n=n, anneaux=anneaux, **{'net': .15, 'dur': .03, **k}); m.v[:, 0] = np.maximum(m.v[:, 0], .004); return m
-def soulier(A, peint, haut=.16, L=.24, l=.042, pointu=1., tal=0., nom='soulier_G', r=None, ouvert=0., **k):
+def soulier(A, peint, haut=.16, L=.24, l=.042, pointu=1., tal=0., nom='soulier_G', r=None, ouvert=0., n=14, anneaux=14, **k):
     """Bottine ou soulier effilé ; tal : hauteur du talon."""
-    an = A.P('pied_G'); o = V3(an[0] + .004, 0, an[2]); r = r or l * .92; t = nz(V3(.10 + ouvert, 0, 1)); m = tuyau(nom, [o + [0, haut, -.002], o + [0, .075 + tal, -.004], o + t * .030 + [0, .042 + tal * .85, 0], o + t * L * .42 + [0, .034 + tal * .30, 0], o + t * L * .70 + [0, .024, 0], o + t * L + [0, .012 + .01 * pointu, 0]], [(0, r, r * 1.04), (.20, r * .94, r * 1.02), (.38, l * .98, l * 1.02), (.58, l, l * .86), (.80, l * .86, l * .58), (.93, l * .50, l * .36), (1, l * lerp(.40, .06, pointu), l * lerp(.30, .10, pointu))], peint, ['jambe_G', 'pied_G', 'orteil_G'], n=14, anneaux=14, net=.1, lisse_chemin=1, devant=(0, .5, 1), dur=.02, **k); m.v[:, 1] = np.maximum(m.v[:, 1], 0); return m
+    an = A.P('pied_G'); o = V3(an[0] + .004, 0, an[2]); r = r or l * .92; t = nz(V3(.10 + ouvert, 0, 1)); m = tuyau(nom, [o + [0, haut, -.002], o + [0, .075 + tal, -.004], o + t * .030 + [0, .042 + tal * .85, 0], o + t * L * .42 + [0, .034 + tal * .30, 0], o + t * L * .70 + [0, .024, 0], o + t * L + [0, .012 + .01 * pointu, 0]], [(0, r, r * 1.04), (.20, r * .94, r * 1.02), (.38, l * .98, l * 1.02), (.58, l, l * .86), (.80, l * .86, l * .58), (.93, l * .50, l * .36), (1, l * lerp(.40, .06, pointu), l * lerp(.30, .10, pointu))], peint, ['jambe_G', 'pied_G', 'orteil_G'], n=n, anneaux=anneaux, net=.1, lisse_chemin=1, devant=(0, .5, 1), dur=.02, **k); m.v[:, 1] = np.maximum(m.v[:, 1], 0); return m
 def griffes(A, col, ongle, k=1., r=.0105, doigts=((.31, 1.05), (.10, 1.25), (-.11, 1.18), (-.31, .92)), g=.55, brille=.6, lueur=0., plume=.75, paume=1., n=7, cote='G'):
     """Main à longs doigts : paume, quatre doigts, pouce, ongles pointus. Renvoie les morceaux du côté gauche."""
     mm = A.s.main * k; d = A.d; w = A.P('main_G'); no = V3(-math.sin(ANG), -math.cos(ANG), 0); ez = V3(0, 0, 1); M = [boule('paume_G', w + d * mm * .46 + no * .003, (mm * .20 * paume, mm * .60, mm * .42 * paume), col, 'main_G', n=12, m=8, rot=np.stack([no, -d, ez], 1), plume=plume)]
@@ -59,7 +59,7 @@ def polaire(n, r, a0=0): return [(math.sin(math.radians(a0 + 360 * i / n)) * (r[
 def cloche(y0, y1, rx, rz, forme=1.6, plis=12, amp=.014, dents=0, dh=.0, bas=None, dz=0., cote=None, net=1.):
     """Surface de jupe ou de basque : rx, rz = (haut, bas) ; dents : pointes de l'ourlet ; bas(A) : allongement selon l'angle ; dz : recul du bas."""
     def S(A_, T):
-        A_, T = np.asarray(A_, float), np.asarray(T, float); q = np.radians(A_); e = 1 - (1 - T) ** forme; X = lerp(rx[0], rx[1], e); Z = lerp(rz[0], rz[1], e); on = tri(A_ * plis / 360. + .25); r = 1 + (on - .5) * 2 * amp * T / .2
+        A_, T = np.asarray(A_, float), np.asarray(T, float); q = np.radians(A_); e = 1 - np.maximum(1 - T, 0) ** forme + np.maximum(T - 1, 0); X = lerp(rx[0], rx[1], e); Z = lerp(rz[0], rz[1], e); on = tri(A_ * plis / 360. + .25); r = 1 + (on - .5) * 2 * amp * T / .2
         l = (y1 - y0) * T + (bas(A_) * T ** 1.5 if bas else 0) + (dh * (tri(A_ * dents / 360.) - .5) * T ** 5 if dents else 0); xs = np.sin(q); zc = np.cos(q)
         return np.stack([xs * X * r, y0 + l, zc * Z * r + dz * T ** 1.4], -1)
     return S

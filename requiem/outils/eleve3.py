@@ -1,0 +1,14 @@
+"""Figurant 3 : terreur de la cour, crête de pointes décolorées, masque de papier à dents dessinées, sweat trop court d'une bande rouge, pantalon large."""
+from eleve import *
+def cheveux(p):
+    def f(c): c.fond('#d6cde0'); c.degrade(0., .42, '#3b3149', 1., 0.); [c.trait([(a, .12), (a + (90 - a) * .3, .8)], 4.6) for a in (56, 124)]
+    p.cheveux = f; p.calotte('#3b3149', (1.06, 1.06, 1.08), n=16, m=9); q = dict(n=8, c=6, feuille='pic')
+    for i, (a, e, a1, e1, r, w) in enumerate(((0, 62, -4, 50, 2.02, .078), (0, 84, 60, 86, 2.40, .100), (180, 58, 180, 50, 2.36, .108), (180, 24, 180, 16, 2.16, .104))): p.meche(f'crete{i}', [(a, e, 1.0), (a, e, 1.34), ((a + a1) / 2, (e + e1) / 2, 1.80), (a1, e1, r + .34)], [.066, w * .84, w * .52, 0], .56, **q)
+    for i, (a, e, a1, e1, r, w) in enumerate(((36, 60, 44, 54, 2.02, .080), (74, 52, 82, 44, 2.18, .092), (118, 46, 122, 38, 2.24, .096), (92, 16, 100, 8, 1.86, .078), (136, 10, 140, 0, 1.96, .088))): p.meche(f'pic{i}', [(a, e, 1.0), (a, e, 1.32), ((a + a1) / 2, (e + e1) / 2, 1.70), (a1, e1, r + .30)], [.058, w * .84, w * .52, 0], .56, sym=True, **q)
+def extra(p):
+    c0 = V3(-.130, p.hy + .016, .085); p.plus(tuyau('chaine', [c0, c0 + [-.052, -.080, -.010], c0 + [-.062, -.120, -.085], c0 + [-.040, -.060, -.165], c0 + [.010, .0, -.185]], [(0, .009, .009), (1, .009, .009)], lambda c: (c.fond('#b7b1c4'), [c.ligne([(-180, i / 12), (180, i / 12 + .03)], 5) for i in range(12)]), ['bassin', 'cuisse_D'], n=5, anneaux=11, lisse_chemin=1, plume=.6, brille=.7)); [p.plus(tuyau('bretelle_masque', [p.tp(62 * g, -14, 1.03), p.tp(92 * g, 4, 1.05)], [(0, .005, .008), (1, .005, .008)], BLANC, 'tete', n=5, anneaux=3, plume=.4)) for g in (1, -1)]
+def fabrique():
+    k = dict(col=ENCRE); F = [(.225, .660), (.50, .635), (.775, .660), (.760, .880), (.50, .955), (.240, .880)]; D = [(.270 + i * .046, .745 + .024 * math.sin(i / 10 * math.pi) + (.050 if i % 2 else 0)) for i in range(11)]
+    MQ = [dict(f='poly', p=F, col='#f6f2fa'), dict(f='ligne', p=F, l=.011, ferme=1, **k), dict(f='ligne', p=[(.270, .745), *D[1:]], l=.013, col='#c8403c'), dict(f='ligne', p=[(.270, .732), (.50, .752), (.730, .732)], l=.010, **k), dict(f='ligne', p=[(.300, .815), (.50, .845), (.700, .815)], l=.010, **k), dict(f='poly', p=[(.575, .432), (.690, .372), (.800, .366), (.700, .404), (.590, .460)], m=1, **k), dict(f='ligne', p=[(.735, .345), (.715, .425)], l=.012, col='#e2dae9')]
+    return eleve('Élève 3', 1.68, ampleur=1.12, peau='#e4dbe9', accent='#cf4a45', haut='sweat', bas='pantalon', teinte='#352c42', bas_col='#7d758d', large=1.22, coiffure=cheveux, extra=extra, epaule=.132, jambe=.46, cou=.044, cuir='#40364f',
+        visage=dict(peau='#e4dbe9', marques=MQ, oeil=dict(x=.205, y=.535, l=.140, h=.108, iris='#8d3a40', pupille='#210c10', rx=.32, ry=.82, repos=.52, inc=.26, queue=-.06), base=dict(c=0), bouche=dict(non=1, y=.8, l=.05, t=.01)))

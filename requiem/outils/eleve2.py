@@ -1,0 +1,15 @@
+"""Figurante 2 : très grande et très droite, deux macarons, longues mèches coupées net, jupe longue, regard qui vous juge."""
+from eleve import *
+def cheveux(p):
+    f = pcheveux('#262031', '#4c4362', traits=1, ep=4.6, t=.5); p.cheveux = f; p.calotte('#262031', (1.09, 1.09, 1.11), n=16, m=9)
+    for i, az in enumerate((180, 136, -136)): p.meche(f'dos{i}', [(az, 66, 1.02), (az, 20, 1.27), (az, -24, 1.24), V3(.09 * (i == 1) - .09 * (i == 2), p.sy - .06, -.160), V3(.11 * (i == 1) - .11 * (i == 2), p.sy - .28, -.175)], [.06, .108, .106, .092, .080], .30, os=2, i0=2, suit='cou', n=10, c=6, feuille='dos', taille=(.2, .6), pointe=False)
+    p.meche('cote', [(74, 58, 1.03), (82, 20, 1.24), (80, -24, 1.26), V3(.168, p.ny - .10, .085), V3(.166, p.ny - .24, .110)], [.05, .070, .066, .056, .050], .32, os=1, i0=2, n=9, c=6, sym=True, feuille='cote', pointe=False, raide=130)
+    for i, (az, w) in enumerate(((-34, .062), (0, .066), (34, .062))): p.meche(f'fr{i}', [(az * .5, 78, 1.05), (az, 50, 1.22), (az * 1.1, 26, 1.25), (az * 1.1, 15, 1.20)], [.040, w, w, w * .86], .30, n=7, c=6, feuille='frange', pointe=False)
+    for g in (1, -1): o = p.tp(118 * g, 52, 1.40); p.plus(boule('macaron', o, (.088, .084, .080), lambda c: (c.fond('#262031'), [c.trait([(a, .15), (a + 60, .5), (a + 150, .85)], 4.6, '#5a5072') for a in range(-180, 180, 60)]), 'tete', n=14, m=9)); p.plus(tuyau('ruban', [p.tp(118 * g, 52, 1.05), p.tp(118 * g, 52, 1.20)], [(0, .060, .060), (.5, .070, .070), (1, .062, .062)], p.accent, 'tete', n=12, anneaux=3, net=1))
+def extra(p):
+    s, sy, hy = p.s, p.sy, p.hy; o = V3(.196, hy - .055, .020); [p.plus(extrude(f'livre{i}', [(-.090, -.030), (.090, -.030), (.090, .030), (-.090, .030)], .125, .006, (o + V3(.0, -.032 + .062 * i, .006 * i), (0, 0, -1), (0, 1, 0)), lambda c, q=q: (c.fond(q), c.bande(.2, .8, BLANC) if False else c.forme([(.10, .22), (1.1, .22), (1.1, .78), (.10, .78)], BLANC), [c.ligne([(.12, t), (1.05, t)], 2.4) for t in (.36, .5, .64)]), 'bassin')) for i, q in enumerate((p.accent, '#4a4060'))]
+    p.plus(tuyau('sangle', [V3(-.070, sy + .016, -.085), V3(-.084, sy + .034, -.010), V3(-.060, sy - .040, .108), V3(.060, sy - .22, .122), V3(.176, hy + .030, .060), V3(.196, hy - .010, .020)], [(0, .007, .015), (1, .007, .015)], '#4a4060', ['torse', 'colonne', 'bassin'], n=6, anneaux=12, lisse_chemin=1, sq=4, devant=(0, 0, 1), plume=.7))
+def fabrique():
+    k = dict(col=ENCRE); MQ = [dict(f='ligne', p=[(.60, .392), (.69, .352), (.790, .372)], l=.012, m=1, **k), dict(f='rond', p=[.655, .775, .0085], **k)]
+    return eleve('Élève 2', 1.78, ampleur=.94, peau='#f4eef7', accent='#5fb0c4', haut='blazer', bas='jupe_longue', teinte='#746a88', bas_col='#40374f', coiffure=cheveux, extra=extra, jambe=.490, cou=.075, joue=-.03, R=(.168, .172, .164), tete=.350,
+        visage=dict(peau='#f4eef7', marques=MQ, oeil=dict(x=.205, y=.545, l=.138, h=.106, iris='#3f8fa4', pupille='#142830', rx=.40, ry=.90, repos=.40, queue=-.14, cils=3), base=dict(c=-.35, w=.85), bouche=dict(y=.800, l=.068, t=.0135)))

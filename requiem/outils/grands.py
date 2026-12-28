@@ -70,11 +70,15 @@ def bras_libre(s, nom, pere, A, K, W, D, N, r, m, peint, col, ongle, nos=(2, 2),
     for i in range(len(pts) - 1): o = f'{nom}{i}{g}'; s.os(o, p, pts[i], pts[i + 1]); p = o; l.append(o)
     o = f'{nom}{len(l)}{g}'; s.os(o, p, W, W + nz(D) * m * 1.6); l.append(o); a = np.linalg.norm(K - A) / (np.linalg.norm(K - A) + np.linalg.norm(W - K)); M = [tuyau(nom + 'b' + g, [A, K, W + nz(D) * m * .2], [(0, r * 1.5, r * 1.5), (a * .35, r * 1.12, r * 1.12), (a * .82, r * .82, r * .82), (a, r * noeud, r * noeud), (a + (1 - a) * .22, r * .95, r * .95), (a + (1 - a) * .55, r * .78, r * .78), (.95, r * .60, r * .60), (1, r * .66, r * .66)], peint, [pere, *l], n=n, anneaux=anneaux, net=.1, plume=plume, feuille=feuille, dur=dur, bouts=(True, True))]; M += main_libre(nom + 'm' + g, W, D, N, m, col, ongle, l[-1], n=max(5, n - 2), plume=plume, lueur=lueur, **{'L': L, 'G': G, **(main or {})}); return M, l
 # ───────────── flammes ─────────────
-def peint_flamme(bord='#1b3fd0', milieu='#3f95ff', coeur='#dff4ff', trait='#0b1a66'):
+def peint_flamme(bord='#1b3fd0', milieu='#3f95ff', coeur='#dff4ff', trait='#0b1a66', c0=.62, m0=.26):
+    """t = 1 à la base. c0 : où commence le cœur clair (None : pas de cœur)."""
     def f(c):
         c.fond(bord); n = 6
         def dents(b, h, k): return [(a, b + (h if i % 2 else 0) + .03 * ((i * k) % 3)) for i, a in enumerate(range(-190, 191, 190 // n))]
-        c.forme([*dents(.26, .16, 2), (190, 1.1), (-190, 1.1)], milieu); c.forme([*dents(.56, .15, 3), (190, 1.1), (-190, 1.1)], coeur)
+        c.forme([*dents(m0, .16, 2), (190, 1.1), (-190, 1.1)], milieu)
+        if c0:
+            for g in (0, 180, -180): c.forme([(g - 34, c0 + .20), (g - 20, c0 + .02), (g - 6, c0 + .14), (g + 8, c0 - .10), (g + 20, c0 + .12), (g + 36, c0 + .06), (g + 30, c0 + .26), (g, c0 + .34), (g - 28, c0 + .30)], coeur, True)
+        for g in (-90, 90): c.trait([(g - 8, m0 + .05), (g + 10, m0 + .30), (g - 6, m0 + .62)], 5, bord, (.1, 1, .1))
     return f
 def flamme(nom, P, r, peint, att, n=8, anneaux=9, lueur=.75, plume=1., brille=0., devant=(0, 0, 1), aplati=.8, feuille='flamme', **k):
     """Langue de feu : P de la base au bout ; bulbe en bas, pointe effilée. Le dessin a t = 1 à la base."""
@@ -87,3 +91,18 @@ class Souples:
     def __init__(o, s): o.s, o.ch, o.so = s, [], {}
     def chaine(o, nom, pere, pts, n, raide=70, amorti=6, max=.5, poids=1., suf=''): l = chaine_os(o.s, nom, pere, pts, n, suf); return o.ajoute(l, raide, amorti, max, poids)
     def ajoute(o, l, raide=70, amorti=6, max=.5, poids=1.): o.ch.append(l); o.so[l[0]] = dict(raide=raide, amorti=amorti, max=max, poids=poids); return l
+def pattes(s, peint, ongle, L=1., r=1., n=9, plume=.9, brille=.4, talon=True, sol=.0, haut=0., lueur=0.):
+    """Pieds nus de démon : cou-de-pied tendu, trois orteils griffus et un ergot."""
+    o = V3(s.P['pied_G'][0], 0, s.P['pied_G'][2]); M = [tuyau('patte_G', [o + [0, .150 + haut, -.012], o + [0, .075, -.004], o + [.002, .036 * r, .070 * L], o + [.004, .026 * r, .130 * L]], [(0, .034 * r, .036 * r), (.42, .036 * r, .044 * r), (.75, .046 * r, .030 * r), (1, .050 * r, .020 * r)], peint, ['jambe_G', 'pied_G', 'orteil_G'], n=n, anneaux=7, net=.1, lisse_chemin=1, devant=(0, .4, 1), dur=.02, plume=plume)]
+    for j, x in enumerate((-.034, .002, .040)):
+        a = o + V3(x * .8 + .003, .026 * r, .118 * L); b = o + V3(x * 1.55 + .003, .034 * r, (.185 + .02 * (j == 1)) * L); c = o + V3(x * 1.9 + .003, .016 * r, (.225 + .02 * (j == 1)) * L); e = o + V3(x * 2.25 + .003, .002, (.290 + .03 * (j == 1)) * L); M += doigt(f'orteil{j}_G', a, b, c, e, .0185 * r, peint, ongle, ['pied_G', 'orteil_G'], 'orteil_G', n=6, plume=plume * .8, anneaux=5, brille=brille, lueur=lueur)
+    if talon: M.append(tuyau('ergot_G', [o + [0, .050, -.030], o + [0, .030, -.075], o + [0, .004, -.120]], [(0, .022 * r, .022 * r), (.5, .014 * r, .014 * r), (1, .0008, .0008)], ongle, 'pied_G', n=6, anneaux=5, lisse_chemin=1, brille=brille, plume=plume * .7, lueur=lueur))
+    return deux(*M)
+def tord(s, M, f):
+    """Déforme tout le corps d'un coup (os et sommets) par une fonction douce p -> déplacement ; à appeler avant agrandis. La tête doit garder x = 0."""
+    s.pos = [p + f(p[None])[0] for p in s.pos]; s.bout = [p + f(p[None])[0] for p in s.bout]; s.P = {n: s.pos[i] for i, n in enumerate(s.n)}; s.B = {n: s.bout[i] for i, n in enumerate(s.n)}
+    for m in M:
+        dy = f(np.array([[0., m.v[:, 1].mean(), m.v[:, 2].mean()]]))[0] if getattr(m, 'face', False) else None
+        if dy is not None: m.v = m.v + dy; m.face = (m.face[0], m.face[1] + dy[1], m.face[2])
+        else: m.v = m.v + f(m.v); m.n = norm_l(m.v, m.f)
+    return s, M

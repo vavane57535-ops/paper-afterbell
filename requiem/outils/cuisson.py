@@ -125,10 +125,14 @@ def cuire(M, qualite=1., apercu=False, echelle_max=None):
         for r in p.imap_unordered(_direct, _taches('tex', max(4, int(14 * qualite)))):
             if r: E[lc[r[0]], r[1]] += r[2][:, None] * G['lampes'][r[0]]['c'].astype('f4')
     dit('lumière directe')
-    def lisse(E, s):
+    def lisse(E, s, tc=0):
         for i in range(len(T)):
             o, w, h = at[i]
-            if w * h > 8: q = E[:, o:o + w * h].reshape(nc, h, w, 3); q[:] = ndimage.gaussian_filter(q, (0, s, s, 0), mode='nearest', truncate=2.5)
+            if w * h > 8:
+                q = E[:, o:o + w * h].reshape(nc, h, w, 3); g = ndimage.gaussian_filter(q, (0, s, s, 0), mode='nearest', truncate=2.5)
+                if tc and min(w, h) > 5:  # la teinte est lissée bien plus que la lumière : pas de taches de couleur
+                    l = g.mean(-1, keepdims=True); c = ndimage.gaussian_filter(q, (0, tc, tc, 0), mode='nearest', truncate=2.2); g = c * (l / np.maximum(c.mean(-1, keepdims=True), 1e-7)).clip(0, 6)
+                q[:] = g
     lisse(E, .45); tot = E.copy()
     # ── 4. rebonds ──
     src = E
@@ -137,7 +141,7 @@ def cuire(M, qualite=1., apercu=False, echelle_max=None):
         with ctx.Pool(NP) as p:
             R = np.zeros_like(E)
             for i0, i1, a in p.imap_unordered(_rebond, [(i, min(i + pas, k), K, i + b) for i in range(0, k, pas)]): R[:, i0:i1] = a
-        lisse(R, 1.5); tot += R; src = R; dit('rebond', b + 1, f'moyenne {R.mean():.4f}')
+        lisse(R, 1.8, 6.); tot += R; src = R; dit('rebond', b + 1, f'moyenne {R.mean():.4f}')
     # ── 5. volume de lumière ──
     G['B'] = tot * A; mn = np.min([z['a'] for z in M.zones], 0); mx = np.max([z['b'] for z in M.zones], 0); ph, pv = M.vol; dims = np.maximum(2, np.ceil((mx - mn) / [ph, pv, ph]).astype(int) + 1)
     while dims.prod() > 420000: ph *= 1.1; pv *= 1.05; dims = np.maximum(2, np.ceil((mx - mn) / [ph, pv, ph]).astype(int) + 1)
@@ -233,7 +237,7 @@ def ecrit(M, nav, ct, cm, vis, tot, n_tex, n_carte, T, at, nb, P, tourne, W, H, 
             o, w, h = at[i]; q = L[o:o + w * h].reshape(h, w, 3); q = np.pad(q, ((1, 1), (1, 1), (0, 0)), mode='edge'); q = q.transpose(1, 0, 2) if tourne[i] else q; x, y = P[i]; im[y:y + q.shape[0], x:x + q.shape[1]] = q
         nd = n_tex - n_carte
         if nd: im[y_dec:].reshape(-1, 3)[:nd] = L[n_carte:]
-        im = np.clip(np.cbrt(im / mxl) * 255 + np.random.default_rng(c).uniform(-.5, .5, im.shape) * .9 + .5, 0, 255).astype('u1'); Image.fromarray(im).save(os.path.join(D.RES, f'{M.nom}_{c}.webp'), quality=94, method=4)
+        im = np.clip(np.cbrt(im / mxl) * 255 + np.random.default_rng(c).uniform(-.5, .5, im.shape) * .9 + .5, 0, 255).astype('u1'); Image.fromarray(im).save(os.path.join(D.RES, f'{M.nom}_{c}.webp'), quality=96, method=6, use_sharp_yuv=True)
     # volume
     vt = []; Vm = []
     for c in range(nc): A = VA[c]; mxa = max(.01, float(np.percentile(A, 99.7)) * 1.05); Vm.append(round(mxa, 5)); a = np.clip(np.cbrt(A / mxa) * 255 + .5, 0, 255); b = np.clip(VB[c] / np.maximum(A.mean(-1, keepdims=True), 1e-6) * 127 + 128, 0, 255); sh = tuple(dims); f = lambda q: np.concatenate([q, np.full((len(q), 1), 255.)], 1).reshape(sh + (4,)).transpose(1, 2, 0, 3); vt.append([met(f(a), 'u1'), met(f(b), 'u1')])

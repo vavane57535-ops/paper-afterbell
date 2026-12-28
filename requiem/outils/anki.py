@@ -11,14 +11,13 @@ def fabrique():
     def pc(c): c.fond(CHEV); c.degrade(.62, 1., ARG2, 0., 1.); c.degrade(.84, 1., ARG, 0., 1.); c.trait([(58, .06), (68, .42), (84, .93)], 5, ENCRE, (.1, 1, .8, .1)); c.trait([(120, .16), (110, .55), (96, .9)], 4.4, ENCRE, (.05, 1, .1)); c.trait([(92, .1), (92, .5)], 3.4, '#4a4668', (.05, 1, .05))
     A.calotte(CHEV, e=(1.10, 1.09, 1.12), front=.30, n=24, m=14)
     E = [((0, 66), (4, 84, 1.36), (175, 84, 1.86), (172, 80, 2.55), .098), ((34, 60), (50, 72, 1.36), (66, 72, 1.80), (70, 74, 2.42), .092), ((-34, 60), (-54, 70, 1.36), (-72, 68, 1.86), (-76, 66, 2.70), .096), ((70, 44), (82, 48, 1.36), (92, 46, 1.82), (94, 46, 2.50), .092), ((-70, 44), (-84, 44, 1.36), (-96, 40, 1.80), (-100, 36, 2.35), .090), ((96, 20), (104, 20, 1.34), (112, 14, 1.76), (116, 10, 2.40), .084), ((-96, 20), (-106, 16, 1.34), (-116, 8, 1.72), (-120, 0, 2.20), .080), ((180, 62), (180, 58, 1.42), (180, 50, 1.90), (178, 46, 2.65), .112), ((140, 30), (142, 26, 1.40), (146, 16, 1.86), (148, 8, 2.45), .100), ((-140, 30), (-142, 24, 1.40), (-148, 12, 1.84), (-150, 4, 2.40), .100), ((180, 8), (180, -4, 1.36), (180, -22, 1.76), (180, -34, 2.30), .100)]
-    for i, (a0, p1, p2, p3, w) in enumerate(E): A.meche(f'p{i}', [tp(*a0, 1.0), tp(*p1), tp(*p2), tp(*p3)], [w * .7, w, w * .66, 0], pc, .46, 9, 2, raide=190, amorti=10, max=.30, poids=.4)
+    for i, (a0, p1, p2, p3, w) in enumerate(E): A.meche(f'p{i}', [tp(*a0, 1.0), tp(*p1), tp(*p2), tp(*p3)], [w * .7, w, w * .52, 0], pc, .50, 9, 2, raide=190, amorti=10, max=.30, poids=.4)
     for i, (P, w) in enumerate((([tp(-6, 74, 1.05), tp(-22, 50, 1.22), tp(-30, 24, 1.26), tp(-22, 2, 1.18)], .058), ([tp(8, 74, 1.05), tp(12, 48, 1.21), tp(8, 26, 1.22), tp(2, 12, 1.16)], .044), ([tp(24, 72, 1.05), tp(40, 48, 1.22), tp(54, 30, 1.26), tp(66, 30, 1.60)], .054), ([tp(-40, 66, 1.05), tp(-56, 38, 1.22), tp(-64, 8, 1.26), tp(-58, -20, 1.26)], .054), ([tp(70, 40, 1.05), tp(76, 10, 1.22), tp(74, -18, 1.26), tp(64, -44, 1.34)], .046), ([tp(-76, 40, 1.05), tp(-80, 6, 1.22), tp(-78, -26, 1.28), tp(-70, -52, 1.44)], .044))): A.meche(f'fr{i}', P, [w * .7, w, w * .7, 0], pc, .34, 9)
     # ── fêlure d'argent plantée à la place de l'œil droit ──
     for i, (az, el, v, l, w) in enumerate(((-27, 6, (-.10, .55, .9), .085, .024), (-34, -4, (-.60, .05, .8), .070, .020), (-20, -2, (.10, -.30, 1.), .055, .016), (-30, 14, (-.5, .75, .5), .060, .017))): A.aj(eclat(A, f'ecl{i}', tp(az, el, .99), v, l, w, 'tete', i * .7))
-    for i, (az, w) in enumerate(((-88, .013),)): pass
     # dés en boucle d'oreille
     for g in (1, -1):
-        o = tp(92 * g, -22, 1.10); l = A.chaine(f'de{"GD"[g < 0]}_', 'tete', [o, o + V3(g * .012, -.085, 0)], 1, raide=60, amorti=3, max=.9, poids=1.); e = .026; q = o + V3(g * .012, -.095, 0); X, Y = nz(V3(1, .25 * g, .35)), nz(V3(-.25 * g, 1, .1)); Y = nz(Y - X * (X @ Y)); A.aj(fil('chainette', [o, q], .004, ARG2, l[0], n=4, anneaux=2))
+        o = tp(92 * g, -22, 1.10); l = A.chaine(f'de{"GD"[g < 0]}_', 'tete', [o, o + V3(g * .040, -.050, .010)], 1, raide=60, amorti=3, max=.9, poids=1.); e = .026; q = o + V3(g * .044, -.060, .012); X, Y = nz(V3(1, .25 * g, .35)), nz(V3(-.25 * g, 1, .1)); Y = nz(Y - X * (X @ Y)); A.aj(fil('chainette', [o, q], .004, ARG2, l[0], n=4, anneaux=2))
         def pde(c): c.fond(BLOUSE); [c.forme(cercle(x, y, .10, 8), ENCRE) for x, y in ((.28, .28), (.72, .28), (.5, .5), (.28, .72), (.72, .72))]
         A.aj(extrude('de', [(-e, -e), (e, -e), (e, e), (-e, e)], e * 2, .005, (q, X, Y), pde, l[0], plume=.7, brille=.5))
     # ── chemise sombre, gilet à losanges, cravate-lacet ──
@@ -54,8 +53,8 @@ def fabrique():
     A.aj(nappe('pans', S, 0, 360, 60, 8, .009, pp, ['bassin', 'colonne', *L], pdb, dur=.05, dens=.5))
     A.aj(tuyau('martingale', [(0, hy + .145, 0), (0, hy + .095, 0)], [(0, .140, .116), (.2, .148, .124), (.8, .150, .126), (1, .142, .118)], lambda c: (c.fond(NOIR), c.ligne([(-180, .5), (180, .5)], 3, ARG2), *[c.forme(cercle(q, .5, 3, 10, .13), ARG) for q in range(-170, 180, 20)]), ['bassin', 'colonne'], n=22, anneaux=4, sq=2.4, net=1, plume=.8))
     # boules de loto pendues à la ceinture
-    for i, (x, l_, col, n_) in enumerate(((-.050, .115, MENTHE, 0), (-.112, .165, ARG, 1), (.092, .13, '#c9cfe4', 2))):
-        o = V3(x, hy + .100, .118 - abs(x) * .35); q = o + V3(x * .15, -l_, .022); l = A.chaine(f'lo{i}_', 'bassin', [o, q], 1, raide=34, amorti=3, max=.9, poids=1.4)
+    for i, (x, l_, col, n_) in enumerate(((-.100, .135, MENTHE, 0), (-.142, .205, ARG, 1), (.126, .150, '#c9cfe4', 2))):
+        o = V3(x, hy + .110, .150 - abs(x) * .62); q = o + V3(x * .32, -l_, .050); l = A.chaine(f'lo{i}_', 'bassin', [o, q], 1, raide=34, amorti=3, max=.9, poids=1.4)
         def pbo(c, col=col, n_=n_): c.fond(col); c.forme(cercle(0, .5, 46, 16, .24), '#ffffff', trait=3); c.trait([[(-10, .40), (4, .36), (2, .62)], [(-14, .42), (8, .38), (-10, .60), (14, .62)], [(-12, .38), (10, .42), (-6, .50), (10, .56), (-12, .63)]][n_], 6, ENCRE, (1, 1, 1), lisse=False)
         A.aj(fil('chainette', [o, q], .0045, ARG2, l[0], n=4, anneaux=2), boule('boule', q, .036, pbo, l[0], n=14, m=9, plume=.8, brille=.6, feuille=f'loto{i}'))
     # ── manches évasées, griffes d'argent ──
