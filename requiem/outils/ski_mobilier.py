@@ -189,7 +189,7 @@ def cerf(col='#8d6549'):
     for x, z, a, b in ((.12, .4, .5, .16), (-.1, .36, .44, .3), (.1, -.36, .46, -.2), (-.12, -.4, .4, -.4)): F.tube([(x, .16, z), (x + .34, .1, z + b * .6), (x + a + .14, .035, z + b)], [.06, .038, .022], 7, 'uni', nuance(col, .85)); F.boule((x + a + .16, .03, z + b), (.045, .03, .03), 6, 'uni', '#2c2226')
     F.boule((0, .34, -.54), (.05, .1, .06), 7, 'uni', '#efe6d8'); [F.tube([(.13, .47, -.16 + i * .1), (.23, .36, -.12 + i * .1), (.255, .23, -.05 + i * .1)], [.006, .017, .005], 5, 'uni', '#120d16') for i in range(3)]; return F
 @meuble(None, portee=40.)
-def bonnet(col='#c2843e'): F = Forme(); F.tour((0, 0, 0), [(.135, 0), (.14, .06), (.13, .065), (.12, .12), (.06, .19), (0, .2)], 14, 'tissu', col); F.tour((0, 0, 0), [(.146, 0), (.15, .03), (.146, .062)], 14, 'tissu', '#e9e2d2'); F.boule((0, .22, 0), .045, 9, 'tissu', '#e9e2d2', bruit=.2); return F
+def bonnet(col='#6e50a8'): F = Forme(); F.tour((0, 0, 0), [(.135, 0), (.14, .06), (.13, .065), (.12, .12), (.06, .19), (0, .2)], 14, 'tissu', col); F.tour((0, 0, 0), [(.146, 0), (.15, .03), (.146, .062)], 14, 'tissu', '#e9e2d2'); F.boule((0, .22, 0), .045, 9, 'tissu', '#e9e2d2', bruit=.2); return F
 @meuble('propre', portee=70.)
 def tertre():
     """Une petite tombe sans nom, au pied d'un arbre."""
