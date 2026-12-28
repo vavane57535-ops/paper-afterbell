@@ -27,3 +27,11 @@ def crane(Hc, R):
     def tp(az, el, r=1.): a, e = math.radians(az), math.radians(el); return Hc + R * r * V3(math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))
     return tp
 def cercle(x, y, r, n=18, ry=None, a0=0., a1=360.): return [(x + math.cos(math.radians(q)) * r, y + math.sin(math.radians(q)) * (ry or r)) for q in np.linspace(a0, a1, n, endpoint=a1 - a0 < 359)]
+def decalque(nom, poly, cibles, peint, att, repere=((0, 0, .6), (1, 0, 0), (0, 1, 0)), leve=.003, fin=3, **k):
+    """Pièce plate posée sur d'autres morceaux : contour 2D (x, y) projeté le long de -(X × Y), épousant la surface."""
+    p = np.asarray(poly, float); aire = np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1]); p = p[::-1] if aire < 0 else p; o, X, Y = [np.asarray(q, float) for q in repere]; X, Y = nz(X), nz(Y); Z = np.cross(X, Y); f = np.array(oreilles(p)); q = p
+    for _ in range(fin):
+        e = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1); u, inv = np.unique(e, axis=0, return_inverse=True); inv = inv.ravel() + len(q); q = np.vstack([q, (q[u[:, 0]] + q[u[:, 1]]) / 2]); m = len(f); a, b, c = inv[:m], inv[m:2 * m], inv[2 * m:]; f = np.concatenate([np.stack([f[:, 0], a, c], 1), np.stack([a, f[:, 1], b], 1), np.stack([c, b, f[:, 2]], 1), np.stack([a, b, c], 1)])
+    sc = rs.EmbreeScene(); [TriangleMesh(sc, m.v[m.f].astype('f4')) for m in cibles]; O = o + q[:, :1] * X + q[:, 1:2] * Y; d = sc.run(O.astype('f4'), np.broadcast_to(-Z, O.shape).astype('f4').copy(), query='DISTANCE').astype(float); ok = d < 5; d = np.where(ok, d, np.interp(np.arange(len(d)), np.flatnonzero(ok), d[ok])) if not ok.all() else d
+    if not ok.all(): T = cKDTree(q[ok]); d[~ok] = d[ok][T.query(q[~ok])[1]]
+    v = O - Z * d[:, None]; n = norm_l(v, f); s = np.sign((n @ Z).sum()); f = f if s > 0 else f[:, ::-1]; n = n * s; v = v + n * leve; mn, mx = p.min(0), p.max(0); uv = (q - mn) / (mx - mn); uv[:, 1] = 1 - uv[:, 1]; return Morceau(nom, v, f, n, uv, tuple(mx - mn), peint, att, a=(0, 1), **{'plume': 0., **k})

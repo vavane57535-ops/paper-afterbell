@@ -1,7 +1,7 @@
 """Lysia, d'après son dessin : cheveux en bataille, épi en cœur, mèche sur l'œil, étoile dans la pupille, deux nattes immenses à nœuds roses, câble à prise, jupe en éventail, semelles striées."""
 from trait import *
 import trait as _t
-ENCRE = '#1f1630'; CHEV, CHEV2, PEAU, BLANC, GILET, JUPE, PANT, GANT, BLEU, ROSE, CABLE, GUETRE = '#52456f', '#6a5b8d', '#ece2f5', '#dfd5ec', '#372f4b', '#4b4162', '#54487a', '#3a2e54', '#3e3088', '#d98aac', '#3b3350', '#cdc2e0'
+ENCRE = '#1f1630'; CHEV, CHEV2, PEAU, BLANC, GILET, JUPE, PANT, GANT, BLEU, ROSE, CABLE, GUETRE = '#52456f', '#6a5b8d', '#ece2f5', '#dfd5ec', '#3d3455', '#4b4162', '#54487a', '#43355f', '#3e3088', '#d98aac', '#3b3350', '#cdc2e0'
 class Libre(list):
     """Attache à poids libres : Libre([os…], f) où f(sommets) rend une colonne de poids par os."""
     def __init__(s, noms, f): super().__init__(noms); s.f = f
@@ -37,23 +37,27 @@ def noeud(nom, o, x, y, z, k, att, col=ROSE, plume=.9):
     for g in (1, -1):
         P = [o + x * g * k * .10, o + x * g * k * .55 + y * k * .10, o + x * g * k * 1.05 + y * k * .22]; M.append(tuyau(f'{nom}_c', P, [(0, k * .15, k * .16), (.35, k * .36, k * .30), (.80, k * .56, k * .30), (.95, k * .55, k * .24), (1, k * .42, k * .14)], pc, att, n=12, anneaux=8, devant=z, sq=2.3, net=.5, feuille='coque', plume=plume))
     M.append(tuyau(f'{nom}_s', [o + y * k * .24, o - y * k * .24], [(0, k * .17, k * .24), (.2, k * .22, k * .31), (.8, k * .22, k * .31), (1, k * .17, k * .24)], lambda c: (c.fond(col), c.trait([(-50, .3), (10, .42), (40, .36)], 5, ENCRE), c.trait([(-40, .66), (20, .74)], 4, ENCRE)), att, n=10, anneaux=4, devant=z, sq=3, net=1, feuille='serre', plume=plume)); return M
+def plateforme(s, L, l, h, ps, dessous, dx=.014, sq=2.7, n=26, haut=1.02, bas=.90, taille=1.):
+    """Semelle droite à flancs nets : ps peint le tour (a autour, t du haut vers le bas), dessous peint la plante."""
+    o = s.P['pied_G']; x0, z0 = o[0] + dx, o[2] - L * .30; zc = z0 + L / 2; forme = lambda an: 1 - .10 * np.exp(-((np.cos(np.radians(an)) + .10) / .30) ** 2) + .05 * np.maximum(np.cos(np.radians(an)), 0) ** 2
+    M = [tuyau('semelle', [(x0, h, zc), (x0, .0, zc - .004)], [(0, l * .97, L * .490), (.18, l * haut, L * .505), (.85, l * .99, L * .495), (1, l * bas, L * (bas + 1.03) * .24)], ps, ['pied_G', 'orteil_G'], n=n, anneaux=4, sq=sq, net=1, module=lambda u, an: forme(an), dur=.02)]
+    q = np.radians(np.linspace(-180, 180, 23)[:-1]); r = (np.abs(np.cos(q)) ** sq + np.abs(np.sin(q)) ** sq) ** (-1 / sq) * forme(np.degrees(q)); ct = np.stack([np.sin(q) * r * l * .84, np.cos(q) * r * L * .445], 1)
+    M.append(extrude('patin', ct, .014, .004, ((x0, .001, zc - .004), (1, 0, 0), (0, 0, 1)), dessous, ['pied_G', 'orteil_G'], plume=0, dur=.02)); return M, x0, z0, zc
 def chaussures(s, L=.365, l=.094, h=.104, col='#e6ddf1', bleu=BLEU):
     """Plateforme striée, dessus bleu nuit, bout blanc, revers."""
-    o = s.P['pied_G']; x0, z0 = o[0] + .014, o[2] - L * .30; zc = z0 + L / 2; M = []; forme = lambda an: 1 - .10 * np.exp(-((np.cos(np.radians(an)) + .10) / .30) ** 2) + .05 * np.maximum(np.cos(np.radians(an)), 0) ** 2
     def ps(c):
         c.fond(col); c.ligne([(-180, .22), (180, .22)], 4); c.ligne([(-180, .88), (180, .88)], 3)
         for i in range(30): a = -180 + i * 12 + 4; c.ligne([(a, .36), (a + 1.5, .80)], 4.4)
-    M.append(tuyau('semelle', [(x0, h, zc), (x0, .0, zc - .004)], [(0, l * .97, L * .490), (.18, l * 1.02, L * .505), (.85, l * .99, L * .495), (1, l * .90, L * .462)], ps, ['pied_G', 'orteil_G'], n=26, anneaux=4, sq=2.7, net=1, module=lambda u, an: forme(an), dur=.02))
-    q = np.radians(np.linspace(-180, 180, 23)[:-1]); r = (np.abs(np.cos(q)) ** 2.7 + np.abs(np.sin(q)) ** 2.7) ** (-1 / 2.7) * forme(np.degrees(q)); ct = np.stack([np.sin(q) * r * l * .84, np.cos(q) * r * L * .445], 1)
-    M.append(extrude('patin', ct, .014, .004, ((x0, .001, zc - .004), (1, 0, 0), (0, 0, 1)), lambda c: (c.fond(col), [c.ligne([(-.1, .10 + i * .115), (1.1, .06 + i * .115)], 5) for i in range(9)]), ['pied_G', 'orteil_G'], plume=0, dur=.02))
+    M, x0, z0, zc = plateforme(s, L, l, h, ps, lambda c: (c.fond(col), [c.ligne([(-.1, .10 + i * .115), (1.1, .06 + i * .115)], 5) for i in range(9)]))
     def pd(c):
-        c.fond(bleu); c.forme([(.84, -.1), (.80, .25), (.78, .5), (.80, .75), (.84, 1.1), (1.1, 1.1), (1.1, -.1)], col, trait=5); c.trait([(.60, .14), (.66, .34), (.66, .66), (.60, .86)], 4)
+        c.fond(bleu); c.trait([(.52, .12), (.58, .34), (.58, .66), (.52, .88)], 5); c.trait([(.60, .10), (.67, .34), (.67, .66), (.60, .90)], 3.6)
         for g in (0, 1): y = lambda q: 1 - q if g else q; c.forme([(-.1, y(-.1)), (.13, y(-.1)), (.20, y(.20)), (.10, y(.32)), (-.1, y(.30))], '#2a2166', True, trait=3); c.trait([(.26, y(.02)), (.40, y(.18)), (.46, y(.36))], 3.6)
     for m in chaussure(s, dessus=bleu, langue=col, lacet=col, oeillets=None, L=L, l=l * .98, h=h * 1.02, tige=.185):
         if m.nom in ('semelle', 'lacet', 'langue'): continue
-        m.v[:, 0] += .010
+        m.v = np.stack([x0 + (m.v[:, 0] + .010 - x0) * .92, m.v[:, 1], zc + (m.v[:, 2] - zc) * .95], 1)
         if m.nom == 'basket': m.peint = pd
         M.append(m)
+    M.append(boule('bout', (x0, h * .98, z0 + L * .80), (l * .85, .083, L * .178), lambda c: (c.fond(col), c.trait([(-70, .40), (-30, .30), (20, .30), (64, .40)], 4)), 'orteil_G', n=16, m=9, deforme=lambda d: np.stack([1 + .10 * np.maximum(-d[:, 2], 0), np.where(d[:, 1] < 0, .4, 1.), np.ones(len(d))], 1)))
     return M + [reflet(m) for m in M]
 def fabrique():
     H = 1.60; s = rig(H=H, tete=.345, epaule=.122, hanche=.080, jambe=.455, bras=.215, avant=.20, main=.100, pied=.19, cou=.035); M = []; ny, hy, sy = s.ny, s.hy, s.sy; Hc = V3(0, ny + .166, -.002); R = V3(.182, .168, .170); chs = {}; sou = {}
@@ -80,7 +84,7 @@ def fabrique():
     a = chaine_os(s, 'ch_pointe', [tp(112, 34, 1.2), tp(106, 22, 1.75), tp(100, 24, 2.34)]); chs['po'] = a; L('pointe', [tp(116, 50, 1.1), tp(111, 34, 1.48), tp(106, 22, 1.80), tp(102, 19, 2.10), tp(98, 25, 2.44)], [.06, .084, .062, .034, 0], .5, ('chaine', ['tete', *a]), 9)
     a = chaine_os(s, 'ch_petit', [tp(-104, 2, 1.2), tp(-104, -10, 1.66), tp(-100, 8, 1.95)]); chs['pe'] = a; L('petit', [tp(-104, 18, 1.1), tp(-106, -4, 1.50), tp(-102, -10, 1.84), tp(-98, 8, 1.92), tp(-100, 16, 1.76)], [.055, .060, .040, .024, 0], .5, ('chaine', ['tete', *a]), 11)
     # frange : grande mèche ronde sur l'œil droit, balayage sur le front, mèches des joues
-    L('frange_oeil', [tp(12, 76, 1.05), tp(-10, 56, 1.22), tp(-25, 30, 1.32), tp(-28, 4, 1.33), tp(-23, -20, 1.27), tp(-11, -46, 1.14)], [.050, .088, .106, .100, .066, 0], .40, n=16)
+    L('frange_oeil', [tp(12, 76, 1.05), tp(-12, 56, 1.22), tp(-29, 30, 1.32), tp(-28, 5, 1.33), tp(-28, -20, 1.27), tp(-19, -46, 1.14)], [.050, .088, .106, .100, .066, 0], .40, n=16)
     L('frange_oeil2', [tp(-36, 64, 1.06), tp(-48, 36, 1.24), tp(-55, 8, 1.29), tp(-52, -14, 1.26), tp(-42, -34, 1.19)], [.05, .084, .080, .056, 0], .38, n=11)
     L('frange_front', [tp(-10, 74, 1.06), tp(14, 54, 1.21), tp(34, 38, 1.25), tp(54, 26, 1.24), tp(66, 8, 1.20)], [.05, .074, .066, .040, 0], .38, n=11)
     L('frange_mil', [tp(4, 70, 1.05), tp(2, 44, 1.20), tp(4, 22, 1.17)], [.04, .044, 0], .36, n=7)
@@ -107,7 +111,7 @@ def fabrique():
     def pv(c):
         c.fond(GILET); c.forme([(-26, -.02), (26, -.02), (13, .26), (11, 1.02), (-11, 1.02), (-13, .26)], BLANC, trait=4)
         for i in range(5): y = .30 + i * .13; c.ligne([(-15, y), (15, y + .09)], 5, '#2c2440'); c.ligne([(15, y), (-15, y + .09)], 5, '#2c2440')
-        for g in (1, -1): c.trait([(g * 15, .26), (g * 34, .10), (g * 50, .02)], 4.4); c.trait([(g * 60, .30), (g * 44, .55), (g * 40, .98)], 4.4); c.trait([(g * 98, .24), (g * 92, .6), (g * 96, 1)], 3.8); c.trait([(g * 74, .62), (g * 62, .72)], 3.6)
+        for g in (1, -1): c.trait([(g * 15, .26), (g * 34, .10), (g * 50, .02)], 4.4); c.trait([(g * 60, .30), (g * 44, .55), (g * 40, .98)], 4.4); c.trait([(g * 98, .24), (g * 92, .6), (g * 96, 1)], 3.8); c.trait([(g * 78, .60), (g * 46, .74), (g * 18, .96)], 4.2); c.trait([(g * 70, .40), (g * 40, .34)], 3.6)
         for g in (1, -1): c.trait([(g * 140, .10), (g * 150, .5), (g * 160, 1.)], 4.2)
     M.append(tuyau('gilet', [(0, sy + .008, -.012), (0, hy + .085, -.002)], [(0, .056, .054), (.07, .104, .074), (.17, .128, .086), (.38, .126, .094), (.72, .108, .084), (1, .112, .086)], pv, ['bassin', 'colonne', 'torse'], n=26, anneaux=14, sq=2.35, net=.5, dur=.05))
     # col blanc à pointes, ras-de-cou à bouton
@@ -142,7 +146,7 @@ def fabrique():
         for A in (62, -118): c.forme([(A, .74), (A - 13, .46), (A - 11, .32), (A - 4, .30), (A, .40), (A + 4, .30), (A + 11, .32), (A + 13, .46)], '#2c2440', True)
     m = tuyau('revers_G', [w - d * .045, w + d * .040], [(0, .080, .084), (.06, .089, .093), (.93, .100, .104), (1, .088, .092)], pr, 'avant_G', n=18, anneaux=5, net=1); M += [m, reflet(m)]
     NZ = 7; m = tuyau('epaulette_G', [a - d * .062 + [0, .012, 0], a - d * .01 + [0, .004, 0], a + d * .100], [(0, .034, .040), (.16, .060, .064), (.45, .072, .074), (1, .080, .082)], lambda c: (c.fond(GILET), c.trait([(80, .1), (92, .45), (84, .9)], 4.2), c.trait([(-20, .3), (4, .52), (0, .8)], 4), c.trait([(170, .3), (150, .6)], 4)), ['torse', 'epaule_G', 'bras_G'], n=NZ * 4, anneaux=8, net=.4, bouts=(True, False), dur=.022); q = m.uv[:, 0] * NZ % 1; m.v += d * ((m.uv[:, 1] ** 5) * (.022 - .060 * np.abs(q - .5)))[:, None]; m.n = norm_l(m.v, m.f); M += [m, reflet(m)]
-    M += mains(s, GANT, ep=1.12, griffe=.40)
+    M += mains(s, GANT, ep=1.12, griffe=.40, tris=2300)
     # ── jambes ──
     h, k, an = s.P['cuisse_G'], s.P['jambe_G'], s.P['pied_G']
     m = tuyau('jambe_G', [h + [-.004, .050, 0], h + [.004, -.05, .002], k + [.010, 0, .004], an + [.010, .200, .002]], [(0, .070, .090), (.2, .080, .092), (.6, .072, .080), (.8, .070, .076), (1, .064, .070)], lambda c: (c.fond(PANT), c.trait([(-40, .58), (0, .62), (38, .57)], 4), c.trait([(130, .6), (170, .56)], 4), c.trait([(70, .3), (84, .5), (80, .8)], 4)), ['bassin', 'cuisse_G', 'jambe_G'], n=16, anneaux=12, sq=2.2, net=.5, dur=.03); m.v[:, 0] = np.maximum(m.v[:, 0], .006); M += [m, reflet(m)]
