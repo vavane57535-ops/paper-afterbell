@@ -1,8 +1,8 @@
 """Ce que le jeu doit faire entendre. q : recherches Openverse (de la plus précise à la plus large) ; d : durées acceptées (s) ; l : longueur gardée ;
 v volume, r vitesse, var variation de hauteur, portee distance d'écoute (m), echo part de réverbération, boucle, mus (musique en flux), st (stéréo), lp/hp filtres."""
 def s(*q, **k): return dict(q=list(q), **k)
-def b(*q, **k): return dict(q=list(q), boucle=1, d=(8, 240), l=16, **k)
-def m(*q, **k): return dict(q=list(q), mus=1, d=(50, 600), l=170, **k)
+def b(*q, **k): return {'q': list(q), 'boucle': 1, 'd': (8, 240), 'l': 16, **k}
+def m(*q, **k): return {'q': list(q), 'mus': 1, 'd': (50, 600), 'l': 170, **k}
 LISTE = {
  # pas
  'pas_dur': s('footstep tile', 'footstep concrete single', 'footsteps hard floor', d=(.1, 20), l=.35, v=.5, var=.16, portee=16, echo=.25),
