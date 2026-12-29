@@ -43,7 +43,7 @@ const EV = {
 // ── la vallée ──
 export const vallee = {
   id: 'vallee', ias: { alice: FICHE }, noms: { radio: 'Autoradio', clara: 'La voix' }, couls: { radio: '#b9c0ae', clara: '#d9a3b4' },
-  lieux: { vallee: { brume: [.0032, .0036, .0052, .021], brumeH: [2, .05, .6], air: 'brouillard', echo: [1.4, .12] } },
+  lieux: { vallee: { brume: [.0085, .0118, .0205, .0175], brumeH: [2, .05, .6], air: 'brouillard', echo: [1.4, .12] } },
   async monte(S) {
     const M = S.monde, rp = M.reperes, J = S.jeu; if (S.hote) for (const k in S.v) if (k.startsWith('V.') && S.v[k]?.oc?.length) S.mets(k, { ...S.v[k], oc: [] });
     // portes : le lieu dit où sont les gonds

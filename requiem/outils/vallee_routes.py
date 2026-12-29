@@ -20,7 +20,9 @@ for u in np.arange(0, LB - 5, 5.):
         if g.random() < .55: bande(u, u + g.uniform(1.5, 4.6), s * 3.02, s * 3.12, nuance('#8c887c', g.uniform(.45, .85)))
 for _ in range(46):  # fissures, rustines, traces de freinage
     u, l = g.uniform(0, LB), g.uniform(-2.2, 2.2); x, y, z = ptr(u, l, .03); a = B.en(u)[3]; P('decalque', (x, y, z), (-90, 0, a + g.uniform(-60, 60)), g.uniform(1., 2.4), img='fissure') if g.random() < .6 else bande(u, u + g.uniform(1, 3), l - .5, l + g.uniform(.2, .8), '#36353a', .012, 'asphalte')
-for u, l, L_ in ((172, .4, 9), (172, 1.9, 9), (388, -1.2, 12), (388, .3, 11), (690, -.6, 10), (690, .9, 8)): [bande(u + i * 1.5, u + i * 1.5 + 1.5, l + math.sin(i * .4 + u) * .3, l + .16 + math.sin(i * .4 + u) * .3, '#1c1b1f', .025) for i in range(int(L_ / 1.5))]
+for u, l, L_ in ((172, .4, 9), (172, 1.9, 9), (388, -1.2, 12), (388, .3, 11), (690, -.6, 10), (690, .9, 8)):      # traces de pneus continues
+    d_ = lambda i: l + math.sin(i * .4 + u) * .3
+    for i in range(int(L_ / 1.5)): p = [ptr(u + i * 1.5, d_(i), .025), ptr(u + i * 1.5, d_(i) + .16, .025), ptr(u + i * 1.5 + 1.5, d_(i + 1) + .16, .025), ptr(u + i * 1.5 + 1.5, d_(i + 1), .025)]; fx(*np.mean(p, 0)).quad(*p, 'uni', '#1c1b1f')
 # ── repères de la boucle ──
 NR = int(round(LB / 12)); [m.repere(f'route{i}', ptr(LB * i / NR, 0), B.en(LB * i / NR)[3], hors=i > 0) for i in range(NR)]
 # ── poteaux et fils ──

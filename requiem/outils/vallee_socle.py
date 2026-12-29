@@ -6,6 +6,8 @@ m = Monde('vallee', 5.6, couches=('nuit', 'lampes', 'rouge'), ciel={'nuit': (('#
 PAL = dict(lit=('#4a4440', '#565a5e', '#5a4448'), canape=('#5a4a3e', '#4a4a5a'), fauteuil=('#4a3f38',), armoire=('#4a3a34', '#443630'), commode=('#54443c',), comptoir=('#544239',), voiture=('#4a5660', '#5f4a42', '#55584a', '#6a3a36', '#5f6468', '#4a4a56', '#6a5a44'), epave=('#5a4a40', '#4a4e52', '#5f4238'), tente=('#4a5040', '#5a443c'), benne=('#3a4a42', '#4a4238'), nu=('#453c40',))
 def P(nom, *a, **o):
     if nom in PAL and 'col' in o: c = np.array(coul(o['col']), float); o['col'] = min(PAL[nom], key=lambda k: float(np.abs(np.array(coul(k), float) - c).sum()))
+    if nom == 'decalque' and str(o.get('img', '')).startswith('tapis'): o['teinte'] = '#7a6a50'                      # tapis passés, sales
+    if nom == 'flaque_eau' and len(a) < 4: o.setdefault('teinte', '#c8a050')                                          # eau boueuse, pas bleue
     return _P(nom, *a, **o)
 m.vismax = 84.; m.extra = {}
 # ── zones : damier de 8 × 8, puis une zone par intérieur ──
