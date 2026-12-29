@@ -37,6 +37,6 @@ Réglages > Image > Qualité : Léger. La qualité ne change jamais toute seule.
 SAUVEGARDE
 Automatique, après chaque tâche et avant chaque passage important. Une bande éjectée reprend au dernier point.
 
-Intrusion à domicile, poursuite, obscurité, sursauts et images qui sautent. L'intensité des sursauts, les clignotements et les secousses se règlent dans Réglages.
+Intrusion à domicile, poursuite, homme armé, traces de sang, obscurité, sursauts et images qui sautent. L'intensité des sursauts, les clignotements et les secousses se règlent dans Réglages.
 Un casque aide beaucoup : on suit les gens à l'oreille.
 Les fins sont expliquées dans « SPOILERS - les fins.txt ».

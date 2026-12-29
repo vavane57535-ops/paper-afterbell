@@ -15,13 +15,16 @@ Le brief de la saison est dans [BRIEF.md](BRIEF.md).
 - three.js et Electron, déjà utilisés et éprouvés dans le dépôt. Un seul moteur.
 - **Pas de barre d'endurance** : on court sans limite. Le prix, c'est le bruit.
 - Simon court moins vite que le joueur (2,55 m/s contre 4), repère peu à peu, hésite, et perd facilement la trace. En mode Histoire, il est encore plus lent.
+- **Simon sous contrôle** a son propre modèle (`outils/perso/simon_controle.py`), fait d'après la référence fournie : un seul œil visible, étoile à l'oreille, col roulé déchiré, sangles croisées, treillis, dague, bottes hautes, hache. La main droite ne lâche jamais la hache, la gauche fait tous les gestes affectueux. L'ancien Simon reste sur la photo avec Daniel : c'est lui d'avant.
+- La hache monte et s'arrête à mi-course : dans le RP, son corps refuse de frapper. Il ne frappe donc jamais.
+- La tête coupée visible sur la référence n'est pas reprise : elle raconterait un meurtre que cette bande ne montre pas.
 - « Toquer contre la vitre » a été ajouté pour pouvoir faire venir Simon à une fenêtre.
 - Les jaquettes sont dessinées avec le moteur du jeu (`outils/jaquettes.mjs`).
 
 ## Encore temporaire
 
 - **Voix** : synthèse libre, sans imiter personne. Chaque réplique est un fichier `res/son/v_*.ogg`, remplaçable un par un sans toucher au code. Les mots très courts (« Noa ? ») sont les moins naturels.
-- **Simon et Daniel** : modèles repris de Paper Requiem, aucune nouvelle référence n'ayant été fournie pour eux.
+- **Daniel** : modèle repris de Paper Requiem, aucune nouvelle référence n'ayant été fournie.
 - **Mouvements** : repris de Paper Requiem, avec quelques gestes propres à la ferme.
 - **Musique** : aucune. L'ambiance suffit à cette bande ; le réglage existe pour les suivantes.
 

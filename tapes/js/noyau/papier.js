@@ -44,7 +44,7 @@ void main(){
 const FV = /*glsl*/`
 precision highp float; in vec3 vW, vN, vC, vM; in vec2 vUv; layout(location = 0) out vec4 s; layout(location = 1) out vec4 sn; uniform float uBuee, uT, uGoutte; uniform sampler2D uTrace; ${LUMIERES}
 float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-void main(){ vec3 N = normalize(vN); vec3 V = normalize(cameraPosition - vW); if (dot(N, V) < 0.) N = -N; float fr = pow(1. - max(dot(N, V), 0.), 4.); vec3 l = uPAmb[pieceDe(vW + N * .12)].rgb * .8; for (int i = 0; i < ${NL}; i++) { if (i >= uNL) break; vec3 L; vec3 c = lampe(i, vW + N * .05, N, L); l += c * (.10 + pow(max(dot(N, normalize(L + V)), 0.), 180.) * 3.); }
+void main(){ vec3 N = normalize(vN); vec3 V = normalize(cameraPosition - vW); if (dot(N, V) < 0.) N = -N; float fr = pow(1. - max(dot(N, V), 0.), 4.); vec3 l = uPAmb[pieceDe(vW + N * .12)].rgb * .8; for (int i = 0; i < ${NL}; i++) { if (i >= uNL) break; vec3 L; vec3 c = lampe(i, vW + N * .05, N, L); l += c * (.10 + pow(max(dot(N, normalize(L + V)), 0.), 180.) * 1.5); }
  vec4 tr = texture(uTrace, vUv); float b = uBuee * (1. - tr.r) * (.55 + .45 * h(floor(vUv * 300.))) + tr.g * .5; float a = .05 + fr * .35 + b * .62; vec3 c = l * (.35 + b * .9);
  if (uGoutte > 0.) { // gouttes posées au hasard, et quelques-unes qui coulent en laissant une trace
   vec2 m = vec2(vW.x + vW.z, vW.y), g = m / .021, q = floor(g); float d = h(q), e = h(q + 7.3), ra = mix(.10, .27, e * e) * step(d, .42 * uGoutte); vec2 r = fract(g) - .5 - (vec2(h(q + 3.1), h(q + 5.7)) - .5) * .44; r.y *= .82; float z = ra > 0. ? smoothstep(ra, ra * .72, length(r)) : 0., br = ra > 0. ? smoothstep(ra * .42, 0., length(r - ra * vec2(-.32, .34))) : 0.;

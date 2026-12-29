@@ -1,4 +1,4 @@
-# Tests de la version 0.1.0
+# Tests de la version 0.1.1
 
 Tout ce qui suit a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
 
@@ -28,6 +28,12 @@ Tout ce qui suit a été réellement exécuté. Ce qui n'a pas pu l'être est é
 | Rembobiner pendant la visite | la partie repart de zéro, sans reste de la précédente |
 
 18 sur 18 sans faute.
+
+## Simon sous contrôle (nouveau dans la 0.1.1)
+
+- Photos dans le jeu : à la vitre de la cuisine, dans le noir, devant le joueur, vu de sous le lit, la hache levée. L'œil reste visible dans toutes les poses.
+- Les personnages recevaient une lumière parasite en pleine coupure de courant : corrigé, et un filet de lune garde Simon lisible.
+- Les 18 parties ci-dessus ont été rejouées après ces changements.
 
 ## Local et lecteur
 

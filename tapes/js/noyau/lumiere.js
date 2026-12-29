@@ -11,7 +11,7 @@ export const commun = {
   uLP: { value: v4() }, uLC: { value: v4() }, uLD: { value: v4() }, uLR: { value: v4() }, uLM: { value: Array.from({ length: NL }, () => new THREE.Matrix4()) },
   uNL: { value: 0 }, uAtlas: { value: null }, uPas: { value: 1 / 4096 },
   uBr: { value: new THREE.Vector4(.012, .014, .019, .03) }, // brume : couleur, densité
-  uT: { value: 0 }, uHaut: { value: 900 }, uGam: { value: 1 }, uCle: { value: new THREE.Vector4() },
+  uT: { value: 0 }, uHaut: { value: 900 }, uGam: { value: 1 }, uCle: { value: new THREE.Vector4(0, 0, 0, 0) },
   uPieces: { value: Array.from({ length: 10 }, () => new THREE.Vector4(9999, 9999, 9999, 9999)) }, // xmin, zmin, xmax, zmax
   uPAmb: { value: Array.from({ length: 11 }, () => new THREE.Vector4(.01, .01, .012, 0)) },       // lumière diffuse de chaque pièce ; la 11e est le dehors
   uPlafond: { value: 2.6 },

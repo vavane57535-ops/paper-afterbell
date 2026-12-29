@@ -4,15 +4,27 @@ import { Perso } from './perso.js';
 import { Biblio } from './anim.js';
 import { commun } from './lumiere.js';
 const ang = a => { a = (a + Math.PI) % (2 * Math.PI); return (a < 0 ? a + 2 * Math.PI : a) - Math.PI; }, V = THREE.Vector3;
+const FERME = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 1.42)), POUCE = new THREE.Quaternion().setFromEuler(new THREE.Euler(.5, 0, .75));
+const X = new V(1, 0, 0), Z = new V(0, 0, 1), QA = new THREE.Quaternion(), QB = new THREE.Quaternion(), E1 = new THREE.Euler();
+// orientation d'un os du bras droit : d = où il pointe, k = côté du pouce (au repos : bras oblique, pouce devant)
+const vise = (() => { const m = (d, k) => { const D = d.clone().normalize(), K = k.clone().addScaledVector(D, -k.dot(D)).normalize(); return new THREE.Matrix4().makeBasis(D, new V().crossVectors(K, D), K); }, r = m(new V(-Math.cos(50 * Math.PI / 180), -Math.sin(50 * Math.PI / 180), 0), Z).invert(); return (d, k) => new THREE.Quaternion().setFromRotationMatrix(m(d, k).multiply(r)); })();
+const LEVE = (() => { const b = vise(new V(-.80, .52, .30), new V(.35, .55, -.75)), a = vise(new V(.06, .92, .38), new V(.10, .38, -.92)); return { bras: b, avant: b.clone().invert().multiply(a) }; })();
 let bib; export const animations = async (base = 'res/') => bib ||= new Biblio(await (await fetch(base + 'anims.bin')).arrayBuffer());
 
 export class Personnage {
   constructor(scene, espace, lum, o) { Object.assign(this, { nom: o.nom, scene, espace, lum, ech: o.ech || 1.1, p: new V(), v: new V(), r: .24, H: 1.65, ry: 0, chemin: null, vit: 0, vmax: 1.3, allure: o.allure || 'normal', regard: null, visible: true, visage: 'calme', prets: [], ...o.etat }); this.modele = o.modele || o.nom; this.base = o.base || 'res/'; this.q = new V(); }
-  async charge() { const b = await animations(this.base); this.perso = await Perso.charge(this.modele, b, { base: this.base + 'perso/', res: 384 }); const P = this.perso; P.racine.scale.setScalar(this.ech); P.anim.surPas = (c, v) => this.surPas?.(c, v); this.scene.add(P.racine); P.racine.visible = this.visible; P.racine.position.copy(this.p); P.humeur(this.visage); this.lx = -999; return this; }
+  async charge() { const b = await animations(this.base); this.perso = await Perso.charge(this.modele, b, { base: this.base + 'perso/', res: 384 }); const P = this.perso; P.racine.scale.setScalar(this.ech); P.anim.surPas = (c, v) => this.surPas?.(c, v); if (this.arme) P.anim.apres = (A, dt) => this.poing(dt); this.haut = 0; this.scene.add(P.racine); P.racine.visible = this.visible; P.racine.position.copy(this.p); P.humeur(this.visage); this.lx = -999; return this; }
   place(x, z, ry = this.ry) { this.p.set(x, this.espace.hauteur(x, z), z); this.ry = this.rb = ry; this.chemin = null; this.vit = 0; if (this.perso) for (const c of this.perso.anim.ch) for (const k of c.k) k.init = false; }
   montre(oui) { this.visible = oui; if (this.perso) this.perso.racine.visible = oui; this.lum.liste.forEach(l => l.salit()); }
   humeur(h) { if (this.visage !== h) { this.visage = h; this.perso?.humeur(h); } }
-  geste(n, o) { return this.perso?.anim.joue(n, o); } stop(n, f) { this.perso?.anim.stop(n, f); }
+  // une main occupée par une arme : les gestes passent à l'autre main (sauf « deux » : à deux mains)
+  geste(n, o = {}) { if (this.arme && !o.deux && o.masque) o = { ...o, miroir: true, masque: { haut: 'sansD', droite: 'gauche' }[o.masque] || o.masque }; return this.perso?.anim.joue(n, o); }
+  // le poing droit reste fermé sur le manche
+  poing(dt) {
+    const o = n => this.perso.os.get(n); o('doigts_D').quaternion.copy(FERME); o('pouce_D').quaternion.copy(POUCE); this.haut += ((this.leve || 0) - this.haut) * Math.min(1, dt * (this.leve ? 9 : 4)); const k = this.haut; if (k < .004) return;
+    // l'arme levée : bras écarté, lame au-dessus de l'épaule ; « course » la ramène vers l'avant
+    const x = QA.setFromAxisAngle(X, this.course || 0); o('torse').quaternion.multiply(QB.setFromEuler(E1.set(-.10 * k, -.22 * k, 0))); o('epaule_D').quaternion.slerp(QB.setFromAxisAngle(Z, -.30), k); o('bras_D').quaternion.slerp(QB.copy(x).multiply(LEVE.bras), k); o('avant_D').quaternion.slerp(LEVE.avant, k); o('main_D').quaternion.slerp(QB.identity(), k);
+  } stop(n, f) { this.perso?.anim.stop(n, f); }
   // suit une liste de points ; vrai une fois arrivé
   suit(dt, vit = this.vmax, arret = .12) {
     const C = this.chemin; if (!C || !C.length) { this.freine(dt); return true; } const c = C[0], dx = c.x - this.p.x, dz = c.z - this.p.z, d = Math.hypot(dx, dz); if (d < (C.length > 1 ? .22 : arret)) { C.shift(); if (!C.length) { this.freine(dt); return true; } return this.suit(dt, vit, arret); }
@@ -24,7 +36,7 @@ export class Personnage {
   main(cote = 'G', o = new V()) { const b = this.perso?.os.get('doigts_' + cote) || this.perso?.os.get('main_' + cote); return b ? b.getWorldPosition(o) : o.copy(this.p).setY(this.p.y + 1); }
   maj(dt) {
     const P = this.perso; if (!P || !this.visible) return; this.rb = this.rb ?? this.ry; this.rb += ang(this.ry - this.rb) * Math.min(1, dt * 12); P.racine.position.copy(this.p); P.racine.rotation.y = this.rb; P.anim.allure = this.allure; P.anim.regard = this.regard; P.maj(dt, this.vit, 0);
-    const i = this.piece(); const a = commun.uPAmb.value[i]; P.u.uAmb.value.setRGB(a.x * 1.5, a.y * 1.5, a.z * 1.5); P.u.uDirL.value.set(0, .001, 0); P.u.uRim.value.setRGB(a.x * .6, a.y * .62, a.z * .8);
+    const i = this.piece(); const a = commun.uPAmb.value[i]; P.u.uAmb.value.setRGB(a.x * 1.5, a.y * 1.5, a.z * 1.5); P.u.uDirL.value.set(0, .001, 0); const c = (this.contour || 0) * Math.max(0, 1 - a.y * 22); P.u.uRim.value.setRGB(a.x * .6 + .52 * c, a.y * .62 + .66 * c, a.z * .8 + c);
     this.bouge = (this.bouge || 0) + dt; if (this.bouge > (this.vit > .05 || P.anim.gestes.length ? 0 : .12)) { this.bouge = 0; this.q.set(this.p.x, this.p.y + .85, this.p.z); this.lum.bouge(this.q, .95); }
   }
   piece() { const n = this.espace.piece(this.p.x, this.p.z), i = this.espace.pieces.findIndex(p => p.nom === n); return i < 0 ? 10 : i; }
