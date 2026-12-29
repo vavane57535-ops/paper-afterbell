@@ -3,13 +3,13 @@ import * as THREE from 'three';
 import { materiaux } from './encre.js';
 const V3 = THREE.Vector3, M4 = THREE.Matrix4, v = (x, y, z) => new V3(x, y, z), lisse = (k, dt) => 1 - Math.exp(-k * dt);
 // garde seulement les triangles attachés aux os voulus (mêmes sommets, autre index)
-export function decoupe(g, os, garde) {
-  const I = g.index, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, n = si.count, ok = new Uint8Array(n); for (let i = 0; i < n; i++) { let m = -1, q = 0; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > m) { m = w; q = si.getComponent(i, k); } } ok[i] = garde(os[q]) ? 1 : 0; }
+export function decoupe(g, os, garde, haut = 1e9) {
+  const po = g.attributes.position, I = g.index, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, n = si.count, ok = new Uint8Array(n); for (let i = 0; i < n; i++) { let m = -1, q = 0; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > m) { m = w; q = si.getComponent(i, k); } } ok[i] = garde(os[q]) && po.getY(i) < haut ? 1 : 0; }
   const o = []; for (let i = 0; i < I.count; i += 3) { const a = I.getX(i), b = I.getX(i + 1), c = I.getX(i + 2); if (ok[a] && ok[b] && ok[c]) o.push(a, b, c); } const h = new THREE.BufferGeometry(); for (const k in g.attributes) h.setAttribute(k, g.attributes[k]); h.setIndex(o); h.boundingSphere = new THREE.Sphere(v(0, 0, 0), 1e4); return h;
 }
 const BRAS = /^(bras|avant|main|doigts|pouce)_/;
-// corps du joueur vu par lui-même : ni tête, ni cheveux, ni bras
-export function corpsSeul(P) { const L = [...P.os].filter(([n]) => !/^(bassin|colonne|torse|cou|cuisse|jambe|pied|orteil|epaule)/.test(n)).map(([n]) => n), non = new Set(L); const noms = P.mail.skeleton.bones.map(b => b.name); non.delete('racine'); const tete = new Set(['tete', 'cou', ...noms.filter(n => BRAS.test(n))]); const sous = new Set(); P.os.get('tete')?.traverse(b => sous.add(b.name)); const g = decoupe(P.mail.geometry, noms, n => !tete.has(n) && !sous.has(n)); P.mail.geometry = g; P.contour.visible = false; P.contour.geometry = g; P.anim.ch = P.anim.ch.filter(c => !sous.has(c.k[0].b.name)); }
+// corps du joueur vu par lui-même : ni tête, ni cheveux, ni bras, ni rien de ce qui flotte au-dessus de la taille (écharpe, cape, col…)
+export function corpsSeul(P) { const L = [...P.os].filter(([n]) => !/^(bassin|colonne|torse|cou|cuisse|jambe|pied|orteil|epaule)/.test(n)).map(([n]) => n), non = new Set(L); const noms = P.mail.skeleton.bones.map(b => b.name); non.delete('racine'); const tete = new Set(['tete', 'cou', ...noms.filter(n => BRAS.test(n))]); const sous = new Set(); for (const n of ['torse', 'cou', 'tete', 'epaule_D', 'epaule_G']) P.os.get(n)?.traverse(b => { if (!/^(torse|epaule)/.test(b.name)) sous.add(b.name); }); { const m = P.mail.skeleton, i = noms.indexOf('cou'); P.hautCorps = i < 0 ? 1e9 : new V3().setFromMatrixPosition(m.boneInverses[i].clone().invert()).y - .05; } const g = decoupe(P.mail.geometry, noms, n => !tete.has(n) && !sous.has(n), P.hautCorps); P.mail.geometry = g; P.contour.visible = false; P.contour.geometry = g; P.anim.ch = P.anim.ch.filter(c => !sous.has(c.k[0].b.name)); }
 /* Poses : poignet W, sens des doigts F, dos de la main N, coude vers P, doigts repliés c. x vers l'extérieur du corps ; z négatif = devant. */
 const POSES = {
   bas: { W: [.21, -.52, -.12], F: [0, -.9, -.4], N: [.9, 0, -.2], P: [.5, -.4, .7], c: .5 },
