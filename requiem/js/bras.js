@@ -53,7 +53,7 @@ export class Bras {
     }
     for (let i = 0; i < this.os.length; i++) this.os[i].matrixWorld.copy(W).multiply(this.X[i]).multiply(this.bi[i]);
     this.t.visible = D.startsWith('lampe') || !!o.lampeVue; if (this.t.visible && this.pris) { this.t.position.copy(this.pris); this.t.rotation.set(this.lag.y * 1.2 + (o.course ? -.35 : .02), -this.lag.x * 1.2 + .05 + (o.course ? .3 : 0), 0); this.t.updateMatrix(); this.t.matrix.premultiply(W); this.t.matrixAutoUpdate = false; this.t.matrixWorldNeedsUpdate = true; } this.mV.uniforms.c.value.setRGB(1, .93, .8).multiplyScalar(o.allume ? 14 * (o.fl ?? 1) : .02);
-    const u = this.u, U = this.P.u; for (const k of ['uAmb', 'uDirL', 'uTeinte']) u[k].value.copy(U[k].value); const m = Math.max(u.uAmb.value.r, u.uAmb.value.g, u.uAmb.value.b), mi = o.allume ? .020 : .004; if (m < mi) u.uAmb.value.addScalar(mi - m); u.uRim.value.setRGB(0, 0, 0); u.uSang.value = o.sang || 0; u.uFroid.value = o.froid || 0;
+    const u = this.u, U = this.P.u; for (const k of ['uAmb', 'uDirL', 'uTeinte']) u[k].value.copy(U[k].value); const m = Math.max(u.uAmb.value.r, u.uAmb.value.g, u.uAmb.value.b), mi = o.allume ? .020 : .004; if (m < mi) u.uAmb.value.addScalar(mi - m); if (o.cabine) u.uAmb.value.multiplyScalar(.42); u.uRim.value.setRGB(0, 0, 0); u.uSang.value = o.sang || 0; u.uFroid.value = o.froid || 0;
   }
   libere() { this.vide(); this.g.removeFromParent(); }
 }
