@@ -7,9 +7,9 @@ export const MATS = ['uni', 'platre', 'carrelage', 'lino', 'parquet', 'bois', 'm
 export const partage = { uMat: { value: null }, uSat: { value: .34 }, uHach: { value: 1 }, uMouil: { value: 0 }, uVent: { value: .25 }, uExpoM: { value: 1 }, uNu: { value: 0 }, ...commun };
 
 const VS = /*glsl*/`
-in vec4 couleur, mat4x; out vec3 vW, vN, vC; out vec2 vUv; out vec3 vM; uniform float uT, uVent;
+in vec4 couleur, mat4x; out vec3 vW, vN, vC; out vec2 vUv; out vec3 vM; uniform float uT, uVent, uDevant;
 void main(){ vec3 p = position; vec4 w = modelMatrix * vec4(p, 1.); float s = mat4x.z / 255.; if (s > 0.) { float a = uT * 1.7 + w.x * .8 + w.z * .6; w.xyz += vec3(sin(a) + .5 * sin(a * 2.7), 0., .6 * cos(a * .8)) * s * uVent * .35; }
- vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vUv = uv; vC = couleur.rgb; vM = mat4x.xyw; gl_Position = projectionMatrix * viewMatrix * w; }`;
+ vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vUv = uv; vC = couleur.rgb; vM = mat4x.xyw; gl_Position = projectionMatrix * viewMatrix * w; if (uDevant > .5) gl_Position.z = gl_Position.z * .06 - gl_Position.w * .94; }`; // uDevant : ce que l'on tient passe devant les meubles sans s'y enfoncer
 const FS = /*glsl*/`
 precision highp float; precision highp sampler2DArray; in vec3 vW, vN, vC, vM; in vec2 vUv; layout(location = 0) out vec4 s; layout(location = 1) out vec4 sn;
 uniform sampler2DArray uMat; uniform float uSat, uHach, uMouil, uExpoM, uEmis, uGarde, uAlpha, uNu; uniform vec3 uTeinte, uMarque;
@@ -46,10 +46,13 @@ precision highp float; in vec3 vW, vN, vC, vM; in vec2 vUv; layout(location = 0)
 float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 void main(){ vec3 N = normalize(vN); vec3 V = normalize(cameraPosition - vW); if (dot(N, V) < 0.) N = -N; float fr = pow(1. - max(dot(N, V), 0.), 4.); vec3 l = uPAmb[pieceDe(vW + N * .12)].rgb * .8; for (int i = 0; i < ${NL}; i++) { if (i >= uNL) break; vec3 L; vec3 c = lampe(i, vW + N * .05, N, L); l += c * (.10 + pow(max(dot(N, normalize(L + V)), 0.), 180.) * 3.); }
  vec4 tr = texture(uTrace, vUv); float b = uBuee * (1. - tr.r) * (.55 + .45 * h(floor(vUv * 300.))) + tr.g * .5; float a = .05 + fr * .35 + b * .62; vec3 c = l * (.35 + b * .9);
- if (uGoutte > 0.) { vec2 g = vUv * vec2(26., 9.); g.y += uT * (.12 + .5 * h(vec2(floor(g.x), 3.))) * uGoutte; vec2 q = floor(g), r = fract(g) - .5; float d = h(q); float z = smoothstep(.16, .05, length(r * vec2(1., .38) + vec2(d - .5, 0.) * .6)) * step(.62, d); a += z * .30; c += l * z * .7; }
+ if (uGoutte > 0.) { // gouttes posées au hasard, et quelques-unes qui coulent en laissant une trace
+  vec2 m = vec2(vW.x + vW.z, vW.y), g = m / .021, q = floor(g); float d = h(q), e = h(q + 7.3), ra = mix(.10, .27, e * e) * step(d, .42 * uGoutte); vec2 r = fract(g) - .5 - (vec2(h(q + 3.1), h(q + 5.7)) - .5) * .44; r.y *= .82; float z = ra > 0. ? smoothstep(ra, ra * .72, length(r)) : 0., br = ra > 0. ? smoothstep(ra * .42, 0., length(r - ra * vec2(-.32, .34))) : 0.;
+  float k = floor(m.x / .058), a1 = h(vec2(k, 3.)), a2 = h(vec2(k, 9.)), y = fract(m.y * .52 + uT * (.035 + .10 * a1) + a2 * 7.), dx = fract(m.x / .058) - .5 - (a2 - .5) * .5 - .07 * sin(m.y * 21. + a1 * 9.); if (a1 < .55 * uGoutte) { float t = smoothstep(.055, .0, abs(dx)) * smoothstep(.0, .012, y) * smoothstep(.30, .02, y), n = smoothstep(.11, .06, length(vec2(dx, (y - .012) * 30.))); z = max(z, max(t * .38, n)); br = max(br, n * .5); }
+  a += z * .13; c = mix(c, l * .30, z * .55) + min(l, vec3(1.)) * br * .55; }
  s = vec4(brume(c, vW, cameraPosition), clamp(a, 0., .95)); sn = vec4(0.); }`;
 
-const propres = () => ({ uTeinte: { value: new THREE.Color(1, 1, 1) }, uMarque: { value: new THREE.Color(0, 0, 0) }, uEmis: { value: 0 }, uGarde: { value: 0 }, uAlpha: { value: 1 } });
+const propres = () => ({ uTeinte: { value: new THREE.Color(1, 1, 1) }, uMarque: { value: new THREE.Color(0, 0, 0) }, uEmis: { value: 0 }, uGarde: { value: 0 }, uAlpha: { value: 1 }, uDevant: { value: 0 } });
 export function prepare(R) { partage.uMat.value = matieres(R); }
 export function papier(o = {}) {
   const u = { ...partage, ...propres() }, d = {}; if (o.image) { d.IMAGE = 1; u.uImage = { value: o.image }; } if (o.fondu) d.FONDU = 1; if (o.teinte) u.uTeinte.value.set(o.teinte); if (o.emis) u.uEmis.value = o.emis; if (o.garde) u.uGarde.value = o.garde;

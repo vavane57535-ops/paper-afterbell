@@ -8,7 +8,7 @@ export function installeAcces(F) {
   for (const n in M.portes) {
     const p = M.portes[n], ici = () => p.milieu().setY(1.1);
     inter.ajoute({ obj: p.g, c: [p.l * .58, 1.06, 0], h: [p.l * .40, .34, .05], b: p.b, portee: 1.7, titre: () => p.titre, actions: () => {
-      if (F.e.mains === 'chaise') return !p.ouverte && !p.calee && p.cote(F.joueur.p) > 0 ? [{ l: 'Caler la chaise sous la poignée', fait: () => { F.e.mains = null; F.O.cale(n, 'joueur'); } }] : [{ l: 'Poser la chaise', fait: () => F.O.lacheChaise() }];
+      if (F.e.mains === 'chaise') { const libre = !p.ouverte && !p.calee && p.verrou !== 'mis' && p.verrou !== 'vide', dedans = p.cote(F.joueur.p) > 0, ouvre = { l: 'Ouvrir du coude', fait: () => F.ouvrePorte(n, 'joueur') }; return !p.ouverte && !p.calee && dedans ? [...(libre ? [{ ...ouvre, avec: 'courir' }] : []), { l: 'Caler la chaise sous la poignée', fait: () => { F.e.mains = null; F.O.cale(n, 'joueur'); } }] : libre ? [ouvre] : [{ l: 'Poser la chaise', fait: () => F.O.lacheChaise() }]; }
       if (p.ouverte) return [{ l: 'Claquer', avec: 'courir', fait: () => F.fermePorte(n, true) }, { l: 'Fermer doucement', fait: () => F.fermePorte(n, false) }];
       if (p.calee) return [{ l: p.cote(F.joueur.p) > 0 ? 'La chaise bloque la poignée' : 'Pousser', fait: () => { p.remue(); F.son('poignee_bloque', { p: ici(), v: .7 }); F.annonce('Calée. Ça ne bouge pas.'); } }];
       if (p.verrou === 'mis' || p.verrou === 'vide') return p.cote(F.joueur.p) > 0 ? [{ l: 'Vérifier en tirant doucement', fait: () => F.verifie(n) }] : [{ l: 'Tirer la poignée', fait: () => F.verifie(n) }];
