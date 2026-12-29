@@ -1,0 +1,42 @@
+THE KAATIEVERSE TAPES {VERSION}
+Cassette 01 : IL CONNAÎT TON PRÉNOM
+
+LANCER LE JEU
+1. Clic droit sur le zip, puis « Extraire tout ». Le jeu ne démarre pas depuis l'intérieur du zip.
+2. Ouvre le dossier « The Kaatieverse Tapes » et double-clique sur « The Kaatieverse Tapes.exe ».
+3. Si Windows affiche « Windows a protégé votre ordinateur » : « Informations complémentaires », puis « Exécuter quand même ». Le message apparaît parce que le jeu n'est pas signé.
+Rien à installer. Le jeu fonctionne sans Internet.
+
+DANS LE LOCAL
+Souris : regarder et cliquer. Clique sur une boîte pour la prendre, puis « Insérer la bande ».
+Tab : la liste des bandes, le carnet, les réglages, les crédits, quitter.
+Les touches du magnétoscope sont de vrais boutons : lecture, reprendre, rembobiner, éjecter, réglages.
+Seule la cassette 01 est jouable. Les quatorze autres sont marquées « Bande en restauration ».
+
+DANS LA BANDE (tout se change dans Réglages > Commandes)
+ZQSD ou WASD ..... marcher
+Souris ........... regarder
+Maj .............. courir, sans limite : il n'y a pas de barre d'endurance, mais courir s'entend
+C ou Ctrl ........ s'accroupir : presque silencieux
+E ................ agir (garder appuyé quand c'est indiqué)
+Maj + E .......... claquer une porte au lieu de la fermer doucement
+F ................ lampe
+G ou clic gauche . lever ou ranger la photo, quand on l'a prise
+Clic droit ....... se rapprocher, examiner ; contre une porte, écouter
+1, 2, 3 .......... répondre
+Tab .............. carnet : objectif, indices, plan
+Échap ............ pause : réglages, rembobiner, éjecter
+F11 .............. plein écran
+
+SI C'EST TROP DUR
+Réglages > Jeu > Difficulté : Histoire. Il marche plus lentement, repère moins vite, et laisse plus de temps.
+
+SI ÇA RAME
+Réglages > Image > Qualité : Léger. La qualité ne change jamais toute seule.
+
+SAUVEGARDE
+Automatique, après chaque tâche et avant chaque passage important. Une bande éjectée reprend au dernier point.
+
+Intrusion à domicile, poursuite, obscurité, sursauts et images qui sautent. L'intensité des sursauts, les clignotements et les secousses se règlent dans Réglages.
+Un casque aide beaucoup : on suit les gens à l'oreille.
+Les fins sont expliquées dans « SPOILERS - les fins.txt ».

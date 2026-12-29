@@ -1,0 +1,1 @@
+{ "name": "kaatieverse-tapes", "version": "0.1.0", "private": true, "description": "The Kaatieverse Tapes : une cassette, une histoire", "type": "module", "scripts": { "test": "node test/scenarios.mjs", "pc": "node pc/build.mjs" }, "dependencies": { "three": "0.188.0" }, "devDependencies": { "esbuild": "*", "resedit": "*", "playwright": "*" } }
