@@ -19,7 +19,7 @@ export const CORPS = {
   traqueur: { modele: 'simon', nom: '', controle: 1, r: .28, poids: 1.6, saccade: 13, tic: .5, sang: .95, allure: 'boite', humeur: 'creux', horrible: 1, yeux: .5, cri: 'cri_etouffe', criRepere: 'os_craque', aura: 18, pas: 'pas_lourd', mise: 'os_brises' },
   fen: { modele: 'loup', nom: '', r: .5, poids: 6, lourd: 1, saccade: 15, sang: .6, allure: 'quadru', cri: 'fen_grogne', criRepere: 'fen_grogne', criDoute: 'flaire', aura: 26, face: 1.4, humeur: 'creux', horrible: 1, yeux: .7 },
   veilleur: { modele: 'ashura', nom: '', r: .28, poids: 2, saccade: 10, tic: .9, encre: 1, sang: .2, allure: 'zombi', humeur: 'creux', horrible: 1, cri: 'cri_aigu', criRepere: 'cri_aigu', aura: 16, muet: 1, yeux: 1.6 },
-  yiero: { modele: 'yiero', nom: 'Yiero', r: .8, poids: 12, saccade: 12, sang: .4, cri: 'yiero', criRepere: 'yiero', aura: 40, face: 1.8 },
+  yiero: { modele: 'yiero', nom: 'Yiero', r: .8, poids: 12, saccade: 12, sang: .4, cri: 'yiero', criRepere: 'yiero', aura: 40, face: 1.8, hc: 1.7 },
   squelette: { modele: 'soldat', nom: '', r: .26, saccade: 9, tic: 1, sang: .95, allure: 'boite', cri: 'os_craque', criRepere: 'os_craque', pas: 'os_craque', aura: 9, tete: [.3, 0, .8] }
 };
 const gel = c => { c.e.v.set(0, 0, 0); c.path = null; };
