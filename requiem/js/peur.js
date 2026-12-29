@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Etre, clamp, lisse, ang } from './etres.js';
 import { reglages as R } from './reglages.js';
 const V3 = THREE.Vector3, a = new V3(), b = new V3(), c = new V3(), d = new V3(), hasard = l => l[Math.random() * l.length | 0], entre = (x, y) => x + Math.random() * (y - x);
-const MOTS = ['derrière toi', 'ne te retourne pas', 'il vous a entendus', 'encore une', 'souris', 'vous êtes un de trop', 'elle compte tes pas', 'je suis dans le mur', 'reste', 'ouvre-moi', 'pas par là'];
+const ROUGE = new THREE.Color('#ffb9a0'), MOTS = ['derrière toi', 'ne te retourne pas', 'il vous a entendus', 'encore une', 'souris', 'vous êtes un de trop', 'elle compte tes pas', 'je suis dans le mur', 'reste', 'ouvre-moi', 'pas par là'];
 // une apparition n'est qu'à toi : les autres ne la voient pas
 export const SPECTRES = {
   alice: { modele: 'alice', allure: 'normal', geste: 'alice_repos', humeur: 'sourire', saccade: 11, tic: .5, sang: .35 }, eleve: { modele: 'eleve2', controle: 1, allure: 'raide', saccade: 9, tic: 1, sang: .7, tete: [0, 0, .7] }, eleve2: { modele: 'eleve4', controle: 1, allure: 'raide', saccade: 9, tic: .8, sang: .8, tete: [.5, 0, -.5] },
@@ -36,7 +36,7 @@ export class Peur {
     // les frayeurs : jamais pendant une chasse, jamais deux fois la même, toujours après un creux
     if (G || J.mort || J.capt || S.r.frayeurs === 0 || e.a('aterre')) return; if (m > .42 || this.poursuite) { this.proch = Math.max(this.proch, entre(14, 26)); return; } if (J.cachette) { this.tCas += dt; if (this.tCas > 6 && this.nCasier < 2 && Math.random() < dt * .05) { this.tCas = -20; this.nCasier += this.casier(S, J) ? 1 : 0; } return; } this.tCas = 0; this.proch -= dt * (S.r.frayeurs || 1) * (.8 + this.noir * .7); if (this.proch > 0 || this.act) return; this.tire(S, J);
   }
-  tire(S, J) { const L = LISTE.filter(n => !this.dern.includes(n) && !(S.r.sans || []).includes(n)); for (let i = 0; i < 6 && L.length; i++) { const n = L.splice(Math.random() * L.length | 0, 1)[0]; let ok = false; try { ok = this[n](S, J); } catch (x) { console.warn('frayeur', n, x); } if (ok) { this.dern.push(n); if (this.dern.length > 5) this.dern.shift(); this.proch = entre(38, 82) / (S.diff || 1); this.derniere = n; return; } } this.proch = 6; }
+  tire(S, J) { const L = (J.vehicule ? ROULE : LISTE).filter(n => !this.dern.includes(n) && !(S.r.sans || []).includes(n)); for (let i = 0; i < 6 && L.length; i++) { const n = L.splice(Math.random() * L.length | 0, 1)[0]; let ok = false; try { ok = this[n](S, J); } catch (x) { console.warn('frayeur', n, x); } if (ok) { this.dern.push(n); if (this.dern.length > 5) this.dern.shift(); this.proch = entre(32, 70) / (S.diff || 1); this.derniere = n; return; } } this.proch = 6; }
   // l'hôte peut aussi en imposer une à tout le monde
   lance(n, o) { const S = this.jeu.scene, J = this.jeu.joueur; if (!S || !J || J.mort) return; if (o.p && J.e.p.distanceTo(a.fromArray(o.p)) > (o.portee || 40)) return; this[n]?.(S, J, o); }
   // ── outils de placement ──
@@ -61,8 +61,19 @@ export class Peur {
   mots(S, J) { const T = this.jeu.traces, e = J.e; for (let i = 0; i < 10; i++) { const an = J.yaw + Math.PI + entre(-1, 1), o = a.copy(e.p).setY(e.p.y + 1.55), h = this.jeu.phys.rayon(o, b.set(Math.sin(an), 0, Math.cos(an)), 5, false); if (!h || h.d < .9 || Math.abs(h.n.y) > .3) continue; const t = Math.random() < .25 ? J.h.nom.toLowerCase() : hasard(MOTS); this.jeu.son.joue('gratte', { p: o.clone().addScaledVector(b, h.d), v: .9 }); T.ecritMur(t, o.clone(), an, .22 + Math.random() * .12); if (T.mots.length > 14) T.oteMot(T.mots.shift()); this.choc(.25); this.joue((dt, t2) => t2 > 1); return true; } return false; }
   // la voix d'un ami, mais pas d'où il est
   fausseVoix(S, J) { const V = this.jeu.voix; if (!V.flux || !this.devant(J, entre(7, 13), Math.PI + entre(-1, 1))) return false; const p = b.clone().setY(b.y + 1.4); if (!V.imite(p, { r: entre(.86, .97), v: 1.5 })) return false; this.choc(.2); return true; }
+  // au volant : la place d'à côté était vide
+  siege(S, J) {
+    const w = J.vehicule; if (!w || w.i !== 0 || !w.v.T.cabine || w.v.oc[1] != null || (this.nSiege || 0) > 2) return false; const L = ['eleve', 'eleve2', 'alice', 'clara', 'soldat'].filter(n => this.sp.get(n)?.perso); if (!L.length) return false; this.nSiege = (this.nSiege || 0) + 1; const v = w.v, j = this.jeu, son = j.son; son.creux(6, .1); let e = null, f = 0, ch = 0;
+    this.joue((dt, t) => {
+      if (J.vehicule?.v !== v || v.oc[1] != null) return true; if (t < 1.8) return; if (!e) { e = this.montre(hasard(L), v.p.clone(), v.ry, { geste: 'assis', humeur: 'calme', vit: .001 }); if (!e) return true; this.act.e = [e]; v.cli = .35; son.joue('couine', { p: e.p, v: .5, r: .7 }); }
+      v.siege(e, 1); e.p.y -= Math.max(0, e.H - 1.5) * .6; const C = j.cam.position; J.dirCam(c); a.set(e.p.x, e.p.y + e.H * .72, e.p.z).sub(C).normalize(); if (!ch && t > 6) { ch = 1; son.joue('alice_souffle', { p: d.copy(e.p).setY(e.p.y + 1), v: 1.2, echo: 0 }); this.choc(.35); }
+      if (!f && t > 2.3 && c.dot(a) > .74) { f = t; e.humeur = e.d.controle ? 'calme' : 'beant'; son.joue('sursaut_grave', { v: 1 }); son.joue('cri_aigu', { p: e.p, v: 1 }); j.secoue(1); this.choc(1); v.cli = 1.1; }
+      if (f) { const k = Math.min(1, (t - f) / .16); e.vise.copy(C); e.ry = e.rb = v.ry + (Math.atan2(C.x - e.p.x, C.z - e.p.z) - v.ry) * k; e.p.lerp(d.copy(C).setY(e.p.y), .34 * k); j.lampes.set('siege', { p: C.clone().lerp(e.p, .3).setY(C.y - .1), c: ROUGE, f: 1.5 * (.6 + Math.random() * .6), r: 2.4, t: .1, d: .1, prio: 40 }); return t - f > .62; }
+      return t > 17;
+    }); return true;
+  }
   gronde(S, J) { const p = this.devant(J, 14, entre(2, 4.2)); if (!p) return false; this.jeu.son.joue(hasard(['craque', 'os_craque', 'gratte', 'hurle_loin', 'cri_loin', 'sanglot', 'rire_loin']), { p: p.clone(), v: .9, portee: 45 }); this.choc(.2); return true; }
   // dans la cachette : un œil, juste devant les fentes
   casier(S, J) { const n = this.nom(S); if (!n || n === 'chien') return false; const o = J.cachette, an = o.def.r || 0; a.set(o.p.x + Math.sin(an) * 1.02, o.p.y, o.p.z + Math.cos(an) * 1.02); const s = this.jeu.phys.sol(a.x, a.y, a.z, 1, 1.6); if (!s) return false; const p = a.clone().setY(s.y), son = this.jeu.son; son.creux(5, 0); let e = null; this.joue((dt, t) => { if (t < 2.2) return; if (!e) { e = this.montre(n, p, an + Math.PI, { geste: 'agrippe' }); if (!e) return true; this.act.e.push(e); son.joue('sursaut', { v: 1 }); son.joue('casier', { p, v: 1.2, r: .8 }); this.jeu.secoue(1); this.choc(1); this.jeu.eclair(a.copy(this.jeu.cam.position).setY(this.jeu.cam.position.y - .3).clone(), '#ffd9c0', 1.6, 1.1); } e.vise.copy(this.jeu.cam.position); return t > 3.1 || !J.cachette; }); return true; }
 }
-const LISTE = ['pas', 'murmure', 'porteClaque', 'lampe', 'silhouette', 'traverse', 'nuque', 'plafond', 'mots', 'fausseVoix', 'gronde'];
+const LISTE = ['pas', 'murmure', 'porteClaque', 'lampe', 'silhouette', 'traverse', 'nuque', 'plafond', 'mots', 'fausseVoix', 'gronde', 'siege'], ROULE = ['siege', 'silhouette', 'murmure', 'fausseVoix'];
