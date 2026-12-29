@@ -1,0 +1,20 @@
+// Une fonction par pièce : elle pose les meubles. L'ordre n'a pas d'importance.
+import hall from './hall.js';
+import salon from './salon.js';
+import cuisine from './cuisine.js';
+import hobby from './hobby.js';
+import infirmerie from './infirmerie.js';
+import cagibi from './cagibi.js';
+import bains from './bains.js';
+import couloirG from './couloirG.js';
+import couloirD from './couloirD.js';
+import mezzanine from './mezzanine.js';
+import daniel from './daniel.js';
+import claire from './claire.js';
+import engel from './engel.js';
+import sofia from './sofia.js';
+import biscuit from './biscuit.js';
+import anova from './anova.js';
+import grenier from './grenier.js';
+import dehors from './dehors.js';
+export default { hall, salon, cuisine, hobby, infirmerie, cagibi, bains, couloirG, couloirD, mezzanine, daniel, claire, engel, sofia, biscuit, anova, grenier, dehors };

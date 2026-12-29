@@ -136,3 +136,68 @@ s('l_neon', Z('neon_b', 5, l=13, grain=.3, _lp=2600), boucle=1, v=.12, l=10)
 s('l_neige', Z('parasites', 3, l=6, voix=0, coupures=3, bp=(500, 6500)), boucle=1, v=.12, l=4.5)
 s('l_craque', *[E('5-177779-A', de=.2, a=1.5, r=.6 + .06 * i, lp=1800) for i in (0, 2)], v=.25, var=.1)
 s('l_tasse', K(I + 'impactPlate_light_002', r=.9), v=.4)
+# ════ refonte 0.2 (cassette 01)
+G2 = 'oga-rubberduck-foley-100-v2/sfx100v2_'; BR = 'oga-rubberduck-breaking-75/bfh1_'
+def bo(k, i, **o): return bois(k, i, fo=.08, **o)  # la queue des prises de bois est coupée net dans le recueil : on la fond
+# ── rideaux de perles
+s('perles', *[M(Z('perles_s', 60 + i, l=q, e=e, fils=18), K('casino-audio/dice-shake-%d' % i, r=.6, lp=5200, g=-7, a=q * .55), K(RP + 'cloth%d' % (2 + i % 2), r=.85, g=-15, t=.08)) for i, q, e in ((1, 1.7, ((0, .25), (.1, 1), (.4, .75), (.7, .25), (1, 0))), (2, 1.5, ((0, .5), (.08, 1), (.3, .6), (.55, .5), (1, 0))), (3, 1.9, ((0, .15), (.2, .9), (.35, 1), (.6, .35), (1, 0))))], v=.55, var=.1)
+s('perles_bas', Z('perles_s', 71, l=4., e=((0, .95), (.3, .6), (.7, .28), (1, .1)), dens=60, fils=12, balance=.84), v=.32, var=.06)
+# ── la signature de Simon : deux coups de phalange, puis le doigt de métal
+PEAU = lambda i, **o: E(('2-114254-A', '3-154378-A')[i], de=(.725, .622)[i], a=(1.2, .9)[i], **o)
+s('doigt_peau', PEAU(0), PEAU(1, r=.94), v=.7, var=.05)
+s('doigt_metal', *[M(PEAU(i % 2, r=1.06, lp=1500, g=-5), Z('phalange', 80 + i, f=f, d=.085, coups=((0, 1.), (.021, .22)) if i == 1 else ((0, 1.),), g=0), bo('light', i, r=1.25, g=-9)) for i, f in enumerate((2280, 2190, 2390))], v=.72, var=.04)
+s('doigt_verre', *[M(Z('phalange', 90 + i, f=f, d=.06, clic=1., g=0), K(I + 'impactGlass_light_00%d' % i, r=.72 + .03 * i, g=-3), Z('boum', 60 + i, l=.22, f=(260, 172), chute=.06, clac=.1, queue=.1, g=-6)) for i, f in enumerate((2480, 2620, 2390))], v=.72, var=.04)
+# ── l'ancienne clé
+s('cle_racle', Z('cle_grattee', 3), Z('cle_grattee', 8, l=1.6, gestes=((.08, .26, .9), (.52, .16, .6), (.86, .38, 1.)), f=2480.), v=.6, var=.05)
+CT = ((0, 1.), (.185, .62), (.30, .38), (.372, .24), (.417, .15), (.446, .09))
+s('cle_tombe', M(Z('cle_s', 4, l=.95, d=.12, coups=CT), *[bo('light', j % 5, r=1.35 + .04 * j, t=q, g=-4 - 4 * j) for j, (q, _) in enumerate(CT[:4])], Z('frottement', 61, l=.16, f=(3200, 2300), larg=.5, _t=.47, g=-17)), v=.5)
+s('cle_posee_verre', M(Z('cle_s', 7, l=.7, f=2950., d=.10, coups=((0, .55), (.10, .8), (.128, .35), (.33, .12))), K(I + 'impactGlass_light_003', r=.8, t=.10, g=-11), bo('light', 2, r=1.1, t=.10, g=-8)), v=.42)
+# ── armoire
+s('armoire_ouvre', M(K(RP + 'metalLatch', r=1.15, g=-6), bo('light', 1, r=.75, t=.03, g=-7), E('2-70366-A', a=1.3, r=.86, t=.12, g=-2, env=[[0, .5], [.2, 1], [.9, .8], [1.3, 0]]), bo('light', 3, r=.62, t=1.42, g=-11)), v=.55, var=.05)
+s('armoire_ferme', M(E('2-70366-A', a=.62, r=.98, inv=1, g=-7), K(MB + 'wood_close_01', r=.84, t=.52, g=0), K(RP + 'metalLatch', r=1.05, t=.56, g=-9)), v=.6, var=.05)
+s('armoire_grince', M(*coups(lambda i: bo('light', i + 1, r=.72 + .05 * i), [0, .11, 1.02, 1.75], [-7, -11, -9, -13]), E('5-191497-A', de=.1, a=.6, r=.62, t=.18, g=-1, hp=150, env=[[0, 0], [.05, 1], [.6, .8], [.8, 0]]), E('5-191497-A', de=3.1, a=3.6, r=.58, t=1.12, g=-3, hp=150, env=[[0, 0], [.08, 1], [.6, .7], [.84, 0]]), K(RP + 'metalLatch', r=.9, t=1.78, g=-13), Z('frottement', 63, l=.5, f=(700, 1300, 900), larg=.6, planche=0, g=-15, _t=.02)), v=.5, var=.05)
+# ── pas de l'étage et des escaliers
+s('pas_moquette', *[M(K(I + 'footstep_carpet_00%d' % i, r=.85, lp=2600), Z('frottement', 65 + i, l=.2, f=(900, 1700, 800), larg=.7, g=-13, _t=.02)) for i in (0, 1, 3)], v=.36, var=.14)
+CREUX = [(148, 2.2, 2), (310, 1.8, 11), (640, 1.4, 11), (1700, 1, 7), (4500, .8, -4)]
+s('pas_escalier', *[M(K(I + 'footstep_wood_00%d' % i, r=.8, eq=CREUX), bo('heavy', i, r=1.05 + .05 * i, hp=240, eq=[(420, 1.2, 6)], g=1), bo('medium', i, r=.8 + .03 * i, hp=260, g=1), Z('boum', 66 + i, l=.4, f=(168, 118), chute=.10, clac=.05, queue=.15, g=-17), salle=[.3, .35, .25]) for i in range(4)], v=.6, var=.1, hp=85)
+s('marche_grince', M(M(K(I + 'footstep_wood_004', r=.78, eq=CREUX), bo('heavy', 4, r=.75, g=-6), salle=[.3, .35, .25], g=-3), E('5-173568-A', de=.06, a=.68, r=.58, t=.06, g=0, hp=170, lp=4200, env=[[0, 0], [.12, 1], [.85, .9], [1.05, 0]]), E('3-101381-A', de=3.2, a=3.6, r=.7, t=1.02, g=-5, env=[[0, 1], [.3, .8], [.55, 0]]), bo('light', 0, r=.6, t=1.08, g=-8)), v=.72)
+# ── orage, pluie, vent
+s('tonnerre_loin', M(E('2-39443-A', de=1.6, lp=900, env=[[0, 0], [.9, 1], [2.4, .8], [3.4, 0]]), E('4-125071-A', de=1.2, lp=700, t=1.7, g=-2, env=[[0, 0], [1.2, 1], [3.8, 0]])), M(E('3-124600-A', de=1., hp=65, lp=1100, eq=[(190, 1, 5), (420, 1.2, 5)], env=[[0, 0], [.6, .8], [2.6, 1], [4, 0]]), E('2-39443-A', de=2., r=.7, lp=500, t=2.2, g=-5, env=[[0, 0], [1.5, 1], [4.2, 0]])), M(E('3-103051-A', de=1.3, lp=700, r=.85, env=[[0, 0], [1.2, 1], [2.6, .8], [4.3, 0]]), E('4-125070-A', de=.2, r=.65, lp=420, t=1.6, g=-3, env=[[0, 0], [1., 1], [5.2, 0]])), v=.5, var=.08, fo=1.2, hp=34, l=6.8)
+s('tonnerre_pres', M(Z('dechirure', 4, l=1.8, g=-1), E('5-156999-A', de=1.17, t=.04, g=1, env=[[0, 1], [1.4, .9], [3.8, 0]]), Z('boum', 70, l=2.4, f=(74, 33), chute=1.5, clac=.1, queue=1., _t=.05, g=-1), E('4-125071-A', de=1.5, r=.7, lp=600, t=1.7, g=-7, env=[[0, 0], [1.2, 1], [4.8, 0]])), M(Z('dechirure', 9, l=1.8, coups=((0, .7), (.09, .4), (.16, 1.), (.31, .7), (.5, .3)), g=-1), E('4-156993-A', de=.69, t=.12, g=1, env=[[0, 1], [1.5, .9], [2.9, .4], [4.2, 0]]), Z('boum', 73, l=2.4, f=(80, 31), chute=1.6, clac=.1, queue=1., _t=.17, g=-1), E('2-39443-A', de=1.6, r=.72, lp=600, t=1.6, g=-6, env=[[0, 0], [1.2, 1], [4.6, 0]])), v=1, var=.05, fo=1.2)
+s('pluie_vitre', M(E('2-117625-A', tapis=22, lp=2200, vie=[.1, 2], g=-3), Z('gouttes', 5, l=22, dens=30, g=0), Z('gouttes', 9, l=22, dens=5, f=(700, 1500), corps=1.2, g=-7)), boucle=1, v=.42, l=19)
+s('vent_toit', M(Z('vent_siffle', 6, l=22, lo=150, hi=470, larg=.09, vie=.22, corps=.8, g=0), E('3-136608-A', tapis=22, lp=900, g=-5, vie=[.12, 4]), Z('pese', 8, l=22, f=48, e=((0, .6), (.2, .1), (.35, .8), (.5, .1), (.7, .7), (.85, .2), (1, .6)), g=-13)), boucle=1, v=.45, l=19)
+# ── la porte que l'on retient, la vitre, la main de métal
+s('porte_pousse', *[M(K(I + 'impactSoft_heavy_00%d' % i, r=.8 + .06 * i, fo=.1, g=0), bo('medium', i, r=.72, hp=160, g=1, t=.01), Z('pese', 80 + i, l=q, f=88 + 6 * i, _t=.03, g=-5), K(MB + 'wood_squeak_0%d' % j, r=.5, t=.16, g=1), E('1-51805-G', de=a, a=a + q * .4, r=.5, hp=140, lp=2400, t=.34, g=-3, env=[[0, 0], [.15, 1], [q * .6, .7], [q * .8, 0]]), *coups(lambda k: K(RP + 'metalLatch', r=.7 + .05 * k), [q * .42, q * .42 + .09], [-10, -14]), bo('light', i + 1, r=.62, t=q * .9, g=-9), Z('frottement', 81 + i, l=q * .7, f=(260, 520, 300), larg=.7, g=-13)) for i, j, q, a in ((0, 1, 1.5, 1.3), (1, 2, 1.25, .75), (2, 1, 1.75, 1.7))], v=.75, var=.07, hp=60)
+s('porte_coup', *[M(K(MB + 'wood_slam_0%d' % j, r=.8, eq=[(320, 1.2, 9), (900, 1.4, 8)]), bo('heavy', i, r=.95, hp=220, eq=[(430, 1.2, 5)], g=3), bo('medium', i, r=.72, hp=220, g=3), Z('boum', 84 + i, l=.7, f=(128, 58), chute=.2, clac=.25, queue=.3, g=-3), *coups(lambda k: K(RP + 'metalLatch', r=.8 + .07 * k), [.05, .13, .24], [-5, -8, -11]), bo('light', i + 1, r=.8, t=.15, g=-7)) for i, j in ((0, 1), (3, 4))], v=1, var=.05, hp=48)
+s('main_vitre', *[M(K(I + 'impactPunch_medium_00%d' % i, r=1.3, g=-1), Z('phalange', 86 + i, l=.1, f=1050, d=.012, clic=1.2, g=-7), Z('boum', 87 + i, l=.45, f=(215, 128), chute=.12, clac=.3, queue=.2, g=0), K(I + 'impactGlass_heavy_00%d' % i, r=.5, g=-7), Z('vitre_tremble', 88 + i, l=.42, f=31, e=((0, 1), (.3, .5), (1, 0)), _t=.03, g=-10)) for i in (0, 2)], v=.95, var=.05)
+s('metal_force', *[M(Z('phalange', 92 + i, l=.5, f=1900, d=.05, coups=((0, .8), (.07, .6), (.13, .9), (.24, .5)) if i == 0 else ((0, .6), (.05, .9), (.16, .5), (.21, .8)), g=-3), Z('racle', 60 + i, l=q, planche=9, aigu=.6, e=((0, 0), (.12, .7), (.5, 1), (.8, .8), (1, 0)), _t=.22, g=-3), E(n, de=a, a=a + 1.2, r=.74, t=.45, g=-3, hp=150, env=[[0, 0], [.2, 1], [1.2, .9], [1.6, 0]]), Z('vitre_tremble', 94 + i, l=q, f=21, e=((0, 0), (.35, .4), (.75, 1), (1, 0)), _t=.3, g=-8), K(RP + 'metalLatch', r=.6, t=q + .12, g=-9)) for i, q, n, a in ((0, 1.7, '2-70367-A', .7), (1, 2., '2-70367-A', 1.75))], v=.75, var=.05)
+s('metal_lache', *[M(Z('phalange', 96 + i, l=1., f=1750, d=.045, coups=c, clic=.6, g=-4), Z('phalange', 98 + i, l=.35, f=2450, d=.06, _t=u, g=0), K(I + 'impactGlass_light_00%d' % (i + 2), r=.7, t=u, g=-4), Z('boum', 62 + i, l=.2, f=(240, 165), chute=.05, clac=.05, queue=.1, _t=u, g=-9)) for i, c, u in ((0, ((0, .8), (.10, .6), (.23, .5), (.30, .3)), .62), (1, ((0, .7), (.14, .7), (.21, .4), (.40, .35), (.47, .2)), .78))], v=.6, var=.04)
+# ── lumière et courant
+s('lanterne_eteint', M(K(R1 + 'switch_01', r=.9), K(I + 'impactGlass_light_004', r=.92, t=.035, g=-8), Z('cle_s', 11, l=.3, f=1750., d=.09, coups=((0, .5), (.06, .3)), _t=.05, g=-10), Z('frottement', 67, l=.16, f=(2600, 900), larg=.6, _t=.04, g=-17)), v=.5, echo=.2)
+s('interrupteur_simon', M(K(G2 + 'switch_01', r=.62, g=-7), Z('frottement', 69, l=.5, f=(900, 1500, 2100), larg=.4, rugueux=.8, e=((0, 0), (.3, .6), (.95, 1), (1, 0)), _t=.1, g=-17), K(R1 + 'switch_02', r=.58, t=.66), bo('light', 1, r=.8, t=.665, g=-9)), v=.6)
+s('ampoule_claque', M(K(BR + 'glass_breaking_04', r=1.05), Z('boum', 74, l=.3, f=(230, 110), chute=.04, clac=1., queue=.1, g=-2), Z('arc', 12, l=.16, dens=420, chute=.05, corps=.3, g=-5), K(BR + 'glass_falling_01', r=1.2, t=.42, g=-9), Z('cle_s', 13, l=.6, f=4300., d=.08, coups=((0, .5), (.13, .3), (.2, .2)), _t=.75, g=-15)), v=.8, var=.05)
+s('bourdon_courant', Z('ronfle', 3), boucle=1, v=.3, l=10)
+s('courant_revient', M(Z('retour_courant', 4), K(R1 + 'switch_02', r=.5, g=-3)), v=.75)
+# ── ce qui joue tout seul dans la maison
+s('tourne_disque', Z('disque', 7), boucle=1, v=.42, l=14.4)
+s('radio_cuisine', Z('ondes_courtes', 4), boucle=1, v=.3, l=16)
+s('boombox', Z('boite_rythme', 5), boucle=1, v=.42, l=8)
+s('arcade', Z('borne', 3), boucle=1, v=.24, l=12)
+s('jouet_remonte', Z('jouet_s', 6), v=.45)
+s('guitare_corde', *[Z('guitare', 3 + i, f=f, clair=.4 + .03 * i) for i, f in enumerate((109.1, 147.9, 194.6))], v=.5, fo=1.)
+s('clavier_note', *[Z('clavier', 3 + i, f=f) for i, f in enumerate((220.6, 262.4, 311.9))], v=.45, fo=.4)
+s('peluche_couine', Z('couineur', 4), v=.45, var=.08)
+# ── cuisine, bains, entrée
+s('grille_pain', M(K(R1 + 'metal_04', g=-4), K(G2 + 'switch_02', r=.7, t=.10), Z('frottement', 72, l=.18, f=(700, 1900), larg=.5, g=-8), Z('neon_b', 7, l=.9, grain=.2, _lp=1500, _t=.14, g=-20), K(R1 + 'spring_04', r=1.1, t=1.08, g=0), K(MB + 'metal_spring_01', r=1.2, t=1.09, g=-7), K(RP + 'metalClick', r=.8, t=1.07, g=-3)), v=.55, var=.04)
+s('robinet', M(K(G2 + 'loop_water_01', tapis=14, hp=170, eq=[(520, 1.4, 5), (1450, 1.6, 4)]), K('oga-rubberduck-water-40/loop_water_01', tapis=14, g=-9, r=1.1, hp=260)), boucle=1, v=.4, l=10)
+s('chasse_eau', K(R1 + 'toilet_01'), v=.55, fo=1.)
+s('sonnette', Z('carillon', 5), v=.65)
+# ── téléphone et répondeur
+s('combine_pose', M(K(I + 'impactGeneric_light_002', r=.78), bo('light', 2, r=.85, t=.008, g=-4), K(I + 'impactGeneric_light_004', r=.95, t=.085, g=-7), Z('frottement', 75, l=.28, f=(1200, 2400, 1500), larg=.5, g=-16, _t=.12)), v=.5, var=.05)
+s('hp_clic', M(K(G2 + 'switch_02', r=1.05), Z('ouvre_hp', 5, _t=.03, g=-6)), v=.55)
+s('bip_fin', Z('bip_use', 6), v=.4)
+# ── présence toute proche
+s('souffle_porte', M(E('1-30709-A', a=3.05, r=.82, hp=90, lp=2300, eq=[(260, 1.2, 4)], env=[[0, 0], [.12, .7], [1.6, .6], [2.2, 1], [3.7, 0]]), Z('souffle_v', 14, l=3.5, temps=((.05, 1.3, 'in'), (2.05, 1.4, 'out')), taille=1.25, rale=.35, trembl=.15, _lp=1300, g=-13)), M(E('2-54961-A', a=3.15, r=.84, hp=90, lp=2100, eq=[(260, 1.2, 4)], env=[[0, .6], [.6, .8], [1., 1], [2.8, .7], [3.7, 0]]), Z('souffle_v', 21, l=3.6, temps=((.7, 2.4, 'out'),), taille=1.25, rale=.4, trembl=.25, _lp=1200, g=-13)), v=.42, fo=.4)
+s('tissu_frotte', M(K(RP + 'cloth1', r=.9), Z('frottement', 77, l=.6, f=(600, 1300, 700), larg=.8, g=-10)), M(K(RP + 'cloth3', r=.82), Z('frottement', 78, l=.55, f=(800, 1500, 600), larg=.8, g=-10, _t=.05)), v=.36, var=.1)
+s('corde_echelle', M(E('4-128659-A', de=.97, a=2.5, r=.62, lp=3400), K(MB + 'wood_cracking_02', r=.6, t=.3, g=-3), Z('pese', 85, l=2.2, f=70, g=-9), bo('medium', 2, r=.6, t=2.1, g=-5)), M(E('2-91912-A', de=3.3, a=4.1, r=.55, lp=3400), E('2-70367-A', de=.05, a=.62, r=.5, lp=2200, t=.55, g=-3), K(MB + 'wood_cracking_04', r=.62, t=1.5, g=-4), Z('pese', 89, l=1.9, f=64, g=-9)), v=.6, var=.06)
+s('chute_objet', M(K(MB + 'wood_falling_05', r=.72, lp=2600), bo('heavy', 2, r=.7, g=-3), bo('medium', 1, r=.75, t=.42, g=-8), salle=[.5, .3, .25]), M(Z('bille', 7, _lp=3200), salle=[.5, .25, .25]), v=.65, var=.05)

@@ -5,7 +5,7 @@ export const ALLURES = { accroupi: { v: 1.1, bruit: 2, pas: .62 }, marche: { v: 
 const HAUT = 1.60, BAS = .92;
 export class Joueur {
   constructor(cam, espace, ent) { Object.assign(this, { cam, espace, ent, p: new THREE.Vector3(), v: new THREE.Vector3(), r: .23, H: 1.65, lacet: 0, tangage: 0, oeil: HAUT, bas: false, foulee: 0, bob: 0, fige: false, cache: null, secoue: 0, allure: 'marche' }); cam.rotation.order = 'YXZ'; this.fovL = R.fov; }
-  place(x, z, lacet = 0, tangage = 0) { this.p.set(x, this.espace.hauteur(x, z), z); this.lacet = lacet; this.tangage = tangage; this.v.set(0, 0, 0); }
+  place(x, z, lacet = 0, tangage = 0, y = 0) { this.p.set(x, this.espace.hauteur(x, z, y), z); this.lacet = lacet; this.tangage = tangage; this.v.set(0, 0, 0); }
   regarde(q, dt, k = 3) { const dx = q.x - this.cam.position.x, dz = q.z - this.cam.position.z, dy = q.y - this.cam.position.y, l = Math.atan2(-dx, -dz), t = Math.atan2(dy, Math.hypot(dx, dz)); let e = (l - this.lacet) % (Math.PI * 2); if (e > Math.PI) e -= Math.PI * 2; if (e < -Math.PI) e += Math.PI * 2; const a = 1 - Math.exp(-k * dt); this.lacet += e * a; this.tangage += (t - this.tangage) * a; }
   maj(dt) {
     const E = this.ent, C = this.cam; if (!this.fige || this.yeux) { const s = .0021 * R.sens * (this.zoom ? .55 : 1); this.lacet -= E.dx * s; this.tangage = Math.max(-1.45, Math.min(1.45, this.tangage - E.dy * s * (R.inverseY ? -1 : 1))); }

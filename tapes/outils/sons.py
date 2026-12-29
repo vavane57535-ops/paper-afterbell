@@ -23,12 +23,12 @@ def credits():
         for c in C:
             for f in feuilles(c):
                 if f.get('licence'): A.setdefault((f['creator'], f['licence'], f.get('via') or ''), set()).add(re.sub(r'\.(wav|mp3|ogg|flac|aiff?)$', '', f.get('lot') or f['title'], flags=re.I))
-    base = ['Univers et personnages : Kaatieverse, le RP et ses joueurs.', 'Moteur : three.js (licence MIT).', 'Capture de mouvement : Carnegie Mellon University (mocap.cs.cmu.edu).', 'Polices : Kalam, Barlow Condensed (licence OFL).', 'Voix de synthèse : modèles Larynx (licence MIT), d’après les corpus M-AILABS / LibriVox et SIWIS (CC BY 4.0). Aucune personne n’est imitée.', 'Bruitages libres, coupés, mélangés et retouchés pour le jeu ; le reste est fabriqué par synthèse. Licences : creativecommons.org (CC0 1.0, CC BY 3.0).']
+    base = ['Univers et personnages : Kaatieverse, le RP et ses joueurs.', 'Moteur : three.js (licence MIT).', 'Capture de mouvement : Carnegie Mellon University (mocap.cs.cmu.edu).', 'Polices : Kalam, Barlow Condensed (licence OFL).', 'Voix : des bips calculés par le jeu, réglés sur le physique de chacun. Aucun enregistrement de voix, personne n’est imité.', 'Bruitages libres, coupés, mélangés et retouchés pour le jeu ; le reste est fabriqué par synthèse. Licences : creativecommons.org (CC0 1.0, CC BY 3.0).']
     L = [f'{a} ({l}{", " + w if w else ""}) : {", ".join(sorted(t))}' for (a, l, w), t in sorted(A.items(), key=lambda x: x[0][0].lower())]
     open(R + '/js/credits.js', 'w').write('// Remplie par outils/sons.py.\nexport const CREDITS = ' + json.dumps(base + L, ensure_ascii=False, indent=1) + ';\n')
 if __name__ == '__main__':
     from multiprocessing import Pool
-    T = json.load(open(J)) if os.path.exists(J) else {}; T = {k: v for k, v in T.items() if k.startswith('v_') or k in S}
+    T = json.load(open(J)) if os.path.exists(J) else {}; T = {k: v for k, v in T.items() if k in S}
     with Pool(int(os.environ.get('SONS_PROC') or 4)) as p:
         for n, t in p.imap_unordered(un, sys.argv[1:] or list(S)): T[n] = t; print(n, t['d'], end=' · ', flush=True)
     json.dump(dict(sorted(T.items())), open(J, 'w'), ensure_ascii=False, separators=(',', ':')); utiles = {f for t in T.values() for f in ([t['f']] if isinstance(t['f'], str) else t['f'])}

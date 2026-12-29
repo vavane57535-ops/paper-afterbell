@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Forme } from '../noyau/geo.js';
 import { objet } from '../noyau/objets.js';
 import { papier, verre, feuille } from '../noyau/papier.js';
-import { commun } from '../noyau/lumiere.js';
+import { commun, NP } from '../noyau/lumiere.js';
 import { Ecran, ECRAN } from './ecran.js';
 const V = THREE.Vector3, H = 2.7, X0 = -2.1, X1 = 2.1, Z0 = -2.0, Z1 = 2.9, C1 = 5.3, PX = .35; // PX : axe de la porte
 export const PLACES = { oeil: new V(0, 1.14, .10), tele: new V(0, 1.03, -1.06), lecteur: new V(0, .655, -1.02), fente: new V(-.06, .668, -.86), pile: new V(.80, .70, -.66), rpile: -.86, main: new V(0, 1.10, -.44), carnet: new V(-.62, .705, -.68), tasse: new V(-.47, .70, -.93), tasse2: new V(-.355, .70, -.875), lampe: new V(-1.02, 1.13, -.80), porte: new V(PX, 1.2, Z1) };
@@ -52,7 +52,7 @@ export function construitPiece(scene, lum) {
   P.murs = f.mesh(M); scene.add(P.murs);
   // lumières
   P.lampe = lum.ajoute({ nom: 'lampe', type: 'point', p: PLACES.lampe.clone(), couleur: new THREE.Color('#ffbd78'), force: .62, portee: 6, prio: 3 }); P.ltele = lum.ajoute({ nom: 'tele', type: 'cone', p: new V(ex, 1.05, -.93), d: new V(0, -.04, 1).normalize(), couleur: new THREE.Color('#b9c8de'), force: .32, portee: 5, cone: 125, niveau: 0, prio: 2 }); P.lneon = lum.ajoute({ nom: 'neon', type: 'point', p: new V(.6, H - .16, 4.2), couleur: new THREE.Color('#dfe8f0'), force: .85, portee: 8, prio: 1 });
-  P.pieces = () => { const A = commun.uPieces.value, B = commun.uPAmb.value; for (let i = 0; i < 10; i++) A[i].set(9999, 9999, 9999, 9999); A[0].set(X0 - .2, Z0 - .2, X1 + .2, Z1 + .05); A[1].set(-5, Z1 + .05, 5, C1 + .3); const l = P.lampe.niveau, t = P.ltele.niveau, n = P.lneon.niveau; B[0].set(.010 + .022 * l + .006 * t, .011 + .016 * l + .007 * t, .014 + .010 * l + .010 * t, 1); B[1].set(.02 + .05 * n, .022 + .054 * n, .025 + .058 * n, 1); B[10].set(.01, .01, .012, 1); commun.uBr.value.set(.012, .013, .016, .03); commun.uPlafond.value = H; };
+  P.pieces = () => { const A = commun.uPieces.value, B = commun.uPAmb.value; for (const a of A) a.set(9999, 9999, 9999, 9999); for (const y of commun.uPieceY.value) y.set(-99, H + .1); commun.uNP.value = 2; A[0].set(X0 - .2, Z0 - .2, X1 + .2, Z1 + .05); A[1].set(-5, Z1 + .05, 5, C1 + .3); const l = P.lampe.niveau, t = P.ltele.niveau, n = P.lneon.niveau; B[0].set(.010 + .022 * l + .006 * t, .011 + .016 * l + .007 * t, .014 + .010 * l + .010 * t, 1); B[1].set(.02 + .05 * n, .022 + .054 * n, .025 + .058 * n, 1); B[NP].set(.01, .01, .012, 1); commun.uBr.value.set(.012, .013, .016, .03); };
   return P;
 }
 // matière qui brille d'elle-même (afficheur du magnétoscope)

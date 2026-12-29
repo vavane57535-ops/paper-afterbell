@@ -412,3 +412,149 @@ def presence_s(r, l=24., f=33.):  # quelqu'un est là : une masse d'air très gr
 @son
 def piqure_s(r, l=2.6, f=392.):  # le regard qui tombe sur toi : archets serrés d'un coup, coup sourd, longue queue qui grince
     a = archets(r, l, f, (0, 1, 6, 11, 13), .006, .85, 5600, .7, -.3, .2); k = min(len(a), int(l * SR)); o = np.zeros(int(l * SR)); o[:k] += norme_e(a)[:k]; b = boum(r, 1.6, (92, 31), .8, .3, .3, .5); m = min(len(b), len(o)); o[:m] += norme(b)[:m] * 3.4; return sature(o, 1.6)
+# ════ ajouts de la refonte 0.2 : perles, clés, phalange de métal, orage, petits appareils de la maison
+def cercle(x, n):  # replie la fin d'un son sur son début : les queues qui débordent retombent au début de la boucle
+    o = np.zeros(n)
+    for i in range(0, len(x), n): k = min(n, len(x) - i); o[:k] += x[i:i + k]
+    return o
+def enboucle(m, x=2.5): k = int(x * SR); t = np.linspace(0, np.pi / 2, k); return np.r_[m[:k] * np.sin(t), m[k:], m[:k] * np.cos(t)]  # boucle parfaite m, préparée pour le fondu de sons_base.traite : sin² + cos² = 1, le niveau ne gonfle pas à la couture
+def sec(r, fs, ds, gs, clic=.5, l=None):  # un petit choc : quelques partiels très amortis et un claquement d'une milliseconde
+    x = modes(r, l or max(ds) * 1.3, fs, ds, gs, .01); k = min(70, len(x)); x[:24] *= np.linspace(0, 1, 24); x[:k] += norme(passe(r.standard_normal(k + 8), 1500, 12000)[8:]) * np.exp(-np.arange(k) / 18) * clic; return x
+def ajoute(o, t, x, g=1.): i = int(t * SR); k = min(len(x), len(o) - i); o[i:i + max(0, k)] += x[:max(0, k)] * g
+@son
+def perles_s(r, l=1.6, e=((0, .2), (.12, 1), (.45, .7), (1, 0)), fils=16, dens=70, f=(780, 1750), balance=0.):  # rideau de perles : chaque fil cogne son voisin, les perles se suivent en petites grappes ; balance : période du va-et-vient quand personne ne passe plus
+    o = np.zeros(int((l + .5) * SR)); F = np.exp(r.uniform(*np.log(f), fils)); t = 0.
+    while t < l:
+        g = float(np.interp(t / l, *zip(*e))) * ((.5 + .5 * np.cos(2 * np.pi * t / balance)) ** 3.2 if balance else 1); t += r.exponential(1 / dens)
+        if r.random() > g: continue
+        k = r.integers(fils); q = t; a = g ** .6 * r.uniform(.25, 1) ** 1.5; pas = r.uniform(.011, .034)
+        for j in range(int(r.integers(1, 3 + 6 * g))): fr = F[k] * r.uniform(.94, 1.07); ajoute(o, q, sec(r, [fr, fr * 2.31, fr * 4.05, fr * 6.7], [.030, .016, .009, .005], [1, .65, .4, .2], .5), a * r.uniform(.4, 1)); q += pas * r.uniform(.7, 1.4); a *= .82; pas *= 1.06
+    return o[:int(l * SR)]
+@son
+def phalange(r, l=.4, f=2280., d=.075, coups=((0, 1.),), clic=.8):  # un doigt de métal : tige courte, partiels serrés et faux, étouffés par l'articulation
+    o = np.zeros(int(l * SR))
+    for q, g in coups: h = f * r.uniform(.97, 1.03); ajoute(o, q, sec(r, [h, h * 1.31, h * 1.83, h * 2.62, h * 3.71], [d, d * .8, d * .62, d * .4, d * .25], [1, .7, .85, .5, .3], clic), g); ajoute(o, q + .0035, sec(r, [h * 1.12, h * 2.2], [d * .5, d * .3], [.6, .5], clic * .5), g * .5)
+    return o
+@son
+def cle_s(r, l=.9, f=3150., d=.16, coups=((0, 1.), (.17, .55), (.27, .34), (.335, .2), (.375, .12)), mou=0.):  # petite clé plate en laiton : chaque rebond touche un autre bout, l'anneau puis le panneton
+    o = np.zeros(int(l * SR))
+    for j, (q, g) in enumerate(coups): P = np.array([1, 1.52, 2.07, 2.83, 3.6]); G = np.array([1, .8, .7, .45, .3]) * r.uniform(.35, 1, 5); x = sec(r, f * P * r.uniform(.985, 1.015), d * np.array([1, .75, .6, .4, .3]) * r.uniform(.6, 1), G, .7); ajoute(o, q, passe(x, None, 5200) if mou else x, g)
+    return o
+@son
+def cle_grattee(r, l=1.35, gestes=((.10, .34, 1.), (.68, .22, .7)), f=2650.):  # la clé cherche l'entrée, gratte les goupilles neuves, bute, ressort
+    n = int(l * SR); o = np.zeros(n); ajoute(o, 0, cle_s(r, .2, f * 1.2, .05, ((0, 1.), (.05, .5))), .7)
+    for q, d, g in gestes:
+        m = int(d * SR); u = np.linspace(0, 1, m); x = norme_e(resonne(r.standard_normal(m) * np.clip(.5 + .7 * lent(r, m, 60), 0, 2), (f, f * 1.62, f * 2.4), (.006, .005, .004), (1, .8, .6))) + .5 * norme_e(passe(r.standard_normal(m), 3000, 9000)); ajoute(o, q, x * np.interp(u, [0, .08, .8, 1], [0, 1, .7, 0]), .16 * g); t = q + .02
+        while t < q + d - .02: ajoute(o, t, sec(r, [f * r.uniform(.9, 1.2), f * 1.9, f * 3.1], [.016, .010, .006], [1, .7, .4], .8), g * r.uniform(.35, .8)); t += r.uniform(.028, .062)
+        ajoute(o, q + d, sec(r, [410, 940, f * .8, f * 1.4], [.045, .035, .03, .02], [1, .8, .7, .4], .6), g * 1.1)  # elle bute au fond
+    ajoute(o, sum(gestes[-1][:2]) + .13, cle_s(r, .3, f * 1.15, .07, ((0, .6), (.06, .35), (.1, .2))), .5); return o
+@son
+def dechirure(r, l=1.6, coups=((0, .5), (.05, 1.), (.17, .8), (.26, .55), (.45, .35), (.62, .2)), clair=9000):  # la foudre toute proche : l'air se déchire, des centaines de claquements serrés
+    n = int(l * SR); o = np.zeros(n + SR); g = np.zeros(n)
+    for q, a in coups: g += a * (T(l) >= q) * np.exp(-np.maximum(0, T(l) - q) / r.uniform(.035, .09))
+    t = 0.
+    while t < l: i = int(t * SR); k = int(r.uniform(.0006, .005) * SR); o[i:i + k] += passe(r.standard_normal(k + 8), 700, clair * r.uniform(.5, 1.1), 1)[8:] * np.exp(-np.arange(k) / (k * .35)) * g[i] * r.uniform(.2, 1) ** 1.5; t += r.exponential(1 / (300 + 1600 * g[i]))
+    return salle(o[:n], 1.6, .35, .5, .9, False)
+@son
+def gouttes(r, l=21., dens=34, f=(1500, 4800), corps=.5):  # la pluie contre un carreau : chaque goutte frappe la vitre, quelques grosses font sonner le cadre
+    n = int(l * SR); o = np.zeros(n + SR); t = 0.
+    while t < l: h = float(np.exp(r.uniform(*np.log(f)))); a = r.pareto(2.2) * .18 + .05; ajoute(o, t, sec(r, [h, h * 1.74, h * 2.9], [.009, .006, .004], [1, .6, .35], .6), min(a, .9)); a > .4 and ajoute(o, t, sec(r, [r.uniform(280, 420), 760], [.03, .018], [1, .5], 0), min(a, 1) * corps); t += r.exponential(1 / dens)
+    return o[:n]
+@son
+def vitre_tremble(r, l=1.2, f=23., e=((0, 0), (.3, 1), (.8, .8), (1, 0)), fs=(640, 1130, 1870, 2950)):  # un carreau mal mastiqué qui vibre dans son cadre
+    n = int(l * SR); fr = f * np.clip(1 + .4 * lent(r, n, 9), .3, 2); p = np.cumsum(fr) / SR; h = np.zeros(n); i = np.nonzero(np.diff(np.floor(p)))[0]; h[i] = r.uniform(.1, 1, len(i)) ** 1.5 * r.choice([-1, 1], len(i)); h = np.convolve(h, r.standard_normal(60) * np.exp(-np.arange(60) / 14))[:n]; return resonne(h, fs, (.05, .045, .035, .02), (1, .8, .6, .4)) * np.interp(np.linspace(0, 1, n), *zip(*e))
+@son
+def pese(r, l=1.4, f=62., e=((0, 0), (.22, 1), (.7, .85), (1, 0))):  # un poids qui s'appuie sur un panneau de bois : grave qui enfle, fibres qui se tendent
+    n = int(l * SR); u = np.linspace(0, 1, n); g = np.interp(u, *zip(*e)); o = norme_e(masque(bruit(r, n, -5), bande([(0, f), (.5, f * 1.35), (1, f)], .5))) * (1 + .5 * lent(r, n, 9)) * g; t = l * .12
+    while t < l * .85: ajoute(o, t, sec(r, [r.uniform(210, 330), r.uniform(520, 700), 1240], [.05, .03, .02], [1, .6, .3], .25), r.uniform(.5, 1.6) * float(np.interp(t / l, *zip(*e)))); t += r.exponential(.09) + .025
+    return o
+@son
+def disque(r, L=14.4, tours=8, faux=17.):  # un vieux disque : huit mesures à trois temps écrites pour le jeu, jouées par une boîte à musique dont le peigne est un peu faux ; un tour de plateau dure 1,8 s
+    n = int(L * SR); b = L / 24; C = {}; o = np.zeros(n + 4 * SR); chant = ((0, 0, 1), (1, 3, .8), (2, 2, .75), (3, 7, 1), (5, 5, .8), (6, 8, 1), (7, 5, .75), (8, 2, .75), (9, 3, 1), (12, -2, .9), (13, 2, .75), (14, 5, .85), (15, 3, 1), (17, 0, .7), (18, -4, .85), (19, -1, .75), (20, 2, .8), (21, 0, 1)); basse = (-12, -17, -7, -9, -14, -9, -16, -12)
+    J = [(q, k, g) for q, k, g in chant] + [(3 * i, k, .5) for i, k in enumerate(basse)] + [(3 * i + 2, k + 12 + (3 if i in (0, 3, 5, 7) else 4), .2) for i, k in enumerate(basse)]
+    for q, k, g in J: c = C.setdefault(k, r.normal(0, faux) - (28 if k == 3 else 0)); ajoute(o, q * b + r.uniform(0, .014), lame_mus(r, 587.33 * 2 ** ((k + c / 100) / 12), 3.4, 1.), g * r.uniform(.85, 1))
+    m = cercle(o, n); i = np.arange(n); p = 2 * np.pi * tours * i / n; j = (i + .0042 * n / (2 * np.pi * tours) * np.sin(p)) % n; a = j.astype(int); m = m[a] * (1 - j % 1) + m[(a + 1) % n] * (j % 1); m = norme_e(m)  # le trou du disque n'est pas au centre : la hauteur ondule à chaque tour
+    z = np.zeros(n + SR); tr = n / tours / SR
+    for k in range(tours):
+        for q, g in ((.21, 1.), (.232, .6), (1.13, .7)): ajoute(z, k * tr + q, sec(r, [r.uniform(900, 1500), 3100], [.006, .004], [1, .6], 1), g * r.uniform(.6, 1))  # la même rayure revient à chaque tour
+    for t in np.sort(r.uniform(0, L, int(L * 17))): ajoute(z, t, sec(r, [r.uniform(1200, 4200), 5200], [.003, .002], [1, .5], 1), min(1.2, r.pareto(2.5) * .22 + .04))
+    x = cloches_eq(passe(enboucle(m) + 7 * enboucle(cercle(z, n)), 210, 5200, 1), (520, 1.5, 4), (1350, 1.4, 5), (2600, 2, 3)); return x + .12 * norme_e(passe(bruit(r, len(x), -1), 500, 7000)) * (1 + .5 * np.sin(2 * np.pi * tours / L * np.arange(len(x)) / SR)) + .05 * norme_e(passe(bruit(r, len(x), -5), 40, 140))
+@son
+def ondes_courtes(r, l=18.5):  # la radio cherche une station : souffle qui respire, sifflements qui glissent, un lambeau de musique, des tops lointains, jamais une voix
+    n = int(l * SR); t = T(l); fond = np.clip(.75 + .5 * lent(r, n, .5), .25, 1.4); o = norme_e(masque(bruit(r, n, -1), bande([(j / 9, float(np.exp(r.uniform(np.log(700), np.log(1900))))) for j in range(10)], .85))) * fond * (1 + .18 * lent(r, n, 24))
+    for q, d, a, b, g in ((2.8, 3.6, 1900, 620, .5), (7.9, 2.4, 480, 1350, .38), (12.2, 3.9, 2300, 1100, .42)): m = int(d * SR); u = np.linspace(0, 1, m); ajoute(o, q, np.sin(2 * np.pi * np.cumsum(a * (b / a) ** (.5 - .5 * np.cos(np.pi * u)) * (1 + .012 * lent(r, m, 5))) / SR) * np.sin(np.pi * u) ** 1.2 * np.clip(.7 + .5 * lent(r, m, 7), 0, 1.3), g * 3.2)
+    for q, d, K, f in ((5.2, 1.9, (0, 4, 9), 311.), (10.4, 1.4, (0, 3, 8), 277.), (15.4, 1.1, (0, 4, 9), 311.)):  # lambeaux d'un accord tenu, mangés par la distance
+        m = int(d * SR); u = np.linspace(0, 1, m); x = norme_e(passe(sature(sum(choeur(r, f * 2 ** (k / 12) * (1 + .006 * np.sin(2 * np.pi * 5.1 * u * d)), 3, 12, 1.) for k in K), 2.), 400, 2300)); ajoute(o, q, x * np.sin(np.pi * u) ** .7 * np.clip(.5 + .7 * lent(r, m, 9), 0, 1.4), 1.7)
+    for k in range(5): m = int(.085 * SR); ajoute(o, 9.0 + k * .24, np.sin(2 * np.pi * 1010 * np.arange(m) / SR) * np.hanning(m) ** .3, 1.3 * (.9 - .12 * k))
+    for _ in range(26): k = int(r.uniform(.001, .006) * SR); ajoute(o, r.uniform(2.6, l - .3), passe(r.standard_normal(k + 8), 800, 4000)[8:] * np.exp(-np.arange(k) / (k * .3)), r.uniform(1, 4))
+    return cloches_eq(passe(sature(norme_e(o), 1.3), 330, 3100, 2), (780, 1.6, 5), (1700, 2, 3))
+@son
+def boite_rythme(r, L=8., clair=1500):  # une boîte à rythmes écrite pour le jeu, quatre mesures, entendue à travers un petit poste au volume trop fort
+    n = int(L * SR); o = np.zeros(n + 2 * SR); pas = L / 64; gc = lambda g: g * r.uniform(.9, 1.05)
+    def caisse(): t = T(.42); return np.sin(2 * np.pi * np.cumsum(47 + 120 * np.exp(-t / .022)) / SR) * np.exp(-t / .13)
+    def claque(): t = T(.2); return norme(passe(r.standard_normal(len(t)), 900, 6000)) * (np.exp(-t / .05) + .5 * (t > .012) * np.exp(-np.maximum(0, t - .012) / .02)) + .5 * np.sin(2 * np.pi * 185 * t) * np.exp(-t / .04)
+    def cymb(d): t = T(d * 3); return norme(passe(r.standard_normal(len(t)), 6000, 14000)) * np.exp(-t / d)
+    def bloc(f): t = T(.12); return (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 1.48 * t)) * np.exp(-t / .028)
+    def basse(f, d): m = int(d * SR); return norme(masque(scie(np.full(m, f)) + .6 * scie(np.full(m, f * 1.004)), bas([(0, 900), (.4, 300), (1, 180)], 2), 1024)) * np.minimum(1, np.minimum(np.arange(m) / 200, np.arange(m)[::-1] / 900))
+    for m_ in range(4):
+        d = m_ * 16
+        for q, g in (((0, 1), (3, .7), (10, .9)) if m_ % 2 == 0 else ((0, 1), (7, .75), (10, .9), (13, .55))): ajoute(o, (d + q) * pas, caisse(), gc(1.1 * g))
+        for q in ((4, 12) if m_ < 3 else (4, 12, 14, 15)): ajoute(o, (d + q) * pas, claque(), gc(.62 if q in (4, 12) else .36))
+        for q in range(0, 16, 2): ajoute(o, (d + q + (.22 if q % 4 else 0)) * pas, cymb(.16 if q == 14 else .035), gc(.26 if q % 4 else .16))
+        for q, f in ((5, 820), (8, 820), (11, 610)) if m_ != 3 else ((2, 610), (5, 820), (9, 610)): ajoute(o, (d + q) * pas, bloc(f), gc(.34))
+        for q, k, dd in ((0, 0, 2.6), (3, 0, 1.4), (6, 10, 1.6), (10, 7, 2.2), (14, 3, 1.4)) if m_ % 2 == 0 else ((0, -2, 2.6), (3, -2, 1.4), (7, 5, 1.6), (10, 3, 3.2)): ajoute(o, (d + q) * pas, basse(55 * 2 ** (k / 12), dd * pas), gc(.55))
+    return passe(cloches_eq(sature(enboucle(cercle(o, n)), 2.2), (170, 1.2, 4), (900, 1.5, 3)), 65, clair, 2)
+@son
+def jouet_s(r, l=3., f=(27, 24, 15, 6.5)):  # petit jouet de fer-blanc : le ressort se détend, l'échappement bat de moins en moins vite, puis plus rien
+    n = int(l * SR); u = np.linspace(0, 1, n); fr = np.interp(u, np.linspace(0, .88, len(f)), f) * (1 + .03 * lent(r, n, 3)); p = np.cumsum(fr) / SR; o = np.zeros(n + SR); I = np.nonzero(np.diff(np.floor(p)))[0]; I = I[I < .9 * n]
+    for j, i in enumerate(I): h = (2150, 1780)[j % 2] * r.uniform(.985, 1.015); ajoute(o, i / SR, sec(r, [h, h * 1.63, h * 2.7, 640], [.02, .015, .008, .024], [1, .7, .4, .6], .7), r.uniform(.6, 1) * (1.15 if j % 6 == 0 else .8))
+    ronf = norme_e(resonne(np.maximum(0, scie(fr * 9)) ** 4 * r.standard_normal(n), (720, 1480, 3300), (.012, .009, .005), (1, .7, .4))) * np.clip(fr / f[0], 0, 1) ** 1.6 * (u < .9); o[:n] += .10 * ronf; ajoute(o, (I[-1] / SR) + .16, sec(r, [640, 1510, 2300], [.06, .03, .02], [1, .5, .4], .5), 1.1); return o[:n]
+@son
+def guitare(r, l=2.8, f=110., clair=.42):  # une corde à vide effleurée sur une guitare que personne n'accorde
+    x = corde(r, l, f, .9975, clair, .004) + .55 * corde(r, l, f * 1.0017, .9965, clair * .8, .004); x = cloches_eq(passe(norme(x), 62, 6500, 1), (104, 4, 7), (208, 4, 6), (415, 2.5, 4), (2300, 1.5, 2)); k = int(.03 * SR); x[:k] += .05 * passe(r.standard_normal(k), 900, 5000) * np.hanning(k) * np.abs(x).max(); return salle(x, .5, .16, .4, .35, False)
+@son
+def clavier(r, l=1.9, f=261.6):  # petit clavier électronique : touche en plastique, timbre de piano électrique bon marché
+    t = T(l); m = np.sin(2 * np.pi * f * 14 * t) * np.exp(-t / .05) * .35; o = np.sin(2 * np.pi * f * t + 1.1 * np.exp(-t / .5) * np.sin(2 * np.pi * f * t) + m) * np.exp(-t / .65) + .5 * np.sin(2 * np.pi * f * 1.004 * t + .7 * np.exp(-t / .3) * np.sin(2 * np.pi * f * 2.008 * t)) * np.exp(-t / .5); o *= np.minimum(1, t / .003) * np.minimum(1, (l - t).clip(0) / .25) * (1 + .07 * np.sin(2 * np.pi * 5.6 * t)); k = sec(r, [310, 720, 1650], [.03, .02, .01], [1, .6, .4], .4); ajoute(o, 0, k, .22); return cloches_eq(passe(o, 170, 6000, 1), (650, 1.5, 3), (2400, 2, 2))
+@son
+def carillon(r, l=2.9, f=(698.5, 554.4), t_=(0., .62)):  # sonnette d'entrée : une bobine frappe deux lames, la seconde plus grave et un peu molle
+    o = np.zeros(int(l * SR))
+    for j, (q, h) in enumerate(zip(t_, f)): d = l - q; x = modes(r, d, [h, h * 1.0021, h * 2.76, h * 5.4, h * 8.9], [1.7, 1.5, .5, .16, .06], [1, .45, .28, .16, .08], .0006) * np.minimum(1, T(d) / .0012); ajoute(o, q, x, (1, .85)[j]); ajoute(o, q, sec(r, [420, 1300, 2900], [.03, .02, .01], [1, .6, .4], .7), .35)
+    o += .02 * np.sin(2 * np.pi * 100 * T(l)) * (T(l) < t_[1]) * np.minimum(1, T(l) / .01); return salle(cloches_eq(passe(o, 180), (900, 1.5, 2)), .9, .22, .5, .5, False)
+@son
+def couineur(r, l=.62, coups=((.0, .19, 620, 1480, 1180, 1.), (.27, .2, 1050, 760, 560, .45))):  # sifflet de caoutchouc dans une peluche : on presse, puis l'air rentre
+    o = np.zeros(int(l * SR))
+    for q, d, a, b, c, g in coups: m = int(d * SR); u = np.linspace(0, 1, m); fr = np.exp(np.interp(u, [0, .35, 1], np.log([a, b, c]))) * (1 + .02 * lent(r, m, 40)); p = np.cumsum(fr) / SR % 1; x = np.where(p < .32, np.sin(np.pi * p / .32), -.25); x = x - x.mean() + .22 * passe(r.standard_normal(m), 1200, 8000); ajoute(o, q, x * np.minimum(1, u / .06) * np.minimum(1, (1 - u) / .25) ** .8, g)
+    return cloches_eq(passe(o, 420, 7500, 1), (1350, 2, 5), (2900, 2.5, 5))
+@son
+def borne(r, L=12.):  # une borne d'arcade qui s'ennuie : trois petites phrases de bips écrites pour le jeu, un ronflement d'écran
+    n = int(L * SR); o = np.zeros(n + SR); car = lambda f, d: (lambda m: (scie(np.full(m, f)) - scie(np.full(m, f), .5)) * .5 * np.minimum(1, np.minimum(np.arange(m) / 60, np.arange(m)[::-1] / 300)))(int(d * SR))
+    for q, K, d, g in ((.4, (0, 5, 3, 10, 8), .085, .8), (2.7, (12, 12), .06, .5), (4.6, (15, 13, 8, 6, 1, -4), .07, .6), (7.1, (0, 5, 3, 10, 8, 13), .085, .8), (8.05, (17,), .24, .55), (10.2, (3, 3, 1), .06, .5)):
+        for j, k in enumerate(K): ajoute(o, q + j * d * 1.12, car(466.16 * 2 ** (k / 12), d), g * (1 - .06 * j))
+    m = int(.5 * SR); u = np.linspace(0, 1, m); ajoute(o, 5.5, np.repeat(r.standard_normal(m // 14 + 1), 14)[:m] * (1 - u) ** 2, .35); x = enboucle(cercle(o, n)); t = np.arange(len(x)) / SR; h = np.r_[enboucle((np.sin(2 * np.pi * 100 * np.arange(n) / SR) + .5 * np.sin(2 * np.pi * 200 * np.arange(n) / SR + 1) + .2 * np.sin(2 * np.pi * 400 * np.arange(n) / SR)))]
+    return cloches_eq(passe(x + .05 * h + .012 * r.standard_normal(len(x)), 180, 3600, 1), (850, 1.6, 5), (1900, 2, 3))
+@son
+def bip_use(r, l=1.35, f=905., d=.92):  # fin de liste : la bande est fatiguée, le ton tremble, faiblit et retombe avec le moteur
+    n = int(l * SR); t = T(l); fr = f * (1 + .011 * np.sin(2 * np.pi * 3.1 * t + 1) + .006 * np.sin(2 * np.pi * 11.7 * t) + .004 * lent(r, n, 20)) * (1 - .16 * np.clip((t - d + .1) / .16, 0, 1) ** 1.6); p = 2 * np.pi * np.cumsum(fr) / SR; e = np.minimum(1, t / .006) * np.clip((d + .06 - t) / .09, 0, 1) * np.clip(.86 + .16 * lent(r, n, 9), .3, 1.1); trou = 1 - .75 * np.exp(-((t - .47) / .012) ** 2) - .5 * np.exp(-((t - .71) / .008) ** 2)
+    s = .05 * norme_e(passe(bruit(r, n, -1), 400, 3400)) * np.clip((d + .22 - t) / .1, 0, 1) * np.minimum(1, t / .01); return cloches_eq(passe(sature(np.sin(p) + .2 * np.sin(2 * p + .5) + .1 * np.sin(3 * p), 1.6) * e * trou + s, 300, 3400, 2), (1100, 1.5, 3))
+@son
+def ouvre_hp(r, l=.55):  # le haut-parleur se branche : la membrane saute, le souffle de la ligne remplit la pièce
+    n = int(l * SR); t = T(l); o = pose(l, (.012, boum(r, .2, (210, 95), .03, .5, .2, .05), .9)); return o + .16 * norme_e(passe(bruit(r, n, -1), 300, 3400)) * np.clip((t - .02) / .03, 0, 1) * np.exp(-np.maximum(0, t - .12) / .14)
+@son
+def bille(r, l=2.6, f=1650., rebonds=.40, chute=.62, roule=1.35):  # une petite chose dure tombe sur un plancher, rebondit, puis roule sur les lames
+    o = np.zeros(int((l + .5) * SR)); t = 0.; d = rebonds; g = 1.; L_ = []
+    while d > .018: L_.append((t, g)); t += d; d *= chute; g *= .66
+    for q, g in L_: ajoute(o, q, sec(r, [f * r.uniform(.97, 1.03), f * 2.3, f * 3.9], [.02, .012, .007], [1, .5, .3], .5), g); ajoute(o, q, sec(r, [168, 262, 455], [.10, .08, .05], [1, .8, .5], .1), g * .9)
+    m = int(roule * SR); u = np.linspace(0, 1, m); v = (1 - u) ** .8; x = norme_e(resonne(r.standard_normal(m) * np.clip(.6 + .5 * lent(r, m, 45), 0, 2), (190, 430, 1150, 2100), (.02, .015, .008, .005), (1, .9, .6, .3))) * v; ajoute(o, t, x * np.minimum(1, u / .08), .062); p = 0.
+    while p < .93 * roule: ajoute(o, t + p, sec(r, [190, 470, f * .8], [.05, .03, .01], [1, .7, .5], .3), .22 * (1 - p / roule) ** .7); p += .13 / max(.25, 1 - p / roule)
+    return o[:int(l * SR)]
+@son
+def ronfle(r, L=10., f=50.):  # le tableau électrique : secteur, tôles qui chantent, un grésillement qui va et vient
+    n = int(L * SR); i = np.arange(n) / SR; vie = lambda k, a: 1 + a * np.sin(2 * np.pi * k * i / L + r.uniform(0, 6)); m = sum(a * np.sin(2 * np.pi * f * k * i + r.uniform(0, 6)) * vie(int(r.integers(1, 5)), .25) for k, a in ((1, .5), (2, 1), (3, .28), (4, .55), (6, .34), (8, .22), (10, .16), (12, .13), (16, .08), (22, .05))); x = enboucle(m); N = len(x); t = np.arange(N) / SR
+    z = norme_e(passe(r.standard_normal(N), 2200, 7500)) * np.abs(np.sin(2 * np.pi * f * t)) ** 6 * np.clip(.35 + .8 * lent(r, N, .8), 0, 1.4); return x + .16 * z + .06 * norme_e(passe(bruit(r, N, -3), 80, 500))
+@son
+def retour_courant(r, l=2.7):  # le contacteur colle, tout ronfle un instant, les ampoules tintent, le frigo repart
+    t = T(l); n = len(t); p = 2 * np.pi * np.cumsum(np.interp(t, [0, .05, .35, l], [22, 60, 100, 100])) / SR; o = (np.sin(p) + .6 * np.sin(2 * p + .7) + .3 * np.sin(4 * p) + .16 * np.sin(6 * p) + .1 * np.sin(12 * p)) * np.interp(t, [0, .04, .28, .6, 1.3, l], [0, .5, .9, .55, .16, 0]); ajoute(o, 0, boum(r, .6, (150, 58), .12, 1., .5, .3), 1.5); ajoute(o, .055, norme(passe(r.standard_normal(1400), 900, 5200) * np.exp(-np.arange(1400) / 130)), .6)
+    for q, h, g in ((.16, 3120, .3), (.24, 3740, .22), (.41, 2860, .26), (.66, 3390, .14)): ajoute(o, q, sec(r, [h, h * 1.53, h * 2.4], [.16, .1, .05], [1, .5, .3], .5), g)
+    z = np.zeros(n)
+    for q in (.12, .2, .23, .37, .52): k = int(r.uniform(.01, .03) * SR); ajoute(z, q, passe(r.standard_normal(k), 1500, 7000) * np.hanning(k), .35)
+    f_ = frigo(r, 1.4, verre=.5); ajoute(o, 1.05, boum(r, .4, (100, 50), .12, .2, .2, .1), .7); ajoute(o, 1.08, norme(f_) * np.interp(np.arange(len(f_)) / SR, [0, .1, .6, 1.3], [0, .8, .6, 0]), .5); return o + z
