@@ -73,7 +73,7 @@ export class Parc {
     const br = i === 0 && Math.abs(ang(J.yaw - v.ry)) < .75; J.bras.forceG = J.bras.forceD = br ? 'volant' : null; J.brasMaj(dt, C); if (T.cabine) { const L = jeu.lampes.get('bord') || { p: new V3(), c: new THREE.Color('#c4d6a8'), f: .05, r: 1.7, prio: 12 }; L.p.set(T.vol[0] * .6, T.vol[1] - .02, T.vol[2] + .02).applyMatrix4(v.g.matrixWorld); L.f = v.mot ? .2 : .04; L.t = .1; L.d = .1; jeu.lampes.set('bord', L); } this.dehors?.(v, J, dt); return 'tout';
   }
   recoit(m, de) { const v = this.l.get(m[0]); if (v && v.oc[0] === de && Array.isArray(m) && m.length >= 12 && m.slice(1).every(Number.isFinite)) v.recoit(m); }
-  maj(dt) { for (const v of this.l.values()) v.maj(dt); }
+  maj(dt) { for (const v of this.l.values()) v.maj(dt); if (this.S.hote && (this.tP = (this.tP || 0) - dt) <= 0) { this.tP = 1; for (const v of this.l.values()) for (const id of v.oc) if (id != null) { const j = this.S.jeu.joueurs.get(id); if (!j || j.coupe || j.a('mort')) this.part(id); } } }
   sorsTous() { const J = this.S.jeu.joueur; if (J?.vehicule) { const { v, i } = J.vehicule; this.sort(v, i); } for (const x of this.S.etres()) if (x.siege) { x.siege = null; x.geste('', { id: 'assis' }); } }
   libere() { this.S.jeu.tics.delete(this.f); this.sorsTous(); for (const v of this.l.values()) v.libere(); this.l.clear(); }
 }

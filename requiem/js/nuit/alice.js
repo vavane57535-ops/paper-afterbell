@@ -11,6 +11,7 @@ export const FICHE = {
   decide(c, dt) {
     const S = c.S, e = c.e, n = niveau(S), D = S.joueurs(true); if (c.occupe) { if (!c.occupe.bouge) c.stop(dt); return true; } if (!D.length) { c.stop(dt); return true; }
     // absente : elle est ailleurs, on ne la voit pas, on ne l'entend pas
+    if (e.a('invisible') && !(c.loin2 > 0)) c.loin2 = entre(25, 50); /* un autre a pris la partie en main */ if (c.loin2 > 0 && c.etat !== 'garde') { c.cible = null; c.sou.clear(); c.va('garde'); }
     if (c.loin2 > 0) { c.loin2 -= dt * (S.r.alice ?? 1); c.stop(dt); if (c.loin2 <= 0 && !apparait(c)) c.loin2 = 6; return true; }
     const q = plusPres(S, e.p); if (!q) return true; const [x, d] = q, ab = abrite(S, x.p);
     if (c.etat === 'chasse') { c.tCh2 = (c.tCh2 || 0) + dt; if (ab) { S.sonA('alice_rage', e.p, { v: 1, portee: 50 }); c.cible = null; c.sou.clear(); c.va('garde'); c.vitre = 0; return true; } if (c.tCh2 > 26 + n * 5 || d > 60) { part(c, 1); return true; } return false; }
