@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Monde } from '../monde.js';
 import { ang, clamp, lisse } from '../etres.js';
+import { NOTES } from './textes.js';
 export const V3 = THREE.Vector3, v = (x, y, z) => new V3(x, y, z), deg = Math.PI / 180, hasard = l => l[Math.random() * l.length | 0], entre = (x, y) => x + Math.random() * (y - x);
 export { ang, clamp, lisse };
 let trousse = null; export async function emprunte(S) { trousse ||= Monde.charge(S.jeu.rendu.R, 'nuit_objets', 'res/lieux/', { affiches: false }).catch(e => { trousse = null; console.warn('trousse', e.message); return null; }); const T = await trousse, O = S.monde.objets; if (T) for (const n in T.objets) O[n] ??= T.objets[n]; }
@@ -15,6 +16,8 @@ const PROV = { pile: ['piles', 'pile', 'Prendre la pile', 'Pile (R)'], fusee: ['
 export function butin(S, id, sorte, p, r = Math.random() * 6) { const q = PROV[sorte], J = S.jeu.joueur, o = S.objet('b.' + id, { modele: a2(S, q[1]) ? q[1] : undefined, p, r, portee: 1.8, large: .5, texte: q[2], prio: .2, moi(S, o, J) { J.prend(q[0]); J.pris.add(o.id); o.actif = false; if (o.m) o.m.visible = false; S.jeu.son.joue('ramasse', { v: .7 }); S.hud.info(q[3], 0, 1.6); }, maj(o) { const pr = S.jeu.joueur?.pris.has(o.id); if (o.actif === !!pr) { o.actif = !pr; if (o.m) o.m.visible = !pr; } } }); if (J?.pris.has(o.id)) { o.actif = false; if (o.m) o.m.visible = false; } return o; }
 // ── papiers : on lit debout, dans le noir, sans que rien ne s'arrête ──
 export function papier(S, id, p, texte, de = '', o = {}) { return S.objet('n.' + id, { modele: o.m === undefined ? 'papier' : o.m, p, r: o.r ?? Math.random() * 6, portee: 1.9, large: .5, texte: o => S.jeu.hud.lit && S.lu === o.id ? 'Reposer' : (o.def.titre || 'Lire'), titre: o.titre, moi(S, q) { if (S.jeu.hud.lit) { S.jeu.hud.note(null); S.lu = null; return; } S.lu = q.id; S.luP = q.p.clone(); S.jeu.hud.note(texte, de); o.moi?.(S, q); }, fait: o.fait }); }
+// un papier du carnet : son texte est dans textes.js, et tout ce qu'on a lu une fois se relit avec (J)
+export function note(S, id, k, p, o = {}) { const N = NOTES[k]; if (!N) return console.warn('papier inconnu', k); return papier(S, id, p, N.x, N.de ? '— ' + N.de : '', { titre: 'Lire', ...o, moi(S, q) { S.demande('_lu', { k }); o.moi?.(S, q); } }); }
 export function majPapier(S) { if (S.lu && S.jeu.hud.lit && S.luP.distanceTo(S.jeu.joueur.e.p) > 2.6) { S.jeu.hud.note(null); S.lu = null; } }
 // ── un objet unique, partagé : clé, fragment ── var : clé de l'état commun
 export function unique(S, id, o) { return S.objet(id, { portee: 1.9, large: .55, prio: .6, ...o, texte: o.texte, si: o.si, non: o.non, duree: o.duree, fait(S, q, j) { S.etatObjet(id, { actif: 0, cache: 1 }); if (o.var) S.mets(o.var, o.val ?? 1); S.sonA(o.son || 'clef', q.p); if (o.dit) S.evenement('info', { t: (j?.pseudo && S.joueurs().length > 1 ? j.pseudo + ' : ' : '') + o.dit }); o.fait?.(S, q, j); } }); }
@@ -31,7 +34,7 @@ export const lumiere = (S, id, p, c, f, r, o = {}) => S.jeu.lampes.set(id, { p: 
 export const eteint = (S, id) => S.jeu.lampes.delete(id);
 // l'équipe est-elle là ?
 export const reunis = (S, p, r = 7) => S.joueurs(true).every(j => j.p.distanceTo(p) < r);
-export const manque = S => S.joueurs().length > 1 ? 'Il manque quelqu\'un.' : 'Pas maintenant.';
+export const manque = S => S.joueurs().length > 1 ? 'Attendez que tout le monde soit là.' : 'Pas maintenant.';
 // joueurs de l'hôte dans une boîte (x0,z0)-(x1,z1)
 export const dans = (S, x0, z0, x1, z1, y) => S.joueurs(true).filter(j => j.p.x > x0 && j.p.x < x1 && j.p.z > z0 && j.p.z < z1 && (y === undefined || Math.abs(j.p.y - y) < 2));
 export const ici = (S, x0, z0, x1, z1) => { const p = S.moi?.p; return p && p.x > x0 && p.x < x1 && p.z > z0 && p.z < z1; };

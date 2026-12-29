@@ -2,18 +2,19 @@
 <canvas id="toile"></canvas>
 <div id="hud">
   <canvas id="gicle"></canvas><div id="fente"></div><div id="marques"></div>
-  <div id="objectif"><span></span><small id="sousobj"></small></div>
+  <div id="objectif"><em id="fait"></em><span></span><small id="sousobj"></small></div><canvas id="boussole" width="900" height="80"></canvas>
   <div id="equipe"></div><div id="voix"></div>
   <div id="sac"><div data-k="pile"><svg viewBox="0 0 32 32"><path d="M9 7h4V4h6v3h4v22H9z"/></svg><i><b></b></i><em></em></div><div data-k="fusees"><svg viewBox="0 0 32 32"><path d="M12 12h8v17h-8z"/><path class="l" d="M16 9V2M10 7L6 3M22 7l4-4"/></svg><em></em></div><div data-k="soins"><svg viewBox="0 0 32 32"><path d="M4 10h24v18H4zM11 5h10v5H11z"/><path class="t" d="M16 14v10M11 19h10"/></svg><em></em></div><div id="caps"></div></div>
   <div id="micro"><svg viewBox="0 0 32 32"><path d="M12 3h8v14h-8z"/><path class="l" d="M7 13c0 12 18 12 18 0M16 23v6M11 29h10"/></svg><i></i></div>
   <div id="viseur"></div><div id="invite"><kbd></kbd><span></span><i></i></div>
   <div id="jauge"><span></span><i><b></b></i></div><div id="chrono"></div>
   <div id="epreuve"><span></span><i><b></b><u></u><s></s></i><em></em></div>
-  <div id="dit"><b></b><span></span></div><div id="infos"></div>
+  <div id="mains"><svg viewBox="-10 -60 150 250"><path d="M22 190 C6 150 10 112 30 92 C46 76 74 78 86 96 C98 118 92 160 78 190 Z"/><path class="d" d="M34 96 Q20 30 10 -14"/><path class="d" d="M46 88 Q44 10 40 -40"/><path class="d" d="M60 88 Q66 4 70 -46"/><path class="d" d="M74 94 Q90 16 104 -28"/><path class="d" d="M84 130 Q116 118 124 84"/></svg><svg viewBox="-10 -60 150 250"><path d="M22 190 C6 150 10 112 30 92 C46 76 74 78 86 96 C98 118 92 160 78 190 Z"/><path class="d" d="M34 96 Q20 30 10 -14"/><path class="d" d="M46 88 Q44 10 40 -40"/><path class="d" d="M60 88 Q66 4 70 -46"/><path class="d" d="M74 94 Q90 16 104 -28"/><path class="d" d="M84 130 Q116 118 124 84"/></svg></div><div id="dit"><b></b><span></span></div><div id="infos"></div>
+  <div id="radio"><svg viewBox="0 0 32 32"><path d="M10 11h12v19H10zM19 2h2v9h-2z"/><path class="t" d="M13 15h6M13 18h6M13 21h6"/></svg><p><b></b><span></span></p></div>
   <div id="annonce"><h2></h2><p></p></div>
   <div id="aterre"><b>Tu te vides de ton sang</b><span></span><p>Rampe vers un ami. Appelle-le : il t'entend.</p></div>
   <div id="spectre"><small>Tu regardes par ses yeux</small><b></b><p>Tu reviendras au prochain abri<i></i>.</p></div>
-  <canvas id="carte" width="1100" height="1100"></canvas>
+  <canvas id="carte" width="1100" height="1100"></canvas><div id="plan"></div>
   <div id="note"><p></p><small></small></div>
   <div id="echec"><h2></h2><p></p></div><div id="sauve">La nuit se souvient</div>
   <button id="passer"><kbd>Entrée</kbd> passer <span></span></button>

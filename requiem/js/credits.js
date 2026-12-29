@@ -126,5 +126,6 @@ export const CREDITS = [
  "YleArkisto (CC BY 3.0, freesound.org, recueil ESC-50) : Porsas kiljuu sikalassa / A piglet squealling loudly in the piggery",
  "YleArkisto (CC BY 3.0, Minetest Game) : carts_cart_moving.2",
  "Yoyodaman234 (CC0, freesound.org, recueil ESC-50) : wooden panel footstep 3",
- "Zabuhailo (CC0, freesound.org, recueil ESC-50) : catAttack, pouring water into a cup"
+ "Zabuhailo (CC0, freesound.org, recueil ESC-50) : catAttack, pouring water into a cup",
+ "Voix de la radio : synthèse vocale SVOX Pico (SVOX AG, Apache 2.0), retouchée pour le jeu"
 ];

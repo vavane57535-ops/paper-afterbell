@@ -1,0 +1,25 @@
+// Avant de jouer : qui est Alice, ce qu'est le collier, et ce qui vient de se passer. Quarante-cinq secondes, une idée par plan.
+import * as THREE from 'three';
+import { RAD } from './textes.js';
+import { fr } from '../hud.js';
+import { a2 } from './outils.js';
+const PI = Math.PI;
+export async function prologue(C, S) {
+  const J = S.jeu, son = J.son, X = -16.9, L = RAD.prologue.l, porte = S.objets.get('p_alice'), v3 = (...q) => new THREE.Vector3(...q); if (S.hote) S.lum({ normal: 0, nuit: .5, panne: .1, alarme: 0 }, 20);
+  if (porte) { porte.e.ouvert = 0; porte.an = 0; } const fin0 = C.surFin; C.surFin = () => { fin0?.(); if (porte) porte.e.ouvert = 1; };
+  const mot = i => fr(L[i]), dure = i => Math.max(son.table['v_prologue_' + i]?.d || 0, .9 + mot(i).length * .045), voix = i => { if (son.table['v_prologue_' + i]) son.joue('v_prologue_' + i, { v: 1.1 }); S.hud.dit('', mot(i), dure(i) + .2); return dure(i); };
+  const nue = (n, p, r = 0) => a2(S, n) ? C.objet(n, p, r) : null, a = await C.acteur('alice', { modele: 'alice', p: [X, 0, -33.2], r: 0, geste: 'assis', humeur: 'triste' });
+  son.joue('abysses_vent', { v: .5, duree: 48 }); await C.attend(.4);
+  // 1 · l'école
+  C.lampe('f', [0, 5, 27], '#9fb4e6', 5, 20); C.plan({ de: [4.4, 1.2, 36.4], a: [2.2, 1.5, 33], vers: [0, 3.4, 22], d: 7, f: 54, libre: 1 }); son.joue('cloche', { v: .35, r: .7 }); await C.attend(voix(0) + .5);
+  // 2 · la petite fille et le collier
+  C.lampe('f', [X + .9, 2.1, -31.6], '#ffd2a0', 3.2, 7); C.lampe('c', [X, 1.05, -32.6], '#ff2236', .5, 1.6); C.plan({ de: [X + 1.5, 1.35, -30.2], a: [X + .35, 1.05, -31.75], vers: () => a.tete().setY(a.tete().y - .08), d: 8, f: 34, sujet: 'alice' }); await C.attend(.3); const t1 = voix(1); await C.attend(t1 * .6); son.joue('abysses_voix', { v: .8 }); son.joue('chuchote', { v: .9 }); await C.attend(t1 * .4 + .4);
+  // 3 · la nuit
+  await C.noir(1, .25); C.J.lampes.delete('cinec'); a.fin('assis'); a.place([X, 0, -7], 0).humeur('creux'); nue('corps_soldat2', [X + .7, 0, -.6], 2.2); nue('corps_soldat1', [X - .8, 0, -3.6], .4); C.lampe('f', [X, 2.4, -7.9], '#ff2c20', 2.4, 9); C.plan({ de: [X + .2, .55, 4.4], a: [X + .1, .7, 1.7], vers: [X, 1.05, -7], d: 7, f: 38, sujet: 'alice', libre: 1 }); C.noir(0, .3); await C.attend(.4); const t2 = voix(2); await C.attend(t2 * .55); for (let i = 0; i < 3; i++) { J.lampes.get('cinef').f = 0; son.joue('neon_claque', { v: .7 }); await C.attend(.16); a.place([X, 0, -4.9 + i * 1.9], 0); J.lampes.get('cinef').p.z = a.p.z - .8; J.lampes.get('cinef').f = 2.4; await C.attend(.42); } son.joue('cri_monte', { v: .5 }); await C.noir(1, .12);
+  // 4 · l'hiver dernier
+  a.montre(false); const H = await Promise.all([['simon', -1.05], ['usayuko', 0], ['ashura', 1.05]].map(([n, x], i) => C.acteur(n, { modele: n, p: [x, 0, 12.4 + (i === 1 ? .35 : 0)], r: 0}))); await C.attend(.3); C.lampe('f', [0, 2.6, 15.6], '#ffdcae', 3.2, 11); C.plan({ de: [-1.6, 1.05, 16.9], a: [1, 1.2, 16], vers: [0, 1.12, 12.5], d: 8, f: 40, libre: 1 }); await C.noir(0, .5); const t3 = voix(3); await C.attend(t3 * .56); J.eclair?.(v3(0, 1.2, 14.6), '#ffe3b0', 12, .7); C.blanc(1); son.joue('verre_brise', { v: .9 }); for (const h of H) h.montre(false); a.montre().place([0, 0, 12.6], 0).humeur('calme'); C.plan({ de: [.7, 1.3, 15.2], a: [.35, 1.25, 14.5], vers: () => a.tete(), d: 6, f: 34, sujet: 'alice' }); for (let k = 1; k > 0; k -= .05) { C.blanc(k); await C.attend(.03); } C.blanc(0); a.humeur('sourire'); await C.attend(t3 * .44 - .3);
+  // 5 · six morceaux
+  await C.noir(1, .3); a.montre(false); const F = Array.from({ length: 6 }, (_, i) => nue('frag' + (i + 1), [Math.sin(i * 1.047) * 1.5, 30 + Math.cos(i * 1.047) * .9, 0], i)).filter(Boolean); for (const m of F) m.scale.setScalar(4.2); C.lampe('f', [0, 30.2, 1.6], '#ff3040', 3, 9); C.plan({ de: [0, 30, 6.4], a: [.3, 30.1, 5.2], vers: [0, 30, 0], d: 6, f: 40, libre: 1, lin: 1 }); C.noir(0, .5); const t4 = voix(4); son.joue('fragment', { v: .8 }); const t0 = C.t; for (let t = 0; t < t4 + .5; t = C.t - t0) { F.forEach((m, i) => { m.rotation.y = i + t * .7; m.rotation.x = t * .4; m.position.y = 30 + Math.cos(i * 1.047) * .9 - Math.max(0, t - t4 * .45) ** 2 * (1.2 + i * .25); }); await C.attend(.001); }
+  // 6 · la porte
+  await C.noir(1, .2); for (const m of F) m.visible = false; a.montre().place([X, 0, -30.6], 0).humeur('creux'); C.lampe('f', [X, 2.5, -23.4], '#b9c6e8', 2.2, 7); C.plan({ de: [X + .5, 1.25, -17.5], a: [X, 1.15, -20.6], vers: [X, 1.2, -27.6], d: 9, f: 40, libre: 1 }); C.noir(0, .4); await C.attend(.4); const t5 = voix(5); await C.attend(t5 * .72); if (porte) porte.e.ouvert = 1; son.joue('porte_alice', { p: v3(X, 1, -27.6), v: 1.3 }); await C.attend(t5 * .28 + .5); a.va([X, 0, -26.2], 1.1); C.lampe('c', [X, 1.6, -26.6], '#ff2c20', 1.4, 3.4); await C.attend(1.5); J.lampes.get('cinef').f = 0; J.lampes.get('cinec').f = 0; son.joue('neon_claque', { v: 1 }); son.joue('alice_souffle', { v: 1.1 }); await C.noir(1, .1); C.titre('Paper School', 'Cette nuit, 22 h 48'); await C.attend(2.6);
+}

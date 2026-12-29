@@ -9,7 +9,7 @@ const guette = (S, e, demi, max) => { for (const j of S.joueurs(true)) { if (j.a
 export const FICHE = {
   ...CHASSE.alice, regie: 0, ronde: null, cherche: 11, memoire: 2.6, oubli: 999, cri: 'cri_monte',
   decide(c, dt) {
-    const S = c.S, e = c.e, n = niveau(S), D = S.joueurs(true); if (c.occupe) { if (!c.occupe.bouge) c.stop(dt); return true; } if (!D.length) { c.stop(dt); return true; }
+    if (c.rail && c.rail(c, dt)) return true; const S = c.S, e = c.e, n = niveau(S), D = S.joueurs(true); if (c.occupe) { if (!c.occupe.bouge) c.stop(dt); return true; } if (!D.length) { c.stop(dt); return true; }
     // absente : elle est ailleurs, on ne la voit pas, on ne l'entend pas
     if (e.a('invisible') && !(c.loin2 > 0)) c.loin2 = entre(25, 50); /* un autre a pris la partie en main */ if (c.loin2 > 0 && c.etat !== 'garde') { c.cible = null; c.sou.clear(); c.va('garde'); }
     if (c.loin2 > 0) { c.loin2 -= dt * (S.r.alice ?? 1); c.stop(dt); if (c.loin2 <= 0 && !apparait(c)) c.loin2 = 6; return true; }
