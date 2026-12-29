@@ -69,7 +69,7 @@ export const vallee = {
   etapes: [{
     id: 'vallee', nom: 'La vallée', lieu: 'vallee', sauve: 1, depart: S => S.v.ou && S.monde.reperes[S.v.ou] ? S.v.ou : 'depart', regles: { frayeurs: 1, sans: ['plafond', 'porteClaque'] },
     debut(S) {
-      const N = niveau(S); S.mets('mus', null); S.ambiance({ nuit_foret: .55, vent: .4 + N * .06, ...(N > 2 ? { abysses_murmure: .12 * (N - 2) } : {}) }); S.lum({ nuit: N > 4 ? .7 : 1, lampes: Math.max(.25, .9 - N * .12) * (S.v.courant ? 1.15 : 1), rouge: [0, 0, 0, .12, .3, .6, 1][N] || 0 }, 20); reveille(S, S.v.retour ? 45 : undefined);
+      const N = niveau(S); if (!S.v.carte) S.mets('carte', 1); S.mets('mus', null); S.ambiance({ nuit_foret: .55, vent: .4 + N * .06, ...(N > 2 ? { abysses_murmure: .12 * (N - 2) } : {}) }); S.lum({ nuit: N > 4 ? .7 : 1, lampes: Math.max(.25, .9 - N * .12) * (S.v.courant ? 1.15 : 1), rouge: [0, 0, 0, .12, .3, .6, 1][N] || 0 }, 20); reveille(S, S.v.retour ? 45 : undefined);
       S.objectif(N >= 6 ? 'Rapporter le collier à l\'école.' : N ? `Il manque ${6 - N} fragment${N < 5 ? 's' : ''}.` : 'Six fragments. (TAB) la carte.'); if (!N && !S.v['dit.van']) { S.mets('dit.van', 1); S.apres(5, () => S.evenement('info', { t: 'La camionnette du gardien est toujours là. À pied, la nuit sera longue.', d: 6 })); }
       if (S.v.retour) { const t = { hopital: 'Votre meilleur ennemi vous remercie pour ce bon moment~', ferme: 'Lâche ça. Ce n\'est pas à toi.', foret: 'Vous m\'avez laissée là-dedans avec elle.', montagne: 'Il faisait froid, là-haut ? Il fait froid, ici.', labo: 'Je vous ai entendus. Tous.', abysses: 'Rends-le-moi.' }[S.v.retour], q = S.v.retour; S.mets('retour', null); S.apres(6, () => S.dit(q === 'hopital' ? 'sourire' : 'alice', t, 4.5)); }
     },

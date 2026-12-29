@@ -1,1 +1,1 @@
-{ "name": "paper-requiem", "productName": "Paper Requiem", "version": "1.0.0", "description": "Mode histoire du RP en coopération, horreur et action", "main": "main.js", "private": true }
+{ "name": "paper-requiem", "productName": "Paper Requiem", "version": "2.0.0", "description": "Une nuit d'horreur en vue subjective, seul ou jusqu'à six", "main": "main.js", "private": true }

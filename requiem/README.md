@@ -1,76 +1,71 @@
 # Paper Requiem
 
-Jeu d'horreur et d'action en 3D, jouable seul ou jusqu'à six en ligne. Il rejoue les grandes scènes du RP : chaque joueur contrôle un des personnages présents ce jour-là, avec ses capacités à lui. Personnages au trait d'encre, aplats de couleur et ombres nettes, comme dans les dessins.
+Jeu d'horreur en vue subjective, seul ou jusqu'à six en ligne. Une seule nuit, dans la vallée autour de la Paper School : le collier d'Alice s'est brisé, ses six morceaux sont dehors, et tant qu'ils y sont, elle marche.
 
-Deux versions qui jouent ensemble avec le même code de salon : un zip pour PC Windows et une application Android.
+Pas de combat. On se cache, on retient son souffle, on court. Version PC Windows (zip), sans rien à installer.
 
-## Les chapitres
+## La nuit
 
-| Chapitre | Date dans l'histoire | Ce qu'on y fait |
-| --- | --- | --- |
-| La porte est restée ouverte | 13 juillet 2024 | Se cacher d'Alice dans une école plongée dans le noir |
-| Lysia piratée | 26 au 28 octobre 2024 | Filature, message à déchiffrer, poursuite, piratage |
-| Le bal d'Halloween | 30 et 31 octobre 2024 | Fête, cachettes, puis repousser Alice couloir après couloir |
-| Voyage au ski | Décembre 2024 | Descente, tempête, chalet assiégé |
-| La frontière de couleur | 7 au 9 février 2025 | Silhouettes qui avancent quand on ne les regarde pas, duel, piège |
-| L'exil | 18 au 22 février 2025 | Tenir la nuit, reconnaître les fausses voix, contrer des commandes |
-| Lune de sang | 27 au 30 mars 2025 | Deux nuits : barricades, couvre-feu, combat du Bélier Noir |
-| Retenir Alice | Nuit du 10 au 11 mai 2025 | Simon et Lysia seuls contre Alice, sans la vaincre |
-| Le Sourire | Mai à août 2025 | L'hôpital, une chose qui entend et voit tout |
-| La chute d'Alice | Octobre 2025 à janvier 2026 | Le jardin, la ville en ruine, le Titan |
-| Partenaires | Avril 2026 | Le cabaret de l'Underground, dos à dos |
-| Les Abysses | Avril et mai 2026 | Les quatre domaines, puis Yiero |
-| La ferme | Juillet à septembre 2026 | Une ville vide, une fuite de nuit, un duel à l'oreille dans le noir, puis les au revoir |
+1. **L'école** : sortir, alors que sa porte est ouverte.
+2. **La vallée** : monde ouvert de nuit, avec une route qui en fait le tour. Une camionnette pour six, une voiture, deux quads, des vélos silencieux. Une vingtaine d'évènements à découvrir, quatre abris où sauvegarder. Alice y rôde, et plus on ramasse de morceaux, plus elle est proche.
+3. **Six lieux, dans l'ordre qu'on veut**, chacun gardé par quelque chose qui a ses propres règles :
 
-Chaque chapitre a ses propres règles, ses cinématiques et ses points de reprise. Les personnages que personne ne prend sont joués par l'ordinateur ; au-delà de l'effectif de la scène, des renforts deviennent disponibles.
+| Lieu | Ce qui garde le fragment |
+| --- | --- |
+| L'hôpital | Des patients qui n'avancent que si personne ne les regarde |
+| La ferme | Le Bélier Noir : il suit les traces que tu laisses |
+| La forêt profonde | L'Entité : elle prend la voix de tes amis, et ne supporte pas la flamme |
+| La montagne | Un loup à qui il ne faut pas tourner le dos, puis Le Sourire, dans le chalet |
+| Le bunker | Quelque chose qui ne bouge que dans le noir |
+| Le vieux puits | Les Abysses : ne bouge pas quand les yeux s'ouvrent |
+
+4. **Sa chambre** : rapporter le collier.
+
+La première fois qu'on t'attrape, tu t'en sors en sang. La deuxième, non. À plusieurs, un ami a 45 secondes pour te relever.
 
 ## Jouer à plusieurs
 
-Une personne crée un salon et donne le code à cinq caractères. Les joueurs se relient directement entre eux (WebRTC) ; le service public PeerJS ne sert qu'à se trouver.
+Une personne ouvre la nuit et donne le code à cinq caractères. Les joueurs se relient directement entre eux (WebRTC) ; le service public PeerJS ne sert qu'à se trouver.
 
-- Si le réseau d'un joueur coupe (passage du wifi à la 4G, écran verrouillé), le jeu le reconnecte tout seul et il reprend son personnage.
-- Si l'hôte disparaît, un autre joueur prend le relais et la partie continue.
-- **Chat vocal de proximité** : la voix vient de la position du personnage et reste compréhensible jusqu'au bout de sa portée. On coupe ou on rouvre son micro avec `,` (`M` sur un clavier QWERTY). Volume des voix, gain du micro, seuil et « appuyer pour parler » se règlent.
+- Si le réseau d'un joueur coupe, le jeu le reconnecte tout seul. Si l'hôte disparaît, un autre prend le relais.
+- **Chat vocal de proximité** : la voix vient de la position du personnage. Volume des voix, puissance du micro, seuil et « appuyer pour parler » se règlent.
+- **Les monstres entendent ton micro** (désactivable dans les réglages, onglet Voix).
 
-La progression est gardée sur l'appareil de chaque joueur. « Continuer » reprend au dernier point atteint, seul ou en rouvrant un salon.
+La partie est gardée sur l'ordinateur de chaque joueur. « Reprendre la nuit » repart du dernier abri.
 
 ## Commandes
 
-| PC | Action |
+| Touche | Action |
 | --- | --- |
 | ZQSD (ou WASD), souris | Se déplacer, regarder |
-| Maj, Ctrl ou C, Espace | Courir, s'accroupir, esquiver |
-| E | Agir, ouvrir, relever un ami |
-| Clic gauche, clic droit | Frapper, viser |
-| A (Q en QWERTY), R, X | Les trois capacités (affichées à l'écran) |
-| F | Lampe |
-| V, virgule | Parler (si « appuyer pour parler » est réglé), couper le micro |
+| Maj, Ctrl | Courir (on t'entend de loin), s'accroupir |
+| Espace | Retenir son souffle ; frein à main en véhicule |
+| E | Agir, ouvrir, se cacher, relever un ami |
+| F, clic droit, R | Lampe, resserrer le faisceau, changer la pile |
+| A (Q en QWERTY) | Le don de ton personnage ; klaxon en véhicule |
+| G, H | Jeter une fusée, se soigner |
+| Tab | La carte et le sac |
+| V, virgule (M en QWERTY) | Parler (si « appuyer pour parler » est réglé), couper le micro |
+| Échap, F11 | Pause et réglages, plein écran |
 
-Au téléphone : pouce gauche pour avancer (à fond pour courir), pouce droit pour regarder, boutons à droite. Sensibilité, champ de vision, taille des boutons, mode gaucher et vibrations sont dans les réglages. La qualité d'image ne change que si on la change soi-même.
+La qualité d'image ne change que si on la change soi-même.
 
 ## Fabriquer
 
-Il faut Node 22. Les deux versions partagent le même jeu, assemblé par `assemble.mjs`.
+Il faut Node 22.
 
 ```sh
 npm install --no-save && node pc/build.mjs Paper-Requiem-PC.zip
 ```
 
-Pour Android : le SDK (`platforms;android-35`, `build-tools;35.0.0`), un JDK et une clé de signature, qui n'est pas dans le dépôt et ne doit pas y être.
-
-```sh
-ANDROID_HOME=/chemin/sdk CLE=/chemin/cle.jks CLE_PASSE=motdepasse CODE=1 VERSION=1.0 sh android/build.sh
-```
-
-Android n'accepte une mise à jour que si elle est signée avec la même clé et si `CODE` augmente.
-
 ## Fichiers
 
-- `js/jeu.js`, `js/scene.js`, `js/cine.js` : partie, étapes et objectifs, cinématiques
-- `js/chapitres/` : un ou plusieurs fichiers par chapitre
+- `js/nuit/` : la nuit, un fichier par lieu, plus `alice.js` (celle qui rôde) et `outils.js`
+- `js/peur.js` : ce qui fait peur entre deux monstres ; `js/monstres.js`, `js/ia.js` : ce qui chasse
+- `js/joueur.js`, `js/bras.js` : vue subjective, cachettes, blessures ; `js/vehicules.js` : conduite
+- `js/jeu.js`, `js/scene.js` : partie, étapes, sauvegarde
 - `js/reseau.js`, `js/voix.js` : liaison entre joueurs, chat vocal de proximité
-- `js/heros.js`, `js/joueur.js`, `js/ia.js`, `js/etres.js` : capacités, commandes, alliés et ennemis
-- `js/encre.js`, `js/rendu.js`, `js/monde.js`, `js/effets.js` : trait d'encre, lumière, décors
+- `js/encre.js`, `js/rendu.js`, `js/monde.js`, `js/traces.js` : trait d'encre, lumière, décors, sang
 - `js/son.js`, `outils/sons*.py` : sons et musiques, avec leurs sources ; crédits dans `js/credits.js`
-- `outils/*.py` : personnages, animations et décors, fabriqués dans Blender (`outils/fabrique.py`, `outils/cuisson.py`)
-- `pc/`, `android/` : application Windows (Electron), application Android
+- `outils/*.py` : personnages, animations et décors, fabriqués dans Blender
+- `pc/` : application Windows (Electron)

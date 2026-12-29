@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <style name="Jeu" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/encre</item>
-        <item name="android:statusBarColor">@color/encre</item>
-        <item name="android:navigationBarColor">@color/encre</item>
-        <item name="android:windowSplashScreenBackground">@color/encre</item>
-    </style>
-</resources>
