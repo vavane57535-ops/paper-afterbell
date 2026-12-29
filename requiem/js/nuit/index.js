@@ -9,8 +9,9 @@ import { foret } from './foret.js';
 import { montagne } from './montagne.js';
 import { labo } from './labo.js';
 import { abysses } from './abysses.js';
+import { finale } from './finale.js';
 const VEH = ['monteV', 'descendV', 'poseV', 'placeV', 'pleinV', 'chocV'];
-const M = [couvrefeu, vallee, hopital, ferme, foret, montagne, labo, abysses], de = S => M.find(m => m.id === S.etape?.mission) || M[0];
+const M = [couvrefeu, vallee, hopital, ferme, foret, montagne, labo, abysses, finale], de = S => M.find(m => m.id === S.etape?.mission) || M[0];
 // ce qui ne se garde jamais
 const TR = new Set(['graine', 'essai', 'etape', 'cine', 'ouv', 'feu', 'lum', 'mus', 'amb', 'obj', 'tDiff']), garde = k => !TR.has(k) && !/^(c|bar|mort|_)\./.test(k), copie = x => JSON.parse(JSON.stringify(x));
 export const FRAGMENTS = ['hopital', 'ferme', 'foret', 'montagne', 'labo', 'abysses'], nb = S => FRAGMENTS.filter(f => S.v.frag?.[f]).length;
