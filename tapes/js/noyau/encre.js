@@ -15,7 +15,7 @@ uniform float uProf; void main(){ vUv = uv; vUv1 = uv1; vE = _encre; vL = positi
  #endif
  vW = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; if (uProf > 0.) gl_Position.z = mix(-gl_Position.w, gl_Position.z, uProf); }`;
 const FS = /*glsl*/`
-precision highp float; in vec3 vN, vW, vL; in vec2 vUv, vUv1; in vec4 vE; layout(location = 0) out vec4 sortie; layout(location = 1) out vec4 sortieN; uniform float uMouille; uniform sampler2D uCarte, uVis; uniform float uGam, uAVis, uT, uAlpha, uGlitch, uEncre, uFlash, uFroid, uSang, uYeux, uFeu; uniform vec4 uCle; uniform vec3 uCont; uniform vec3 uAmb, uDirL, uRim, uTeinte, uLueur, uMarque;
+precision highp float; in vec3 vN, vW, vL; in vec2 vUv, vUv1; in vec4 vE; layout(location = 0) out vec4 sortie; layout(location = 1) out vec4 sortieN; uniform float uMouille; uniform sampler2D uCarte, uVis; uniform float uGam, uAVis, uT, uAlpha, uGlitch, uEncre, uFlash, uFroid, uSang, uYeux, uFeu, uFil; uniform vec4 uCle; uniform vec3 uCont; uniform vec3 uAmb, uDirL, uRim, uTeinte, uLueur, uMarque;
 ${LUMIERES}
 vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
 float hash(vec3 p){ p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
@@ -39,10 +39,10 @@ void main(){
  #ifdef CONTOUR
  col = uCont.x < 0. ? a * lum * .22 : uCont * (lum * .85 + .03); col = mix(col, uMarque, step(.001, dot(uMarque, vec3(1.))));
  #else
- col += sp * (vE.g + uMouille * .5) * lum * .55; float fr = 1. - max(dot(N, V), 0.); col += uRim * .35 * smoothstep(.45, .95, fr * (.55 + .6 * max(0., dot(N, normalize(vec3(-V.z, .9, V.x)) )))) * mix(.5, 1., ao) * (a * .6 + .4); col += a * vE.b * 3. * uFeu + oe * vec3(1., .97, .92); col += uLueur * (.25 + pow(fr, 2.)); col = mix(col, vec3(.74, .68, .8), uFlash);
+ col += sp * (vE.g + uMouille * .5) * lum * .55; float fr = 1. - max(dot(N, V), 0.); col += uRim * .35 * smoothstep(.45, .95, fr * (.55 + .6 * max(0., dot(N, normalize(vec3(-V.z, .9, V.x)) )))) * mix(.5, 1., ao) * (a * .6 + .4); { float f2 = smoothstep(.58, .70, fr) * smoothstep(-.15, .35, dot(N, normalize(vec3(-V.z * .9, .75, V.x * .9)))); col += uFil * vec3(.62, .74, 1.) * f2 * mix(.35, 1., ao); } col += a * vE.b * 3. * uFeu + oe * vec3(1., .97, .92); col += uLueur * (.25 + pow(fr, 2.)); col = mix(col, vec3(.74, .68, .8), uFlash);
  #endif
  col = mix(col, col * vec3(.72, .86, 1.15) + vec3(.02, .03, .05) * nz(vW * 14.), uFroid); col = brume(col, vW, cameraPosition); sortie = vec4(pow(max(col, 0.), vec3(uGam)), 1.); sortieN = vec4(normalize((viewMatrix * vec4(N, 0.)).xyz), -distance(vW, cameraPosition)); }`;
 export function materiaux(carte, visage) {
-  const u = { uCarte: { value: carte }, uVis: { value: visage }, uAVis: { value: visage ? 1 : 0 }, uAmb: { value: new THREE.Color(.5, .5, .5) }, uDirL: { value: new THREE.Vector3(.3, .45, .35) }, uRim: { value: new THREE.Color(0, 0, 0) }, uTeinte: { value: new THREE.Color(1, 1, 1) }, uLueur: { value: new THREE.Color(0, 0, 0) }, uMarque: { value: new THREE.Color(0, 0, 0) }, uCont: { value: new THREE.Vector3(-1, 0, 0) }, uAlpha: { value: 1 }, uGlitch: { value: 0 }, uEncre: { value: 0 }, uFlash: { value: 0 }, uFroid: { value: 0 }, uSang: { value: 0 }, uYeux: { value: 0 }, uFeu: { value: 1 }, uProf: { value: 0 }, uMouille: { value: 0 }, uTrait: { value: .0017 }, uTr: { value: 1 }, ...commun };
+  const u = { uCarte: { value: carte }, uVis: { value: visage }, uAVis: { value: visage ? 1 : 0 }, uAmb: { value: new THREE.Color(.5, .5, .5) }, uDirL: { value: new THREE.Vector3(.3, .45, .35) }, uRim: { value: new THREE.Color(0, 0, 0) }, uTeinte: { value: new THREE.Color(1, 1, 1) }, uLueur: { value: new THREE.Color(0, 0, 0) }, uMarque: { value: new THREE.Color(0, 0, 0) }, uCont: { value: new THREE.Vector3(-1, 0, 0) }, uAlpha: { value: 1 }, uGlitch: { value: 0 }, uEncre: { value: 0 }, uFlash: { value: 0 }, uFroid: { value: 0 }, uSang: { value: 0 }, uYeux: { value: 0 }, uFil: { value: 0 }, uFeu: { value: 1 }, uProf: { value: 0 }, uMouille: { value: 0 }, uTrait: { value: .0017 }, uTr: { value: 1 }, ...commun };
   const o = { uniforms: u, vertexShader: VS, fragmentShader: FS, glslVersion: THREE.GLSL3 }; return { u, plein: new THREE.ShaderMaterial(o), contour: new THREE.ShaderMaterial({ ...o, defines: { CONTOUR: 1 }, side: THREE.BackSide }) };
 }

@@ -32,8 +32,8 @@ export function construitLampes(scene, lum) {
 // état du soir : courant présent ou non ; renvoie les niveaux de lumière diffuse par pièce
 const VOISINS = { cuisine: ['sejour', .30], sejour: ['cuisine', .25], couloir: ['buanderie', .3], buanderie: ['couloir', .3], bureau: ['sejour', .10] };
 export function majLampes(L, dt, courant, base, extra = {}) {
-  const A = {}; for (const p of PIECES) A[p.nom] = new THREE.Color(base.r, base.g, base.b);
-  for (const n in L) { const o = L[n], v = o.actif && courant ? 1 : 0; o.niv = (o.niv ?? v) + (v - (o.niv ?? v)) * Math.min(1, dt * (v ? 9 : 16)); let k = o.niv; if (o.scint > 0) { o.scint -= dt; k *= Math.random() < .4 ? .25 : 1; } o.lampe.niveau = k; o.lampe.allumee = k > .01; o.abat.material.u.uEmis.value = .04 + 1.15 * k; if (o.bouton) o.bouton.levier.rotation.x = o.actif ? -.28 : .28; const c = o.lampe.couleur, a = A[o.piece], q = o.amb * k; a.r += c.r * q; a.g += c.g * q; a.b += c.b * q; const w = VOISINS[o.piece]; if (w) { const b = A[w[0]], z = q * w[1]; b.r += c.r * z; b.g += c.g * z; b.b += c.b * z; } }
+  const A = {}, te = extra.tension ?? 1; for (const p of PIECES) A[p.nom] = new THREE.Color(base.r, base.g, base.b);
+  for (const n in L) { const o = L[n], v = o.actif && courant ? 1 : 0; o.niv = (o.niv ?? v) + (v - (o.niv ?? v)) * Math.min(1, dt * (v ? 9 : 16)); let k = o.niv; if (o.scint > 0) { o.scint -= dt; k *= Math.random() < .4 ? .25 : 1; } k *= te; o.lampe.niveau = k; o.lampe.allumee = k > .01; o.abat.material.u.uEmis.value = .04 + 1.15 * k; if (o.bouton) o.bouton.levier.rotation.x = o.actif ? -.28 : .28; const c = o.lampe.couleur, a = A[o.piece], q = o.amb * k; a.r += c.r * q; a.g += c.g * q; a.b += c.b * q; const w = VOISINS[o.piece]; if (w) { const b = A[w[0]], z = q * w[1]; b.r += c.r * z; b.g += c.g * z; b.b += c.b * z; } }
   for (const n in extra) if (A[n]) { A[n].r += extra[n][0]; A[n].g += extra[n][1]; A[n].b += extra[n][2]; }
   PIECES.forEach((p, i) => { commun.uPieces.value[i].set(p.x0, p.z0, p.x1, p.z1); const a = A[p.nom]; commun.uPAmb.value[i].set(a.r, a.g, a.b, 1); }); return A;
 }

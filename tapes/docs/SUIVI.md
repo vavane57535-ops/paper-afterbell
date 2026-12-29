@@ -16,6 +16,8 @@ Le brief de la saison est dans [BRIEF.md](BRIEF.md).
 - **Pas de barre d'endurance** : on court sans limite. Le prix, c'est le bruit.
 - Simon court moins vite que le joueur (2,55 m/s contre 4), repère peu à peu, hésite, et perd facilement la trace. En mode Histoire, il est encore plus lent.
 - **Simon sous contrôle** a son propre modèle (`outils/perso/simon_controle.py`), fait d'après la référence fournie : un seul œil visible, étoile à l'oreille, col roulé déchiré, sangles croisées, treillis, dague, bottes hautes, hache. La main droite ne lâche jamais la hache, la gauche fait tous les gestes affectueux. L'ancien Simon reste sur la photo avec Daniel : c'est lui d'avant.
+- **Son visage** : dégradé noir vers gris, pupilles énormes et mates, bouche en deux petits traits, aucun clignement. Il n'a que deux regards, vide ou fixe ; un troisième, perdu, n'apparaît que devant la photo. Ses proportions ne changent jamais : la peur vient de l'immobilité, de la tête baissée, du regard et du noir.
+- **La peur** est réunie dans `js/bandes/ferme/peur.js` : image qui se referme, lampes qui baissent, nappe grave, cœur, choc bref. Ce fichier ne change aucune règle du jeu.
 - La hache monte et s'arrête à mi-course : dans le RP, son corps refuse de frapper. Il ne frappe donc jamais.
 - La tête coupée visible sur la référence n'est pas reprise : elle raconterait un meurtre que cette bande ne montre pas.
 - « Toquer contre la vitre » a été ajouté pour pouvoir faire venir Simon à une fenêtre.

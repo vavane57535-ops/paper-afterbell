@@ -2,7 +2,7 @@
 
 Anthologie d'horreur en vue subjective, pour une personne, hors ligne. Une cassette, une histoire. On allume un téléviseur dans un local audiovisuel, on choisit une bande, et on y entre.
 
-**Version 0.1.1** : le local, les quinze jaquettes et la cassette **01, IL CONNAÎT TON PRÉNOM**, du lancement au générique. Les bandes 02 à 15 sont affichées « en restauration » et ne se lancent pas.
+**Version 0.1.2** : le local, les quinze jaquettes et la cassette **01, IL CONNAÎT TON PRÉNOM**, du lancement au générique. Les bandes 02 à 15 sont affichées « en restauration » et ne se lancent pas.
 
 ## Jouer
 

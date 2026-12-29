@@ -69,6 +69,12 @@ s('main_bardage', Z('frottement', 29, l=5.2, f=(620, 980, 760, 1050, 700), larg=
 s('main_porte', Z('frottement', 33, l=1.4, f=(500, 800, 600), larg=.8, planche=.5, _lp=3200), v=.55)
 s('essuie_vitre', Z('couine', 5, l=1.6, coups=((.05, .5, 820, 1200), (.75, .55, 1150, 760))), v=.42, var=.08)
 s('souffle_simon', Z('souffle_v', 3, l=3., temps=((.05, 1.1, 'in'), (1.4, 1.35, 'out')), taille=1.15, rale=.12, trembl=.2), Z('souffle_v', 8, l=2.8, temps=((.05, .9, 'in'), (1.15, 1.4, 'out')), taille=1.12, rale=.08, trembl=.3), v=.4)
+# ── présence de Simon : lame, nappe, cœur, choc
+s('lame_mur', Z('racle', 3, l=4.8, planche=.42, _lp=6500), Z('racle', 8, l=4.2, planche=.38, _lp=6500), v=.6, var=.04)
+s('lame_bois', *[M(K(I + 'impactMetal_heavy_00%d' % i, r=.62, g=-5), bois('medium', i, r=.7, t=.01), Z('racle', 20 + i, l=.7, planche=9, g=-11, _t=.05)) for i in (0, 2)], v=.5, var=.06)
+s('presence', Z('presence_s', 3, l=27), boucle=1, v=.55, l=24)
+s('coeur', M(*[Z('coeur_b', 3 + i, l=1., f=(56, 44), _t=.92 * i, g=0 if i % 2 else -1) for i in range(14)]), boucle=1, v=.5, l=9.2)  # dix battements justes : la boucle ne trébuche pas
+s('piqure', Z('piqure_s', 4), Z('piqure_s', 9, f=370.), v=.55)
 # ── pas
 s('pas_parquet', *[K(R2 + 'footstep_wood_0%d' % i) for i in (1, 2, 3, 4)], v=.5, var=.14)
 s('pas_carrelage', *[K(I + 'footstep_concrete_00%d' % i) for i in range(5)], v=.45, var=.14)

@@ -1,4 +1,4 @@
-# Tests de la version 0.1.1
+# Tests de la version 0.1.2
 
 Tout ce qui suit a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
 
@@ -29,11 +29,12 @@ Tout ce qui suit a été réellement exécuté. Ce qui n'a pas pu l'être est é
 
 18 sur 18 sans faute.
 
-## Simon sous contrôle (nouveau dans la 0.1.1)
+## Simon, plus sombre et plus inquiétant (nouveau dans la 0.1.2)
 
-- Photos dans le jeu : à la vitre de la cuisine, dans le noir, devant le joueur, vu de sous le lit, la hache levée. L'œil reste visible dans toutes les poses.
-- Les personnages recevaient une lumière parasite en pleine coupure de courant : corrigé, et un filet de lune garde Simon lisible.
-- Les 18 parties ci-dessus ont été rejouées après ces changements.
+- Photos dans le jeu : immobile au fond du jardin, tête baissée derrière la vitre puis tête relevée, dans une porte, hésitation, poursuite, capture seconde par seconde, vu de sous le lit, visage de près en pleine lumière. Le visage reste visible dans toutes les poses, même de très près.
+- Les deux regards : pupilles énormes au repos, réduites à un point quand il a trouvé le joueur.
+- Les 18 parties ci-dessus ont été rejouées après ces changements, avec les mêmes fins qu'avant. Sa vitesse, sa vue et son ouïe n'ont pas changé.
+- Les lampes qui baissent, les accrocs de bande, le choc sonore et le zoom suivent les réglages « Clignotements », « Secousses » et « Intensité des sursauts ». La même capture a été jouée avec ces réglages actifs, puis tous coupés : plus aucun accroc ni secousse, zoom réduit, choc sonore presque muet.
 
 ## Local et lecteur
 
@@ -48,7 +49,7 @@ La version Linux, fabriquée avec les mêmes fichiers que la version Windows, a 
 
 ## Son
 
-Trois passages enregistrés en temps réel (introduction et insertion, appel, visite) et mesurés. Dans la maison, les pas de Simon dehors ressortent de 6 à 19 dB au-dessus de la pluie, sa voix de 13 à 27 dB.
+L'appel et la visite ont été enregistrés en temps réel et mesurés de nouveau. Les pas de Simon dehors ressortent en général de 6 à 20 dB au-dessus de la pluie et de la nouvelle nappe grave, sa voix de 14 à 24 dB. Une voix toute proche saturait : corrigé, plus aucun dépassement.
 
 ## Performances
 

@@ -399,3 +399,16 @@ def mur_nuit(r, l=19., f=52.):  # le fond d'une maison de bois : presque rien, q
     n = int(l * SR); return norme_e(masque(bruit(r, n, -4.5), bas(240, 1.6))) * (1 + .25 * lent(r, n, .15)) + .10 * np.sin(2 * np.pi * f * T(l)) + .05 * norme_e(passe(bruit(r, n, -2), 600, 2600))
 @son
 def nappe_peur(r, l=24., f=41.): n = int(l * SR); o = norme_e(masque(choeur(r, np.full(n, f), 5, 16, .2) + .7 * choeur(r, np.full(n, f * 1.498), 4, 22, .3) + .4 * choeur(r, np.full(n, f * 2.13), 3, 30, .2), bas([(0, 160), (.45, 420), (.7, 300), (1, 160)], 1.6))) * (1 + .3 * lent(r, n, .25)); return o + .25 * norme_e(masque(bruit(r, n, -2), bande([(0, 900), (.5, 1700), (1, 900)], .18))) * np.clip(.4 + lent(r, n, .4), 0, 1.4)
+@son
+def racle(r, l=4.4, planche=.44, modes=((412, 18), (1130, 26), (1874, 30), (2960, 34), (4310, 30)), e=((0, 0), (.04, 1), (.9, .85), (1, 0)), aigu=.5):  # un fer lourd traîné sur du bois : le métal chante bas, accroche, tape à chaque joint
+    n = int(l * SR); u = np.linspace(0, 1, n); g = np.clip(.55 + .6 * lent(r, n, 7) + .35 * lent(r, n, 41), .05, 2); x = norme_e(bruit(r, n, -2)) * g; o = np.zeros(n)
+    for i, (f, q) in enumerate(modes): b, a = sg.iirpeak(f * r.uniform(.97, 1.03), q, fs=SR); o += norme_e(sg.lfilter(b, a, x)) * (1, .8, .6, aigu, aigu * .7)[min(i, 4)] * (1 + .5 * lent(r, n, 13))
+    o = norme_e(o) + .55 * norme_e(passe(x, 180, 900)) + .25 * norme_e(passe(r.standard_normal(n) * g, 2500, 8000)); t = planche * .5
+    while t < l - .2: i = int(t * SR); k = int(.42 * SR); y = resonne(np.r_[r.standard_normal(90), np.zeros(k)], (168, 412, 1130, 2960), (.07, .16, .22, .12), (1.2, 1, .6, .3)); m = min(len(y), n - i); o[i:i + m] += norme(y)[:m] * 3. * r.uniform(.6, 1.1); t += planche * r.uniform(.8, 1.3)
+    return sature(o * np.interp(u, *zip(*e)), 1.3)
+@son
+def presence_s(r, l=24., f=33.):  # quelqu'un est là : une masse d'air très grave qui bat, un souffle à l'envers presque inaudible
+    n = int(l * SR); o = norme_e(masque(choeur(r, np.full(n, f), 4, 11, .1) + .8 * choeur(r, np.full(n, f * 1.0595), 3, 9, .1) + .35 * choeur(r, np.full(n, f * 3.02), 3, 34, .2), bas([(0, 120), (.5, 210), (1, 120)], 1.8))) * (1 + .35 * lent(r, n, .5)); return sature(o, 1.7) + .22 * norme_e(masque(bruit(r, n, -2), bande([(i / 8, float(r.uniform(380, 900))) for i in range(9)], .22))) * np.clip(.3 + lent(r, n, .6), 0, 1.3)
+@son
+def piqure_s(r, l=2.6, f=392.):  # le regard qui tombe sur toi : archets serrés d'un coup, coup sourd, longue queue qui grince
+    a = archets(r, l, f, (0, 1, 6, 11, 13), .006, .85, 5600, .7, -.3, .2); k = min(len(a), int(l * SR)); o = np.zeros(int(l * SR)); o[:k] += norme_e(a)[:k]; b = boum(r, 1.6, (92, 31), .8, .3, .3, .5); m = min(len(b), len(o)); o[:m] += norme(b)[:m] * 3.4; return sature(o, 1.6)
