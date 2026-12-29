@@ -81,8 +81,8 @@ m.z = ZI['tunnel']; F = m.fixe
 for s in (-1, 1): [F.boite((x0 + 3.7, YT + .06, ZT + s * 3.9), (7.4, .2, .9), 'beton', '#4f4c4e', 0) for x0 in np.arange(XO, XE - 5, 7.47)]; F.tube([(XO, YT + 3.4, ZT + s * 4.15), (XE, YT + 3.4, ZT + s * 4.15)], .07, 6, 'metal', '#4a3a36', bouts=False); [F.boite((x, YT + 1.2, ZT + s * 4.3), (.5, .22, .05), 'uni', '#5a5e4a', 0) for x in np.arange(XO + 4, XE, 9)]
 m.bloc((-.5, YT + .06, ZT + 3.9), (XE - XO, .2, .9)); [m.bloc(((a + b) / 2, YT + .06, ZT - 3.9), (b - a, .2, .9)) for a, b in ((XO, NX0), (NX1, XE))]
 for i, x in enumerate(np.arange(XO + 4, XE, 6.4)): P('rail_neons', (x, YT + 5.62, ZT - .8), 90 if i != 4 else (0, 90, 14), l=1.5, lum=0)
-for x, z, r, c, k in ((-17, -152.6, 74, '#5a5f66', 1), (-11.5, -149.2, 102, '#6a4a40', 1), (13.5, -152.5, 95, '#4a5560', 1), (20.5, -149.4, 61, '#59483c', 1)): P('voiture', (x, YT + .06, z), r, col=c, epave=k)
-P('epave', (-23, YT + .05, -149.3), 88, graine=3); P('epave', (24.6, YT + .05, -152.4), 96, graine=1, col='#4a4440')
+for x, z, r, c, k in ((-15.5, -153.3, 82, '#5a5f66', 1), (-6.5, -148.7, 99, '#6a4a40', 1), (8.6, -153.4, 95, '#4a5560', 1), (17, -148.7, 78, '#59483c', 1)): P('voiture', (x, YT + .06, z), r, col=c, epave=k)
+P('epave', (-24.5, YT + .05, -148.6), 88, graine=3); P('epave', (25.4, YT + .05, -153.4), 93, graine=1, col='#4a4440')
 for k, (x, z) in enumerate(((-14, -151), (-3, -149.6), (6, -152.2), (17, -150.7))): P('debris', (x, YT + .06, z), k * 50, graine=k); P('papiers', (x + 2, YT + .07, z + .6), k * 70, graine=k)
 P('valise', (3.1, YT + .06, -148.2), 30); P('peluche', (1.2, YT + .06, -149.8), 200); P('extincteur', (NX0 + .3, YT + .9, ZT - 6.1), 0); P('telephone', (NX1 - .3, YT + 1.2, ZT - 6.08), 0); P('flaque', (1.4, YT + .035, ZT - 5.), 0, graine=1); P('bougie', (NX1 - .35, YT + .03, ZT - 5.9)); P('couverture', (1.1, YT + .03, ZT - 5.75), 80) if 'couverture' in F_ else None
 rep('ev_tunnel', -1.2, -151.6, 90, YT + .05); mur_r(1, -12, ZT + LW - .01, 180, YT + 1.6); butin(1, NX1 - .5, YT + .04, ZT - 4.9); butin(2, -17.8, YT + .1, -150.7)
