@@ -17,7 +17,7 @@ import { Objets, AUTO } from './objets.js';
 import { installeAcces, gestes } from './acces.js';
 import { Telephone } from './telephone.js';
 import { valeurs } from './valeurs.js';
-import { REPLIQUES, INDICES, OBJECTIFS, GESTES } from './textes.js';
+import { REPLIQUES, INDICES, PHOTO_CONNUE, OBJECTIFS, GESTES } from './textes.js';
 import { Simon, face } from './simon.js';
 import { Daniel } from './daniel.js';
 import { Histoire } from './histoire.js';
@@ -60,7 +60,7 @@ export class Maison {
   son(n, o) { return this.sons.joue(n, o); }
   legende(t, p, d) { this.hud.legende(t, p, d); }
   annonce(t, d) { this.hud.annonce(t, d); }
-  nomme(r, id) { if (!r.a) return r.q; const f = this.e.faits; if (r.v === 'simon_avant') return f.G01 || f.G || this.histoire.fini ? r.q : r.a; return f.D3 || f.photoMontree || f.C ? r.q : r.a; }
+  nomme(r, id) { if (!r.a) return r.q; const f = this.e.faits; if (r.v === 'simon_avant') return f.G01 || f.G || this.histoire.fini ? r.q : r.a; return f.D3 || f.photoMontree || f.C === 'repondu' || this.e.tel.lu ? r.q : r.a; }
   surDite(id, o) { if (o.canal === 'direct' && o.ouie >= 0 && REPLIQUES[id].v === 'noa') this.bruit(this.joueur.p, this.V.bruit.voix, 'une voix', 'voix'); }
   // bruit fait dans la maison : Simon peut l'entendre
   bruit(p, r, quoi, src) { this.dernierBruit = { quoi, r, t: this.t }; this.simon?.entend(p, r, quoi, src); }
@@ -70,8 +70,8 @@ export class Maison {
   evt(n, d) { this.histoire?.evt(n, d); }
   lit(o) { this.hud.lit(o); this.joueur.fige = true; this.lisait = 0; }
   carnet() {
-    const e = this.e, f = e.faits, G = ['ecouter', 'fermer', ...(f.parti ? ['cacher', 'bruit', 'appeler'] : []), ...(f.F08 ? ['hp'] : []), ...(this.histoire.peutSigner() ? ['signe'] : [])];
-    this.hud.carnet({ titre: 'Chez Daniel', objectif: OBJECTIFS[e.objectif] || '', pages: [{ t: 'Coup de pouce', l: this.histoire.coupDePouce() }, { t: 'Ce que je sais', l: Object.keys(e.indices).map(k => INDICES[k]).filter(Boolean) }, { t: 'Ce qu’on m’a dit', l: this.D.journal.slice(-5).map(x => `${x.q} : « ${x.t} »`) }, { t: 'Ce que je peux faire', l: G.map(k => GESTES[k]) }, { t: 'Sur moi', l: [e.photo === 'joueur' && `La photo (${nomTouche('objet')} ou clic gauche pour la lever)`, e.objets.torche === 'joueur' && `La lampe de poche (${nomTouche('lampe')})`, e.objets.bas === 'main' && `Ma part (${nomTouche('objet')} pour manger)`].filter(Boolean) }].filter(p => p.l.length) });
+    const e = this.e, f = e.faits, G = ['ecouter', 'fermer', ...(f.coups || f.D3 || f.cle && this.simon.souvenirJ ? ['cacher'] : []), ...(this.histoire.croitDedans ? [e.courant ? 'bruit' : 'bruitNoir'] : []), ...(f.parti ? ['appeler'] : []), ...(f.F08 ? ['hp'] : []), ...(this.histoire.peutSigner() ? ['signe'] : [])];
+    this.hud.carnet({ titre: 'Chez Daniel', objectif: OBJECTIFS[e.objectif] || '', pages: [{ t: 'Coup de pouce', l: this.histoire.coupDePouce() }, { t: 'Ce que je sais', l: Object.keys(e.indices).map(k => k === 'photo' && (this.histoire.connu || e.tel.lu) ? PHOTO_CONNUE : INDICES[k]).filter(Boolean) }, { t: 'Ce qu’on m’a dit', l: this.D.journal.slice(-5).map(x => `${x.q} : « ${x.t} »`) }, { t: 'Ce que je peux faire', l: G.map(k => GESTES[k]) }, { t: 'Sur moi', l: [e.photo === 'joueur' && `La photo (${nomTouche('objet')} ou clic gauche pour la lever)`, e.objets.torche === 'joueur' && `La lampe de poche (${nomTouche('lampe')})`, e.objets.bas === 'main' && `Ma part (${nomTouche('objet')} pour manger)`].filter(Boolean) }].filter(p => p.l.length) });
   }
   // ce qui est tenu en main se dessine devant le décor
   enMain() { const A = this.tenus ||= new Set(), B = this.tenus2 ||= new Set(); B.clear(); this.main.traverse(o => { const u = o.material?.u; if (u?.uDevant) { B.add(u); u.uDevant.value = 1; } }); for (const u of A) if (!B.has(u)) u.uDevant.value = 0; this.tenus = B; this.tenus2 = A; }
@@ -87,10 +87,15 @@ export class Maison {
   pasEtage(p) { return Math.abs(p.y - this.joueur.p.y) > 1.8; }
   // le joueur est-il éclairé ? 0 à 1, d'après les lampes qui l'atteignent vraiment
   clarte(p) { let m = 0; const a = this.tmp2 ||= new V(); a.copy(p).setY(p.y + .9); for (const l of this.lum.liste) { if (!l.allumee || l.nom === 'torche' || l.nom === 'eclair' || l.nom === 'voyant') continue; const f = l.force * l.niveau; if (f < .02 || l.type === 'lune') continue; const d = l.p.distanceTo(a); if (d > l.portee) continue; if (l.type === 'cone') { const q = this.tmp3 ||= new V(); q.copy(a).sub(l.p).normalize(); if (q.dot(l.d) < Math.cos(l.cone * Math.PI / 360)) continue; } const k = f * Math.pow(1 - d / l.portee, 2) * 3.2; if (k > m && this.espace.voit(l.p, a)) m = k; } return Math.min(1, m); }
+  // les grillons se taisent là où quelqu'un marche, et reprennent quand il s'éloigne. Jusqu'à la pluie.
+  grillons(dt, s) {
+    const S = this.simon, J = this.joueur, sec = Math.max(0, 1 - this.e.pluie / .5); for (const g of this.gri) { const la = S.actif && !S.dedans && Math.hypot(S.c.p.x - g.p.x, S.c.p.z - g.p.z) < 9.5 && S.c.vit > .1, moi = this.zone === 'dehors' && Math.hypot(J.p.x - g.p.x, J.p.z - g.p.z) < 6 && J.vit > .3, tait = la || moi;
+      if (tait) { if (g.k > .9 && la && !moi && sec > .4 && this.t - (this.griT ?? -99) > 45 && Math.hypot(this.cam.position.x - g.p.x, this.cam.position.z - g.p.z) < 17) { this.griT = this.t; this.legende('Les grillons se taisent, ' + g.ou, g.p, 3); } g.k = Math.max(0, g.k - dt / .8); g.att = 6; } else if ((g.att = (g.att || 0) - dt) < 0) g.k = Math.min(1, g.k + dt / 3); g.h?.vol(g.k * sec * s * (this.zoneCam === 'dehors' ? .5 : .32), .15); }
+  }
   // ── ambiance continue
-  fond() { this.sons.vide(.1); const b = (n, v = 0) => this.son(n, { v, boucle: true, bus: 'ambiance' }); this.amb = { vent: b('nuit_dehors', .5), piece: b('fond_maison', .5), pluie: b('pluie_dehors'), toit: b('pluie_toit'), vitre: b('pluie_vitre'), grenier: b('vent_toit') }; this.frigo = null; const h = this.M.prises.reveil?.p || new V(-3.2, 1.9, 1); this.son('horloge_tic', { p: new V(-.9, 1.7, 1), v: .30, boucle: true, portee: 8, bus: 'ambiance' }); }
+  fond() { this.sons.vide(.1); const b = (n, v = 0) => this.son(n, { v, boucle: true, bus: 'ambiance' }); this.amb = { vent: b('nuit_dehors', .5), piece: b('fond_maison', .5), pluie: b('pluie_dehors'), toit: b('pluie_toit'), vitre: b('pluie_vitre'), grenier: b('vent_toit') }; this.gri = [['nord', -2, -13.5, 'derrière'], ['ouest', -13.5, -1, 'côté cuisine'], ['sud', 0, 13.5, 'devant la maison'], ['est', 13.5, -1, 'côté bureau']].map(([n, x, z, ou]) => { const p = new V(x, 0, z); return { n, p, ou, k: 1, h: this.son('grillons', { p, v: 0, boucle: true, portee: 30, bus: 'ambiance' }) }; }); this.frigo = null; const h = this.M.prises.reveil?.p || new V(-3.2, 1.9, 1); this.son('horloge_tic', { p: new V(-.9, 1.7, 1), v: .30, boucle: true, portee: 8, bus: 'ambiance' }); }
   majFond(dt) {
-    const z = this.zoneCam, o = z === 'dehors' ? 1 : 0, e = this.e, a = this.amb; if (!a) return; const P = this.M.portes, ouvre = o || ['entree', 'derriere', 'rouge', 'balcon'].reduce((m, n) => Math.max(m, P[n].a * .4), 0) + (e.faits.fenetre ? .35 : 0), ec = 1 + this.sons.ecoute * .8, s = this.peur.silence ? .06 : 1, haut = this.cam.position.y > E2 ? 1 : 0; a.vent.vol((.08 + .5 * ouvre) * ec * s, .4); a.piece.vol((o ? 0 : e.courant ? .42 : .14) * s, .5); a.pluie.vol(e.pluie * (.10 + .72 * ouvre) * ec * s, .4); a.toit.vol((o ? 0 : e.pluie * (haut ? .8 : .28)) * s, .5); a.vitre.vol((o ? 0 : e.pluie * .22) * s, .5); a.grenier.vol(haut * .4 * s, .6);
+    const z = this.zoneCam, o = z === 'dehors' ? 1 : 0, e = this.e, a = this.amb; if (!a) return; const P = this.M.portes, ouvre = o || ['entree', 'derriere', 'rouge', 'balcon'].reduce((m, n) => Math.max(m, P[n].a * .4), 0) + (e.faits.fenetre ? .35 : 0), ec = 1 + this.sons.ecoute * .8, s = this.peur.silence ? .06 : 1, haut = this.cam.position.y > E2 ? 1 : 0; a.vent.vol((.08 + .5 * ouvre) * ec * s, .4); a.piece.vol((o ? 0 : e.courant ? .42 : .14) * s, .5); a.pluie.vol(e.pluie * (.10 + .72 * ouvre) * ec * s, .4); a.toit.vol((o ? 0 : e.pluie * (haut ? .8 : .28)) * s, .5); a.vitre.vol((o ? 0 : e.pluie * .22) * s, .5); a.grenier.vol(haut * .4 * s, .6); this.grillons(dt, s);
     if (e.courant && (!this.frigo || this.frigo.mort)) this.frigo = this.son('frigo_ronron', { p: this.M.prises.frigo?.p || this.M.fouilles.frigo?.p || new V(-8.8, 1, -1), v: .45, boucle: true, portee: 9, bus: 'ambiance' }); else if (!e.courant && this.frigo) { this.frigo.stop(.1); this.son('frigo_stop', { p: this.frigo.p, v: .6 }); this.frigo = null; }
   }
 

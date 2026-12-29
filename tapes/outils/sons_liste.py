@@ -83,6 +83,7 @@ s('pas_terre', *[K(I + 'footstep_grass_00%d' % i, lp=2600) for i in range(5)], v
 s('pas_herbe', *[K(I + 'footstep_grass_00%d' % i) for i in range(5)], v=.45, var=.14)
 s('pas_gravier', *[Z('gravier', i, l=.34, dens=700, e=((0, 0), (.06, 1), (.3, .35), (.5, .7), (1, 0)), grave=.5) for i in range(1, 7)], v=.55, var=.14)
 # ── dehors
+s('grillons', *[Z('grillons', 20 + i, l=20, n=4 + i % 2, f=(4300, 3900, 4650, 4100)[i]) for i in range(4)], boucle=1, v=.4, l=18)
 s('nuit_dehors', M(E('1-51035-A', tapis=22, lp=1800, vie=[.12, 5]), E('2-104952-A', tapis=22, lp=900, g=-2, vie=[.09, 6]), E('1-57316-A', tapis=22, g=-15, vie=[.1, 4], hp=2500)), boucle=1, v=.5, l=19)
 s('pluie_dehors', M(E('1-21189-A', tapis=22, vie=[.1, 2]), E('4-160999-A', tapis=22, g=-4)), boucle=1, v=.5, l=19)
 s('pluie_toit', M(E('2-117625-A', tapis=22, lp=2600), E('2-72970-A', tapis=22, g=-4, lp=4200)), boucle=1, v=.5, l=19)

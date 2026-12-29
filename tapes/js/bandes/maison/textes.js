@@ -111,8 +111,8 @@ export const OBJECTIFS = {
   sonne: 'Le téléphone sonne dans le bureau.',
   verifie: 'Vérifier que les portes tiennent.',
   vitre: 'On frappe à une fenêtre.',
-  parler: 'Quelqu’un me parle, de l’autre côté.',
-  dehors: 'Il est là, dehors. Lui parler, ou rentrer et fermer.',
+  parler: 'Quelqu’un me parle, de l’autre côté.', face: 'Quelqu’un me parle.',
+  dehors: 'Il est là, dehors. Lui parler, ou rentrer et fermer.', entre: 'Il est dans la maison. Rester dehors, ou rejoindre le téléphone du bureau.',
   bureau: 'Rejoindre le téléphone du bureau sans attirer Simon.',
   choisir: 'Au téléphone : choisir quoi faire du message.',
   detourner: 'Simon est au bureau. L’attirer ailleurs, ou attendre qu’il passe.',
@@ -120,30 +120,35 @@ export const OBJECTIFS = {
   hp: 'Daniel lui parle. S’éloigner, ou couper.',
   cherche: 'Il a écouté le message. Il me cherche, il a une question.',
   signe: 'Daniel attend devant la maison. Lui faire signe, ou sortir le rejoindre.',
-  reste: 'Il veut entendre la fin de la bande.', part: 'Il s’en va.', fin: 'Daniel est rentré.',
+  reste: 'Il veut entendre la fin de la bande.', attendFenetre: 'Il attend à la fenêtre du bureau. Le répondeur peut lui faire entendre la suite.', vu: 'Daniel m’a vu. Rester loin de Simon.', part: 'Il s’en va.', fin: 'Daniel est rentré.',
 };
 // ce que Noa a constaté : jamais ce que le jeu sait
 export const INDICES = {
   verrou: 'La porte de derrière : tirer vers soi, lever, attendre le deuxième clic.', cle: 'Quelqu’un a essayé une clé à la porte de derrière. Il a fait les mêmes gestes que Daniel.',
   message: 'Un ancien message sur le répondeur : quelqu’un s’inquiétait pour Daniel.', date: 'La date du message : 3 juin. La serrure est neuve.', prenom: 'Il connaît mon prénom parce que Daniel l’a crié pour la porte.',
-  chercher: 'Il savait où chercher.', photo: 'Une photo dans l’entrée : Daniel et Simon réparent la porte de derrière.', dos: 'Au dos de la photo : « Il la soulève toujours trop haut. »',
+  chercher: 'Il savait où chercher.', photo: 'Une photo dans l’entrée : Daniel et quelqu’un réparent la porte de derrière.', dos: 'Au dos de la photo : « Il la soulève toujours trop haut. »',
   lampes: 'Il éteint les pièces par où il passe.', main: 'Quand Daniel l’a appelé, sa main s’est arrêtée.', bande: 'Il a reconnu sa propre voix.', coupe: 'Deux secondes de plus sur la bande, après la coupure.',
 };
+// la même photo, quand Noa sait qui c'est
+export const PHOTO_CONNUE = 'Une photo dans l’entrée : Daniel et Simon réparent la porte de derrière.';
 // gestes utiles, montrés dans le carnet quand ils sont vraiment possibles
 export const GESTES = {
   ecouter: 'Clic droit près d’une porte ou d’une vitre : tendre l’oreille.', fermer: 'Vérifier une porte : la tirer doucement. Si elle bouge, le verrou n’a fait qu’un clic.', cacher: 'Se cacher : armoire, dessous de lit, rideau de douche, sous l’escalier. Il ne faut pas qu’il me voie entrer.',
-  bruit: 'Une radio, la télé ou un robinet l’attirent une fois.', appeler: 'Appeler Daniel depuis le bureau.', hp: 'Le haut-parleur s’entend jusque dehors.', signe: 'Faire signe à Daniel : allumer et éteindre une lampe à une fenêtre de devant, ou frapper deux coups au carreau.',
+  bruit: 'Une radio, la télé ou un robinet l’attirent une fois.', appeler: 'Appeler Daniel depuis le bureau.', hp: 'Le haut-parleur s’entend jusque dehors.', signe: 'Faire signe à Daniel : à une fenêtre de devant (cuisine ou salon), allumer et éteindre deux fois la lampe, ou frapper deux coups au carreau.',
+  bruitNoir: 'Un robinet ou un jouet qui sonne l’attire une fois. La télé et la radio, c’est fini sans courant.',
 };
 // conseils donnés après une capture, selon ce qui s'est vraiment passé
 export const CONSEILS = {
-  vu: 'Il t’a vu de loin. Il voit mal dans une pièce éteinte.', bruit: 'Il t’a entendu courir. Accroupi, on ne fait presque pas de bruit.', cachette: 'Il t’a vu entrer dans ta cachette. Coupe sa ligne de vue avant de te cacher.',
-  poste: 'Il t’a vu au téléphone. Attire-le ailleurs avant d’y aller, ou mets le haut-parleur et éloigne-toi.', pres: 'Tu es passé trop près de lui. Laisse-lui le passage : il va au téléphone.', porte: 'Il est entré par une porte qui n’était pas verrouillée.',
+  coupe: 'Il voulait entendre Daniel. Ne coupe pas le haut-parleur à côté de lui.', bruit: 'Il t’a entendu courir. Accroupi, on ne fait presque pas de bruit.', cachette: 'Il t’a vu entrer dans ta cachette. Coupe sa ligne de vue avant de te cacher.', fouille: 'Il fouille la pièce où il a entendu du bruit. S’il respire devant ta cachette, sors avant qu’il l’ouvre.',
+  poste: 'Il t’a vu au téléphone. Attire-le ailleurs avant d’y aller, ou mets le haut-parleur et éloigne-toi.', pres: 'Tu es passé trop près de lui. Laisse-lui le passage : il va au téléphone.',
 };
 // aides à la demande : une par obstacle, de la plus discrète à la plus claire
 export const AIDES = {
   porte: ['', 'Daniel est dans le cagibi, au fond de la cuisine.', 'Va dans le cagibi (par la cuisine) et maintiens la touche devant la porte.'], message: ['', 'Le bureau est l’établi bleu de la salle des hobbies, derrière le salon.', 'Traverse le salon, puis la salle des hobbies : le répondeur clignote sur l’établi bleu.'],
   ecoute: ['', 'Quelqu’un est à la porte du cagibi.', 'Approche-toi de la porte de derrière et garde le clic droit pour écouter.'], bureau: ['', 'Depuis le bureau, on peut appeler Daniel, ou faire entendre le message à Simon.', 'Au téléphone du bureau : « Appeler Daniel », puis « Activer le haut-parleur ».'],
   detourner: ['', 'Une radio, un robinet ou la télé peuvent l’attirer.', 'Allume la radio de la cuisine ou la télé du salon, puis fais le tour par l’autre arche.'], cherche: ['', 'Il veut parler du message.', 'Laisse-le te voir et réponds-lui, ou appelle Daniel.'],
-  signe: ['', 'D’une fenêtre de devant (cuisine, salon, mezzanine), Daniel peut te voir.', 'À une fenêtre de façade : « Faire signe à Daniel ». Ou sors par une porte libre et rejoins sa voiture.'],
+  signe: ['', 'D’une fenêtre de devant (cuisine ou salon), Daniel peut te voir.', 'À la fenêtre de la cuisine ou du salon : « Faire signe à Daniel ». Ou sors par une porte libre et rejoins sa voiture.'],
+  detournerNoir: ['', 'Un robinet peut l’attirer. Le tableau électrique du cagibi aussi, il claque fort.', 'Ouvre un robinet (cuisine ou salle de bains), puis fais le tour par l’autre arche.'],
+  attendFenetre: ['', 'Il est dehors, à la fenêtre du bureau, et il attend.', 'Au répondeur : « Lui faire écouter la suite ».'], entre: ['', 'Il a laissé une porte derrière lui, ou il y en a une autre.', 'Reviens par une autre porte que lui, et va au téléphone du bureau.'],
 };
 export const FINS = { assiette: 'La deuxième assiette', vide: 'Une place vide', cote: 'De l’autre côté', champ: 'Hors champ' };

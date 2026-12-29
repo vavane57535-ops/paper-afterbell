@@ -20,7 +20,7 @@ export class Telephone {
   titreRep() { return this.lecture ? 'Répondeur : la bande tourne' : this.e.neuf ? 'Répondeur : un message' : 'Répondeur'; }
   actionsRep() {
     const H = this.F.histoire; if (this.sonne || this.annonce || this.hautLigne || this.ligne) return []; if (this.lecture) return [{ l: 'Arrêter la bande', fait: () => this.arrete() }]; if (this.combine) return [];
-    return [{ l: this.F.e.faits.promis === 'reste' && !this.F.e.faits.suiteLancee ? 'Lui faire écouter la suite' : this.e.pos > 0 ? 'Reprendre, dans la pièce' : 'Diffuser dans la pièce', fait: () => { if (H.touchePoste()) this.lit('hp', 'joueur'); } }, { t: 'objet', l: 'Écouter au combiné', fait: () => { if (H.touchePoste()) this.lit('combine', 'joueur'); } }, ...(this.e.pos > 0 ? [{ t: 'lampe', l: 'Rembobiner', fait: () => { this.e.pos = 0; this.F.son('rembobine', { p: this.prep, v: .5, portee: 9 }); this.F.bruit(this.prep, 3, 'le répondeur', 'rep'); } }] : [])];
+    return [{ l: ['reste', 'seul'].includes(this.F.e.faits.promis) && !this.F.e.faits.suiteLancee ? 'Lui faire écouter la suite' : this.e.pos > 0 ? 'Reprendre, dans la pièce' : 'Diffuser dans la pièce', fait: () => { if (H.touchePoste()) this.lit('hp', 'joueur'); } }, { t: 'objet', l: 'Écouter au combiné', fait: () => { if (H.touchePoste()) this.lit('combine', 'joueur'); } }, ...(this.e.pos > 0 ? [{ t: 'lampe', l: 'Rembobiner', fait: () => { this.e.pos = 0; this.F.son('rembobine', { p: this.prep, v: .5, portee: 9 }); this.F.bruit(this.prep, 3, 'le répondeur', 'rep'); } }] : [])];
   }
   prend() { if (this.combine) return; this.combine = true; this.F.O.prendComb(); this.F.son('tel_decroche', { p: this.p, v: .7 }); if (this.F.e.objets.bas === 'main') this.F.O.placeAssiette('bas', 'plan'); this.F.e.photoHaute = false; }
   decroche() { this.prend(); this.repondu = true; this.vibre = false; }
@@ -37,7 +37,7 @@ export class Telephone {
     while (this.e.pos < B.length) {
       const id = B[this.e.pos], o = { p, tel: true, canal: hp ? 'hp' : 'combine', portee: 15 }; if (id === 'B01' || id === 'C10') { F.son('rep_bip', { p, v: .5, tel: !hp, portee: 14 }); yield .7; }
       const pres = hp && id === 'B03' && F.histoire.finitSaPhrase(L); if (pres) { const r = F.D.T.B03, k = r.t.indexOf('t’es'); o.tant = () => (F.D.ligne?.n ?? 0) < k; }
-      const entS = hp && F.histoire.simonEcoute(this.prep); if (entS && !L.simon.length) F.histoire.simonSaVoix(id); const r = yield* F.D.dis(id, o); if (pres) { yield* F.D.dis('G01', { p: S.tp, portee: 20 }); r.fini = true; } if (!r.fini) return; // coupée : elle repartira à son début
+      const entS = hp && F.histoire.simonEcoute(this.prep); if (entS && !L.simon.length) F.histoire.simonSaVoix(id); const r = yield* F.D.dis(id, o); if (pres) { const g = yield* F.D.dis('G01', { p: S.tp, portee: 20 }); if (g.ouie > .3 || F.peur.vu) { F.e.faits.G01oui = true; F.indice('bande'); } r.fini = true; } if (!r.fini) return; // coupée : elle repartira à son début
       if (hp) { const h = F.histoire.simonEcoute(this.prep) && entS; if (h) { L.simon.push(id); F.histoire.simonEntendLigne(id, L); } else if (id !== 'B03') L.simon.length = 0; } if (r.ouie > .5 || pres) { L.entendues.push(id); F.evt('ligne', { id, mode: L.mode }); } this.e.pos++; if (id === 'B03' || id === 'C11') { yield .35; if (id === 'B03' && B.length > 3) yield .5; }
     }
     // le dernier bip, puis le déclic

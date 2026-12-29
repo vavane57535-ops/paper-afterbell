@@ -558,3 +558,14 @@ def retour_courant(r, l=2.7):  # le contacteur colle, tout ronfle un instant, le
     z = np.zeros(n)
     for q in (.12, .2, .23, .37, .52): k = int(r.uniform(.01, .03) * SR); ajoute(z, q, passe(r.standard_normal(k), 1500, 7000) * np.hanning(k), .35)
     f_ = frigo(r, 1.4, verre=.5); ajoute(o, 1.05, boum(r, .4, (100, 50), .12, .2, .2, .1), .7); ajoute(o, 1.08, norme(f_) * np.interp(np.arange(len(f_)) / SR, [0, .1, .6, 1.3], [0, .8, .6, 0]), .5); return o + z
+@son
+def grillons(r, l=20., n=5, f=4300.):  # quelques grillons dans l'herbe : chacun sa note, son rythme et ses silences
+    o = np.zeros(int(l * SR))
+    for k in range(n):
+        h = f * r.uniform(.86, 1.16); pas = r.uniform(.42, .74); coups = int(r.integers(3, 6)); vol = r.uniform(.25, 1.) ** 1.6; c = r.uniform(.014, .019); q = r.uniform(0, 1.); dort = r.uniform(0, l)
+        while q < l - .3:
+            if not dort < q < dort + 2.4:
+                for i in range(coups):
+                    m = int(c * SR); t = np.arange(m) / SR; g = h * (1 + r.uniform(-.004, .004)); x = (np.sin(2 * np.pi * g * t * (1 - .02 * t / c)) + .14 * np.sin(4 * np.pi * g * t)) * np.sin(np.pi * t / c) ** .7; ajoute(o, q + i * c * 1.55, x, vol * (.7 + .3 * i / coups))
+            q += pas * r.uniform(.96, 1.05)
+    return salle(o, .5, .12, .6, .3, False)
