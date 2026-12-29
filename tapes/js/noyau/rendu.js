@@ -17,7 +17,7 @@ export const IMAGE = { expo: 3.2, encre: 1, vignette: .5, bande: 1, noir: 0, bla
 export class Rendu {
   constructor(toile) {
     const R = this.R = new THREE.WebGLRenderer({ canvas: toile, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' }); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.info.autoReset = false; R.setClearColor(0, 1);
-    prepare(R); this.lum = new Lumieres(R, 512); this.i = { ...IMAGE }; this.q = QUALITES.normal; this.cote = 0; this.lumi = 1; this.contraste = 0; this.accrocs = true;
+    prepare(R); this.lums = new Set(); this.i = { ...IMAGE }; this.q = QUALITES.normal; this.cote = 0; this.lumi = 1; this.contraste = 0; this.accrocs = true;
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.quad.frustumCulled = false; this.sq = new THREE.Scene(); this.sq.add(this.quad); this.cq = new THREE.Camera(); this.expoL = 1; this.adapt = 1;
     const px = { value: new THREE.Vector2() }, tN = { value: null }, pr = { value: new THREE.Vector2(1, 1) };
     this.mC = passe({ tN, px, pr }, `uniform sampler2D tN; uniform vec2 px, pr; vec3 pos(vec2 u, float d){ vec3 r = normalize(vec3((u * 2. - 1.) * pr, -1.)); return r * d; }
@@ -41,18 +41,22 @@ void main(){
  c = mix(c, vec3(.045, .046, .052), voile); c = mix(c, vec3(.93, .92, .89), blanc); c = mix(c, vec3(.012), noir); s = vec4(c, 1.); }`);
     this.taille(innerWidth, innerHeight);
   }
+  // chaque scène a ses lampes et son atlas d'ombres ; ech réduit la finesse des ombres
+  nouvLum(ech = 1) { const l = new Lumieres(this.R, this.q.ombre * ech); l.ech = ech; this.lums.add(l); const f = l.libere.bind(l); l.libere = () => { this.lums.delete(l); f(); }; return l; }
+  get lum() { return this.l0 ||= this.nouvLum(); }
   fait(m, cible) { this.quad.material = m; this.R.setRenderTarget(cible); this.R.render(this.sq, this.cq); }
-  qualite(n) { this.q = QUALITES[n] || QUALITES.normal; this.lum.resolution(this.q.ombre); this.taille(this.W, this.H); }
+  qualite(n) { this.q = QUALITES[n] || QUALITES.normal; for (const l of this.lums) l.resolution(this.q.ombre * l.ech); this.taille(this.W, this.H); }
   // format : 0 plein écran, 1 cadre d'archive 4/3
   taille(W, H, dpr = Math.min(devicePixelRatio || 1, 2)) {
     this.W = W; this.H = H; let l = W, h = H; if (this.cote) { l = Math.min(W, H * 4 / 3); h = Math.min(H, W * 3 / 4); } this.l = l; this.h = h; const R = this.R; R.setPixelRatio(dpr); R.setSize(l, h, false); const t = R.domElement; Object.assign(t.style, { width: l + 'px', height: h + 'px', left: (W - l) / 2 + 'px', top: (H - h) / 2 + 'px' });
     const w = Math.max(64, Math.round(l * dpr * this.q.ech)), g = Math.max(64, Math.round(h * dpr * this.q.ech)); this.rt?.dispose(); this.rt = new THREE.WebGLRenderTarget(w, g, { count: 2, type: THREE.HalfFloatType, samples: this.q.msaa, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.rt.textures[1].minFilter = this.rt.textures[1].magFilter = THREE.NearestFilter; this.rtO?.dispose(); this.rtO = new THREE.WebGLRenderTarget(Math.max(32, w >> 1), Math.max(32, g >> 1), { depthBuffer: false });
     commun.uHaut.value = g; this.u.px.value.set(1 / w, 1 / g); this.u.asp.value = l / h; this.u.ep.value = Math.max(1, g / 760);
   }
-  image(scene, cam, dt) {
-    const R = this.R, u = this.u; R.info.reset(); commun.uT.value += dt; u.T.value = (u.T.value + dt) % 600; for (const k in this.i) u[k].value = this.i[k]; cam.aspect = this.l / this.h; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    u.contact.value = this.q.contact; u.lumi.value = this.lumi * this.adapt; u.contr.value = this.contraste; if (!this.accrocs) u.accroc.value = 0; partage.uExpoM.value = this.i.expo * this.adapt * .5;
-    scene.updateMatrixWorld(); this.lum.maj(scene, cam.position, this.q.faces); R.setRenderTarget(this.rt); R.setClearColor(0, 1); R.render(scene, cam); this.tris = R.info.render.triangles; this.appels = R.info.render.calls;
-    u.tC.value = this.rt.textures[0]; u.tN.value = this.rt.textures[1]; const p = cam.projectionMatrix.elements; this.mC.uniforms.pr.value.set(1 / p[0], 1 / p[5]); if (this.q.contact) { this.fait(this.mC, this.rtO); u.tO.value = this.rtO.texture; } this.fait(this.mF, null);
+  // o.lum : lampes de la scène ; o.i, o.adapt : réglages d'image propres ; o.vers, o.aspect : dessiner dans une texture
+  image(scene, cam, dt, o = {}) {
+    const R = this.R, u = this.u; R.info.reset(); commun.uT.value += dt; u.T.value = (u.T.value + dt) % 600; const I = o.i || this.i, ad = o.adapt ?? this.adapt, lum = o.lum || this.lum; for (const k in this.i) u[k].value = I[k]; cam.aspect = o.aspect || this.l / this.h; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    u.contact.value = this.q.contact; u.lumi.value = (o.vers ? 1 : this.lumi) * ad; u.contr.value = this.contraste; if (!this.accrocs) u.accroc.value = 0; partage.uExpoM.value = I.expo * ad * .5;
+    scene.updateMatrixWorld(); lum.maj(scene, cam.position, this.q.faces); R.setRenderTarget(this.rt); R.setClearColor(0, 1); R.render(scene, cam); this.tris = R.info.render.triangles; this.appels = R.info.render.calls;
+    u.tC.value = this.rt.textures[0]; u.tN.value = this.rt.textures[1]; const p = cam.projectionMatrix.elements; this.mC.uniforms.pr.value.set(1 / p[0], 1 / p[5]); if (this.q.contact) { this.fait(this.mC, this.rtO); u.tO.value = this.rtO.texture; } this.fait(this.mF, o.vers || null); if (o.vers) R.setRenderTarget(null);
   }
 }

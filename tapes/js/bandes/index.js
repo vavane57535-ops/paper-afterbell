@@ -3,7 +3,7 @@
 const r = (n, titre, type, epoque, lieu, duree, themes) => ({ n, titre, type, epoque, lieu, duree, themes, statut: 'restauration', jaquette: `res/jaquettes/${String(n).padStart(2, '0')}.webp`, fins: [] });
 export const TYPES = { ARCHIVE: 'Reconstitution libre d’un événement établi.', VARIANTE: 'Situation originale, inspirée d’une relation ou d’un événement.', 'BANDE ALTÉRÉE': 'Perception incertaine, hypothèse ou souvenir déformé.' };
 export const BANDES = [
-  { ...r(1, 'IL CONNAÎT TON PRÉNOM', 'VARIANTE', 'Après la confrontation avec Simon', 'Ferme de Daniel', '15 à 20 min', 'Intrusion à domicile, poursuite, obscurité'), statut: 'jouable', scene: async () => ({ Scene: (await import('./ferme/index.js')).Ferme }), fins: [['assiette', 'La deuxième assiette'], ['cote', 'De l’autre côté'], ['vide', 'Une place vide'], ['champ', 'Hors champ']] },
+  { ...r(1, 'IL CONNAÎT TON PRÉNOM', 'VARIANTE', 'Après la confrontation avec Simon', 'Ferme de Daniel', '15 à 20 min', 'Intrusion à domicile, poursuite, obscurité'), statut: 'jouable', scene: async () => ({ Scene: (await import('./ferme/index.js')).Ferme }), indices: async () => (await import('./ferme/textes.js')).INDICES, fins: [['assiette', 'La deuxième assiette'], ['cote', 'De l’autre côté'], ['vide', 'Une place vide'], ['champ', 'Hors champ']] },
   r(2, 'LA DERNIÈRE DANSE', 'ARCHIVE', 'Octobre 2024', 'Bal d’Halloween', '12 à 16 min', 'Blessures, deuil, foule'),
   r(3, 'LES TRACES DU RETOUR', 'ARCHIVE', 'Hiver 2024–2025', 'Séjour au ski', '15 à 20 min', 'Traque, froid, deuil'),
   r(4, 'QUI EST SHAWN ?', 'BANDE ALTÉRÉE', 'Début 2025', 'Laboratoire de Hyuto', '15 à 18 min', 'Perte d’identité, contrôle, deuil'),

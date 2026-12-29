@@ -63,7 +63,7 @@ export class Lumieres {
   constructor(R, tuile = 512) { this.R = R; this.liste = []; this.places = new Array(GRILLE * GRILLE).fill(null); this.mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'void main(){ gl_FragColor = vec4(1.); }', colorWrite: false, side: THREE.DoubleSide }); this.camP = new THREE.PerspectiveCamera(92, 1, .05, 10); this.camO = new THREE.OrthographicCamera(-1, 1, 1, -1, .5, 100); this.resolution(tuile); }
   resolution(t) {
     if (this.tuile === t) return; this.tuile = t; this.rt?.depthTexture.dispose(); this.rt?.dispose(); const n = t * GRILLE, rt = this.rt = new THREE.WebGLRenderTarget(n, n, { depthBuffer: true }), d = rt.depthTexture = new THREE.DepthTexture(n, n, THREE.UnsignedIntType);
-    d.compareFunction = THREE.LessEqualCompare; d.minFilter = d.magFilter = THREE.LinearFilter; commun.uAtlas.value = d; commun.uPas.value = 1 / n; for (const l of this.liste) l.salit();
+    d.compareFunction = THREE.LessEqualCompare; d.minFilter = d.magFilter = THREE.LinearFilter; for (const l of this.liste) l.salit();
   }
   ajoute(o) {
     const l = o instanceof Lampe ? o : new Lampe(o); this.liste.push(l); if (!l.ombre) return l; const n = l.type === 'point' ? 6 : l.taille * l.taille, P = this.places;
@@ -71,6 +71,7 @@ export class Lumieres {
     else for (let i = 0; i < P.length && l.tuile < 0; i++) { const x = i % GRILLE, y = i / GRILLE | 0; if (x + l.taille > GRILLE || y + l.taille > GRILLE) continue; const L = []; for (let a = 0; a < l.taille; a++) for (let b = 0; b < l.taille; b++) L.push((y + b) * GRILLE + x + a); if (L.every(k => !P[k])) { L.forEach(k => P[k] = l); l.tuile = i; } }
     if (l.tuile < 0) { console.warn('plus de place pour l’ombre de', l.nom, n); l.ombre = false; } return l;
   }
+  libere() { this.liste = []; this.rt.depthTexture.dispose(); this.rt.dispose(); }
   retire(l) { this.liste = this.liste.filter(x => x !== l); this.places = this.places.map(x => x === l ? null : x); }
   // quelque chose a bougé en p (rayon r) : seules les faces concernées seront redessinées
   bouge(p, r = 1) {
@@ -81,7 +82,7 @@ export class Lumieres {
   maj(scene, oeil, max = 99) {
     const R = this.R, A = this.liste.filter(l => l.actif && (l.type === 'lune' || l.p.distanceTo(oeil) < l.portee + 26)); A.sort((a, b) => (b.prio || 0) - (a.prio || 0) || a.p.distanceToSquared(oeil) - b.p.distanceToSquared(oeil)); A.length = Math.min(A.length, NL); let fait = 0, pret = null; this.dessins = 0;
     for (const l of A) if (l.ombre && (l.sale || l.dyn)) { if (l.type !== 'point') { this.cadre(l); l.sale = l.sale || 1; } if (!pret) pret = this.prepare(scene); for (let f = 0; f < (l.type === 'point' ? 6 : 1); f++) if (l.sale & (l.type === 'point' ? 1 << f : 63)) { if (fait >= max) break; this.face(scene, l, f); l.sale &= l.type === 'point' ? ~(1 << f) : 0; fait++; } } else if (l.type !== 'point') this.cadre(l);
-    if (pret) { pret(); R.setRenderTarget(null); } this.dessins = fait;
+    if (pret) { pret(); R.setRenderTarget(null); } this.dessins = fait; commun.uAtlas.value = this.rt.depthTexture; commun.uPas.value = 1 / (this.tuile * GRILLE);
     A.forEach((l, i) => { const t = l.type === 'point' ? 0 : l.type === 'cone' ? 1 : 2, k = l.force * l.niveau; commun.uLP.value[i].set(l.p.x, l.p.y, l.p.z, l.portee); commun.uLC.value[i].set(l.couleur.r * k, l.couleur.g * k, l.couleur.b * k, t); commun.uLD.value[i].set(l.d.x, l.d.y, l.d.z, Math.cos(l.cone * Math.PI / 360)); if (!l.ombre) commun.uLR.value[i].set(0, 0, -1, 0); else if (t === 0) commun.uLR.value[i].set(l.tuile, 0, 1, 1 / Math.tan(46 * Math.PI / 180)); else commun.uLR.value[i].set((l.tuile % GRILLE) / GRILLE, (l.tuile / GRILLE | 0) / GRILLE, l.taille / GRILLE, 0); commun.uLM.value[i].copy(l.mat); }); commun.uNL.value = A.length;
   }
   cadre(l) {
