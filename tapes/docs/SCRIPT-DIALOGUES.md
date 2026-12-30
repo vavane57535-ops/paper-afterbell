@@ -18,7 +18,7 @@ Dans `js/bandes/avant/textes.js`.
 |---|---|---|---|---|
 | N01 | Noa | à voix basse |  | Ne regarde pas derrière. |
 | V01 | ??? | en face |  | Noa ? Attends-moi… |
-| N02 | Noa | à voix basse |  | C’est pas elle. N’écoute pas. |
+| N02 | Noa | à voix basse |  | C’est un piège. N’écoute pas. |
 | V02 | ??? | en face |  | J’ai froid. Attends-moi. |
 | V03 | ??? | en face |  | Pourquoi tu cours, Noa ? |
 | N03 | Noa | à voix basse |  | Yiero… |
@@ -27,7 +27,7 @@ Dans `js/bandes/avant/textes.js`.
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| N04 | Noa | à voix basse |  | Elles s’arrêtent. À cause de la lumière. |
+| N04 | Noa | à voix basse |  | Les ombres s’arrêtent. C’est la lumière. |
 | N05 | Noa | à voix basse |  | La lampe va lâcher ! |
 
 ## Le hall
