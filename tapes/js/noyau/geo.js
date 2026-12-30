@@ -15,6 +15,8 @@ export class Forme {
     for (let i = 0; i < P.length; i++) { v.set(...P[i]).applyMatrix4(m); this.P.push(v.x, v.y, v.z); v.set(...N[i]).applyMatrix3(nm).normalize(); this.N.push(v.x, v.y, v.z); this.U.push(U[i][0], U[i][1]); this.K.push(c[0], c[1], c[2], 255); this.X.push(k, lueur * 255, (typeof souple === 'function' ? souple(P[i]) : souple) * 255, 0); }
     for (const f of F) neg ? this.F.push(f[0] + this.n, f[2] + this.n, f[1] + this.n) : this.F.push(f[0] + this.n, f[1] + this.n, f[2] + this.n); this.n += P.length; return this;
   }
+  // tire la couleur des derniers sommets posés vers une autre (dégradé) : une part de 0 à 1 par sommet
+  fonce(parts, col) { const c = rvb(col), d = this.K.length - parts.length * 4; parts.forEach((p, i) => { for (let j = 0; j < 3; j++) this.K[d + i * 4 + j] += (c[j] - this.K[d + i * 4 + j]) * Math.max(0, Math.min(1, p)); }); return this; }
   // boîte : c centre, t tailles, b biseau, sauf faces absentes ('x-', 'y+'…), fil axe du bois
   boite(c, t, mat, col, o = {}) {
     const h = t.map(x => x / 2), b = Math.min(o.b ?? .008, Math.min(...h) * .8), P = [], N = [], U = [], F = [], sauf = o.sauf || [], id = {}, R = o.r ? new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...o.r.map(x => x * Math.PI / 180), 'YXZ')) : null;

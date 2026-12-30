@@ -2,7 +2,6 @@
 import * as THREE from 'three';
 import { OUV, TERRAIN, LIEUX } from './plan.js';
 import { devant, face, BUREAU } from './simon.js';
-import { DEVANT } from './daniel.js';
 const V = THREE.Vector3;
 function* noir(F, id, d = 2.8) { F.noir = 1; yield d; F.surFin?.(id); }
 // Daniel arrive s'il n'est pas déjà là

@@ -5,10 +5,10 @@ import { Forme } from '../../noyau/geo.js';
 import { papier } from '../../noyau/papier.js';
 const E = .05;
 const b = (f, x, y, l, h, c, o = {}) => f.boite([x, y, o.z || 0], [l, h, o.e || E], o.m || 'veine', c, { fil: h > l ? 1 : 0, b: .005, ...o });
-const carreaux = (f, x, y, l, h, nx, ny, cadre, vitre = '#16224a', o = {}) => { b(f, x, y, l, h, vitre, { e: .02, m: 'uni', ...(o.lueur ? { lueur: o.lueur } : {}) }); const t = .028; for (let i = 0; i <= nx; i++) b(f, x - l / 2 + l * i / nx, y, t, h + t, cadre, { e: E + .012 }); for (let i = 0; i <= ny; i++) b(f, x, y - h / 2 + h * i / ny, l + t, t, cadre, { e: E + .012 }); };
+const carreaux = (f, x, y, l, h, nx, ny, cadre, vitre = '#16224a', o = {}) => { if (vitre) b(f, x, y, l, h, vitre, { e: .02, m: 'uni', ...(o.lueur ? { lueur: o.lueur } : {}) }); const t = .028; for (let i = 0; i <= nx; i++) b(f, x - l / 2 + l * i / nx, y, t, h + t, cadre, { e: E + .012 }); for (let i = 0; i <= ny; i++) b(f, x, y - h / 2 + h * i / ny, l + t, t, cadre, { e: E + .012 }); };
 const D = {
   // porte d'entrée : claire, fenêtre à stores en haut, plaque verte
-  entree(f, l, h) { const c = '#b98d6a', k = '#8b5a3c'; b(f, l / 2, h * .27, l - .02, h * .54 - .02, c); for (const x of [.07, l - .07]) b(f, x, h * .76, .12, h * .46, c); b(f, l / 2, h - .07, l - .02, .12, c); carreaux(f, l / 2, h * .745, l - .28, h * .38, 3, 4, k, '#20305e'); for (const s of [-1, 1]) { b(f, l / 2, .30, l - .26, .34, k, { z: s * .026, e: .012 }); f.boite([l / 2, .78, s * .034], [.34, .22, .016], 'uni', '#2f7a45', { b: .006 }); f.boite([l / 2, .78, s * .044], [.10, .10, .008], 'uni', '#122a1c'); } },
+  entree(f, l, h) { const c = '#b98d6a', k = '#8b5a3c'; b(f, l / 2, h * .27, l - .02, h * .54 - .02, c); for (const x of [.07, l - .07]) b(f, x, h * .76, .12, h * .46, c); b(f, l / 2, h - .07, l - .02, .12, c); carreaux(f, l / 2, h * .745, l - .28, h * .38, 3, 4, k, null); for (const s of [-1, 1]) { b(f, l / 2, .30, l - .26, .34, k, { z: s * .026, e: .012 }); f.boite([l / 2, .78, s * .034], [.34, .22, .016], 'uni', '#2f7a45', { b: .006 }); f.boite([l / 2, .78, s * .044], [.10, .10, .008], 'uni', '#122a1c'); } },
   // porte du palier : blanche veinée, fenêtre 3 × 2 en hauteur, grosse serrure
   palier(f, l, h) { b(f, l / 2, h * .33, l - .02, h * .66 - .01, '#efe6ee'); for (const x of [.11, l - .11]) b(f, x, h * .78, .20, h * .24, '#efe6ee'); b(f, l / 2, h - .10, l - .02, .19, '#efe6ee'); carreaux(f, l / 2, h * .78, l - .44, h * .22, 3, 2, '#c98a4a'); for (const s of [-1, 1]) { f.boite([l - .10, 1.06, s * .034], [.15, .15, .02], 'veine', '#6b4a34', { b: .008 }); f.boite([l - .10, 1.06, s * .047], [.11, .11, .01], 'metal_peint', '#b9a58a'); f.boite([l - .10, 1.05, s * .054], [.018, .05, .006], 'uni', '#141018'); } },
   // portes des chambres : verte, moitié haute vitrée derrière les perles, panneau brun en bas
@@ -17,8 +17,10 @@ const D = {
   rouge(f, l, h) { for (let i = 0; i < 6; i++) { const w = (l - .02) / 6; b(f, .01 + w * (i + .5), h / 2, w - .008, h - .02, i % 2 ? '#a8401c' : '#96371a'); } for (const s of [-1, 1]) for (const y of [.35, 1.05, 1.75]) b(f, l / 2, y, l - .06, .12, '#7a2a16', { z: s * .034, e: .02 }); },
   blanche(f, l, h) { b(f, l / 2, h / 2, l - .02, h - .02, '#d9d3e8'); for (const s of [-1, 1]) { b(f, l / 2, .50, l - .26, .66, '#b9b1d2', { z: s * .027, e: .010 }); b(f, l / 2, 1.42, l - .26, .86, '#b9b1d2', { z: s * .027, e: .010 }); f.boite([l / 2, 1.44, s * .036], [.26, .08, .010], 'uni', '#c23a3a'); f.boite([l / 2, 1.44, s * .036], [.08, .26, .010], 'uni', '#c23a3a'); } },
   brune(f, l, h) { const n = 5, w = (l - .02) / n; for (let i = 0; i < n; i++) b(f, .01 + w * (i + .5), h / 2, w - .008, h - .02, i % 2 ? '#7a4a34' : '#6b3f2c'); for (const s of [-1, 1]) for (const y of [.4, 1.55]) f.boite([l * .36, y, s * .034], [l * .64, .05, .016], 'metal_peint', '#2a2630'); },
-  balcon(f, l, h) { const c = '#a5714c', k = '#7a4a30'; b(f, l / 2, h * .20, l - .02, h * .40 - .02, c); for (const x of [.06, l - .06]) b(f, x, h * .69, .10, h * .60, c); b(f, l / 2, h - .06, l - .02, .10, c); carreaux(f, l / 2, h * .68, l - .24, h * .52, 3, 4, k, '#1b2a54'); },
+  balcon(f, l, h) { const c = '#a5714c', k = '#7a4a30'; b(f, l / 2, h * .20, l - .02, h * .40 - .02, c); for (const x of [.06, l - .06]) b(f, x, h * .69, .10, h * .60, c); b(f, l / 2, h - .06, l - .02, .10, c); carreaux(f, l / 2, h * .68, l - .24, h * .52, 3, 4, k, null); },
 };
+// carreaux où l'on voit au travers : [largeur ôtée, centre, hauteur], en part de la porte
+export const CARREAUX = { entree: [.28, .745, .38], balcon: [.24, .68, .52] };
 export const dessinPorte = t => (f, p) => (D[t.style] || D.brune)(f, p.l, p.h);
 
 /* Rideau de perles : une tringle et des brins qui se balancent. Il remue quand on passe, quand on le touche, ou quand la porte bouge. */

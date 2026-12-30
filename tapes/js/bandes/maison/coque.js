@@ -4,7 +4,7 @@ import { Forme } from '../../noyau/geo.js';
 import { papier, verre } from '../../noyau/papier.js';
 import { Porte } from '../../noyau/porte.js';
 import { PIECES, NOMS, nomDe, BOITES, OUVERTURES, MARCHES, PALIER, TREMIE, MUR, EXT, E1, E2, FAITAGE, PENTE, TERRAIN, LIAISONS } from './plan.js';
-import { dessinPorte, rideauPerles } from './portes.js';
+import { dessinPorte, rideauPerles, CARREAUX } from './portes.js';
 
 // hauteur du haut d'une ouverture à l'abscisse u (arrondi compris)
 export const sommet = (t, u) => { const r = t.type === 'arche' || t.arc ? t.l / 2 : t.r || 0; if (!r) return t.y + t.h; const d = Math.max(0, Math.abs(u - t.c) - (t.l / 2 - r)); return t.y + t.h - r + Math.sqrt(Math.max(0, r * r - d * d)); };
@@ -17,7 +17,7 @@ export function face(f, { axe, pos, de, a, y0, y1, n, bandes, trous = [], base =
   const U = [de, a]; const T = trous.filter(t => t.c + t.l / 2 > de && t.c - t.l / 2 < a); for (const t of T) U.push(...coupes(t)); const haut = typeof y1 === 'function' ? y1 : () => y1; if (typeof y1 === 'function') for (let i = 1; i < 12; i++) U.push(de + (a - de) * i / 12); const C = [...new Set(U.filter(u => u >= de - 1e-6 && u <= a + 1e-6).map(u => +u.toFixed(5)))].sort((x, y) => x - y);
   const N = axe === 'x' ? [n, 0, 0] : [0, 0, n], pt = (u, y) => axe === 'x' ? [pos, y, u] : [u, y, pos], inv = (axe === 'x') === (n > 0);
   for (let i = 0; i < C.length - 1; i++) { const u0 = C[i], u1 = C[i + 1]; if (u1 - u0 < 1e-4) continue; const m = (u0 + u1) / 2, D = T.filter(t => m > t.c - t.l / 2 && m < t.c + t.l / 2).sort((x, y) => x.y - y.y), S = []; let b0 = y0, b1 = y0; for (const t of D) { if (t.y > Math.min(b0, b1) + 1e-3) S.push([[u0, b0], [u1, b1], [u1, t.y], [u0, t.y]]); b0 = sommet(t, u0); b1 = sommet(t, u1); } if (haut(u0) > b0 + 1e-3 || haut(u1) > b1 + 1e-3) S.push([[u0, b0], [u1, b1], [u1, haut(u1)], [u0, haut(u0)]]); // une ouverture plus haute que le mur ne laisse rien au-dessus d'elle
-    for (const P of S) { let bas = base; for (const [h, mat, col] of bandes) { const q = tranche(P, bas - (bas === base ? 1 : 0), base + h); bas = base + h; if (!q) continue; const F = []; for (let k = 1; k < q.length - 1; k++) F.push(inv ? [0, k + 1, k] : [0, k, k + 1]); f.brut(q.map(([u, y]) => pt(u, y)), q.map(() => N), q.map(([u, y]) => [u, y]), F, mat, col); } } }
+    for (const P of S) { let bas = base; for (const [h, mat, col, col2] of bandes) { const b0 = bas; const q = tranche(P, bas - (bas === base ? 1 : 0), base + h); bas = base + h; if (!q) continue; const F = []; for (let k = 1; k < q.length - 1; k++) F.push(inv ? [0, k + 1, k] : [0, k, k + 1]); f.brut(q.map(([u, y]) => pt(u, y)), q.map(() => N), q.map(([u, y]) => [u, y]), F, mat, col); if (col2) f.fonce(q.map(([, y]) => (y - b0) / (Math.min(base + h, haut(m)) - b0)), col2); } } }
 }
 // l'épaisseur d'une ouverture (tableau), et son encadrement en bois foncé de chaque côté
 function tableau(f, t, col, o = {}) {
@@ -54,7 +54,7 @@ export function construitCoque(scene, espace) {
   // ouvertures
   for (const t of OUVERTURES) {
     const n = 'o:' + t.id, f = fo(n), dk = '#3b1d1a'; t.milieu = t.axe === 'x' ? { x: t.pos, y: t.y, z: t.c } : { x: t.c, y: t.y, z: t.pos };
-    seuil(f, t); if (t.type === 'arche') { const haut = t.y > 1, [q] = PIECES[t.b].murs; tableau(f, t, haut ? '#7a5458' : '#74608c'); contour(f, t, 0, dk, .030, .035); for (const s of [-1, 1]) f.boite(t.axe === 'x' ? [t.pos, t.y + q[0] / 2, t.c + s * (t.l / 2 - .009)] : [t.c + s * (t.l / 2 - .009), t.y + q[0] / 2, t.pos], t.axe === 'x' ? [t.ep + .048, q[0], .020] : [.020, q[0], t.ep + .048], q[1], q[2], { fil: t.axe === 'x' ? 0 : 2, b: .004 }); passe(espace, t); }
+    seuil(f, t); if (t.type === 'arche') { const haut = t.y > 1, mu = PIECES[t.b].murs, [q] = Array.isArray(mu) ? mu : mu.d; tableau(f, t, haut ? '#7a5458' : '#74608c'); contour(f, t, 0, dk, .030, .035); for (const s of [-1, 1]) f.boite(t.axe === 'x' ? [t.pos, t.y + q[0] / 2, t.c + s * (t.l / 2 - .009)] : [t.c + s * (t.l / 2 - .009), t.y + q[0] / 2, t.pos], t.axe === 'x' ? [t.ep + .048, q[0], .020] : [.020, q[0], t.ep + .048], q[1], q[2], { fil: t.axe === 'x' ? 0 : 2, b: .004 }); passe(espace, t); }
     else if (t.type === 'libre') { tableau(f, t, '#8d6a70', { cadre: dk }); }
     else if (t.type === 'porte') { portes[t.id] = porte(scene, grp(n), f, espace, t); }
     else vitres[t.id] = t.type === 'bow' ? bow(grp(n), f, espace, t) : fenetre(scene, grp(n), f, espace, t);
@@ -81,7 +81,7 @@ function porte(scene, g, f, E, t) {
   const cadre = { entree: '#d9d2de', palier: '#c98a4a', verte: '#e4dcea', derriere: '#c9bfcf', balcon: '#d9d2de', rouge: '#4b1c16', blanche: '#c9bfcf', brune: '#3b1d1a' }[t.style] || '#c9bfcf'; tableau(f, t, '#a898b8', {}); contour(f, t, (t.ep / 2 + .014), cadre, t.style === 'verte' ? .15 : .10, .03); contour(f, t, -(t.ep / 2 + .014), cadre, t.style === 'verte' ? .15 : .10, .03);
   // gond du côté négatif du mur ; elle s'ouvre vers l'intérieur de la pièce indiquée par « dans »
   const S = { entree: 'hall', derriere: 'cagibi', rouge: 'hobby', balcon: 'mezzanine', 'palier-bains': 'bains', 'cagibi-bains': 'cagibi', 'bains-infirmerie': 'infirmerie' }[t.id] || (t.b.startsWith('couloir') ? t.a : t.b); const vers = t.a === S ? -1 : 1; let x, z, dir, sens; const l = t.l - .02; if (t.axe === 'z') { x = t.c - t.l / 2 + .01; z = t.pos; dir = 0; sens = vers < 0 ? 1 : -1; } else { x = t.pos; z = t.c + t.l / 2 - .01; dir = Math.PI / 2; sens = vers < 0 ? 1 : -1; } // panneau fermé : vers +x, ou vers −z
-  const p = new Porte(g, E, { nom: t.id, x, z, y: t.y, dir, sens, l, h: t.h - .02, verrou: t.verrou || null, dedans: t.axe === 'z' ? (t.a === 'dehors' ? 1 : -1) : 1, max: 1.62, style: t.style, dehors: t.a === 'dehors' || t.b === 'dehors', dessin: dessinPorte(t) }); p.ouv = t; p.pieces = [nomDe(t.a), nomDe(t.b)]; if (t.perles) p.perles = rideauPerles(g, t);
+  const p = new Porte(g, E, { nom: t.id, x, z, y: t.y, dir, sens, l, h: t.h - .02, verrou: t.verrou || null, dedans: t.axe === 'z' ? (t.a === 'dehors' ? 1 : -1) : 1, max: 1.62, style: t.style, dehors: t.a === 'dehors' || t.b === 'dehors', vitre: CARREAUX[t.style] ? (CARREAUX[t.style][1] - CARREAUX[t.style][2] / 2) * (t.h - .02) : 0, dessin: dessinPorte(t) }); p.ouv = t; if (CARREAUX[t.style]) { const [d, c, k] = CARREAUX[t.style], H = t.h - .02, a = d / 2, b = l - d / 2, y0 = (c - k / 2) * H, y1 = (c + k / 2) * H, q = new Forme(); q.quad([a, y0, 0], [b, y0, 0], [b, y1, 0], [a, y1, 0], 'uni', '#ffffff'); const m = q.mesh(verre()); m.userData.sansOmbre = 1; m.renderOrder = 5; p.g.add(m); } p.pieces = [nomDe(t.a), nomDe(t.b)]; if (t.perles) p.perles = rideauPerles(g, t);
   passe(E, t, { ouvert: () => !p.bloquee, porte: p }); return p;
 }
 // vitre : panneau transparent, obstacle pour les corps mais pas pour les yeux (sauf dépoli)

@@ -14,7 +14,7 @@ export class Porte {
     for (const y of [.25, h / 2, h - .25]) f.cyl([0, y - .05, .02], [0, y + .05, .02], .012, .012, 'metal', '#6c6a68', { n: 8 }); this.m = f.mesh(papier()); this.g.add(this.m);
     this.poignee = new THREE.Group(); this.poignee.position.set(l - .085, 1.02, 0); this.g.add(this.poignee); const p = new Forme(); for (const s of [-1, 1]) { p.boite([0, 0, s * .030], [.045, .17, .012], 'metal', '#5f5d5c'); p.cyl([0, .02, s * .03], [0, .02, s * .075], .010, .010, 'metal', '#77736d', { n: 8 }); p.tube([[0, .02, s * .072], [-.05, .02, s * .076], [-.115, .014, s * .074]], .0105, 'metal', '#77736d', { n: 8 }); } this.mp = p.mesh(papier()); this.poignee.add(this.mp);
     if (o.verrou) { this.pv = new THREE.Group(); this.pv.position.set(l - .12, 1.30, -(o.dedans ?? 1) * -.045); this.g.add(this.pv); const s = o.dedans ?? 1, q = new Forme(); q.boite([0, 0, s * -.008], [.12, .075, .016], 'metal', '#4c4a49'); this.pv.add(this.mv0 = q.mesh(papier())); this.barre = new THREE.Group(); this.pv.add(this.barre); const r = new Forme(); r.cyl([-.05, 0, s * .012], [.075, 0, s * .012], .011, .011, 'metal', '#8b867d', { n: 10 }); r.boite([-.005, 0, s * .034], [.020, .062, .016], 'metal', '#a59f94', { b: .005 }); r.boule([-.005, .034, s * .036], .014, 'metal', '#b8b1a4', { n: 8 }); this.barre.add(this.mv = r.mesh(papier())); }
-    this.b = espace.boite({ c: [0, this.y + h / 2, 0], h: [l / 2, h / 2, .03], corps: true, vue: !o.ajoure, mobile: true, son: 'porte', porte: this }); this.pose();
+    this.b = espace.boite({ c: [0, this.y + h / 2, 0], h: [l / 2, h / 2, .03], corps: true, vue: !o.ajoure && !o.vitre, mobile: true, son: 'porte', porte: this }); if (o.vitre) this.b2 = espace.boite({ c: [0, this.y + o.vitre / 2, 0], h: [l / 2, o.vitre / 2, .03], corps: false, vue: true, mobile: true, son: 'porte' }); this.pose(); // vitre : hauteur où commence le carreau, on voit au travers
   }
   get ouverte() { return this.a > .12; }
   get grande() { return this.a > 1.0; }
@@ -25,7 +25,7 @@ export class Porte {
   cote(p) { const n = this.vers; return (p.x - this.x) * n.x + (p.z - this.z) * n.z > 0 ? 1 : -1; }
   // vecteur du milieu du passage
   milieu(o = new THREE.Vector3()) { return o.set(this.x + Math.cos(this.dir) * this.l / 2, this.y + 1, this.z - Math.sin(this.dir) * this.l / 2); }
-  pose() { const r = this.dir + this.a * this.sens; this.g.rotation.y = r; const l = this.l / 2; this.b.c[0] = this.x + Math.cos(r) * l; this.b.c[2] = this.z - Math.sin(r) * l; this.espace.tourne(this.b, r); this.g.updateMatrixWorld(true); }
+  pose() { const r = this.dir + this.a * this.sens; this.g.rotation.y = r; const l = this.l / 2; this.b.c[0] = this.x + Math.cos(r) * l; this.b.c[2] = this.z - Math.sin(r) * l; this.espace.tourne(this.b, r); if (this.b2) { this.b2.c[0] = this.b.c[0]; this.b2.c[2] = this.b.c[2]; this.espace.tourne(this.b2, r); } this.g.updateMatrixWorld(true); }
   ouvre(vit = 2.2, a = this.max) { this.cible = a; this.vit = vit; this.fait = null; }
   ferme(vit = 1.5) { this.cible = 0; this.vit = vit; }
   // renvoie 'ferme' à l'instant où elle se referme ; gene(b) dit si un corps est dans le passage

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Forme } from '../../noyau/geo.js';
 import { objet } from '../../noyau/objets.js';
 import { papier, feuille } from '../../noyau/papier.js';
-import { LIEUX, TERRAIN } from './plan.js';
+import { LIEUX, TERRAIN, OUV } from './plan.js';
 import { DOS_PHOTO } from './textes.js';
 const V = THREE.Vector3, amorti = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), DEG = Math.PI / 180;
 const M = o => papier(o), pose = (g, p, r = 0) => { g.position.set(...p); g.rotation.y = r; return g; };
@@ -77,9 +77,11 @@ export class Objets {
 
   // ── voiture de Daniel : suit une courte trajectoire
   voiture() {
-    const F = this.F, g = this.gvo = new THREE.Group(); this.g.add(g); g.add(new THREE.Mesh(objet('auto'), M({ teinte: '#a7adb0' }))); this.roues = []; for (const [x, z] of [[-.80, 1.32], [.80, 1.32], [-.80, -1.30], [.80, -1.30]]) { const r = new THREE.Mesh(objet('auto_roue'), M()); r.position.set(x, .30, z); g.add(r); this.roues.push(r); } const p = this.phm = new THREE.Mesh(objet('auto_phares'), M({ garde: 1 })), r = this.fxm = new THREE.Mesh(objet('auto_feux'), M({ garde: 1 })); g.add(p, r); this.lp = F.lum.ajoute({ nom: 'phares', type: 'cone', p: new V(), d: new V(0, 0, 1), couleur: new THREE.Color('#ffeccb'), force: 5.2, portee: 34, cone: 74, taille: 2, dyn: true, prio: 4, niveau: 0, allumee: false, cache: [g] }); this.bvo = F.espace.boite({ c: [0, .6, 0], h: [.95, .75, 2.1], vue: false, mobile: true, son: 'dehors' }); this.p.auto = new V(); this.placeAuto(...AUTO, 0); g.visible = true; this.traj = null;
+    const F = this.F, g = this.gvo = new THREE.Group(); this.g.add(g); g.add(new THREE.Mesh(objet('auto'), M({ teinte: '#a7adb0' }))); this.roues = []; for (const [x, z] of [[-.80, 1.32], [.80, 1.32], [-.80, -1.30], [.80, -1.30]]) { const r = new THREE.Mesh(objet('auto_roue'), M()); r.position.set(x, .30, z); g.add(r); this.roues.push(r); } const p = this.phm = new THREE.Mesh(objet('auto_phares'), M({ garde: 1 })), r = this.fxm = new THREE.Mesh(objet('auto_feux'), M({ garde: 1 })); g.add(p, r); this.lp = F.lum.ajoute({ nom: 'phares', type: 'cone', p: new V(), d: new V(0, 0, 1), couleur: new THREE.Color('#ffeccb'), force: 5.2, portee: 34, cone: 74, taille: 2, dyn: true, prio: 4, niveau: 0, allumee: false, cache: [g] }); this.lb = F.lum.ajoute({ nom: 'balaye', type: 'cone', p: new V(), d: new V(0, 0, -1), couleur: new THREE.Color('#ffeccb'), force: 30, portee: 24, cone: 26, taille: 1, dyn: true, prio: 5, niveau: 0, allumee: false }); this.bvo = F.espace.boite({ c: [0, .6, 0], h: [.95, .75, 2.1], vue: false, mobile: true, son: 'dehors' }); this.p.auto = new V(); this.placeAuto(...AUTO, 0); g.visible = true; this.traj = null;
   }
   placeAuto(x, z, r, phares = this.phs || 0) { const g = this.gvo; g.position.set(x, this.F.espace.bas, z); g.rotation.y = r; this.phs = phares; this.p.auto.set(x, .6, z); this.bvo.c[0] = x; this.bvo.c[2] = z; this.F.espace.tourne(this.bvo, r); this.bvo.actif = g.visible && !this.traj; }
+  // la lueur des phares entre par la fenêtre de la pièce où l'on est, et glisse sur les murs
+  *balaye(d = 5) { const F = this.F, l = this.lb; let t = 0; yield dt => { t += dt; const n = { cuisine: 'f-cuisine', salon: 'f-salon', hall: 'entree', mezzanine: 'balcon' }[F.zone], u = t / d, q = OUV[n]; l.allumee = !!n && u < 1; if (n) { l.p.set(q.c + 6.5 - 13 * u, q.y + .35, 16); l.d.set(q.c, q.y + q.h * .62, 6.95).sub(l.p).normalize(); l.niveau = Math.sin(Math.PI * Math.min(1, u)) ** .6; l.salit(); } return u >= 1; }; l.allumee = false; l.niveau = 0; }
   // K : [[t, x, z, angle, phares]…] ; interpolation douce
   roule(K, fin) { this.traj = { K, t: 0, fin }; this.gvo.visible = true; }
   majAuto(dt) {

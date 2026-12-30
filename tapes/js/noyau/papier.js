@@ -4,7 +4,7 @@ import { LUMIERES, commun, NL, NP } from './lumiere.js';
 import { matieres, TAILLES } from './matieres.js';
 
 export const MATS = ['uni', 'platre', 'carrelage', 'lino', 'parquet', 'bois', 'metal_peint', 'metal', 'beton', 'brique', 'tissu', 'moquette', 'cuir', 'papier', 'dalle', 'plastique', 'pierre', 'roche', 'neige', 'glace', 'ecorce', 'herbe', 'terre', 'asphalte', 'encre', 'faience', 'paille', 'tuile', 'chair', 'gravier', 'velours', 'feuille', '', '', 'crepi', 'planches', 'boucle', 'veine', 'damier', 'feuillage', 'tuiles', 'sol_terre', 'sol_herbe', 'rocher', 'toile', 'carreaux', 'tronc'];
-export const partage = { uMat: { value: null }, uSat: { value: .34 }, uHach: { value: 1 }, uMouil: { value: 0 }, uVent: { value: .25 }, uExpoM: { value: 1 }, uNu: { value: 0 }, uCv: { value: 0 }, ...commun }; // uCv : 0 papier et encre, 1 couleurs franches du Colorverse
+export const partage = { uMat: { value: null }, uSat: { value: .34 }, uHach: { value: 1 }, uMouil: { value: 0 }, uVent: { value: .25 }, uExpoM: { value: 1 }, uNu: { value: 0 }, uCv: { value: 0 }, uNuit: { value: 1 }, ...commun }; // uCv : 0 papier et encre, 1 couleurs franches du Colorverse
 
 const VS = /*glsl*/`
 in vec4 couleur, mat4x; out vec3 vW, vN, vC; out vec2 vUv; out vec3 vM; uniform float uT, uVent, uDevant;
@@ -12,7 +12,7 @@ void main(){ vec3 p = position; vec4 w = modelMatrix * vec4(p, 1.); float s = ma
  vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vUv = uv; vC = couleur.rgb; vM = mat4x.xyw; gl_Position = projectionMatrix * viewMatrix * w; if (uDevant > .5) gl_Position.z = gl_Position.z * .06 - gl_Position.w * .94; }`; // uDevant : ce que l'on tient passe devant les meubles sans s'y enfoncer
 const FS = /*glsl*/`
 precision highp float; precision highp sampler2DArray; in vec3 vW, vN, vC, vM; in vec2 vUv; layout(location = 0) out vec4 s; layout(location = 1) out vec4 sn;
-uniform sampler2DArray uMat; uniform float uSat, uHach, uMouil, uExpoM, uEmis, uGarde, uAlpha, uNu, uCv; uniform vec3 uTeinte, uMarque;
+uniform sampler2DArray uMat; uniform float uSat, uHach, uMouil, uExpoM, uEmis, uGarde, uAlpha, uNu, uCv, uNuit; uniform vec3 uTeinte, uMarque;
 #ifdef IMAGE
 uniform sampler2D uImage;
 #endif
@@ -37,7 +37,7 @@ void main(){
  vec3 lum = amb + dif; float t = lu(lum) * uExpoM;
  vec3 h = texture(uMat, vec3(vUv / .55, 32.)).rgb; float o = h.r * (1. - smoothstep(.16, .62, t)) * .55 + h.g * (1. - smoothstep(.05, .26, t)) * .7 + h.b * (1. - smoothstep(.015, .10, t)) * .55; o = clamp(o, 0., 1.) * uHach; encre = max(encre, 0.);
  vec3 c = a * lum; c *= (1. - .62 * o) * (1. - .74 * encre); c += spe * .5 * (.4 + a);
- float em = vM.y / 255.; c = mix(c, a * uEmis, step(.001, uEmis) * em); if (uCv > .5 && uEmis <= 0.) c += a * em * 1.4; c += uMarque * (.35 + .65 * pow(1. - max(dot(N, V), 0.), 2.)) * (.5 + .5 * f.r);
+ float em = vM.y / 255.; c = mix(c, a * uEmis, step(.001, uEmis) * em); if (uCv > .5 && uEmis <= 0.) c += a * em * 1.4 * mix(1., uNuit, dehors); c += uMarque * (.35 + .65 * pow(1. - max(dot(N, V), 0.), 2.)) * (.5 + .5 * f.r);
  c = brume(c, vW, cameraPosition); if (uNu > .5) c = a;
  #ifdef FONDU
  if (uAlpha < .999) { float q = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))); if (q > uAlpha) discard; }

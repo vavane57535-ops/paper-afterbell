@@ -23,7 +23,7 @@ export class Espace {
   }
   rayon(o, d, max = 50, cle = 'vue', saute = null) { let r = null, m = max; for (const b of this.boites) { if (!b.actif || !b[cle] || b === saute || saute?.includes?.(b)) continue; const t = this.coupe(b, o, d, m); if (t >= 0 && t < m) { m = t; r = b; } } return r && { d: m, b: r }; }
   // vrai si rien d'opaque entre p et q (une vitre laisse voir, un volet fermé non)
-  voit(p, q, saute) { D.copy(q).sub(p); const l = D.length(); if (l < .02) return true; D.multiplyScalar(1 / l); return !this.rayon(p, D, l - .02, 'vue', saute); }
+  voit(p, q, saute) { D.copy(q).sub(p); const l = D.length(); if (l < .02) return true; if (Math.abs(D.y) > .3) for (const s of this.sols) { const h = s[4]; if (h < 3 || (p.y - h) * (q.y - h) >= 0) continue; const k = (h - p.y) / D.y, x = p.x + D.x * k, z = p.z + D.z * k; if (x > s[0] && x < s[2] && z > s[1] && z < s[3]) return false; } D.multiplyScalar(1 / l); return !this.rayon(p, D, l - .02, 'vue', saute); }
   // vrai si rien n'arrête un corps entre p et q (sert aux contacts et aux interactions)
   touche(p, q, saute) { D.copy(q).sub(p); const l = D.length(); if (l < .02) return true; D.multiplyScalar(1 / l); return !this.rayon(p, D, l - .02, 'corps', saute); }
   // ── déplacement d'un corps debout : glisse le long des obstacles, suit les sols
