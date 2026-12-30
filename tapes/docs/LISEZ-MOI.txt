@@ -1,5 +1,5 @@
 THE KAATIEVERSE TAPES {VERSION}
-Cassette 01 : IL CONNAÎT TON PRÉNOM
+L'introduction et la cassette 01 : DANIEL N'EST PAS LÀ
 
 LANCER LE JEU
 1. Clic droit sur le zip, puis « Extraire tout ». Le jeu ne démarre pas depuis l'intérieur du zip.
@@ -7,44 +7,45 @@ LANCER LE JEU
 3. Si Windows affiche « Windows a protégé votre ordinateur » : « Informations complémentaires », puis « Exécuter quand même ». Le message apparaît parce que le jeu n'est pas signé.
 Rien à installer. Le jeu fonctionne sans Internet.
 
-DANS LE LOCAL
-Souris : regarder et cliquer. Clique sur une boîte pour la prendre, puis « Insérer la bande ».
-Tab : la liste des bandes, le carnet, les réglages, les crédits, quitter.
-Tu avais joué la version 0.1 ? L'épisode a été entièrement refait. Ta partie en cours repart du début, tes anciennes fins restent notées à part.
-Les touches du magnétoscope sont de vrais boutons : lecture, reprendre, rembobiner, éjecter, réglages.
-Seule la cassette 01 est jouable. Les quatorze autres sont marquées « Bande en restauration ».
+L'HISTOIRE
+Yiero a gagné. Tu es Noa, et il ne reste presque personne. En fuyant, tu trouves l'école, une porte qui ne devrait pas exister, et des cassettes. Chacune montre un moment où tout aurait pu se passer autrement.
+Le jeu commence par l'introduction. Ensuite, elle se rejoue depuis le local : Tab, puis « Revoir l'introduction ». Pour la passer : Échap, puis « Passer l'introduction ».
 
-DANS LA BANDE (tout se change dans Réglages > Commandes)
+COMMENT ÇA SE JOUE
+Un seul objectif à la fois, en haut à gauche. Fais-le, le suivant arrive.
+Le soir, tu es Claire, seule dans la maison. La nuit, Simon te cherche avec une hache. On ne lui parle pas. On se sauve.
+- Il voit et il entend. Courir s'entend, marcher accroupi presque pas.
+- Il court moins vite que toi. Une porte fermée le ralentit. Verrouillée, il la défonce.
+- Une cachette marche s'il ne t'a pas vue y entrer. S'il s'approche, retiens ton souffle : garde Maj appuyé.
+- La télé, la radio, la lumière : il va voir. Sers-t'en pour l'éloigner.
+- Le premier coup te blesse, et sa hache reste plantée un instant : cours. Le deuxième te tue.
+Si tu meurs, la cassette se rembobine jusqu'à l'objectif en cours. Tu gardes tes objets.
+
+TOUCHES (tout se change dans Réglages > Commandes)
 ZQSD ou WASD ..... marcher
 Souris ........... regarder
-Maj .............. courir, sans limite : il n'y a pas de barre d'endurance, mais courir s'entend
-C ou Ctrl ........ s'accroupir : presque silencieux
+Maj .............. courir, sans limite ; dans une cachette, retenir son souffle
+C ou Ctrl ........ s'accroupir
 E ................ agir (garder appuyé quand c'est indiqué)
 Maj + E .......... claquer une porte au lieu de la fermer doucement
 F ................ lampe
-G ou clic gauche . lever ou ranger la photo, quand on l'a prise
-Clic droit ....... se rapprocher, examiner ; contre une porte ou une vitre, tendre l'oreille
-1, 2, 3 .......... répondre
-Tab .............. carnet : ce que tu cherches à faire, ce que tu as entendu, les gestes utiles
+Clic droit ....... se rapprocher ; contre une porte ou une vitre, tendre l'oreille
+Tab .............. carnet ; dans le local, la liste des cassettes
 Échap ............ pause : réglages, rembobiner, éjecter
 F11 .............. plein écran
 
-COMMENT ÇA SE JOUE
-Il n'y a pas d'ordre imposé : fouille où tu veux. Trois gestes servent tout le temps.
-- Tire sur une porte pour savoir si elle est vraiment fermée. Un verrou bien mis ne cède pas.
-- Tends l'oreille près d'une porte ou d'une vitre pour savoir où il est.
-- Au téléphone, le combiné ne s'entend que de toi. Le haut-parleur s'entend jusque dehors.
-Les personnages parlent en petits sons, avec des sous-titres. Bloqué ? Au bout d'un moment, le carnet donne un indice, puis un autre plus clair.
-
 SI C'EST TROP DUR
-Réglages > Jeu > Difficulté : Histoire. Il marche plus lentement, repère moins vite, et laisse plus de temps.
+Réglages > Jeu > Difficulté : Histoire. Il marche plus lentement, te repère moins vite, et il lui faut trois coups.
+
+SI TU N'ENTENDS PAS
+Réglages > Confort > Écrire les bruits à l'écran. C'est coupé au départ.
 
 SI ÇA RAME
 Réglages > Image > Qualité : Léger. La qualité ne change jamais toute seule.
 
 SAUVEGARDE
-Automatique, aux moments calmes et avant chaque passage important. Une bande éjectée reprend au dernier point.
+Automatique, à chaque objectif. Une cassette éjectée reprend au dernier. Si tu avais joué une version plus ancienne, la cassette 01 repart du début : elle a été entièrement refaite.
+Les cassettes 02 à 15 sont marquées « en restauration » et ne se lancent pas encore.
 
-Intrusion à domicile, poursuite, homme armé, obscurité, orage, sursauts et images qui sautent. L'intensité des sursauts, les clignotements et les secousses se règlent dans Réglages.
-Un casque aide beaucoup : on suit les gens à l'oreille.
-Les fins sont expliquées dans « SPOILERS - les fins.txt ».
+Poursuite, homme armé, coups, mort suggérée, obscurité, orage, sursauts et images qui sautent. L'intensité des sursauts, les clignotements et les secousses se règlent dans Réglages.
+Joue dans le noir, avec un casque. Les fins sont expliquées dans « SPOILERS - les fins.txt ».

@@ -1,6 +1,6 @@
 # THE KAATIEVERSE TAPES : document de conception, version slasher
 
-Ce document remplace les anciennes consignes de récit et de jeu (`BRIEF-REFONTE-01.md`, `REFONTE.md`) partout où elles se contredisent. La maison, les voix en bips et le moteur sont gardés. L'histoire, les dialogues, le but du jeu et Simon sont refaits.
+Ce document remplace les anciennes consignes de récit et de jeu (`anciens/`) partout où elles se contredisent. La maison, les voix en bips et le moteur sont gardés. L'histoire, les dialogues, le but du jeu et Simon sont refaits.
 
 ## 1. Le jeu en trois phrases
 

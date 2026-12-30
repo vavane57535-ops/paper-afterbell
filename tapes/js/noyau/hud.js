@@ -31,7 +31,7 @@ export class Hud {
   majChoix(ent) { if (!this.C) return; for (let i = 0; i < this.C.length; i++) if (ent.neuf.has('Digit' + (i + 1)) || ent.neuf.has('Numpad' + (i + 1))) { const c = this.C[i]; this.choix(null); c.fait(); return; } }
   // l'objectif du moment : un seul, toujours au même endroit. Un nouveau remplace l'ancien.
   // le même au milieu de l'écran noir : [ligne, ligne] ; null l'enlève
-  carton(L) { const E = this.cartE ||= el('carton', this.r); E.classList.toggle('oui', !!L); if (L) { E.innerHTML = ''; for (const l of L) el('', E, 'p').textContent = l; } }
+  carton(L) { const E = this.cartE ||= el('carton', this.r); E.classList.toggle('oui', !!L); this.viseur.style.opacity = L ? 0 : ''; if (L) { E.innerHTML = ''; for (const l of L) el('', E, 'p').textContent = l; } }
   // souffle retenu : ce qu'il en reste, 0 à 1 ; null l'enlève
   souffle(v) { const E = this.soufE ||= (() => { const e = el('souffle', this.r); e.innerHTML = '<i></i>'; return e; })(), la = v !== null && v !== undefined; if (la !== this.soufL) { this.soufL = la; E.classList.toggle('oui', la); } if (la) { E.firstChild.style.transform = `scaleX(${v.toFixed(3)})`; E.classList.toggle('bas', v < .3); } }
   objectifFait() { const E = this.objE; if (!this.obt) return; E.classList.add('fait'); clearTimeout(this.obm); this.obt = null; this.obm = setTimeout(() => { E.classList.remove('fait'); E.innerHTML = ''; }, 1500); }
