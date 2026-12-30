@@ -1,4 +1,4 @@
-# Tests de la version 0.3.1
+# Tests de la version 0.4.0
 
 Tout ce qui est noté ici a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
 
@@ -18,7 +18,7 @@ Un robot joue dans le vrai jeu, avec les vraies touches. Il marche, vise, agit e
 
 La 0.3.0 devenait blanche dès le début de l'introduction sur un PC Windows. Des branches des arbres n'avaient pas de normale : le calcul sans carte des essais le pardonnait, une vraie carte en fait des pixels invalides, et la lueur les étalait en blanc sur tout l'écran.
 
-L'essai réécrit chaque programme d'image avec les règles de Direct3D et compte les pixels invalides. La 0.3.0 y échoue (978 à 4 023 valeurs invalides dans la forêt) ; la 0.3.1 n'en a aucune, de la forêt à la porte, dans le local, dans la maison et face à Simon. C'est une imitation : elle ne remplace pas un essai sur un vrai PC.
+L'essai réécrit chaque programme d'image avec les règles de Direct3D et compte les pixels invalides. La 0.3.0 y échoue (978 à 4 023 valeurs invalides dans la forêt) ; les versions suivantes n'en ont aucune, de la forêt à la porte, dans le local, dans la maison, face à Simon et au bal. C'est une imitation : elle ne remplace pas un essai sur un vrai PC.
 
 ## La cassette 01 (`node test/scenarios.mjs`)
 
@@ -40,8 +40,29 @@ L'essai réécrit chaque programme d'image avec les règles de Direct3D et compt
 | 14 | Éjecter en pleine chasse, puis reprendre | même objectif, objets gardés, aucun son au local |
 | 15 | Mode Histoire, joueur peu adroit | finie |
 | 16 | Bruits écrits à l'écran | jamais, sauf si on le demande |
+| 17 à 24 | Tourner autour des meubles, meubles cassés, glissade, hache lancée et reprise, anciennes sauvegardes | il répond à chaque fois, on n'est jamais enfermé |
+
+## La cassette 02 (`node test/scenarios_bal.mjs`)
+
+Vingt et un cas, joués avec plusieurs tirages au sort : partie entière, partie en désordre, immobile, mort à chaque étape, éjection et reprise, touches au hasard pendant quarante secondes à chaque étape, les deux fins, changement de difficulté. Tous passent. Le robot met environ douze minutes pour une partie entière.
+
+## Trous et murs invisibles (`node test/murs.mjs`)
+
+Un regard est lancé dans toutes les directions depuis chaque point où l'on peut marcher, et comparé aux obstacles réels.
+
+| Lieu | Points | Murs à l'envers, trous, obstacles invisibles |
+| --- | --- | --- |
+| École de l'introduction, portes fermées puis ouvertes | 373 | aucun |
+| Cour | 507 | aucun |
+| Forêt | 815 | aucun |
+| École du bal | 2181 | aucun |
+| Maison de Daniel | toute la maison | un signalé : l'échelle du cagibi, visible, mais ajourée |
+
+L'essai saute quelques zones de l'école de l'introduction (bibliothèque, patio, une partie des couloirs).
 
 ## La difficulté (nuit seule, des clés à la voiture)
+
+Mesuré sur la 0.3 ; pas refait en entier depuis que Simon répond quand on tourne autour des meubles.
 
 Le robot connaît la maison : une vraie personne mettra plus longtemps.
 
@@ -61,11 +82,11 @@ Corrigé grâce à ces parties : on pouvait passer à travers Simon ; il ne voya
 
 - Vérifié sur captures : chaque étape de l'introduction, les apparitions du soir, Simon qui marche, court, frappe, défonce une porte, fouille, la voiture, les fins, les quinze jaquettes.
 - Son enregistré en temps réel et mesuré : la poursuite monte d'environ 15 décibels au-dessus de la maison calme, sans saturer.
-- Voix : 2352 contrôles automatiques (hauteur, durée, une seule réplique à la fois).
+- Voix : 4277 contrôles automatiques (hauteur, durée, une seule réplique à la fois).
 
 ## Application
 
-Version Linux, copiée dans un dossier neuf et lancée hors ligne : 27 contrôles sur 27 (introduction au premier lancement, cassette 01 jouée jusqu'à la fin, fermeture et relance, reprise en cours de partie, aucune demande vers Internet).
+Version Linux, copiée dans un dossier neuf et lancée hors ligne : 27 contrôles sur 27 (introduction au premier lancement, cassette 01 jouée jusqu'à la fin, fermeture et relance, reprise en cours de partie, aucune demande vers Internet). La cassette 02 s'y ouvre et démarre sans erreur ; elle n'a été jouée en entier que hors de l'application.
 
 ## Pas vérifié
 
