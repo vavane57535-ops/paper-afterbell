@@ -6,7 +6,7 @@ const V = THREE.Vector3;
 export class Telephone {
   constructor(F) { this.F = F; this.remet(); }
   // e.tel : { pos : réplique suivante de la bande, tours : bandes entendues jusqu'au bout par Noa, C : l'appel de Daniel a été enregistré, lu : Noa a entendu C, ouvert : le voyant clignote }
-  remet() { const F = this.F; this.boucle?.stop(.02); this.boucle = null; this.sonne = false; this.vibre = false; this.combine = false; this.haut = false; this.hautLigne = false; this.ligne = null; this.lecture = null; this.dose = false; F.O?.reposeComb(); }
+  remet() { const F = this.F; this.boucle?.stop(.02); this.boucle = null; this.sonne = false; this.vibre = false; this.combine = false; this.haut = false; this.hautLigne = false; this.annonce = this.repondu = false; this.ligne = null; this.lecture = null; this.dose = false; F.O?.reposeComb(); }
   get e() { return this.F.e.tel; } get nouveau() { return this.e.neuf && !this.lecture; }
   get p() { return this.F.O.p.tel; } get prep() { return this.F.O.p.rep; }
   get pres() { const J = this.F.joueur.p, p = this.p; return Math.abs(J.y - 0) < 1 && Math.hypot(J.x - p.x, J.z - p.z) < 2.3; }
@@ -20,7 +20,7 @@ export class Telephone {
   titreRep() { return this.lecture ? 'Répondeur : la bande tourne' : this.e.neuf ? 'Répondeur : un message' : 'Répondeur'; }
   actionsRep() {
     const H = this.F.histoire; if (this.sonne || this.annonce || this.hautLigne || this.ligne) return []; if (this.lecture) return [{ l: 'Arrêter la bande', fait: () => this.arrete() }]; if (this.combine) return [];
-    return [{ l: ['reste', 'seul'].includes(this.F.e.faits.promis) && !this.F.e.faits.suiteLancee ? 'Lui faire écouter la suite' : this.e.pos > 0 ? 'Reprendre, dans la pièce' : 'Diffuser dans la pièce', fait: () => { if (H.touchePoste()) this.lit('hp', 'joueur'); } }, { t: 'objet', l: 'Écouter au combiné', fait: () => { if (H.touchePoste()) this.lit('combine', 'joueur'); } }, ...(this.e.pos > 0 ? [{ t: 'lampe', l: 'Rembobiner', fait: () => { this.e.pos = 0; this.F.son('rembobine', { p: this.prep, v: .5, portee: 9 }); this.F.bruit(this.prep, 3, 'le répondeur', 'rep'); } }] : [])];
+    return [H.peutSuite() ? { l: 'Lui faire écouter la suite', fait: () => H.lanceSuite() } : { l: this.e.pos > 0 ? 'Reprendre, dans la pièce' : 'Diffuser dans la pièce', fait: () => { if (H.touchePoste()) this.lit('hp', 'joueur'); } }, { t: 'objet', l: 'Écouter au combiné', fait: () => { if (H.touchePoste()) this.lit('combine', 'joueur'); } }, ...(this.e.pos > 0 ? [{ t: 'lampe', l: 'Rembobiner', fait: () => { this.e.pos = 0; this.F.son('rembobine', { p: this.prep, v: .5, portee: 9 }); this.F.bruit(this.prep, 3, 'le répondeur', 'rep'); } }] : [])];
   }
   prend() { if (this.combine) return; this.combine = true; this.F.O.prendComb(); this.F.son('tel_decroche', { p: this.p, v: .7 }); if (this.F.e.objets.bas === 'main') this.F.O.placeAssiette('bas', 'plan'); this.F.e.photoHaute = false; }
   decroche() { this.prend(); this.repondu = true; this.vibre = false; }
