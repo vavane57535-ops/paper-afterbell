@@ -4,6 +4,7 @@
 @font-face{font-family:Barlow;font-weight:600;src:url(../res/police/barlow-condensed-latin-600-normal.woff2)}
 :root{--txt:1;--txm:1;--papier:#e9e4d8;--encre:#17161b;--ambre:#e6b26a;--rouge:#c8493a}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Barlow,sans-serif;color:var(--papier);user-select:none}
+*{scrollbar-width:thin;scrollbar-color:#55525c transparent}
 #image{position:absolute;display:block;outline:0}#calque{position:absolute;inset:0;pointer-events:none}
 #titre,#charge{position:absolute;inset:0;display:none;place-content:center;text-align:center;background:#000;letter-spacing:.12em}#charge{display:grid;font-size:20px;color:#8d897f}#charge.non{display:none}
 #titre.oui{display:grid}#titre p{font-weight:600;font-size:clamp(24px,4.2vw,54px);margin:0 0 18px;letter-spacing:.22em}#titre small{font-size:18px;color:#a8a398;letter-spacing:.04em}

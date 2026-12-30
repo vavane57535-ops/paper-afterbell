@@ -41,7 +41,7 @@ export class Avant {
     this.remet();
   }
   get titre() { return 'AVANT LES CASSETTES'; }
-  remet() { Object.assign(this, { mort: null, fini: false, fin: false, veutReprise: false, veutFin: false, elan: 0, sous: false, danger: false, torcheOn: false, choc: 0, k: 0, kBut: 0, coeurV: 0, essouffle: 0, fond: 1, vague: null, avance: 4, s: 0, sP: 0, echo: 0, coup: 0, objV: null, redresse: false, baisse: false, franchi: false }); }
+  remet() { Object.assign(this, { mort: null, fini: false, fin: false, veutReprise: false, veutFin: false, elan: 0, sous: false, danger: false, torcheOn: false, choc: 0, k: 0, kBut: 0, coeurV: 0, essouffle: 0, fond: 1, vague: null, avance: 4, s: 0, sP: 0, echo: 0, coup: 0, objV: null, tenteK: 0, redresse: false, baisse: false, franchi: false }); }
   async charge() {
     await chargeObjets(this.base); const A = this.A = await construitAvant({ scene: this.scene, lum: this.lum, rendu: this.rendu, base: this.base }), E = this.espace = A.espace, P = this.portes = A.portes; this.inter = new Interactions(E);
     this.ordres = commandes(this.ent, this); this.joueur = new Joueur(this.cam, E, this.ordres); this.joueur.surPas = (a, s) => this.pas(a, s);
@@ -99,7 +99,7 @@ export class Avant {
   }
   // la main frappe derrière, à la trace. Elle ne se rapproche que si l'on ralentit.
   frappe(d, regard) { const J = this.joueur, q = this.A.sur(Math.max(0, this.s - d)), c = Math.cos(J.lacet), s = Math.sin(J.lacet), x = regard ? J.p.x + s * d * .75 - q.dx * d * .4 : q.x, z = regard ? J.p.z + c * d * .75 - q.dz * d * .4 : q.z; this.poing.abat(new V(x, 0, z), Math.atan2(q.dx, q.dz), { ech: 1.9, reste: .4 }); }
-  *mains() { let d = 3.9, n = 0; const J = this.joueur; for (;;) { yield () => !this.poing.etat; yield this.doux ? .7 : .12; if (J.p.z < 34 || J.p.z > 72) return; d = n++ && this.avance < 1.7 ? d - 1.25 : Math.min(4.2, d + .7); if (this.pitie > 1) d = Math.max(d, 1.8); if (d < .9) { this.meurt('main'); return; } this.frappe(d); } }
+  *mains() { let d = 3.9, n = 0; const J = this.joueur; for (;;) { yield () => !this.poing.etat; yield this.doux ? .7 : .12; if (J.p.z < 34 || J.p.z > 72) return; d = n++ && this.avance < 1.7 ? d - 1.25 : Math.min(4.2, d + .7); if (this.pitie > 1) d = Math.max(d, 1.8); if (d < .9) { this.meurt('main'); if (this.mort) return; } this.frappe(d); } }
   *e_grille() {
     const M = this.meute, J = this.joueur, A = this.A, C = [0, 16.4]; this.essouffle = 1; if (this.noir) { this.leve(6); this.elan = 1; } this.objectif('cours'); this.musique('poursuite_2', .8); M.poursuite(A.route, { ecart: 5, vitesse: .4, bord: 3, front: 11 }); this.fils.lance(this.presse_(2), 'presse');
     // la lumière du portail : tout s'arrête à son bord
@@ -162,7 +162,7 @@ export class Avant {
     this.tais(1.0, .02); yield .9; this.son('porte_eclate', { p: H, v: 1.6, portee: 80, clef: true }); this.son('metal_lache', { p: H, v: 1.1, portee: 60 }); this.secousse(J.p, .9); this.choc = Math.max(this.choc, .6); A.barreMesh.visible = false; for (const [p, a] of [[P.entree, 1.35], [P.entree_b, 1.2]]) { p.a = p.cible = a; p.pose(); } A.ce = 1.35; this.torche.niveau = .2; yield .3; this.torche.niveau = 1; this.tais(1.4, .05); yield 1.5;
     this.cachable = true; this.dis_('Y01', { p: new V(1, 1.7, -7), portee: 70, vite: .8, v: 1.3 }); yield .5; this.objectif('cache', true); this.son('casier_ouvre', { p: C.p.clone().setY(1.4), v: .8 }); C.porte(.8); this.kBut = .45; this.coeurV = .8; this.fils.lance(this.approche(), 'approche');
     // le temps qu'il lui faut pour traverser le hall ; il s'allonge si l'on s'est déjà fait prendre
-    const D = this.doux ? 40 : 21 + 5 * (this.e.faits.mortsEtape.casier || 0); let t = 0, dit = false; yield dt => { t += dt; if (t > 7 && !dit && !J.cache) { dit = true; this.dit('N19'); } if (!J.cache && (t > D || (this.zone === 'hall' || J.p.x > -3.5) && t > 1)) { this.meurt('traine'); return false; } return !!J.cache; };
+    const D = this.doux ? [0, 40, 240][this.pitie] : 21 + 5 * (this.e.faits.mortsEtape.casier || 0); let t = 0, dit = false; yield dt => { t += dt; if (t > 7 && !dit && !J.cache) { dit = true; this.dit('N19'); } if (!J.cache && (t > D || (this.zone === 'hall' || J.p.x > -3.5) && t > 1)) { this.meurt('traine'); return false; } return !!J.cache; };
     this.fils.stop('approche'); this.fils.stop('guide'); x.visible = false; this.lum.bouge(x.position, 1); this.objectifFait(); this.danger = true; this.son('souffle_retenu', { v: .8 }); this.essouffle = 0; this.kBut = .55; yield 1.8;
     // il passe d'abord au plafond, de droite à gauche. Puis plus rien. Puis il revient.
     for (let i = 0; i < 7; i++) { this.son('plafond_pas', { p: new V(-3 - i * 2.1, 3.3, -12.6), v: 1.15 - Math.abs(i - 3) * .12, r: .8 }); this.secousse(new V(-3 - i * 2.1, 2, -12.6), .16); yield i === 3 ? 1.1 : .52; } this.tais(2.4, .03); yield 2.3;
@@ -198,7 +198,10 @@ export class Avant {
   }
 
   // ═════════ mourir : elle est déjà là, noir net, une seconde de neige, et l'on repart
-  meurt(cause, O) { if (this.mort || this.fini || this.noir > .5) return; this.mort = cause; const f = this.e.faits, n = this.rep?.etape || this.e.etape; f.morts++; f.mortsEtape[n] = (f.mortsEtape[n] || 0) + 1; if (n !== this.e.etape) f.mortsEtape[this.e.etape] = (f.mortsEtape[this.e.etape] || 0) + 1; this.e.releve.push([Math.round(this.e.temps), 'Prise : ' + cause]); this.fils.vide(); this.D.arrete(); this.D.ote(); this.fils.lance(this.capture(cause, O), 'capture'); }
+  meurt(cause, O) { if (this.mort || this.fini || this.noir > .5) return;
+    // la pitié : elles bousculent, elles ne prennent plus
+    if (this.pitie > 1 && cause !== 'yiero' && cause !== 'traine') { if (O) O.touchee = false; if (this.vague) this.vague.u -= 3.5; if (this.t > (this.heurt || 0)) { this.heurt = this.t + 4; this.choc = .7; this.kBut = 1; this.secousse(this.joueur.p, 1); this.son('ombre_cri', { p: this.dos(1), v: .9 }); } return; }
+    this.mort = cause; const f = this.e.faits, n = this.rep?.etape || this.e.etape; f.morts++; f.mortsEtape[n] = (f.mortsEtape[n] || 0) + 1; if (n !== this.e.etape) f.mortsEtape[this.e.etape] = (f.mortsEtape[this.e.etape] || 0) + 1; this.e.releve.push([Math.round(this.e.temps), 'Prise : ' + cause]); this.fils.vide(); this.D.arrete(); this.D.ote(); this.fils.lance(this.capture(cause, O), 'capture'); }
   *capture(cause, O) {
     const J = this.joueur, C = this.A.casier; J.fige = true; J.lent = false; this.elan = 0; this.hud.vide(); this.inter.lache(); this.musique(null, .05); this.radio(false); this.coeurV = 0; this.son('sursaut_foret', { v: .5 + .5 * R.sursauts }); this.choc = 1; let t = 0;
     if (cause === 'ombre' && O) { O.mode('attrape', { t: .16, d: .60 }); this.son('ombre_cri', { p: O.p, v: 1.1 }); if (R.secousses) J.secoue = 1.6; yield dt => { t += dt; J.tangage *= 1 - Math.min(1, dt * 8); J.focale = 1 - .26 * lim(t / .5); return t > .62; }; }
@@ -222,6 +225,8 @@ export class Avant {
   }
   *allume() { yield .35; this.lampeMain.visible = true; this.son('lampe_clic', { v: .8 }); if (R.clignote) { this.torche.niveau = .5; this.torcheOn = true; yield .05; this.torche.niveau = 0; yield .16; this.son('lampe_clic', { v: .6 }); } this.torcheOn = true; this.torche.niveau = 1; }
   cache() { const J = this.joueur, C = this.A.casier; J.cache = { nom: 'casier', type: 'casier', k: 1, p: C.p.clone(), lacet: 0, large: C.large, y: C.y, sortie: C.sortie }; J.bas = false; J.lacet = ((J.lacet + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI; this.torcheOn = false; this.lampeMain.visible = false; this.tCache = this.t; this.son('lampe_clic', { v: .4 }); this.fils.lance((function* (F) { const l0 = J.lacet, k0 = C.k; yield* F.anime(.45, k => { J.lacet = l0 * (1 - doux(k)); J.tangage *= .85; }); F.son('casier_ferme', { p: C.p, v: .45 }); yield* F.anime(.35, k => C.porte(k0 * (1 - k))); })(this), 'entrecas'); }
+  // dans le casier : un appui suffit pour sortir quand il est parti ; tant qu'il est là, il faut pousser longtemps, et l'on voit la porte s'entrouvrir
+  pousse(dt) { const E = this.ent, C = this.A.casier; if (E.presse('agir')) { E.mange('agir'); if (!this.danger) return this.sort(); this.tenteK = .01; this.son('casier_coup', { p: C.p, v: .18, r: 1.3 }); } if (!this.tenteK) return; const t = E.tenu('agir') && this.danger; this.tenteK = lim(this.tenteK + (t ? dt / .9 : -dt * 3)); C.porte(.22 * this.tenteK); if (this.tenteK >= 1 && this.pitie < 2) { this.tenteK = 0; this.sort(); } }
   sort() { const J = this.joueur, C = this.A.casier; if (!J.cache) return; if (this.danger) { this.meurt('yiero'); return; } if (!this.sortable) return; this.son('casier_ouvre', { p: C.p, v: .7 }); this.fils.stop('entrecas'); this.fils.lance((function* (F) { yield* F.anime(.3, k => C.porte(k)); J.cache = null; J.p.set(C.sortie[0], 0, C.sortie[1]); F.torcheOn = true; F.torche.niveau = 1; F.lampeMain.visible = true; F.son('lampe_clic', { v: .5 }); })(this), 'sortcas'); }
 
   // ═════════ petits outils
@@ -257,7 +262,7 @@ export class Avant {
   maj(dt) {
     const J = this.joueur, A = this.A, c = this.cam.position, f = this.e.faits; this.t += dt; this.e.temps += dt; this.zone = this.espace.piece(c.x, c.z, Math.max(c.y - 1, 0)); const la = this.zone === 'dehors';
     if (la) { this.s = A.pres(J.p.x, J.p.z).s; this.avance += ((this.s - this.sP) / Math.max(dt, 1e-3) - this.avance) * Math.min(1, dt * 2.5); this.sP = this.s; } this.elan = Math.max(0, this.elan - dt); this.sous = J.bas && this.dessous(); if (this.baisse && (!this.ent.tenu('courir') || this.franchi)) this.baisse = false; this.franchi = false; if (this.redresse && !this.sous) { this.redresse = false; J.bas = false; }
-    if (!this.mort && !this.fini) { if (J.cache && this.t - this.tCache > 1.2 && (this.ent.presse('agir') || this.ent.presse('accroupi'))) { this.ent.mange('agir'); this.ent.mange('accroupi'); this.sort(); } if (f.lampe && !J.cache && this.ent.presse('lampe') && !this.fils.actif('allume') || ETAPES[this.e.etape].torche && !J.cache && this.ent.presse('lampe')) { this.torcheOn = !this.torcheOn; this.son('lampe_clic', { v: .6 }); } }
+    if (!this.mort && !this.fini) { if (J.cache && this.t - this.tCache > 1.2) this.pousse(dt); if (f.lampe && !J.cache && this.ent.presse('lampe') && !this.fils.actif('allume') || ETAPES[this.e.etape].torche && !J.cache && this.ent.presse('lampe')) { this.torcheOn = !this.torcheOn; this.son('lampe_clic', { v: .6 }); } }
     // au premier élan, sans souris, les pieds suivent le sentier
     if (this.elan > 0 && la && Math.abs(this.ent.dx) < 1 && !J.fige) { const q = A.sur(Math.min(A.long, this.s + 5)); J.regarde({ x: q.x, y: c.y, z: q.z }, dt, 2.2); }
     this.fils.maj(dt); if (!this.veutReprise) J.maj(dt); this.nuque.set(c.x + Math.sin(J.lacet) * .4 - Math.cos(J.lacet) * .28, c.y, c.z + Math.cos(J.lacet) * .4 + Math.sin(J.lacet) * .28); A.majPortes(dt, q => this.gene(q)); A.maj(dt, this.cam); this.majYeux(dt); if (this.vague) this.majVague(dt);
