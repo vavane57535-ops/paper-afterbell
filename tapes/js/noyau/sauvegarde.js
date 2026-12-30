@@ -8,9 +8,11 @@ export const garde = (k, d) => ecrit(k, JSON.stringify({ v: V, d }));
 /* Fiche de progression d'une bande :
    encours   : faits de la partie en cours (ou null)        reprise : point de reprise (ou null)
    derniere  : faits de la dernière partie terminée          fins    : { id : nombre de fois }
-   indices   : { id : true }                                 jouee   : nombre de parties terminées */
+   indices   : { id : true }                                 jouee   : nombre de parties terminées
+   montage   : version de l'épisode. La 01 a été entièrement refaite : ce qui a été trouvé dans l'ancien montage est gardé à part (anciennes), jamais mélangé. */
 const VIDE = { encours: null, reprise: null, derniere: null, fins: {}, indices: {}, jouee: 0 };
-export const bande = n => { const r = lis('bande.' + n, VIDE); return { ...r.d, abimee: !r.ok }; };
+const MONTAGE = { 1: 2 }; const remonte = (d, m) => { if ((d.montage || 1) === m) return d; const vu = d.jouee || d.reprise || Object.keys(d.indices).length; return vu ? { ...structuredClone(VIDE), montage: m, remontee: true, anciennes: { fins: d.fins, jouee: d.jouee } } : { ...d, montage: m }; };
+export const bande = n => { const r = lis('bande.' + n, VIDE); return { ...remonte(r.d, MONTAGE[n] || 1), abimee: !r.ok }; };
 export const gardeBande = (n, d) => { const { abimee, ...x } = d; garde('bande.' + n, x); };
 export const local = () => lis('local', { details: [], ouvertures: 0, saisonFinie: false }).d;
 export const gardeLocal = d => garde('local', d);

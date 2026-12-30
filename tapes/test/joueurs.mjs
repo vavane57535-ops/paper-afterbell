@@ -1,0 +1,7 @@
+// Une partie jouée par quelqu'un qui n'écoute rien, avec les vraies touches. Rend le journal des buts de Simon, les fautes relevées, et la fin atteinte s'il y en a une.
+// Usage : node test/joueurs.mjs <manie> [secondes de jeu] [graine]   manies : touche, dehors, ferme, rien, cache, court, colle ; plusieurs, séparées par des virgules, se relaient
+import { banc } from './banc.mjs'; import { robot } from './robot.mjs'; import { fouineur } from './fouineur.mjs';
+const [manie = 'touche', duree = '900', graine = '1', long = '0'] = process.argv.slice(2), { p, err, ferme } = await banc({ q: 'bande=1&neuf&test&muet&sansverrou&main' + (process.env.Q || '') });
+await p.evaluate(g => { let a = g * 7919; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }, +graine); await p.evaluate(robot); await p.evaluate(fouineur);
+const r = await p.evaluate(([m, d, l]) => { const t = performance.now(); rob.long = l; const L = fouine(m.includes(',') ? m.split(',') : m, d); return [Math.round(performance.now() - t), rob.bilan(), L.filter(x => /✗/.test(x)).slice(0, 12), L.length]; }, [manie, +duree, +long]);
+console.log(`${manie} #${graine} : ${r[0]} ms, ${r[3]} gestes`); console.log(r[1].split('\n').map(x => x.slice(0, +(process.env.W || 1200))).join('\n')); if (process.env.REFUS) console.log(r[2].join('\n')); console.log('ERREURS', err.slice(0, 4)); await ferme();

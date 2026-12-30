@@ -11,7 +11,7 @@ const NORMAL = {
   panne: [70, 130], presence: 100, moteur: [45, 110], moteurAppel: 20, signeMax: 24, arretBruit: [3, 5.5],
 };
 const HISTOIRE = {
-  ...NORMAL, marche: 1.0, dedans: .95, presse: 1.2, poursuite: 2.0, vueClair: 9, vueNoir: 2.8, repereProche: 1.8, repereLoin: 4.2, oubli: .8, contact: .6, avertit: 3.2, chasseMax: 16, chasseRepos: 140, chasseEncore: 45, oubliMain: 60, relache: 40, sauf: 8,
+  ...NORMAL, mode: 'histoire', marche: 1.0, dedans: .95, presse: 1.2, poursuite: 2.0, vueClair: 9, vueNoir: 2.8, repereProche: 1.8, repereLoin: 4.2, oubli: .8, contact: .6, avertit: 3.2, chasseMax: 16, chasseRepos: 140, chasseEncore: 45, oubliMain: 60, relache: 40, sauf: 8,
   bruit: { ...NORMAL.bruit, marche: 2.4, course: 5, claque: 9, chute: 8 }, sonneries: 5, avantCoups: 12, silenceD: 16, choixF: 15, choixCapture: 7, forceFenetre: 14, retient: 3, grimpe: 22, balcon: 14,
 };
 export const valeurs = mode => mode === 'histoire' ? HISTOIRE : NORMAL;
