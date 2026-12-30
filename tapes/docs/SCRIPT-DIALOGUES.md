@@ -1,156 +1,192 @@
-# Cassette 01 : tous les dialogues
+# Tous les dialogues
 
-Fichier écrit par `outils/script_dialogues.mjs` d’après `js/bandes/maison/textes.js`. Pour changer une réplique, change-la là-bas.
+Fichier écrit par `outils/script_dialogues.mjs`. Pour changer une réplique, change-la dans le fichier de textes indiqué, puis relance le script.
 
 Aucune voix n’est enregistrée ni synthétisée : chaque personnage parle en petits bips réglés sur son physique, avec le texte écrit à l’écran.
 
-## A. Une minute avant de partir
+# Introduction
 
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
-| A01 | Daniel |  | en face | au début ; c’est là que Simon entend le prénom | Noa ? Viens tenir ça deux secondes. | reprend au début |
-| A02 | Daniel |  | en face | quand on tient la porte, ou après dix secondes | Tire vers toi. Voilà. Maintenant, lève. | reprend au début |
-| A03 | Daniel |  | en face | après le second clic | Là, ça tient. Le premier clic, il sert à rien. | reprend au début |
-| A04 | Daniel |  | en face | si Noa a déjà verrouillé | Ah. T’as trouvé le truc plus vite que moi. | reprend au début |
-| A05 | Noa |  | Noa, à voix basse | choix | T’as changé la serrure ? | reprend au début |
-| A06 | Daniel |  | en face | après A05 | Ouais. J’ai pas réussi à récupérer toutes les clés. | reprend au début |
-| A07 | Noa |  | Noa, à voix basse | choix, après A06 | Il en manque combien ? | reprend au début |
-| A08 | Daniel |  | en face | après A07, en regardant le trousseau | Une. | reprend au début |
-| A09 | Daniel |  | en face | en partant, ou dès qu’on touche aux assiettes | Ta part est en bas. Prends pas celle du dessus, j’ai eu la main lourde sur le piment. | reprend au début |
-| A10 | Daniel |  | en face | en partant | Si Simon vient, tu me passes un coup de fil. Tu le fais pas entrer. | reprend au début |
-| A11 | Noa |  | Noa, à voix basse | choix | Et s’il est blessé ? | reprend au début |
-| A12 | Daniel |  | en face | après A11 | Tu m’appelles quand même. | reprend au début |
-| A13 | Daniel |  | en face | si on lui barre la route (réplique de la première version, inchangée) | Tu m’laisses passer, s’te plaît ? | reprend au début |
-| A14 | Daniel |  | en face | si on lui bloque la sortie (réplique de la première version, inchangée) | Bon. Je passe par derrière. | reprend au début |
-| T01 | Télévision |  | en face | télévision allumée (première version, inchangée) | Le courant sera coupé par secteurs dans la soirée, le temps de changer un transformateur. | reprend au début |
+Dans `js/bandes/avant/textes.js`.
 
-## B. L’ancien message
+**Écrit à l’écran, début** : Yiero a gagné. / Il n’a fallu qu’une nuit. / Tu t’appelles Noa. Il ne reste presque personne.
 
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
-| B01 | Simon, ancien message | Ancien message | sur haut-parleur | ancienne bande | Daniel, décroche. Ça fait trois fois que j’appelle. | reprend au début |
-| B02 | Simon, ancien message | Ancien message | sur haut-parleur | ancienne bande | … Bon. J’te laisse dix minutes. Après, je passe. | reprend au début |
-| B03 | Simon, ancien message | Ancien message | sur haut-parleur | ancienne bande, loin du micro | Et mange un truc, aussi. Je sais comment t’es. | reprend au début |
+**Objectifs affichés, un seul à la fois** : Cours · Passe sous l’arbre · Entre dans l’école · Bloque la porte · Trouve une lampe · Trouve d’où vient la voix · Trouve un endroit où te cacher · Cache-toi · Cours vers la porte
 
-## C. Le mauvais côté de la porte
+## La forêt
 
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
-| C01 | Daniel |  | au combiné | on décroche | T’as quelqu’un avec toi ? | reprend au début |
-| C02 | Noa |  | Noa, à voix basse | après C01 | Non. Pourquoi ? | reprend au début |
-| C03 | Daniel |  | au combiné | après C02 | J’ai regardé dans le rétro en partant. Y avait quelqu’un derrière la barrière. Je crois que c’était Simon. | reprend au début |
-| C04 | Noa |  | Noa, à voix basse | si Noa a entendu la clé | Il a essayé sa clé. | reprend au début |
-| C05 | Daniel |  | au combiné | après C04 | Elle ouvre plus rien. Et ça, il vient de l’apprendre. | reprend au début |
-| C06 | Daniel |  | au combiné | si Noa n’a rien entendu | Si tu l’entends à la porte, reste en retrait. Il connaît le verrou. | reprend au début |
-| C07 | Daniel |  | au combiné | toujours | Je fais demi-tour. S’il demande après Alice, tu sais rien. D’accord ? | reprend au début |
-| C08 | Noa |  | Noa, à voix basse | après C07 | Qui c’est, Alice ? | reprend au début |
-| C09 | Daniel |  | au combiné | après C08 | Voilà. Exactement ça. | reprend au début |
-| C10 | Daniel |  | sur haut-parleur | répondeur, après quatre sonneries | Noa, c’est moi. Simon est dans le coin. J’ai changé la serrure mais vérifie que la porte tient. | reprend au début |
-| C11 | Daniel |  | sur haut-parleur | répondeur | J’arrive. Si tu peux, rappelle-moi. | reprend au début |
-| R01 | Répondeur |  | sur haut-parleur | annonce du répondeur (première version, inchangée) | C’est chez Daniel. Parlez après l’bip. | reprend au début |
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| N01 | Noa | à voix basse |  | Ne regarde pas derrière. |
+| V01 | ??? | en face |  | Noa ? Attends-moi… |
+| N02 | Noa | à voix basse |  | C’est pas elle. N’écoute pas. |
+| V02 | ??? | en face |  | J’ai froid. Attends-moi. |
+| V03 | ??? | en face |  | Pourquoi tu cours, Noa ? |
+| N03 | Noa | à voix basse |  | Yiero… |
 
-## D. La première conversation
+## La grille
 
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
-| D01 | Simon | Quelqu’un | en face | si la télé, une radio ou le haut-parleur s’entend | Noa. Tu peux couper le son, s’il te plaît ? | reprend au début |
-| D02 | Simon | Quelqu’un | en face | sinon | Noa. J’ai une question et après je te laisse tranquille. | reprend au début |
-| D03 | Simon | Quelqu’un | en face | après D01 ou D02 | Quand Alice appelle ici, c’est lui qui répond ou c’est toi ? | reprend au début |
-| D04 | Noa |  | Noa, à voix basse | choix | Comment tu connais mon prénom ? | reprend au début |
-| D05 | Simon | Quelqu’un | en face | après D04 ; il montre où | Il t’a appelé pour la porte. J’étais juste là. | reprend au début |
-| D06 | Noa |  | Noa, à voix basse | choix | J’ai jamais parlé à Alice. | reprend au début |
-| D07 | Simon | Quelqu’un | en face | après D06 | D’accord. Alors fais-moi écouter le répondeur. | reprend au début |
-| D08 | Noa |  | Noa, à voix basse | choix | Daniel t’a dit de plus venir. | reprend au début |
-| D09a | Simon | Quelqu’un | en face | après D08 | Ouais. C’est le dernier truc qu’il m’a dit. | reprend au début |
-| D09b | Simon | Quelqu’un | en face | après D09a, un temps | Avant ça, il m’avait fait soigner. Va comprendre. | reprend au début |
-| D10 | Simon | Quelqu’un | en face | si Noa se tait | T’as raison. Moi non plus, j’ouvrirais pas. | reprend au début |
-| D11 | Simon | Quelqu’un | en face | si D07 n’a pas été dit ; il se tourne vers le bureau | Le répondeur est toujours dans le bureau ? | reprend au début |
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| N04 | Noa | à voix basse |  | Elles s’arrêtent. À cause de la lumière. |
+| N05 | Noa | à voix basse |  | Elle va lâcher ! |
 
-## E. Le bureau
+## Le hall
 
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
-| E01 | Simon | Quelqu’un | en face | s’il a entendu B01 depuis dehors | Remets le début. Celui où je dis son nom. | reprend au début |
-| E02a | Simon | Quelqu’un | en face | photo montrée, tenue droite | Retourne-la. | reprend au début |
-| E02b | Simon | Quelqu’un | en face | quand il lit le dos | C’était la porte qu’il fallait lever. Il s’y prenait toujours mal. | reprend au début |
-| E03 | Noa |  | Noa, à voix basse | après E02b | Tu t’en souviens ? | reprend au début |
-| E04 | Simon | Quelqu’un | en face | après E03 | J’ai pas dit ça. | reprend au début |
-| E05 | Simon | Quelqu’un | en face | cadre vide, seulement s’il a vu Noa prendre la photo | T’as pris quoi, là ? | reprend au début |
-| E06 | Simon | Quelqu’un | en face | si Noa lui ouvre, ou lui barre le passage | Recule un peu. | reprend au début |
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| N06 | Noa | à voix basse |  | La barre. Vite, la barre ! |
+| V04 | ??? | en face |  | Noa… tu m’ouvres ? |
+| N07 | Noa | à voix basse |  | Il y a une lueur, sur le comptoir. |
+| N08 | Noa | à voix basse |  | « Si on vous appelle dehors, ne répondez pas. » |
+| N09 | Noa | à voix basse |  | Trois bus. Le dernier n’est jamais parti. |
+| N10 | Noa | à voix basse |  | « Où sont-ils ? » Ils étaient huit. |
 
-## F. La voix de Daniel
+## Le couloir et la radio
 
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
-| F01 | Daniel |  | au combiné | Noa appelle | Dis-moi juste où il est. | reprend au début |
-| F02a | Noa |  | Noa, à voix basse | dernière observation : dehors | Dehors. | reprend au début |
-| F02b | Noa |  | Noa, à voix basse | dernière observation : dedans | Il est rentré. | reprend au début |
-| F02c | Noa |  | Noa, à voix basse | aucune observation récente | Je l’entends plus. | reprend au début |
-| F03 | Daniel |  | au combiné | après F02 | Bon. Tu peux te mettre à l’abri ? | reprend au début |
-| F04 | Noa |  | Noa, à voix basse | si Simon a parlé du répondeur | Il veut écouter tes messages. | reprend au début |
-| F05 | Daniel |  | au combiné | après F04, un silence | Ah. Celui-là, je l’ai jamais effacé. | reprend au début |
-| F06 | Noa |  | Noa, à voix basse | si Noa a entendu B01 | C’était lui ? | reprend au début |
-| F07 | Daniel |  | au combiné | après F06 | Il appelait tous les soirs. Même quand on venait de s’engueuler. | reprend au début |
-| F08 | Daniel |  | au combiné | avant le choix ; un appel coupé reprend ici | Mets-moi sur haut-parleur. Et éloigne-toi du bureau. | reprend au début |
-| F09 | Daniel |  | au combiné | si Simon est déjà dans la pièce | Pose le combiné. Mets le haut-parleur. Va-t’en. | reprend au début |
-| F10 | Daniel |  | sur haut-parleur | haut-parleur, Simon à portée | Simon. | reprend au début |
-| F11 | Simon | Quelqu’un | en face | sa main s’est arrêtée | Allez. | reprend au début |
-| F12 | Simon | Quelqu’un | en face | après F11 | Coupe ça. | reprend au début |
-| F12n | Noa |  | Noa, à voix basse | choix, au lieu de couper (le cahier demande ce bouton) | Parle-lui. | reprend au début |
-| F13 | Simon | Quelqu’un | en face | la ligne reste ouverte | Tu savais que ma clé marchait plus. | reprend au début |
-| F14 | Daniel |  | sur haut-parleur | immédiat | Oui. | reprend au début |
-| F15 | Simon | Quelqu’un | en face | après F14 | T’aurais pu me la demander. | reprend au début |
-| F16 | Daniel |  | sur haut-parleur | après F15 | Tu me l’aurais rendue ? | reprend au début |
-| F17 | Simon | Quelqu’un | en face | après une vraie hésitation | Non. | reprend au début |
-| F18 | Daniel |  | sur haut-parleur | après F17 | Voilà. | reprend au début |
-| F19 | Simon | Quelqu’un | en face | après F18 | Elle t’a appelé ? | reprend au début |
-| F20 | Daniel |  | sur haut-parleur | après F19 | Non. Et même si elle l’avait fait, je te l’aurais pas dit. | reprend au début |
-| F21 | Simon | Quelqu’un | en face | presque un rire ; il pose la clé | Ça, au moins, je te crois. | reprend au début |
-| F22 | Noa |  | Noa, à voix basse | on appelle Daniel pendant G | Il vient de s’entendre, Daniel. | reprend au début |
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| N11 | Noa | à voix basse |  | Une voix. Il reste quelqu’un. |
+| N12 | Noa | à voix basse |  | Vide. |
+| N13 | Noa | à voix basse |  | Ça vient du fond du couloir. |
+| R01 | La radio | par un haut-parleur |  | Ici l’école. Les bus ne reviendront plus. |
+| R02 | La radio | par un haut-parleur |  | Restez dans la lumière. Ne répondez pas dehors. |
+| R03 | La radio | par un haut-parleur |  | S’il entre, cachez-vous. Ne respirez plus. |
+| V05 | ??? | par un haut-parleur |  | Noa ? Ne te retourne pas. |
+| N14 | Noa | à voix basse |  | L’autre porte s’est ouverte. |
 
-## G. Entendre son ancienne voix
+## La classe
 
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
-| G01 | Simon | Quelqu’un | en face | juste avant le dernier mot de B03 | … t’es. | reprend au début |
-| G02 | Simon | Quelqu’un | en face | après la bande | Il l’a gardé combien de temps, ça ? | reprend au début |
-| G03 | Noa |  | Noa, à voix basse | si la date a été regardée | Depuis avant qu’il change la serrure. | reprend au début |
-| G04 | Noa |  | Noa, à voix basse | sinon | Je sais pas. | reprend au début |
-| G05 | Simon | Quelqu’un | en face | après G03 ou G04 | Y a d’autres messages ? | reprend au début |
-| G06 | Simon | Quelqu’un | en face | après le dernier bip | Tu lui diras que je suis passé. | reprend au début |
-| G07 | Simon | Quelqu’un | en face | après G06 | Non. Il va le savoir. | reprend au début |
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| N15 | Noa | à voix basse |  | Ils sont huit. Ils ne respirent pas. |
+| N16 | Noa | à voix basse |  | « Il n’aime pas la lumière. » |
+| N17 | Noa | à voix basse |  | Sept. Il en manque un. |
+| N18 | Noa | à voix basse |  | Je dois sortir d’ici. |
 
-## H. Refuser de négocier
+## Il entre
 
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
-| H01 | Noa |  | Noa, à voix basse | choix au téléphone | Je veux sortir de là. | reprend au début |
-| H02 | Daniel |  | au combiné | après H01 | D’accord. Je reste en ligne. Dis-moi quand t’es loin de lui. | reprend au début |
-| H03 | Daniel |  | en face | Daniel attend devant la maison | Noa ? Fais-moi signe, je te vois pas. | reprend au début |
-| H04 | Noa |  | Noa, à voix basse | au téléphone, à l’abri | J’suis à l’écart. Vas-y. | reprend au début |
-| H05 | Daniel |  | en face | Daniel, dehors, à Simon | Tu voulais me voir ? Je suis là. | reprend au début |
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| Y01 | Yiero | en face |  | La récréation est finie, mon enfant. |
+| N19 | Noa | à voix basse |  | Le casier. |
 
-## Z. Les fins et le bonus
+## La porte
 
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
-| Z1a | Noa |  | Noa, à voix basse | fin assiette | Tu m’avais dit qu’elle piquait. | reprend au début |
-| Z1b | Daniel |  | en face | fin assiette | Lui, ça le dérange pas. | reprend au début |
-| Z2a | Daniel |  | en face | fin vide | Il a entendu jusqu’au bout ? | reprend au début |
-| Z2b | Noa |  | Noa, à voix basse | fin vide | Oui. Il connaissait la fin. | reprend au début |
-| Z2c | Simon, ancien message | Ancien message | sur haut-parleur | fin vide ; Daniel coupe au premier mot | Daniel, décroche. | reprend au début |
-| Z3a | Noa |  | Noa, à voix basse | fin côté | Il va revenir ? | reprend au début |
-| Z3b | Daniel |  | en face | fin côté | Je sais pas. Ce soir, tu dors pas ici. | reprend au début |
-| Z4 | Une voix, sous le déclic |  | au combiné | bonus, une fois par partie | Rembobine. J’étais pas encore là. | reprend au début |
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| G01 | ??? | en face |  | Hé. Psst. J’ai pas le droit de t’aider. |
+| G02 | ??? | en face |  | Alors je t’aide pas. J’ai juste… oublié de fermer une porte. |
+| G03 | ??? | en face |  | Cours. |
+| Y02 | Yiero | en face |  | Personne ne t’a permis de sortir. |
 
-## Prises de voix manquantes
+# Cassette 01 : Daniel n’est pas là
 
-Les 94 répliques n’ont pas de prise enregistrée. C’est voulu : le jeu les joue en bips. Si tu veux un jour de vraies voix, voici qui doit enregistrer quoi.
+Dans `js/bandes/maison/textes.js`.
 
-- **Daniel** (36) : A01, A02, A03, A04, A06, A08, A09, A10, A12, A13, A14, C01, C03, C05, C06, C07, C09, C10, C11, F01, F03, F05, F07, F08, F09, F10, F14, F16, F18, F20, H02, H03, H05, Z1b, Z2a, Z3b
-- **Noa** (24) : A05, A07, A11, C02, C04, C08, D04, D06, D08, E03, F02a, F02b, F02c, F04, F06, F12n, F22, G03, G04, H01, H04, Z1a, Z2b, Z3a
-- **Télévision** (1) : T01
-- **Simon, ancien message** (4) : B01, B02, B03, Z2c
-- **Répondeur** (1) : R01
-- **Simon** (27) : D01, D02, D03, D05, D07, D09a, D09b, D10, D11, E01, E02a, E02b, E04, E05, E06, F11, F12, F13, F15, F17, F19, F21, G01, G02, G05, G06, G07
-- **Une voix, sous le déclic** (1) : Z4
+**Écrit à l’écran, début** : 18 août. La maison de Daniel. / Tu es Claire. Tu vis ici.
+
+**Écrit à l’écran, fin** : Claire s’en est sortie. / Au lever du jour, Simon a trouvé Alice.
+
+**Écrit à l’écran, autre fin** : Claire s’en est sortie. / Simon a trouvé Alice quand même. Il a mis trois jours de plus.
+
+**Objectifs affichés, un seul à la fois** : Ferme la porte d’entrée · Mange dans la cuisine · Ferme les rideaux du salon · Regarde la télé · Réponds au téléphone · Retourne voir la télé · Va voir dans la cuisine · Monte voir Simon · COURS · Cache-toi · Prends les clés dans la chambre de Daniel · Prends la pince au grenier · Coupe une chaîne et sors · Monte dans la vieille voiture · Démarre · Ferme le rideau
+
+## A. Daniel s'en va
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A01 | Daniel | en face | au début, dans le hall | Bon. J’y vais. |
+| A02 | Claire | à voix basse |  | Maintenant ? Il fait presque nuit. |
+| A03 | Daniel | en face |  | Justement. Personne nous verra partir. |
+| A04 | Claire | à voix basse |  | Alice est déjà dans la voiture ? |
+| A05 | Daniel | en face |  | Elle dort derrière. |
+| A06 | Claire | à voix basse |  | Ouf. Enfin… tant mieux pour elle, hein. |
+| A07 | Daniel | en face |  | Je sais qu’elle te fait peur. |
+| A08 | Claire | à voix basse |  | Non ! Un peu. Tu l’emmènes où ? |
+| A09 | Daniel | en face |  | À l’abri. L’armée la cherche. Vaut mieux que tu saches pas où. |
+| A10 | Claire | à voix basse |  | Et les autres, ils rentrent quand ? |
+| A11 | Daniel | en face |  | Dimanche. T’as la maison pour toi. |
+| A12 | Claire | à voix basse |  | Et si Simon revient ? |
+| A13 | Daniel | en face |  | Il a sa clé. Laisse-lui son assiette. |
+| A14 | Claire | à voix basse |  | Ça fait six semaines que tu lui en laisses une. |
+| A15 | Daniel | en face |  | … Mange, toi aussi. |
+| A17 | Daniel | en face | il tend la lampe de poche | Tiens, ma lampe. Avec l’orage, le courant va sauter. |
+| A18 | Daniel | en face |  | Et ferme derrière moi. |
+| A16 | Daniel | en face | si on lui barre la route | Tu m’laisses passer, Claire ? |
+
+## La soirée
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| P01 | Claire | à voix basse | après le verrou | Voilà. Fermé. |
+| P02 | Claire | à voix basse | si l’on veut sortir pendant la soirée | Il fait nuit. Je sors pas. |
+| R01 | Claire | à voix basse | si l’on touche à son assiette | Celle-là, c’est pour Simon. |
+| R02 | Claire | à voix basse | en mangeant | C’est froid. Tant pis. |
+| T01 | Télévision | par un haut-parleur | aux infos | Simon, dix-sept ans, a disparu le neuf juillet en plein centre-ville. |
+| T02 | Télévision | par un haut-parleur |  | Sa famille d’accueil garde espoir. |
+| T03 | Télévision | par un haut-parleur |  | Si vous l’avez vu, appelez le numéro qui s’affiche. |
+| U01 | Claire | à voix basse | premier appel | Allô ? |
+| U02 | Claire | à voix basse |  | … Daniel ? |
+| U03 | Claire | à voix basse |  | Bon. Bonne nuit, hein. |
+| V01 | Claire | à voix basse | devant le rideau rouvert | Je l’avais fermé, ce rideau. |
+| M01 | Claire | à voix basse | devant l’assiette vide | Attends… Simon ? T’es rentré ? |
+| M02 | Claire | à voix basse |  | Simon ! |
+| M03 | Claire | à voix basse |  | Il aurait pu dire bonsoir. |
+| G01 | Claire | à voix basse | dans le grenier | … Simon, c’est toi qui as fait ça ? |
+| H01 | Claire | à voix basse | devant la porte d’entrée enchaînée | Une chaîne. C’est quoi, cette chaîne ? |
+
+## B. Daniel rappelle
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| B01 | Daniel | au téléphone |  | Claire ? Tout va bien ? |
+| B02 | Claire | à voix basse |  | Oui ! Simon est rentré. Il a mangé son assiette. |
+| B03 | Daniel | au téléphone |  | … |
+| B04 | Daniel | au téléphone |  | Claire. Écoute-moi bien. |
+| B05 | Daniel | au téléphone |  | Ashura vient d’appeler. Simon travaille pour l’armée, maintenant. |
+| B06 | Daniel | au téléphone |  | C’est lui qui cherche Alice. Sors de la maison. |
+| B07 | Claire | à voix basse |  | Mais… il est là-haut. |
+| B08 | Daniel | au téléphone |  | Prends la vieille voiture. Les clés sont dans ma table de nu— |
+
+## C. Simon
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| C01 | Simon | en face |  | Raccroche. |
+| C02 | Simon | en face |  | Où est Alice ? |
+| C03 | Claire | à voix basse |  | Elle… elle est pas là. |
+| C04 | Simon | en face |  | Où. |
+| C05 | Claire | à voix basse |  | Je sais pas ! Il m’a rien dit ! |
+| C06 | Simon | en face |  | Mauvaise réponse. |
+
+## Pendant la chasse : peu, jamais en courant
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| S01 | Simon | en face |  | Alice ? |
+| S02 | Simon | en face |  | Je t’entends. |
+| S03 | Simon | en face |  | Tu l’aimes même pas. |
+| S04 | Simon | en face |  | Elle est où. |
+| S05 | Simon | en face |  | Sors. |
+| S06 | Simon | en face |  | T’es fatiguée. |
+| S07 | Simon | en face |  | Où est Alice. |
+
+## Claire, tout bas
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| K01 | Claire | à voix basse |  | Les clés… la table de nuit. |
+| K02 | Claire | à voix basse |  | La pince. Au grenier. |
+| K03 | Claire | à voix basse |  | Une chaîne. Il a mis des chaînes partout. |
+| K04 | Claire | à voix basse |  | Allez, allez, allez… |
+| K05 | Claire | à voix basse | si l’on ouvre le tiroir avant l’heure | Les clés de la vieille voiture. Elle démarre une fois sur trois. |
+| K06 | Claire | à voix basse |  | Démarre. Démarre ! |
+| K07 | Claire | à voix basse | devant le balcon enchaîné | Trop haut. Je me casse une jambe. |
+
+## La fin
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| Z01 | Daniel | par un haut-parleur |  | C’est Daniel. On est arrivés. |
+| Z02 | Daniel | par un haut-parleur |  | On est chez Aiden, au chalet. Alice dort. |
+| Z03 | Daniel | par un haut-parleur |  | Rappelle-moi, Claire. |

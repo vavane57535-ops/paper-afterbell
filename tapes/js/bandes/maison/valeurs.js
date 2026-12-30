@@ -1,17 +1,20 @@
 // Tous les réglages de la cassette 01, séparés des comportements. Distances en mètres, durées en secondes.
 const NORMAL = {
-  // Simon est blessé : il marche plus lentement que le joueur (2,1) et le poursuit moins vite que sa course (4)
-  marche: 1.15, dedans: 1.15, presse: 1.45, passe: .8, poursuite: 2.55,
-  // vue : un cône, une portée qui dépend de la lumière, et une jauge qui monte tant qu'il voit
-  cone: 100, vueClair: 12, vueNoir: 4, vueLampe: 15, repereProche: 1.0, repereLoin: 2.2, oubli: 1.4,
-  // portée des bruits du joueur
-  bruit: { accroupi: 1.6, marche: 3.6, course: 7.5, claque: 11, porte: 4, verrou: 3, objet: 4.5, chute: 10, source: 9, disjoncteur: 14, vitre: 13, telephone: 4, voix: 5, hp: 15 },
-  contact: .72, avertit: 1.7, chasseMax: 25, chasseRepos: 90, chasseEncore: 26, oubliMain: 75, relache: 25, entrePics: 60, sauf: 5,
-  libre: 35, apresCle: 20, sonneries: 4, avantCoups: 6, silenceD: 12, choixF: 8, choixCapture: 4, forceFenetre: 9, retient: 4, grimpe: 14, balcon: 8,
-  panne: [70, 130], presence: 100, moteur: [45, 110], moteurAppel: 20, signeMax: 24, arretBruit: [3, 5.5],
+  // allures de Simon. Le joueur marche à 2,1 et court à 4,0, sans fatigue. On évite 1,6 à 2,5 : sans caractère.
+  ronde: .95, alerte: 1.35, course: 3.05, courseDehors: 3.4, escalier: .68, dedans: .95, marche: 1.05, presse: 1.35, premiere: 2.7,
+  // vue : un cône, une portée qui dépend de la lumière, une jauge qui monte tant qu'il voit
+  cone: 110, vueClair: 13, vueNoir: 4.6, vueLampe: 15, repereProche: .45, repereLoin: 1.5, oubli: 1.6,
+  // portée des bruits du joueur ; un étage divise par deux
+  bruit: { accroupi: 1.4, marche: 4, course: 8.5, claque: 12, porte: 4, verrou: 3, objet: 5, chute: 11, source: 9, disjoncteur: 14, telephone: 4, voix: 4, pince: 15, tiroir: 8, bache: 8 },
+  fige: .72, portee: 1.55, armes: 1.38, poursuiteMax: 34, perdu: 1.2, cherche: 21, porteFermee: 1.6, coupsPorte: 3, plante: 2.4, rate: 1.35,
+  // cachettes : risque qu'il vienne voir celle où l'on est, selon le nombre de fois où on l'a prise
+  fouille: [.22, .40, .80], souffle: 9, tolere: .8, attend: [3, 4.2],
+  // directeur : pression de 0 à 100
+  menaceMax: 80, menaceMin: 25, absence: [38, 62], vide: 45, laisse: 13,
+  vies: 2, guerit: 55, repit: 24, sauf: 8,
 };
 const HISTOIRE = {
-  ...NORMAL, mode: 'histoire', marche: 1.0, dedans: .95, presse: 1.2, poursuite: 2.0, vueClair: 9, vueNoir: 2.8, repereProche: 1.8, repereLoin: 4.2, oubli: .8, contact: .6, avertit: 3.2, chasseMax: 16, chasseRepos: 140, chasseEncore: 45, oubliMain: 60, relache: 40, sauf: 8,
-  bruit: { ...NORMAL.bruit, marche: 2.4, course: 5, claque: 9, chute: 8 }, sonneries: 5, avantCoups: 12, silenceD: 16, choixF: 15, choixCapture: 7, forceFenetre: 14, retient: 3, grimpe: 22, balcon: 14,
+  ...NORMAL, mode: 'histoire', ronde: .85, alerte: 1.25, course: 2.75, courseDehors: 3.0, premiere: 2.6, cone: 95, vueClair: 10, vueNoir: 3.4, repereProche: .9, repereLoin: 2.6, oubli: .9, fige: 1.2, portee: 1.4, poursuiteMax: 22, cherche: 14, fouille: [.10, .22, .50], souffle: 13, tolere: 1.8,
+  bruit: { ...NORMAL.bruit, marche: 2.6, course: 6, claque: 9, chute: 8, pince: 11, tiroir: 5 }, menaceMax: 65, absence: [55, 80], vies: 3, guerit: 35, repit: 34, sauf: 11,
 };
 export const valeurs = mode => mode === 'histoire' ? HISTOIRE : NORMAL;

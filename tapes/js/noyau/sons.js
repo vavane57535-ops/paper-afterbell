@@ -10,6 +10,8 @@ export class Sons {
   }
   async tableDe() { try { this.table = await (await fetch(this.base + 'sons.json')).json(); } catch { this.table = {}; } }
   volumes() { if (!this.ctx) return; const T = this.ctx.currentTime, v = (n, x) => this[n].gain.setTargetAtTime(x, T, .05); v('maitre', R.volGeneral); v('ambiance', R.volAmbiance * (this.efface ? .6 : 1)); v('effets', R.volEffets); v('voix', R.volVoix); v('musique', R.volMusique); }
+  // un creux : tout s'éteint d'un coup pendant d secondes. Les effets reviennent net, l'ambiance revient doucement
+  creux(d = 1.5, niveau = .06) { if (!this.ctx) return; const T = this.ctx.currentTime, V = { ambiance: R.volAmbiance, musique: R.volMusique, effets: R.volEffets }; for (const n in V) { const g = this[n].gain; g.cancelScheduledValues(T); g.setTargetAtTime(V[n] * niveau, T, .07); if (n === 'effets') g.setValueAtTime(V[n], T + Math.max(.1, d - .04)); else g.setTargetAtTime(V[n], T + d, .5); } }
   // pause du jeu : tout ce qui sort de la bande s'arrête net, l'interface reste audible
   pause(oui) { this.gele = oui; if (!this.ctx) return; for (const h of this.actifs) if (h.src && !h.sys) h.src.playbackRate.setTargetAtTime(oui ? 0 : h.rythme, this.ctx.currentTime, oui ? .06 : .03); this.sortie.gain.setTargetAtTime(oui ? 0 : 1, this.ctx.currentTime, .05); }
   // réponse de la pièce où l'on est

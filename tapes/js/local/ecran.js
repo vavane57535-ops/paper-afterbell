@@ -23,7 +23,7 @@ export class Ecran {
   page(nom, o = {}) {
     if (this.nom === nom + (o.t || '') + (o.s || '')) return; this.nom = nom + (o.t || '') + (o.s || ''); const x = this.x, L = 768, H = 576; x.fillStyle = nom === 'noir' ? '#050507' : '#101318'; x.fillRect(0, 0, L, H); x.textAlign = 'center'; x.fillStyle = '#e8e6df'; const T = (t, y, p, g = 600, c) => { x.font = `${g} ${p}px Barlow`; if (c) x.fillStyle = c; const w = x.measureText(t).width; if (w > L * .88) x.font = `${g} ${p * L * .88 / w}px Barlow`; x.fillText(t, L / 2, y); };
     if (nom === 'vide') { x.strokeStyle = '#8a8c90'; x.lineWidth = 3; x.strokeRect(70, 150, L - 140, 226); T('THE KAATIEVERSE', 238, 66); T('TAPES', 324, 84); T('AUCUNE BANDE DANS LE LECTEUR', 450, 27, 400, '#a9acb0'); }
-    if (nom === 'charge') { T(o.n, 130, 40, 400, '#a9acb0'); T(o.t, 222, 66, 600, '#f2f0e8'); T(o.type, 296, 34, 600, '#e6b26a'); T(o.epoque, 380, 38, 400, '#d5d4ce'); T(o.lieu, 432, 38, 400); T('LECTURE  ▶', 530, 26, 600, '#a9acb0'); }
+    if (nom === 'charge') { T(o.n, 130, 40, 400, '#a9acb0'); T(o.t, 222, 66, 600, '#f2f0e8'); T(o.change, 296, 32, 600, '#e6b26a'); T(o.epoque, 380, 38, 400, '#d5d4ce'); T(o.lieu, 432, 38, 400); T('LECTURE  ▶', 530, 26, 600, '#a9acb0'); }
     if (nom === 'fin') { T(o.n, 130, 34, 400, '#a9acb0'); T('FIN DE LA BANDE', 262, 62, 600, '#f2f0e8'); T(o.t || '', 340, 36, 400, '#d5d4ce'); }
     if (nom === 'ejecte') { T('BANDE ÉJECTÉE', 262, 62, 600, '#f2f0e8'); T(o.t || '', 340, 32, 400, '#d5d4ce'); }
     if (nom === 'compteur') { x.textAlign = 'left'; x.font = '600 44px Barlow'; x.fillText(o.t, 60, 90); x.textAlign = 'center'; }

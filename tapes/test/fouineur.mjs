@@ -8,15 +8,21 @@ export const fouineur = () => {
     // vit dehors
     dehors() { const p = [[-12, 5], [12, 5], [0, 14], [-14, 18], [10, -12], [-10, -12], [0, 10], [14, 20], [-5.5, -10.5]]; const q = un(p); R.va(q[0], q[1], { y: -.45, max: 30, cours: h() < .3 }); R.attends(4 + h() * 14); },
     // ferme tout, éteint tout, puis attend
-    ferme() { this.k ??= 0; const N = ['derriere', 'entree', 'rouge', 'balcon']; if (this.k < N.length) { const n = N[this.k++], d = F.M.portes[n], c = [...F.inter.L].find(c => c.obj === d.g); if (d.cible > .2) R.agitC(c, /Fermer|Pousser/); if (!d.bloquee) R.agitC(c, /Verrou|Maintenir|Tourner/); } else R.attends(10); },
+    ferme() { this.k ??= 0; const N = ['derriere', 'entree', 'rouge', 'balcon', 'cagibi-bains', 'bains-infirmerie', 'palier-bains']; if (this.k < N.length) { const n = N[this.k++], d = F.M.portes[n], c = [...F.inter.L].find(c => c.obj === d.g); if (!c) return; if (d.cible > .2) R.agitC(c, /Fermer|Claquer/); if (d.verrou !== 'mis') R.agitC(c, /verrou/i); } else R.attends(10); },
     // ne fait rien du tout
     rien() { R.attends(10); },
     // se cache et ne sort plus
-    cache() { if (F.joueur.cache) return R.attends(8); const c = inter().filter(c => c.actions().some(a => /cacher|glisser/i.test(a.l))); if (!c.length) return R.attends(2); R.agitC(un(c), /cacher|glisser/i); },
+    cache() { if (F.joueur.cache) return R.attends(8); const c = inter().filter(c => c.actions().some(a => /Se |glisser/.test(a.l))); if (!c.length) return R.attends(2); R.agitC(un(c), /Se |glisser/); },
+    // suit l'objectif, mais ne se sauve jamais
+    naif() { if (R.unPas({ naif: true }) === false) R.attends(1); }, 
+    // suit l'objectif en courant
+    presse() { if (R.unPas({ cours: true }) === false) R.attends(1); },
+    // suit l'objectif, et se sauve
+    joueur() { if (R.unPas() === false) R.attends(1); },
     // court partout sans s'arrêter
     court() { const p = un(['hall', 'cuisine', 'salon', 'cagibi', 'hobby', 'bains', 'infirmerie', 'daniel', 'sofia', 'mezzanine', 'grenier', 'claire']), q = F.espace.hasard(p); if (q) R.va(q.x, q.z, { y: q.y, cours: true, max: 30 }); },
     // colle à Simon dès qu'il est là
-    colle() { const S = F.simon; if (!S.actif) return R.attends(1); const q = S.c.p; if (R.va(q.x, q.z, { y: q.y, max: 6, pres: 1.1 }) !== true) R.attends(1); if (h() < .5) R.agit(/Simon|Quelqu’un/); R.attends(.5); },
+    colle() { const S = F.simon; if (!S.actif) return R.attends(1); const q = S.c.p; if (R.va(q.x, q.z, { y: q.y, max: 6, pres: 1.1 }) !== true) R.attends(1); R.attends(.5); },
   };
   window.fouine = (manie, duree, o = {}) => {
     const L = [], T0 = () => F.t; let tot = 0; const pas0 = R.pas.bind(R); R.pas = function () { tot += this.dt; pas0(); const C = jeu.hud.C; if (C && !this.dansChoix && h() < .01 * (o.bavard ?? 1)) { this.dansChoix = true; this.touche('Digit' + (1 + (h() * C.length | 0)), true); pas0(); this.touche('Digit1', false); this.touche('Digit2', false); this.touche('Digit3', false); this.dansChoix = false; } if (tot > duree) throw new Error('TEMPS'); };
