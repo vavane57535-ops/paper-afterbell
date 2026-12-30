@@ -84,18 +84,8 @@ Aucune voix n’est enregistrée ni synthétisée : chaque personnage parle en p
 |---|---|---|---|---|---|---|
 | F01 | Daniel |  | au combiné | Noa appelle | Dis-moi juste où il est. | reprend au début |
 | F02a | Noa |  | Noa, à voix basse | dernière observation : dehors | Dehors. | reprend au début |
-
-## undefined
-
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
 | F02b | Noa |  | Noa, à voix basse | dernière observation : dedans | Il est rentré. | reprend au début |
 | F02c | Noa |  | Noa, à voix basse | aucune observation récente | Je l’entends plus. | reprend au début |
-
-## F. La voix de Daniel
-
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
 | F03 | Daniel |  | au combiné | après F02 | Bon. Tu peux te mettre à l’abri ? | reprend au début |
 | F04 | Noa |  | Noa, à voix basse | si Simon a parlé du répondeur | Il veut écouter tes messages. | reprend au début |
 | F05 | Daniel |  | au combiné | après F04, un silence | Ah. Celui-là, je l’ai jamais effacé. | reprend au début |
@@ -125,17 +115,7 @@ Aucune voix n’est enregistrée ni synthétisée : chaque personnage parle en p
 | G01 | Simon | Quelqu’un | en face | juste avant le dernier mot de B03 | … t’es. | reprend au début |
 | G02 | Simon | Quelqu’un | en face | après la bande | Il l’a gardé combien de temps, ça ? | reprend au début |
 | G03 | Noa |  | Noa, à voix basse | si la date a été regardée | Depuis avant qu’il change la serrure. | reprend au début |
-
-## undefined
-
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
 | G04 | Noa |  | Noa, à voix basse | sinon | Je sais pas. | reprend au début |
-
-## G. Entendre son ancienne voix
-
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
 | G05 | Simon | Quelqu’un | en face | après G03 ou G04 | Y a d’autres messages ? | reprend au début |
 | G06 | Simon | Quelqu’un | en face | après le dernier bip | Tu lui diras que je suis passé. | reprend au début |
 | G07 | Simon | Quelqu’un | en face | après G06 | Non. Il va le savoir. | reprend au début |
@@ -149,43 +129,18 @@ Aucune voix n’est enregistrée ni synthétisée : chaque personnage parle en p
 | H03 | Daniel |  | en face | Daniel attend devant la maison | Noa ? Fais-moi signe, je te vois pas. | reprend au début |
 | H04 | Noa |  | Noa, à voix basse | au téléphone, à l’abri | J’suis à l’écart. Vas-y. | reprend au début |
 | H05 | Daniel |  | en face | Daniel, dehors, à Simon | Tu voulais me voir ? Je suis là. | reprend au début |
+
+## Z. Les fins et le bonus
+
+| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
+|---|---|---|---|---|---|---|
 | Z1a | Noa |  | Noa, à voix basse | fin assiette | Tu m’avais dit qu’elle piquait. | reprend au début |
-
-## undefined
-
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
 | Z1b | Daniel |  | en face | fin assiette | Lui, ça le dérange pas. | reprend au début |
-
-## H. Refuser de négocier
-
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
 | Z2a | Daniel |  | en face | fin vide | Il a entendu jusqu’au bout ? | reprend au début |
-
-## undefined
-
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
 | Z2b | Noa |  | Noa, à voix basse | fin vide | Oui. Il connaissait la fin. | reprend au début |
 | Z2c | Simon, ancien message | Ancien message | sur haut-parleur | fin vide ; Daniel coupe au premier mot | Daniel, décroche. | reprend au début |
-
-## H. Refuser de négocier
-
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
 | Z3a | Noa |  | Noa, à voix basse | fin côté | Il va revenir ? | reprend au début |
-
-## undefined
-
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
 | Z3b | Daniel |  | en face | fin côté | Je sais pas. Ce soir, tu dors pas ici. | reprend au début |
-
-## H. Refuser de négocier
-
-| Prise | Qui parle | Nom affiché avant d’être reconnu | Canal | Quand | Réplique | Si on la coupe |
-|---|---|---|---|---|---|---|
 | Z4 | Une voix, sous le déclic |  | au combiné | bonus, une fois par partie | Rembobine. J’étais pas encore là. | reprend au début |
 
 ## Prises de voix manquantes
