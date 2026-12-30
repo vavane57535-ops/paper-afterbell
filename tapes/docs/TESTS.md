@@ -41,7 +41,7 @@ Le robot connaît la maison : une vraie personne mettra plus longtemps.
 
 | Joueur | Parties | Durée | Morts | Finies |
 | --- | --- | --- | --- | --- |
-| se sauve et se cache | 18 | 2,8 à 5,8 min | 0 ou 1 | toutes |
+| se sauve et se cache | 26 | 2,8 à 5,8 min | 0 à 2 | toutes |
 | ne se sauve jamais | 7 | | 0 à 6 | toutes |
 | court tout le temps | 7 | | 0 | toutes |
 
@@ -49,7 +49,7 @@ Le robot connaît la maison : une vraie personne mettra plus longtemps.
 
 Toucher à tout, courir partout, vivre dehors, tout fermer, se cacher sans fin, ne rien faire, coller à Simon, de jour comme en pleine chasse. Le robot signale deux répliques à la fois, un bruit écrit, un Simon figé ou qui saute d'un endroit à l'autre, une mort sans signe avant, un joueur bloqué, une erreur du programme. Dix-neuf parties de cinq à huit minutes, aucune faute à la fin.
 
-Corrigé grâce à ces parties : on pouvait passer à travers Simon ; il ne voyait pas quelqu'un debout à deux mètres sur son côté ; une étape se validait toute seule après une reprise ; la mort dans la voiture arrivait sans prévenir.
+Corrigé grâce à ces parties : on pouvait passer à travers Simon ; il ne voyait pas quelqu'un debout à deux mètres sur son côté, et s'il l'apercevait en se tournant il l'oubliait aussitôt (il s'arrête maintenant et vient voir) ; une étape se validait toute seule après une reprise ; la mort dans la voiture arrivait sans prévenir.
 
 ## Image et son
 
