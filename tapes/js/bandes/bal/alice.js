@@ -36,8 +36,10 @@ export function oeilRouge(perso) { const m = perso.plein; m.fragmentShader = m.f
 export function drape(os) { for (const c of ['G', 'D']) { const d = os.get('drape_' + c), b = os.get('bras_' + c); if (!d) continue; const a = d.userData.axe ??= os.get('avant_' + c).position.clone().normalize(), q = b.quaternion, k = q.x * a.x + q.y * a.y + q.z * a.z; d.quaternion.set(-a.x * k, -a.y * k, -a.z * k, q.w); if (d.quaternion.lengthSq() < 1e-6) d.quaternion.identity(); else d.quaternion.normalize(); } }
 
 export class Alice {
+  // la difficulté choisie : relue à chaque rembobinage
+  regle() { const F = this.F; this.R = { ...REGLES, ...(F.V?.mode === 'histoire' || F.V?.histoire ? HISTOIRE : {}), ...(F.V?.alice || {}) }; }
   constructor(F) {
-    this.F = F; this.R = { ...REGLES, ...(F.V?.mode === 'histoire' || F.V?.histoire ? HISTOIRE : {}), ...(F.V?.alice || {}) };
+    this.F = F; this.regle();
     this.c = new Personnage(F.scene, F.espace, F.lum, { nom: 'alice', ech: this.R.taille, base: F.base, allure: 'dame', visage: 'dort', etat: { visible: false, r: .27, H: 1.9 } }); this.w = new Personnage(F.scene, F.espace, F.lum, { nom: 'alice_vraie', ech: .92, base: F.base, allure: 'dame', visage: 'calme', etat: { visible: false, H: 3.2 } });
     this.c.passe = b => b.leger || !!b.porte; this.fils = new Fils(); this.tp = new V(); this.sq = new V(); this.pp = new V(); this.su = new V(); this.vj = new V(); this.vj0 = new V(); this.o = { v: new V(), but: POSES.cadre }; this.ow = { v: new V(), but: POSES.monstre, houle: .5 }; this.bal = new Bal(this); this.remet();
   }

@@ -75,7 +75,7 @@ export class Bal {
   get titre() { return 'LA DERNIÈRE DANSE'; }
   // après une mort : on revient au début de l'objectif, sans rien perdre de ce que l'on a trouvé, et sans revoir deux fois le même sursaut
   reprend(r) { const e = this.e; r.indices = { ...r.indices, ...e.indices }; r.faits = { ...r.faits, ...e.faits }; if (r.faits.tours > 2) r.faits.tours = 2; if (e.objets.invitation !== 'stand') r.objets.invitation = e.objets.invitation; r.uniques = [...new Set([...r.uniques, ...this.uni.liste()])]; r.releve = e.releve; r.temps = Math.max(r.temps, e.temps); return r; }
-  debut(s) { if (!s) this.V = valeurs(R.mode); const ok = compatible(s); this.applique(ok ? s : etatNeuf()); const J = this.joueur; this.zoneCam = this.zone = this.espace.piece(J.p.x, J.p.z, J.p.y); this.fond(); this.i.noir = 1; this.i.accroc = 0; this.histoire.debut(); this.hud.montre(true); if (s && !ok) this.annonce('La cassette a changé : elle repart du début.', 9); if (this.conseil) { this.annonce(this.conseil, 8); this.conseil = null; } }
+  debut(s) { if (!s) { this.V = valeurs(R.mode); this.alice.regle(); } const ok = compatible(s); this.applique(ok ? s : etatNeuf()); const J = this.joueur; this.zoneCam = this.zone = this.espace.piece(J.p.x, J.p.z, J.p.y); this.fond(); this.i.noir = 1; this.i.accroc = 0; this.histoire.debut(); this.hud.montre(true); if (s && !ok) this.annonce('La cassette a changé : elle repart du début.', 9); if (this.conseil) { this.annonce(this.conseil, 8); this.conseil = null; } }
 
   // ── sons, textes, carnet
   son(n, o) { return this.sons.joue(n, o); }

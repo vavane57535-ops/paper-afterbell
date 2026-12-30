@@ -30,5 +30,5 @@ export class Musique {
     else if (this.phase === 'bras') { if (t >= this.T) { this.phase = 'joue'; this.t = 0; this.T = this.puis ?? tire(F.V.musique.joue); this.puis = null; this.loin = 1; if (this.L[0]) { this.L[0].v = 1.4; } this.volT = 0; this.tournes(); F.surMusique(true); } }
     else if (this.auto && t > this.T && !F.histoire.pris && !F.histoire.fini) { if (this.phase === 'joue') this.coupe(); else if (this.phase === 'silence') this.bras(); }
     // l'écho lointain : plus fort dans les couloirs que près de la platine
-    if ((this.volT -= dt) <= 0 && this.L[1]) { this.volT = .4; const q = F.B.platines.find(q => q.id === this.source); this.L[1].vol(this.loin * (F.zone === q?.piece ? .25 : F.zone === 'alice' ? .45 : .75), .5); } }
+    if ((this.volT -= dt) <= 0 && this.L[1]) { this.volT = .4; const q = F.B.platines.find(q => q.id === this.source); this.L[1].vol(this.loin * (F.zone === q?.piece ? .25 : F.zone === 'alice' ? .45 : 1), .5); } }
 }

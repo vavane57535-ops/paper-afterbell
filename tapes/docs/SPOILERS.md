@@ -1,6 +1,8 @@
-# SPOILERS : la cassette 01
+# SPOILERS : les cassettes 01 et 02
 
-Ne lis pas la suite avant d'avoir terminé la cassette au moins une fois.
+Ne lis pas la suite avant d'avoir terminé les cassettes au moins une fois.
+
+La cassette 01 d'abord, la 02 plus bas.
 
 .
 
@@ -33,3 +35,22 @@ Dans l'histoire d'origine, Daniel est là ce soir-là. Il arrête Simon, et Simo
 - Remettre le courant au tableau, dans le cagibi, le fait venir : il va le couper. Le reste de la maison est libre pendant ce temps.
 - Toujours la même cachette, il finit par la fouiller.
 - La blessure se referme si tu restes un moment sans être touchée.
+
+# La cassette 02
+
+## Le chemin
+
+1. Rejoins Simon près de la scène, prends la photo du groupe, porte les pansements à Elly, à l'infirmerie.
+2. La musique s'arrête, la lumière aussi. Retourne au gymnase. Quand la musique se coupe, ne bouge plus. Ensuite, sors et cache-toi.
+3. Fen est derrière la sortie de secours du gymnase, mais Frigy l'a fermée à clé. Le mot collé dessus dit où est la clé : dans la chambre d'Alice, au bout du couloir violet.
+4. Prends la clé. Alice rentre : cache-toi, ou file par les coulisses.
+5. Rapporte la clé au gymnase et donne trois tours. On peut lâcher entre deux.
+
+## Les deux fins
+
+- **Minuit passé** : Fen entre trop tard. Bleuette s'en sort seule.
+- **L'invitation** : au stand de maquillage du gymnase, pendant le bal, il y a une invitation sans nom. Glisse-la sous la porte d'Alice avant la coupure, ou pose-la plus tard dans sa chambre, à la place vide de la table. Huit élèves sortent aussi.
+
+## Ce que ça change
+
+Dans l'histoire d'origine, la porte est ouverte et Fen ramène Alice dans sa chambre. Ici, un tour de clé l'en empêche. Alice devient sa vraie forme, et l'école est perdue.

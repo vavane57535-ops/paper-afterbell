@@ -7,8 +7,8 @@ const json = u => fetch(u).then(r => r.json()), bin = u => fetch(u).then(r => r.
 
 // charge le premier paquet, et le second si on le demande ; peut être rappelé
 export async function chargeEcole(base = 'res/', { tout = true } = {}) {
-  const un = attente.un ||= Promise.all([json(base + 'ecole.json'), bin(base + 'ecole.bin'), json(base + 'ecole_poses.json'), new THREE.ImageLoader().loadAsync(base + 'ecole_affiches.webp')]).then(([j, b, p, i]) => { for (const n in j.objets) O[n] ||= { g: j.objets[n], b }; poses = p; atlas = j.atlas; planches.image = i; });
-  const deux = tout ? attente.deux ||= Promise.all([json(base + 'bal.json'), bin(base + 'bal.bin')]).then(([j, b]) => { for (const n in j.objets) O[n] ||= { g: j.objets[n], b }; for (const n in j.verres) verres[n] = { g: j.verres[n], b }; for (const n in j.objets) if (j.objets[n].verre) verres[n] = { g: j.objets[n].verre, b }; }) : null;
+  const un = attente.un ||= Promise.all([json(base + 'ecole.json'), bin(base + 'ecole.bin'), json(base + 'ecole_poses.json'), new THREE.ImageLoader().loadAsync(base + 'ecole_affiches.webp')]).then(([j, b, p, i]) => { for (const n in j.objets) O[n] ||= { g: j.objets[n], b }; poses = p; atlas = j.atlas; planches.image = i; }).catch(e => { attente.un = null; throw e; });
+  const deux = tout ? attente.deux ||= Promise.all([json(base + 'bal.json'), bin(base + 'bal.bin')]).then(([j, b]) => { for (const n in j.objets) O[n] ||= { g: j.objets[n], b }; for (const n in j.verres) verres[n] = { g: j.verres[n], b }; for (const n in j.objets) if (j.objets[n].verre) verres[n] = { g: j.objets[n].verre, b }; }).catch(e => { attente.deux = null; throw e; }) : null;
   await Promise.all([un, deux]);
 }
 export const existe = n => !!O[n], posesDe = piece => poses[piece] || [], tailleDe = n => O[n].g.b, formeDe = n => lis(O[n]), aVerre = n => !!verres[n], nomsEcole = () => Object.keys(O);

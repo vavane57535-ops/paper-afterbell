@@ -1,5 +1,5 @@
 THE KAATIEVERSE TAPES {VERSION}
-L'introduction et la cassette 01 : DANIEL N'EST PAS LÀ
+L'introduction, la cassette 01 : DANIEL N'EST PAS LÀ, et la cassette 02 : LA DERNIÈRE DANSE
 
 LANCER LE JEU
 1. Clic droit sur le zip, puis « Extraire tout ». Le jeu ne démarre pas depuis l'intérieur du zip.
@@ -13,12 +13,20 @@ Le jeu commence par l'introduction. Ensuite, elle se rejoue depuis le local : Ta
 
 COMMENT ÇA SE JOUE
 Un seul objectif à la fois, en haut à gauche. Fais-le, le suivant arrive.
-Le soir, tu es Claire, seule dans la maison. La nuit, Simon te cherche avec une hache. On ne lui parle pas. On se sauve.
+
+Cassette 01. Le soir, tu es Claire, seule dans la maison. La nuit, Simon te cherche avec une hache. On ne lui parle pas. On se sauve.
 - Il voit et il entend. Courir s'entend, marcher accroupi presque pas.
-- Il court moins vite que toi. Une porte fermée le ralentit. Verrouillée, il la défonce.
+- Il court moins vite que toi. Mais si tu tournes trop longtemps autour du même meuble, il le casse, il glisse par-dessus, ou il lance sa hache. Une porte fermée le ralentit. Verrouillée, il la défonce.
 - Une cachette marche s'il ne t'a pas vue y entrer. S'il s'approche, retiens ton souffle : garde Maj appuyé.
 - La télé, la radio, la lumière : il va voir. Sers-t'en pour l'éloigner.
 - Le premier coup te blesse, et sa hache reste plantée un instant : cours. Le deuxième te tue.
+
+Cassette 02. Tu es Bleuette, au bal d'Halloween de l'école. Puis la lumière se coupe, et Alice veut danser.
+- Quand la musique joue, elle danse les yeux fermés. Ne la frôle pas.
+- Quand la musique s'arrête, ne fais plus un pas. Tourner la tête ne risque rien.
+- Le flash de l'appareil photo l'aveugle et efface les ombres. Il met douze secondes à se recharger.
+- Elle va là où la valse joue. Il y a trois platines dans l'école.
+
 Si tu meurs, la cassette se rembobine jusqu'à l'objectif en cours. Tu gardes tes objets.
 
 TOUCHES (tout se change dans Réglages > Commandes)
@@ -28,14 +36,14 @@ Maj .............. courir, sans limite ; dans une cachette, retenir son souffle
 C ou Ctrl ........ s'accroupir
 E ................ agir (garder appuyé quand c'est indiqué)
 Maj + E .......... claquer une porte au lieu de la fermer doucement
-F ................ lampe
+F ................ lampe ; dans la cassette 02, le flash (clic gauche aussi)
 Clic droit ....... se rapprocher ; contre une porte ou une vitre, tendre l'oreille
 Tab .............. carnet ; dans le local, la liste des cassettes
 Échap ............ pause : réglages, rembobiner, éjecter
 F11 .............. plein écran
 
 SI C'EST TROP DUR
-Réglages > Jeu > Difficulté : Histoire. Il marche plus lentement, te repère moins vite, et il lui faut trois coups.
+Réglages > Jeu > Difficulté : Histoire. Simon et Alice vont plus lentement, te repèrent moins vite, et il leur faut trois coups.
 
 SI TU N'ENTENDS PAS
 Réglages > Confort > Écrire les bruits à l'écran. C'est coupé au départ.
@@ -44,8 +52,8 @@ SI ÇA RAME
 Réglages > Image > Qualité : Léger. La qualité ne change jamais toute seule.
 
 SAUVEGARDE
-Automatique, à chaque objectif. Une cassette éjectée reprend au dernier. Si tu avais joué une version plus ancienne, la cassette 01 repart du début : elle a été entièrement refaite.
-Les cassettes 02 à 15 sont marquées « en restauration » et ne se lancent pas encore.
+Automatique, à chaque objectif. Une cassette éjectée reprend au dernier. Si tu avais joué une version plus ancienne, la cassette 01 peut repartir du début.
+Les cassettes 03 à 15 sont marquées « en restauration » et ne se lancent pas encore.
 
 Poursuite, homme armé, coups, mort suggérée, obscurité, orage, sursauts et images qui sautent. L'intensité des sursauts, les clignotements et les secousses se règlent dans Réglages.
 Joue dans le noir, avec un casque. Les fins sont expliquées dans « SPOILERS - les fins.txt ».
