@@ -3,6 +3,7 @@
 import * as K from './commun.js';
 import { OUVERTURES, LANTERNES, E1, E2, FAITAGE, PENTE, TERRAIN } from '../plan.js';
 import { contour, sommet } from '../coque.js';
+import { LANTERNE } from '../lampes.js';
 import { papier } from '../../../noyau/papier.js';
 import jardin from './jardin.js';
 const { hasard, ici, vers } = K, D = Math.PI / 180;
@@ -35,9 +36,10 @@ export default c0 => {
   const ME = papier(); ME.u.uBr = { value: new c0.THREE.Vector4(.0016, .0050, .0060, .013) }; const c = { ...c0, M: ME, objet: (n, p, r, fn, o = {}) => c0.objet(n, p, r, fn, { mat: ME, ...o }) }, { f } = c;
   // la lampe du perron, et les six lanternes du jardin
   const pl = c.brille(g => g.boite([-.16, 2.14, 7.95], [.13, .13, .13], 'uni', '#fff6ea', { b: .01, lueur: 1 }), 5); f.cyl([-.16, 2.20, 7.95], [-.16, 2.44, 7.95], .010, .010, 'metal', '#1c1420', { n: 6 });
-  const lan = LANTERNES.map(l => { const g = c.G.children.find(g => Math.abs(g.position.x - l.x) < .01 && Math.abs(g.position.z - l.z) < .01), m = g?.children.find(m => m.material?.u?.uEmis.value), a = l.dir * D; return { p: [l.x + 1.12 * Math.cos(a), 1.87, l.z - 1.12 * Math.sin(a)], niv: () => m ? Math.max(0, Math.min(1.2, (m.material.u.uEmis.value - .03) / 4.2)) : 1 }; });
+  const lan = LANTERNES.map(l => { const g = c.G.children.find(g => Math.abs(g.position.x - l.x) < .01 && Math.abs(g.position.z - l.z) < .01), m = g?.children.find(m => m.material?.u?.uEmis.value), a = l.dir * D; return { p: [l.x + LANTERNE.x * Math.cos(a), TERRAIN + LANTERNE.y, l.z - LANTERNE.x * Math.sin(a)], niv: () => m ? Math.max(0, Math.min(1.2, (m.material.u.uEmis.value - .03) / LANTERNE.eclat)) : 1 }; });
   // part de chaque lanterne sur le bardage : à la capture, seul le bout est de la façade est pâli
   const prend = reflets(c, [...lan, { p: [-.16, 1.9, 8.1], niv: () => (pl.u.uEmis.value - .03) / 5, pres: 1, r: 1.5, a: .8, e: 3 }]);
+  for (const l of LANTERNES) c.col(l.x - .24, TERRAIN, l.z - .24, l.x + .24, 3, l.z + .24, { son: 'bois', vue: false });
   let vu = 0; c.anime(() => { if (vu++) return; for (const b of c.E.boites) if (b.porte && (b.porte.nom === 'entree' || b.porte.nom === 'balcon')) { b.porte.g.updateMatrixWorld(true); prend(b.porte.m, { a: b.porte.nom === 'entree' ? .5 : .28, M: b.porte.g.matrixWorld, max: 60 }); } });
   murs(c, prend); toit(f); fenetres(c); perron(c); balcon(c); arriere(c); jardin(c, prend);
 };

@@ -1,7 +1,8 @@
 // La salle de bains : tout y est bleu-violet. Rideau sombre sur sa tringle à crochets, escalier noir entre deux cloisons, lavabo et étagère rouge-brun, toilettes, poubelle à bord bleu.
 import * as K from './commun.js';
+import { PIECES } from '../plan.js';
 const FA = '#b4a8ea', FO = '#9488d0', BLEU = '#1c3cff', RB = '#7c2414', NUIT = '#222c78';
-const BANDES = [[0, .24, 'veine', '#5c2b24'], [.24, .70, 'crepi', '#b4a5bd'], [.70, 1.78, 'crepi', '#686cc6'], [1.78, 2.85, 'crepi', '#b7a6b9']];
+const BANDES = PIECES.bains.murs.map(([h, m, col], i, A) => [i ? A[i - 1][0] : 0, Math.min(h, PIECES.bains.h), m, col]);
 const B = (f, x, y, z, l, h, d, col, o = {}) => f.boite([x, y, z], [l, h, d], o.m || 'veine', col, { fil: h > l && h > d ? 1 : l >= d ? 0 : 2, b: .006, ...o });
 // cloison jusqu'au plafond, aux mêmes bandes que les murs ; plinthe un peu saillante
 function cloison(c, x0, z0, x1, z1) { for (const [a, b, m, col] of BANDES) { const e = a ? 0 : .022; c.f.boite([(x0 + x1) / 2, (a + b) / 2, (z0 + z1) / 2], [x1 - x0 + e * 2, b - a, z1 - z0 + e * 2], m, col, { b: 0, sauf: a ? ['y-', 'y+'] : ['y-'] }); } c.col(x0, 0, z0, x1, 2.85, z1, { son: 'mur' }); }

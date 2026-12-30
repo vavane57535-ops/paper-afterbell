@@ -23,6 +23,8 @@ export const STYLE = { expo: 3.2, encre: .22, vignette: .42, bande: .5, cv: 1, h
    c.prise(nom, [x, y, z], titre, o)  point avec lequel on pourra interagir (radio, robinet, peluche…) ; le scénario le retrouve dans maison.prises[nom]
    c.fouille(nom, [x, y, z], titre, { objet, type, sens, texte })  tiroir, placard, boîte à ouvrir ; objet : nom du groupe mobile ; type : 'tiroir' (glisse de sens mètres vers son +z) ou 'porte' (tourne de sens radians autour de son gond)
    c.anime(f(dt, t))  appelé à chaque image tant que la pièce est visible */
+// un volume n'éclaire que là où sa lueur est positive : sans aucune lueur indiquée, il éclaire tout entier (la valeur est posée, jamais ajoutée)
+function eclaire(m, tout) { const a = m.geometry.getAttribute('mat4x'); if (!tout) for (let i = 0; i < a.count; i++) if (a.getY(i) > 0) return; for (let i = 0; i < a.count; i++) a.setY(i, 255); }
 function atelier(M, piece, G) {
   const f = new Forme(), D = Math.PI / 180, c = {
     f, piece, G, E: M.espace, M: M.mat, O: M.O, P: PIECES[piece], THREE, Forme,
@@ -30,10 +32,10 @@ function atelier(M, piece, G) {
     colr: (p, h, r = 0, o = {}) => M.espace.boite({ c: p, h, r: r * D, son: 'meuble', vue: h[1] > .45, piece, ...o }),
     pose(n, p, r = 0, e = 1, o = {}) { const g = objet(n), k = Array.isArray(e) ? e : [e, e, e]; f.la(p, [o.rx || 0, r, o.rz || 0], k, q => q.greffe(g, o)); if (o.col !== false) { const b = g.boundingBox, s = b.getSize(new THREE.Vector3()), m = b.getCenter(new THREE.Vector3()), a = r * D; c.colr([p[0] + (m.x * k[0]) * Math.cos(a) + (m.z * k[2]) * Math.sin(a), p[1] + m.y * k[1], p[2] - (m.x * k[0]) * Math.sin(a) + (m.z * k[2]) * Math.cos(a)], [s.x * k[0] / 2, s.y * k[1] / 2, s.z * k[2] / 2], r, o); } return c; },
     objet(n, p, r = 0, fn, o = {}) { const g = new THREE.Group(), q = new Forme(); g.name = n; g.position.set(...p); g.rotation.y = r * D; fn(q, g); if (q.n) { g.userData.m = q.mesh(o.mat || (o.emis ? papier({ emis: o.emis }) : M.mat)); g.add(g.userData.m); } G.add(g); M.O[n] = g; g.userData.piece = piece; return g; },
-    image(p, r, l, h, dessin, o = {}) { const t = feuille(l, h, dessin, o.px || 256), m = new THREE.Mesh(new Forme().image([0, 0, 0], l, h).geom(), papier({ image: t, emis: o.emis || 0 })); m.position.set(...p); m.rotation.set((o.rx || 0) * D, r * D, (o.rz || 0) * D, 'YXZ'); m.userData.sansOmbre = 1; m.userData.texture = t; G.add(m); if (o.nom) M.O[o.nom] = m; return m; },
+    image(p, r, l, h, dessin, o = {}) { const t = feuille(l, h, dessin, o.px || 256), m = new THREE.Mesh(new Forme().image([0, 0, 0], l, h).geom(), papier({ image: t, emis: o.emis || 0 })); m.position.set(...p); m.rotation.set((o.rx || 0) * D, r * D, (o.rz || 0) * D, 'YXZ'); m.userData.sansOmbre = 1; m.userData.texture = t; if (o.emis) eclaire(m, 1); G.add(m); if (o.nom) M.O[o.nom] = m; return m; },
     prise(n, p, titre, o = {}) { M.prises[n] = { nom: n, p: new THREE.Vector3(...p), piece, titre, ...o }; },
     fouille(n, p, titre, o = {}) { M.fouilles[n] = { nom: n, p: new THREE.Vector3(...p), piece, titre, type: 'porte', sens: 1.5, texte: '', ...o }; },
-    brille(fn, force = 2, groupe = piece) { const q = new Forme(), mt = papier({ emis: .02 }); fn(q); const m = q.mesh(mt); m.userData.sansOmbre = 1; G.add(m); const o = { m, u: mt.u, force, groupe, k: 1 }; M.brillants.push(o); return o; },
+    brille(fn, force = 2, groupe = piece) { const q = new Forme(), mt = papier({ emis: .02 }); fn(q); const m = q.mesh(mt); eclaire(m); m.userData.sansOmbre = 1; G.add(m); const o = { m, u: mt.u, force, groupe, k: 1 }; M.brillants.push(o); return o; },
     anime(fn) { (M.anims[piece] ||= []).push(fn); },
   }; return c;
 }
@@ -53,7 +55,7 @@ const voisines = {}; { const met = (a, b, x) => { (voisines[a] ||= []).push([b, 
 function ecran(P) { let a = 9, b = 9, c = -9, d = -9, der = 0; for (const p of P) { V.set(p[0], p[1], p[2], 1).applyMatrix4(MVP); if (V.w < .05) { der++; continue; } const x = V.x / V.w, y = V.y / V.w; a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } if (der === 4) return null; return der ? PLEIN : [a, b, c, d]; }
 export function visible(M, cam) {
   MVP.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); const p = cam.position; let ici = M.espace.piece(p.x, p.z, p.y - 1); const S = new Set(), F = new Set([ici]), pile = [[ici, PLEIN, null, 0]]; let n = 0;
-  while (pile.length && n++ < 120) { const [k, r, vient, prof] = pile.pop(); S.add(k); if (prof > 7) continue; for (const [b, x] of voisines[k] || []) { if (x === vient) continue; const po = x.t && M.portes[x.t.id]; F.add(b); if (po && po.a < .02) continue; const pres = x.t && Math.hypot(x.t.milieu.x - p.x, x.t.milieu.z - p.z) < 1.1 && Math.abs(x.t.milieu.y + 1 - p.y) < 2; const e = pres ? PLEIN : ecran(x.P); if (!e) continue; const q = [Math.max(r[0], e[0]), Math.max(r[1], e[1]), Math.min(r[2], e[2]), Math.min(r[3], e[3])]; if (q[2] - q[0] < .002 || q[3] - q[1] < .002) continue; pile.push([b, q, x, prof + 1]); } }
+  while (pile.length && n++ < 120) { const [k, r, vient, prof] = pile.pop(); S.add(k); if (prof > 7) continue; for (const [b, x] of voisines[k] || []) { if (x === vient) continue; const po = x.t && M.portes[x.t.id]; F.add(b); if (po && po.a < .02 && !(x.t.perles && Math.hypot(x.t.milieu.x - p.x, x.t.milieu.z - p.z) < 7)) continue; /* le haut des portes des chambres est ouvert derrière ses perles : on voit la pièce, même porte fermée */ const pres = x.t && Math.hypot(x.t.milieu.x - p.x, x.t.milieu.z - p.z) < 1.1 && Math.abs(x.t.milieu.y + 1 - p.y) < 2; const e = pres ? PLEIN : ecran(x.P); if (!e) continue; const q = [Math.max(r[0], e[0]), Math.max(r[1], e[1]), Math.min(r[2], e[2]), Math.min(r[3], e[3])]; if (q[2] - q[0] < .002 || q[3] - q[1] < .002) continue; pile.push([b, q, x, prof + 1]); } }
   return { S, F };
 }
 function majMaison(M, dt, cam, q = {}) {

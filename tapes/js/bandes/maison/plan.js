@@ -4,7 +4,7 @@ export const E1 = 3.05, E2 = 5.90, TERRAIN = -.45, MUR = .16, EXT = .20; // sols
 export const FAITAGE = 9.40, PENTE = .646; // toit du grenier : hauteur au centre, pente de chaque côté
 
 // Bandes de couleur des murs, du bas vers le haut : [hauteur du haut de la bande, matière, couleur]
-const BAS = '#b4a5bd', MIL = '#686cc6', HT = '#b7a6b9', PL = '#5c2b24';
+const BAS = '#7d6494', MIL = '#5049a0', HT = '#6e5686', PL = '#5c2b24';
 const deux = [[.24, 'veine', PL], [.70, 'crepi', BAS], [1.78, 'crepi', MIL], [9, 'crepi', HT]];
 const unis = (c, pl = '#3a2a2e') => [[.22, 'veine', pl], [9, 'crepi', c]];
 const lambris = [[.16, 'veine', '#c98f52'], [1.02, 'veine', '#7d4f3c'], [9, 'crepi', '#94666a']];
@@ -13,20 +13,20 @@ export const PIECES = {
   hall:       { titre: 'le hall', b: [-2.92, .90, 2.92, 6.85], y: 0, h: 2.85, murs: deux, sans: 'n', sol: ['planches', '#a8764a', 0], plafond: ['crepi', '#6d51a0'], zone: [6, .55] },
   cage:       { nom: 'hall', titre: 'le hall', b: [-2.92, -2.82, 2.92, .90], y: 0, h: 5.70, murs: deux, sans: 's', sol: ['planches', '#a8764a', 0], plafond: ['crepi', '#6d51a0'] },
   cuisine:    { titre: 'la cuisine', b: [-9.25, -1.92, -3.08, 6.85], y: 0, h: 2.85, murs: deux, sol: ['damier', '#fff2dc', 0], plafond: ['crepi', '#70508e'], zone: [6, .75] },
-  salon:      { titre: 'le salon', b: [3.08, -1.92, 9.25, 6.85], y: 0, h: 2.85, murs: deux, sol: ['planches', '#8a5434', 1], plafond: ['crepi', '#8c4f7c'], zone: [6, .35] },
-  cagibi:     { titre: 'le cagibi', b: [-9.25, -8.40, -3.08, -2.08], y: 0, h: 2.85, murs: [[.24, 'veine', PL], [9, 'crepi', '#b9a0ac']], sol: ['planches', '#96694a', 0], plafond: ['crepi', '#7d5a94'], zone: [5, .55] },
-  bains:      { titre: 'la salle de bains', b: [-2.92, -8.40, .94, -2.98], y: 0, h: 2.85, murs: deux, sol: ['carreaux', '#6a70c8', 0], plafond: ['crepi', '#8f8ad0'], zone: [4, 1] },
-  infirmerie: { titre: 'l’infirmerie', b: [1.10, -8.40, 2.92, -2.98], y: 0, h: 2.85, murs: [[.24, 'veine', PL], [9, 'crepi', '#a99ac4']], sol: ['planches', '#96694a', 1], plafond: ['crepi', '#7d5a94'], zone: [3, .7] },
-  hobby:      { titre: 'la salle des hobbies', b: [3.08, -8.40, 9.25, -2.08], y: 0, h: 2.85, murs: [[.26, 'veine', '#4a2620'], [9, 'crepi', '#8f7078']], sol: ['planches', '#8f5f38', 0], plafond: ['crepi', '#6d5164'], zone: [6, .4] },
+  salon:      { titre: 'le salon', b: [3.08, -1.92, 9.25, 6.85], y: 0, h: 2.85, murs: deux, sol: ['planches', '#8a5434', 0], plafond: ['crepi', '#8c4f7c'], zone: [6, .35] },
+  cagibi:     { titre: 'le cagibi', b: [-9.25, -8.40, -3.08, -2.08], y: 0, h: 2.85, murs: [[.24, 'veine', PL], [9, 'crepi', '#785e82']], sol: ['planches', '#96694a', 0], plafond: ['crepi', '#7d5a94'], zone: [5, .55] },
+  bains:      { titre: 'la salle de bains', b: [-2.92, -8.40, .94, -2.98], y: 0, h: 2.85, murs: deux, sol: ['carreaux', '#5a5cae', 0], plafond: ['crepi', '#6a5fa8'], zone: [4, 1] },
+  infirmerie: { titre: 'l’infirmerie', b: [1.10, -8.40, 2.92, -2.98], y: 0, h: 2.85, murs: [[.24, 'veine', PL], [9, 'crepi', '#7f709e']], sol: ['planches', '#96694a', 1], plafond: ['crepi', '#7d5a94'], zone: [3, .7] },
+  hobby:      { titre: 'la salle des hobbies', b: [3.08, -8.40, 9.25, -2.08], y: 0, h: 2.85, murs: [[.26, 'veine', '#4a2620'], [9, 'crepi', '#543c48']], sol: ['planches', '#86572f', 0], plafond: ['crepi', '#533b4c'], zone: [6, .4] },
   couloirG:   { titre: 'le couloir de gauche', b: [-4.90, -8.40, -3.08, 6.85], y: E1, h: 2.65, murs: lambris, sol: ['planches', '#8a5642', 0], plafond: ['planches', '#3a2536'], zone: [5, .35] },
   couloirD:   { titre: 'le couloir de droite', b: [3.08, -8.40, 4.90, 6.85], y: E1, h: 2.65, murs: lambris, sol: ['planches', '#8a5642', 0], plafond: ['planches', '#3a2536'], zone: [5, .35] },
   mezzanine:  { titre: 'la mezzanine', b: [-2.92, .90, 2.92, 6.85], y: E1, h: 2.65, murs: lambris, sans: 'n', sol: ['planches', '#8a5642', 0], plafond: ['planches', '#3a2536'], zone: [5, .4] },
-  daniel:     { titre: 'la chambre de Daniel', b: [-9.25, -8.40, -5.06, -3.42], y: E1, h: 2.65, murs: { d: unis('#7a5598'), e: unis('#cdb396') }, sol: ['boucle', '#d1481c', 0], plafond: ['crepi', '#4f3a6c'], zone: [4, .15] },
-  claire:     { titre: 'la chambre de Claire', b: [-9.25, -3.26, -5.06, 1.72], y: E1, h: 2.65, murs: { d: unis('#5b6f98'), e: unis('#9dbd62') }, sol: ['boucle', '#1f5a28', 0], plafond: ['crepi', '#26402c'], zone: [4, .15] },
-  engel:      { titre: 'la chambre d’Engel', b: [-9.25, 1.88, -5.06, 6.85], y: E1, h: 2.65, murs: { d: unis('#7d4f66'), e: unis('#d9ad4b') }, sol: ['boucle', '#7a4214', 0], plafond: ['crepi', '#5a3b52'], zone: [4, .15] },
-  sofia:      { titre: 'la chambre de Sofia', b: [5.06, -8.40, 9.25, -3.42], y: E1, h: 2.65, murs: unis('#b3a3d6'), sol: ['boucle', '#e6d2ac', 0], plafond: ['crepi', '#5a55b8'], zone: [4, .15] },
-  biscuit:    { titre: 'la chambre de Biscuit', b: [5.06, -3.26, 9.25, 1.72], y: E1, h: 2.65, murs: unis('#6f9af0'), sol: ['boucle', '#c9a273', 0], plafond: ['crepi', '#33385f'], zone: [4, .15] },
-  anova:      { titre: 'la chambre d’Anova', b: [5.06, 1.88, 9.25, 6.85], y: E1, h: 2.65, murs: unis('#5e4cc4'), sol: ['boucle', '#a82a52', 0], plafond: ['crepi', '#3a2c6e'], zone: [4, .15] },
+  daniel:     { titre: 'la chambre de Daniel', b: [-9.25, -8.40, -5.06, -3.42], y: E1, h: 2.65, murs: { d: unis('#674f96'), e: unis('#a98d86') }, sol: ['boucle', '#98361f', 0], plafond: ['crepi', '#4f3a6c'], zone: [4, .15] },
+  claire:     { titre: 'la chambre de Claire', b: [-9.25, -3.26, -5.06, 1.72], y: E1, h: 2.65, murs: { d: unis('#4e5f88'), e: unis('#8ea35c') }, sol: ['boucle', '#184220', 0], plafond: ['crepi', '#26402c'], zone: [4, .15] },
+  engel:      { titre: 'la chambre d’Engel', b: [-9.25, 1.88, -5.06, 6.85], y: E1, h: 2.65, murs: { d: unis('#7d4f66'), e: unis('#b48c50') }, sol: ['boucle', '#5c3012', 0], plafond: ['crepi', '#5a3b52'], zone: [4, .15] },
+  sofia:      { titre: 'la chambre de Sofia', b: [5.06, -8.40, 9.25, -3.42], y: E1, h: 2.65, murs: unis('#7159a0'), sol: ['boucle', '#e6d2ac', 0], plafond: ['crepi', '#4a449c'], zone: [4, .15] },
+  biscuit:    { titre: 'la chambre de Biscuit', b: [5.06, -3.26, 9.25, 1.72], y: E1, h: 2.65, murs: unis('#4a58e0'), sol: ['boucle', '#c9a273', 0], plafond: ['crepi', '#17123c'], zone: [4, .15] },
+  anova:      { titre: 'la chambre d’Anova', b: [5.06, 1.88, 9.25, 6.85], y: E1, h: 2.65, murs: unis('#4527a4'), sol: ['boucle', '#85233c', 0], plafond: ['crepi', '#3a2c6e'], zone: [4, .15] },
   grenier:    { titre: 'le grenier de Simon et Alice', b: [-4.70, -6.60, 4.70, 6.75], y: E2, h: 3.5, toit: true, sol: ['planches', '#8a5a34', 1], zone: [6, .3] },
 };
 export const NOMS = Object.keys(PIECES), nomDe = k => PIECES[k]?.nom || k;
@@ -103,7 +103,7 @@ export const LAMPES = L.map((l, i) => ({ id: l.g + '-' + L.slice(0, i).filter(x 
 // interrupteurs : [x, y, z, angle en degrés, face vers +z à 0]
 export const INTERRUPTEURS = { hall: [2.92, 1.30, 5.6, -90], cuisine: [-3.08, 1.30, 3.75, -90], salon: [3.08, 1.30, 3.65, 90], cagibi: [-4.35, 1.30, -2.08, 180], bains: [-2.92, 1.30, -6.0, 90], infirmerie: [2.92, 1.30, -5.25, -90], hobby: [7.50, 1.30, -2.08, 180], couloirG: [-3.08, E1 + 1.30, -1.10, -90], couloirD: [3.08, E1 + 1.30, -1.10, 90], mezzanine: [1.0, E1 + 1.30, 6.85, 180], daniel: [-5.06, E1 + 1.30, -5.70, -90], claire: [-5.06, E1 + 1.30, -.55, -90], engel: [-5.06, E1 + 1.30, 4.85, -90], sofia: [5.06, E1 + 1.30, -4.45, 90], biscuit: [5.06, E1 + 1.30, 1.40, 90], anova: [5.06, E1 + 1.30, 4.85, 90], grenier: null };
 // lanternes du jardin : potences en L
-export const LANTERNES = [{ id: 'allee', x: -5.2, z: 12.4, dir: 0, vraie: true }, { id: 'portail', x: 6.4, z: 19.5, dir: 180, vraie: true }, { id: 'est', x: 13.2, z: 11.2, dir: 180, vraie: true }, { id: 'ouest', x: -13.4, z: 3.2, dir: 0, vraie: true }, { id: 'arriere', x: -8.6, z: -12.6, dir: 0, vraie: true }, { id: 'remise', x: 9.8, z: -12.8, dir: 180, vraie: true }];
+export const LANTERNES = [{ id: 'allee', x: -5.2, z: 12.4, dir: 0, vraie: true }, { id: 'portail', x: 6.4, z: 19.5, dir: 0, vraie: true }, { id: 'est', x: 13.2, z: 11.2, dir: 180, vraie: true }, { id: 'ouest', x: -13.4, z: 3.2, dir: 0, vraie: true }, { id: 'arriere', x: -8.6, z: -12.6, dir: 0, vraie: true }, { id: 'remise', x: 9.8, z: -12.8, dir: 180, vraie: true }];
 
 // ── jardin
 export const JARDIN = { x0: -20, z0: -17.5, x1: 20, z1: 27 };

@@ -29,7 +29,7 @@ void main(){
  a *= uTeinte; vec3 m = texture(uMat, vec3(vUv / TA[k], float(k))).rgb, f = texture(uMat, vec3(vUv / .7, 33.)).rgb;
  bool neuf = k >= 34; a *= mix(1., m.r / .78, neuf ? 1. : .85) * mix((.72 + .56 * f.r) * (1. - .10 * f.b) * (1. - .16 * f.g), 1., uCv); float encre = neuf ? 0. : m.b * mix(.72, .30, uCv);
  if (uCv > .5) { // relief : la matière penche la surface, assez pour accrocher la lumière rasante
-  float hh = neuf ? m.b : m.r; vec3 dx = dFdx(vW), dy = dFdy(vW); float dl = distance(vW, cameraPosition), am = (neuf ? .0042 : .0016) * (1. - smoothstep(5., 16., dl)); if (am > 0.) { vec3 r1 = cross(dy, N), r2 = cross(N, dx); float det = dot(dx, r1); vec3 gr = (det < 0. ? -1. : 1.) * (dFdx(hh) * r1 + dFdy(hh) * r2) * am; N = normalize(max(abs(det), 1e-9) * N - gr); } }
+  float hh = neuf ? m.b : m.r; vec3 dx = dFdx(vW), dy = dFdy(vW); float dl = distance(vW, cameraPosition), am = (k == 34 ? .0011 : neuf ? .0042 : .0016) * (1. - smoothstep(5., 16., dl)); if (am > 0.) { vec3 r1 = cross(dy, N), r2 = cross(N, dx); float det = dot(dx, r1); vec3 gr = (det < 0. ? -1. : 1.) * (dFdx(hh) * r1 + dFdy(hh) * r2) * am; N = normalize(max(abs(det), 1e-9) * N - gr); } }
  vec3 N0 = normalize(vN); if (!gl_FrontFacing) N0 = -N0; int pi = pieceDe(vW + N0 * .07); float dehors = pi == ${NP} ? 1. : 0., eau = uMouil * dehors * smoothstep(.2, .8, N.y); a *= 1. - .35 * eau; float gl = max(m.g * .45, eau * .85);
  vec4 A = uPAmb[pi]; vec3 amb = A.rgb * mix(.74 + .26 * N.y, .86 - .34 * N.y, uCv * (1. - dehors)) * (1. + .22 * max(0., dot(N, V)));
  vec3 dif = vec3(0.); float spe = 0.;
