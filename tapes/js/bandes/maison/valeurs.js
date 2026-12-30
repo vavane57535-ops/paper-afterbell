@@ -12,9 +12,13 @@ const NORMAL = {
   // directeur : pression de 0 à 100
   menaceMax: 80, menaceMin: 25, absence: [38, 62], vide: 45, laisse: 13,
   vies: 2, guerit: 55, repit: 24, sauf: 8,
+  // tourner autour d'un meuble. tour : angle parcouru autour du même meuble (radians) ; duree : ou bien ce temps à jouer au chat et à la souris ; pres : à quelle distance du meuble cela compte ; repos : répit entre deux réponses.
+  // annonce : hache levée avant de casser ; glisse, lance, reprend : vitesse des gestes (1 = normale) ; vol : vitesse de la hache ; rayon : à quelle distance de son trajet elle blesse ; poing : portée du bras de métal ; sansArme : allure sans hache ; apres… : temps perdu ensuite.
+  cercle: { tour: 5.8, duree: 4.6, pres: 1.3, repos: 3.4, annonce: .55, apresCasse: .9, glisse: 1, apresGlisse: .75, lance: 1.1, vol: 10, rayon: .36, poing: .92, sansArme: .92, reprend: 1 },
 };
 const HISTOIRE = {
   ...NORMAL, mode: 'histoire', ronde: .85, alerte: 1.25, coin: 2.4, course: 2.75, courseDehors: 3.0, premiere: 2.6, cone: 95, vueClair: 10, vueNoir: 3.4, repereProche: .9, repereLoin: 2.6, oubli: .9, fige: 1.2, portee: 1.4, poursuiteMax: 22, cherche: 14, fouille: [.10, .22, .50], souffle: 13, tolere: 1.8,
   bruit: { ...NORMAL.bruit, marche: 2.6, course: 6, claque: 9, chute: 8, pince: 11, tiroir: 5 }, menaceMax: 65, absence: [55, 80], vies: 3, guerit: 35, repit: 34, sauf: 11,
+  cercle: { ...NORMAL.cercle, tour: 7, duree: 6, repos: 6, annonce: .75, apresCasse: 1.3, apresGlisse: 1.1, lance: .95, vol: 8.5, rayon: .30, poing: .85, sansArme: .85, reprend: .9 },
 };
 export const valeurs = mode => mode === 'histoire' ? HISTOIRE : NORMAL;

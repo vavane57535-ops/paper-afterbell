@@ -50,3 +50,13 @@ J.atlas = JSON.parse(fs.readFileSync(path.join(src, '../affiches.json'))); // pl
 J.reperes = Object.fromEntries(Object.entries(E.j.reperes).filter(([n]) => /^(p_(hall|classe|maths|classe_maths|toilettes|info|hall_info|hall_direction|patio_s|cf_no|couloir_alice)|cache\d+)(_b)?$/.test(n)).map(([n, r]) => [n, { p: [r.p[0], r.p[1], +(r.p[2] + D).toFixed(3)], r: r.r }]));
 fs.writeFileSync(path.join(res, 'ecole.bin'), Buffer.concat(out)); fs.writeFileSync(path.join(res, 'ecole.json'), JSON.stringify(J)); fs.copyFileSync(path.join(src, '../affiches.webp'), path.join(res, 'ecole_affiches.webp'));
 console.log(Object.keys(J.objets).length, 'objets', Object.values(J.poses).flat().length, 'poses', tri, 'triangles de murs', (o / 1e6).toFixed(2), 'Mo');
+
+
+// ── Deuxième paquet, pour l'école entière (js/bandes/ecole) : res/bal.bin + res/bal.json = les meubles absents du premier ; res/ecole_poses.json = la place de tous les meubles, pièce par pièce.
+// L'introduction ne charge que le premier et les places. Les murs, portes, fenêtres et lampes ne sont pas repris : le jeu les construit lui-même.
+{ out.length = 0; o = 0; const deja = new Set(Object.keys(J.objets)), J2 = { objets: {} }, P = {}, NON = /^(cadre_porte|fenetre|fausse_fenetre|porte|grande_porte|grille_battant|neon|suspension|plafonnier|applique|projecteur|gyrophare|viande|combine|sonnerie|casier_c)/;
+  const range2 = n => { const g = E.j.objets[n]; J2.objets[n] = range(E, g, { luit: LUISENT.test(n) || /^(bougie|servante|coiffeuse|lampe_verte|ordinateur|mur_ecrans|tele$|distributeur|micro_annonce)/.test(n) }); if (g.verre) J2.objets[n].verre = range(E, g.verre); };
+  for (const n in E.j.poses) { if (NON.test(n)) continue; if (!deja.has(n)) range2(n); for (const p of E.j.poses[n]) { const zone = z0[p[8]].nom, dehors = zone === 'cour' || zone === 'rue'; (P[zone] ||= []).push([n, ...p.slice(0, 8).map((x, i) => +(x + (i === 2 ? D : i === 1 && dehors ? .45 : 0)).toFixed(i < 3 ? 3 : 4)), p[9]]); } } // dehors, le sol du jeu est à y = 0
+  J2.verres = { vitrine_trophees: range(E, E.j.objets.vitrine_trophees.verre) }; // la vitre de la vitrine du hall
+  fs.writeFileSync(path.join(res, 'bal.bin'), Buffer.concat(out)); fs.writeFileSync(path.join(res, 'bal.json'), JSON.stringify(J2)); fs.writeFileSync(path.join(res, 'ecole_poses.json'), JSON.stringify(P));
+  console.log('second paquet :', Object.keys(J2.objets).length, 'objets', Object.values(P).flat().length, 'places', (o / 1e6).toFixed(2), 'Mo'); }

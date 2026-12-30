@@ -29,7 +29,7 @@ export const ETAPES = {
   casier: { p: [-17.9, -13.5, -PI / 2], sauve: 1, torche: 1, A: avec({ classeA: F1, entre: { a: 1.35 }, classeB: { a: 1.5 } }, { neons: NOIR, nerfs: NOIR }) }, porte: { p: [-9.1, -12.5, PI / 2], sauve: 1, torche: 1, A: avec({ classeA: F1, entre: { a: 1.35 }, classeB: { a: 1.5 }, ...ROMPUE }, { neons: NOIR, nerfs: NOIR }) },
 };
 const etatNeuf = () => ({ v: 1, etape: 'depart', phase: 'depart', temps: 0, objectif: null, faits: { morts: 0, mortsEtape: {} }, indices: {}, releve: [], uniques: [], joueur: { x: 0, y: 0, z: 0, l: 0, t: 0 }, message: { entendu: false, ecoutes: 0 }, photo: null });
-const SOLS = { terre: 'pas_feuilles', asphalte: 'pas_gravier', carrelage: 'pas_carrelage', lino: 'pas_carrelage', parquet: 'pas_parquet' };
+const SOLS = { terre: 'pas_feuilles', sol_terre: 'pas_feuilles', herbe: 'pas_herbe', sol_herbe: 'pas_herbe', asphalte: 'pas_gravier', gravier: 'pas_gravier', pierre: 'pas_gravier', beton: 'pas_gravier', carrelage: 'pas_carrelage', carreaux: 'pas_carrelage', damier: 'pas_carrelage', lino: 'pas_carrelage', parquet: 'pas_parquet', bois: 'pas_parquet' };
 const CHEMIN = [[4, -12.8], [-16.8, -12.8], [-16.8, -31.9]]; // le couloir, du hall à la porte : la nuit l'avale dans ce sens
 const LONG = 20.8 + 19.1, surChemin = u => u < 20.8 ? [4 - u, -12.8] : [-16.8, -12.8 - (u - 20.8)], abscisse = p => p.x > -15.2 ? 4 - p.x : 20.8 + Math.max(0, -12.8 - p.z);
 const SONS = ['pas_feuilles', 'pas_herbe', 'pas_gravier', 'pas_carrelage', 'pas_parquet', 'foret_rouge', 'halete', 'poursuite', 'poursuite_2', 'ombre_glisse', 'ombre_cri', 'ombre_murmure', 'branche', 'arbre_tombe', 'sursaut_foret', 'main_abat', 'yiero_souffle', 'yiero_tourne', 'mort', 'tele_neige', 'coeur_vite', 'drone_bas', 'couloir_vide', 'ampoule_claque', 'porte_coup', 'barre_porte', 'piqure', 'sursaut_4'];
@@ -38,6 +38,10 @@ const SONS2 = ['porte_ecole', 'porte_ouvre', 'porte_pousse', 'toc_porte', 'lampe
 // l'encre des ombres : dans la forêt, un liseré rouge et des yeux plus gros, sinon elles se perdent dans le noir ; dans l'école la lampe suffit, et des hachures plus douces
 const BOIS = { bord: [.013, .0016, .0012], gros: 1.6 }, MURS = { bord: null, gros: 1.25, grat: .4 };
 const FENETRE = { bord: [.07, .010, .006], gros: 2.6, grat: .12 }; // derrière un carreau : la lune la détoure
+
+// les pièces portent les noms du plan de l'école ; l'histoire, elle, ne connaît que cinq endroits
+const ENDROITS = { hall: 'hall', boucle_s: 'couloir', boucle_o: 'couloir', boucle_n: 'couloir', boucle_e: 'couloir', maths: 'classeA', classe: 'classeB' }, endroit = n => ENDROITS[n] || 'dehors';
+class AcoustiqueAvant extends Acoustique { zone(x, z, y) { return endroit(super.zone(x, z, y)); } }
 
 export class Avant {
   constructor(ctx) {
@@ -50,11 +54,11 @@ export class Avant {
     await chargeObjets(this.base); const A = this.A = await construitAvant({ scene: this.scene, lum: this.lum, rendu: this.rendu, base: this.base }), E = this.espace = A.espace, P = this.portes = A.portes; this.inter = new Interactions(E);
     this.ordres = commandes(this.ent, this); this.joueur = new Joueur(this.cam, E, this.ordres); this.joueur.surPas = (a, s) => this.pas(a, s);
     this.D = new Dialogue(this, TEXTES, {}); this.D.moi = { v: 'noa', q: 'Noa' };
-    this.torche = this.lum.ajoute({ nom: 'torche', type: 'cone', d: new V(0, 0, -1), couleur: new THREE.Color('#ffe9c8'), force: 3.4, portee: 18, cone: 50, taille: 2, dyn: true, prio: 5, niveau: 0, allumee: false });
+    this.torche = this.lum.ajoute({ nom: 'torche', type: 'cone', d: new V(0, 0, -1), couleur: new THREE.Color('#ffe9c8'), force: 3.7, portee: 20, cone: 56, taille: 2, dyn: true, prio: 5, niveau: 0, allumee: false });
     const prise = O => this.meurt('ombre', O); this.meute = new Meute(this, 5, { surTouche: prise }); this.meute.surTouche = prise; this.rode = new Ombre(this, { ech: 1.06 }); this.yiero = new Yiero(this, { ech: 9.6 }); this.poing = new Main(this, {}); this.eleves = new Eleves(this, A.places); this.glitch = new PorteGlitch(this, { p: A.L.glitch.p, l: A.L.glitch.l, mur: { g: 1.7, d: 1.7, h: 3.3 }, portee: 11 });
     for (const x of [this.meute, this.rode, this.yiero, this.poing, this.eleves]) await x.charge(); this.vitres = regards(); this.scene.add(this.vitres); this.neige = neige(); this.scene.add(this.neige); this.lampeMain = tenue(); this.main.add(this.lampeMain); this.gestes();
     const ouv = (n, k = 1) => () => { const a = lim(P[n].a / .8); return { g: mix(.16, 1, a) * k, lp: mix(700, 15000, a) }; }, libre = (g = 1) => () => ({ g, lp: 14000 });
-    this.acou = new Acoustique(E, { zones: { dehors: { t: 14, dur: .12 }, hall: { t: 10, dur: .85 }, couloir: { t: 8, dur: .8 }, classeA: { t: 7, dur: .5 }, classeB: { t: 7, dur: .5 } }, passages: [{ a: 'dehors', b: 'hall', x: 0, z: 0, y: 1.4, passe: ouv('entree') }, { a: 'hall', b: 'couloir', x: 0, z: -11, y: 1.6, passe: libre() }, { a: 'couloir', b: 'classeA', x: -18.6, z: -29.8, y: 1.4, passe: ouv('classeA') }, { a: 'couloir', b: 'classeB', x: -18.6, z: -13.4, y: 1.4, passe: ouv('classeB') }, { a: 'classeA', b: 'classeB', x: -20, z: -21.6, y: 1.4, passe: ouv('entre') }] });
+    this.acou = new AcoustiqueAvant(E, { zones: { dehors: { t: 14, dur: .12 }, hall: { t: 10, dur: .85 }, couloir: { t: 8, dur: .8 }, classeA: { t: 7, dur: .5 }, classeB: { t: 7, dur: .5 } }, passages: [{ a: 'dehors', b: 'hall', x: 0, z: 0, y: 1.4, passe: ouv('entree') }, { a: 'hall', b: 'couloir', x: 0, z: -11, y: 1.6, passe: libre() }, { a: 'couloir', b: 'classeA', x: -18.6, z: -29.8, y: 1.4, passe: ouv('classeA') }, { a: 'couloir', b: 'classeB', x: -18.6, z: -13.4, y: 1.4, passe: ouv('classeB') }, { a: 'classeA', b: 'classeB', x: -20, z: -21.6, y: 1.4, passe: ouv('entre') }] });
     if (this.sons.ctx) { installeBabil(this.sons); await this.sons.precharge(SONS); this.sons.precharge(SONS2); }
   }
   // ── reprise, enregistrement
@@ -303,7 +307,7 @@ export class Avant {
 
   // ═════════ une image
   maj(dt) {
-    const J = this.joueur, A = this.A, c = this.cam.position, f = this.e.faits; this.t += dt; this.e.temps += dt; this.zone = this.espace.piece(c.x, c.z, Math.max(c.y - 1, 0)); const la = this.zone === 'dehors';
+    const J = this.joueur, A = this.A, c = this.cam.position, f = this.e.faits; this.t += dt; this.e.temps += dt; this.zone = endroit(this.espace.piece(c.x, c.z, Math.max(c.y - 1, 0))); const la = this.zone === 'dehors';
     if (la) { this.s = A.pres(J.p.x, J.p.z).s; this.avance += ((this.s - this.sP) / Math.max(dt, 1e-3) - this.avance) * Math.min(1, dt * 2.5); this.sP = this.s; } this.elan = Math.max(0, this.elan - dt); this.sous = J.bas && this.dessous(); if (this.baisse && (!this.ent.tenu('courir') || this.franchi)) this.baisse = false; this.franchi = false; if (this.redresse && !this.sous) { this.redresse = false; J.bas = false; }
     if (!this.mort && !this.fini) { if (J.cache && this.t - this.tCache > 1.2) this.pousse(dt); if (f.lampe && !J.cache && this.ent.presse('lampe') && !this.fils.actif('allume') || ETAPES[this.e.etape].torche && !J.cache && this.ent.presse('lampe')) { this.torcheOn = !this.torcheOn; this.son('lampe_clic', { v: .6 }); } }
     // au premier élan, sans souris, les pieds suivent le sentier

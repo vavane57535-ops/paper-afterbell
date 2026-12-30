@@ -186,3 +186,104 @@ Dans `js/bandes/maison/textes.js`.
 | Z01 | Daniel | par un haut-parleur |  | C’est Daniel. On est arrivés. |
 | Z02 | Daniel | par un haut-parleur |  | On est chez Aiden, au chalet. Alice dort. |
 | Z03 | Daniel | par un haut-parleur |  | Rappelle-moi, Claire. |
+
+# Cassette 02 : La dernière danse
+
+Dans `js/bandes/bal/textes.js`.
+
+**Écrit à l’écran, début** : 31 octobre. Le bal de l’école. / Tu es Bleuette. Ce soir, tu es un vampire.
+
+**Écrit à l’écran, minuit** : Bleuette s’en est sortie. / Alice a fini sa danse. Il n’y a plus d’école pour la retenir.
+
+**Écrit à l’écran, invitation** : Bleuette s’en est sortie. / Huit élèves ont pu sortir avec elle.
+
+**Objectifs affichés, un seul à la fois** : Rejoins Simon près de la scène · Prends la photo du groupe · Apporte les pansements à Elly · Retourne au bal · Ne bouge plus · Sors du gymnase · COURS · Cache-toi · Ouvre la sortie de secours du gymnase · Lis le mot sur la porte · Prends la clé dans la chambre d’Alice · Rapporte la clé au gymnase · Ouvre la sortie de secours · Sors dehors
+
+## Le bal
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| L01 | Lysia | en face |  | Bouh ! Alors, on a eu peur ? |
+| B01 | Bleuette | en face |  | Même pas. Tu as vu tes tresses ? |
+| S01 | Simon | en face |  | Bleuette ! Enfin ! On t’attendait pour la photo. |
+| S02 | Simon | en face |  | Tiens, prends l’appareil. Moi, je fais le beau. |
+| B02 | Bleuette | en face |  | Serrez-vous un peu. |
+| S03 | Simon | en face |  | Alors ? Je suis beau ? |
+| B03 | Bleuette | en face |  | C’est qui, derrière ? Tout au fond. |
+| L02 | Lysia | en face |  | Personne n’est aussi grand, ici. |
+| S04 | Simon | en face |  | Un prof déguisé. Ou une citrouille sur un balai. |
+| U01 | Usayuko | en face |  | Bleuette ? Elly n’a plus de pansements. |
+| U02 | Usayuko | en face |  | Tu peux les lui porter ? Elle est à l’infirmerie. |
+| B04 | Bleuette | en face |  | J’y vais. Gardez-moi du punch. |
+| B05 | Bleuette | en face | ramassée au stand de maquillage | Une invitation. Sans nom. |
+| B06 | Bleuette | en face |  | Quelqu’un a oublié d’inviter quelqu’un. |
+| B07 | Bleuette | en face | glissée sous la porte d’Alice | Voilà. Comme ça, personne n’est oublié. |
+| B08 | Bleuette | en face | au bout du couloir d’Alice | Il y a quelqu’un, là-bas ? |
+| B09 | Bleuette | en face | devant le couloir d’Alice, avant minuit | Je n’entre pas là. |
+
+## L'infirmerie
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E01 | Elly | en face |  | Mes pansements ! Tu me sauves la soirée. |
+| B10 | Bleuette | en face | on l’a vue | Quelqu’un dansait dans le couloir d’Alice. |
+| B11 | Bleuette | en face | on n’a rien vu | Pourquoi il est tout noir, le couloir du fond ? |
+| E02 | Elly | en face |  | C’est chez Alice. Elle adore danser. |
+| E03 | Elly | en face |  | Mais elle ne supporte pas qu’on l’oublie. |
+| E04 | Elly | en face |  | Alors le soir du bal, Fen reste près d’elle. |
+| B12 | Bleuette | en face |  | Et sa porte est fermée ? |
+| E05 | Elly | en face |  | Bien sûr. Personne ne va là-bas. |
+| E06 | Elly | en face |  | File, tu vas rater la dernière danse. |
+| G01 | Miss Grace | par un haut-parleur |  | Votre attention. Restez calmes. Alice est sortie de sa |
+| B13 | Bleuette | en face |  | La musique s’est arrêtée. |
+| B14 | Bleuette | en face |  | Simon ? Lysia ? |
+
+## La règle
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A01 | Alice | en face |  | Un bal n’est pas un bal sans la princesse Alice. |
+| A02 | Alice | en face |  | Vous avez oublié de m’inviter. |
+| A02b | Alice | en face | l’invitation a été glissée | Une seule personne m’a invitée. Une seule. |
+| A03 | Alice | en face |  | On va danser. Quand la musique s’arrête, plus personne ne bouge. |
+| A04 | Alice | en face |  | Toi. Tu as bougé. |
+| S05 | Simon | en face |  | Hé ! Par ici ! |
+| S06 | Simon | en face |  | Cours, Bleuette ! |
+| A05 | Alice | en face |  | Tu m’as marché sur le pied. |
+| A06 | Alice | en face |  | Encore. En rythme, cette fois. |
+
+## Le haut-parleur
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E10 | Elly | par un haut-parleur |  | Bleuette ? C’est Elly. Ne parle pas, écoute. |
+| E11 | Elly | par un haut-parleur |  | Fen arrive. Elle seule peut arrêter Alice. |
+| E12 | Elly | par un haut-parleur |  | Elle est dehors, derrière la sortie du gymnase. |
+| E13 | Elly | par un haut-parleur |  | Ouvre-lui. Et si la musique s’arrête, ne bouge plus. |
+| F01 | Fen | en face |  | Ouvre… C’est fermé, de mon côté. |
+| B20 | Bleuette | en face |  | C’est fermé à clé ! |
+| F02 | Fen | en face |  | Il faut la clé. Vite. Avant minuit. |
+| B21 | Bleuette | en face |  | Frigy… Il a tout fermé pour rire. |
+| B22 | Bleuette | en face |  | La clé est chez Alice. |
+| A10 | Alice | en face |  | Qui est entré chez moi ? |
+| A11 | Alice | en face |  | Tu veux jouer ? D’accord. |
+| B23 | Bleuette | en face |  | Elle est repartie. |
+| B24 | Bleuette | en face |  | Les portes rouges se sont fermées. |
+| E20 | Elly | par un haut-parleur |  | Ne touche pas les ombres. Elle les sent. |
+| F03 | Fen | en face |  | Je t’entends ! Tourne la clé ! |
+| F04 | Fen | en face |  | Encore ! Elle est dure ! |
+| F05 | Fen | en face |  | Le dernier tour ! Vas-y ! |
+
+## Les fins
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| F10 | Fen | en face |  | Alice ! Ça suffit. On rentre. |
+| A20 | Alice | en face |  | Il est minuit passé, Fen. |
+| F11 | Fen | en face |  | Bleuette… cours. |
+| B30 | Bleuette | en face |  | Fen ? |
+| A30 | Alice | en face |  | Tu m’as invitée. |
+| A31 | Alice | en face |  | Personne ne m’invite jamais. |
+| A32 | Alice | en face |  | Une chanson. La porte reste ouverte une chanson. |
+| B31 | Bleuette | en face |  | Sortez ! Tous ! Vite ! |
+| F12 | Fen | en face | fin cachée | Alice… tu trembles. |

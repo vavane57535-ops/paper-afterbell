@@ -27,9 +27,10 @@ export const foulee = (v, r) => mix(Math.min(1.36, 1.27 * Math.pow(Math.max(.12,
 /* ── poses : fonctions pures qui remplissent un objet de canaux ──
    p* bassin (décalage) ; b* bassin, c* colonne, t* torse : t tangage (+ = penché devant), l lacet, r roulis (+ = penché vers la hache)
    eG/eD épaules [baisse, avance] ; bD aD bras et avant-bras droits ; h manche de la hache (vers le fer), f tranchant ; gl glissement du poing vers le bout du manche
-   bG aG bras gauche, kG pouce gauche, dG doigts repliés ; ht hr tête (ajouts) */
+   bG aG bras gauche, kG pouce gauche, dG doigts repliés ; ht hr tête (ajouts)
+   kf part des pieds tenus par le geste (0 = au sol) ; fG fD chevilles [côté, hauteur, devant], pG pD bout du pied baissé (degrés) */
 const ORT = .60; // pliure maximale de la semelle (radians)
-const vide = () => ({ px: 0, py: 0, pz: 0, bt: 0, bl: 0, br: 0, ct: 0, cl: 0, cr: 0, tt: 0, tl: 0, tr: 0, eG: [0, 0], eD: [0, 0], bD: [0, 0, 0], aD: [0, 0, 0], h: [0, 0, 0], f: [0, 0, 0], gl: 0, bG: [0, 0, 0], aG: [0, 0, 0], kG: [0, 0, 0], dG: 0, ht: 0, hr: 0 });
+const vide = () => ({ px: 0, py: 0, pz: 0, bt: 0, bl: 0, br: 0, ct: 0, cl: 0, cr: 0, tt: 0, tl: 0, tr: 0, eG: [0, 0], eD: [0, 0], bD: [0, 0, 0], aD: [0, 0, 0], h: [0, 0, 0], f: [0, 0, 0], gl: 0, bG: [0, 0, 0], aG: [0, 0, 0], kG: [0, 0, 0], dG: 0, ht: 0, hr: 0, kf: 0, fG: [0, 0, 0], fD: [0, 0, 0], pG: 0, pD: 0 });
 function melange(o, a, b, k) { for (const n in o) { const x = a[n], y = b[n]; if (typeof x === 'number') o[n] = x + (y - x) * k; else for (let i = 0; i < x.length; i++) o[n][i] = x[i] + (y[i] - x[i]) * k; } return o; }
 // direction d'un bras qui pend : av vers l'avant, ec vers l'extérieur ; s = +1 gauche, -1 droite
 const pend = (o, s, av, ec) => { av *= DEG; ec *= DEG; o[0] = s * Math.sin(ec); o[1] = -Math.cos(ec) * Math.cos(av); o[2] = Math.cos(ec) * Math.sin(av); return o; }, met = (o, x, y, z) => { o[0] = x; o[1] = y; o[2] = z; return o; };
@@ -92,10 +93,41 @@ export const GESTES = {
     [.80, { pz: .060, py: -.045, bt: 15, bl: 12, ct: 22, cl: 20, tt: 28, tl: 28, tr: 5, cr: 2, eD: [-4, 30], bD: [-.40, -.10, .91], aD: [.22, .20, .96], h: [.44, .24, .86], f: [.82, -.32, -.46], gl: 0, bG: [.30, -.10, .95], aG: [-.10, .30, .95], kG: [-.95, .1, 0], dG: .05, ht: 6 }, doux],
     [1.10, { pz: -.010, py: -.060, bt: 10, bl: 2, ct: 14, cl: 4, tt: 12, tl: 4, tr: 9, cr: 5, eD: [-2, 26], bD: [-.46, -.10, .88], aD: [.30, .22, .93], h: [.46, .24, .85], f: [.82, -.32, -.46], gl: 0, bG: [.26, -.02, .97], aG: [-.02, .16, .98], kG: [-.95, .1, 0], dG: .05, ht: 8 }, doux],
     [1.24, { pz: -.060, py: -.030, bt: 5, bl: -14, ct: 6, cl: -20, tt: 6, tl: -30, tr: 8, cr: 4, eD: [4, -10], bD: [-.66, -.66, -.34], aD: [-.36, -.10, .92], h: [-.30, .30, .90], f: [-.55, -.78, .10], gl: 0, bG: [.40, -.50, .76], aG: [-.02, -.10, .98], kG: [-.8, .4, 0], dG: .4, ht: 4 }, vif] ] },
+  // coup du bras de métal, à revers : court, sans hache
+  poing: { dur: 1.15, evt: [[.34, 'siffle'], [.50, 'touche'], [.58, 'fin']], cles: [
+    [.34, { pz: -.030, py: -.015, bt: 6, bl: 14, ct: 8, cl: 24, tt: 8, tl: 38, tr: 8, cr: 4, eG: [-24, -20], eD: [6, 10], bD: [-.42, -.80, .42], aD: [-.10, -.20, .97], h: [-.1, -.6, .8], f: [-1, 0, .2], bG: [.88, .22, -.42], aG: [.30, .70, -.64], kG: [-.2, .6, .7], dG: .95, ht: 4 }, doux],
+    [.42, { pz: -.010, py: -.020, bt: 10, bl: 6, ct: 14, cl: 10, tt: 16, tl: 14, tr: 5, cr: 2, eG: [-20, 4], eD: [6, 6], bD: [-.48, -.85, .20], aD: [-.16, -.50, .85], h: [-.1, -.6, .8], f: [-1, 0, .2], bG: [.90, .16, .40], aG: [.55, .50, .66], kG: [-.2, .8, .4], dG: 1, ht: 2 }, x => Math.pow(x, 1.6)],
+    [.50, { pz: .050, py: -.040, bt: 12, bl: -8, ct: 16, cl: -14, tt: 18, tl: -26, tr: -2, cr: 0, eG: [-4, 30], eD: [8, -6], bD: [-.52, -.84, -.20], aD: [-.30, -.80, .50], h: [-.1, -.6, .8], f: [-1, 0, .2], bG: [.20, .50, .84], aG: [-.30, .56, .77], kG: [-.2, .9, .2], dG: 1, ht: 0 }, x => x],
+    [.66, { pz: .055, py: -.050, bt: 14, bl: -14, ct: 18, cl: -20, tt: 22, tl: -36, tr: -4, cr: -2, eG: [2, 32], eD: [10, -8], bD: [-.50, -.84, -.24], aD: [-.30, -.86, .40], h: [-.1, -.6, .8], f: [-1, 0, .2], bG: [-.34, .22, .91], aG: [-.84, .20, .50], kG: [-.2, .9, .2], dG: .9, ht: 0 }, vif] ] },
+  // la hache lancée : il se fige, la main de métal montre la proie, le fer passe derrière la tête, puis tout le corps se détend
+  lance: { dur: 1.75, evt: [[.60, 'pret'], [.93, 'siffle'], [.955, 'part'], [1.10, 'fin']], tremble: null, cles: [
+    [.40, { pz: -.045, py: -.012, bt: 3, bl: -16, ct: 3, cl: -22, tt: 0, tl: -34, tr: -6, cr: -3, eG: [-10, 26], eD: [-26, -16], bD: [-.95, .20, -.10], aD: [-.42, .88, .05], h: [-.42, .84, -.34], f: [-.55, .05, .83], gl: 0, bG: [.10, -.02, .99], aG: [-.06, .06, .99], kG: [-.4, .9, 0], dG: .15, ht: 4 }, doux],
+    [.86, { pz: -.075, py: -.022, bt: -3, bl: -20, ct: -6, cl: -26, tt: -14, tl: -42, tr: -9, cr: -5, eG: [-14, 26], eD: [-34, -22], bD: [-.88, .34, -.36], aD: [-.40, .82, -.42], h: [-.80, .34, -.50], f: [.30, .92, .20], gl: 0, bG: [.12, .10, .98], aG: [-.06, .16, .98], kG: [-.4, .9, 0], dG: .05, ht: 7 }, doux],
+    [.93, { pz: .000, py: -.020, bt: 8, bl: -4, ct: 10, cl: -8, tt: 8, tl: -12, tr: -4, cr: -2, eG: [0, 6], eD: [-24, 10], bD: [-.62, .55, .50], aD: [-.02, .96, .20], h: [.06, .90, -.40], f: [.02, .40, .90], gl: 0, bG: [.40, -.45, .75], aG: [.10, -.25, .90], kG: [-.5, .6, .4], dG: .5, ht: 3 }, x => Math.pow(x, 1.5)],
+    [.98, { pz: .060, py: -.035, bt: 16, bl: 8, ct: 24, cl: 12, tt: 32, tl: 20, tr: 0, cr: 0, eG: [4, -10], eD: [-8, 32], bD: [-.24, .24, .94], aD: [.02, .30, .95], h: [.05, .62, .78], f: [.02, -.78, .62], gl: 0, bG: [.42, -.78, -.40], aG: [.20, -.90, .10], kG: [-.5, .4, .7], dG: .9, ht: 0 }, x => x],
+    [1.14, { pz: .070, py: -.075, bt: 22, bl: 14, ct: 36, cl: 20, tt: 52, tl: 34, tr: -4, cr: -2, eG: [4, -14], eD: [10, 32], bD: [.10, -.62, .78], aD: [.34, -.60, .72], h: [.4, -.6, .6], f: [0, -.7, -.7], gl: 0, bG: [.40, -.74, -.55], aG: [.22, -.92, -.10], kG: [-.5, .4, .7], dG: .9, ht: 0 }, vif],
+    [1.38, { pz: .040, py: -.050, bt: 17, bl: 8, ct: 28, cl: 12, tt: 40, tl: 18, tr: 0, cr: 0, eG: [4, 4], eD: [10, 20], bD: [-.14, -.88, .44], aD: [.10, -.86, .48], h: [.2, -.8, .5], f: [0, -.6, -.8], gl: 0, bG: [.32, -.88, -.10], aG: [.16, -.96, .20], kG: [-.5, .2, .8], dG: .85, ht: 0 }, doux] ] },
+  /* par-dessus un meuble de hauteur H : la main de métal s'abat dessus, il s'accroupit, bascule, glisse assis les pieds devant, retombe plié. Le corps avance de GLISSE.part à GLISSE.pose. */
+  glisse: { dur: 2.15, evt: [[.17, 'main'], [.52, 'saute'], [1.16, 'pose'], [1.24, 'fer']], cles: H => { const h = H - .7623, m = H + .10, a = x => .7623 + x; return [ // h : ce que le bassin doit monter ; m : cheville posée à plat sur le dessus
+    [.17, { pz: .060, py: -.060, bt: 20, bl: -12, ct: 24, cl: -14, tt: 26, tl: -14, tr: 6, cr: 3, eG: [8, 22], eD: [-14, -18], bD: [-.86, .10, -.50], aD: [-.62, .70, -.35], h: [-.50, .70, -.50], f: [-.5, .3, .8], gl: 0, bG: [.30, H - 1.12, .56], aG: [.02, H - 1.12, .62], kG: [-.95, 0, .3], dG: 0, ht: 6 }, x => Math.pow(x, 1.5)],
+    [.52, { pz: .020, py: -.150, bt: 24, bl: -14, ct: 26, cl: -16, tt: 24, tl: -16, tr: 7, cr: 4, eG: [4, 24], eD: [-18, -22], bD: [-.86, .20, -.55], aD: [-.56, .78, -.35], h: [-.45, .74, -.50], f: [-.5, .3, .8], gl: 0, bG: [.34, H - 1.02, .62], aG: [.02, H - 1.02, .66], kG: [-.95, 0, .3], dG: 0, ht: 6 }, doux],
+    [.70, { pz: -.02, py: h * .75 + .10, bt: -8, bl: -14, ct: 0, cl: -12, tt: 4, tl: -14, tr: 12, cr: 8, eG: [-6, 6], eD: [-24, -20], bD: [-.90, .30, -.30], aD: [-.56, .82, -.10], h: [-.40, .80, -.44], f: [-.5, .3, .8], gl: 0, bG: [.52, -.80, .20], aG: [.14, -.96, .10], kG: [-.9, 0, .4], dG: 0, ht: 6, kf: 1, fD: [-.10, m + .10, .42], fG: [.12, a(h) * .62, .20], pD: -38, pG: 10 }, doux],
+    [.84, { pz: -.06, py: h + .125, bt: -30, bl: -12, ct: -20, cl: -12, tt: -6, tl: -12, tr: 14, cr: 10, eG: [-14, -14], eD: [-26, -18], bD: [-.92, .30, -.10], aD: [-.62, .78, .10], h: [-.45, .82, -.34], f: [-.4, .3, .85], gl: 0, bG: [.58, -.76, -.34], aG: [.24, -.94, -.20], kG: [-.8, 0, -.5], dG: 0, ht: 14, kf: 1, fD: [-.10, m + .10, .56], fG: [.10, m + .03, .50], pD: -58, pG: -48 }, x => x],
+    [1.02, { pz: -.04, py: h + .115, bt: -26, bl: -4, ct: -16, cl: -6, tt: 0, tl: -6, tr: 12, cr: 8, eG: [-16, -20], eD: [-22, -8], bD: [-.90, .28, .12], aD: [-.56, .80, .22], h: [-.40, .86, -.28], f: [-.3, .3, .9], gl: 0, bG: [.54, -.72, -.46], aG: [.26, -.90, -.36], kG: [-.8, 0, -.5], dG: 0, ht: 12, kf: 1, fD: [-.11, m - .06, .60], fG: [.11, m - .16, .54], pD: -46, pG: -34 }, x => x],
+    [1.16, { pz: .02, py: -.13, bt: 14, bl: 4, ct: 20, cl: 6, tt: 24, tl: 8, tr: 6, cr: 3, eG: [-8, 0], eD: [-10, 14], bD: [-.80, .10, .55], aD: [-.40, .55, .74], h: [-.20, .85, .45], f: [0, -.4, .9], gl: 0, bG: [.70, -.40, -.45], aG: [.50, -.60, -.50], kG: [-.8, 0, -.5], dG: .2, ht: 4, kf: 1, fD: [-.13, .085, .20], fG: [.12, .085, .02], pD: 0, pG: 0 }, x => x * x],
+    [1.27, { pz: .03, py: -.265, bt: 30, bl: 8, ct: 38, cl: 12, tt: 48, tl: 20, tr: 2, cr: 0, eG: [4, 20], eD: [8, 24], bD: [-.34, -.60, .72], aD: [.02, -.62, .78], h: [.06, -.62, .78], f: [0, -.78, -.6], gl: 0, bG: [.42, -.80, .40], aG: [.16, -.92, .34], kG: [-.8, 0, .5], dG: 0, ht: -6, kf: 0 }, vif],
+    [1.62, { pz: .03, py: -.225, bt: 28, bl: 6, ct: 36, cl: 10, tt: 44, tl: 14, tr: 3, cr: 1, eG: [6, 18], eD: [10, 20], bD: [-.32, -.70, .62], aD: [-.02, -.72, .70], h: [.04, -.68, .73], f: [0, -.73, -.65], gl: 0, bG: [.40, -.84, .34], aG: [.16, -.94, .28], kG: [-.8, 0, .5], dG: .1, ht: -14, kf: 0 }, doux] ]; } },
+  // la main se referme sur le manche à la hauteur H (mètres du modèle), tire, et l'arrache
+  reprend: { dur: 1.05, evt: [[.34, 'prend'], [.62, 'arrache']], cles: H => { const b = lim((1.12 - H) / 1.0, -.2, 1), y = lim(H - 1.18 + .55 * Math.max(0, b), -.9, .5); return [
+    [.30, { pz: .04, py: -.02 - .26 * Math.max(0, b), bt: 12 + 24 * b, bl: 8, ct: 14 + 24 * b, cl: 12, tt: 12 + 34 * b, tl: 20, tr: 0, cr: 0, eD: [-6 + 16 * b, 32], bD: [-.24, y - .1, .92], aD: [.06, y, .95], h: [.05, .5, .85], f: [0, -.8, .5], gl: 0, bG: [.40, -.80, -.30], aG: [.14, -.60, .75], kG: [-.8, .2, .5], dG: .1, ht: 0 }, doux],
+    [.52, { pz: .00, py: -.04 - .24 * Math.max(0, b), bt: 10 + 22 * b, bl: 4, ct: 12 + 22 * b, cl: 6, tt: 10 + 30 * b, tl: 10, tr: 4, cr: 2, eD: [-2 + 14 * b, 24], bD: [-.34, y - .1, .86], aD: [.02, y, .95], h: [.05, .5, .85], f: [0, -.8, .5], gl: 0, bG: [.30, -.40, .85], aG: [-.02, .10, .98], kG: [-.95, .1, 0], dG: 0, ht: 4 }, doux],
+    [.68, { pz: -.05, py: -.02, bt: 4, bl: -14, ct: 6, cl: -18, tt: 4, tl: -30, tr: 6, cr: 3, eD: [-10, -16], bD: [-.80, -.30, -.40], aD: [-.46, .50, .70], h: [-.30, .75, .55], f: [-.4, -.4, .8], gl: 0, bG: [.42, -.50, .74], aG: [-.02, -.10, .98], kG: [-.8, .4, 0], dG: .4, ht: 2 }, vif] ]; } },
 };
+// instants du passage par-dessus : départ et fin de l'avancée du corps
+export const GLISSE = { part: .46, pose: 1.18 };
 // canaux que les gestes imposent sur chaque image (la tête garde sa visée)
 const pris = c => { const o = vide(); for (const n in o) if (n in c) { if (typeof o[n] === 'number') o[n] = c[n]; else c[n].forEach((x, i) => o[n][i] = x); } return o; };
-for (const g of Object.values(GESTES)) g.cles = g.cles.map(([t, c, f]) => [t, pris(c), f]);
+const poses = L => L.map(([t, c, f]) => [t, pris(c), f]); for (const g of Object.values(GESTES)) if (typeof g.cles !== 'function') g.cles = poses(g.cles);
 
 export class Demarche {
   /* perso : objet Perso du jeu (racine, os, H). o : { sol(x, z, y) → hauteur, surPas(cote, force, pos), surCoup(nom, quand), surRacle(force 0 à 1, pos) : chaque image tant que le fer frotte, puis une fois avec 0 } */
@@ -108,15 +140,15 @@ export class Demarche {
     this.A = vide(); this.B = vide(); this.C = vide(); this.O = vide(); this.R = { y: 0, t: 0, h: 0, b: 0 }; this.vR = { y: 0, t: 0, h: 0, b: 0 }; this.pied = {}; for (const c of ['G', 'D']) this.pied[c] = { F: new V(), y: 0, pit: 0, A: new V(), A0: new V(), p0: 0, y0: 0, mode: 'sol', s: 0, u: .3 };
     this.p0 = new V(); this.dir = new V(0, 0, 1); this.M = new THREE.Matrix4(); this.Mi = new THREE.Matrix4(); this.t = Math.random() * 9; this.remet();
   }
-  remet() { this.neuf = true; this.ph = 0; this.v = 0; this.mv = 0; this.r = 0; this.k = this.k ?? 0; this.g = null; this.kg = 0; this.kl = 0; this.kt = 0; this.kr = 0; this.ka = 0; this.yaw = 0; this.pit = 0; this.tilt = 0; this.tT = 0; this.esc = 0; this.yB = null; this.tic = 0; this.tTic = 3; }
+  remet() { this.neuf = true; this.ph = 0; this.v = 0; this.mv = 0; this.r = 0; this.k = this.k ?? 0; this.g = null; this.kg = 0; this.kl = 0; this.kt = 0; this.kr = 0; this.ka = 0; this.yaw = 0; this.pit = 0; this.tilt = 0; this.tT = 0; this.esc = 0; this.yB = null; this.tic = 0; this.tTic = 3; this.kf = this.kf0 = 0; }
   repere(d, k, o) { const y = this._y.copy(d).normalize(), z = this._z.copy(k).addScaledVector(y, -k.dot(y)); if (z.lengthSq() < 1e-8) z.set(y.y, -y.x, .01).addScaledVector(y, -.01 * y.z); z.normalize(); const x = this._x.crossVectors(y, z); return o.setFromRotationMatrix(this._m.makeBasis(x, y, z)); }
   // même chose à partir de l'axe de côté (jambes) : jamais dégénéré, même cuisse à l'horizontale
   viseX(n, d, cote) { const y = this._y.copy(d).normalize(), x = this._x.copy(cote).addScaledVector(y, -cote.dot(y)).normalize(), z = this._z.crossVectors(x, y); return this.G[n].setFromRotationMatrix(this._m.makeBasis(x, y, z)).multiply(this.inv[n]); }
   vise(n, d, k) { return this.repere(d, k, this.G[n]).multiply(this.inv[n]); }
   eul(n, t, l, r) { return this.G[n].setFromEuler(E.set(t * DEG, l * DEG, r * DEG, 'YXZ')); }
-  /* lance un geste : 'hache' ou 'porte' ; vitesse 1 = normale */
-  coup(nom, o = {}) { this.g = { nom, d: GESTES[nom], t: 0, v: o.vitesse || 1, i: 0 }; return this.g; }
-  get enCoup() { return !!this.g; }
+  /* lance un geste : 'hache', 'porte', 'poing', 'lance', 'glisse' ou 'reprend' ; vitesse 1 = normale ; haut : hauteur du meuble ou de la prise, en mètres */
+  coup(nom, o = {}) { let d = GESTES[nom]; if (typeof d.cles === 'function') d = { ...d, cles: poses(d.cles((o.haut ?? .9) / (this.ech || 1.1))) }; this.g = { nom, d, t: 0, v: o.vitesse || 1, i: 0 }; return this.g; }
+  get enCoup() { return !!this.g; } // nue : la main droite est vide, la hache n'est pas dessinée
 
   /* à appeler une fois par image, après l'animateur et avant les mèches.
      o : cible (Vector3 monde ou null), course (0 à 1 ; absent = d'après la vitesse), leve, tend, racle, traque (0 à 1), tombe (tête baissée, radians), tics (0 à 1), poids (0 à 1) */
@@ -131,7 +163,7 @@ export class Demarche {
     O.py -= X.bas * mix(.30, 1, Mv); const kr = this.kr += ((o.racle || 0) - this.kr) * am(4, dt); if (kr > .002) this.traine(O, kr, q, Mv);
     this.kl += ((o.leve || 0) - this.kl) * am(o.leve ? 8 : 4, dt); this.ka += ((o.tend || 0) - this.ka) * am(6, dt);
     if (this.kl > .002) { melange(B, O, O, 0); leve(B, q, Mv); B.tt += O.tt; B.tl += O.tl * .4; B.tr += O.tr; melange(O, O, B, this.kl); } if (this.ka > .002) { melange(B, O, O, 0); tend(B, q, Mv); melange(O, O, B, this.ka); }
-    this.geste(dt, O);
+    this.geste(dt, O); this.enLair(O);
     // ── squelette
     this.k += ((o.poids ?? 1) - this.k) * am(9, dt); if (o.net) this.k = o.poids ?? 1; this.squelette(O, X, r, kr); this.tete(dt, o, O); this.applique();
     if (this.surRacle) { const fo = this.racleOk ? kr * this.k * (1 - this.kg) * (1 - this.kl) * dx(v, .06, .7) : 0; if (fo > .02 || this.fo > .02) { const b = this.os.get('hache'); if (b) { b.updateWorldMatrix(true, false); this.surRacle(this.fo = fo > .02 ? fo : 0, a3.copy(this.hT).multiplyScalar(.425).applyMatrix4(b.matrixWorld)); } } }
@@ -171,7 +203,7 @@ export class Demarche {
     f.A.set(mix(f.A0.x, a3.x, k) + Math.cos(this.ry) * l, g + this.haut(pit, e) + garde * e * b + Math.max(0, f.gs - f.g0) * .16 * Math.sin(PI * s), mix(f.A0.z, a3.z, k) - Math.sin(this.ry) * l); f.F.copy(F).setY(g);
   }
   // ── chocs : chaque pose de pied secoue le corps, les épaules, la hache
-  choc(c, f, r) { const k = f * mix(1, 1.5, r) * lim(.5 + this.v * .5, .5, 1.6), V_ = this.vR; if (c === 'D') { V_.y -= .30 * k; V_.t += 46 * k; V_.h += 60 * k; V_.b += 30 * k; } else { V_.y -= .19 * k; V_.t += 26 * k; V_.h -= 40 * k; V_.b -= 55 * k; } this.surPas?.(c, f, this.pied[c].F, r); }
+  choc(c, f, r) { const k = f * mix(1, 1.5, r) * lim(.5 + this.v * .5, .5, 1.6), V_ = this.vR; if (c === 'D') { V_.y -= .30 * k; V_.t += 46 * k; V_.h += 60 * k; V_.b += 30 * k; } else { V_.y -= .19 * k; V_.t += 26 * k; V_.h -= 40 * k; V_.b -= 55 * k; } if (!(this.kf > .3)) this.surPas?.(c, f, this.pied[c].F, r); }
   ressorts(dt) { const R = this.R, W = this.vR, n = Math.max(1, Math.ceil(dt / .008)), h = dt / n; for (let i = 0; i < n; i++) for (const [c, k, a] of RES) { W[c] += (-k * R[c] - a * W[c]) * h; R[c] += W[c] * h; } }
   // la hache traîne : épaule basse, bras en arrière, le fer touche vraiment le sol
   traine(O, k, p, m) { const B = this.B; melange(B, O, O, 0); B.py -= .042; B.bt += 4; B.ct += 9; B.cr += 7; B.tt += 12; B.tr += 10; B.tl -= 9; met(B.eD, O.eD[0] + 13, 0); pend(B.bD, -1, -12 + 4 * m * cs(p, .02), 12); pend(B.aD, -1, -6 + 5 * m * cs(p, .06), 9); B.gl = .150; melange(O, O, B, k); }
@@ -179,6 +211,11 @@ export class Demarche {
     const g = this.g; if (g) { const t0 = g.t; g.t += dt * g.v; for (const [t, n] of g.d.evt) if (t0 < t && g.t >= t) this.surCoup?.(g.nom, n); if (g.t >= g.d.dur) this.g = null; else { const K = g.d.cles; let i = 0; while (i < K.length && g.t > K[i][0]) i++; const C = this.C; if (i === 0) { this.kg = K[0][2](g.t / K[0][0]); melange(C, K[0][1], K[0][1], 0); } else if (i < K.length) { this.kg = 1; melange(C, K[i - 1][1], K[i][1], K[i][2]((g.t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]))); } else { const u = (g.t - K[i - 1][0]) / (g.d.dur - K[i - 1][0]); this.kg = 1 - doux(lim(u, 0, 1)); melange(C, K[i - 1][1], K[i - 1][1], 0); }
       const T = g.d.tremble; if (T && g.t > T[0] && g.t < T[1]) { const e = Math.exp(-(g.t - T[0]) * 9), w = Math.sin(g.t * 88) * e, tire = dx(g.t, T[0] + .22, T[1]) * Math.sin(g.t * 31); C.h[0] += w * .05 + tire * .03; C.h[1] += w * .06; C.tt += w * 3 + tire * 1.6; C.py += tire * .004; } } } else this.kg = Math.max(0, this.kg - dt * 6);
     if (this.kg > .001) { const k = this.kg, y = O.py, C = this.C, sy = C.py; C.py = O.py + sy; const hr = O.hr; melange(O, O, C, k); O.hr = hr; C.py = sy; }
+  }
+  // pendant un saut, les chevilles suivent le corps au lieu du sol ; à la retombée, elles se replantent là où il est
+  enLair(O) {
+    const k = this.kf = O.kf; if (k < .002) return; for (const c of ['G', 'D']) { const f = this.pied[c]; f.A.lerp(b1.fromArray(O['f' + c]).applyMatrix4(this.M), k); f.pit += (O['p' + c] * DEG - f.pit) * k; f.y += ang(this.ry - f.y) * k; }
+    if (k < this.kf0) { if (!this.replante) { this.replante = true; const p = a1.setFromMatrixPosition(this.M); for (const c of ['G', 'D']) { const f = this.pied[c]; this.neutre(c, p, this.ry, this.ech, f.F); f.mode = 'sol'; f.u = .3; } } } else this.replante = false; this.kf0 = k;
   }
   // ── pose → quaternions du corps (repère du modèle)
   squelette(O, X, r, kr) {
@@ -193,7 +230,7 @@ export class Demarche {
     q1.setFromEuler(E.set(0, .10, -(.25 + O.dG * .9), 'XYZ')); G.doigts_G.copy(G.main_G).multiply(q1); q1.setFromEuler(E.set(.25 * O.dG, 0, -.55 * O.dG, 'XYZ')); G.pouce_G.copy(G.main_G).multiply(q1);
     const bD = b1.fromArray(O.bD).normalize(), aD = b2.fromArray(O.aD).normalize(), h = b3.fromArray(O.h).normalize(), f = b4.fromArray(O.f); kr *= 1 - this.kl; if (kr > .002) this.auSol(B, bD, aD, h, f, O, kr);
     this.vise('hache', h, f); q2.copy(G.hache); const po = b5.set(0, 0, 1).applyQuaternion(q2); this.vise('bras_D', bD, b6.copy(aD).addScaledVector(bD, -aD.dot(bD)).multiplyScalar(3).addScaledVector(po, .30)); this.vise('avant_D', aD, b6.copy(po).addScaledVector(b7.set(0, 0, 1).applyQuaternion(G.bras_D), .45)); { const a = G.avant_D.angleTo(q2); G.main_D.copy(G.avant_D).slerp(q2, a < .01 ? 1 : Math.min(1, .72 / a, .82)); }
-    G.doigts_D.copy(G.main_D).multiply(FERME); G.pouce_D.copy(G.main_D).multiply(POUCE); this.gl = O.gl;
+    if (this.nue) { G.main_D.copy(G.avant_D); G.doigts_D.copy(G.main_D).multiply(MOLLE); G.pouce_D.copy(G.main_D); } else { G.doigts_D.copy(G.main_D).multiply(FERME); G.pouce_D.copy(G.main_D).multiply(POUCE); } this.gl = O.gl;
   }
   // le manche s'incline juste assez pour que le fer frotte le sol, derrière lui
   auSol(B, bD, aD, h, f, O, kr) { const G = this.G, os = this.os, q = b6.copy(os.get('colonne').position).applyQuaternion(G.bassin).add(B); q.add(b7.copy(os.get('torse').position).applyQuaternion(G.colonne)).add(b7.copy(os.get('epaule_D').position).applyQuaternion(G.torse)).add(b7.copy(os.get('bras_D').position).applyQuaternion(G.epaule_D)).addScaledVector(bD, this.la_ ||= os.get('avant_D').position.length()).addScaledVector(aD, (this.lm_ ||= os.get('main_D').position.length()) + .08); const l = .435 + O.gl, y = -(q.y - .012) / l, yy = Math.max(-.985, y), z = Math.sqrt(1 - yy * yy); this.racleOk = y > -1; this.yMain = q.y; h.lerp(b7.set(-.30 * z, yy, -.954 * z), kr).normalize(); f.lerp(b7.set(-1, -.5, .1), kr); }
@@ -207,8 +244,8 @@ export class Demarche {
   applique() {
     const K = this.k, G = this.G, an = this.P.anim; let kT = 0, kB = 0; for (const g of an?.gestes || []) { const w = g.w * g.w * (3 - 2 * g.w); if (g.masque === 'tout') kT = Math.max(kT, w); else if (g.masque !== 'bas') kB = Math.max(kB, w); } // un geste du moteur garde la main sur le bras gauche
     for (const n of CORPS) { const b = this.os.get(n); if (!b) continue; const w = K * (1 - kT) * (BRASG.has(n) ? 1 - kB : HAUT.has(n) ? 1 - kB * .35 : 1); if (w <= 0) continue; q1.copy(G[this.pere[n]]).invert().multiply(G[n]); if (w >= .999) b.quaternion.copy(q1); else b.quaternion.slerp(q1, w); }
-    const w = K * (1 - kT), b = this.os.get('bassin'); b.position.lerp(this.PB, w); const h = this.os.get('hache'); if (h) h.position.copy(this.h0).addScaledVector(this.hT, (this.gl || 0) * w);
+    const w = K * (1 - kT), b = this.os.get('bassin'); b.position.lerp(this.PB, w); const h = this.os.get('hache'); if (h) h.scale.setScalar(this.nue ? 1e-4 : 1); if (h) h.position.copy(this.h0).addScaledVector(this.hT, (this.gl || 0) * w);
   }
 }
 const E = new THREE.Euler(), a1 = new V(), a2 = new V(), a3 = new V(), b1 = new V(), b2 = new V(), b3 = new V(), b4 = new V(), b5 = new V(), b6 = new V(), b7 = new V(), q1 = new Qt(), q2 = new Qt();
-const FERME = new Qt().setFromEuler(new THREE.Euler(0, 0, 1.42)), POUCE = new Qt().setFromEuler(new THREE.Euler(.5, 0, .75)), RES = [['y', 210, 17], ['t', 120, 13], ['h', 46, 5.5], ['b', 60, 6]];
+const FERME = new Qt().setFromEuler(new THREE.Euler(0, 0, 1.42)), POUCE = new Qt().setFromEuler(new THREE.Euler(.5, 0, .75)), MOLLE = new Qt().setFromEuler(new THREE.Euler(0, 0, .42)), RES = [['y', 210, 17], ['t', 120, 13], ['h', 46, 5.5], ['b', 60, 6]];

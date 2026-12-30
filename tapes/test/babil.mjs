@@ -5,7 +5,7 @@ const FE = 48000, noms = Object.keys(VOIX), LETTRE = /[\p{L}\p{N}]/u, PONCT = /[
 const ok = (c, t) => { if (c) bons++; else fautes.push(t); }, max = L => L.reduce((a, b) => Math.max(a, Math.abs(b)), 0), med = L => [...L].sort((a, b) => a - b)[L.length >> 1], moy = L => L.reduce((a, b) => a + b, 0) / L.length, dt = (a, b) => 12 * Math.log2(a / b);
 
 // ── toutes les répliques du jeu, chacune avec sa voix ──
-const cahier = []; for (const f of ['maison', 'avant']) { const { REPLIQUES, TEXTES } = await import('data:text/javascript,' + encodeURIComponent(readFileSync(new URL(`../js/bandes/${f}/textes.js`, import.meta.url), 'utf8'))); for (const [id, r] of Object.entries(REPLIQUES || TEXTES)) if (r?.t && r.v) cahier.push({ id: (f === 'avant' ? 'i' : '') + id, voix: r.v, t: r.t }); }
+const cahier = []; for (const f of ['maison', 'avant', 'bal']) { const { REPLIQUES, TEXTES } = await import('data:text/javascript,' + encodeURIComponent(readFileSync(new URL(`../js/bandes/${f}/textes.js`, import.meta.url), 'utf8'))); for (const [id, r] of Object.entries(REPLIQUES || TEXTES)) if (r?.t && r.v) cahier.push({ id: (f === 'avant' ? 'i' : '') + id, voix: r.v, t: r.t }); }
 const TELE = 'Vigilance orange sur tout le nord du pays. Des coupures de courant sont possibles.', MACHINE = 'Vous avez un message. Fin des messages.'; // textes d'essai, pas des répliques du jeu
 ok(cahier.length >= 60, cahier.length + ' répliques lues seulement'); for (const c of cahier) ok(c.voix in VOIX, c.id + ' : voix inconnue « ' + c.voix + ' »');
 

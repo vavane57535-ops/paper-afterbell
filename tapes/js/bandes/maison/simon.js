@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Personnage } from '../../noyau/personnage.js';
 import { Fils } from '../../noyau/fils.js';
 import { OUV, OUVERTURES, INTERRUPTEURS, CACHETTES, LIEUX, PIECES, TERRAIN, E1, E2, nomDe } from './plan.js';
+import { Cercle } from './ajouts/cercle.js';
 import { Directeur, VOISINES, etageDe } from './directeur.js';
 const V = THREE.Vector3, DEG = Math.PI / 180, angle = a => { a = (a + Math.PI) % (2 * Math.PI); return (a < 0 ? a + 2 * Math.PI : a) - Math.PI; }, lim = (x, a, b) => x < a ? a : x > b ? b : x;
 export const BUREAU = [4.12, -6.62], EXTERIEURES = ['entree', 'derriere', 'rouge', 'balcon'];
@@ -18,17 +19,17 @@ const LIGNES = ['S01', 'S03', 'S04', 'S06', 'S02', 'S07', 'S05'];
 export class Simon {
   constructor(F) {
     this.F = F; this.c = new Personnage(F.scene, F.espace, F.lum, { nom: 'simon', modele: 'simon_controle', base: F.base, ech: 1.10, allure: 'blesse', visage: 'absent', etat: { visible: false, arme: true, tueur: true, fin: 768, spectre: { h: .34, z: 0, t: 3, d: 0, a: 0, b: 0, k: 0 } } });
-    this.fils = new Fils(); this.dir = new Directeur(F); this.tp = new V(); this.oeil = new V(); this.sq = new V(); this.reg = new V(); this.pp = new V(); this.su = new V(); this.c.passe = b => b.leger || !!b.porte; this.c.surPas = (c, k, p) => this.pas(c, k, p); this.c.surCoup = (n, q) => this.surCoup(n, q); this.c.surRacle = k => { this.racleK = k; }; this.remet(null);
+    this.fils = new Fils(); this.dir = new Directeur(F); this.tp = new V(); this.oeil = new V(); this.sq = new V(); this.reg = new V(); this.pp = new V(); this.su = new V(); this.c.passe = b => b.leger || !!b.porte; this.c.surPas = (c, k, p) => this.pas(c, k, p); this.c.surCoup = (n, q) => this.surCoup(n, q); this.c.surRacle = k => { this.racleK = k; }; this.cercle = new Cercle(this); this.remet(null);
   }
   async charge() { await this.c.charge(); this.c.perso.u.uYeux.value = .16; this.c.contour = .10; this.c.fil = .075; }
   get actif() { return this.c.visible; } get piece() { const p = this.c.p; return this.F.espace.piece(p.x, p.z, p.y + .1); } get dedans() { return this.piece !== 'dehors'; } get etage() { return this.c.p.y > 2; } get but() { return this.tache?.nom || null; } get enChasse() { return this.but === 'chasse'; }
   resume() { const c = this.c; return { la: this.actif, x: +c.p.x.toFixed(2), y: +c.p.y.toFixed(2), z: +c.p.z.toFixed(2), ry: +c.ry.toFixed(2) }; }
   remet() {
-    this.fils?.vide(); this.tache = null; this.jauge = 0; this.voit = false; this.dj = 99; this.nv = 0; this.dernierPas = this.arretT = this.teteT = this.recT = this.calme = this.ditT = -99; this.audible = 0; this.muet = false; this.scene = false; this.mouille = 0; this.teteBasse = null; this.lock = null; this.pd = null; this.nCoups = 0; this.rapide = 1; this.racleV?.stop(.05); this.racleV = null; this.racleK = 0; this.souffleS?.stop(.05); this.souffleS = null; this.iLigne = this.iLigne || 0; this.journal = []; this.mem = { vu: null, ouie: null, sources: {}, fouilles: {}, caches: [] };
+    this.fils?.vide(); this.cercle.remet(); this.tache = null; this.jauge = 0; this.voit = false; this.dj = 99; this.nv = 0; this.dernierPas = this.arretT = this.teteT = this.recT = this.calme = this.ditT = -99; this.audible = 0; this.muet = false; this.scene = false; this.mouille = 0; this.teteBasse = null; this.lock = null; this.pd = null; this.nCoups = 0; this.rapide = 1; this.racleV?.stop(.05); this.racleV = null; this.racleK = 0; this.souffleS?.stop(.05); this.souffleS = null; this.iLigne = this.iLigne || 0; this.journal = []; this.mem = { vu: null, ouie: null, sources: {}, fouilles: {}, caches: [] };
     const c = this.c; Object.assign(c, { regard: null, leve: 0, tend: 0, traque: 0, racle: 0, haut: 0, allureCourse: undefined, tombe: undefined, lueur: 0 }); if (c.perso) { c.stop(null, .01); c.humeur('absent'); c.montre(false); } this.dir?.remet();
   }
-  place(x, z, ry = 0, y = TERRAIN) { this.c.place(x, z, ry, y); this.c.montre(true); this.c.tete(this.tp); this.audible = 0; }
-  cache() { this.libere(); this.c.montre(false); this.muet = false; }
+  place(x, z, ry = 0, y = TERRAIN) { this.cercle.rend(); this.c.place(x, z, ry, y); this.c.montre(true); this.c.tete(this.tp); this.audible = 0; }
+  cache() { this.libere(); this.cercle.rend(); this.c.montre(false); this.muet = false; }
 
   // ── buts : un seul à la fois. 1 : ronde ; 2-3 : ce qu'il a entendu ; 4 : une scène courte ; 5 : la poursuite ; 6-9 : une scène
   veut(nom, raison, g, prio = 1, ...args) { if (this.tache && this.tache.prio > prio) return false; const T = { nom, raison, prio, t: this.F.t }; this.fils.stop('agit'); this.nettoie(); this.tache = T; this.journal.push([Math.round(this.F.e.temps), nom, raison]); if (this.journal.length > 60) this.journal.shift(); this.fils.lance(this.suit(T, g, args), 'agit'); return true; }
@@ -42,7 +43,7 @@ export class Simon {
     const F = this.F, c = this.c, sur = this.enChasse || this.voit && this.jauge > .4; if (!this.lock) { const h = sur ? 'fixe' : 'absent'; if (h !== c.visage) c.humeur(h); } c.vif = sur; c.tics = this.but === 'cherche'; c.tombe = this.teteBasse ?? undefined;
     if (--this.nl < 0 || !(this.nl >= 0)) { this.nl = 9; this.lit = Math.min(1, F.clarte(this.tp) * 2.4); } c.fil = .058 * (1 - .8 * this.lit); c.contour = .10 * (1 - this.lit); const l = this.lueurV || 0; c.lueur = (c.lueur || 0) + (l - (c.lueur || 0)) * Math.min(1, dt * (l > (c.lueur || 0) ? .7 : 6));
     // le fer qui traîne et son souffle : deux sons continus qui ne mentent jamais sur l'endroit où il est
-    if (F.sons.ctx) { if (!this.racleV || this.racleV.mort) this.racleV = F.son('hache_traine', { p: this.tp, v: 0, boucle: true, portee: 15 }); this.racleV.v = this.muet || !this.actif ? 0 : .55 * (this.racleK || 0); if (!this.souffleS || this.souffleS.mort) this.souffleS = F.son('respire_tueur', { p: this.tp, v: 0, boucle: true, portee: 7 }); this.souffleS.v = this.muet || !this.actif ? 0 : this.enChasse ? .9 : .6; }
+    if (F.sons.ctx) { if (!this.racleV || this.racleV.mort) this.racleV = F.son('hache_traine', { p: this.tp, v: 0, boucle: true, portee: 15 }); this.racleV.v = this.muet || !this.actif || !this.cercle.enMain ? 0 : .55 * (this.racleK || 0); if (!this.souffleS || this.souffleS.mort) this.souffleS = F.son('respire_tueur', { p: this.tp, v: 0, boucle: true, portee: 7 }); this.souffleS.v = this.muet || !this.actif ? 0 : this.enChasse ? .9 : .6; }
   }
   // un son qu'il fait. Rend à quel point le joueur l'entend.
   bruit(n, p, t, v = .8, portee = 18) { const F = this.F; if (this.muet) return 0; p = p.clone(); if (n) F.son(n, { p, v, portee, clef: true }); const r = F.sons.trajet(p), k = v * Math.sqrt(r.g) * Math.max(0, 1 - r.d / portee); this.audible = k; if (k > .05) F.peur.signe(k); if (t && k > .09) F.legende(t, p); return k; }
@@ -56,7 +57,7 @@ export class Simon {
   parle(p = .5) { const F = this.F; if (F.t - this.ditT < 38 || F.D.occupe || this.enChasse || this.muet || Math.random() > p || F.D.portee(this.tp, 24) < .12) return; this.ditT = F.t; const id = LIGNES[this.iLigne++ % LIGNES.length], S = this; F.D.lance('simon', function* () { yield* F.D.dis(id, { p: S.tp, portee: 24, tant: () => !S.enChasse }); }, { prio: 1 }); }
 
   // ── déplacement. Une porte verrouillée se traverse à la hache ; une porte enchaînée ne se traverse pas.
-  passage(p) { const d = p.porte; if (!d) return 1; if (d.cassee) return 1; if (d.dehors) { if (d.nom === 'balcon') return 0; const C = this.F.A?.chaines?.[d.nom]?.etat; return C === 'mise' && !d.libre ? 0 : 1.4; } return d.grande ? 1.05 : d.verrou === 'mis' ? 7 : 2; }
+  passage(p) { const d = p.porte; if (!d) return 1; if (d.cassee) return 1; if (d.verrou === 'mis' && !this.cercle.enMain) return 0; if (d.dehors) { if (d.nom === 'balcon') return 0; const C = this.F.A?.chaines?.[d.nom]?.etat; return C === 'mise' && !d.libre ? 0 : 1.4; } return d.grande ? 1.05 : d.verrou === 'mis' ? 7 : 2; }
   trouve(q) { return this.F.espace.chemin(this.c.p, q, p => this.passage(p)); }
   // rend vrai s'il est arrivé. Un but inatteignable : il va au dernier point possible, puis change d'idée.
   *va(q, vit = null, arret = .16, o = {}) {
@@ -81,7 +82,7 @@ export class Simon {
   }
   // les instants du geste de hache : dem les annonce, on en tire les conséquences
   surCoup(n, q) {
-    const F = this.F, c = this.c; if (q === 'siffle') { F.son('hache_siffle', { p: this.tp, v: .9, portee: 14 }); if (n === 'hache') this.surLeve?.(); return; }
+    const F = this.F, c = this.c; if (this.cercle.surCoup(n, q)) return; if (q === 'siffle') { F.son('hache_siffle', { p: this.tp, v: .9, portee: 14 }); if (n === 'hache') this.surLeve?.(); return; }
     if (n === 'porte') { const Q = this.pd; if (!Q) return; const m = Q.d.milieu(new V()).setY(Q.d.y + 1.2); if (q === 'planté') { Q.n++; F.entaille(Q.d.nom, Q.n); this.bruit('hache_porte', m, 'La hache, dans la porte', 1.8, 34); F.secousse(m, 1); if (Q.n >= F.V.coupsPorte) { this.bruit('porte_eclate', m, 'La porte éclate', 1.8, 34); F.brisePorte(Q.d.nom); } } return; }
     if (q === 'touche') { if (this.coupVide) { this.coupVide(); this.coupVide = null; return; } const J = F.joueur, d = Math.hypot(J.p.x - c.p.x, J.p.z - c.p.z), a = Math.abs(angle(Math.atan2(J.p.x - c.p.x, J.p.z - c.p.z) - c.ry)), ok = d < F.V.portee && a < 1.05 && Math.abs(J.p.y - c.p.y) < 1.2 && F.espace.touche(this.sq.copy(c.p).setY(c.p.y + 1.1), this.pp.copy(J.p).setY(J.p.y + 1)) && (!J.cache || J.vuEntrer);
       if (ok && F.histoire.touche(this.cause)) { this.recT = F.t + F.V.plante; return; } this.bruit('hache_mur', this.tp, 'La hache se plante', 1.5, 24); F.secousse(this.tp, .8); this.recT = F.t + F.V.rate; } }
@@ -143,17 +144,18 @@ export class Simon {
 
   // ── LA POURSUITE ───────────────────────────────────────────
   *g_chasse(o = {}) {
-    const F = this.F, W = F.V, c = this.c, J = F.joueur, H = F.histoire, E = F.espace; F.evt('chasse', this.cause); c.regard = F.cam.position; this.jauge = 1.2; const deb = F.t;
-    if (!o.premiere && F.t - (this.finT ?? -99) > 6) { c.traque = 1; F.son('tueur_expire', { p: this.tp, v: 1, portee: 16, clef: true }); F.peur.vuPar(); yield* this.reste(W.fige, dt => { c.face(J.p, dt, 7); if (this.voit) c.regard = F.cam.position; }); c.traque = 0; } F.peur.poursuit(true); this.su.copy(J.p); let tr = 0, perdu = 0, t = 0, fin = null; const dir = new V();
-    try {
+    const F = this.F, W = F.V, c = this.c, J = F.joueur, H = F.histoire, E = F.espace; F.evt('chasse', this.cause); c.regard = F.cam.position; this.jauge = 1.2; const K = this.cercle; K.oublie();
+    if (!o.premiere && F.t - (this.finT ?? -99) > 6) { c.traque = 1; F.son('tueur_expire', { p: this.tp, v: 1, portee: 16, clef: true }); F.peur.vuPar(); yield* this.reste(W.fige, dt => { c.face(J.p, dt, 7); if (this.voit) c.regard = F.cam.position; }); c.traque = 0; } F.peur.poursuit(true); this.su.copy(J.p); let rond = null, tr = 0, perdu = 0, t = 0, fin = null; const dir = new V();
+    try { do { rond = null; if (!K.enMain) yield* K.reprendArme(); // sa hache est plantée quelque part : elle d'abord
       yield dt => {
         t += dt; tr -= dt; const d = Math.hypot(J.p.x - c.p.x, J.p.z - c.p.z), haut = Math.abs(J.p.y - c.p.y), vit = (o.premiere ? W.premiere : this.dedans ? W.course : W.courseDehors) * H.elan();
         if (this.voit) { perdu = 0; this.su.copy(J.p); dir.copy(J.v); c.regard = F.cam.position; } else { perdu += dt; const m = this.mem.ouie; if (m && F.t - m.t < .3 && m.src === 'pas') { this.su.copy(m.p); perdu = Math.min(perdu, .9); } else if (perdu < .8 && !J.cache) this.su.copy(J.p); if (perdu > .3 && c.regard === F.cam.position) c.regard = null; }
         c.tend = d < 3 && this.voit ? 1 : 0; c.leve = d < 3.6 && this.voit && !c.dem.enCoup ? 1 : 0; if (c.dem.enCoup && !this.pd) { c.vit = 0; const k = c.dem.enCoup; if (d > .8) { const s = Math.sin(c.ry), z = Math.cos(c.ry); c.v.set(s * .9, 0, z * .9); E.bouge(c, dt); } else c.freine(dt); if ((this.tCoup = (this.tCoup || 0) + dt) < .42) c.face(J.p, dt, 5); return false; } this.tCoup = 0;
         if (F.t < this.recT) { c.freine(dt); if (F.t > this.recT - .5 && this.voit) c.face(J.p, dt, 5); return false; }
         if (J.cache && J.vuEntrer) { const k = J.cache.k; if (k) { fin = 'cachette'; return true; } } const libre = haut < 1 && E.touche(this.sq.copy(c.p).setY(c.p.y + 1.1), this.pp.copy(J.p).setY(J.p.y + 1)); if (!J.cache && this.voit && d < W.armes && libre) { this.cause ||= 'course'; c.leve = 0; c.dem.coup('hache', { vitesse: 1.12 }); return false; }
-        if (tr <= 0 && !this.pd) { tr = .22; this.q = this.su.clone(); const C = this.trouve(this.su); if (C) c.chemin = C; else perdu += .3; } const arr = this.marche(dt, vit, .3, { garde: true }); if (t > W.poursuiteMax && d > 3.5) return true; return !this.voit && (arr && perdu > W.perdu || perdu > 6);
-      };
+        if (!this.pd && !o.premiere && (rond = K.vu(dt))) return true; // elle tourne autour d'un meuble : il change de méthode
+        if (tr <= 0 && !this.pd) { tr = .22; this.q = this.su.clone(); const C = K.chemin(this.su) || this.trouve(this.su); if (C) c.chemin = C; else perdu += .3; } const arr = this.marche(dt, vit, .3, { garde: true }); if (t > W.poursuiteMax && d > 3.5) return true; return !this.voit && (arr && perdu > W.perdu || perdu > 6);
+      }; if (rond) { yield* K.repond(rond); tr = perdu = 0; } } while (rond);
     } finally { c.leve = c.tend = 0; c.traque = 0; F.peur.poursuit(false); this.finT = F.t; }
     if (fin === 'cachette') { const k = J.cache?.k; if (k) { this.cause = 'cachette'; yield* this.g_cachette(k, { sur: true, vite: true }); } return; }
     F.evt('perdu'); this.jauge = 0; const p = this.su.clone(), v = dir.clone(); this.mem.vu = null; this.tache.nom = 'cherche'; this.tache.prio = 4; yield* this.g_cherche(p, v); }
@@ -164,10 +166,10 @@ export class Simon {
 
   // ── que faire maintenant ? Le directeur propose des pièces, jamais un endroit
   decide() {
-    const F = this.F, H = F.histoire, e = F.e; if (!H.chasseOuverte || H.fini || H.pris || this.scene) return; if (e.courant && F.t > (this.tabT || 0)) { this.tabT = F.t + 30; return this.veut('tableau', 'le courant est revenu', this.g_tableau, 2); }
+    const F = this.F, H = F.histoire, e = F.e; if (!H.chasseOuverte || H.fini || H.pris || this.scene) return; if (!this.cercle.enMain) return this.veut('reprend', 'il va reprendre sa hache', function* () { yield* this.cercle.reprendArme(); }, 3); if (e.courant && F.t > (this.tabT || 0)) { this.tabT = F.t + 30; return this.veut('tableau', 'le courant est revenu', this.g_tableau, 2); }
     if (F.zone === 'dehors' && H.dehors) return this.veut('sort', 'la porte est ouverte', this.g_sort, 2, H.dehors); if (this.dir.absent) return this.veut('ailleurs', 'il cherche plus loin', this.g_ailleurs, 1, this.dir.zone()); return this.veut('ronde', 'il fait le tour', this.g_ronde, 1, this.dir.zone()); }
   // une radio, un robinet, une télé : il finit par l'entendre
   sources() { const F = this.F; if (F.t < (this.srcT || 0) || (this.tache?.prio || 0) >= 3) return; this.srcT = F.t + 1; for (const n in F.sources) { const s = F.sources[n]; if (s.on && s.def && F.t - s.depuis > 1.2 && (this.mem.sources[n] || 0) < 4 && F.acou.entendu(s.p, (s.def.r || 8) * 1.2, this.c.p)) { this.mem.ouie = { p: s.p.clone(), t: F.t, quoi: n, src: n }; F.note('Il va éteindre : ' + n + '.'); this.veut('voir', 'du bruit : ' + n, this.g_vaVoir, 3, s.p.clone(), n); return; } } }
-  maj(dt) { if (!this.actif) { this.presence(dt); this.dir.maj(dt); this.dj = 99; return; } this.percoit(dt); if (this.F.histoire.chasseOuverte && !this.scene) { this.dir.maj(dt); this.sources(); } if (!this.tache) this.decide(); this.fils.maj(dt); if (!this.actif) return; if (!this.fils.actif('agit')) this.c.freine(dt); this.presence(dt); this.c.maj(dt); this.c.tete(this.tp); }
+  maj(dt) { if (!this.actif) { this.presence(dt); this.dir.maj(dt); this.dj = 99; return; } this.percoit(dt); if (this.F.histoire.chasseOuverte && !this.scene) { this.dir.maj(dt); this.sources(); } if (!this.tache) this.decide(); this.fils.maj(dt); if (!this.actif) return; if (!this.fils.actif('agit')) this.c.freine(dt); this.presence(dt); this.c.maj(dt); this.c.tete(this.tp); this.cercle.maj(dt); }
 }
 export { etageDe };

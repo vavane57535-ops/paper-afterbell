@@ -9,8 +9,8 @@ import { papier, partage, feuille } from '../../noyau/papier.js';
 import { chargePaquet, construitEcole, hasard } from './ecole.js';
 import { construitForet, majYeux } from './foret.js';
 const V = THREE.Vector3, PI = Math.PI, DEG = PI / 180, lim = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, doux = (x, a, b) => { x = lim((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-// papier et encre : noir, gris, blanc ; seul le rouge garde sa couleur
-export const STYLE = { expo: 3.2, encre: .5, vignette: .46, bande: 0, cv: 0, hache: 0, halo: .6, seuil: 1.4, sature: 1 };
+// les couleurs sont là, passées ; le rouge de la lune domine dehors, la lampe rend leur teinte aux matières dedans
+export const STYLE = { expo: 3.2, encre: .30, vignette: .46, bande: 0, cv: 1, hache: 0, halo: .6, seuil: 1.4, sature: .92 };
 export const LUNE = { az: -24, el: 21 }; // où on la voit ; ses rayons, eux, tombent de plus haut pour atteindre le sol
 // état de départ : la grille et la porte sont entrouvertes, deux néons tiennent encore, tous les yeux dorment
 export const DEPART = { tronc: 0, barre: 0, casier: .5, yeux: 0, neons: [0, .55, 0, 0, 0, 0, .7], nerfs: [0, 1, 0, 0, 0, 0, 1], portes: { grille: { a: 1.30 }, grille_b: { a: .45 }, entree: { a: .95 }, entree_b: { a: 0 }, classeA: { a: .85 }, entre: { a: 0 }, classeB: { a: 0, verrou: 'mis' } } };
@@ -20,18 +20,24 @@ export async function construitAvant({ scene, lum, rendu, base = 'res/' }) {
   construitEcole(A, { scene, lum }); construitForet(A, { scene, lum }); A.ciel = ciel(scene);
   const lune = A.lampes.lune = lum.ajoute({ nom: 'lune', type: 'lune', d: new V(.43, -.60, .67).normalize(), couleur: new THREE.Color('#ff3b2a'), force: .42, taille: 2, etendue: 30, prio: 8, centre: new V() });
   E.range(); E.grille(-28.5, -33, 26, 150, .25, .27);
+  // seul compte l'endroit où l'on circule : la forêt d'à côté, plus grande, serait prise pour lui et les chemins y passeraient
+  { const G = E.G, I = E.iles(), d = E.case(A.L.depart.p[0], A.L.depart.p[2]), ici = I[d]; for (let i = 0; i < I.length; i++) if (I[i] !== ici) G.libre[i] = 0;
+    // derrière les barricades et les portes enchaînées, personne ne va
+    for (let i = 0; i < G.nx; i++) for (let k = 0; k < G.nz; k++) { const x = G.x0 + (i + .5) * G.pas, z = G.z0 + (k + .5) * G.pas; if (z > -11) break; const n = E.piece(x, z, .1); if (n === 'boucle_e' || n === 'biblio' || n === 'patio' || n === 'boucle_s' && x > 3.8 || n === 'boucle_n' && x > -13.9) for (let c = 0, l = G.libre.length / G.nx / G.nz; c < l; c++) G.libre[(i * G.nz + k) * l + c] = 0; } G.neuf++; }
 
   // ── lumière de fond et brume, à remettre à chaque image : ces uniformes servent à toutes les scènes
-  A.brume = { r: .0062, v: .0018, b: .0023, d: .07 }; A.fond = 1; // fond : multiplie la lumière diffuse (la scène peut la baisser)
-  A.pieces = () => { const P = commun.uPieces.value, Y = commun.uPieceY.value, B = commun.uPAmb.value, k = A.fond, e = .5 + .5 * doux(A.zc, 13, 26); commun.uNP.value = E.pieces.length; E.pieces.forEach((p, i) => { P[i].set(p.x0, p.z0, p.x1, p.z1); Y[i].set(p.y0 - .2, p.y1 + .2); B[i].set(p.a[0] * k, p.a[1] * k, p.a[2] * k, 1); }); B[NP].set(.104 * k * e, .086 * k * e, .095 * k * e, 1); const b = A.brume; commun.uBr.value.set(b.r, b.v, b.b, b.d); partage.uVent.value = .35; partage.uNuit.value = .4; partage.uMouil.value = 0; };
+  A.brume = { r: .0070, v: .0021, b: .0026, d: .07 }; A.fond = 1; // fond : multiplie la lumière diffuse (la scène peut la baisser)
+  // dedans, chaque pièce a sa teinte : le hall reçoit la lune, les couloirs sont froids, les classes sont d'un vert ou d'un brun de vieux bois
+  const FOND = { hall: [.066, .048, .043], boucle_s: [.044, .045, .049], boucle_o: [.047, .041, .043], boucle_n: [.046, .040, .038], classe: [.040, .046, .041], maths: [.050, .043, .035], biblio: [.040, .030, .024], patio: [.105, .062, .060] };
+  A.pieces = () => { const k = A.fond, e = .5 + .5 * doux(A.zc, 13, 26); A.B.ambiante({ ...FOND, dehors: [.118 * e, .080 * e, .082 * e] }, k); const b = A.brume; commun.uBr.value.set(b.r, b.v, b.b, b.d); partage.uVent.value = .35; partage.uNuit.value = 1; partage.uMouil.value = .12; };
 
   // ── ce que l'on dessine : seulement ce que l'on peut voir d'ici
+  // l'école calcule elle-même ce qui se voit de pièce en pièce ; la forêt, par tronçons
   const G = A.groupes, dedans = p => p.z < .1 && p.z > -33 && p.x > -28 && p.x < 9; A.vu = null; A.tout = false;
-  const visibles = p => { const z = p.z, P = A.portes, ouv = n => P[n].a > .01, i = dedans(p), e = i && E.piece(p.x, p.z, 1), cl = e === 'classeA' || e === 'classeB', T = A.tout; for (const q of A.troncons) q.g.visible = T || !i && q.z0 < z + 34 && q.z1 > z - 78 || i && e === 'hall' && q.z0 < 30 && (ouv('entree') || ouv('entree_b')); G.cour.visible = T || !i && z < 88 || i && e === 'hall' && (ouv('entree') || ouv('entree_b'));
-    G.hall.visible = T || i && !cl || !i && z < 88; G.boucle_s.visible = T || i && (!cl || ouv('classeB')) || !i && z < 17; G.boucle_o.visible = G.boucle_n.visible = T || i && e !== 'hall' && (!cl || ouv('classeA') || ouv('classeB')); G.patio.visible = T || i && !cl || !i && z < 9; G.classe.visible = T || i && (e === 'classeB' || e === 'classeA' && ouv('entre') || e === 'couloir' && ouv('classeB')); G.maths.visible = T || i && (e === 'classeA' || e === 'classeB' && ouv('entre') || e === 'couloir' && ouv('classeA')); A.cendres.visible = !i || G.patio.visible; A.ciel.visible = true; };
+  const visibles = (dt, cam) => { const p = cam.position, z = p.z, i = dedans(p), T = A.tout, B = A.B; B.tout = T; B.maj(dt, cam); if (!T && !i && z > 88) for (const k in B.groupes) B.groupes[k].visible = false; const dehors = !i || G.cour.visible; for (const q of A.troncons) q.g.visible = T || !i && q.z0 < z + 34 && q.z1 > z - 78 || i && dehors && q.z0 < 30; A.cendres.visible = dehors || G.patio.visible; A.ciel.visible = true; };
   const der = new V(1e3, 0, 0), av = new V(); let lampeT = 0;
   A.maj = (dt, cam) => {
-    A.t += dt; const p = cam.position; A.zc = p.z; for (const n of A.neons) n.maj(dt, A.t); if (p.z > 15) majYeux(A, dt, cam); visibles(p); const i = dedans(p);
+    A.t += dt; const p = cam.position; A.zc = p.z; for (const n of A.neons) n.maj(dt, A.t); if (p.z > 15) majYeux(A, dt, cam); visibles(dt, cam); const i = dedans(p);
     // la lune suit la caméra par bonds de deux mètres et demi : ses ombres ne sont refaites qu'à ce moment-là
     if (der.distanceToSquared(p) > 6.2) { der.copy(p); cam.getWorldDirection(av); lune.etendue = i ? 24 : 30; lune.centre.set(Math.round(p.x + (i ? 0 : av.x * 9)), 0, Math.round(p.z + (i ? 0 : av.z * 9))); lune.salit(); }
     // brume : épaisse sous les arbres, ouverte dans la clairière, légère sur le parvis et dedans
@@ -47,7 +53,7 @@ export async function construitAvant({ scene, lum, rendu, base = 'res/' }) {
   A.majPortes = (dt, gene) => { const R = [], a = A.portes.entree, b = A.portes.entree_b; if (!b.seul && a.cible !== A.ce) { if (a.cible === 0 && b.a > 0) b.ferme(a.vit * .93); A.ce = a.cible; } for (const n in A.portes) { const q = A.portes[n], r = q.maj(dt, gene); if (r) { lum.bouge(q.milieu(), q.l); R.push([q, r]); } } return R; };
   // remet tout dans un état donné ; ce qui n'est pas cité revient à DEPART. Peut être rappelé autant de fois que l'on veut.
   A.applique = (o = {}) => { const e = { ...DEPART, ...o, portes: { ...DEPART.portes, ...o.portes || {} } }, L = (v, i) => Array.isArray(v) ? v[i] ?? 0 : v; A.tronc.tombe(+e.tronc); A.lanterne.allume(e.tronc ? 0 : 1); A.barre(+e.barre); A.casier.porte(+e.casier); A.neons.forEach((n, i) => { n.nerf = L(e.nerfs, i); n.allume(L(e.neons, i), true); n.maj(0, 0); }); A.yeux.forEach((y, i) => { y.k = L(e.yeux, i); }); for (const n in A.portes) { const p = A.portes[n], s = e.portes[n] || {}; p.a = p.cible = s.a ?? 0; p.verrou = s.verrou ?? null; p.calee = s.calee ?? null; p.pose(); } A.lune0 = true; A.ce = A.portes.entree.cible; A.portail = o.portail ?? 1; A.brumeForce = undefined; A.fond = 1; A.lampe.visible = o.lampe ?? true; der.set(1e3, 0, 0); lum.liste.forEach(l => l.salit()); };
-  A.libere = () => { for (const l of [...Object.values(A.lampes), ...A.neons.map(n => n.l)]) lum.retire(l); scene.traverse(o => { if (!o.isMesh) return; o.geometry?.dispose?.(); o.material?.u?.uImage?.value?.dispose?.(); if (o.material?.isShaderMaterial && o.userData.bat !== undefined) o.material.dispose(); }); }; // les feuilles se rechargent seules si l'on reconstruit
+  A.libere = () => { A.B.libere(); for (const l of [...Object.values(A.lampes), ...A.neons.map(n => n.l)]) lum.retire(l); scene.traverse(o => { if (!o.isMesh) return; o.geometry?.dispose?.(); o.material?.u?.uImage?.value?.dispose?.(); if (o.material?.isShaderMaterial && o.userData.bat !== undefined) o.material.dispose(); }); }; // les feuilles se rechargent seules si l'on reconstruit
   A.applique(); return A;
 }
 

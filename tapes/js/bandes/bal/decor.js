@@ -1,0 +1,71 @@
+/* LE DÉCOR DU BAL. L'école (état « bal ») habillée par ses élèves, et la chambre d'Alice.
+   const D = await construitBal({ scene, lum, rendu, base, espace, i })     espace et i (réglages d'image de la scène) sont facultatifs
+   D.espace, D.B (l'école)   D.fete(k, { ecole }) 1 bal allumé, 0 noir ; ecole: false ne touche pas aux lampes des plafonds   D.lampes(k, [pièces]) lampes des plafonds
+   D.nb(k) noir et blanc sauf Alice   D.boule(k) taches de la boule (elle tourne toujours)   D.poursuite(k, x, z) projecteur sur la scène   D.facettes() à rappeler après avoir chargé des personnages
+   D.cle(visible) D.invitation(visible) : fonctions, avec .obj .p   D.mot { obj, p, texte, lit } D.invitation.lit   D.photo { groupe, cam, fond }   D.fenetresRouges(k) k de 0 à 1
+   D.pieces() lumière de fond et brume   D.maj(dt, cam)   D.majPortes(dt, qui)   D.places   D.libere() */
+import * as THREE from 'three';
+import { Forme } from '../../noyau/geo.js';
+import { Espace } from '../../noyau/espace.js';
+import { commun } from '../../noyau/lumiere.js';
+import { partage } from '../../noyau/papier.js';
+import { construitEcoleCommune, matObjet, PIECES } from '../ecole/index.js';
+import { chargeDecoupes, decoupe, matDecoupe, feuilleALire, proportion, TEXTE_MOT } from './decoupes.js';
+import { Atelier } from './fabrique.js';
+import { veto, decoreGym, decoreHall, decoreCouloirs, decoreAlice, CACHETTES_ALICE, TAPIS, TABLE, ROBE } from './salles.js';
+import { boule, creeBoule, creeFaisceau, greffeBoule, prepareGris, creeFenetres } from './magie.js';
+const V = THREE.Vector3, Col = c => new THREE.Color(c), borne = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mel = (a, b, k) => a + (b - a) * k, DEG = Math.PI / 180;
+const BOULE = [6, 5.28, -40.6], SORTIE = [.4, -49.2];
+const VEILLEUSES = [['boucle_n', -13, -31.8], ['boucle_n', 1.3, -29], ['boucle_n', 15.6, -31.8], ['boucle_s', -11.6, -11.4], ['boucle_s', 4.1, -11.4], ['boucle_o', -18.2, -20.6], ['boucle_e', 15.4, -20.6], ['hall', -6.6, -6], ['couloir_alice', -16, -48.8, 2.6], ['infirmerie', 16.95, -10.6], ['cantine', 19, -28], ['reserve', 18, -38.2], ['gym', -4.6, -33.2], ['gym', 15.6, -43.6], ['toilettes', -16.4, -10.6], ['coulisses', -14.8, -42.8], ['cuisine', 24.4, -17.2]];
+
+export async function construitBal(o) {
+  const { scene, lum, rendu } = o, espace = o.espace || new Espace(), D = { espace, t: 0, k: 1, places: { tapis: [TAPIS[0], 0, TAPIS[1]], table: [TABLE[0], 0, TABLE[1]], robe: [ROBE[0], 0, ROBE[1]], boule: BOULE, danse: [-.8, -45.8, 12.4, -35], scene: [-3.4, .9, -38.9], sortie: [SORTIE[0], 0, SORTIE[1]] } };
+  await Promise.all([chargeDecoupes()]); const B = D.B = await construitEcoleCommune({ scene, lum, espace, etat: 'bal', base: o.base, veto: (k, n, x, z) => veto(k, n, x, z) || !!o.veto?.(k, n, x, z) });
+  for (const c of CACHETTES_ALICE) { const a = c.ry * DEG, d = c.type === 'table' ? .85 : .75; B.cachettes.push({ ...c, p: [...c.p], sortie: [+(c.p[0] + Math.sin(a) * d).toFixed(2), +(c.p[1] + Math.cos(a) * d).toFixed(2)], porte: () => { }, k: 0 }); }
+  const at = new Atelier(B); at.veto = veto; decoreGym(at, marchesDe(B)); decoreHall(at); decoreCouloirs(at);
+  { const c = CACHETTES_ALICE[1]; at.mur('alice', 's').pris.push([c.p[0] - .72, c.p[0] + .72, 0, 2.15]); at.objet('alice', 'armoire_cachette', [c.p[0], 0, c.p[1]], c.ry); at.boite('alice', [c.p[0], 1.02, c.p[1]], [.63, 1.01, .30], 0, true); } decoreAlice(at); at.monte(); D.atelier = at;
+  const miennes = [], ajoute = (G, m) => { G.add(m); miennes.push(m); return m; }, G = B.groupes;
+
+  // ── ce que l'on prend ou que l'on lit
+  { const f = new Forme(), m = '#e0b75a'; f.tour([0, 0, 0], [[.001, -.004], [.021, -.004], [.023, 0], [.021, .004], [.013, .004], [.012, 0], [.013, -.004]], 'metal', m, { lueur: .35, n: 16 }); f.cyl([.02, 0, 0], [.088, 0, 0], .0042, .0042, 'metal', m, { lueur: .35, n: 8 }); f.boite([.076, 0, .011], [.006, .005, .018], 'metal', m, { lueur: .35, b: .001 }); f.boite([.086, 0, .009], [.005, .005, .014], 'metal', m, { lueur: .35, b: .001 }); f.cyl([.030, 0, 0], [.034, 0, 0], .0065, .0065, 'metal', m, { lueur: .35, n: 8 }); f.tube([[-.018, .002, 0], [-.045, .003, .018], [-.075, .002, .008], [-.10, .002, .03]], .0022, 'tissu', '#7c2f34', { n: 5 }); const c = f.mesh(matObjet()), g = new THREE.Group(); g.add(c); c.scale.setScalar(1.55); g.position.set(TAPIS[0], .032, TAPIS[1]); g.rotation.y = .6; ajoute(G.alice, g); D.cle = v => { g.visible = !!v; }; D.cle.obj = g; D.cle.p = new V(TAPIS[0], .04, TAPIS[1]); }
+  { const f = new Forme(); f.la([0, .011, 0], [0, 0, 0], g => decoupe(g, 'mot', .235)); for (const s of [-1, 1]) f.la([s * .10, .142, .002], [0, 0, s * -36], g => decoupe(g, 'adhesif', .07)); const m = f.mesh(matDecoupe()), P = B.portes.secours; m.userData.sansOmbre = 1; m.name = 'mot'; const cadre = P.g, x = P.l ? P.l / 2 : .475; m.position.set(x, 1.36, .034); m.rotation.z = -.05; ajoute(cadre, m); scene.updateMatrixWorld(true); let n = new V(0, 0, 1).transformDirection(m.matrixWorld); if (n.z < 0) { m.rotation.y = Math.PI; m.position.z = -.034; scene.updateMatrixWorld(true); } D.mot = { obj: m, p: m.getWorldPosition(new V()), texte: TEXTE_MOT, lit: () => feuilleALire('mot', 620) }; }
+  { const f = new Forme(); f.la([0, 0, 0], [-90, 0, 0], g => decoupe(g, 'invitation', .19)); const m = f.mesh(matDecoupe()); m.userData.sansOmbre = 1; m.position.set(7.05, .824, -33.66); m.rotation.y = Math.PI + .25; ajoute(G.gym, m); D.invitation = v => { m.visible = !!v; }; D.invitation.obj = m; D.invitation.p = m.position.clone(); D.invitation.lit = () => feuilleALire('invitation', 760); D.invitation.sousPorte = [-16.9, .012, -31.95]; }
+  // photo de groupe : dos à la scène, toute la salle derrière eux ; « fond » : là où quelqu'un de très grand se tient
+  D.photo = { p: [3.5, 0, -41.9], ry: -90, groupe: [[3.2, 0, -42.9], [3.5, 0, -41.9], [3.25, 0, -40.95]], cam: [.35, 1.35, -41.9], fond: { p: [12.9, 0, -44.1], ry: -90 }, joueur: [3.35, 0, -41.5] };
+
+  // ── lampes de la fête
+  const L = [], lampe = (nom, p, c, force, portee, s = {}) => { const l = lum.ajoute({ nom: 'ecole_bal_' + nom, type: 'point', p: new V(...p), couleur: Col(c), force, portee, niveau: 0, prio: 2, loin: 26, piece: 'gym', ...s }); L.push(l); return l; };
+  const F = { so: lampe('so', [2.2, 4.55, -36.3], '#ff8a3a', 4.6, 14), no: lampe('no', [2.2, 4.55, -45], '#a45cff', 5.2, 14), se: lampe('se', [10.6, 4.55, -36.3], '#a45cff', 5.2, 14), ne: lampe('ne', [10.6, 4.55, -45], '#ff8a3a', 4.6, 14), rampe: lampe('rampe', [-.2, 3.2, -38.9], '#ffc07a', 2.4, 8.5, { ombre: false }), punch: lampe('punch', [14.3, 1.95, -40.7], '#ffb35a', 1.5, 4.6, { ombre: false }), maq: lampe('maquillage', [6.5, 1.75, -34.1], '#ffd9a0', .9, 4.2, { ombre: false }), hallA: lampe('hall', [0, 2.9, -8.6], '#ff9a4a', 1.6, 7.5, { ombre: false, piece: 'hall', prio: 1 }) };
+  const pour = lampe('poursuite', [6, 6.1, -38.9], '#fff0dc', 9, 17, { type: 'cone', cone: 24, taille: 2, prio: 4, d: new V(-9.4, -5.0, 0).normalize() });
+  const C = { table: lampe('bougies', [TABLE[0], 1.72, TABLE[1]], '#ff9e4e', 1.55, 7, { piece: 'alice', prio: 3 }), sol: lampe('bougies_sol', [-19.3, .62, -55.3], '#ff8f42', .95, 5.5, { piece: 'alice', prio: 3, ombre: false }) };
+  const Ve = VEILLEUSES.map(([k, x, z, y = 2.1], i) => lampe('veilleuse_' + i, [x, y, z], '#ffb27a', .62, 6.2, { ombre: false, piece: k, prio: 0, loin: 24 })), citro = [['gym', -1.7, 1.25, -42.2], ['gym', -1.7, 1.25, -36.2], ['gym', 8.4, 1.4, -46.0]].map(([k, x, y, z], i) => lampe('citrouilles_' + i, [x, y, z], '#ff8a2e', .8, 4.4, { ombre: false, piece: k, prio: 1 }));
+  const lune = D.lune = lum.ajoute({ nom: 'lune', type: 'lune', d: new V(.45, -.75, -.42).normalize(), couleur: Col('#8f9cff'), force: .3, taille: 2, etendue: 46, prio: 6, centre: new V(0, 0, -22) }); L.push(lune); D.F = F;
+
+  // du papier de couleur autour des néons des couloirs, un sur deux
+  const GEL = { boucle_s: 1, boucle_n: 1, boucle_o: 1, boucle_e: 1 }; for (const k in GEL) (B.lampes[k] || []).forEach((q, i) => { const c = Col(i % 2 ? '#c79aff' : '#ffb066'); q.l.couleur.copy(c); q.m.u.uTeinte.value.copy(c); });
+  // les deux lampes du fond ne gardent que l'ombre du décor : sinon chaque pas de danse ferait redessiner toute la salle quatre fois
+  for (const l of [F.no, F.ne]) { let v = 63; Object.defineProperty(l, 'sale', { get: () => v, set: n => { if (n === 63 || n < v) v = n; } }); Object.defineProperty(l, 'cache', { get: () => { const M = []; scene.traverse(m => { if (m.isSkinnedMesh) M.push(m); }); return M; } }); }
+  // ── la boule
+  Object.assign(boule.uBouC.value, { x: PIECES.gym.b[0], y: PIECES.gym.b[1], z: PIECES.gym.b[2], w: PIECES.gym.b[3] }); boule.uBouH.value = 7.2; boule.uBou.value.set(...BOULE, 0); const Bo = creeBoule(.44); Bo.position.set(...BOULE); ajoute(G.gym, Bo); const f1 = creeFaisceau([1.8, 6.0, -44.8], [5.7, 5.3, -40.9], .07, .40, '#ffb46a'), f2 = creeFaisceau([10.2, 6.0, -36.4], [6.3, 5.3, -40.3], .07, .40, '#b887ff'); ajoute(G.gym, f1); ajoute(G.gym, f2); D.mesh = { boule: Bo };
+  let kb = 1; D.boule = k => { kb = borne(k, 0, 2); boule.uBou.value.w = kb * 1.0; Bo.userData.u.uK.value = Math.min(1, kb); for (const f of [f1, f2]) { f.material.uniforms.uK.value = kb * .11; f.visible = kb > .01; } }; D.facettes = () => greffeBoule(scene);
+  // ── fenêtres rouges
+  const FR = creeFenetres(B.fenetres, SORTIE); if (FR) { scene.add(FR); miennes.push(FR); } const LR = [[1.5, 3.4, -54.5], [10.5, 3.6, -54.5], [-8, 3.2, -53.6], [-26.5, 3, -54]].map((p, i) => lampe('rouge_' + i, p, '#ff2412', 1.7, 13, { ombre: false, piece: 'dehors', prio: 5, loin: 60 })), tc = B.ciel?.material?.u?.uTeinte?.value, tc0 = tc?.clone(); let kr = 0;
+  D.fenetresRouges = k => { kr = borne(k); if (FR) { FR.visible = kr > 0; FR.material.uniforms.uK.value = kr; } LR.forEach((l, i) => { l.niveau = borne(kr * 2.4 - i * .4); }); if (tc) tc.copy(tc0).lerp(Col('#ff5a48').multiply(tc0), kr * .55); }; D.fenetresRouges.ordre = FR?.userData.ordre || [];
+
+  // ── noir et blanc
+  const nb = rendu ? prepareGris(rendu) : { value: 0 }, sat0 = o.i?.sature ?? 1; D.nb = k => { nb.value = borne(k); if (o.i) o.i.sature = mel(sat0, 0, nb.value); };
+  // ── fête
+  const PLAFOND = { gym: 0, alice: 0, couloir_alice: .22, hall: .8, boucle_s: .82, boucle_n: .82, boucle_o: .7, boucle_e: .7, cantine: .8, biblio: .5 }; D.plafond = PLAFOND;
+  D.lampes = (k, L) => { for (const n of L || Object.keys(B.lampes)) for (const q of B.lampes[n] || []) q.niveau = k * (L ? 1 : PLAFOND[n] ?? .9); };
+  D.fete = (k, q = {}) => { D.k = borne(k); if (q.ecole !== false) D.lampes(D.k); if (B.lampes.couloir_alice) for (const l of B.lampes.couloir_alice) l.nerf = .5; D.regle(); }; let kp = 0; D.poursuite = (k, x = -3.4, z = -38.9) => { kp = borne(k, 0, 2); pour.d.set(x - pour.p.x, 1.6 - pour.p.y, z - pour.p.z).normalize(); pour.salit?.(); pour.niveau = kp; };
+  const bat = (t, n) => .86 + .14 * Math.sin(t * 7.3 + n * 2.1) * Math.sin(t * 3.1 + n) + .05 * Math.sin(t * 17 + n * 5); // une flamme, jamais un clignotement
+  D.regle = () => { const k = D.k, t = D.t, e = at.feux, s = .5 + .5 * Math.sin(t * .55), v = .5 + .5 * Math.sin(t * .55 + 1.9); F.so.niveau = k * (.72 + .28 * s); F.ne.niveau = k * (.72 + .28 * v); F.no.niveau = k * (.72 + .28 * (1 - s)); F.se.niveau = k * (.72 + .28 * (1 - v)); F.rampe.niveau = k; F.punch.niveau = k; F.maq.niveau = k; F.hallA.niveau = k;
+    e.a.u.uEmis.value = Math.max(.07, k * (1.5 + 1.1 * Math.sin(t * 2.2))); e.b.u.uEmis.value = Math.max(.07, k * (1.5 - 1.1 * Math.sin(t * 2.2))); e.lampion.u.uEmis.value = Math.max(.05, k * 1.05); const c = bat(t, 0); e.citrouille.u.uEmis.value = mel(.85, 1.9, k) * c; e.bougie.u.uEmis.value = 3.2 * bat(t, 3); C.table.niveau = bat(t, 3); C.sol.niveau = bat(t, 5); citro.forEach((l, i) => { l.niveau = mel(.55, .5, k) * bat(t, i); }); for (const l of Ve) l.niveau = borne(1 - k * 1.6); lune.force = mel(.42, .22, k); };
+  D.pieces = () => { const k = D.k, n = 1 - k, T = {}, r = kr; T.defaut = null; for (const q in PIECES) { const f = PIECES[q].fond, a = q === 'gym' ? [.125, .072, .118] : q === 'alice' ? [.030, .021, .026] : q === 'couloir_alice' ? [.036, .032, .050] : [.118 * f[0], .098 * f[1], .086 * f[2]], b = q === 'alice' ? [.026, .019, .024] : q === 'gym' ? [.024, .024, .036] : [.021, .022, .031]; T[q] = [0, 1, 2].map(i => mel(b[i], a[i], k)); } delete T.defaut; T.dehors = [mel(.055, .16, r), mel(.060, .030, r), mel(.105, .040, r)]; B.ambiante(T, 1); commun.uBr.value.set(mel(.010, .030, k), mel(.010, .024, k), mel(.015, .038, k), mel(.026, .010, k)); partage.uNuit.value = 1; };
+  let premier = 1; D.maj = (dt, cam) => { D.t += dt; boule.uBouA.value = D.t * .21; Bo.rotation.y = -D.t * .21; if (premier) { premier = 0; D.facettes(); } D.regle(); D.pieces(); B.maj(dt, cam); if (FR) FR.visible = kr > 0; };
+  D.majPortes = (dt, qui) => { for (const n in B.portes) B.portes[n].maj?.(dt, qui); };
+  D.libere = () => { D.nb(0); D.boule(0); kr = 0; for (const l of L) lum.retire(l); for (const m of miennes) { m.parent?.remove(m); m.traverse?.(q => q.geometry?.dispose()); } for (const m of [Bo.material, f1.material, f2.material, FR?.material, ...Object.values(at.feux)]) m?.dispose(); if (tc) tc.copy(tc0); B.libere(); for (const b of at.boites) espace.retire(b); espace.range(); };
+  espace.range(); espace.grille(-37, -67, 40, 17.5, .2, .27); D.cle(false); D.invitation(false); D.boule(1); D.fete(1); scene.updateMatrixWorld(true); return D;
+}
+// hauteur et profondeur de chaque marche des gradins, relevées sur l'objet posé
+function marchesDe(B) { const r = new THREE.Raycaster(), b = [...B.espace.boites].filter(q => q.c[0] > 3 && q.c[0] < 14 && q.c[2] < -46.4); if (!b.length) return []; B.groupes.gym.updateMatrixWorld(true); const M = B.groupes.gym.children.filter(m => m.isMesh && !m.material.transparent), T = []; r.far = 2.4; for (let z = -49.0; z < -46.4; z += .06) { r.set(new V(8.6, 2.4, z), new V(0, -1, 0)); const h = r.intersectObjects(M, false)[0], y = h ? +h.point.y.toFixed(2) : 0, d = T[T.length - 1]; if (y < .1) continue; if (d && Math.abs(d.y - y) < .04) { d.z1 = z; } else T.push({ y, z0: z, z1: z }); } return T.filter(q => q.z1 - q.z0 > .22).slice(0, 4).sort((a, c) => a.y - c.y).map(q => [q.y, (q.z0 + q.z1) / 2]); }

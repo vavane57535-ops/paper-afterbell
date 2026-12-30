@@ -3,7 +3,7 @@
 const r = (n, titre, change, epoque, lieu, duree, themes) => ({ n, titre, change, epoque, lieu, duree, themes, statut: 'restauration', jaquette: `res/jaquettes/${String(n).padStart(2, '0')}.webp`, fins: [] });
 export const BANDES = [
   { ...r(1, 'DANIEL N’EST PAS LÀ', 'Daniel est parti ce soir-là.', '18 août', 'Maison de Daniel', '20 à 25 min', 'Homme armé, poursuite, coups, obscurité, sursauts'), statut: 'jouable', scene: async () => ({ Scene: (await import('./maison/index.js')).Maison }), indices: async () => (await import('./maison/textes.js')).INDICES, note: async () => (await import('./maison/textes.js')).NOTE_AGETHA, fins: [['matin', 'Au lever du jour'], ['jours', 'Trois jours de plus']] },
-  r(2, 'LA DERNIÈRE DANSE', 'Une porte est restée fermée à clé.', 'Halloween', 'Bal de l’école', '—', 'Blessures, deuil, foule'),
+  { ...r(2, 'LA DERNIÈRE DANSE', 'Une porte est restée fermée à clé.', 'Halloween', 'Bal de l’école', '14 à 18 min', 'Blessures, deuil, foule, sursauts'), statut: 'jouable', scene: async () => ({ Scene: (await import('./bal/index.js')).Bal }), indices: async () => (await import('./bal/textes.js')).INDICES, note: async () => (await import('./bal/textes.js')).NOTE_AGETHA, fins: [['minuit', 'Après minuit'], ['invitation', 'L’invitation']] },
   r(3, 'LES TRACES DU RETOUR', 'Un mot s’est envolé.', 'L’hiver', 'Séjour au ski', '—', 'Traque, froid, deuil'),
   r(4, 'QUI EST SHAWN ?', 'Quelqu’un a obéi.', 'Début d’année', 'Laboratoire de Hyuto', '—', 'Perte d’identité, contrôle'),
   r(5, 'LAQUELLE DES DEUX ?', 'Une porte ne s’est pas ouverte.', 'Février', 'Monde coloré', '—', 'Double, séparation'),

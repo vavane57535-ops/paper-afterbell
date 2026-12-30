@@ -372,3 +372,4 @@ s('sursaut_foret', M(K(W + 'wood_breaking_02', r=.52, pic=.004, g=2), K(BR + 'wo
 # ── en plus : les pas de la joueuse dans les feuilles mortes, une branche qui casse
 s('pas_feuilles', *[M(TW('leaves0%d' % (1 + i % 2), r=.92 + .06 * i, g=0), K(I + 'footstep_grass_00%d' % i, r=.95, g=-3), K(I + 'impactSoft_medium_00%d' % i, r=1.05, g=-9), *([K(W + 'wood_cracking_01', r=1.1, t=.05, g=-13)] if i % 2 else [])) for i in range(5)], v=.45, var=.14)
 s('branche', *[M(K(q, r=.8, g=0), K(I + 'footstep_snow_00%d' % (1 + 2 * i), r=.9, t=.04, g=-6), TW('leaves02', r=.9, t=.08, g=-10), salle=[.9, .2, .3]) for i, q in enumerate((W + 'wood_cracking_02', BR + 'wood_breaking_04'))], v=.65, var=.08, echo=.2)
+import sons_bal  # les sons de la cassette 02 s'ajoutent à la liste

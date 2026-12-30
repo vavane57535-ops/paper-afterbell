@@ -184,3 +184,69 @@ Après une mort, un sursaut déjà joué ne se rejoue pas.
 - Un robot qui joue bien finit la cassette ; un robot qui fait n'importe quoi ne la bloque jamais ; un robot qui reste immobile en pleine chasse meurt.
 - Simon filmé de face, de profil et de dos, en silhouette : la démarche doit inquiéter sans décor ni son.
 - Toutes les répliques sont lues à voix haute.
+
+## 6. Cassette 02 : « LA DERNIÈRE DANSE » (14 à 18 minutes)
+
+**Qui** : Bleuette, déguisée en vampire. Petite (1 m 45, on voit le monde d'un peu plus bas), vive, courageuse, un peu tête brûlée.
+**Quand** : le 31 octobre, le soir du bal d'Halloween de l'école.
+**Le détail qui change** : Frigy voulait fermer les portes du gymnase pour faire une mauvaise blague. Dans l'autre histoire, elle y renonce. Ici, elle en a déjà fermé **une**, la sortie de secours, et elle n'ose le dire à personne. C'est par là que Fen devait entrer.
+**Ce que veut Alice** : danser. Elle a entendu la musique, personne ne l'a invitée, elle est vexée. Elle danse jusqu'à minuit. Si on la laisse finir, plus rien ne la retient.
+
+### La règle de la cassette, en une phrase
+**« Quand la musique s'arrête, plus personne ne bouge. »** C'est Alice qui le dit, et c'est toute sa mécanique.
+
+- **La musique joue** : elle danse. Elle tourne, les yeux clos, d'une pièce à l'autre. Elle n'entend que ce qui est tout près et ne voit presque rien. C'est le moment d'avancer.
+- **La musique ralentit, puis se coupe** (toujours le même ralenti d'une seconde et demie : c'est l'avertissement) : elle s'arrête net et elle regarde. Tout ce qui **bouge** dans son champ de vision est vu, même loin. Immobile, on ne risque rien, même en pleine lumière, sauf à la toucher presque.
+- **Vu** : elle glisse vers sa proie, vite. On court (elle est un peu moins rapide), on casse la ligne de vue, on se cache.
+- **Les platines** : trois endroits peuvent rejouer la musique (gymnase, salle de musique, cantine). Elle y va en dansant. C'est le leurre.
+- **L'appareil photo** : un flash l'aveugle trois secondes et efface les ombres. Il siffle en se rechargeant, douze secondes.
+- **Les ombres** : des couples noirs qui valsent. En frôler un l'appelle. Le flash les efface.
+- **Attrapé** : elle vous prend la main et vous fait tourner. La première fois, elle vous lâche (« Tu m'as marché sur le pied. ») et on est blessé. La deuxième, la danse va jusqu'au bout.
+
+### Les couleurs
+Le bal est chaud et coloré : orange, violet, guirlandes, papier découpé. À l'instant où Alice entre, **toutes les couleurs s'en vont**. Il ne reste que du noir, du blanc et du gris, et **elle seule est en couleur** (brun, rouge). On la repère donc de loin, et c'est pire.
+
+### Acte 1 : le bal (4 à 5 minutes)
+
+| | Objectif affiché | Ce qui se passe |
+| --- | --- | --- |
+| 1 | Rejoins Simon près de la scène | Cartons, puis le gymnase en fête. Élèves qui dansent, stands, boule à facettes. En chemin, Lysia fait le pont, la tête à l'envers, juste devant nous. *(Premier sursaut, drôle.)* |
+| 2 | Prends la photo du groupe | Simon, Lysia, Usayuko posent. L'appareil est à nous pour la soirée. Sur la photo qui se développe : derrière eux, tout au fond, une personne très grande que personne n'a vue. *(Apparition 1.)* |
+| 3 | Apporte les pansements à Elly | L'infirmerie est à l'autre bout. Couloirs vides, le bal étouffé derrière les murs. On apprend le chemin et les cachettes. En passant : le couloir d'Alice, entrouvert, et tout au bout quelqu'un qui tourne sur place, très lentement. *(Apparition 2, ratable.)* |
+| 4 | (à l'infirmerie) | Elly explique qui est Alice, en trois phrases. « Et sa porte est fermée ? » « Bien sûr. Personne ne va là-bas. » |
+| 5 | Retourne au bal | À mi-chemin, la musique ralentit, et se coupe au milieu d'une note. Miss Grace au haut-parleur : « Alice est sortie de sa… » Coupure. Les lampes du couloir s'éteignent une par une, vers nous. |
+
+### Acte 2 : la règle (2 minutes)
+Le gymnase dans le noir, la boule tourne encore. Tous les élèves sont figés. Sur la scène, elle. « Un bal n'est pas un bal sans la princesse Alice. » « Vous avez oublié de m'inviter. » « On va danser. Quand la musique s'arrête, plus personne ne bouge. » La musique repart. Elle se coupe. Un élève bouge : le noir du sol l'avale, sans un cri. Il faut tenir six secondes, immobile, pendant qu'elle passe devant nous et se penche. Puis Simon : « Hé ! Par ici ! » Il jette une flashbang. « **Cours, Bleuette !** » Objectif : **COURS**.
+
+### Acte 3 : la chasse (8 à 11 minutes)
+
+| | Objectif affiché | Ce qui se passe |
+| --- | --- | --- |
+| 1 | Cache-toi | Elle passe dans le couloir en fredonnant. |
+| 2 | Ouvre la sortie de secours du gymnase | Elly au haut-parleur, tout bas : Fen arrive, elle est la seule à pouvoir l'arrêter, elle est dehors derrière la sortie de secours. |
+| 3 | Lis le mot sur la porte | Fermée à clé. De l'autre côté, on frappe : « Ouvre… » C'est Fen. Un mot scotché : « C'est moi qui ai fermé. Je voulais juste vous faire peur. J'ai glissé la clé sous la porte d'Alice. Personne n'ira la chercher là. Pardon. Frigy » |
+| 4 | Prends la clé dans la chambre d'Alice | Il faut l'éloigner (les platines) ou passer pendant qu'elle danse ailleurs. Sa chambre : des dessins, une table mise pour deux, une robe, des bougies. La clé est au milieu du tapis. Quand on la prend, la musique se coupe. Elle rentre. Se cacher, chez elle. |
+| 5 | Rapporte la clé au gymnase | Le chemin du retour n'est plus le même : des ombres valsent dans les couloirs, et le couloir coupe-feu est fermé. |
+| 6 | Ouvre la sortie de secours | Le gymnase plein de couples d'ombres sous la boule à facettes. Trois tours de clé, trois bruits. Au dernier, minuit sonne. |
+
+**Fin** : la porte s'ouvre. Fen entre, grande, muette, et se jette sur Alice. Dans l'autre histoire elle la repousse jusque dans sa chambre. Mais minuit est passé, la danse est finie : Alice devient ce qu'elle est vraiment, et Fen disparaît dans le noir. Bleuette court dehors dans l'herbe. Derrière elle, toutes les fenêtres de l'école s'allument en rouge, une par une. La musique reprend.
+Carton : « Bleuette s'en est sortie. » / « Alice a fini sa danse. Il n'y a plus d'école pour la retenir. »
+
+**Fin cachée, « L'invitation »** : sur le stand du maquillage, il reste une carte d'invitation sans nom. Si on la glisse sous la porte du couloir d'Alice pendant l'acte 1, elle entre au bal avec la carte à la main. À la toute fin, elle s'arrête devant nous : « Tu m'as invitée. » Elle laisse la porte ouverte le temps d'une chanson. Carton : « Huit élèves ont pu sortir avec elle. » (Ce sont les huit de la salle 101.)
+
+**Note d'Agetha, au retour** : « Normalement cette porte est ouverte. Fen entre, elle ramène Alice dans sa chambre. Un tour de clé, ça change tout. — A. »
+
+### Ce que l'on ne montre pas
+Aucun élève blessé ni mort à l'image. Ils sont avalés par le noir, ou bien l'image se casse. Le mot de Frigy est la seule explication : personne ne fait de discours.
+
+## 7. L'école, un seul bâtiment pour deux époques
+
+L'école est construite une fois, en dur (`js/bandes/ecole/`) : murs épais, deux faces, matières, plinthes, encadrements, vraies fenêtres avec quelque chose derrière. Elle a deux états : **le bal** (cassette 02) et **l'abandon** (introduction). Le joueur doit reconnaître les lieux d'une époque à l'autre : la porte glitchée de l'introduction est exactement là où se trouvait le couloir d'Alice, muré depuis.
+
+`test/murs.mjs` regarde l'école depuis partout où l'on peut marcher et compte les murs vus à l'envers, les trous et les obstacles que rien ne montre. Il doit en trouver zéro.
+
+## 8. Simon ne se laisse pas tourner autour
+
+Si le joueur tourne autour d'une table ou d'un meuble pendant une poursuite, Simon change de méthode. Il en a trois, jamais deux fois la même de suite : **il casse le meuble** à la hache, **il glisse par-dessus** pour couper la route, ou **il lance sa hache**. Chacune s'annonce (un arrêt, un geste, un bruit), chacune s'esquive, et chacune laisse une ouverture.
+
