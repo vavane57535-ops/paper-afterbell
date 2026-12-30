@@ -76,10 +76,10 @@ Mourir dans l'intro : neige, et l'on reprend au dernier passage, en moins de tro
 | 1 | (aucun) | Cartons, puis le hall. Daniel enfile son manteau. Dialogue A. Il sort. |
 | 2 | Ferme la porte d'entrée | Verrou. Les phares s'éloignent. Le silence de la maison. |
 | 3 | Mange dans la cuisine | Deux assiettes. Sur l'autre, un papier : « Simon ». Par la fenêtre, très loin sous la lanterne du portail, quelqu'un debout. *(Apparition 1, muette, ratable.)* |
-| 4 | Ferme les rideaux du salon | Trois fenêtres. À la dernière, la lanterne de l'est s'éteint, dehors. |
+| 4 | Ferme les rideaux du salon | Trois fenêtres. À la dernière, quelqu'un traverse le jardin, dans le noir. |
 | 5 | Regarde la télé | Assise sur le canapé. Les infos : la photo de Simon, disparu le 9 juillet. Pendant ce temps, **une ombre passe sur le rideau de gauche, derrière la télé, puis sur celui de droite**. *(Apparition 2.)* L'image saute. Le téléphone sonne. |
 | 6 | Réponds au téléphone | Une respiration. On entend dans le combiné l'horloge du hall. On raccroche. |
-| 7 | Retourne voir la télé | Elle est éteinte. **Le rideau de droite est grand ouvert.** En le refermant, la vitre noire reflète l'arche derrière : quelqu'un s'y tient. *(Apparition 3.)* On se retourne : personne, une lame de parquet finit de craquer. |
+| 7 | Retourne voir la télé | Elle est éteinte. **Le rideau de droite est grand ouvert.** En allant le refermer, un éclair : quelqu'un se tient derrière la vitre. *(Apparition 3.)* On ferme, ou on se retourne : plus personne. |
 | 8 | Va voir dans la cuisine | Un bruit de fourchette. **L'assiette de Simon est vide.** « Simon ? » Des pas à l'étage. Elle est contente : il est rentré. |
 | 9 | Monte voir Simon | Des traces mouillées montent l'escalier, puis l'échelle du grenier. **Aucune ne redescend.** |
 | 10 | (dans le grenier) | Personne. Le lit d'Alice est fendu en deux. Sur le mur, à la hache : **OÙ EST ALICE**. Près des caisses, une grosse pince coupante. En bas, le téléphone sonne. |
@@ -98,7 +98,7 @@ C'est le cœur de la cassette : dans l'autre histoire, son bras ne s'abaisse jam
 | 1 | Cache-toi | Première traque. Il fouille la pièce, passe devant la cachette, s'arrête, repart. |
 | 2 | Prends les clés dans la chambre de Daniel | À l'étage, table de nuit. Le tiroir grince : il monte. |
 | 3 | Prends la pince au grenier | Toutes les sorties sont enchaînées ; Claire les a vues ou les découvre. La pince, elle l'a vue tout à l'heure. Le grenier n'a qu'une issue. Il monte l'échelle. |
-| 4 | Coupe une chaîne et sors | Entrée, porte rouge ou porte de derrière, au choix. Trois coups de pince, trois bruits énormes. |
+| 4 | Coupe une chaîne et sors | Entrée, porte rouge ou porte de derrière, au choix. Trois coups de pince, trois bruits énormes. Après le premier, la porte s'ouvre d'un coup sur sa chaîne : il est derrière. Puis on l'entend courir autour de la maison, et une fenêtre se soulève. |
 | 5 | Monte dans la vieille voiture | Le jardin sous la pluie. Il est derrière. Il court, maintenant. |
 | 6 | Démarre | Le moteur tousse. Il marche dans les phares. Le moteur tousse. La hache traverse le pare-brise. Troisième essai : on part. Dans le rétroviseur, il ne court pas. Il regarde la maison. |
 
@@ -110,21 +110,18 @@ Carton : « Claire s'en est sortie. » / « Au lever du jour, Simon a trouvé Al
 ### Les dialogues
 
 **A. Daniel s'en va** (dans le hall)
-- Daniel : Bon. J'y vais.
+- Daniel : Bon. J'y vais. T'as la maison pour toi jusqu'à dimanche.
 - Claire : Maintenant ? Il fait presque nuit.
 - Daniel : Justement. Personne nous verra partir.
-- Claire : Alice est déjà dans la voiture ?
-- Daniel : Elle dort derrière.
-- Claire : Ouf. Enfin… tant mieux pour elle, hein.
-- Daniel : Je sais qu'elle te fait peur.
-- Claire : Non ! Un peu. Tu l'emmènes où ?
-- Daniel : À l'abri. L'armée la cherche. Vaut mieux que tu saches pas où.
-- Claire : Et les autres, ils rentrent quand ?
-- Daniel : Dimanche. T'as la maison pour toi.
+- Claire : Alice est dans la voiture ?
+- Daniel : Elle dort derrière. L'armée la cherche, je la mets à l'abri.
+- Claire : Où ça ?
+- Daniel : Vaut mieux que tu saches pas.
 - Claire : Et si Simon revient ?
-- Daniel : Il a sa clé. Laisse-lui son assiette.
-- Claire : Ça fait six semaines que tu lui en laisses une.
-- Daniel : …Mange, toi aussi. Et ferme derrière moi.
+- Daniel : Ça fait six semaines, Claire.
+- Daniel : Bon. Laisse-lui son assiette. Il a sa clé.
+- Daniel : Tiens, ma lampe. Avec l'orage, le courant va sauter.
+- Daniel : Et ferme derrière moi.
 
 **Télé** — « Simon, dix-sept ans, a disparu le neuf juillet en plein centre-ville. » / « Sa famille d'accueil garde espoir. » / « Si vous l'avez vu, appelez le numéro qui s'affiche. »
 
@@ -168,10 +165,10 @@ Carton : « Claire s'en est sortie. » / « Au lever du jour, Simon a trouvé Al
 ### Les sursauts écrits (dans l'ordre)
 
 1. *(faux)* Le grille-pain, au moment où l'on se penche sur l'évier.
-2. La vitre du salon : le reflet.
+2. La vitre du salon : un éclair, et il est là, dehors.
 3. « Raccroche. », puis la hache dans le mur.
 4. Dans la première cachette : sa main se pose sur la porte. Il repart.
-5. La porte d'entrée, si l'on essaie de l'ouvrir : elle bute sur la chaîne, et la hache passe dans l'entrebâillement.
+5. La porte dont on vient de couper la chaîne : elle cogne contre le reste, et son visage est dans l'entrebâillement.
 6. Le grenier : treize marches, une à une. La dernière ne vient pas.
 7. Le courant revient deux secondes, tout seul. Il est là, au bout du couloir. Noir.
 8. Le pare-brise.

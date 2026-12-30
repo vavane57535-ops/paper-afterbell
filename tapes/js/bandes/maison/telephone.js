@@ -7,7 +7,7 @@ export class Telephone {
   titre() { return this.sonne ? 'Le téléphone sonne' : this.combine ? 'Le combiné' : 'Téléphone'; }
   actions() {
     const F = this.F; if (this.sonne) return [{ l: 'Décrocher', fait: () => this.decroche() }]; if (this.combine) return F.histoire.peutRaccrocher() ? [{ l: 'Raccrocher', fait: () => this.raccroche() }] : [];
-    return [{ l: 'Décrocher', fait: () => { F.son('tel_decroche', { p: this.p, v: .5 }); F.fils.lance((function* () { yield .5; F.son('tel_raccroche', { p: F.O.p.tel, v: .5 }); })(), 'tonalite'); F.annonce(this.mort ? 'Plus rien. La ligne est coupée.' : 'La tonalité. Daniel est sur la route, on ne peut pas le joindre.', 3.5); } }];
+    if (F.histoire.etape === 'face' && !F.histoire.f.vuFace) return []; return [{ l: 'Décrocher', fait: () => { F.son('tel_decroche', { p: this.p, v: .5 }); F.fils.lance((function* () { yield .5; F.son('tel_raccroche', { p: F.O.p.tel, v: .5 }); })(), 'tonalite'); F.annonce(this.mort ? 'Plus rien. La ligne est coupée.' : 'La tonalité. Daniel est sur la route, on ne peut pas le joindre.', 3.5); } }];
   }
   titreRep() { return this.F.e.rep === 'debranche' ? 'Répondeur, débranché' : 'Répondeur'; }
   actionsRep() { const F = this.F, e = F.e; if (this.sonne || this.combine) return []; return [{ l: e.rep === 'debranche' ? 'Rebrancher' : 'Débrancher', maintien: .5, fait: () => { e.rep = e.rep === 'debranche' ? 'branche' : 'debranche'; F.son('interrupteur', { p: this.prep, v: .7 }); F.evt('repondeur', e.rep); } }]; }

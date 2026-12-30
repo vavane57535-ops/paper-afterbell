@@ -191,7 +191,7 @@ export class Demarche {
     for (const c of ['G', 'D']) { const s = c === 'G' ? 1 : -1, e = O['e' + c]; q1.setFromEuler(E.set(0, -s * e[1] * DEG, -s * e[0] * DEG, 'YXZ')); G['epaule_' + c].copy(G.torse).multiply(q1); }
     const bG = b1.fromArray(O.bG).normalize(), aG = b2.fromArray(O.aG).normalize(), k = b3.fromArray(O.kG); this.vise('bras_G', bG, b4.copy(aG).addScaledVector(bG, -aG.dot(bG)).multiplyScalar(3).addScaledVector(k, .35)); this.vise('avant_G', aG, k); this.vise('main_G', b4.copy(aG).addScaledVector(b5.crossVectors(k, aG), .10).addScaledVector(k, .06), k);
     q1.setFromEuler(E.set(0, .10, -(.25 + O.dG * .9), 'XYZ')); G.doigts_G.copy(G.main_G).multiply(q1); q1.setFromEuler(E.set(.25 * O.dG, 0, -.55 * O.dG, 'XYZ')); G.pouce_G.copy(G.main_G).multiply(q1);
-    const bD = b1.fromArray(O.bD).normalize(), aD = b2.fromArray(O.aD).normalize(), h = b3.fromArray(O.h).normalize(), f = b4.fromArray(O.f); if (kr > .002) this.auSol(B, bD, aD, h, f, O, kr);
+    const bD = b1.fromArray(O.bD).normalize(), aD = b2.fromArray(O.aD).normalize(), h = b3.fromArray(O.h).normalize(), f = b4.fromArray(O.f); kr *= 1 - this.kl; if (kr > .002) this.auSol(B, bD, aD, h, f, O, kr);
     this.vise('hache', h, f); q2.copy(G.hache); const po = b5.set(0, 0, 1).applyQuaternion(q2); this.vise('bras_D', bD, b6.copy(aD).addScaledVector(bD, -aD.dot(bD)).multiplyScalar(3).addScaledVector(po, .30)); this.vise('avant_D', aD, b6.copy(po).addScaledVector(b7.set(0, 0, 1).applyQuaternion(G.bras_D), .45)); { const a = G.avant_D.angleTo(q2); G.main_D.copy(G.avant_D).slerp(q2, a < .01 ? 1 : Math.min(1, .72 / a, .82)); }
     G.doigts_D.copy(G.main_D).multiply(FERME); G.pouce_D.copy(G.main_D).multiply(POUCE); this.gl = O.gl;
   }

@@ -10,7 +10,7 @@ Dans `js/bandes/avant/textes.js`.
 
 **Écrit à l’écran, début** : Yiero a gagné. / Il n’a fallu qu’une nuit. / Tu t’appelles Noa. Il ne reste presque personne.
 
-**Objectifs affichés, un seul à la fois** : Cours · Passe sous l’arbre · Entre dans l’école · Bloque la porte · Trouve une lampe · Trouve d’où vient la voix · Trouve un endroit où te cacher · Cache-toi · Cours vers la porte
+**Objectifs affichés, un seul à la fois** : Cours · Passe sous l’arbre · Entre dans l’école · Bloque la porte · Trouve une lampe · Trouve d’où vient la voix · Trouve un endroit où te cacher · Cache-toi · Cours vers la porte · Dégage-toi
 
 ## La forêt
 
@@ -28,7 +28,7 @@ Dans `js/bandes/avant/textes.js`.
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
 | N04 | Noa | à voix basse |  | Elles s’arrêtent. À cause de la lumière. |
-| N05 | Noa | à voix basse |  | Elle va lâcher ! |
+| N05 | Noa | à voix basse |  | La lampe va lâcher ! |
 
 ## Le hall
 
@@ -39,7 +39,7 @@ Dans `js/bandes/avant/textes.js`.
 | N07 | Noa | à voix basse |  | Il y a une lueur, sur le comptoir. |
 | N08 | Noa | à voix basse |  | « Si on vous appelle dehors, ne répondez pas. » |
 | N09 | Noa | à voix basse |  | Trois bus. Le dernier n’est jamais parti. |
-| N10 | Noa | à voix basse |  | « Où sont-ils ? » Ils étaient huit. |
+| N10 | Noa | à voix basse |  | Ils étaient huit. Ils attendaient le dernier bus. |
 
 ## Le couloir et la radio
 
@@ -49,7 +49,7 @@ Dans `js/bandes/avant/textes.js`.
 | N12 | Noa | à voix basse |  | Vide. |
 | N13 | Noa | à voix basse |  | Ça vient du fond du couloir. |
 | R01 | La radio | par un haut-parleur |  | Ici l’école. Les bus ne reviendront plus. |
-| R02 | La radio | par un haut-parleur |  | Restez dans la lumière. Ne répondez pas dehors. |
+| R02 | La radio | par un haut-parleur |  | Restez dans la lumière. Si on vous appelle, ne répondez pas. |
 | R03 | La radio | par un haut-parleur |  | S’il entre, cachez-vous. Ne respirez plus. |
 | V05 | ??? | par un haut-parleur |  | Noa ? Ne te retourne pas. |
 | N14 | Noa | à voix basse |  | L’autre porte s’est ouverte. |
@@ -62,6 +62,7 @@ Dans `js/bandes/avant/textes.js`.
 | N16 | Noa | à voix basse |  | « Il n’aime pas la lumière. » |
 | N17 | Noa | à voix basse |  | Sept. Il en manque un. |
 | N18 | Noa | à voix basse |  | Je dois sortir d’ici. |
+| N20 | Noa | à voix basse |  | Fermée à clé. |
 
 ## Il entre
 
@@ -95,21 +96,16 @@ Dans `js/bandes/maison/textes.js`.
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| A01 | Daniel | en face | au début, dans le hall | Bon. J’y vais. |
+| A01 | Daniel | en face | au début, dans le hall | Bon. J’y vais. T’as la maison pour toi jusqu’à dimanche. |
 | A02 | Claire | à voix basse |  | Maintenant ? Il fait presque nuit. |
 | A03 | Daniel | en face |  | Justement. Personne nous verra partir. |
-| A04 | Claire | à voix basse |  | Alice est déjà dans la voiture ? |
-| A05 | Daniel | en face |  | Elle dort derrière. |
-| A06 | Claire | à voix basse |  | Ouf. Enfin… tant mieux pour elle, hein. |
-| A07 | Daniel | en face |  | Je sais qu’elle te fait peur. |
-| A08 | Claire | à voix basse |  | Non ! Un peu. Tu l’emmènes où ? |
-| A09 | Daniel | en face |  | À l’abri. L’armée la cherche. Vaut mieux que tu saches pas où. |
-| A10 | Claire | à voix basse |  | Et les autres, ils rentrent quand ? |
-| A11 | Daniel | en face |  | Dimanche. T’as la maison pour toi. |
+| A04 | Claire | à voix basse |  | Alice est dans la voiture ? |
+| A05 | Daniel | en face |  | Elle dort derrière. L’armée la cherche, je la mets à l’abri. |
+| A08 | Claire | à voix basse |  | Où ça ? |
+| A09 | Daniel | en face |  | Vaut mieux que tu saches pas. |
 | A12 | Claire | à voix basse |  | Et si Simon revient ? |
-| A13 | Daniel | en face |  | Il a sa clé. Laisse-lui son assiette. |
-| A14 | Claire | à voix basse |  | Ça fait six semaines que tu lui en laisses une. |
-| A15 | Daniel | en face |  | … Mange, toi aussi. |
+| A13 | Daniel | en face |  | Ça fait six semaines, Claire. |
+| A15 | Daniel | en face |  | Bon. Laisse-lui son assiette. Il a sa clé. |
 | A17 | Daniel | en face | il tend la lampe de poche | Tiens, ma lampe. Avec l’orage, le courant va sauter. |
 | A18 | Daniel | en face |  | Et ferme derrière moi. |
 | A16 | Daniel | en face | si on lui barre la route | Tu m’laisses passer, Claire ? |

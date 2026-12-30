@@ -55,7 +55,7 @@ Corrigé grâce à ces parties : on pouvait passer à travers Simon ; il ne voya
 
 - Vérifié sur captures : chaque étape de l'introduction, les apparitions du soir, Simon qui marche, court, frappe, défonce une porte, fouille, la voiture, les fins, les quinze jaquettes.
 - Son enregistré en temps réel et mesuré : la poursuite monte d'environ 15 décibels au-dessus de la maison calme, sans saturer.
-- Voix : 2398 contrôles automatiques (hauteur, durée, une seule réplique à la fois).
+- Voix : 2352 contrôles automatiques (hauteur, durée, une seule réplique à la fois).
 
 ## Application
 
