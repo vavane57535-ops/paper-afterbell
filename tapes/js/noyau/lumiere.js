@@ -19,7 +19,11 @@ export const commun = {
   uNP: { value: 10 },
 };
 
-export const LUMIERES = /*glsl*/`
+// Un seul pixel invalide (division par zéro, normale nulle) et la lueur l'étalerait en blanc sur toute l'image : on teste les bits, un simple min() ne suffit pas sur toutes les cartes
+export const SAIN = /*glsl*/`
+float sain(float x){ return (floatBitsToUint(x) & 0x7f800000u) == 0x7f800000u ? 0. : clamp(x, 0., 64.); }
+vec3 sain(vec3 c){ return vec3(sain(c.x), sain(c.y), sain(c.z)); }`;
+export const LUMIERES = SAIN + /*glsl*/`
 uniform vec4 uLP[${NL}], uLC[${NL}], uLD[${NL}], uLR[${NL}]; uniform mat4 uLM[${NL}]; uniform int uNL;
 uniform highp sampler2DShadow uAtlas; uniform float uPas; uniform int uNP; uniform vec4 uBr, uPieces[${NP}], uPAmb[${NP + 1}]; uniform vec2 uPieceY[${NP}];
 float lisOmbre(vec2 u, vec4 r, float z){ // quatre lectures dans la tuile, sans déborder sur la voisine

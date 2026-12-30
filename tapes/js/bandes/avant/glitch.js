@@ -4,16 +4,16 @@
    k 0…1 apparition ; ouvre(k) le battant, vers nous ; claque() ; efface(s) la fait disparaître ; maj(dt). devant(d) : un point à d mètres devant le seuil.
    Réglage « Clignotements » coupé : plus de sauts ni d'éclats, tout glisse et respire lentement. */
 import * as THREE from 'three';
-import { commun } from '../../noyau/lumiere.js';
+import { commun, SAIN } from '../../noyau/lumiere.js';
 import { reglages } from '../../noyau/reglages.js';
 const V = THREE.Vector3, lim = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, doux = (x, a = 0, b = 1) => { x = lim((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-const VS = /*glsl*/`out vec2 q; out vec3 vW, vN; void main(){ q = position.xy; vec4 p = modelMatrix * vec4(position, 1.); vW = p.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * p; }`;
-const TETE = /*glsl*/`precision highp float; in vec2 q; in vec3 vW, vN; layout(location = 0) out vec4 s; layout(location = 1) out vec4 sn; uniform float uK, uOuv, uGl, uTic, uTic2, uFon, uT, uTr, uFeu; uniform vec2 uL; uniform vec4 uMur, uBr; uniform mat4 uInv;
+const VS = /*glsl*/`out vec2 q; out vec3 vW, vN; void main(){ q = position.xy; vec4 p = modelMatrix * vec4(position, 1.); vW = p.xyz; vN = normalize(mat3(modelMatrix) * normal + vec3(0., 1e-9, 0.)); gl_Position = projectionMatrix * viewMatrix * p; }`;
+const TETE = /*glsl*/`precision highp float; in vec2 q; in vec3 vW, vN; layout(location = 0) out vec4 s; layout(location = 1) out vec4 sn; uniform float uK, uOuv, uGl, uTic, uTic2, uFon, uT, uTr, uFeu; uniform vec2 uL; uniform vec4 uMur, uBr; uniform mat4 uInv;${SAIN}
 float h2(vec2 p){ vec3 a = fract(vec3(p.xyx) * .1031); a += dot(a, a.yzx + 33.33); return fract((a.x + a.y) * a.z); } float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1., 0.)), f.x), mix(h2(i + vec2(0., 1.)), h2(i + vec2(1., 1.)), f.x), f.y); }
 const vec3 CY = vec3(.02, .85, 1.), MA = vec3(1., .03, .55);
 // deux horloges fondues : quand les clignotements sont coupés, uFon va doucement de l'une à l'autre
 float ha(vec2 p){ return mix(h2(p + uTic * 17.13), h2(p + uTic2 * 17.13), uFon); }
-void fin(vec3 c){ float d = distance(cameraPosition, vW); s = vec4(mix(uBr.rgb, c, exp(-d * uBr.w * .7)), 1.); sn = vec4(normalize((viewMatrix * vec4(vN, 0.)).xyz), -d); }
+void fin(vec3 c){ float d = distance(cameraPosition, vW); s = vec4(sain(mix(uBr.rgb, c, exp(-d * uBr.w * .7))), 1.); sn = vec4(normalize((viewMatrix * vec4(vN, 0.)).xyz), -d); }
 float boite(vec2 p, vec2 b){ vec2 d = abs(p) - b; return length(max(d, 0.)) + min(max(d.x, d.y), 0.); }
 float trait(float d, float w, vec2 p){ d += (n2(p * 7.) - .5) * .010 + (n2(p * 31.) - .5) * .004; return 1. - smoothstep(w, w + .0045, abs(d)); }
 // le dessin de la porte : x gris du papier, y présence

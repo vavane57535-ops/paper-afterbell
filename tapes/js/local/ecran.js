@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { commun } from '../noyau/lumiere.js';
 export const ECRAN = { l: .50, h: .375, bombe: .028 };
-const VS = 'out vec2 u; out vec3 w, n; void main(){ u = uv; vec4 p = modelMatrix * vec4(position, 1.); w = p.xyz; n = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * p; }';
+const VS = 'out vec2 u; out vec3 w, n; void main(){ u = uv; vec4 p = modelMatrix * vec4(position, 1.); w = p.xyz; n = normalize(mat3(modelMatrix) * normal + vec3(0., 1e-9, 0.)); gl_Position = projectionMatrix * viewMatrix * p; }';
 const FS = `precision highp float; in vec2 u; in vec3 w, n; layout(location = 0) out vec4 s; layout(location = 1) out vec4 sn; uniform sampler2D tA, tB; uniform float uT, uMarche, uNeige, uMix, uPoint, uForce, uSaut, uPropre, uPorte, uLampe;
 float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 vec3 lin(vec3 c){ return c * c * (c * .305 + .695); }
@@ -12,7 +12,7 @@ void main(){ vec2 q = u; float l = floor(q.y * 60.), g = step(1. - uSaut * .5, h
  if (uPoint < 1.) { float y = smoothstep(.0, .55, uPoint), x = smoothstep(.45, 1., uPoint); vec2 d = abs(m) / vec2(mix(.012, .5, x), mix(.006, .5, y)); float k = (1. - smoothstep(.8, 1., d.x)) * (1. - smoothstep(.7, 1., d.y)); vec3 bl = vec3(.9, .95, 1.) * (1. - uPoint) * 3.; c = (c * uPoint + bl) * k + vec3(.7, .8, 1.) * exp(-length(m * vec2(1.33, 1.)) * 26.) * (1. - uPoint) * 1.2; }
  c *= uMarche * uForce; vec3 N = normalize(n), V = normalize(cameraPosition - w), R = reflect(-V, N); vec3 r = vec3(.0025, .003, .0036); // reflet : la porte vitrée derrière le fauteuil, la lampe
  if (R.z > .01) { float t = (2.9 - w.z) / R.z; vec2 p = (w + R * t).xy; vec2 d = abs(p - vec2(.35, 1.55)) - vec2(.30, .42); r += vec3(.030, .034, .038) * uPorte * (1. - smoothstep(-.02, .03, max(d.x, d.y))) * (abs(p.x - .35) < .02 ? .2 : 1.); vec2 f = abs(p - vec2(0., .75)) - vec2(.42, .42); r *= 1. - .75 * (1. - smoothstep(-.03, .05, max(f.x, f.y))); }
- r += vec3(.16, .09, .04) * uLampe * pow(max(dot(R, normalize(vec3(-1.02, 1.13, -.72) - w)), 0.), 60.); r += pow(1. - max(dot(N, V), 0.), 5.) * .01; s = vec4(c + r * (1. - uPropre), 1.); sn = vec4(normalize((viewMatrix * vec4(N, 0.)).xyz), -distance(w, cameraPosition)); }`;
+ r += vec3(.16, .09, .04) * uLampe * pow(max(dot(R, normalize(vec3(-1.02, 1.13, -.72) - w)), 0.), 60.); r += pow(1. - clamp(dot(N, V), 0., 1.), 5.) * .01; s = vec4(c + r * (1. - uPropre), 1.); sn = vec4(normalize((viewMatrix * vec4(N, 0.)).xyz), -distance(w, cameraPosition)); }`;
 export class Ecran {
   constructor() {
     const t = document.createElement('canvas'); t.width = 768; t.height = 576; this.x = t.getContext('2d'); this.t = new THREE.CanvasTexture(t); this.t.anisotropy = 4;

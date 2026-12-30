@@ -1,4 +1,4 @@
-# Tests de la version 0.3.0
+# Tests de la version 0.3.1
 
 Tout ce qui est noté ici a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
 
@@ -13,6 +13,12 @@ Un robot joue dans le vrai jeu, avec les vraies touches. Il marche, vise, agit e
 | La passer depuis la pause | local, aucun son ne reste |
 | Quitter au milieu, relancer | on reprend au même endroit, lampe en main |
 | Ne rien faire pendant deux minutes et demie à chaque étape de l'école | rien ne se bloque |
+
+## L'image sur une vraie carte graphique (`node test/carte.mjs`)
+
+La 0.3.0 devenait blanche dès le début de l'introduction sur un PC Windows. Des branches des arbres n'avaient pas de normale : le calcul sans carte des essais le pardonnait, une vraie carte en fait des pixels invalides, et la lueur les étalait en blanc sur tout l'écran.
+
+L'essai réécrit chaque programme d'image avec les règles de Direct3D et compte les pixels invalides. La 0.3.0 y échoue (978 à 4 023 valeurs invalides dans la forêt) ; la 0.3.1 n'en a aucune, de la forêt à la porte, dans le local, dans la maison et face à Simon. C'est une imitation : elle ne remplace pas un essai sur un vrai PC.
 
 ## La cassette 01 (`node test/scenarios.mjs`)
 

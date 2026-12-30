@@ -53,7 +53,14 @@ export class Forme {
   image(c, l, h) { const x = l / 2, y = h / 2; return this.quad([c[0] - x, c[1] - y, c[2]], [c[0] + x, c[1] - y, c[2]], [c[0] + x, c[1] + y, c[2]], [c[0] - x, c[1] + y, c[2]], 'uni', '#ffffff', { uv: [[0, 0], [1, 0], [1, 1], [0, 1]] }); }
   // ajoute un objet importé dans ce volume
   greffe(g, o = {}) { const p = g.getAttribute('position'), n = g.getAttribute('normal'), u = g.getAttribute('uv'), c = g.getAttribute('couleur'), x = g.getAttribute('mat4x'), i = g.index, m = this.m, nm = new THREE.Matrix3().getNormalMatrix(m), v = new V(), te = o.teinte ? rvb(o.teinte).map(z => z / 255) : [1, 1, 1], neg = m.determinant() < 0; for (let k = 0; k < p.count; k++) { v.fromBufferAttribute(p, k).applyMatrix4(m); this.P.push(v.x, v.y, v.z); v.set(n.getX(k), n.getY(k), n.getZ(k)).applyMatrix3(nm).normalize(); this.N.push(v.x, v.y, v.z); this.U.push(u.getX(k), u.getY(k)); this.K.push(c.getX(k) * 255 * te[0], c.getY(k) * 255 * te[1], c.getZ(k) * 255 * te[2], 255); this.X.push(x.getX(k), x.getY(k), x.getZ(k), 0); } for (let k = 0; k < i.count; k += 3) { const a = i.getX(k) + this.n, b = i.getX(k + 1) + this.n, d = i.getX(k + 2) + this.n; neg ? this.F.push(a, d, b) : this.F.push(a, b, d); } this.n += p.count; return this; }
+  // un sommet sans normale (branches effilées des modèles) reçoit celle de ses faces : normalize(0) donne un pixel invalide sur une vraie carte
+  soigne() {
+    const { P, N, F } = this, bon = i => Math.hypot(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]) > .01, M = new Map(); for (let i = 0; i < this.n; i++) if (!bon(i)) M.set(i, [0, 0, 0]); if (!M.size) return; const a = new V(), b = new V(), c = new V();
+    for (let i = 0; i < F.length; i += 3) { const T = [F[i], F[i + 1], F[i + 2]]; if (!T.some(k => M.has(k))) continue; a.fromArray(P, T[0] * 3); b.fromArray(P, T[1] * 3).sub(a); c.fromArray(P, T[2] * 3).sub(a); b.cross(c); for (const k of T) { const n = M.get(k); if (n) { n[0] += b.x; n[1] += b.y; n[2] += b.z; } } }
+    for (const [i, n] of M) { a.fromArray(n); if (a.length() < 1e-12 || !Number.isFinite(a.length())) a.set(0, 1, 0); a.normalize().toArray(N, i * 3); }
+  }
   geom() {
+    this.soigne();
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(this.P), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(this.N), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(this.U), 2)); g.setAttribute('couleur', new THREE.BufferAttribute(new Uint8Array(this.K.map(x => Math.max(0, Math.min(255, x)))), 4, true)); g.setAttribute('mat4x', new THREE.BufferAttribute(new Uint8Array(this.X), 4, false)); g.setIndex(new THREE.BufferAttribute(this.n > 65535 ? new Uint32Array(this.F) : new Uint16Array(this.F), 1)); g.computeBoundingSphere(); g.computeBoundingBox(); return g;
   }
   mesh(mat) { return new THREE.Mesh(this.geom(), mat); }
