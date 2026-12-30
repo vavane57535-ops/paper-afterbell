@@ -59,7 +59,7 @@ Corrigé grâce à ces parties : on pouvait passer à travers Simon ; il ne voya
 
 ## Application
 
-Version Linux, copiée dans un dossier neuf et lancée hors ligne : @APPLI@
+Version Linux, copiée dans un dossier neuf et lancée hors ligne : 27 contrôles sur 27 (introduction au premier lancement, cassette 01 jouée jusqu'à la fin, fermeture et relance, reprise en cours de partie, aucune demande vers Internet).
 
 ## Pas vérifié
 
