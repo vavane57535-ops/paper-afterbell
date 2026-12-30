@@ -1,69 +1,76 @@
-# Tests de la version 0.1.2
+# Tests de la version 0.2.0
 
-Tout ce qui suit a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
+Version de la cassette 01 refaite d'après `BRIEF-REFONTE-01.md`. Tout ce qui est coché a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
 
-## Parties complètes jouées par un robot
+## Comment lire le relevé
 
-`node test/scenarios.mjs` ouvre le jeu dans Chromium, joue du générique du début jusqu'à une fin, et signale toute faute : deux Simon, Simon qui saute d'un endroit à l'autre, événement hostile après la fin, capture avant le premier avertissement, téléphone qui sonne sans fin, tâche perdue, photo à deux endroits, joueur hors du décor, erreur du programme.
+- **En jeu** : un robot joue dans le vrai jeu, avec les vraies touches. Il marche, vise, agit et répond comme un joueur. Le temps est accéléré.
+- **En jeu, situation forcée** : pareil, mais le test place un personnage ou provoque un événement à un instant précis, parce que le hasard ne le ferait pas.
+- **Appli** : joué dans l'application installée, à vitesse normale pour les menus.
 
-| Partie | Résultat |
-| --- | --- |
-| Photo prise très tôt, tout est dit | fin « La deuxième assiette » |
-| Ouvrir immédiatement | fin « Une place vide » |
-| Appels ignorés | fin « De l'autre côté » |
-| Tout est déjà fermé | fin « De l'autre côté » |
-| Tout est fermé, mode Histoire | fin « De l'autre côté » |
-| Rien de fermé, jamais de courant, on fuit | fin « Une place vide » |
-| Caché sous le lit | fin « Une place vide » |
-| Caché dans le placard, porte fermée | fin « Une place vide » |
-| Capture puis reprise | fin « La deuxième assiette » |
-| Photo levée au dernier moment | fin « La deuxième assiette » |
-| Bonus du répondeur, courant rétabli | « De l'autre côté » et « Hors champ » |
-| Appel à Daniel, bruit de télévision | fin « Une place vide » |
-| La télévision attire Simon | il s'en approche, fin atteinte |
-| Photo montrée dans la maison, sans vitre | fin « La deuxième assiette » |
-| Pause pendant l'appel | rien n'avance pendant la pause, le message est gardé |
-| Éjection pendant la panne, puis reprise | tâches, photo, lampe et message retrouvés |
-| Capture en mode Histoire | reprise au début de la visite, fin atteinte |
-| Rembobiner pendant la visite | la partie repart de zéro, sans reste de la précédente |
+Aucun cas n'a encore été vérifié par une personne.
 
-18 sur 18 sans faute.
+## Les vingt cas du cahier
 
-## Simon, plus sombre et plus inquiétant (nouveau dans la 0.1.2)
+| Cas | Essai | Résultat réel | Comment |
+| --- | --- | --- | --- |
+| 01 | Ignorer Daniel, le repas, le volet et la lampe | Daniel part seul, le prénom est dit pendant que ça craque dehors, bruit de clé, appel accessible jusqu'au bout | en jeu |
+| 02 | Verrouiller tout avant le départ | les quatre portes tiennent, aucun passage au travers, fini par « De l'autre côté » | en jeu |
+| 03 | Ouvrir la porte dès les premiers bruits | Simon garde ses distances, aucune capture, la conversation se joue au seuil | en jeu |
+| 04 | Écouter l'ancien message au combiné, puis dans la pièce | au combiné il n'entend rien, dans la pièce il s'approche | en jeu |
+| 05 | Ignorer le téléphone | C10 et C11 enregistrés, pas de faux direct, pas de sonnerie sans fin | en jeu |
+| 06 | Répondre, puis consulter le répondeur | la bande ne contient que l'ancien message | en jeu |
+| 07 | Rester caché plus de quatre minutes | Daniel attend dehors, rien ne se termine tout seul, une sortie est proposée | en jeu |
+| 08 | Laisser parler Daniel sans avoir trouvé la photo | clé rendue, assiette sous le porche, retour au lecteur | en jeu |
+| 09 | Couper le haut-parleur après F12 | pas de F13 à distance, Simon reprend, partie finissable | en jeu |
+| 10 | L'ancien message entendu par Simon, avec puis sans l'appel enregistré | cinq messages, puis trois ; dernier bip atteint ; « Une place vide » | en jeu |
+| 11 | Faire signe à Daniel sans lampe ni photo, courant coupé | accepté par la vitre, et accepté au combiné ; « De l'autre côté » | en jeu |
+| 12 | Attirer Simon dedans, lancer la télé, changer de pièce | il va vérifier la télé, la cachette tient | en jeu |
+| 13 | Parler et montrer la photo à travers un mur | rien ne se passe ; devant une vitre dégagée, reconnue | en jeu, situation forcée |
+| 14 | Montrer la photo, la baisser, la relever | rien tant qu'elle est baissée, puis il repart | en jeu |
+| 15 | Se faire prendre deux fois, puis reprendre | il lâche la première fois, la bande saute la seconde, reprise loin de lui, un seul Simon, aucune conversation en double | en jeu, seconde poursuite forcée |
+| 16 | Pause sous la menace, éjection pendant l'appel, reprise après la panne | tout est suspendu, aucun son au menu, état retrouvé | en jeu |
+| 17 | Le bonus, puis trois réécoutes | un seul bonus, une seule fin | en jeu |
+| 18 | Voix à zéro, aides sonores | chaque réplique est écrite, chaque bruit utile a un texte et un lieu | en jeu |
+| 19 | Daniel arrive exactement quand Simon rend la clé | une seule conclusion, un seul retour de voiture | en jeu, situation forcée |
+| 20 | Version PC dans un nouveau dossier, hors ligne | menu, chargement, fin complète, sauvegarde, relance, reprise : 18 contrôles sur 18 | appli **Linux** |
 
-- Photos dans le jeu : immobile au fond du jardin, tête baissée derrière la vitre puis tête relevée, dans une porte, hésitation, poursuite, capture seconde par seconde, vu de sous le lit, visage de près en pleine lumière. Le visage reste visible dans toutes les poses, même de très près.
-- Les deux regards : pupilles énormes au repos, réduites à un point quand il a trouvé le joueur.
-- Les 18 parties ci-dessus ont été rejouées après ces changements, avec les mêmes fins qu'avant. Sa vitesse, sa vue et son ouïe n'ont pas changé.
-- Les lampes qui baissent, les accrocs de bande, le choc sonore et le zoom suivent les réglages « Clignotements », « Secousses » et « Intensité des sursauts ». La même capture a été jouée avec ces réglages actifs, puis tous coupés : plus aucun accroc ni secousse, zoom réduit, choc sonore presque muet.
+Les cas 01 à 19 ont été joués avec trois tirages au sort différents.
 
-## Local et lecteur
+## Des joueurs qui font n'importe quoi
 
-- Prendre une boîte, la retourner, insérer, entrer dans la bande, éjecter, reprendre, rembobiner, générique et retour devant le téléviseur.
-- Les cinq touches du magnétoscope au survol et au clic. L'introduction et le film d'insertion se passent avec une touche.
-- Écrans 16/9, 4/3, très large et fenêtre étroite.
-- Les bandes 02 à 15 n'ont pas de bouton de lecture et ne chargent aucune ressource absente.
+`node test/joueurs.mjs touche` lance un robot qui touche à tout ce qu'il trouve, court, se cache, reste dehors, ferme tout, colle Simon ou ne fait rien. Il signale deux répliques à la fois, Simon sans but, coincé ou qui saute d'un endroit à l'autre, 46 secondes sans aucun signe de lui, un joueur dehors près de lui et ignoré, un joueur figé ou hors du décor, un téléphone ou une conversation sans fin, un événement hostile après la fin, une erreur du programme.
 
-## Application
+Dernière série, onze minutes de jeu par partie, 22 parties. Une faute y a été trouvée puis corrigée : un joueur sorti dans la rue juste après le départ de Daniel n'entendait plus rien pendant 46 secondes. La partie en cause et cinq nouvelles parties, surtout dehors, passent depuis sans faute.
 
-La version Linux, fabriquée avec les mêmes fichiers que la version Windows, a été lancée et utilisée au clavier et à la souris : allumage, liste, lecture de la bande, déplacement, pause, éjection, retour au local, « Quitter ». Aucune erreur. Toute demande vers Internet est bloquée par l'application.
+Corrigé aussi pendant ces parties :
+
+- Simon croyait parfois son chemin fermé quand il se tenait dans l'arc d'une porte ouverte ;
+- quatre interrupteurs de chambre étaient cachés derrière la porte une fois ouverte.
+
+Quelques parties n'atteignent pas de fin dans le temps donné. C'est normal : le jeu ne choisit jamais à la place du joueur.
+
+## Image
+
+Vérifié sur captures, pièce par pièce, à côté des seize images de référence. Vérifié aussi : Simon à la vitre, dans les trois éclairs, sous les phares, à la lampe, vu depuis chaque cachette ; la maison après la panne ; Daniel qui attend devant.
 
 ## Son
 
-L'appel et la visite ont été enregistrés en temps réel et mesurés de nouveau. Les pas de Simon dehors ressortent en général de 6 à 20 dB au-dessus de la pluie et de la nouvelle nappe grave, sa voix de 14 à 24 dB. Une voix toute proche saturait : corrigé, plus aucun dépassement.
+Enregistré en temps réel dans le navigateur et mesuré. Daniel parle autour de 120 Hz, l'ancien Simon de 96 Hz, Simon aujourd'hui de 80 Hz. Aucune saturation. Je n'ai pas d'oreilles : le confort et la peur que donnent ces sons restent à juger au casque.
 
 ## Performances
 
 | | Mesuré | Objectif |
 | --- | --- | --- |
 | Calcul du jeu par image | 0,3 à 0,4 ms | moins de 4 ms |
-| Objets dessinés par image | 130 à 235 | moins de 400 |
-| Triangles par image, ombres comprises | 0,3 à 1,1 million | moins de 2 millions |
+| Objets dessinés par image, en marchant | 233 au milieu, 734 au pire | |
+| Triangles par image, ombres comprises, en marchant | 1,1 million au milieu, moins de 2,4 millions neuf fois sur dix, 3,6 au pire | |
 | Images par seconde sur une carte graphique | **non mesuré** | 60 en 1080p, qualité Normal |
 
-La machine d'essai n'a pas de carte graphique : tout y est dessiné par le processeur, à 2 ou 3 images par seconde. Ce chiffre ne dit rien d'un vrai PC.
+La machine d'essai n'a pas de carte graphique. La maison est bien plus chargée que l'ancienne ferme : sur un petit PC, commencer par la qualité « Léger ».
 
 ## Pas vérifié
 
-- Le fichier Windows n'a pas été lancé sous Windows.
-- Aucune personne n'a encore joué la bande en entier : la durée annoncée sur la boîte (15 à 20 minutes) est celle du brief. Le robot, qui ne cherche rien, met 5 à 10 minutes.
-- La peur, le rythme et la difficulté n'ont été réglés que sur des mesures et des images.
+- Le fichier Windows n'a pas été lancé sous Windows. Il est fait des mêmes fichiers que la version Linux testée.
+- Aucune personne n'a joué la bande en entier. La durée de 12 à 18 minutes est celle visée, pas mesurée.
+- La peur, le rythme et la difficulté sont réglés sur des images et des mesures.

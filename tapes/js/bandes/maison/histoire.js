@@ -272,7 +272,7 @@ export class Histoire {
     if (S.actif && S.dedans && !this.grave() && F.t > (this.srcT || 0)) { this.srcT = F.t + 1; for (const n in F.sources) { const s = F.sources[n]; if (s.on && !S.mem.sources[n] && F.t - s.depuis > 1.5 && F.acou.entendu(s.p, s.def.r || 8, S.c.p)) { this.simonEntend(s.p, s.def.r || 8, n, n); break; } } }
     if (!f.C && !T.ligne && !T.combine && !T.sonne && !T.annonce && !F.fils.actif('C') && e.temps > Math.max(f.partiT + 170, (f.cleT || 0) + 40)) F.fils.lance(this.appelC(0), 'C'); // quoi qu'il arrive, le téléphone sonne
     // jamais trente secondes sans un signe réel : il fait un bruit, là où il est vraiment
-    if (S.actif && f.cle && !this.grave() && !F.D.occupe && F.t - F.peur.dernier > (F.peur.relache() ? 42 : 27)) { F.peur.dernier = F.t - 6; S.faitSigne(); } if (S.actif && F.peur.relache() === false && F.t > this.relT) this.relT = F.t + 5; this.tObj -= dt; if (this.tObj < 0) { this.tObj = 1; this.majObjectif(); } this.aides(dt);
+    if (S.actif && (f.cle || f.parti && F.zone === 'dehors') && !this.grave() && !F.D.occupe && F.t - F.peur.dernier > (F.peur.relache() ? 42 : f.cle ? 27 : 20)) { F.peur.dernier = F.t - 6; S.faitSigne(); } if (S.actif && F.peur.relache() === false && F.t > this.relT) this.relT = F.t + 5; this.tObj -= dt; if (this.tObj < 0) { this.tObj = 1; this.majObjectif(); } this.aides(dt);
   }
   // d'après ce que Noa a vu ou entendu, pas d'après ce que le jeu sait
   objectifVisite() {

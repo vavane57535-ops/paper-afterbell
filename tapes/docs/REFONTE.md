@@ -26,6 +26,8 @@ Couleurs **franches** : murs violets et bleu lavande, plancher orangé, moquette
 La peur vient du **contraste** : une maison chaude et colorée qu'une présence éteint pièce après pièce. Quand Simon est tout près, la bande perd ses couleurs.
 
 ## La maison (mètres ; +x est, −x ouest, +z sud = façade, −z nord ; y vers le haut)
+Mesures prévues au départ. Celles du jeu sont dans `js/bandes/maison/plan.js` : le mur nord a reculé de 50 cm et quelques chambres ont changé de profondeur en suivant les captures.
+
 Rez-de-chaussée y = 0, plafond 2,85. Étage y = 3,05, plafond 5,70. Grenier y = 5,90, faîtage 9,0. Terrain y = −0,45.
 
 | Pièce | x | z | Réf. |
