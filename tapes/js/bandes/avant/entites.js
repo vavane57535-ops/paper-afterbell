@@ -1,4 +1,4 @@
-// Les êtres de l'intro : les ombres et leur meute, Yiero, la main, les élèves. Tout est de l'encre qui tient debout.
+// Les êtres de l'intro : les ombres et leur meute, les papiers soulevés, les élèves. Tout est de l'encre qui tient debout. Yiero et sa main : yiero.js.
 // Aucun n'a de visage. On doit d'abord les prendre pour un arbre, un manteau, une tache ; puis voir que ça nous regarde.
 import * as THREE from 'three';
 import { LUMIERES, commun, NL, NP } from '../../noyau/lumiere.js';
@@ -52,7 +52,7 @@ void main(){
  c += uBord * smoothstep(.55, .98, fr) * (.5 + t); if (vG < 2.5 && vG > 1.5) c += uBord * .25;
  c = mix(uCiel.r < 0. ? uBr.rgb : uCiel, c, exp(-d * uBr.w * uBrk)); s = vec4(sain(c), 1.); sn = vec4(normalize((viewMatrix * vec4(N, 0.)).xyz), -d); }`.replace('float h2(', 'float lim01(float x){ return clamp(x, 0., 1.); }\nfloat h2(');
 let tac = 0, tacT = 0; // l'horloge du dessin refait : neuf fois par seconde, ou deux si les clignotements sont coupés
-const horloge = t => { const k = reglages.clignote !== false ? 9 : 2; const n = Math.floor(t * k); if (n !== tacT) { tacT = n; tac = Math.random() * 40; } return tac; };
+export const horloge = t => { const k = reglages.clignote !== false ? 9 : 2; const n = Math.floor(t * k); if (n !== tacT) { tacT = n; tac = Math.random() * 40; } return tac; };
 export function encre(o = {}) {
   const u = { ...commun, uTac: { value: 0 }, uEch: { value: 1 }, uTremble: { value: o.tremble ?? .010 }, uSol: { value: -99 }, uPousse: { value: o.pousse ?? .03 }, uTraine: { value: new V() }, uFond: { value: 0 }, uYeux: { value: 0 }, uGrosO: { value: 1 }, uGras: { value: 0 }, uCoupe: { value: new THREE.Vector4() }, uCoupeL: { value: 0 }, uBrk: { value: o.brume ?? .4 }, uGrat: { value: o.grat ?? 1 }, uGros: { value: o.gros ?? 1 }, uFrange: { value: o.frange ?? 1 }, uMono: { value: o.mono ? 1 : 0 }, uBord: { value: new THREE.Color(0, 0, 0) }, uOeil: { value: new THREE.Color(1.7, .045, .03) }, uCiel: { value: new V(-1, 0, 0) } };
   const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide }); m.u = u; return m;
@@ -83,10 +83,10 @@ function squelette(D) { const os = new Map(), monde = {}, L = []; for (const n i
 function maille(g, D, mat) { const S = squelette(D), m = new THREE.SkinnedMesh(g, mat); m.add(S.L[0]); m.updateMatrixWorld(true); m.bind(new THREE.Skeleton(S.L)); m.frustumCulled = false; return { m, os: S.os }; }
 
 // plie un membre à deux os pour que son bout atteigne un point du monde ; pole : côté où part le coude
-const wq = (b, o) => b.getWorldQuaternion(o), wp = (b, o) => b.getWorldPosition(o);
-function vers(b, enfant, but, k = 1) { b.updateWorldMatrix(true, false); wp(b, v4); wq(b, q1); v5.copy(enfant.position).applyQuaternion(q1).normalize(); v6.copy(but).sub(v4).normalize(); q2.setFromUnitVectors(v5, v6).multiply(q1); wq(b.parent, q3).invert(); q3.multiply(q2); k >= 1 ? b.quaternion.copy(q3) : b.quaternion.slerp(q3, k); b.updateMatrixWorld(true); }
-const BAS = { position: new V(0, -1, 0) }; const vers2 = (b, but, k = 1) => vers(b, BAS, but, k); // os sans enfant : son bout est vers le bas
-function atteint(b1, b2, b3, but, pole, k = 1) {
+export const wq = (b, o) => b.getWorldQuaternion(o), wp = (b, o) => b.getWorldPosition(o);
+export function vers(b, enfant, but, k = 1) { b.updateWorldMatrix(true, false); wp(b, v4); wq(b, q1); v5.copy(enfant.position).applyQuaternion(q1).normalize(); v6.copy(but).sub(v4).normalize(); q2.setFromUnitVectors(v5, v6).multiply(q1); wq(b.parent, q3).invert(); q3.multiply(q2); k >= 1 ? b.quaternion.copy(q3) : b.quaternion.slerp(q3, k); b.updateMatrixWorld(true); }
+export const BAS = { position: new V(0, -1, 0) }; const vers2 = (b, but, k = 1) => vers(b, BAS, but, k); // os sans enfant : son bout est vers le bas
+export function atteint(b1, b2, b3, but, pole, k = 1) {
   b1.updateWorldMatrix(true, true); const e = b1.matrixWorld.getMaxScaleOnAxis(), l1 = b2.position.length() * e, l2 = b3.position.length() * e, a = wp(b1, new V()), d = new V().copy(but).sub(a), D = lim(d.length(), Math.abs(l1 - l2) + .01, l1 + l2 - .004); d.normalize(); const c = lim((l1 * l1 + D * D - l2 * l2) / (2 * l1 * D), -1, 1), p = new V().copy(pole).addScaledVector(d, -pole.dot(d)); if (p.lengthSq() < 1e-6) p.set(0, 1, 0); p.normalize();
   const coude = new V().copy(a).addScaledVector(d, l1 * c).addScaledVector(p, l1 * Math.sqrt(1 - c * c)), bout = new V().copy(a).addScaledVector(d, D); vers(b1, b2, coude, k); vers(b2, b3, bout, k);
 }
@@ -129,8 +129,8 @@ const P0 = new V(), P1 = new V(), H0 = new V();
 export function dansChamp(cam, p, marge = 1) { P0.copy(p).project(cam); return P0.z < 1 && P0.z > -1 && Math.abs(P0.x) < marge && Math.abs(P0.y) < marge * 1.15; }
 // un être debout en p (hauteur h) est-il visible ? tête, poitrine, puis genoux
 export function vu(F, p, h = 2.2, marge = 1.02) { const c = F.cam.position; for (const k of [.88, .55, .2]) { P1.set(p.x, p.y + h * k, p.z); if (dansChamp(F.cam, P1, marge) && F.espace.voit(c, P1)) return true; } return false; }
-const bruit = (F, n, o) => F.sons?.table?.[n] ? F.sons.joue(n, o) : null; // un son qui n'existe pas encore ne casse rien
-const joueurDe = F => F.joueur?.p || F.cam.position;
+export const bruit = (F, n, o) => F.sons?.table?.[n] ? F.sons.joue(n, o) : null; // un son qui n'existe pas encore ne casse rien
+export const joueurDe = F => F.joueur?.p || F.cam.position;
 
 // ───────────────────────────── l'ombre
 /* Modes (mode(nom, options)) :
@@ -271,122 +271,6 @@ export class Meute {
   libere() { this.L.forEach(O => O.libere()); }
 }
 
-// ───────────────────────────── Yiero
-/* Un tronc trop droit, une ramure d'arbre mort, six yeux, douze bras. De loin on le prend pour la forêt. Dans l'école il ne tient pas debout : il passe le dos au plafond, une main après l'autre.
-   Horizon : place(x, z, ry), k 0…1 (0 invisible ; .35 accroupi dans la brume, à hauteur des arbres ; 1 debout, une quarantaine de mètres avec ech 9.6), tourne(k) (la tête vient vers nous par crans), yeux(k) (ils s'ouvrent un par un).
-   École : approche(casier, { sens, haut, large, face }), puis couloir(k) 0…1 (il arrive, s'arrête devant la porte, se penche), oeil(k) 0…1 (l'œil contre les fentes), repart(k) 0…1. Ou passage(casier, o) : tout seul, à sa vitesse ; .etape, .fini, surEtape(nom). */
-const COTES = [['G', 1], ['D', -1]], BRAS = [['c4', .17, .20, .02, 1.45, 1.65], ['c4', .16, .02, -.06, 1.00, 1.20], ['c3', .15, .22, .04, 1.05, 1.25], ['c3', .14, .02, -.05, 1.30, 1.50], ['c2', .11, .24, .04, .95, 1.10], ['c2', .10, .06, -.04, .85, 1.05]];
-const OS_YIERO = (() => { const D = { bassin: [null, 0, 1.95, 0], c1: ['bassin', 0, .48, 0], c2: ['c1', 0, .48, 0], c3: ['c2', 0, .46, 0], c4: ['c3', 0, .34, 0], n1: ['c4', 0, .34, 0], n2: ['n1', 0, .32, 0], tete: ['n2', 0, .28, 0], bois: ['tete', 0, .30, -.05] };
-  for (const [c, s] of COTES) { BRAS.forEach(([o, x, y, z, a, b], i) => Object.assign(D, { ['b' + i + c]: [o, x * s, y, z], ['a' + i + c]: ['b' + i + c, .12 * s, -a, 0], ['m' + i + c]: ['a' + i + c, .04 * s, -b, 0], ['d' + i + c]: ['m' + i + c, 0, -.15, 0] })); Object.assign(D, { ['cuisse' + c]: ['bassin', .10 * s, -.04, 0], ['jambe' + c]: ['cuisse' + c, .01 * s, -.96, .01], ['pied' + c]: ['jambe' + c, 0, -.92, -.01] }); } return D; })();
-const YEUX_Y = [[.080, .150, .126, .023], [-.074, .128, .124, .020], [.066, .020, .152, .018], [-.070, .000, .150, .021], [.046, -.112, .160, .013], [-.050, -.132, .160, .015]];
-let gYiero = null;
-function corpsYiero() {
-  if (gYiero) return gYiero; const K = new Peau(Object.keys(OS_YIERO)), M = squelette(OS_YIERO).monde, h = suite(77), e = (a, t, k) => [mix(a[0], t[0], k), mix(a[1], t[1], k), mix(a[2], t[2], k)], B = 1.95;
-  K.tube([[-.14, .02, .02, 'bassin'], [-.05, .12, .09, 'bassin'], [.10, .115, .08, 'bassin'], [.48, .072, .062, [['bassin', .5], ['c1', .5]]], [.75, .070, .066, 'c1'], [.96, .080, .076, [['c1', .5], ['c2', .5]]], [1.20, .105, .10, 'c2'], [1.42, .125, .11, [['c2', .5], ['c3', .5]]], [1.62, .130, .115, 'c3'], [1.78, .140, .115, [['c3', .5], ['c4', .5]]], [1.95, .150, .11, 'c4'], [2.05, .105, .085, 'c4'], [2.10, .055, .052, [['c4', .6], ['n1', .4]]], [2.26, .040, .044, 'n1'], [2.42, .038, .042, [['n1', .5], ['n2', .5]]], [2.58, .036, .040, 'n2'], [2.70, .042, .050, [['n2', .5], ['tete', .5]]], [2.78, .05, .06, 'tete']].map(([y, a, b, o]) => ({ p: [0, B + y, 0], r: [a, b], o })), { n: 12, poil: .014 });
-  // la tête : un long crâne étroit, le museau descend et avance ; ni bouche ni narines
-  const T = M.tete; K.tube([[-.36, .185, .006, .006], [-.33, .175, .030, .026], [-.26, .150, .046, .044], [-.14, .110, .056, .062], [-.02, .062, .074, .086], [.10, .020, .096, .110], [.20, -.012, .092, .108], [.28, -.030, .070, .082], [.325, -.040, .030, .04], [.332, -.042, .003, .003]].map(([y, z, a, b]) => ({ p: [0, T[1] + y, z], r: [a, b], o: 'tete' })), { n: 14, poil: .010 });
-  YEUX_Y.forEach(([x, y, z, r], i) => K.oeil([x, T[1] + y, z - .01], 'tete', r, [2, 0, 5, 1, 4, 3][i], 6));
-  // la ramure : des branches mortes, jamais deux pareilles
-  const X = new V(), rameau = (p, d, L, r, n) => { const A = [], q = new V(...p), dd = new V(...d).normalize(), N = n > 1 ? 6 : 4; const pts = []; for (let i = 0; i <= N; i++) { const k = i / N; pts.push(q.clone()); A.push({ p: q.toArray(), r: Math.max(.002, r * (1 - k * .86)), o: 'bois' }); dd.add(X.set((h() - .5) * .44, .10 + (h() - .5) * .34, (h() - .5) * .44)).normalize(); q.addScaledVector(dd, L / N); } K.tube(A, { n: 5, poil: n > 1 ? .008 : .005 }); if (n > 0) for (let i = 1; i <= (n > 1 ? 5 : 2); i++) { const j = Math.min(N - 1, 1 + (i * N / (n > 1 ? 6 : 3)) | 0), a = pts[j + 1].clone().sub(pts[j]).normalize().add(X.set((h() - .5) * 1.7, .35 + h() * .5, (h() - .5) * 1.3)).normalize(); rameau(pts[j].toArray(), a.toArray(), L * (.62 - .07 * i) * (.8 + h() * .4), r * (1 - j / N * .8) * .62, n - 1); } }, bz = M.bois;
-  for (const s of [1, -1]) { rameau([.045 * s, bz[1] - .03, bz[2]], [s * (.95 + h() * .2), .75, -.35], 1.02 + h() * .22, .030, 2); rameau([.03 * s, bz[1] - .02, bz[2] + .03], [s * .35, 1, .12], .44 + h() * .15, .017, 1); }
-  for (const [c, s] of COTES) {
-    BRAS.forEach(([os, x, , , , ], i) => {
-      const P = M['b' + i + c], A = M['a' + i + c], H = M['m' + i + c], D = M['d' + i + c], b = 'b' + i + c, a = 'a' + i + c, m = 'm' + i + c, d = 'd' + i + c, g = i === 0 ? 1.15 : i === 3 ? 1.05 : .9;
-      K.tube([[[P[0] - x * .8 * s, P[1] + .01, P[2]], .034, os], [P, .040, [[os, .5], [b, .5]]], [e(P, A, .18), .034, b], [e(P, A, .6), .023, b], [e(P, A, .94), .024, [[b, .7], [a, .3]]], [A, .031, [[b, .5], [a, .5]]], [e(A, H, .08), .025, [[b, .15], [a, .85]]], [e(A, H, .30), .025, a], [e(A, H, .75), .015, a], [H, .013, [[a, .5], [m, .5]]], [e(H, D, .5), [.026, .013], m], [D, [.030, .010], [[m, .6], [d, .4]]]].map(([p, r, o]) => ({ p, r: Array.isArray(r) ? r.map(v => v * g) : r * g, o })), { n: 6, poil: .010 });
-      for (const [dx, l, ec] of [[-.026, .86, -.30], [-.009, 1.10, -.08], [.010, 1.0, .10], [.028, .78, .34]]) { const q = (k, z = 0) => [D[0] + dx + ec * k * l * .8, D[1] - k * l, D[2] + z]; K.tube([{ p: q(-.02), r: .010, o: m }, { p: q(.04), r: .011, o: d }, { p: q(.13, .022), r: .0070, o: d }, { p: q(.20, .030), r: .0092, o: d }, { p: q(.32, .020), r: .0062, o: d }, { p: q(.50, -.03), r: .001, o: d }].map(z => ({ ...z, r: z.r * g })), { n: 4, poil: .005 }); }
-      for (let j = 0; j < 4; j++) { const k = h(); K.lambeau(k < .4 ? e(P, A, .3 + k) : e(A, H, k - .35), k < .4 ? b : a, .12 + h() * .34, .009 + h() * .012, h()); }
-    });
-    const C = M['cuisse' + c], J = M['jambe' + c], E = M['pied' + c]; K.tube([[[C[0] - .02 * s, C[1] + .1, 0], .05, 'bassin'], [C, .062, [['bassin', .5], ['cuisse' + c, .5]]], [e(C, J, .5), .042, 'cuisse' + c], [e(C, J, .94), .030, [['cuisse' + c, .7], ['jambe' + c, .3]]], [J, .036, [['cuisse' + c, .5], ['jambe' + c, .5]]], [e(J, E, .3), .028, 'jambe' + c], [e(J, E, .8), .017, 'jambe' + c], [E, .020, [['jambe' + c, .5], ['pied' + c, .5]]], [[E[0], .02, E[2] + .05], .015, 'pied' + c], [[E[0], .01, E[2] + .24], .003, 'pied' + c]].map(([p, r, o]) => ({ p, r, o })), { n: 7, poil: .011 });
-  }
-  for (let i = 0; i < 34; i++) { const a = i / 34 * PI * 2, q = h(); K.lambeau([Math.sin(a) * .10, B + q * .10, Math.cos(a) * .075], 'bassin', .7 + h() * .95, .030 + h() * .040, h(), 7); }
-  for (let i = 0; i < 26; i++) { const a = h() * PI * 2, y = h(), o = y < .4 ? 'c2' : y < .75 ? 'c3' : 'c4'; K.lambeau([Math.sin(a) * .11, B + 1.02 + y * .95, Math.cos(a) * .09], o, .35 + h() * .9, .020 + h() * .032, h(), 6); }
-  for (let i = 0; i < 9; i++) K.lambeau([(h() - .5) * .10, T[1] - .20 + h() * .25, .03 + h() * .10], 'tete', .10 + h() * .30, .005 + h() * .008, h(), 4);
-  for (let i = 0; i < 26; i++) K.eclat([(h() - .5) * .2, B + h() * 2, -.05], [h() - .5, .3, -.6], ['c1', 'c2', 'c3', 'c4', 'n1'][h() * 5 | 0], .012 + h() * .026, h());
-  return gYiero = K.geom();
-}
-// l'œil géant : une demi-sphère noire, un iris rouge qui cherche, une pupille fendue, deux paupières
-const VO = /*glsl*/`out vec3 vP, vN2, vW2; void main(){ vP = position; vN2 = normalize(mat3(modelMatrix) * normal + vec3(0., 1e-9, 0.)); vec4 p = modelMatrix * vec4(position, 1.); vW2 = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }`;
-const FO = /*glsl*/`precision highp float; in vec3 vP, vN2, vW2; layout(location = 0) out vec4 s; layout(location = 1) out vec4 sn; uniform vec2 uReg; uniform float uOuv, uPup, uTac, uFeu;
-float h2(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); } float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1., 0.)), f.x), mix(h2(i + vec2(0., 1.)), h2(i + vec2(1., 1.)), f.x), f.y); }
-void main(){ vec3 q = normalize(vP), r = normalize(vec3(uReg, 1.)), X = normalize(cross(vec3(0., 1., 0.), r)), Y = cross(r, X); vec2 e = vec2(dot(q, X), dot(q, Y)); float d = length(e), a = atan(e.y, e.x), tr = n2(vec2(a * 9., d * 7.) + uTac);
- float f = n2(vec2(a * 26., d * 3. + 2.)) * .6 + n2(vec2(a * 61., d * 5. + 9.)) * .4; vec3 c = vec3(.10, .006, .005) * (.35 + .65 * smoothstep(1., .4, d)); float v = abs(n2(vec2(a * 5. + 4., d * 9.)) - .5); c += vec3(.22, .006, .004) * smoothstep(.045, .0, v) * smoothstep(.42, .7, d);
- e *= 1.25; d *= 1.25; float ir = smoothstep(.565, .54, d + (tr - .5) * .02); vec3 ci = mix(vec3(.80, .050, .012), vec3(.36, .006, .005), smoothstep(.10, .52, d)) * (.35 + 1.0 * f * f + .25 * step(.62, f)); ci *= .35 + .65 * smoothstep(.56, .44, d); c = mix(c, ci, ir);
- float p = abs(e.x) - uPup * .30 * sqrt(max(0., 1. - pow(abs(e.y) / .47, 2.))) - .008; c = mix(vec3(.0006), c, smoothstep(-.006, .012, p + (tr - .5) * .016)); c += vec3(.30, .20, .18) * smoothstep(.036, .024, length(e - vec2(-.13, .17))) + vec3(.16, .08, .07) * smoothstep(.016, .010, length(e - vec2(.12, -.11)));
- float ouv = uOuv * .78, y = q.y + .16 * q.x * q.x - .02, lid = max(y - ouv * (1. - .55 * q.x * q.x), -y - ouv * .86 * (1. - .55 * q.x * q.x)) + (tr - .5) * .05; c = mix(c, vec3(.0008), smoothstep(-.06, .0, lid)); c *= uFeu; s = vec4(c, 1.); sn = vec4(normalize((viewMatrix * vec4(vN2, 0.)).xyz), -distance(cameraPosition, vW2)); }`;
-export class Yiero {
-  constructor(F, o = {}) { Object.assign(this, { F, o, g: new THREE.Group(), ech: o.ech || 5, k: 0, kT: 0, kY: 0, t: 0, ry: 0, mode: 'horizon', p: new V(), tSac: 1, visible: true, etape: null, fini: false, kO: 0, kC: 0, kR: 0, surEtape: o.surEtape || null, tTac: 0 }); this.prete = false; }
-  async charge() {
-    const M = this.mat = encre({ brume: .1, gros: 3, tremble: .008, frange: .8 }), { m, os } = maille(corpsYiero(), OS_YIERO, M); this.m = m; this.os = os; this.u = M.u; this.u.uGrosO.value = 2.2; this.g.add(m); this.g.visible = false; this.F.scene.add(this.g);
-    const mo = this.matO = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VO, fragmentShader: FO, uniforms: { uReg: { value: new THREE.Vector2() }, uOuv: { value: 0 }, uPup: { value: .3 }, uTac: { value: 0 }, uFeu: { value: 1 } } }); this.o1 = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), mo); this.o1.userData.sansOmbre = 1; this.o1.visible = false; this.F.scene.add(this.o1); this.prete = true; return this;
-  }
-  montre(oui) { this.visible = oui; if (!oui) { this.tais(); this.g.visible = this.o1.visible = false; if (this.lampe) this.lampe.allumee = false; } return this; }
-  tais() { this.souf?.stop?.(.8); this.souf = null; if (this.lueur) this.lueur.allumee = false; }
-  place(x, z, ry = 0, y = 0) { if (this.mode !== 'horizon') { this.tais(); this.auto = null; this.o1.visible = false; if (this.lampe) this.lampe.allumee = false; } this.mode = 'horizon'; this.ech = this.o.ech || 5.8; this.p.set(x, y, z); this.ry = ry; this.g.scale.setScalar(this.ech); this.u.uEch.value = this.ech; this.u.uGros.value = 3; this.u.uGrosO.value = 1.7; this.u.uGras.value = .026; this.tSac = 1; return this; }
-  tourne(k) { if (k > this.kT + 1e-4 && Math.floor(k * 3 + .45) > Math.floor(this.kT * 3 + .45)) bruit(this.F, 'yiero_tourne', { p: this.oeilP(), v: 1, portee: 200 }); this.kT = k; return this; }
-  yeux(k) { this.kY = k; return this; }
-  oeilP(o = this.pT ||= new V()) { return this.os ? wp(this.os.get('tete'), o) : o.copy(this.p); }
-  l(x, y, z, o = new V()) { return this.g.localToWorld(o.set(x, y, z)); }
-  courbe(N, P) { for (let i = 0; i < N.length - 1; i++) vers(this.os.get(N[i]), this.os.get(N[i + 1]), P[i + 1]); }
-  neuve() { for (const b of this.os.values()) b.quaternion.identity(); this.os.get('bassin').position.set(0, 1.95, 0); this.g.updateMatrixWorld(true); }
-  tourneTete(cible, tangage, roulis, k) { const b = this.os.get('tete'); wp(b, v1); v2.copy(cible).sub(v1); const l = Math.atan2(v2.x, v2.z), t = -Math.atan2(v2.y, Math.hypot(v2.x, v2.z)); q1.setFromEuler(e1.set(t * k + tangage, l, roulis, 'YXZ')); e1.order = 'XYZ'; wq(b.parent, q3).invert(); b.quaternion.copy(q3.multiply(q1)); b.updateMatrixWorld(true); }
-  maj(dt) {
-    if (!this.prete) return; const F = this.F; this.t += dt; if (this.auto) this.avance(dt); if (!this.visible) return; const la = this.mode === 'horizon' ? this.k > .002 : this.kC > 0 && this.kR < 1; this.g.visible = la; if (this.mode === 'ecole') this.majOeil(dt); if (!la) { this.tais(); return; } const so = this.mode === 'horizon' ? doux(this.k, .3, 1) : 1; if (so > .05 && !this.souf) this.souf = bruit(F, 'yiero_souffle', { p: this.pS ||= new V(), v: .9, boucle: true, portee: this.mode === 'horizon' ? 160 : 16 }); if (this.souf) { this.oeilP(this.pS); this.souf.vol?.(.9 * so); } this.u.uTac.value = horloge(F.t || this.t); this.u.uYeux.value = this.kY * (1 - lim(this.kO * 2.5)); this.tSac += dt; this.dt = dt; if (this.mode === 'ecole') this.poseEcole(dt); else if (this.tSac > 1 / 8) { this.poseHorizon(); this.tSac = 0; }
-  }
-  // ── à l'horizon
-  poseHorizon() {
-    const F = this.F, c = F.cam.position, t = this.t, k = this.k, f = lim(k / .4), D = doux(k, .32, 1), d = Math.hypot(this.p.x - c.x, this.p.z - c.z); this.u.uBrk.value = -Math.log(mix(.015, this.o.net ?? .86, f * f)) / Math.max(1, d * commun.uBr.value.w); this.g.position.copy(this.p); this.g.rotation.y = this.ry; this.neuve(); this.os.get('tete').scale.setScalar(1.55); const o = n => this.os.get(n), w = Math.sin(t * .21) * .03, B = o('bassin'); B.position.set(w * .5, mix(.62, 1.93, D), 0); this.g.updateMatrixWorld(true);
-    const deb = [[0, 1.93, 0], [.03, 2.42, -.07], [-.03, 2.90, -.10], [.02, 3.35, -.02], [.05, 3.67, .08], [.02, 3.95, .26], [0, 4.20, .44], [0, 4.38, .62]], bas = [[0, .62, 0], [0, .98, -.32], [0, 1.42, -.50], [0, 1.84, -.36], [0, 2.08, -.12], [0, 2.18, .20], [0, 2.24, .52], [0, 2.26, .80]];
-    this.courbe(['bassin', 'c1', 'c2', 'c3', 'c4', 'n1', 'n2', 'tete'], deb.map((a, i) => this.l(mix(bas[i][0], a[0], D) + w * i / 3, mix(bas[i][1], a[1], D), mix(bas[i][2], a[2], D))));
-    // la tête tourne par crans, comme quelque chose de rouillé
-    { const q = this.kT * 3, n = Math.floor(Math.min(q, 2.999)), a = (n + doux(q - n, .45, .95)) / 3; const cap = Math.atan2(c.x - this.p.x, c.z - this.p.z), l = cap + (1 - a) * (this.o.profil ?? 1.9); v3.set(this.p.x + Math.sin(l) * 60, 0, this.p.z + Math.cos(l) * 60); wp(o('tete'), v4); v3.y = v4.y - 6 - 14 * a; this.tourneTete(v3.clone(), .10, a * .30 + Math.sin(t * .17) * .02, 1); }
-    const m = [[.62, .70, .22], [1.62, 4.05, .1], [1.35, 2.05, .35], [2.05, 1.15, -.1], [.42, 1.60, .55], [1.02, .55, .4]], z = [[.55, .10, .5], [1.05, 1.9, -.1], [1.2, .3, .4], [1.5, .05, -.2], [.6, .2, .9], [1.0, .05, .7]]; COTES.forEach(([c1, s], j) => { BRAS.forEach((_, i) => { const a = m[i], b = z[i], g = i + j * 6, r = n => Math.sin(g * 12.9 + n * 78.2) * .5, dx = r(1) * .5, dy = r(2) * (i === 1 ? .9 : .5), u = Math.sin(t * (.16 + .05 * r(3)) + g * 2) * .06; const P = this.l(s * (mix(b[0], a[0] + dx * .6, D) + u), Math.max(.03, mix(b[1], a[1] + dy, D) + u), mix(b[2], a[2] + r(4) * .4, D)); atteint(o('b' + i + c1), o('a' + i + c1), o('m' + i + c1), P, new V(Math.cos(this.ry) * s * 1.2, i === 1 ? -.8 : .8, -Math.sin(this.ry) * s * 1.2 - .3)); vers(o('m' + i + c1), o('d' + i + c1), v1.copy(P).add(v2.set(Math.sin(t * .3 + g) * .5, -4, .3 * Math.cos(t * .23 + g))).clone()); o('d' + i + c1).rotation.x = -.15 + .22 * Math.sin(t * .37 + g * 1.7); });
-      atteint(o('cuisse' + c1), o('jambe' + c1), o('pied' + c1), this.l(s * .16, .06, s * .08), new V(Math.sin(this.ry) + Math.cos(this.ry) * s * .8, .3, Math.cos(this.ry) - Math.sin(this.ry) * s * .8)); });
-    // l'ombre qui bouge : ne salit les lampes que si elle en touche une
-  }
-  // ── dans l'école
-  approche(cas, o = {}) {
-    if (this.mode !== 'ecole') this.tais(); this.mode = 'ecole'; const p = Array.isArray(cas.p) ? cas.p : cas.p.toArray(), l = cas.l ?? 0, f = new V(-Math.sin(l), 0, -Math.cos(l)), E = this.F.espace; const face = o.face ?? cas.face ?? .34, a = new V(p[0], p[1] + 1.2, p[2]).addScaledVector(f, face + .15), r = E.rayon?.(a, f, 6), large = o.large ?? lim((r?.d ?? 2.2) + .15, 1.5, 4), r2 = E.rayon?.(a, HAUT, 6), pc = E.pieces?.find(q => a.x > q.x0 && a.x < q.x1 && a.z > q.z0 && a.z < q.z1 && a.y > q.y0 && a.y < q.y1), haut = o.haut ?? lim(r2 ? r2.d + 1.2 : pc ? pc.y1 - p[1] : 3, 2.4, 4.2), sens = o.sens ?? 1;
-    this.c = { p: new V(...p), f, face, large, haut, y: cas.y ?? 1.5, dir: new V(Math.cos(l), 0, -Math.sin(l)).multiplyScalar(sens), O: new V(p[0], p[1], p[2]).addScaledVector(f, face + large * .5) }; this.ech = o.ech ?? lim(haut * .272, .6, 1); this.ry = Math.atan2(this.c.dir.x, this.c.dir.z); this.g.scale.setScalar(this.ech); this.u.uEch.value = this.ech; this.u.uGros.value = 1; this.u.uGrosO.value = 1; this.u.uGras.value = 0; this.u.uBrk.value = .6; this.os.get('tete').scale.setScalar(1); this.kC = this.kO = this.kR = 0; this.pas = null; this.s0 = null; this.loin = o.loin ?? 9; this.kY = 1; this.reg = { x: 0, y: 0, tx: 0, ty: 0, t: 0, cl: 0 }; return this;
-  }
-  couloir(k) { this.kC = k; return this; }
-  oeil(k) { this.kO = k; return this; }
-  repart(k) { this.kR = k; return this; }
-  // tout le passage à sa vitesse : il arrive (6 s), s'arrête (1,3), se penche (1,7), l'œil (4,2), se retire (1,2), repart (5)
-  passage(cas, o = {}) { this.approche(cas, o); this.auto = { t: 0, D: { arrive: 6, arret: 1.3, penche: 1.7, oeil: 4.2, retire: 1.2, part: 5, ...(o.durees || {}) } }; this.etape = null; this.fini = false; this.surEtape = o.surEtape || this.surEtape; return this; }
-  avance(dt) {
-    const a = this.auto; a.t += dt; let t = a.t, e = null; for (const n in a.D) { if (t < a.D[n]) { e = n; break; } t -= a.D[n]; } if (!e) { this.auto = null; this.fini = true; this.kR = 1; this.etape = 'fini'; this.surEtape?.('fini'); return; } if (e !== this.etape) { this.etape = e; this.surEtape?.(e); } const x = t / a.D[e];
-    if (e === 'arrive') this.kC = .001 + .62 * (1 - Math.pow(1 - x, 1.5)); else if (e === 'arret') this.kC = .621; else if (e === 'penche') this.kC = mix(.621, 1, x); else if (e === 'oeil') { this.kC = 1; this.kO = Math.min(doux(x, 0, .10), 1 - doux(x, .93, 1)); } else if (e === 'retire') { this.kO = 0; this.kC = mix(1, .621, x); } else { this.kC = .621; this.kR = x * x * (1.6 - .6 * x); }
-  }
-  poseEcole(dt) {
-    const F = this.F, C = this.c, E = this.ech, H = C.haut, t = this.t, k = this.kC, s = k < .62 ? -this.loin * (1 - k / .62) : this.kR * this.loin, pe = doux(k, .66, 1), x = -.02 + pe * C.large * .16; if (this.s0 === null) this.s0 = s; const vit = lim((s - this.s0) / Math.max(dt, 1e-3), -4, 4); this.s0 = s; this.vL = mix(this.vL || 0, vit, .15);
-    // repère du couloir : s le long, y en haut, c vers le casier
-    const W = (z, y, c = 0, o = new V()) => o.copy(C.O).addScaledVector(C.dir, s + z).addScaledVector(C.f, -c - x).setY(C.p.y + y), G = (z, y, c, o = new V()) => o.copy(C.O).addScaledVector(C.dir, z).addScaledVector(C.f, -c).setY(C.p.y + y), hs = Math.sin(t * 2.1) * .02 * lim(this.vL + .3), o = n => this.os.get(n);
-    this.g.rotation.y = this.ry; W(-1.30 * E - .2, 0, 0, this.g.position); this.g.position.y = C.p.y; this.neuve(); const B = o('bassin'); B.position.set(0, (H - 1.02) / E, 0); this.g.updateMatrixWorld(true); 
-    const P = [W(-1.3 * E - .2, H - 1.02), W(-.95 * E, H - .74 + hs), W(-.52 * E, H - .52), W(-.12 * E, H - .42 + hs, pe * .05), W(.18 * E, H - .50 - pe * .10, pe * .16), W(.50 * E, H - .72 - pe * .12, pe * .34), W(.74 * E - pe * .10, H - .98 - pe * .05, pe * .60), W(.84 * E - pe * .26, H - 1.24 - pe * .02, pe * .92)]; this.courbe(['bassin', 'c1', 'c2', 'c3', 'c4', 'n1', 'n2', 'tete'], P);
-    // la tête regarde devant ; à l'arrêt elle écoute ; puis elle vient aux fentes
-    const but = v3.copy(W(3, 1.35)).lerp(v4.copy(C.p).setY(C.p.y + C.y), doux(k, .645, .80) * (1 - lim(this.kR * 6))).clone(); this.tourneTete(but, .06, Math.sin(t * .7) * .05 + pe * .42, .75); const Bo = o('bois'); Bo.scale.setScalar(.62); Bo.rotation.x = -.55; Bo.updateMatrixWorld(true);
-    // les mains : chacune reste plantée, puis fait un grand pas ; jamais plus de quatre en l'air
-    const L2 = C.large * .5 - .05, A = [[1.05, 'sol', .42], [.75, 'plafond', .60], [.45, 'mur', 1.55], [.05, 'sol', .62], [-.45, 'plafond', .45], [-.75, 'mur', 1.05]], ideal = (i, sg, z, q) => { const [zo, ou, a] = A[i], r = Math.sin(i * 7.3 + sg * 3.1) * .12, zz = z + zo * E * 1.15 + r; return ou === 'sol' ? G(zz, .035, sg * Math.min(L2 - .1, a), q) : ou === 'plafond' ? G(zz, H - .03, sg * Math.min(L2 - .1, a), q) : G(zz, a + r, sg * L2, q); };
-    if (!this.pas) { this.pas = []; for (const [c, sg] of COTES) for (let i = 0; i < 7; i++) { const pl = i < 6 ? ideal(i, sg, s) : G(s - 1.9 * E, .05, sg * .30); this.pas.push({ i, c, sg, pl, z: s, de: pl.clone(), a: pl.clone(), v: -1 }); } }
-    let air = this.pas.filter(q => q.v >= 0).length; for (const q of this.pas) { const F0 = i => i < 6 ? ideal(i, q.sg, s, v5) : G(s - 1.9 * E, .05, q.sg * .30, v5); if (q.v < 0) { const e = s - q.z, S = .55 + .12 * Math.sin(q.i * 5 + q.sg); if (Math.abs(e) > S && air < 4 || Math.abs(e) > 1.3) { q.v = 0; air++; q.de.copy(q.pl); const z1 = s + Math.sign(e) * S * .85; q.z = z1; q.a.copy(q.i < 6 ? ideal(q.i, q.sg, z1, v5) : G(z1 - 1.9 * E, .05, q.sg * .30, v5)); } } else { q.v += dt / .30; const u = doux(q.v); q.pl.lerpVectors(q.de, q.a, u); v5.copy(W(0, H * .5, 0)).setY(C.p.y + H * .5); v6.copy(v5).sub(q.pl).setLength(Math.sin(PI * u) * .26); q.pl.add(v6); if (q.v >= 1) { q.v = -1; q.pl.copy(q.a); if (t - (this.tBr || -1) > .22) { this.tBr = t; bruit(F, 'ombre_glisse', { p: q.pl.clone(), v: q.i < 6 ? .45 : .8, r: hz(.55, .75) }); } this.surPas?.(q.pl); } }
-      const ou = q.i < 6 ? A[q.i][1] : 'pied', lat = v1.copy(C.f).multiplyScalar(-q.sg).clone(), av = C.dir; if (ou === 'pied') { atteint(o('cuisse' + q.c), o('jambe' + q.c), o('pied' + q.c), q.pl, av.clone().addScaledVector(lat, .7).setY(.8)); continue; } const nor = ou === 'sol' ? new V(0, 1, 0) : ou === 'plafond' ? new V(0, -1, 0) : lat.clone().multiplyScalar(-1), po = q.pl.clone().addScaledVector(nor, .14 * E); // le poignet reste décollé, les doigts touchent
-      const coude = ou === 'sol' ? lat.clone().multiplyScalar(1.1).addScaledVector(av, -.35).setY(.5) : ou === 'plafond' ? lat.clone().multiplyScalar(1).setY(-1).addScaledVector(av, -.3) : lat.clone().multiplyScalar(.5).setY(-.7).addScaledVector(av, -.6); const S = this.cote(q.sg); atteint(o('b' + q.i + S), o('a' + q.i + S), o('m' + q.i + S), po, coude); vers(o('m' + q.i + S), o('d' + q.i + S), v2.copy(q.pl).addScaledVector(av, .16).clone()); vers2(o('d' + q.i + S), v2.copy(q.pl).addScaledVector(av, .5 * E).addScaledVector(nor, -.02).clone()); }
-    this.F.lum?.bouge?.(H0.copy(W(0, H * .6)), 1.8);
-    // ses yeux éclairent le mur d'en face, d'un rouge sale qui avance avec lui : derrière les fentes, il se découpe dessus
-    const l = this.lueur ||= F.lum?.ajoute({ nom: 'lueur', type: 'cone', p: new V(), d: new V(), couleur: new THREE.Color(1, .10, .05), force: 0, portee: 5.5, cone: 150, ombre: false, prio: 4 }); if (l) { const v = lim(k * 5) * (1 - lim(this.kR * 1.3)); l.allumee = v > .02; l.force = v * (1.5 - .75 * this.kO); l.p.copy(G(s + .15 * E, H * .56, -C.large * .10)); l.d.copy(C.f).addScaledVector(C.dir, .25).normalize(); }
-  }
-  // sg : côté du casier (+1) ou du mur d'en face ; renvoie le côté du squelette
-  cote(sg) { const C = this.c, x = Math.cos(this.ry) * -C.f.x + -Math.sin(this.ry) * -C.f.z; return x * sg > 0 ? 'G' : 'D'; }
-  majOeil(dt) {
-    const C = this.c, k = this.kO, u = this.matO.uniforms, r = this.reg, o = this.o1; o.visible = k > .01 && this.visible; if (this.o.lampe !== false) { if (k > .01 && !this.lampe) this.lampe = this.F.lum?.ajoute({ nom: 'oeil', type: 'point', p: new V(), couleur: new THREE.Color(1, .05, .03), force: 0, portee: 1.6, ombre: false, allumee: false }); if (this.lampe) { this.lampe.allumee = k > .05; this.lampe.force = k * .42; } } if (!o.visible) return;
-    const R = .50, d = C.face + R + .035 + (1 - k) * .5; o.scale.setScalar(R); o.position.copy(C.p).addScaledVector(C.f, d).setY(C.p.y + C.y + (1 - k) * .12 + Math.sin(this.t * 1.1) * .004); o.rotation.y = Math.atan2(-C.f.x, -C.f.z); if (this.lampe) this.lampe.p.copy(o.position).addScaledVector(C.f, -R - .03);
-    // il cherche, par saccades ; puis il trouve
-    if ((r.t -= dt) < 0) { r.n = (r.n || 0) + 1; const trouve = r.n > 4; r.tx = trouve ? 0 : hz(-.55, .55); r.ty = trouve ? 0 : hz(-.32, .28); r.t = trouve ? 9 : hz(.28, .75); if (r.n === 3) r.cl = 1; } if (k < .05) r.n = 0; const v = 1 - Math.exp(-dt * 26); r.x += (r.tx - r.x) * v; r.y += (r.ty - r.y) * v; r.cl = Math.max(0, r.cl - dt * 4.5); const cl = Math.sin(PI * r.cl); u.uReg.value.set(r.x, r.y); u.uOuv.value = doux(k, .3, 1) * (1 - cl); r.pu = mix(r.pu ?? .5, r.n > 4 ? .16 : .55, 1 - Math.exp(-dt * (r.n > 4 ? 9 : 2))); u.uPup.value = r.pu; u.uTac.value = horloge(this.t); u.uFeu.value = 1;
-  }
-  etat() { return { mode: this.mode, k: this.k, kT: this.kT, kY: this.kY, p: this.p.toArray(), ry: this.ry }; }
-  libere() { this.tais(); this.g.removeFromParent(); this.o1?.removeFromParent(); this.o1?.geometry.dispose(); this.matO?.dispose(); this.mat?.dispose(); this.m?.skeleton.dispose(); for (const l of [this.lampe, this.lueur]) if (l) this.F.lum.retire?.(l); this.prete = false; }
-}
-
 // ───────────────────────────── les papiers soulevés par un coup : quatre-vingts bouts, un seul appel ; tout près de l'œil ils rétrécissent, jamais une feuille ne bouche la vue
 const VP = /*glsl*/`in vec4 aP; out vec3 vN, vW; out vec2 vU; flat out float vH; uniform vec3 uO; uniform float uAge, uF; float hs(float x){ return fract(sin(x * 127.1 + 3.7) * 43758.5453); }
 void main(){ float g = aP.z, a = g * 6.2832, v = (2.2 + 6.5 * hs(g * 7.)) * uF, t = max(0., uAge - .05 * hs(g * 3.)), f = 1. - exp(-t * 2.6); vec3 p = uO + vec3(cos(a), 0., sin(a)) * (.5 * uF + v * f / 2.6); float h0 = (1.2 + 4.2 * hs(g * 11.)) * sqrt(uF), tc = .38 + .12 * hs(g * 5.); float y = h0 * f / 2.6 * 2.2 - .55 * max(0., t - tc) * (1. + hs(g * 13.)); float pose = step(y, .015); y = max(y, .012 + .004 * hs(g)); p.y += y; p.xz += (1. - pose) * .16 * vec2(sin(t * 3.1 + g * 50.), cos(t * 2.7 + g * 31.));
@@ -399,57 +283,6 @@ export class Papiers {
   jette(p, force = 1) { this.u.uO.value.copy(p); this.u.uAge.value = .001; this.u.uF.value = force; this.m.visible = true; return this; }
   maj(dt) { if (this.m.visible && (this.u.uAge.value += dt) > 6.6) this.m.visible = false; }
   libere() { this.m.removeFromParent(); this.m.geometry.dispose(); this.m.material.dispose(); }
-}
-
-// ───────────────────────────── la main
-/* abat(p, ry, { force, reste }) : elle tombe du ciel sur p en 0,35 s, doigts tournés vers ry, soulève les papiers, reste, gratte, remonte. surImpact(p).
-   agrippe(p, ry, { ech }) : elle sort du noir au ras du sol, venant de derrière (elle pointe vers ry), et se ferme sur la cheville ; p est suivi tant qu'elle tient. tire(k) la tend. lache() : elle s'ouvre et repart dans le noir. etat : 'tombe' 'posee' 'monte' 'sort' 'tient' 'lache' ou null. */
-const DOIGTS = [[.31, .90, -.16, .74, .62, .52], [.11, .98, -.03, .86, .72, .58], [-.10, .96, .08, .82, .70, .56], [-.29, .84, .20, .64, .54, .46]];
-const OS_MAIN = (() => { const D = { paume: [null, 0, 0, 0], a1: ['paume', 0, 0, -.10], a2: ['a1', 0, 0, -1.9], a3: ['a2', 0, 0, -2.1], a4: ['a3', 0, 0, -2.4], a5: ['a4', 0, 0, -2.6] }; DOIGTS.forEach(([x, z, e, a, b, c], i) => { const s = Math.sin(e), k = Math.cos(e); Object.assign(D, { ['d' + i + 1]: ['paume', x, 0, z], ['d' + i + 2]: ['d' + i + 1, -s * a, 0, k * a], ['d' + i + 3]: ['d' + i + 2, -s * b, 0, k * b] }); }); return Object.assign(D, { t1: ['paume', .30, -.02, .22], t2: ['t1', .40, -.03, .34], t3: ['t2', .26, -.02, .40] }); })();
-let gMain = null;
-function corpsMain() {
-  if (gMain) return gMain; const K = new Peau(Object.keys(OS_MAIN)), M = squelette(OS_MAIN).monde, h = suite(5);
-  K.tube([[-9.4, .20, .20, 'a5'], [-9.0, .215, .21, [['a4', .5], ['a5', .5]]], [-7.7, .17, .17, 'a4'], [-6.5, .19, .18, [['a3', .5], ['a4', .5]]], [-5.2, .145, .15, 'a3'], [-4.1, .175, .165, [['a2', .5], ['a3', .5]]], [-3, .13, .135, 'a2'], [-2.0, .165, .155, [['a1', .5], ['a2', .5]]], [-1.1, .12, .125, 'a1'], [-.35, .105, .095, 'a1'], [-.10, .125, .085, [['a1', .5], ['paume', .5]]], [.15, .25, .090, 'paume'], [.50, .34, .088, 'paume'], [.80, .37, .070, 'paume'], [.95, .33, .045, 'paume'], [1.02, .10, .01, 'paume']].map(([z, a, b, o]) => ({ p: [0, 0, z], r: [a, b], o })), { n: 12, poil: .016 });
-  DOIGTS.forEach(([x, z, e, a, b, c], i) => { const s = Math.sin(e), k = Math.cos(e), p = (l, y = 0) => [x - s * l, y, z + k * l], n = j => 'd' + i + j; K.tube([{ p: p(-.22), r: .05, o: 'paume' }, { p: p(0, .02), r: .080, o: [['paume', .5], [n(1), .5]] }, { p: p(a * .3), r: .056, o: n(1) }, { p: p(a * .75), r: .046, o: n(1) }, { p: p(a, .012), r: .062, o: [[n(1), .5], [n(2), .5]] }, { p: p(a + b * .4), r: .042, o: n(2) }, { p: p(a + b, .010), r: .053, o: [[n(2), .5], [n(3), .5]] }, { p: p(a + b + c * .45), r: .036, o: n(3) }, { p: p(a + b + c * .85, -.02), r: .024, o: n(3) }, { p: p(a + b + c * 1.35, -.10), r: .002, o: n(3) }], { n: 7, poil: .010 }); for (let j = 0; j < 5; j++) { const l = h() * (a + b); K.lambeau(p(l), n(l < a ? 1 : 2), .10 + h() * .34, .010 + h() * .022, h()); } });
-  { const A = M.t1, B = M.t2, C = M.t3, d = [.18, -.05, .46]; K.tube([{ p: [.12, 0, .12], r: .06, o: 'paume' }, { p: A, r: .086, o: [['paume', .5], ['t1', .5]] }, { p: [mix(A[0], B[0], .5), -.03, mix(A[2], B[2], .5)], r: .055, o: 't1' }, { p: B, r: .062, o: [['t1', .5], ['t2', .5]] }, { p: [mix(B[0], C[0], .5), -.05, mix(B[2], C[2], .5)], r: .042, o: 't2' }, { p: C, r: .050, o: [['t2', .5], ['t3', .5]] }, { p: [C[0] + d[0] * .5, C[1] + d[1] * .5, C[2] + d[2] * .5], r: .032, o: 't3' }, { p: [C[0] + d[0] * 1.2, C[1] - .10, C[2] + d[2] * 1.2], r: .002, o: 't3' }], { n: 7, poil: .010 }); }
-  for (let i = 0; i < 44; i++) { const z = -h() * 7.5, o = z > -2 ? 'a1' : z > -4.1 ? 'a2' : z > -6.5 ? 'a3' : 'a4'; K.lambeau([(h() - .5) * .2, 0, z], o, .3 + h() * 1.1, .020 + h() * .045, h(), 6); } for (let i = 0; i < 16; i++) K.lambeau([(h() - .5) * .6, 0, h() * .9], 'paume', .12 + h() * .4, .014 + h() * .03, h()); for (let i = 0; i < 20; i++) K.eclat([(h() - .5) * .5, 0, .8 - h() * 3], [h() - .5, .5, -.5], h() < .5 ? 'paume' : 'a1', .02 + h() * .04, h());
-  return gMain = K.geom();
-}
-export class Main {
-  constructor(F, o = {}) { Object.assign(this, { F, o, etat: null, t: 0, p: new V(), ry: 0, surImpact: o.surImpact || null, kTire: 0, id: Math.random() }); this.prete = false; }
-  async charge() { const M = encre({ brume: .5, gros: 1.6, tremble: .012 }), { m, os } = maille(corpsMain(), OS_MAIN, M); this.mat = M; this.u = M.u; this.m = m; this.os = os; this.g = new THREE.Group(); this.g.add(m); this.g.visible = false; this.F.scene.add(this.g); this.papiers = new Papiers(this.F); this.prete = true; return this; }
-  taille(e) { this.ech = e; this.g.scale.setScalar(e); this.u.uEch.value = e; }
-  abat(p, ry = 0, o = {}) { Object.assign(this, { etat: 'tombe', t: 0, ry, m_: { force: 1, reste: 1.1, ...o } }); this.p.set(p.x ?? p[0], p.y ?? p[1] ?? 0, p.z ?? p[2]); this.taille(o.ech ?? 1.9); this.u.uGros.value = 1.6; this.u.uCoupe.value.set(0, 1, 0, this.p.y + (o.cime ?? 11)); this.u.uCoupeL.value = 7; this.u.uFond.value = 0; this.u.uSol.value = this.p.y; this.g.visible = true; this.pose(); return this; }
-  agrippe(p, ry = 0, o = {}) { Object.assign(this, { etat: 'sort', t: 0, ry, m_: { ...o }, cible: p, kTire: 0 }); this.p.set(p.x ?? p[0], p.y ?? p[1] ?? 0, p.z ?? p[2]); this.taille(o.ech ?? .40); this.u.uGros.value = .5; this.u.uCoupeL.value = 1.5; this.u.uFond.value = 0; this.u.uSol.value = this.p.y; this.g.visible = true; this.pose(); return this; }
-  tire(k) { this.kTire = k; return this; }
-  bord(c) { c ? this.u.uBord.value.setRGB(...c) : this.u.uBord.value.setRGB(0, 0, 0); return this; } // le liseré : de quoi la voir venir sur du noir
-  lache() { if (this.etat === 'tient' || this.etat === 'sort') { this.etat = 'lache'; this.t = 0; bruit(this.F, 'ombre_cri', { p: this.p, v: .5, r: .6 }); } return this; }
-  cache() { this.etat = null; if (this.g) this.g.visible = false; if (this.papiers) this.papiers.m.visible = false; return this; }
-  // les doigts : f flexion de la première phalange, g et h des suivantes, e écartement, w vie
-  doigts(f, g, h, e = 1, w = 0) { DOIGTS.forEach(([, , ec], i) => { const o = j => this.os.get('d' + i + j).quaternion, b = w * Math.sin(this.t * 9 + i * 2.1), a = new V(Math.cos(ec), 0, Math.sin(ec)); q1.setFromAxisAngle(HAUT, -ec * (e - 1)); o(1).copy(q1).multiply(q2.setFromAxisAngle(a, f + b + i * .03)); o(2).setFromAxisAngle(a, g + b * .6); o(3).setFromAxisAngle(a, h); }); }
-  pouce(a, b, c) { const x = v1.set(.74, 0, -.67); this.os.get('t1').quaternion.setFromAxisAngle(HAUT, -b).multiply(q1.setFromAxisAngle(x, a)); this.os.get('t2').quaternion.setFromAxisAngle(x, c); this.os.get('t3').quaternion.setFromAxisAngle(x, c); }
-  bras(P) { const N = ['a1', 'a2', 'a3', 'a4', 'a5']; for (const n of N) this.os.get(n).quaternion.identity(); this.g.updateMatrixWorld(true); for (let i = 0; i < 4; i++) vers(this.os.get(N[i]), this.os.get(N[i + 1]), P[i]); }
-  maj(dt) {
-    if (!this.prete) return; this.papiers.maj(dt); if (!this.etat) return; this.t += dt; const t = this.t, e = this.etat; if (e === 'tombe' && t >= .35) { this.etat = 'posee'; this.t = 0; bruit(this.F, 'main_abat', { p: this.p, v: 1, portee: 60 }); this.papiers.jette(this.p, this.m_.force); if (this.F.joueur) { const d = Math.hypot(this.p.x - joueurDe(this.F).x, this.p.z - joueurDe(this.F).z); this.F.joueur.secoue = Math.max(this.F.joueur.secoue || 0, 1.2 * lim(1.5 - d / 12)); } this.surImpact?.(this.p); }
-    else if (e === 'posee' && t > this.m_.reste) { this.etat = 'monte'; this.t = 0; } else if (e === 'monte' && t > 1.6) { this.etat = null; this.g.visible = false; return; } else if (e === 'sort' && t > .26) { this.etat = 'tient'; this.t = 0; bruit(this.F, 'main_agrippe', { p: this.p, v: 1 }); if (this.F.joueur) this.F.joueur.secoue = Math.max(this.F.joueur.secoue || 0, .7); this.m_.surPrise?.(this); } else if (e === 'lache' && t > .75) { this.etat = null; this.g.visible = false; return; }
-    this.pose(); this.u.uTac.value = horloge(this.F.t || t) + 3; H0.copy(this.p); H0.y += 1; this.F.lum?.bouge?.(H0, 3 * this.ech);
-  }
-  pose() {
-    const t = this.t, e = this.etat, E = this.ech, g = this.g, d = v6.set(Math.sin(this.ry), 0, Math.cos(this.ry)).clone(), dr = new V(Math.cos(this.ry), 0, -Math.sin(this.ry)), at = (z, y, x = 0) => new V().copy(g.position).addScaledVector(d, z * E).addScaledVector(dr, x * E).setY(this.p.y + y * E);
-    if (e === 'tombe' || e === 'posee' || e === 'monte') {
-      const u = e === 'tombe' ? lim(t / .35) : 1, haut = e === 'tombe' ? 7.5 * (1 - u * u) : e === 'monte' ? 9 * Math.pow(t / 1.6, 2.2) : 0, reb = e === 'posee' ? Math.exp(-t * 10) * Math.sin(t * 26) * .10 : 0, gr = e === 'posee' ? doux(t, .40, this.m_.reste) : e === 'monte' ? 1 : 0, y = mix(.13, .80, gr) + reb + haut, inc = mix(-.15, .30, e === 'tombe' ? u : 1) + (e === 'monte' ? .5 * lim(t * 2) : 0);
-      g.position.copy(this.p).addScaledVector(d, (-1.35 + gr * .10) * E); g.position.y = this.p.y + y * E; g.rotation.set(e === 'tombe' ? -.55 * (1 - u) : mix(0, -.12, gr) + inc * .15 * gr, this.ry, e === 'tombe' ? .25 * (1 - u) : gr * .16, 'YXZ'); g.updateMatrixWorld(true);
-      if (e === 'tombe') { this.doigts(mix(-.30, -.20, u), mix(.45, .10, u), mix(.45, .12, u), mix(1.3, 2.1, u)); this.pouce(-.2, .2, .2); } else if (e === 'monte') { const m = lim(t * 2.4); this.doigts(mix(-.10, .55, m), mix(.92, .45, m), mix(.80, .35, m), mix(1.5, 1, m), .03); this.pouce(mix(.55, .8, m), .2, .4); } else { const c = 1 - Math.exp(-t * 30); this.doigts(mix(mix(-.20, .0, c), -.22, gr), mix(mix(.10, .04, c), .95, gr), mix(mix(.12, .06, c), .85, gr), mix(2.2, 1.35, gr), gr > .05 ? .014 : 0); this.pouce(mix(mix(-.2, .06, c), .50, gr), mix(.1, .3, gr), mix(.05, .55, gr)); }
-      { const l = 1 - gr * .3; this.bras([at(-1.75 * l, y + 1.0), at(-3.0 * l, y + 2.7, .2), at(-3.7 * l, y + 5.0, .5), at(-3.6 * l, y + 7.8, .4)]); } if (e !== 'monte') this.auSol();
-    } else {
-      if (e === 'tient' && this.cible) { const c = this.cible; this.p.set(c.x ?? c[0], c.y ?? c[1] ?? 0, c.z ?? c[2]); } const s = e === 'sort' ? 1 - doux(t, 0, .20) : e === 'lache' ? doux(t, .10, .75) * 1.2 : 0, f = e === 'sort' ? doux(t, .17, .26) : e === 'lache' ? 1 - doux(t, 0, .10) : 1, tr = e === 'tient' ? (Math.exp(-((t % 1.1)) * 7) * .10 + this.kTire * .10) : 0;
-      g.position.copy(this.p).addScaledVector(d, -(.86 + s * 13 + tr) * E).addScaledVector(dr, -.30 * E); g.position.y = this.p.y + (.52 + .10 * s) * E; g.rotation.set(.12, this.ry, .80, 'YXZ'); g.updateMatrixWorld(true);
-      this.doigts(mix(-.25, .58, f), mix(.25, 1.10, f), mix(.2, 1.15, f), mix(1.8, .55, f), e === 'tient' ? .012 : .05); this.pouce(mix(-.4, .75, f), mix(.6, -.1, f), mix(.1, .75, f)); this.u.uCoupe.value.set(-d.x, 0, -d.z, -d.x * this.p.x - d.z * this.p.z + 1.25); const w = Math.sin(t * 5) * .1; this.bras([at(-2.1, .26, .05 + w * .4), at(-4.1, .55, -.25), at(-6.4, .22, .25 - w), at(-9, .3, 0)]); if (e === 'lache') this.u.uFond.value = doux(t, .30, .75) * .98;
-    }
-  }
-  // le bout des doigts ne s'enfonce pas : chaque phalange du bout s'arrête au sol
-  auSol() { for (let i = 0; i < 4; i++) { const b = this.os.get('d' + i + 3); for (let k = 0; k < 6; k++) { b.updateWorldMatrix(true, false); const c = DOIGTS[i][5], s = DOIGTS[i][2]; v1.set(-Math.sin(s) * c * 1.3, -.09, Math.cos(s) * c * 1.3).applyMatrix4(b.matrixWorld); wp(b, v2); const y = Math.min(v1.y, v2.y) - this.p.y; if (y > -.01) break; const a = this.os.get('d' + i + (v2.y < v1.y ? 1 : k % 2 + 1)); q1.setFromAxisAngle(v3.set(Math.cos(s), 0, Math.sin(s)), y / (1.1 * this.ech)); a.quaternion.multiply(q1); } } }
-  libere() { this.g?.removeFromParent(); this.mat?.dispose(); this.m?.skeleton.dispose(); this.papiers?.libere(); this.prete = false; }
 }
 
 // ───────────────────────────── les élèves : des ombres d'enfants, debout, de dos ; elles ne bougent jamais

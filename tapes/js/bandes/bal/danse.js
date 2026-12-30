@@ -41,7 +41,7 @@ export const POSES = {
   // elle vous tient et vous fait tourner
   danse: pose({ y: 0, z: 0, b: [6, 0, 0], c: [9, 0, 2], t: [12, 0, 4], h: [8, 0, 12] }, bras([-6, 34], [.52, -.20, .83], [-.16, -.10, .98], [-.42, -.34, .84], [-.8, .5, .2], .28), miroir(bras([-14, 22], [.74, .16, .65], [.42, .34, .84], [.30, .10, .95], [-.7, .6, .3], .40))),
   // la vraie forme : voûtée, les bras trop longs largement ouverts
-  monstre: pose({ y: -.05, z: -.04, b: [10, 0, 0], c: [20, 0, 0], t: [30, 0, 0], h: [-30, 0, 0] }, bras([-20, 18], [.86, .22, .46], [.56, -.46, .69], [.30, -.62, .72], [-.6, .4, .7], .16), miroir(bras([-20, 18], [.88, .10, .46], [.60, -.52, .60], [.34, -.66, .66], [-.6, .4, .7], .16))),
+  monstre: pose({ y: -.075, z: -.05, b: [5, 0, 0], c: [13, 0, 0], t: [20, 0, 0], h: [-12, 0, 0] }, bras([-12, -8], [.66, .34, -.66], [.16, -.96, .24], [.06, -.94, .34], [-.35, .1, .93], .04), miroir(bras([-6, 6], [.74, .10, -.52], [.26, -.88, .40], [.14, -.86, .48], [-.35, .1, .93], .10))),
   salut: pose({ y: -.06, z: -.04, b: [16, 0, 0], c: [18, 0, 0], t: [14, 0, 0], h: [14, 0, 0] }, bras([0, -6], [.74, -.62, .10], [.82, -.44, .30], [.90, .10, .40], [-.2, .6, .7], .02), miroir(bras([0, 26], [.40, -.72, .56], [-.72, -.10, .68], [-.92, .10, .30], [.1, .9, .3], .10))),
 };
 
@@ -51,7 +51,7 @@ export const poseDe = (o, G, D) => pose(o, bras(...G), miroir(bras(...D)));
 export class Corps {
   /* perso : Perso ; o : { sol(x, z, y) → hauteur, surPas(cote, pos) } */
   constructor(perso, o = {}) {
-    Object.assign(this, { P: perso, os: perso.os, sol: null, surPas: null, vol: 0, garde: .055 }, o); const os = this.os, pos = n => os.get(n).position, n0 = new V(0, 0, 1); this._x = new V(); this._y = new V(); this._z = new V(); this._m = new THREE.Matrix4(); this.inv = {}; this.G = { racine: new Q() }; this.pere = {};
+    Object.assign(this, { P: perso, os: perso.os, sol: null, surPas: null, vol: 0, garde: .055, gr: 1 }, o); const os = this.os, pos = n => os.get(n).position, n0 = new V(0, 0, 1); this._x = new V(); this._y = new V(); this._z = new V(); this._m = new THREE.Matrix4(); this.inv = {}; this.G = { racine: new Q() }; this.pere = {};
     for (const n of CORPS) { this.G[n] = new Q(); this.pere[n] = os.get(n).parent?.name; if (!this.G[this.pere[n]]) this.pere[n] = 'racine'; }
     const cle = (n, d) => { this.inv[n] = this.repere(d, n0, new Q()).invert(); }; this.hc = {}; this.la = {}; this.lb = {}; this.ha = {}; this.zb = {}; this.b0 = pos('bassin').clone();
     for (const c of COTES) { cle('cuisse_' + c, pos('jambe_' + c)); cle('jambe_' + c, pos('pied_' + c)); cle('bras_' + c, pos('avant_' + c)); cle('avant_' + c, pos('main_' + c)); cle('main_' + c, pos('doigts_' + c)); this.hc[c] = pos('cuisse_' + c).clone(); this.la[c] = pos('jambe_' + c).length(); this.lb[c] = pos('pied_' + c).length(); this.ha[c] = this.b0.y + pos('cuisse_' + c).y + pos('jambe_' + c).y + pos('pied_' + c).y; this.zb[c] = pos('orteil_' + c).z; }
@@ -79,7 +79,7 @@ export class Corps {
   }
 
   // ── les pieds : un pas par temps, l'un après l'autre. Le pied posé ne glisse pas : il pivote sur sa pointe.
-  neutre(c, o, x = 0, z = 0, r = this.ry) { const s = c === 'G' ? 1 : -1, X = (this.ox + s * .072) * this.ech, Z = .06 * this.ech, a = Math.sin(r), b = Math.cos(r); o.set(this.p.x + x + X * b + Z * a, 0, this.p.z + z - X * a + Z * b); o.y = this.hSol(o.x, o.z, this.p.y); return o; }
+  neutre(c, o, x = 0, z = 0, r = this.ry) { const s = c === 'G' ? 1 : -1, X = (this.ox + s * .072 * this.gr) * this.ech, Z = .06 * this.gr * this.ech, a = Math.sin(r), b = Math.cos(r); o.set(this.p.x + x + X * b + Z * a, 0, this.p.z + z - X * a + Z * b); o.y = this.hSol(o.x, o.z, this.p.y); return o; }
   pose0() { for (const c of COTES) { const f = this.pied[c]; this.neutre(c, f.L); f.y = this.ry + (c === 'G' ? 14 : -14) * DEG; f.pit = .3; f.s = 1; this.cheville(c, f.L, f.y, f.pit, f.A); } }
   // cheville au-dessus d'une pointe posée en L, talon levé de pit
   cheville(c, L, y, pit, o) { const e = this.ech, s = Math.sin(pit), k = Math.cos(pit), h = this.ha[c] * e, z = this.zb[c] * e, r = z * k - h * s; return o.set(L.x - Math.sin(y) * r, L.y + h * k + z * s, L.z - Math.cos(y) * r); }
@@ -89,9 +89,9 @@ export class Corps {
     for (const c of COTES) { const f = pr[c], e0 = ang(f.y - ry), y9 = 62 * DEG; if (!o.gel && f.s >= 1 && Math.abs(e0) > y9) f.y = ry + Math.sign(e0) * y9; } // la pointe pivote : le genou ne se retourne jamais
     for (const c of COTES) { const f = pr[c], sg = c === 'G' ? 1 : -1, pitS = (14 + 22 * this.leve) * DEG;
       if (f.s >= 1) { // posé
-        if (!o.gel) { f.y += ang(ry + sg * 14 * DEG - f.y) * am(7, dt); f.pit += (pitS - f.pit) * am(9, dt); } this.neutre(c, a1); const d = Math.hypot(a1.x - f.L.x, a1.z - f.L.z); if (d > .40 * e && pr[c === 'G' ? 'D' : 'G'].s >= 1 && this.kg < .5 && !o.gel) this.lance(c, .20); else if (d > .95 * e) { f.L.copy(a1); f.L.y = a1.y; } this.cheville(c, f.L, f.y, f.pit, f.A); }
-      if (f.s < 1) { f.s = Math.min(1, f.s + dt / (o.gel ? .16 : f.d)); const reste = (1 - f.s) * f.d + (o.gel ? 0 : Ts * .58), dx = v.x * reste, dz = v.z * reste, av = lim(this.w * reste * .6, -.75, .75), r = ry + av; if (!o.gel) { this.neutre(c, f.L, dx, dz, r); const lx = f.L.x - p.x - v.x * (1 - f.s) * f.d, lz = f.L.z - p.z - v.z * (1 - f.s) * f.d, l = Math.hypot(lx, lz), mx = .44 * e; if (l > mx) { f.L.x -= lx * (1 - mx / l); f.L.z -= lz * (1 - mx / l); } }
-        const k = doux(f.s); f.e ??= lim(ang(f.y0 - ry), -1.2, 1.2); f.y = ry + mix(f.e, sg * 14 * DEG + av, k); f.pit = mix(f.p0, pitS, k) + .42 * Math.sin(PI * f.s); this.cheville(c, f.L, f.y, f.pit, a1); const b = Math.sin(PI * f.s); f.A.lerpVectors(f.A0, a1, k); f.A.y += .045 * e * b; if (f.s >= 1) { f.A.copy(a1); this.surPas?.(c, f.L); } } }
+        if (!o.gel) { f.y += ang(ry + sg * 14 * DEG - f.y) * am(7, dt); f.pit += (pitS - f.pit) * am(9, dt); } this.neutre(c, a1); const d = Math.hypot(a1.x - f.L.x, a1.z - f.L.z); if (d > .40 * e * this.gr && pr[c === 'G' ? 'D' : 'G'].s >= 1 && this.kg < .5 && !o.gel) this.lance(c, .20); else if (d > .95 * e * this.gr) { f.L.copy(a1); f.L.y = a1.y; } this.cheville(c, f.L, f.y, f.pit, f.A); }
+      if (f.s < 1) { f.s = Math.min(1, f.s + dt / (o.gel ? .16 : f.d)); const reste = (1 - f.s) * f.d + (o.gel ? 0 : Ts * .58), dx = v.x * reste, dz = v.z * reste, av = lim(this.w * reste * .6, -.75, .75), r = ry + av; if (!o.gel) { this.neutre(c, f.L, dx, dz, r); const lx = f.L.x - p.x - v.x * (1 - f.s) * f.d, lz = f.L.z - p.z - v.z * (1 - f.s) * f.d, l = Math.hypot(lx, lz), mx = .44 * e * this.gr; if (l > mx) { f.L.x -= lx * (1 - mx / l); f.L.z -= lz * (1 - mx / l); } }
+        const k = doux(f.s); f.e ??= lim(ang(f.y0 - ry), -1.2, 1.2); f.y = ry + mix(f.e, sg * 14 * DEG + av, k); f.pit = mix(f.p0, pitS, k) + .42 * Math.sin(PI * f.s); this.cheville(c, f.L, f.y, f.pit, a1); const b = Math.sin(PI * f.s); f.A.lerpVectors(f.A0, a1, k); f.A.y += .045 * e * this.gr * b; if (f.s >= 1) { f.A.copy(a1); this.surPas?.(c, f.L); } } }
   }
   lance(c, d) { const f = this.pied[c]; if (f.s < 1) return; f.s = 0; f.d = d; f.e = null; f.A0.copy(f.A); f.y0 = f.y; f.p0 = f.pit; }
 
@@ -99,11 +99,11 @@ export class Corps {
     const X = this.X, G = this.G, os = this.os, st = this.stoop, kg = this.kg, ho = (o.houle ?? 1) * (o.gel ? 0 : 1), q = T2 * this.temps / 3; this.hou = (this.hou ?? 0) + (ho - (this.hou ?? 0)) * (o.gel ? 0 : am(4, this.dt)); const H = this.hou, s1 = Math.sin(q), c1 = Math.cos(q), t = this.t;
     // la houle de la valse : le corps se balance d'un côté sur une mesure, de l'autre sur la suivante, la tête en dernier
     const bal = Math.sin(q / 2); this.eul('bassin', X[2] + st * 10, X[3] + 3 * s1 * H, X[4] + 3.4 * bal * H); this.eul('colonne', X[5] + st * 30, X[6] + 4 * s1 * H, X[7] + 5.5 * Math.sin(q / 2 - .35) * H); this.eul('torse', X[8] + st * 44, X[9] + 5 * Math.sin(q - .4) * H, X[10] + 7 * Math.sin(q / 2 - .7) * H);
-    const B = this.PB, haut = this.b0.y + X[0] + (.018 * this.leve - .014) * H - st * .15 + kg * .035 + .008 * Math.sin(t * 2.1) * kg, vol = this.vol / e; let ymax = 9;
+    const B = this.PB, haut = this.b0.y + X[0] * this.gr + (.018 * this.leve - .014) * H - st * .15 + kg * .035 + .008 * Math.sin(t * 2.1) * kg, vol = this.vol / e; let ymax = 9;
     for (const c of COTES) { const f = this.pied[c]; f.m.copy(f.A).applyMatrix4(this.Mi); f.o.copy(this.hc[c]).applyQuaternion(G.bassin);
       if (kg > 0) { const s = c === 'G' ? 1 : -1, tr = Math.min(1, Math.hypot(this.v.x, this.v.z) / 3.4), w = Math.sin(t * 1.7 + (s > 0 ? 0 : 2.4)); a2.set(this.ox + s * .046 + .006 * w, this.ha[c] + this.zb[c] * .9 + this.garde + (s > 0 ? .02 : .05), -.10 - (s > 0 ? .05 : .16) * tr - .015 * w); f.m.lerp(a2, kg); }
-      const l = (this.la[c] + this.lb[c]) * .985, x = f.m.x - this.b0.x - f.o.x, z = f.m.z - X[1] - this.b0.z - f.o.z; ymax = Math.min(ymax, f.m.y + Math.sqrt(Math.max(.02, l * l - x * x - z * z)) - f.o.y); }
-    const y1 = Math.min(haut, ymax); this.yB = this.yB === null || this.poids < 1 ? y1 : this.yB + (y1 - this.yB) * (o.gel ? 0 : am(y1 > this.yB ? 14 : 34, this.dt)); B.set(this.b0.x, this.yB, this.b0.z + X[1]);
+      const l = (this.la[c] + this.lb[c]) * .985, x = f.m.x - this.b0.x - f.o.x, z = f.m.z - X[1] * this.gr - this.b0.z - f.o.z; ymax = Math.min(ymax, f.m.y + Math.sqrt(Math.max(.02, l * l - x * x - z * z)) - f.o.y); }
+    const y1 = Math.min(haut, ymax); this.yB = this.yB === null || this.poids < 1 ? y1 : this.yB + (y1 - this.yB) * (o.gel ? 0 : am(y1 > this.yB ? 14 : 34, this.dt)); B.set(this.b0.x, this.yB, this.b0.z + X[1] * this.gr);
     for (const c of COTES) { const f = this.pied[c], a = this.la[c], b = this.lb[c], u = b1.copy(B).add(f.o), w = b2.copy(f.m).sub(u), dm = a + b - .002; let d = w.length(); w.multiplyScalar(1 / Math.max(d, 1e-4)); d = lim(d, Math.abs(a - b) + .05, dm); const s = c === 'G' ? 1 : -1, y = mix(lim(ang(f.y - ry), -1.12, 1.12), s * .10, kg), yp = y * .6, cote = b3.set(-Math.cos(yp), 0, Math.sin(yp)), K = b4.crossVectors(cote, w).normalize(), co = lim((a * a + d * d - b * b) / (2 * a * d), -1, 1), si = Math.sqrt(1 - co * co), cu = b5.copy(w).multiplyScalar(co).addScaledVector(K, si), ja = b6.copy(w).multiplyScalar(d).addScaledVector(cu, -a); this.viseX('cuisse_' + c, cu, cote); this.viseX('jambe_' + c, ja, cote);
       const pit = mix(f.pit, 1.12, kg); G['pied_' + c].setFromEuler(E.set(pit, y, 0, 'YXZ')); G['orteil_' + c].setFromEuler(E.set(mix(f.s < 1 ? f.pit * .8 : 0, 1.25, kg), y, 0, 'YXZ')); }
     B.y += vol;

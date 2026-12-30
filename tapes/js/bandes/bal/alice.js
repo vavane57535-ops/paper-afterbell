@@ -4,16 +4,24 @@
 import * as THREE from 'three';
 import { Personnage } from '../../noyau/personnage.js';
 import { Fils } from '../../noyau/fils.js';
-import { Corps, POSES, lim, mix, am, doux, ang } from './danse.js';
+import { Corps, POSES as COMMUNES, poseDe, lim, mix, am, doux, ang } from './danse.js';
 const V = THREE.Vector3, PI = Math.PI, DEG = PI / 180, hyp = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 
 // F.V.alice (valeurs.js) peut remplacer n'importe laquelle de ces valeurs
+// ses griffes sont énormes : quatre poses à elle, pour qu'elles ne traversent ni la tête ni la robe ; « dessin » est la pose du dessin
+const POSES = { ...COMMUNES,
+  dessin: poseDe({ t: [0, 0, 0], h: [3, -4, 0] }, [[0, 0], [.19, -.98, .04], [.045, -.93, .36], [.03, -.97, .22], [.99, .045, .10], 0], [[0, 0], [.26, -.966, .02], [.40, .91, .14], [.40, .91, .14], [.91, -.40, .05], 0]),
+  repos: poseDe({ t: [2, 0, 0], h: [4, 0, 0] }, [[2, 2], [.28, -.95, .06], [.16, -.94, .30], [.12, -.96, .24], [.9, .12, .40], .04], [[2, 2], [.28, -.95, .06], [.16, -.94, .30], [.12, -.96, .24], [.9, .12, .40], .04]),
+  aveugle: poseDe({ y: -.04, z: -.05, b: [-8, 0, 3], c: [-10, 6, 5], t: [-8, 8, 6], h: [12, 14, 10] }, [[-2, 20], [.62, -.66, .42], [-.52, .62, .58], [-.86, .44, .24], [-.1, .5, .8], .06], [[-2, 24], [.58, -.62, .52], [-.48, .54, .69], [-.90, .32, .28], [-.1, .5, .8], .06]),
+  penche: poseDe({ y: -.05, z: -.17, b: [22, 0, 0], c: [42, 0, 0], t: [58, 0, 0], h: [-18, 0, 0] }, [[6, -10], [.62, -.74, -.26], [.10, -.96, -.26], [.02, -.98, .1], [-.3, 0, .95], .12], [[6, -10], [.62, -.74, -.26], [.10, -.96, -.26], [.02, -.98, .1], [-.3, 0, .95], .12]),
+  etreinte: poseDe({ b: [2, 0, 0], c: [5, -4, -2], t: [9, -8, -4], h: [16, -16, -26] }, [[-6, 34], [.50, -.40, .77], [-.52, .10, .85], [-.90, .12, .42], [.10, .90, .30], .10], [[-4, 34], [.50, -.56, .66], [-.48, -.06, .88], [-.88, .02, .46], [.10, .85, .40], .10]),
+};
 export const REGLES = {
   mesure: .50, danse: 1.05, glisse: 3.45, approche: 1.35, // durée d'un temps (s : la valse fait 1,5 s par mesure), vitesses (m/s) : la course du joueur est à 4,0
   seuil: .35, grace: .40, reperePres: .28, repereLoin: .65, oubli: .8, portee: 28, cone: 65, // vitesse à partir de laquelle on « bouge » ; temps mort après la coupure ; temps pour être repéré ; portée ; demi-angle de vue
   frole: .95, frole2: 1.15, senti: .55, // immobile ou en musique, on n'est repéré qu'à la toucher presque, et pas d'un coup
   ouieDanse: .35, prise: .92, fige: .75, perdu: 1.5, poursuiteMax: 26, cherche: 9, repos: 9, // attraper, temps d'arrêt avant de partir, poursuite perdue, durées
-  silenceMax: 10, chant: [13, 19], silenceChant: 4.5, absence: [18, 28], menaceMin: 45, menaceMax: 100, vide: 34, taille: 1.04,
+  silenceMax: 10, chant: [13, 19], silenceChant: 4.5, absence: [18, 28], menaceMin: 45, menaceMax: 100, vide: 34, taille: 1,
 };
 export const HISTOIRE = { glisse: 3.0, reperePres: .45, repereLoin: 1.0, grace: .6, perdu: 1.0, prise: .85 }; // mode « histoire »
 // sons (res/sons.json). Un nom absent de la table se tait.
@@ -21,23 +29,26 @@ export const SONS = { fredonne: ['alice_fredonne'], cri: ['alice_cri'], robe: ['
 
 // Elle seule garde ses couleurs : ses matériaux écrivent une normale de longueur 2 (toutes les autres font 1). La passe finale n'a qu'à lire cette longueur.
 export function marque(perso) { for (const m of [perso.plein, perso.contour.material]) { if (m.userData.alice) continue; m.userData.alice = 1; m.fragmentShader = m.fragmentShader.replace(/sortieN = vec4\(normalize\((.+?)\), -distance/, 'sortieN = vec4(2. * normalize($1), -distance'); m.needsUpdate = true; } }
+// son œil est rouge sombre sur le bandeau : la lueur du visage suit ici le rouge, pas le blanc
+export function oeilRouge(perso) { const m = perso.plein; m.fragmentShader = m.fragmentShader.replace('smoothstep(.5, .85, min(f.r, min(f.g, f.b))) * uYeux', 'smoothstep(.20, .34, f.r - f.g) * uYeux').replace('oe * vec3(1., .97, .92)', 'oe * vec3(1., .20, .26)'); m.needsUpdate = true; }
+
+// la cape et les manches suivent la direction du bras, pas sa torsion : sinon elles tournent autour de lui et s'ouvrent dans le dos
+export function drape(os) { for (const c of ['G', 'D']) { const d = os.get('drape_' + c), b = os.get('bras_' + c); if (!d) continue; const a = d.userData.axe ??= os.get('avant_' + c).position.clone().normalize(), q = b.quaternion, k = q.x * a.x + q.y * a.y + q.z * a.z; d.quaternion.set(-a.x * k, -a.y * k, -a.z * k, q.w); if (d.quaternion.lengthSq() < 1e-6) d.quaternion.identity(); else d.quaternion.normalize(); } }
 
 export class Alice {
   constructor(F) {
     this.F = F; this.R = { ...REGLES, ...(F.V?.mode === 'histoire' || F.V?.histoire ? HISTOIRE : {}), ...(F.V?.alice || {}) };
-    this.c = new Personnage(F.scene, F.espace, F.lum, { nom: 'alice', ech: this.R.taille, base: F.base, allure: 'dame', visage: 'dort', etat: { visible: false, r: .27, H: 1.9 } }); this.w = new Personnage(F.scene, F.espace, F.lum, { nom: 'alice_vraie', ech: .8, base: F.base, allure: 'dame', visage: 'calme', etat: { visible: false, H: 3 } });
+    this.c = new Personnage(F.scene, F.espace, F.lum, { nom: 'alice', ech: this.R.taille, base: F.base, allure: 'dame', visage: 'dort', etat: { visible: false, r: .27, H: 1.9 } }); this.w = new Personnage(F.scene, F.espace, F.lum, { nom: 'alice_vraie', ech: .92, base: F.base, allure: 'dame', visage: 'calme', etat: { visible: false, H: 3.2 } });
     this.c.passe = b => b.leger || !!b.porte; this.fils = new Fils(); this.tp = new V(); this.sq = new V(); this.pp = new V(); this.su = new V(); this.vj = new V(); this.vj0 = new V(); this.o = { v: new V(), but: POSES.cadre }; this.ow = { v: new V(), but: POSES.monstre, houle: .5 }; this.bal = new Bal(this); this.remet();
   }
   async charge() {
     const esp = this.F.espace, sol = (x, z, y) => esp.hauteur(x, z, y); await Promise.all([this.c.charge(), this.w.charge()]); const P = this.c.perso, W = this.w.perso; P.anim.surPas = W.anim.surPas = null;
-    // des bras trop longs, des doigts trop fins : tout l'os s'allonge, les ongles suivent
-    for (const s of ['G', 'D']) { const a = P.os.get('avant_' + s), m = P.os.get('main_' + s), d = P.os.get('doigts_' + s); a.position.multiplyScalar(1.05); m.position.multiplyScalar(1.10); m.scale.setScalar(1.08); d.scale.set(1.34, 1.34, 1); }
-    marque(P); marque(W); P.contour.userData.sansOmbre = W.contour.userData.sansOmbre = true; this.tent = [...P.os].filter(([n]) => /^te\d[GD]0$/.test(n)).map(([, b]) => b); this.corps = new Corps(P, { sol, surPas: (c, p) => this.surPas(c, p) }); this.monstre = new Corps(W, { sol, garde: .05 }); P.anim.apres = (A, dt) => this.corps.maj(this.c.dtv, this.o); W.anim.apres = (A, dt) => this.monstre.maj(this.w.dtv, this.ow); return this;
+    marque(P); marque(W); oeilRouge(P); P.contour.userData.sansOmbre = W.contour.userData.sansOmbre = true; this.corps = new Corps(P, { sol, surPas: (c, p) => this.surPas(c, p) }); this.monstre = new Corps(W, { sol, garde: .05, gr: 2.2 }); P.anim.apres = (A, dt) => { this.corps.maj(this.c.dtv, this.o); drape(P.os); }; W.anim.apres = (A, dt) => { const q = this.posee && W.x.poses[this.posee]; if (!q) return this.monstre.maj(this.w.dtv, this.ow); for (const n in q.q) W.os.get(n).quaternion.fromArray(q.q[n]); W.os.get('bassin').position.fromArray(q.bassin); }; return this;
   }
 
   // ── état
   remet() {
-    this.fils.vide(); this.tache = null; Object.assign(this, { actif: false, scene: false, son_: true, gele: false, ral: null, silT: 0, chante: 0, chantT: 0, jauge: 0, frotte: 0, voit: false, dj: 99, aveugleT: -1, repasT: -1, finT: -99, cause: '', but: null, vuEntrer: false, avantCache: null, bruit_: null, kv: 0, cap: 0, sens: 1, nb: 0, coinT: 0, figure: 0, numMes: -1, inclT: 0, incl: 0, dernierVu: -99, traverseT: -1, pos: null, regarde_: null, glisseK: 0, tenK: 0 }); this.mem = { salles: {}, cachette: -99 }; this.journal = [];
+    this.fils.vide(); this.tache = null; Object.assign(this, { actif: false, scene: false, son_: true, gele: false, ral: null, silT: 0, chante: 0, chantT: 0, jauge: 0, frotte: 0, voit: false, dj: 99, aveugleT: -1, repasT: -1, finT: -99, cause: '', but: null, vuEntrer: false, avantCache: null, bruit_: null, kv: 0, cap: 0, sens: 1, nb: 0, coinT: 0, figure: 0, numMes: -1, inclT: 0, incl: 0, dernierVu: -99, traverseT: -1, pos: null, regarde_: null, glisseK: 0, posee: null, grandK: 1 }); this.mem = { salles: {}, cachette: -99 }; this.journal = [];
     this.stopChant(.1); this.c.montre(false); this.w.montre(false); this.c.humeur('dort'); if (this.c.perso) { const u = this.c.perso.u; u.uEncre.value = 0; u.uAlpha.value = 1; this.c.ech = this.R.taille; this.c.perso.racine.scale.setScalar(this.R.taille); } this.bal.remet();
   }
   resume() { const c = this.c, n = x => +x.toFixed(2); return { actif: this.actif, x: n(c.p.x), y: n(c.p.y), z: n(c.p.z), ry: n(c.ry), repos: this.F.t < this.repasT ? 1 : 0 }; }
@@ -167,13 +178,13 @@ export class Alice {
   // k de 0 à 1 : l'encre la couvre, elle s'allonge, et ce qui sort de l'encre n'est plus elle
   vraie(k) {
     const c = this.c, w = this.w, P = c.perso, W = w.perso; if (!P || !W) return; k = lim(k); this.kv = k; const a = lim(k / .5), b = lim((k - .42) / .58); P.u.uEncre.value = doux(a, .05, .9) * 1.05; c.ech = this.R.taille * (1 + .34 * a * a); P.racine.scale.set(this.R.taille * (1 + .06 * a), c.ech, this.R.taille * (1 + .06 * a)); if (k > 0) { this.pos = a < .55 ? 'etreinte' : 'aveugle'; this.trK = 58 * a; } else this.trK = 0; P.u.uAlpha.value = 1 - doux(b, .06, .22); c.montre(this.actif && k < .56);
-    const on = this.actif && b > .02; if (on !== w.visible) { if (on) { w.place(c.p.x, c.p.z, c.ry, c.p.y); this.monstre.remet(); this.joue('vraie', { v: 1.2, portee: 60 }); } w.montre(on); } if (on) { const e = .80 * mix(.72, 1, doux(b, 0, .7)); w.ech = e; W.racine.scale.setScalar(e); W.u.uEncre.value = 1.05 * (1 - doux(b, .30, .95)); W.u.uAlpha.value = doux(b, 0, .16); W.u.uYeux.value = .8 * doux(b, .5, 1); W.u.uFeu.value = 1 + 1.4 * doux(b, .5, 1); } }
+    const on = this.actif && b > .02; if (on !== w.visible) { if (on) { w.place(c.p.x, c.p.z, c.ry, c.p.y); this.monstre.remet(); this.joue('vraie', { v: 1.2, portee: 60 }); } w.montre(on); } if (on) { const e = .92 * this.grandK * mix(.72, 1, doux(b, 0, .7)); w.ech = e; W.racine.scale.setScalar(e); W.u.uEncre.value = 1.05 * (1 - doux(b, .30, .95)); W.u.uAlpha.value = doux(b, 0, .16); W.u.uYeux.value = .8 * doux(b, .5, 1); W.u.uFeu.value = 1 + 1.4 * doux(b, .5, 1); } }
 
   // ── CHAQUE IMAGE
   decide() { const F = this.F; if (this.scene || F.histoire?.chasseOuverte === false || F.histoire?.pris || F.histoire?.fini) return; if (this.gele) return; this.veut('valse', this.bal.absent ? 'elle danse plus loin' : 'elle danse', this.g_valse, 1, this.bal.zone()); }
   maj(dt) {
     if (!this.actif || dt <= 0) return; const F = this.F, c = this.c; this.baisse = 0; this.wd = 0; this.vj.set(0, 0, 0); this.aBouge = false; this.percoit(dt); if (!this.scene) this.bal.maj(dt); this.chant(); if (!this.tache) this.decide(); this.fils.maj(dt); if (!this.actif) return;
-    if (!this.tache && !this.gele && !this.scene) this.valseIci(dt); else if (!this.tache && this.scene && this.danseSurPlace && !this.gele) this.valseIci(dt); if (this.vj.lengthSq() < 1e-6) { c.vit = 0; this.vj0.set(0, 0, 0); } if (this.kv > 0 && this.w.visible) { const w = this.w; w.p.copy(c.p); w.ry = c.ry; w.vit = c.vit; this.ow.v.copy(this.vj); const a = this.angles(this.ow, w); this.ow.tl = a[0]; this.ow.tt = a[1]; this.ow.tr = 18 * Math.sin(F.t * .7); this.ow.vif = 3.5; this.ow.temps = 0; w.maj(dt); }
+    if (!this.tache && !this.gele && !this.scene) this.valseIci(dt); else if (!this.tache && this.scene && this.danseSurPlace && !this.gele) this.valseIci(dt); if (this.vj.lengthSq() < 1e-6) { c.vit = 0; this.vj0.set(0, 0, 0); } if (this.kv > 0 && this.w.visible) { const w = this.w; w.p.copy(c.p); w.ry = c.ry; w.vit = c.vit; this.ow.v.copy(this.vj); const a = this.angles(this.ow, w); this.ow.tl = a[0]; this.ow.tt = a[1]; this.ow.tr = 12 * Math.sin(F.t * .7); this.ow.vif = 3.5; this.ow.temps = 0; w.maj(dt); }
     this.apparence(dt); c.maj(dt); c.tete(this.tp); if (this.w.visible) this.w.tete(this.tp); }
   // tête : où tourner pour regarder un point, en degrés dans le repère du corps
   angles(o, c = this.c) { const F = this.F, r = this.regarde_ && F.t < this.regarde_.t ? this.regarde_.p : null, q = r || (c === this.w ? F.cam?.position : null); if (!q) return [0, 0]; const h = c.tete(this.sq), dx = q.x - h.x, dz = q.z - h.z; return [ang(Math.atan2(dx, dz) - (c.rb ?? c.ry)) / DEG, -Math.atan2(q.y - h.y, Math.max(.2, Math.hypot(dx, dz))) / DEG]; }
@@ -186,9 +197,8 @@ export class Alice {
           this.bal0 ??= { t, a: lim(this.corps?.tete.l ?? 0, -50, 50), s: Math.random() < .5 ? 1 : -1 }; const b = this.bal0, k = (t - b.t) / 1.9, n = Math.floor(k), f = doux(k - n, .30, .95), C = [b.a, 68 * b.s, -4 * b.s, -72 * b.s, 10 * b.s]; o.tl = n === 0 ? mix(C[0], C[1], f) : mix(C[1 + (n - 1) % 4], C[1 + n % 4], f); o.tt = 4; o.vt = 7; } }
       else { o.tl = vu ? l : this.pos === 'cherche' ? this.tl_ ?? 0 : undefined; o.tt = vu ? h : undefined; o.vt = this.enChasse ? 9 : 4.5; } o.tr = av ? undefined : t > this.inclT ? this.incl : 0; o.vr = t < this.inclT + .1 ? 9 : 1.9; if (fig && this.craq && t > this.inclT) { this.craq = 0; this.joue('craque', { v: .8, portee: 16 }); } if (av) { o.tl = 16 * Math.sin(t * 7); o.tt = undefined; } } if (this.trK) { o.tr = this.trK; o.vr = 2.6; }
     // le visage : fermé en dansant, grand ouvert dès le silence
-    const h = this.visage_ || (av ? 'dort' : dans || fig && !oeil ? 'dort' : this.enChasse ? (this.pos === 'prise' ? 'rictus' : 'sourire') : this.pos === 'danse' ? 'sourire' : fig && this.jauge > .4 ? 'sourire' : 'fixe'); c.humeur(h); const vi = P.visage; if (vi) { vi.rx = 0; vi.ry = 0; if (!dans && !av) { const [l, a] = this.angles(o), Te = this.corps.tete; if (this.regarde_) { vi.rx = lim((l - Te.l) / 40, -1, 1); vi.ry = lim((a - Te.t) / 34, -1, 1); } } } P.u.uYeux.value += ((dans || av ? 0 : .55) - P.u.uYeux.value) * am(9, dt); { const g = 1 - lim(F.i?.sature ?? 1); c.fil = mix(.22, .05, g); c.contour = mix(.22, .04, g); c.lueur = this.w.lueur = mix(0, .42, g); } // quand tout est gris, un peu de lumière à elle : son rouge se voit de loin
-    // les tentacules dorment dans son dos : ils ne sortent que quand elle a vu quelqu'un
-    const ot = this.enChasse || this.kv > 0 || av ? 1 : 0; this.tenK += (ot - this.tenK) * am(ot ? 3.2 : 1.1, dt); const k = Math.max(.02, this.tenK < .02 ? .02 : this.tenK); for (const b of this.tent) b.scale.setScalar(k); }
+    const h = this.visage_ || (av ? 'dort' : dans || fig && !oeil ? 'dort' : this.enChasse ? (this.pos === 'prise' ? 'surpris' : 'sourire') : this.pos === 'danse' ? 'sourire' : fig && this.jauge > .4 ? 'sourire' : 'fixe'); c.humeur(h); const vi = P.visage; if (vi) { vi.rx = 0; vi.ry = 0; if (!dans && !av) { const [l, a] = this.angles(o), Te = this.corps.tete; if (this.regarde_) { vi.rx = lim((l - Te.l) / 40, -1, 1); vi.ry = lim((a - Te.t) / 34, -1, 1); } } } P.u.uYeux.value += ((dans || av ? 0 : .55) - P.u.uYeux.value) * am(9, dt); { const g = 1 - lim(F.i?.sature ?? 1); c.fil = mix(.22, .05, g); c.contour = mix(.22, .04, g); c.lueur = mix(0, .24, g); this.w.lueur = mix(0, this.posee ? 6 : .42, g); } // quand tout est gris, un peu de lumière à elle : son œil se voit de loin
+  }
 }
 
 // ── LE BAL : il sait où est le joueur, Alice non. Il ne donne que des pièces, et l'éloigne quand la pression a assez duré.

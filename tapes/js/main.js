@@ -1,6 +1,7 @@
 // Point d'entrée : passe du local audiovisuel à une bande et inversement. Aucune histoire ici.
 import * as THREE from 'three';
 import { Rendu } from './noyau/rendu.js';
+import { commun } from './noyau/lumiere.js';
 import { Entrees } from './noyau/entrees.js';
 import { Sons } from './noyau/sons.js';
 import { Hud } from './noyau/hud.js';
@@ -11,6 +12,9 @@ import { BANDES } from './bandes/index.js';
 import { Local } from './local/local.js';
 
 const q = new URLSearchParams(location.search), $ = s => document.querySelector(s);
+// les images dessinées pour une bande (affiches, ciel, façade…) quittent la carte graphique avec elle ; celles qui sont gardées en réserve y remontent toutes seules.
+// Même chose pour l’atlas des ombres : si une matière le garde après sa fin, le moteur le recrée et ne le rend jamais, 64 Mo à chaque partie.
+const rendImages = g => g?.traverse(o => { for (const m of [o.material].flat()) { const t = m?.uniforms?.uImage?.value; if (t?.isTexture) t.dispose(); } });
 class Jeu {
   constructor() {
     if (q.has('histoire')) R.mode = 'histoire'; if (q.has('legendes')) R.legendes = true;
@@ -25,7 +29,7 @@ class Jeu {
   progres(n) { return bande(n); }
   async lance(n, o = {}) {
     const f = BANDES.find(b => b.n === n); if (!f?.scene || this.charge) return; this.charge = true; try { const p = bande(n); if (o.neuf) { p.reprise = null; p.encours = null; gardeBande(n, p); }
-    const cam = new THREE.PerspectiveCamera(R.fov, 1, .04, 170), C = (await f.scene()).Scene, s = new C({ rendu: this.rendu, ent: this.ent, sons: this.sons, hud: this.hud, cam, base: 'res/', test: this.test }); await s.charge(); s.surIndice = k => { const d = bande(n); d.indices[k] = true; gardeBande(n, d); }; s.surSauve = d => { const x = bande(n); x.reprise = d; x.encours = { temps: d.temps, etape: d.etape }; gardeBande(n, x); }; s.surFin = id => this.termine(n, id); s.surCapture = () => this.rejoue(n);
+    const cam = new THREE.PerspectiveCamera(R.fov, 1, .04, 170), C = (await f.scene()).Scene, s = new C({ rendu: this.rendu, ent: this.ent, sons: this.sons, hud: this.hud, cam, base: 'res/', test: this.test }); try { await s.charge(); } catch (e) { rendImages(s.scene); s.lum?.libere(); throw e; } s.surIndice = k => { const d = bande(n); d.indices[k] = true; gardeBande(n, d); }; s.surSauve = d => { const x = bande(n); x.reprise = d; x.encours = { temps: d.temps, etape: d.etape }; gardeBande(n, x); }; s.surFin = id => this.termine(n, id); s.surCapture = () => this.rejoue(n);
     this.prete = { s, n, p }; this.lancee = false; if (o.direct) this.entre(); return s; } finally { this.charge = false; } }
   // la bande commence à tourner pendant que la caméra s'approche encore du téléviseur
   demarre() { const { s, n } = this.prete; this.lancee = true; this.rendu.i.noir = 1; this.ent.neuf.clear(); s.debut(bande(n).reprise); }
@@ -45,7 +49,7 @@ class Jeu {
   finPause() { if (!this.pause) return; this.pause = false; this.sons.pause(false); this.hud.r.classList.remove('gele'); this.ent.neuf.clear(); if (this.etat === 'bande') this.ent.prend(); }
   rembobine() { this.finPause(); if (!this.n) { const l = local(); l.introReprise = null; gardeLocal(l); this.scene.debut(null); return; } const d = bande(this.n); d.reprise = null; d.encours = null; gardeBande(this.n, d); this.sons.joue('rembobine', { sys: true, v: .7 }); this.scene.debut(null); }
   ejecte() { this.pause = false; this.sons.pause(false); this.hud.r.classList.remove('gele'); this.quitte(); this.local.retour({ n: this.quittee, ejecte: true }); }
-  quitte() { this.quittee = this.n; this.scene.libere(); this.scene = null; this.n = 0; this.ent.rend(); this.rendu.i.noir = 0; this.rendu.i.accroc = 0; this.etat = 'local'; }
+  quitte() { this.quittee = this.n; rendImages(this.scene.scene); this.scene.libere(); commun.uAtlas.value = null; this.scene = null; this.n = 0; this.ent.rend(); this.rendu.i.noir = 0; this.rendu.i.accroc = 0; this.etat = 'local'; }
   async termine(n, id) { const e = this.scene.e, d = bande(n), f = BANDES.find(b => b.n === n), prem = d.jouee === 0; d.fins[id] = (d.fins[id] || 0) + 1; d.jouee++; d.derniere = { fin: id, morts: e.faits.captures || 0, temps: Math.round(e.temps) }; d.encours = null; d.reprise = null; gardeBande(n, d); if (prem) { const l = local(); if (!l.details.includes(n)) l.details.push(n); gardeLocal(l); } const note = await f.note?.(); this.quitte(); this.local.generique({ n, fin: id, temps: d.derniere.temps, note }); }
   // ── boucle
   boucle(t) { requestAnimationFrame(x => this.boucle(x)); const dt = Math.min(.05, Math.max(.001, (t - this.dernier) / 1000)); this.dernier = t; this.ips = Math.round((this.ips || 60) * .95 + .05 / dt); if (q.has('main')) return; this.image(dt); }

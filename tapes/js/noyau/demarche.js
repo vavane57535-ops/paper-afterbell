@@ -64,8 +64,8 @@ function arret(o, t, R, k) { // k : 0 = simple arrêt, 1 = traque (la tête se p
   const s = Math.sin(t * 1.35), l = Math.sin(t * .43); // souffle, balancement presque invisible
   o.px = -.022 + .004 * l; o.py = -.004 + .003 * s + R.y; o.pz = 0; o.bt = 7; o.bl = 4; o.br = 3; o.ct = 13 + 1.1 * s + R.t * .5; o.cl = 1; o.cr = 3 + .8 * l; o.tt = mix(22, 19, k) + 1.8 * s + R.t; o.tl = -3; o.tr = 4 + 1.4 * l;
   met(o.eG, 7 - 2.2 * s, 13); met(o.eD, 13 - 2.6 * s, 8);
-  pend(o.bD, -1, -2 + 1.2 * l, 14); pend(o.aD, -1, 9 + 1.6 * l, 8); pend(o.h, -1, 6 + 4 * Math.sin(t * .9) + R.h, 6 + 3 * Math.sin(t * .74 + 1)); met(o.f, -1, 0, .2); o.gl = .07;
-  pend(o.bG, 1, 8 + l, 12); pend(o.aG, 1, 12 + 1.5 * l + R.b, 7); met(o.kG, -.6, 0, .8); o.dG = .8; o.ht = 0; o.hr = 4;
+  pend(o.bD, -1, -26 + 1.2 * l, 36); pend(o.aD, -1, 44 + 1.6 * l, 4); met(o.h, .56 + .02 * Math.sin(t * .74 + 1), -.72, .40 + .02 * Math.sin(t * .9)); met(o.f, -.74, -.60, .02); o.gl = -.13; // le manche en travers de la hanche, le fer à plat devant la cuisse
+  pend(o.bG, 1, -10 + l, 30); pend(o.aG, 1, 52 + 1.5 * l + R.b, 16); met(o.kG, -.5, .5, .6); o.dG = .95; o.ht = 0; o.hr = 4;
 }
 // hache levée (menace ou course finale) : le coude monte, le fer passe derrière l'épaule
 function leve(o, p, m) { const y = m * .05 * cs(p * 2, .3); o.tt = -5; o.tl = -15; o.tr = -2; met(o.eD, -20, -4); met(o.bD, -.88, .10 + y, .30); met(o.aD, -.16, .90, .22 + y); met(o.h, .30, .84, -.44 + y); met(o.f, .10, .42, .90); o.gl = 0; o.ht = 0; o.hr = 0; }

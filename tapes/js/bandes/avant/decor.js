@@ -18,7 +18,7 @@ export const DEPART = { tronc: 0, barre: 0, casier: .5, yeux: 0, neons: [0, .55,
 export async function construitAvant({ scene, lum, rendu, base = 'res/' }) {
   await chargePaquet(base); const E = new Espace({ surface: (x, z) => z > 17 ? 'terre' : 'asphalte', bas: 0 }), A = { espace: E, L: {}, route: [], portes: {}, lampes: {}, neons: [], yeux: [], places: [], t: 0, zc: 146, groupes: {}, scene, lum };
   construitEcole(A, { scene, lum }); construitForet(A, { scene, lum }); A.ciel = ciel(scene);
-  const lune = A.lampes.lune = lum.ajoute({ nom: 'lune', type: 'lune', d: new V(.43, -.60, .67).normalize(), couleur: new THREE.Color('#ff3b2a'), force: .42, taille: 2, etendue: 30, prio: 8, centre: new V() });
+  const lune = A.lampes.lune = lum.ajoute({ nom: 'lune', type: 'lune', d: new V(.43, -.60, .67).normalize(), couleur: new THREE.Color('#ff3b2a'), force: .42, taille: 2, etendue: 30, prio: 8, centre: new V(), concerne: p => A.B.lunaire(p) });
   E.range(); E.grille(-28.5, -33, 26, 150, .25, .27);
   // seul compte l'endroit où l'on circule : la forêt d'à côté, plus grande, serait prise pour lui et les chemins y passeraient
   { const G = E.G, I = E.iles(), d = E.case(A.L.depart.p[0], A.L.depart.p[2]), ici = I[d]; for (let i = 0; i < I.length; i++) if (I[i] !== ici) G.libre[i] = 0;
@@ -34,7 +34,9 @@ export async function construitAvant({ scene, lum, rendu, base = 'res/' }) {
   // ── ce que l'on dessine : seulement ce que l'on peut voir d'ici
   // l'école calcule elle-même ce qui se voit de pièce en pièce ; la forêt, par tronçons
   const G = A.groupes, dedans = p => p.z < .1 && p.z > -33 && p.x > -28 && p.x < 9; A.vu = null; A.tout = false;
-  const visibles = (dt, cam) => { const p = cam.position, z = p.z, i = dedans(p), T = A.tout, B = A.B; B.tout = T; B.maj(dt, cam); if (!T && !i && z > 88) for (const k in B.groupes) B.groupes[k].visible = false; const dehors = !i || G.cour.visible; for (const q of A.troncons) q.g.visible = T || !i && q.z0 < z + 34 && q.z1 > z - 78 || i && dehors && q.z0 < 30; A.cendres.visible = dehors || G.patio.visible; A.ciel.visible = true; };
+  // depuis la forêt, seuls comptent la façade et ce que montre la porte d'entrée : les pièces derrière les carreaux sont noyées dans la brume
+  const DEHORS = /^(o:|cour|dehors|toits|hall)/;
+  const visibles = (dt, cam) => { const p = cam.position, z = p.z, i = dedans(p), T = A.tout, B = A.B; B.tout = T; B.maj(dt, cam); if (!T && !i && z > 88) for (const k in B.groupes) B.groupes[k].visible = false; else if (!T && !i && z > 24) for (const k in B.groupes) if (!DEHORS.test(k)) B.groupes[k].visible = false; const dehors = !i || G.cour.visible; for (const q of A.troncons) q.g.visible = T || !i && q.z0 < z + 34 && q.z1 > z - 78 || i && dehors && q.z0 < 30; A.cendres.visible = dehors || G.patio.visible; A.ciel.visible = true; };
   const der = new V(1e3, 0, 0), av = new V(); let lampeT = 0;
   A.maj = (dt, cam) => {
     A.t += dt; const p = cam.position; A.zc = p.z; for (const n of A.neons) n.maj(dt, A.t); if (p.z > 15) majYeux(A, dt, cam); visibles(dt, cam); const i = dedans(p);
@@ -46,7 +48,7 @@ export async function construitAvant({ scene, lum, rendu, base = 'res/' }) {
     { const u = A.ciel.userData.lune.userData, zc = A.L.clairiere.p[2], but = p.z < 138 && p.z > zc - 13 ? 55 * DEG : 0; if (A.lune0) { A.lune0 = false; u.tour = 55 * DEG * doux(p.z, zc + 78, zc + 14) * (p.z > zc - 13 ? 1 : 0); }
       cam.getWorldDirection(av); let e = (LUNE.az * DEG - (u.tour || 0) - Math.atan2(av.x, -av.z)) % (2 * PI); if (e > PI) e -= 2 * PI; if (e < -PI) e += 2 * PI; const large = Math.atan(Math.tan(cam.fov * DEG / 2) * cam.aspect) + 23 * DEG, loin = Math.abs(e) - large, v = loin > 0 ? Math.min(1.2 * dt, Math.max(loin * .5, .05 * dt)) : .05 * dt; u.tour = (u.tour || 0) + lim(but - (u.tour || 0), -v, v); }
     // la lampe du portail : elle tient, avec un petit creux de temps en temps ; sa lueur se voit de loin
-    lampeT -= dt; if (lampeT < -.12) lampeT = 4 + Math.random() * 7; const l = A.lampes.portail, n = (A.portail ?? 1) * (lampeT < 0 ? .82 : 1); l.niveau = G.cour.visible ? n : 0; A.ampoule.material.u.uEmis.value = 6 * n; const d = p.distanceTo(A.lueur.position), u = A.lueur.material.uniforms; A.lueur.visible = !i && d < 120; u.uL.value = 3.2 + d * .075; u.uA.value = n * .62 * doux(d, 7, 22) * (1 - doux(d, 78, 118));
+    lampeT -= dt; if (lampeT < -.12) lampeT = 4 + Math.random() * 7; const l = A.lampes.portail, n = (A.portail ?? 1) * (lampeT < 0 ? .82 : 1); l.niveau = G.cour.visible ? n : 0; A.lampes.verriere.allumee = i && G.hall.visible && p.z > -14.5; A.ampoule.material.u.uEmis.value = 6 * n; const d = p.distanceTo(A.lueur.position), u = A.lueur.material.uniforms; A.lueur.visible = !i && d < 120; u.uL.value = 3.2 + d * .075; u.uA.value = n * .62 * doux(d, 7, 22) * (1 - doux(d, 78, 118));
     A.radioVoyant.material.u.uEmis.value = 5 * (.75 + .25 * Math.sin(A.t * 5)); A.lampes.comptoir.niveau = A.lampe.visible ? (A.t % 5.3 < .1 ? .45 : 1) : 0;
   };
   // portes : le second battant de l'entrée suit le premier (sauf A.portes.entree_b.seul) ; renvoie [porte, 'ferme' | 'ouvre' | 'bouge'] pour celles qui ont bougé

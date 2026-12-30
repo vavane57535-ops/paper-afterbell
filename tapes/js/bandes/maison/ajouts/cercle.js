@@ -11,7 +11,7 @@ const NOTES = { casse: 'Il casse ce qui le gêne.', glisse: 'Il passe par-dessus
 export class Cercle {
   constructor(S) { this.S = S; this.F = S.F; this.Q = new V(); this.u = new V(); this.w = new V(); this.dernier = null; this.force = null; this.arme = 'main'; this.faits = []; this.remet(); }
   // une nouvelle partie, une reprise, une scène : tout le monde a ses affaires en main
-  remet() { this.rend(); this.oublie(); this.libreT = -99; this.contreT = -99; this.enCours = null; this.S.c.passe = b => b.leger || !!b.porte; }
+  remet() { this.rend(); this.oublie(); this.libreT = this.contreT = this.poingT = -99; this.enCours = null; this.S.c.passe = b => b.leger || !!b.porte; }
   oublie() { this.suivi = new Map(); this.traine = []; this.tr = 0; this.om = 0; this.a0 = null; this.essai = 0; }
   get R() { return this.F.V.cercle; } get enMain() { return this.arme === 'main'; }
 
@@ -42,7 +42,7 @@ export class Cercle {
   // rend vrai s'il a changé de méthode ; sinon, il repart dans l'autre sens et retente un peu plus tard
   *repond(i) {
     const F = this.F, S = this.S, q = this.choisit(i); if (!q) { this.libreT = F.t + .35; if (F.t > this.contreT + 2.4) { this.contreT = F.t; } return false; }
-    this.dernier = q[0]; this.enCours = q[0]; this.faits.push({ quoi: q[0], t: F.t, ilot: i.id, c: [+i.c.x.toFixed(1), +i.c.z.toFixed(1)] }); F.note(NOTES[q[0]]); S.c.chemin = null; S.c.leve = S.c.tend = 0; S.pd = null; try { yield* this[q[0]](q[1], i); } finally { this.enCours = null; S.c.passe = b => b.leger || !!b.porte; S.coupVide = null; } this.oublie(); this.libreT = F.t + this.R.repos; return true;
+    this.dernier = q[0]; this.enCours = q[0]; this.faits.push({ quoi: q[0], t: F.t, ilot: i.id, c: [+i.c.x.toFixed(1), +i.c.z.toFixed(1)] }); F.note(NOTES[q[0]]); S.c.chemin = null; S.c.leve = S.c.tend = 0; S.pd = null; try { yield* this[q[0]](q[1], i); } finally { this.enCours = null; S.c.passe = b => b.leger || !!b.porte; S.coupVide = this.surPart = this.surMain = this.surArrache = this.surPrend = null; } this.oublie(); this.libreT = F.t + this.R.repos; return true;
   }
   // quand rien d'autre n'est possible, il prend le meuble par l'autre côté
   chemin(q) { const F = this.F, S = this.S, c = S.c, t = F.t - this.contreT; if (t < 0 || t > 1.3) return null; if (!this.contreP || t < .25) (this.contreP ||= new V()).set(c.p.x + Math.sin(c.ry) * .9, c.p.y, c.p.z + Math.cos(c.ry) * .9); return F.espace.contourne(c.p, q, p => S.passage(p), this.contreP, .55); }
@@ -78,14 +78,17 @@ export class Cercle {
   cellule(x, z) { const G = this.F.espace.G; return Math.floor((x - G.x0) / G.pas) * G.nz + Math.floor((z - G.z0) / G.pas); }
   *glisse(g) {
     const F = this.F, S = this.S, c = S.c, J = F.joueur, W = this.R, P = c.p.clone(), vise = g.L.clone().setY(g.L.y + 1), v = W.glisse; if (plat(P, g.T) > .2) yield* this.approche(g.T, F.V.course, .9, .1);
-    const T = c.p.clone(), dessus = T.clone().lerp(g.L, .4).setY(T.y + g.h), d = plat(T, g.L); let t = 0, son = 0; c.regard = F.cam.position; c.allureCourse = 0; c.dem.coup('glisse', { haut: g.h, vitesse: v }); S.bruit('main_abat', dessus, 'Sa main s’abat sur le meuble', 1.5, 24); F.secousse(dessus, .5); this.surMain = dessus;
+    const T = c.p.clone(), dessus = T.clone().lerp(g.L, .4).setY(T.y + g.h), d = plat(T, g.L); let t = 0, son = 0; c.regard = F.cam.position; c.allureCourse = 0; const geste = c.dem.coup('glisse', { haut: g.h, vitesse: v }); let heurte = false; this.surMain = () => { S.bruit('main_abat', dessus, 'Sa main s’abat sur le meuble', 1.5, 24); F.secousse(dessus, .5); }; // il reste ramassé, la main à plat : une bonne demi-seconde pour comprendre
     yield dt => {
-      t += dt * v; c.ry += ang(Math.atan2(g.L.x - T.x, g.L.z - T.z) - c.ry) * Math.min(1, dt * 11); const u = borne((t - GLISSE.part) / (GLISSE.pose - GLISSE.part)); c.passe = u > 0 ? () => true : b => b.leger || !!b.porte; if (u > 0 && u < 1) { if (!son) { son = 1; F.son('tissu_frotte', { p: dessus, v: 1.3 }); F.son('metal_force', { p: dessus, v: .7 }); } const k = u * u * (3 - 2 * u) * .55 + u * .45; c.p.x = mel(T.x, g.L.x, k); c.p.z = mel(T.z, g.L.z, k); c.v.set(0, 0, 0); c.vit = 0; }
-      else if (u >= 1) { if (son < 2) { son = 2; c.p.x = g.L.x; c.p.z = g.L.z; S.bruit('pas_tueur_' + (F.espace.matiere(c.p.x, c.p.z, c.p.y) === 'boucle' ? 'mou' : 'bois'), c.p, 'Il retombe', 1.6, 26); F.son('hache_mur', { p: c.p.clone(), v: .7 }); F.secousse(c.p, .8); c.passe = b => b.leger || !!b.porte; } c.freine(dt); } else c.freine(dt);
-      return t > GLISSE.pose + .06; }; c.passe = b => b.leger || !!b.porte;
+      geste.v = t < GLISSE.part ? v * W.appui : v; t += dt * geste.v; c.ry += ang(Math.atan2(g.L.x - T.x, g.L.z - T.z) - c.ry) * Math.min(1, dt * 11); const u = borne((t - GLISSE.part) / (GLISSE.pose - GLISSE.part)); c.passe = u > 0 ? () => true : b => b.leger || !!b.porte; if (u > .55 && !heurte && !J.cache && !J.fige && plat(J.p, c.p) < .72) { heurte = true; this.bouscule(); } if (u > 0 && u < 1) { if (!son) { son = 1; F.son('tissu_frotte', { p: dessus, v: 1.3 }); F.son('metal_force', { p: dessus, v: .7 }); } const k = u * u * (3 - 2 * u) * .55 + u * .45; c.p.x = mel(T.x, g.L.x, k); c.p.z = mel(T.z, g.L.z, k); c.v.set(0, 0, 0); c.vit = 0; }
+      else if (u >= 1) { if (son < 2) { son = 2; c.p.x = g.L.x; c.p.z = g.L.z; if (!J.cache && !J.fige && plat(J.p, c.p) < .60) this.bouscule(); S.bruit('pas_tueur_' + (F.espace.matiere(c.p.x, c.p.z, c.p.y) === 'boucle' ? 'mou' : 'bois'), c.p, 'Il retombe', 1.6, 26); F.son('hache_mur', { p: c.p.clone(), v: .7 }); F.secousse(c.p, .8); c.passe = b => b.leger || !!b.porte; } c.freine(dt); } else c.freine(dt);
+      return t > GLISSE.pose + .06; }; this.surMain = null; c.passe = b => b.leger || !!b.porte;
     // accroupi, la hache au sol : le temps de freiner et de repartir dans l'autre sens
     yield* S.reste(W.apresGlisse, (dt, t) => { if (t > .25) c.face(J.p, dt, 3); }); c.allureCourse = undefined;
   }
+
+  // elle est là où il retombe : l'épaule la repousse, sans la blesser. Personne ne finit dans personne.
+  bouscule() { const F = this.F, J = F.joueur, c = this.S.c, x = J.p.x - c.p.x, z = J.p.z - c.p.z, l = Math.hypot(x, z), a = l > .05 ? Math.atan2(x, z) : c.ry; J.v.x += Math.sin(a) * 6; J.v.z += Math.cos(a) * 6; F.son('tissu_frotte', { p: this.S.tp, v: 1.4 }); F.secousse(J.p, .9); }
 
   // ── 3. LANCER LA HACHE ─────────────────────────────────────
   buste(o) { const J = this.F.joueur; return o.set(J.p.x, J.p.y + (J.bas ? .55 : 1.12), J.p.z); }
@@ -128,7 +131,7 @@ export class Cercle {
   *reprendArme() {
     const F = this.F, S = this.S, c = S.c, J = F.joueur, W = this.R; let t = 0; yield dt => { c.freine(dt); return (t += dt) > 2.6 || this.arme !== 'vol'; }; if (this.arme !== 'plantee') { this.rend(); return; }
     const E = F.espace, a = this.poignee, q = this.abord(a); if (!q) { this.rend(); return; } const y = q.y, fini = () => plat(c.p, q) < .32 || plat(c.p, a) < .72 && Math.abs(c.p.y - y) < .6; t = 0; let tr = 0; S.q = q.clone(); c.chemin = null; c.leve = c.tend = 0;
-    yield dt => { t += dt; tr -= dt; c.regard = S.voit && plat(J.p, c.p) < 3.2 ? F.cam.position : this.fin; if (c.dem.enCoup && !S.pd) { c.freine(dt); if ((S.tCoup = (S.tCoup || 0) + dt) < .3) c.face(J.p, dt, 6); return false; } S.tCoup = 0; if (F.t < S.recT) { c.freine(dt); return false; } if (this.presDeMain()) { c.dem.coup('poing', { vitesse: 1.05 }); return false; } if (fini()) return true; if (tr <= 0 && !S.pd) { tr = .5; const C = S.trouve(q); if (C) c.chemin = C; } S.marche(dt, F.V.course * W.sansArme, .1, { garde: true }); return t > 9; };
+    yield dt => { t += dt; tr -= dt; c.regard = S.voit && plat(J.p, c.p) < 3.2 ? F.cam.position : this.fin; if (c.dem.enCoup && !S.pd) { c.freine(dt); if ((S.tCoup = (S.tCoup || 0) + dt) < .3) c.face(J.p, dt, 6); return false; } S.tCoup = 0; if (F.t < S.recT) { c.freine(dt); return false; } if (F.t > this.poingT && this.presDeMain()) { this.poingT = F.t + W.entrePoings; c.dem.coup('poing', { vitesse: 1.05 }); return false; } if (fini()) return true; if (tr <= 0 && !S.pd) { tr = .5; const C = S.trouve(q); if (C) c.chemin = C; } S.marche(dt, F.V.course * W.sansArme, .1, { garde: true }); return t > 9 && !F.histoire.regarde(S.tp, 1.6) || t > 16; };
     // la main se referme, il tire : une demi-seconde de dos
     c.chemin = null; t = 0; let pris = false; c.dem.coup('reprend', { haut: borne(a.y - c.p.y, .08, 1.7), vitesse: W.reprend }); this.surArrache = () => { pris = true; this.rend(); }; this.surPrend = () => { F.son('main_agrippe', { p: a, v: .9 }); }; yield dt => { t += dt; c.freine(dt); if (!pris) c.face(a, dt, 8); return pris && t > .72 / W.reprend || t > 2; }; this.surArrache = this.surPrend = null; if (!pris) this.rend(); S.bruit('lame_bois', S.tp, 'Il a repris sa hache', 1.2, 22); c.regard = F.cam.position;
   }
@@ -137,14 +140,16 @@ export class Cercle {
   // il la tient de nouveau
   rend() { this.arme = 'main'; this.h = null; const d = this.S.c?.dem; if (d) d.nue = false; this.montre(false); this.souffle?.stop?.(.05); this.souffle = null; }
   presDeMain() { const S = this.S, J = this.F.joueur, c = S.c, d = plat(J.p, c.p); return S.voit && !J.cache && d < this.R.poing && Math.abs(J.p.y - c.p.y) < 1 && this.F.t > S.recT; }
+  // vrai si aucun meuble plus haut que la cuisse ne les sépare : la hache ne passe pas à travers une table ni un canapé
+  entreNous() { const J = this.F.joueur, p = this.S.c.p; return this.F.espace.touche(this.u.copy(p).setY(p.y + .62), this.w.copy(J.p).setY(J.p.y + .62)); }
   // un coup porte-t-il ? même règle pour le poing et pour la hache
-  frappe(portee, large = 1.05) { const F = this.F, S = this.S, c = S.c, J = F.joueur, d = plat(J.p, c.p), a = Math.abs(ang(Math.atan2(J.p.x - c.p.x, J.p.z - c.p.z) - c.ry)); return d < portee && a < large && Math.abs(J.p.y - c.p.y) < 1.2 && (!J.cache || J.vuEntrer) && F.espace.touche(this.u.copy(c.p).setY(c.p.y + 1.1), this.w.copy(J.p).setY(J.p.y + 1)) && F.histoire.touche(S.cause || 'course'); }
+  frappe(portee, large = 1.05) { const F = this.F, S = this.S, c = S.c, J = F.joueur, d = plat(J.p, c.p), a = Math.abs(ang(Math.atan2(J.p.x - c.p.x, J.p.z - c.p.z) - c.ry)); return d < portee && a < large && Math.abs(J.p.y - c.p.y) < 1.2 && (!J.cache || J.vuEntrer) && F.espace.touche(this.u.copy(c.p).setY(c.p.y + 1.1), this.w.copy(J.p).setY(J.p.y + 1)) && this.entreNous() && F.histoire.touche(S.cause || 'course'); }
   // les instants des gestes, annoncés par la démarche. Vrai si c'était l'affaire de ce fichier.
   surCoup(n, q) {
     const F = this.F, S = this.S; if (n === 'poing') { if (q === 'siffle') { F.son('tissu_frotte', { p: S.tp, v: 1.2 }); F.son('metal_force', { p: S.tp, v: .7 }); S.surLeve?.(); } if (q === 'touche') { if (this.frappe(this.R.poing + .28)) S.recT = F.t + F.V.plante * .8; else S.recT = F.t + .55; } return true; }
     if (n === 'lance') { if (q === 'pret') F.son('metal_force', { p: S.tp, v: .55 }); if (q === 'part') this.surPart?.(); return true; }
     if (n === 'reprend') { if (q === 'prend') this.surPrend?.(); if (q === 'arrache') this.surArrache?.(); return true; }
-    return n === 'glisse';
+    if (n === 'glisse' && q === 'main') this.surMain?.(); return n === 'glisse';
   }
 }
 const HAUT = new V(0, 1, 0), l0 = (J, c) => Math.hypot(J.p.x - c.p.x, J.p.z - c.p.z);

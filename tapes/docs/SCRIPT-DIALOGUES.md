@@ -197,7 +197,7 @@ Dans `js/bandes/bal/textes.js`.
 
 **Écrit à l’écran, invitation** : Bleuette s’en est sortie. / Huit élèves ont pu sortir avec elle.
 
-**Objectifs affichés, un seul à la fois** : Rejoins Simon près de la scène · Prends la photo du groupe · Apporte les pansements à Elly · Retourne au bal · Ne bouge plus · Sors du gymnase · COURS · Cache-toi · Ouvre la sortie de secours du gymnase · Lis le mot sur la porte · Prends la clé dans la chambre d’Alice · Rapporte la clé au gymnase · Ouvre la sortie de secours · Sors dehors
+**Objectifs affichés, un seul à la fois** : Rejoins Simon près de la scène · Prends la photo du groupe · Porte les pansements à l’infirmerie · Retourne au bal · Ne bouge plus · Sors du gymnase · COURS · Cache-toi · Ouvre la sortie de secours du gymnase · Lis le mot sur la porte · Prends la clé dans la chambre d’Alice · Rapporte la clé au gymnase · Ouvre la sortie de secours · Sors dehors
 
 ## Le bal
 
@@ -213,13 +213,16 @@ Dans `js/bandes/bal/textes.js`.
 | L02 | Lysia | en face |  | Personne n’est aussi grand, ici. |
 | S04 | Simon | en face |  | Un prof déguisé. Ou une citrouille sur un balai. |
 | U01 | Usayuko | en face |  | Bleuette ? Elly n’a plus de pansements. |
-| U02 | Usayuko | en face |  | Tu peux les lui porter ? Elle est à l’infirmerie. |
+| U02 | Usayuko | en face |  | Tu lui en portes ? L’infirmerie, à côté du grand hall. |
 | B04 | Bleuette | en face |  | J’y vais. Gardez-moi du punch. |
 | B05 | Bleuette | en face | ramassée au stand de maquillage | Une invitation. Sans nom. |
 | B06 | Bleuette | en face |  | Quelqu’un a oublié d’inviter quelqu’un. |
 | B07 | Bleuette | en face | glissée sous la porte d’Alice | Voilà. Comme ça, personne n’est oublié. |
 | B08 | Bleuette | en face | au bout du couloir d’Alice | Il y a quelqu’un, là-bas ? |
 | B09 | Bleuette | en face | devant le couloir d’Alice, avant minuit | Je n’entre pas là. |
+| Y01 | Frigy | en face | près de la sortie de secours, pendant le bal | Tu verras, à minuit. On va bien rire. |
+| B15 | Bleuette | en face |  | Frigy… Tu as fait quoi ? |
+| Y02 | Frigy | en face |  | Rien. Enfin… presque rien. |
 
 ## L'infirmerie
 
@@ -230,10 +233,11 @@ Dans `js/bandes/bal/textes.js`.
 | B11 | Bleuette | en face | on n’a rien vu | Pourquoi il est tout noir, le couloir du fond ? |
 | E02 | Elly | en face |  | C’est chez Alice. Elle adore danser. |
 | E03 | Elly | en face |  | Mais elle ne supporte pas qu’on l’oublie. |
-| E04 | Elly | en face |  | Alors le soir du bal, Fen reste près d’elle. |
+| E04 | Elly | en face |  | Le soir du bal, Fen vient lui tenir compagnie. |
 | B12 | Bleuette | en face |  | Et sa porte est fermée ? |
 | E05 | Elly | en face |  | Bien sûr. Personne ne va là-bas. |
 | E06 | Elly | en face |  | File, tu vas rater la dernière danse. |
+| E07 | Elly | en face | on est encore à l’infirmerie quand la musique se coupe | Je vais voir Miss Grace. Toi, retrouve les autres. |
 | G01 | Miss Grace | par un haut-parleur |  | Votre attention. Restez calmes. Alice est sortie de sa |
 | B13 | Bleuette | en face |  | La musique s’est arrêtée. |
 | B14 | Bleuette | en face |  | Simon ? Lysia ? |
@@ -249,6 +253,8 @@ Dans `js/bandes/bal/textes.js`.
 | A04 | Alice | en face |  | Toi. Tu as bougé. |
 | S05 | Simon | en face |  | Hé ! Par ici ! |
 | S06 | Simon | en face |  | Cours, Bleuette ! |
+| S07 | Simon | en face | depuis le gymnase, quand on est dans le couloir | Pars ! Je la retiens ! |
+| B26 | Bleuette | en face | le noir l’a pris | Simon ? |
 | A05 | Alice | en face |  | Tu m’as marché sur le pied. |
 | A06 | Alice | en face |  | Encore. En rythme, cette fois. |
 
@@ -256,20 +262,37 @@ Dans `js/bandes/bal/textes.js`.
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| E10 | Elly | par un haut-parleur |  | Bleuette ? C’est Elly. Ne parle pas, écoute. |
+| E10 | Elly | par un haut-parleur |  | Bleuette ? C’est Elly. Je me suis enfermée à la direction. |
 | E11 | Elly | par un haut-parleur |  | Fen arrive. Elle seule peut arrêter Alice. |
 | E12 | Elly | par un haut-parleur |  | Elle est dehors, derrière la sortie du gymnase. |
 | E13 | Elly | par un haut-parleur |  | Ouvre-lui. Et si la musique s’arrête, ne bouge plus. |
 | F01 | Fen | en face |  | Ouvre… C’est fermé, de mon côté. |
 | B20 | Bleuette | en face |  | C’est fermé à clé ! |
 | F02 | Fen | en face |  | Il faut la clé. Vite. Avant minuit. |
-| B21 | Bleuette | en face |  | Frigy… Il a tout fermé pour rire. |
+| B21 | Bleuette | en face |  | Frigy… Elle a fermé pour nous faire peur. |
 | B22 | Bleuette | en face |  | La clé est chez Alice. |
 | A10 | Alice | en face |  | Qui est entré chez moi ? |
 | A11 | Alice | en face |  | Tu veux jouer ? D’accord. |
 | B23 | Bleuette | en face |  | Elle est repartie. |
 | B24 | Bleuette | en face |  | Les portes rouges se sont fermées. |
-| E20 | Elly | par un haut-parleur |  | Ne touche pas les ombres. Elle les sent. |
+| E14 | Elly | par un haut-parleur | on part chercher la clé | Alice va là où la valse joue. |
+| E15 | Elly | par un haut-parleur |  | Remets-la ailleurs : à la cantine, ou en musique. |
+| E20 | Elly | par un haut-parleur |  | Les ombres qui dansent… Ce sont les élèves. |
+| E21 | Elly | par un haut-parleur |  | Ne les frôle pas. Elle le sentirait. |
+| B25 | Bleuette | en face | la première ombre que l’on voit de près | Simon… C’est toi ? |
+| E30 | Elly | en face | on frappe à la direction, la nuit | C’est toi ? Je ne peux pas ouvrir. Pas avant Fen. |
+| E31 | Elly | en face |  | Ne reste pas là ! Elle t’entend ! |
+
+## Chez Alice : ce que l'on regarde
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| B40 | Bleuette | en face |  | Deux assiettes. Une seule a servi. |
+| B41 | Bleuette | en face |  | Sa robe de bal. Elle est devenue trop grande. |
+| B42 | Bleuette | en face |  | Elle se mesurait ici. Ça continue jusqu’au plafond. |
+| B43 | Bleuette | en face |  | Tous les jours sont barrés. Sauf ce soir. |
+| B44 | Bleuette | en face |  | Un, deux, trois. Elle a appris toute seule. |
+| B45 | Bleuette | en face | l’invitation posée à la place vide | Voilà. Cette fois, quelqu’un t’invite. |
 | F03 | Fen | en face |  | Je t’entends ! Tourne la clé ! |
 | F04 | Fen | en face |  | Encore ! Elle est dure ! |
 | F05 | Fen | en face |  | Le dernier tour ! Vas-y ! |
