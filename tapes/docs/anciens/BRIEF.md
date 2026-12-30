@@ -151,7 +151,7 @@ ARCHIVE · Octobre 2024 · Bal d’Halloween · 12 à 16 min
 
 Dans la peau de Bleuette, traverse une salle de bal où les guirlandes en papier projettent des ombres qui ressemblent à des mains. Apprends d’abord le chemin de l’infirmerie en apportant une boîte de pansements à Elly. Sur le retour, le morceau qui passe au bal se coupe et la boule à facettes continue à tourner. À chaque tour, le décor apparaît par fragments.
 
-L’alerte arrive. Ezyo, blessé, transporte Usayuko et Lysia. Dégage le trajet en déplaçant une table et en maintenant un battant ouvert. Le clone d’ombre d’Alice bloque ensuite le passage vers Simon. Observe au sol la différence entre les ombres qui suivent le projecteur et celle qui reste fixe. Signale la mauvaise ombre à Simon avec le faisceau. Il fait disparaître le clone. Soutiens Simon jusqu’à l’infirmerie en choisissant un trajet court et exposé ou un couloir plus long où l’on peut s’arrêter. Les pas de Bleuette se calent sur ceux de Simon. Si tu vas trop vite, il trébuche et il faut reprendre appui.
+L’alerte arrive. Usayuko et Lysia doivent être évacués. Dégage le trajet en déplaçant une table et en maintenant un battant ouvert. Le clone d’ombre d’Alice bloque ensuite le passage vers Simon. Observe au sol la différence entre les ombres qui suivent le projecteur et celle qui reste fixe. Signale la mauvaise ombre à Simon avec le faisceau. Il fait disparaître le clone. Soutiens Simon jusqu’à l’infirmerie en choisissant un trajet court et exposé ou un couloir plus long où l’on peut s’arrêter. Les pas de Bleuette se calent sur ceux de Simon. Si tu vas trop vite, il trébuche et il faut reprendre appui.
 
 Fen repousse Alice dans sa chambre. L’alerte s’arrête au milieu d’un mot. Sur le registre de l’infirmerie, Frigy et Claire sont annoncées mortes. Respecte cette annonce du bal sans trancher leurs éventuels retours ultérieurs. Indice facultatif — sur la photo prise avant la panne, une main tient déjà la porte que tu ouvriras plus tard.
 
@@ -162,7 +162,7 @@ Incarne Raven pendant le ravitaillement. Le chalet éclairé, un bus immobilisé
 
 La neige étouffe les sons. Werewolf suit les traces récentes de cette adaptation. ∆iden surveille les clairières. Le reflet d’une lunette annonce une zone exposée, un souffle trop proche indique que la piste vient d’être retrouvée. Choisir la forêt protège des tirs mais laisse une piste lisible. Traverser un ruisseau brouille les empreintes et mouille les vêtements. Un abri avec un réchaud offre une pause à mi-chemin.
 
-Sur le retour, entends Simon couvrir l’extraction menée par Ezyo. Fen et Shoda ont ramené Locky, Hyuto le soigne au chalet. Le tableau des places du bus rappelle les destins distincts de Koshi, victime de ∆iden, et Nolan, mort de froid et d’épuisement. Fin sur les essuie-glaces du bus qui repart. Indice — une empreinte de chaussure mouillée apparaît de l’autre côté du verre du téléviseur.
+Sur le retour, entends Simon couvrir l’extraction. Fen et Shoda ont ramené Locky, Hyuto le soigne au chalet. Le tableau des places du bus rappelle les destins distincts de Koshi, victime de ∆iden, et Nolan, mort de froid et d’épuisement. Fin sur les essuie-glaces du bus qui repart. Indice — une empreinte de chaussure mouillée apparaît de l’autre côté du verre du téléviseur.
 
 ## 04 — QUI EST SHAWN ?
 BANDE ALTÉRÉE · Début 2025 · Laboratoire de Hyuto · 15 à 18 min

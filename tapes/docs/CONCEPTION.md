@@ -250,3 +250,7 @@ L'école est construite une fois, en dur (`js/bandes/ecole/`) : murs épais, deu
 
 Si le joueur tourne autour d'une table ou d'un meuble pendant une poursuite, Simon change de méthode. Il en a trois, jamais deux fois la même de suite : **il casse le meuble** à la hache, **il glisse par-dessus** pour couper la route, ou **il lance sa hache**. Chacune s'annonce (un arrêt, un geste, un bruit), chacune s'esquive, et chacune laisse une ouverture.
 
+## 9. Personnages : règles de l'utilisateur
+
+- Un personnage visible est fait d'après le dessin que l'utilisateur a donné, jamais d'après un texte ou un modèle d'un autre jeu. Sans dessin, il n'est pas montré.
+- Un personnage a été retiré du jeu à sa demande (la « grande brute » de la classe, figurant du bal) : ni image, ni nom, ni allusion, dans cette cassette et dans les suivantes.

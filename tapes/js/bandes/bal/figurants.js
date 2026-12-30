@@ -1,27 +1,26 @@
-// Les figurants du bal : douze élèves et quatre amis. Ils dansent, ils se figent, ils posent pour la photo, et le noir du sol peut les prendre.
+// Les figurants du bal : douze élèves et trois amis. Ils dansent, ils se figent, ils posent pour la photo, et le noir du sol peut les prendre.
 // Prix léger : animés plus rarement de loin, pas du tout hors du champ, aucune ombre portée pour les élèves (un simple disque sous les pieds).
 import * as THREE from 'three';
 import { Personnage } from '../../noyau/personnage.js';
 import { Corps, poseDe, lim, mix, am, doux } from './danse.js';
 import { Flaque } from './ombres.js';
 const V = THREE.Vector3, PI = Math.PI, DEG = PI / 180, SANS = { bouge() {}, liste: [] };
-export const ELEVES = Array.from({ length: 12 }, (_, i) => 'eleve_' + (i + 1)), AMIS = ['simon', 'lysia', 'usayuko', 'ezyo'];
+export const ELEVES = Array.from({ length: 12 }, (_, i) => 'eleve_' + (i + 1)), AMIS = ['simon', 'lysia', 'usayuko'];
 const TEINTES = [[1, 1, 1], [1, .84, .70], [.80, .90, 1], [.88, 1, .82], [1, .80, .90], [.86, .82, 1], [1, .96, .74], [.76, .96, .94], [.94, .86, .80], [.98, .76, .72], [.80, .84, .92], [.95, .92, 1]];
 // danses : [clip, vitesse]. Chacun part à un moment différent, personne ne fait la même chose que son voisin.
 const DANSES = [['danse1', 1], ['danse2', 1], ['danse4', .95], ['danse3', .8], ['danse2', 1.08], ['danse1', .93]];
-// poses de la photo : Simon plastronne, Lysia lève les bras, Usayuko serre les mains, Ezyo salue du bout des doigts
+// poses de la photo : Simon plastronne, Lysia lève les bras, Usayuko serre les mains
 const PHOTO = {
   simon: poseDe({ b: [-3, 8, 0], c: [-6, 6, 0], t: [-9, 4, -3], h: [-7, -8, 8] }, [[-4, -10], [.78, -.62, -.10], [-.86, -.46, .22], [-.70, -.50, .50], [0, -.2, 1], .75], [[-4, -10], [.78, -.62, -.10], [-.86, -.46, .22], [-.70, -.50, .50], [0, -.2, 1], .75]),
   lysia: poseDe({ y: .012, b: [-2, -6, 4], c: [-6, -4, 2], t: [-8, 0, -4], h: [-8, 4, -14] }, [[-24, 2], [.58, .80, .12], [.36, .92, .16], [.30, .94, .10], [-.5, .1, .8], .02], [[-18, 6], [.80, .40, .44], [-.10, .88, .46], [-.18, .96, .16], [-.7, .1, .6], .10]),
   usayuko: poseDe({ y: -.004, b: [3, 5, 0], c: [4, 4, 0], t: [4, 0, 2], h: [8, -6, 14] }, [[-8, 24], [.30, -.88, .36], [-.60, .36, .72], [-.66, .72, .20], [.1, .3, .9], .55], [[-8, 24], [.30, -.88, .36], [-.56, .30, .77], [-.62, .76, .20], [.1, .3, .9], .55]),
-  ezyo: poseDe({ b: [-2, -10, 2], c: [-3, -6, 2], t: [-4, -4, 2], h: [-2, 10, -6] }, [[2, 2], [.26, -.96, .06], [.06, -.95, .30], [.02, -.98, .2], [-.3, 0, .95], .2], [[-10, 10], [.62, -.50, .60], [.10, .92, .38], [.12, .97, .2], [-.6, 0, .8], .35]),
 };
-const HUM = { simon: 'rire', lysia: 'rire', usayuko: 'content', ezyo: 'malin' }, GARDE = { simon: [.42, .1], lysia: [-.42, .0], usayuko: [0, -.42], ezyo: [.95, -.35] };
+const HUM = { simon: 'rire', lysia: 'rire', usayuko: 'content' }, GARDE = { simon: [.42, .1], lysia: [-.42, .0], usayuko: [0, -.42] };
 
 export class Figurants {
   constructor(F) {
     this.F = F; this.G = {}; this.t = 0; this.k = 0; this.gel = false; this.n = 0; this.fr = new THREE.Frustum(); this.mm = new THREE.Matrix4(); this.s = new THREE.Sphere(new V(), 1.2); const mk = (nom, modele, i, o) => { const c = new Personnage(F.scene, F.espace, o.lum, { nom, modele, base: F.base, ech: o.ech, allure: 'normal', visage: o.hum || 'content', etat: { visible: false, fin: o.fin } }); this.G[nom] = { nom, i, c, visible: false, pris: null, acc: Math.random() * .1, d: 9, k: 0, pose: null, poids: 0, dep: Math.random() * 6, ry: 0, eleve: o.eleve, photo: false }; };
-    ELEVES.forEach((n, i) => mk(n, 'eleve' + (i % 4 + 1), i, { lum: SANS, ech: .94 + (i * 37 % 11) / 100, fin: 160, eleve: 1, hum: ['content', 'sourire', 'rire', 'content'][i * 7 % 4] })); AMIS.forEach((n, i) => mk(n, n, i, { lum: F.lum, ech: { simon: 1.02, lysia: 1, usayuko: 1, ezyo: 1 }[n], fin: 320 })); this.flaques = [];
+    ELEVES.forEach((n, i) => mk(n, 'eleve' + (i % 4 + 1), i, { lum: SANS, ech: .94 + (i * 37 % 11) / 100, fin: 160, eleve: 1, hum: ['content', 'sourire', 'rire', 'content'][i * 7 % 4] })); AMIS.forEach((n, i) => mk(n, n, i, { lum: F.lum, ech: { simon: 1.02, lysia: 1, usayuko: 1 }[n], fin: 320 })); this.flaques = [];
     const g = new THREE.CircleGeometry(.34, 18).rotateX(-PI / 2); this.disques = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, vertexShader: 'out vec2 u; void main(){ u = position.xz / .34; gl_Position = projectionMatrix * viewMatrix * modelMatrix * instanceMatrix * vec4(position, 1.); }', fragmentShader: 'precision highp float; in vec2 u; layout(location = 0) out vec4 s; layout(location = 1) out vec4 n; void main(){ float a = 1. - smoothstep(.15, 1., length(u)); s = vec4(0., 0., 0., a * .62); n = vec4(0.); }' }), ELEVES.length); this.disques.frustumCulled = false; this.disques.userData.sansOmbre = true; this.disques.renderOrder = 1; F.scene.add(this.disques); this.im = new THREE.Matrix4(); }
   async charge() { const L = Object.values(this.G); await Promise.all(L.map(g => g.c.charge())); for (const g of L) { const P = g.c.perso; if (g.eleve) { P.u.uTeinte.value.setRGB(...TEINTES[g.i]); P.mail.userData.sansOmbre = true; P.contour.userData.sansOmbre = true; } else P.contour.userData.sansOmbre = true; P.anim.t = Math.random() * 5; } return this; }
 
