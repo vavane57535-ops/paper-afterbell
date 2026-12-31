@@ -1,4 +1,4 @@
-# Tests de la version 0.6.0
+# Tests de la version 0.7.0
 
 Tout ce qui est noté ici a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
 
@@ -18,7 +18,7 @@ Un robot joue dans le vrai jeu, avec les vraies touches. Il marche, vise, agit e
 
 La 0.3.0 devenait blanche dès le début de l'introduction sur un PC Windows. Des branches des arbres n'avaient pas de normale : le calcul sans carte des essais le pardonnait, une vraie carte en fait des pixels invalides, et la lueur les étalait en blanc sur tout l'écran.
 
-L'essai réécrit chaque programme d'image avec les règles de Direct3D et compte les pixels invalides. La 0.3.0 y échoue (978 à 4 023 valeurs invalides dans la forêt) ; les versions suivantes n'en ont aucune, de la forêt à la porte, dans le local, dans la maison, face à Simon et au bal. C'est une imitation : elle ne remplace pas un essai sur un vrai PC.
+L'essai réécrit chaque programme d'image avec les règles de Direct3D et compte les pixels invalides. La 0.3.0 y échoue (978 à 4 023 valeurs invalides dans la forêt) ; les versions suivantes n'en ont aucune, de la forêt à la porte, dans le local, dans la maison, face à Simon, au bal, dans la neige de la cassette 03 (12 étapes) et au laboratoire (22 vues). C'est une imitation : elle ne remplace pas un essai sur un vrai PC.
 
 ## La cassette 01 (`node test/scenarios.mjs`)
 
@@ -56,9 +56,21 @@ Un robot qui suivait bien les règles est resté une fois sur plusieurs devant l
 
 ## La cassette 03 (`node test/ski_partie.mjs`, `node test/ski_erre.mjs`)
 
-- Parties entières jouées au clavier par un robot, ennemis réels : prudent, qui fonce, qui tourne en rond, mode histoire. Les deux fins sont atteintes, toutes les morts reprennent à l'étape en cours.
-- Un joueur qui erre au hasard, 24 passages de 80 secondes sur les huit étapes : jamais hors du décor ni sous le sol.
-- Un robot qui connaît le chemin finit en 5 minutes environ ; la durée annoncée pour un joueur est une estimation.
+Refaite pour la 0.7.0 : tout a été rejoué.
+
+- Partie entière jusqu'à la fin « hiver » : 16 minutes de jeu, sept morts. L'autre fin est atteinte six fois sur six en partant du bois d'∆iden.
+- Le bois d'∆iden est le passage le plus dur : 2 à 8 minutes et une à cinq morts selon le tirage pour un robot prudent. Une partie entière y était encore au bout de onze minutes, la limite de l'essai, après y être mort cinq fois : elle n'a pas été menée à terme.
+- Un joueur qui erre au hasard dans le bus, la forêt et le bois : jamais hors du décor ni sous le sol.
+
+## La cassette 04 (`node test/labo_partie.mjs`, `node test/labo_erre.mjs`)
+
+| Essai | Résultat |
+| --- | --- |
+| Parties entières au clavier, ennemis réels : prudent, qui fonce, qui oublie de changer de vision, mode histoire | les trois fins sont atteintes ; 6 à 12 minutes de jeu et une à six morts |
+| Un joueur qui erre au hasard, trois passages sur chacune des sept étapes | jamais hors du décor, jamais bloqué |
+| Hyuto t'attrape pile au moment où tu entres dans le bloc | la partie reprend normalement |
+| Un chariot lancé devant le lecteur de bandes | bloquait la partie (trouvé par un robot) ; il repart à sa place et on ne peut plus en lancer à ce moment-là |
+| Au retour, le bouton « Renommer » et sa réponse | vérifié, une seule fois |
 
 ## Trous et murs invisibles (`node test/murs.mjs`)
 
@@ -96,14 +108,16 @@ Corrigé grâce à ces parties : on pouvait passer à travers Simon ; il ne voya
 
 - Vérifié sur captures : chaque étape de l'introduction, les apparitions du soir, Simon qui marche, court, frappe, défonce une porte, fouille, la voiture, les fins, les quinze jaquettes.
 - Son enregistré en temps réel et mesuré : la poursuite monte d'environ 15 décibels au-dessus de la maison calme, sans saturer.
-- Voix : 5666 contrôles automatiques (hauteur, durée, une seule réplique à la fois).
+- Voix : 6440 contrôles automatiques (hauteur, durée, une seule réplique à la fois).
 
 ## Application
 
-Version Linux, copiée dans un dossier neuf et lancée hors ligne : 27 contrôles sur 27 (introduction au premier lancement, cassette 01 jouée jusqu'à la fin, fermeture et relance, reprise en cours de partie, aucune demande vers Internet). La cassette 02 s'y ouvre et démarre sans erreur ; elle n'a été jouée en entier que hors de l'application.
+Version Linux, copiée dans un dossier neuf et lancée hors ligne : 27 contrôles sur 27 (introduction au premier lancement, cassette 01 jouée jusqu'à la fin, fermeture et relance, reprise en cours de partie, aucune demande vers Internet). La cassette 04 s'y ouvre et démarre sans erreur ; les cassettes 02, 03 et 04 n'ont été jouées en entier que hors de l'application.
 
 ## Pas vérifié
 
+- Les essais « murs invisibles », « difficulté » et « joueurs qui font n'importe quoi » de la cassette 01 datent des versions précédentes : son décor et Simon n'ont pas changé.
+- Les sons ont été mesurés, jamais écoutés par quelqu'un.
 - Le fichier Windows n'a pas été lancé sous Windows. Il est fait des mêmes fichiers que la version Linux testée.
 - Les images par seconde sur une vraie carte graphique. La machine d'essai n'en a pas.
 - La peur elle-même. Elle est réglée sur des images, des sons mesurés et des parties de robot ; seule une vraie partie dira si ça marche.
