@@ -46,9 +46,9 @@ L'essai réécrit chaque programme d'image avec les règles de Direct3D et compt
 
 | Essai | Résultat |
 | --- | --- |
-| `bal_partie.mjs` : un robot joue la cassette entière, avec la vraie Alice, en suivant ses règles ou en abusant du flash | finie dans les deux styles, vers les deux fins, en 10 à 16 minutes de jeu et une à deux morts |
+| `bal_partie.mjs` : un robot joue la cassette entière, avec la vraie Alice, en suivant ses règles ou en abusant du flash | finie dans les deux styles, vers les deux fins, en 10 à 26 minutes de jeu et une à six morts selon le tirage |
 | `scenarios_bal.mjs` : l'histoire, dans l'ordre et dans le désordre, mourir à chaque étape, se jeter sur Alice pendant l'attaque, toutes les issues, les textes | tout passe |
-| `bal_alice.mjs` : compte, rires, course, flashs répétés, cachettes répétées, tourner en rond | elle répond à chaque abus, sans enfermer le joueur |
+| `bal_alice.mjs` : compte, rires, course, flashs répétés, cachettes répétées, tourner en rond | elle répond à chaque abus ; le cas « monter sur scène pendant qu'elle compte » a raté une fois sur trois (elle n'a pas réagi) |
 | `bal_gestes.mjs`, `bal_decor.mjs`, `bal_socle.mjs` : portes, porter, cachettes, soins, papiers, objets cassés, son manquant | tout passe |
 | `carte.mjs bal` | aucun pixel invalide |
 
