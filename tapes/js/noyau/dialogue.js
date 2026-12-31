@@ -6,6 +6,7 @@
    Dans une conversation : const r = yield* D.dis('F10', { p, tant }) → { fini, ouie } ; ouie = part de la réplique que le joueur a vraiment pu entendre.
    Une réplique interrompue repart à son début si on la redemande. */
 import { chronologie, VOIX } from './babil.js';
+import { bip } from './parleurs.js';
 const lim = (x, a, b) => x < a ? a : x > b ? b : x;
 export class Dialogue {
   // F : { fils, sons, hud } ; nomme(replique) : nom à afficher ; surDite(id, ligne) : appelé quand une réplique est allée au bout
@@ -27,7 +28,7 @@ export class Dialogue {
     const r = this.T[id]; if (!r) { console.warn('réplique inconnue', id); return { fini: false, ouie: 0 }; } yield () => !this.ligne; if (o.tant && !o.tant()) return { fini: false, ouie: 0 };
     const canal = o.canal || r.canal || 'direct', tel = o.tel ?? (canal === 'combine' || canal === 'hp'), moi = r.v === (this.moi?.v || 'noa') && canal !== 'hp', P = chronologie(r.t, r.v, { vite: o.vite }), l = this.ligne = { id, c: this.conv, t: 0, i: 0, n: 0, ok: 0, tot: 0, coupee: false }, fin = Math.max(P.duree + .55, 1.05 + r.t.length / 21), dit = o.v ?? (moi ? .55 : 1); this.total++; let k = 1, te = 0;
     try { yield dt => { if (this.ligne !== l) { l.coupee = true; return true; } l.t += dt; if ((te -= dt) <= 0) { te = .1; k = this.portee(o.p, o.portee); if (l.t < P.duree) { l.tot++; if (k > .06) l.ok++; } }
-        if (o.tant && !o.tant()) { l.coupee = true; return true; } let i = l.i; while (i < P.bips.length && P.bips[i].t <= l.t) i++; if (i > l.i) { const b = P.bips[i - 1]; l.h = this.F.sons.joue(`babil_${r.v}_${b.k}`, { p: o.p, v: b.v * .5 * dit, r: b.r, clef: true, bus: 'voix', tel, portee: o.portee || 16 }); l.i = i; }
+        if (o.tant && !o.tant()) { l.coupee = true; return true; } let i = l.i; while (i < P.bips.length && P.bips[i].t <= l.t) i++; if (i > l.i) { const b = P.bips[i - 1]; if (!tel && !moi) bip(r.v, o.p, b.k, b.v); l.h = this.F.sons.joue(`babil_${r.v}_${b.k}`, { p: o.p, v: b.v * .5 * dit, r: b.r, clef: true, bus: 'voix', tel, portee: o.portee || 16 }); l.i = i; }
         while (l.n < r.t.length && P.lettres[l.n] <= l.t) l.n++; if (l.t > P.duree) l.n = r.t.length; this.F.hud.parole(k > .06 ? { qui: moi ? this.moi?.q || 'Noa' : this.nomme ? this.nomme(r, id) : r.q, t: r.t, n: l.n, moi } : null); return l.t >= fin; };
     } finally { if (this.ligne === l) this.ote(); }
     const ouie = l.tot ? l.ok / l.tot : 0; if (!l.coupee) { if (r.carnet && ouie > .6 && !this.journal.some(x => x.id === id)) this.journal.push({ id, q: r.q, t: r.t }); this.surDite?.(id, { ouie, canal, p: o.p }); yield o.apres ?? .22; } return { fini: !l.coupee, ouie };
