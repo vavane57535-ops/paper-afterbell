@@ -1,8 +1,8 @@
-# SPOILERS : les cassettes 01, 02 et 03
+# SPOILERS : les cassettes 01, 02, 03 et 04
 
 Ne lis pas la suite avant d'avoir terminé les cassettes au moins une fois.
 
-La cassette 01 d'abord, la 02 plus bas.
+La cassette 01 d'abord, les autres plus bas.
 
 .
 
@@ -23,12 +23,18 @@ On peut prendre les clés et la pince avant qu'on te le demande.
 
 ## Les deux fins
 
-- **Au lever du jour** : sortir vivante. Daniel rappelle sur le répondeur et dit où il est. Simon l'entend.
+- **Au lever du jour** : sortir vivante. Daniel appelle sur le répondeur et dit où il est. Simon l'entend.
 - **Trois jours de plus** : pareil, mais après avoir débranché le répondeur, à côté du téléphone. Le plus simple est de le faire le soir, avant que Simon n'arrive.
 
-## Ce que ça change
+## La fin, expliquée
 
-Dans l'histoire d'origine, Daniel est là ce soir-là. Il arrête Simon, et Simon rentre à la maison un jour. Ici, Daniel part dix minutes trop tôt. Simon reste ce qu'on a fait de lui, il retrouve Alice, et c'est la première pierre de la victoire de Yiero.
+Simon ne venait pas pour Claire. **Il venait chercher Alice.** Des gens lui ont lavé le cerveau et l'ont envoyé la prendre. Ce soir-là, Alice n'est pas à la maison : Daniel vient de partir avec elle au chalet d'Aiden.
+
+Claire réussit à s'enfuir. Mais à la fin, dans la maison vide, le téléphone sonne, et Daniel laisse un message : « On est chez Aiden, au chalet, Alice dort. » **Simon est à côté. Il a l'adresse.** C'est pour ça que sa tête se tourne et qu'il ramasse sa hache.
+
+Il y va, il prend Alice, il la livre. En octobre on les rend tous les deux. Simon a tout oublié. Alice, elle, est devenue ce que l'on voit dans la cassette 02.
+
+Dans l'histoire d'origine, Daniel est là ce soir-là, il arrête Simon, et rien de tout ça n'arrive.
 
 ## Pour respirer
 
@@ -54,8 +60,8 @@ Tu es Elly, le médecin de l'école.
 
 ## Les deux fins
 
-- **Plus personne** : Fen et Alice se battent à égalité, l'école s'écroule sur elles. Les cartons disent qui est sorti avec toi.
-- **Devant la porte** : Usayuko, Lysia et Frigy à l'infirmerie, Simon porté jusqu'à la sortie, puis la chaîne ramassée par terre pendant le duel. À cinq, on enchaîne Alice. L'école reste debout, et Fen garde la porte.
+- **Plus personne** : Fen et Alice se battent à égalité, l'école s'écroule sur elles. Tout le monde s'en sort, sauf Alice, que personne ne retrouve. L'école ferme et tout le monde part au ski (cassette 03).
+- **Devant la porte** : Usayuko, Lysia et Frigy à l'infirmerie, Simon porté jusqu'à la sortie, puis la chaîne ramassée par terre pendant le duel. À cinq, on enchaîne Alice. L'école reste debout, et Fen garde la porte jusqu'à Noël.
 
 ## Ce que ça change
 
@@ -71,18 +77,62 @@ Dans l'histoire d'origine, Frigy renonce à mettre la chaîne, et Fen entre à t
 
 # La cassette 03
 
-Tu es Shoda, l'ombre de Simon. Dans l'histoire d'origine, Fen part avec le mot et les secours arrivent. Ici, le mot s'envole.
+Tu es Shoda, l'ombre de Simon. Dans l'histoire d'origine, Fen part avec le mot entier et les secours arrivent. Ici, le mot est déchiré en deux.
 
 ## Le chemin
 
 1. **Le panneau** : sors du bus, lis-le, écris l'adresse sur le mot (maintenir).
-2. **La forêt** : suis les rubans rouges. Werewolf voit mal, mais suit les empreintes. Sur la roche ou dans l'eau, elle perd la piste. Si tu cours tout du long, elle te coupe la route. Les creux sous les rochers cachent, sauf si tes traces y mènent.
-3. **La clairière** : ∆iden vise tant que la lunette brille. Baisse-toi derrière un couvert, cours quand elle recharge. Le premier tir rate, le deuxième non. Contourne les petits tas de neige.
-4. **La cabane** : donne le mot à Fen. Il s'envole.
-5. **La grotte** : ramasse le mot, éteins la lanterne, glisse-toi dans une fente. Quand elle te tourne le dos, sors accroupi.
-6. **Le lac** : traverse-le en courant. Elle est trop lourde pour la glace.
+2. **La forêt** : suis les rubans rouges. Werewolf suit tes empreintes. Sur la roche ou dans l'eau, elle perd la piste.
+3. **Les troncs** : les rubans s'arrêtent. À gauche, une hachette est plantée dans une souche. Coupe la corde du passage et rampe dessous.
+4. **La clairière** : ∆iden vise tant que la lunette brille. Baisse-toi derrière un couvert, cours quand elle s'éteint.
+5. **La cabane** : donne le mot à Fen. Il s'envole.
+6. **La grotte** : ramasse le mot, cache-toi, sors accroupie quand elle te tourne le dos.
+7. **Le bois d'∆iden** : suis le sang jusqu'à la cage de Fen. Étoile couverte (F), accroupie. Enjambe les fils, évite la neige trop lisse.
+8. **Le lac** : traverse en courant. Werewolf est trop lourde pour la glace.
+
+## Pour respirer
+
+- De la neige tombe d'un arbre ? Elle est au-dessus. Change de direction.
+- Elle s'arrête une seconde avant de lancer : mets-toi derrière un arbre.
+- Les boules de Simon l'éblouissent. ∆iden aussi.
+- Un premier coup blesse, le deuxième tue. Attends que ça passe.
 
 ## Les deux fins
 
 - **Elle a suivi tes traces** : rentrer au bus par la neige.
 - **Personne n'est venu** : rentrer par le ruisseau, sans laisser de traces.
+
+Dans les deux cas, tout le monde est retrouvé le 13 janvier, avec quatre jours de retard. Shawn a trop de fièvre. Un homme qui dit être son père l'emmène.
+
+# La cassette 04
+
+Tu es Ashura. Ou Shawn.
+
+## Le chemin
+
+1. **Le réveil** : suis la lumière des yeux, puis fais semblant de dormir. Garde ta vision jusqu'à ce qu'il soit vraiment parti.
+2. **Le bloc** : maintiens E pour les sangles, puis suis le câble bleu et arrache-le.
+3. **Les trois bandes**, dans l'ordre que tu veux :
+   - **La réserve** : les faisceaux rouges ne se voient qu'en vision assistée. Passe dessous, attends que celui qui bat s'éteigne.
+   - **La réparation** : prends la bande des genoux de Lysia. Yeux rouges, c'est Hyuto qui regarde : ne bouge plus. Yeux bleus, c'est elle.
+   - **La chambre froide** : en vision brute, un tiroir du bas porte le nom « SHAWN ». Prends la bande, puis cache-toi dedans et **coupe tes yeux**.
+4. **Le lecteur** : en vision brute, les étiquettes ont une date. Novembre, 13 janvier, 4 mars.
+5. **La question**, puis cours : l'ascenseur est au sud. Appelle-le, tourne autour du bloc vingt secondes, monte.
+
+## Pour respirer
+
+- Vision assistée, il voit ce que tu vois. Coupe-la souvent.
+- « RIEN À SIGNALER » : c'est lui qui est là.
+- Yeux coupés, accroupi, immobile : il passe à côté.
+- Il est trop grand pour les trappes, mais il a le bras long.
+- S'il t'attrape, martèle E pour lui donner un coup de pied. Ça ne marche pas deux fois de suite.
+
+## Les trois fins
+
+- **La version de père** : réponds « Personne. »
+- **Deux noms** : réponds « C'est moi. Et je suis Ashura aussi. »
+- **Dans la jambe gauche** : coupe tes yeux avant de répondre, la troisième réponse apparaît.
+
+## Ce que ça change
+
+Dans l'histoire d'origine, Ashura tient tête à Hyuto et défend Raven, qui devient son ami. Ici, il obéit. Hyuto emmène Raven, et Yiero a trouvé le corps qu'il cherchait.

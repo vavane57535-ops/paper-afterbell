@@ -86,9 +86,9 @@ Dans `js/bandes/maison/textes.js`.
 
 **Écrit à l’écran, début** : 18 août. La maison de Daniel. / Tu es Claire. Tu vis ici.
 
-**Écrit à l’écran, fin** : Claire s’en est sortie. / Au lever du jour, Simon a trouvé Alice.
+**Écrit à l’écran, fin** : Claire s’en est sortie. / Simon a tout entendu. Il est allé au chalet, et il a pris Alice. / Il l’a donnée à ceux qui le contrôlent. / En octobre, on les a rendus tous les deux. Simon ne se souvenait de rien. / Alice, elle, n’était plus la même.
 
-**Écrit à l’écran, autre fin** : Claire s’en est sortie. / Simon a trouvé Alice quand même. Il a mis trois jours de plus.
+**Écrit à l’écran, autre fin** : Claire s’en est sortie. / Sans le message, Simon ne savait pas où aller. Alors il a attendu Daniel. / Trois jours après, Daniel est rentré. Simon l’a suivi jusqu’au chalet. / En octobre, on a rendu Alice. Elle n’était plus la même.
 
 **Objectifs affichés, un seul à la fois** : Ferme la porte d’entrée · Mange dans la cuisine · Ferme les rideaux du salon · Regarde la télé · Réponds au téléphone · Retourne voir la télé · Va voir dans la cuisine · Monte voir Simon · COURS · Cache-toi · Prends les clés dans la chambre de Daniel · Prends la pince au grenier · Coupe une chaîne et sors · Monte dans la vieille voiture · Démarre · Ferme le rideau
 
@@ -183,9 +183,11 @@ Dans `js/bandes/maison/textes.js`.
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| Z01 | Daniel | par un haut-parleur |  | C’est Daniel. On est arrivés. |
-| Z02 | Daniel | par un haut-parleur |  | On est chez Aiden, au chalet. Alice dort. |
-| Z03 | Daniel | par un haut-parleur |  | Rappelle-moi, Claire. |
+| Z01 | Daniel | par un haut-parleur |  | Claire ? C’est Daniel. On est bien arrivés. |
+| Z02 | Daniel | par un haut-parleur |  | On est au chalet, à la montagne. Alice dort. |
+| Z03 | Daniel | par un haut-parleur |  | Si Simon passe… lui dis surtout pas où on est. |
+| Z04 | Simon | en face | il a tout entendu | Alice. Au chalet. |
+| Z05 | Simon | en face | l’autre fin : le répondeur est débranché, il parle de Daniel et de Claire | Il va revenir la chercher. J’attends. |
 
 # Cassette 02 : La dernière danse
 
@@ -193,9 +195,9 @@ Dans `js/bandes/bal/textes.js`.
 
 **Écrit à l’écran, début** : 30 octobre. Le bal d’Halloween de l’école. / Tu es Elly, l’infirmier. Ce soir, tu es de garde.
 
-**Écrit à l’écran, fin** : {noms} / {r} / Alice et Fen ne sont jamais remontées. / Quand Yiero est venu, personne n’était assez fort.
+**Écrit à l’écran, fin** : {noms} / {autres} / {r} / Fen est ressortie des gravats, vivante. Alice, personne ne l’a retrouvée. / L’école a fermé jusqu’à Noël. Tout le monde est parti au ski.
 
-**Écrit à l’écran, autre fin** : Les quatre élèves ont dormi à l’infirmerie. / Fen s’est assise devant la porte. / Quand Yiero est venu, Fen n’a pas pu la quitter.
+**Écrit à l’écran, autre fin** : Les quatre élèves ont dormi à l’infirmerie. / Fen a gardé la porte d’Alice jusqu’à Noël. / Après, tout le monde est parti au ski. Fen aussi. / La porte est restée toute seule.
 
 **Objectifs affichés, un seul à la fois** : Ouvre la fenêtre à Fen · Soigne la main de Fen · Va au gymnase · Prends le groupe en photo · COURS · Cache-toi · Ramène Usayuko à l’infirmerie · Montre la viande à Alice · Va à la sortie de secours · Rejoins Simon dans les coulisses · Prends ton scalpel à l’infirmerie · Retourne voir Simon · Attends qu’elle compte · Coupe le collier d’Alice · Ramasse la clé sur la scène · Ouvre la sortie de secours · Sors du gymnase · Ramasse la chaîne
 
@@ -467,7 +469,7 @@ Dans `js/bandes/ski/textes.js`.
 
 **Écrit à l’écran, début** : Une route de montagne. Nuit du 3 janvier. / Les bus sont coincés depuis treize jours. Personne ne sait où ils sont.
 
-**Objectifs affichés, un seul à la fois** : Sors lire le panneau de la route · Écris l’adresse sur le mot · Suis les rubans rouges jusqu’à la cabane · Traverse la clairière sans te faire viser · Donne le mot à Fen · Rattrape le mot · Trouve le mot au fond de la grotte · Cache-toi ! · Sors sans faire de bruit · Rapporte le mot à Fen · Cours sur le lac ! · Rentre au bus · Dégage-toi du piège !
+**Objectifs affichés, un seul à la fois** : Sors lire le panneau de la route · Écris l’adresse sur le mot · Suis les rubans rouges jusqu’à la cabane · Cherche un passage le long des troncs · Trouve une lame : les rubans repartent à gauche · Coupe la corde du passage · Passe sous les troncs · Des coups de pied ! · Traverse la clairière sans te faire viser · Donne le mot à Fen · Rattrape le mot · Trouve le mot au fond de la grotte · Cache-toi ! · Sors sans faire de bruit · Rapporte le mot à Fen · Suis le sang · Ouvre la cage de Fen · Cours jusqu’au lac ! · Rentre au bus · Dégage-toi du piège ! · Coupe la corde ! · Remonte !
 
 ## Le bus
 
@@ -481,7 +483,11 @@ Dans `js/bandes/ski/textes.js`.
 | U01 | Usayuko | en face | le mot « elle » : Werewolf | Elle a pas besoin de te voir. Elle suit les traces. |
 | U02 | Usayuko | en face |  | Sur la roche et dans l’eau, t’en laisses pas. |
 | U03 | Usayuko | en face |  | Au retour, prends le ruisseau. Sinon tu la ramènes ici. |
-| S02 | Simon | en face |  | Reviens, hein. |
+| SH1 | Shawn | en face | il tousse | Les portables, c’est mort. J’ai tout essayé. |
+| E03 | Elly | en face | il parle de Shawn | Il a de la fièvre. Traîne pas trop. |
+| SH3 | Shawn | en face | on lui reparle | Ça va. C’est rien. J’ai juste froid. |
+| S04 | Simon | en face |  | Tiens, mes deux boules. Ça éblouit. Elle déteste la lumière. |
+| S02 | Simon | en face |  | Prends mon étoile, elle éclaire. Et reviens, hein. |
 | S03 | Simon | en face | on lui reparle | Ça devait être des vacances. |
 | L02 | Lysia | en face | on lui reparle | J’ai compté les biscuits. Il en reste quatre. |
 | U04 | Usayuko | en face | on lui reparle | Dans l’eau, t’en laisses pas. Oublie pas. |
@@ -503,6 +509,16 @@ Dans `js/bandes/ski/textes.js`.
 | W07 | Werewolf | en face | on lui tourne autour | Arrête de tourner. |
 | W08 | Werewolf | en face | on reste caché trop longtemps | Sors. Je sais que t’es là. |
 | W09 | Werewolf | en face | elle tire Shoda de sa cachette | Trouvée. |
+| H07b | Shoda | en face | de la neige tombe des branches | En haut. Elle est dans les arbres. |
+| H07c | Shoda | en face | au bout des rubans : un mur de troncs | Les rubans s’arrêtent là. Quelqu’un les a déplacés. |
+| H07f | Shoda | en face | la corde qui ferme le passage | C’est attaché serré. Faut une lame. |
+| H07g | Shoda | en face | elle arrache la hachette de la souche | Une hachette toute propre. Quelqu’un vit ici. |
+| H07d | Shoda | en face | Werewolf fait demi-tour devant la clairière | Elle a peur de quelque chose, elle aussi. |
+| H07e | Shoda | en face | pendue par un pied au premier collet | La corde ! Elle a entendu. Vite, vite. |
+| W10 | Werewolf | en face | elle vient de jeter Shoda par terre | ENFIN UNE PERSONNE QUI VEUT BIEN JOUER AVEC MOI !! |
+| W11 | Werewolf | en face | elle attend | Relève-toi. Sinon c’est pas drôle. |
+| W12 | Werewolf | en face | elle attend | Encore. Cours encore. |
+| W14 | Werewolf | en face | une boule de Simon l’éblouit | MES YEUX ! |
 
 ## La clairière
 
@@ -534,19 +550,32 @@ Dans `js/bandes/ski/textes.js`.
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| H17 | Shoda | en face |  | Fen ? |
-| H18 | Shoda | en face | devant la cabane vide | Du sang. Et ses pas. Elle a dû filer. |
-| H19 | Shoda | en face |  | Sans le mot. |
-| W03 | Werewolf | en face | elle est derrière | VOUS !!! |
+| H17 | Shoda | en face |  | Fen ? J’ai le mot. |
+| H18 | Shoda | en face | devant la cabane vide | Du sang. Y a personne. |
+| H19 | Shoda | en face |  | On l’a traînée. C’est pas une louve, ça. |
+| H19b | Shoda | en face | la lampe de la cabane s’éteint | Ça part dans le bois. Je suis obligée. |
+
+## Le bois d’∆iden
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| H40 | Shoda | en face | le camp d’∆iden | Des cordes, des fosses… C’est chez elle, ici. |
+| H41 | Shoda | en face | Fen est dans une cage | Fen ! Bouge pas. Je t’ouvre. |
+| H42 | Shoda | en face |  | C’est fini. T’es dehors. |
+| H43 | Shoda | en face |  | Le mot. Tu cours, et tu t’arrêtes pas. |
+| W03 | Werewolf | en face | elle tombe d’un arbre, entre les deux | VOUS !!! |
 
 ## Le lac et le retour
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
+| H44 | Shoda | en face |  | Le lac. Cours. Le lac ! |
 | H20 | Shoda | en face |  | La glace. Elle est trop lourde pour la glace. |
 | H21 | Shoda | en face | de l’autre côté du lac | Le ruisseau part d’ici. |
 | H22 | Shoda | en face | elle remet le pied dans la neige | J’ai laissé des traces jusqu’ici… |
 | H23 | Shoda | en face | un hurlement, derrière | Elle est ressortie. |
+| H24 | Shoda | en face | elle lit sa moitié du mot | Moi, j’ai le kilomètre. |
+| H25 | Shoda | en face |  | Fen, elle a que « route 99 ». |
 
 ## Les fins
 
@@ -555,12 +584,184 @@ Dans `js/bandes/ski/textes.js`.
 | S10 | Simon | en face |  | T’es revenue ! Alors ? Fen est partie ? |
 | H30 | Shoda | en face |  | Oui. |
 | L10 | Lysia | en face |  | Avec le mot ? |
-| H31 | Shoda | en face | elle le sort de sa poche | … Non. |
+| H31 | Shoda | en face | elle sort l’autre moitié de sa poche | Avec la moitié du mot. |
 | U10 | Usayuko | en face |  | Shoda. T’es rentrée par où ? |
 | H32 | Shoda | en face | fin « traces » | Par la forêt. |
 | H33 | Shoda | en face | fin « hiver » | Par le ruisseau. |
+| W13 | Werewolf | en face | son œil, derrière la vitre | Cache-cache, c’est fini. |
+| H34 | Shoda | en face |  | C’est moi qu’elle veut. Bougez pas. |
+| S13 | Simon | en face |  | Non. Non, Shoda, reste là ! |
+| S14 | Simon | en face | de la porte du bus | SHODA !! |
 | E10 | Elly | en face |  | Alors on attend. |
-| S11 | Simon | en face | 5 janvier | Ils vont venir quand même. Hein ? |
-| L11 | Lysia | en face | 9 janvier | C’est l’heure où ils devaient arriver. |
-| U11 | Usayuko | en face | 12 janvier | La batterie est morte. |
-| S12 | Simon | en face | dernière image | Maman, j’ai froid… |
+| S11 | Simon | en face | 5 janvier | La route 99… elle est longue ? |
+| L11 | Lysia | en face | 5 janvier | Deux cents kilomètres. |
+| SH2 | Shawn | en face | 9 janvier | J’ai plus froid, là. C’est bizarre. |
+| E11 | Elly | en face | 9 janvier | Shawn. Garde les yeux ouverts. |
+| U11 | Usayuko | en face | 12 janvier | Il répond plus. |
+| HY1 | Hyuto | en face | quelqu’un de très grand ouvre la porte du bus | Shawn. Viens, fiston. |
+| S15 | Simon | en face |  | Faut l’emmener à l’hôpital. |
+| HY2 | Hyuto | en face |  | Un hôpital, c’est loin. Moi, je suis là. |
+| HY3 | Hyuto | en face |  | Je vais te réparer ça. |
+
+# Cassette 04 : Qui est Shawn ?
+
+Dans `js/bandes/labo/textes.js`.
+
+**Écrit à l’écran, début** : Le sous-sol de Karl Hyuto. 4 mars, 23 h 28.
+
+**Objectifs affichés, un seul à la fois** : Suis la lumière du regard · Fais semblant de dormir · Libère tes mains · Ouvre la porte du bloc · Suis le câble bleu et coupe le courant de la porte · Réponds à l’interphone du couloir · Retrouve les trois bandes (0/3) · Retrouve les trois bandes (1/3) · Retrouve les trois bandes (2/3) · Trouve le bon tiroir · Cache-toi dans le tiroir ! · Vision coupée. Ne bouge plus · Retourne au bloc · Passe les bandes dans l’ordre · Réponds · Appelle l’ascenseur, au sud · Tiens jusqu’à l’arrivée de l’ascenseur ! · Monte dans l’ascenseur ! · Repousse sa main ! · Suis Hyuto · Protège ton père · Dégage-toi !
+
+## Le réveil
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| HY01 | Hyuto | en face | au réveil, sur la table | Ouvre les yeux. Voilà. Doucement. |
+| HY02 | Hyuto | en face |  | Bienvenue dans le monde terrestre… mmmh… Ashura ! |
+| HY03 | Hyuto | en face |  | Je suis Karl Hyuto. Ton père. |
+| HY04 | Hyuto | en face |  | On va régler tes yeux. Suis la lumière. |
+| HY05 | Hyuto | en face | la lumière est suivie | Bien. |
+| HY06 | Hyuto | en face |  | Encore. |
+| HY07 | Hyuto | en face | la lumière s’arrête sur son visage | Et là ? |
+| HY08 | Hyuto | en face |  | Famille. C’est bien, tu sais lire. |
+| HY09 | Hyuto | en face | il montre trois photos | Et eux. Qui c’est ? |
+| A01 | Ashura | en face | première réponse | Des dangers. |
+| A02 | Ashura | en face | deuxième réponse | Je crois que… je les connais. |
+| HY10 | Hyuto | en face | première réponse | Voilà. S’ils viennent, tu protèges ton père. |
+| HY11 | Hyuto | en face | deuxième réponse : il règle quelque chose dans la nuque | Non. |
+| HY12 | Hyuto | en face |  | Qui c’est ? |
+| A03 | Ashura | en face |  | …Des dangers. |
+| HY13 | Hyuto | en face |  | Repose-toi. Je reviens dans une heure. |
+| HY14 | Hyuto | en face | il est toujours là | Dors. |
+| HY15 | Hyuto | en face | on l’a fixé trop longtemps | Tu m’as regardé. |
+| A04 | Ashura | en face | la porte se verrouille | Il est parti. Cette fois, pour de vrai. |
+| A05 | Ashura | en face | la porte du bloc | Verrouillée. Un câble part vers le haut. |
+
+## Elly
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E01 | Elly | en face | à l’interphone | Shawn ? T’es réveillé ? Dis-moi que t’es réveillé. |
+| A06 | Ashura | en face |  | Je m’appelle Ashura. |
+| E02 | Elly | en face |  | Non. C’est lui qui t’appelle comme ça. |
+| E03 | Elly | en face |  | Il voit par tes yeux. Coupe-les quand il cherche. |
+| E04 | Elly | en face |  | T’avais caché trois bandes. Retrouve-les, tu te rappelleras. |
+| E05 | Elly | en face |  | La réserve, la réparation, la chambre froide. Je raccroche. |
+| E06 | Elly | en face | première bande | Plus que deux. Bouge pas quand il passe. |
+| E07 | Elly | en face | deuxième bande | Plus qu’une. Il commence à compter ses portes. |
+| E08 | Elly | en face | troisième bande | C’est tout. Retourne au bloc, y a un lecteur. |
+
+## La réserve
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A10 | Ashura | en face | les faisceaux | Des traits rouges. Quand je coupe mes yeux, je les vois plus. |
+| A11 | Ashura | en face | les bocaux, vision assistée | « Erreur un. » « Erreur deux. » |
+| A12 | Ashura | en face | les bocaux, vision brute | Dessous, c’est des prénoms. |
+| HY20 | Hyuto | en face | un faisceau coupé | Qui touche à mes affaires ? |
+
+## Lysia
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| L01 | Lysia | en face | ses yeux sont rouges : c’est lui qui regarde | … |
+| L02 | Lysia | en face | ses yeux passent au bleu, trois secondes | Vite. Prends-la. Vite. |
+| L03 | Lysia | en face | ses yeux sont rouges et elle nous a vus | Père. Il est là. |
+| L04 | Lysia | en face | la bande prise | Shawn. Cours pas. Il écoute. |
+| A13 | Ashura | en face |  | Elle s’éteint et elle se rallume. Je bouge quand c’est éteint. |
+
+## La chambre froide
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A14 | Ashura | en face | vision assistée | Vide. Vide. Vide. C’est écrit partout. |
+| A15 | Ashura | en face | l’étiquette, vision brute | « Shawn. » |
+| A16 | Ashura | en face | dans le tiroir | Mon bonnet. Ma cravate. Et une bande. |
+| A17 | Ashura | en face | ses pas dans le couloir | Il arrive. Le tiroir. Vite. |
+| HY21 | Hyuto | en face | il ouvre un tiroir | Un. |
+| HY22 | Hyuto | en face |  | Deux. |
+| HY23 | Hyuto | en face |  | Trois. |
+| HY24 | Hyuto | en face | devant le nôtre | Celui-là, je sais ce qu’il y a dedans. |
+
+## Il cherche
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| HY30 | Hyuto | en face | il fait sa ronde | Ashura ? Tu devrais dormir. |
+| HY31 | Hyuto | en face | vision assistée trop longtemps | Je vois ce que tu vois, fiston. |
+| HY32 | Hyuto | en face | il nous voit | Ah. Te voilà. |
+| HY33 | Hyuto | en face | il poursuit | Ne cours pas. Tu vas t’abîmer. |
+| HY34 | Hyuto | en face | il passe un bras dans une trappe | Sors de là. C’est pour les rats. |
+| HY35 | Hyuto | en face | cachette déjà utilisée | Encore dans ce trou ? |
+| HY36 | Hyuto | en face | on lui donne un coup de pied | Pas la main, enfin. J’en ai besoin. |
+| HY37 | Hyuto | en face | il abandonne | Bon. J’ai dû rêver. |
+| HY38 | Hyuto | en face | vision brute longtemps | Tes yeux sont éteints. Rallume-les. |
+| HY39 | Hyuto | en face | il arrache une porte | Je répare cette porte, et après je te répare. |
+
+## Les trois bandes
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A20 | Ashura | en face | vision brute, étiquettes | Elles ont une date. Je peux les remettre dans l’ordre. |
+| E10 | Elly | en face | mauvais ordre | Pas dans cet ordre. Regarde les dates. |
+| SH1 | Shawn | en face | première bande : novembre | Elly, ses yeux sont rouges. Il nous voit ? |
+| E11 | Elly | en face |  | Pas si je tire ce fil. Attends. |
+| L05 | Lysia | en face | ses yeux passent au bleu | …Elly ? C’est moi. C’est vraiment moi. |
+| SH2 | Shawn | en face |  | On te sort de là. Je te le jure. |
+| L06 | Lysia | en face | ils repassent au rouge | Père arrive. |
+| HY40 | Hyuto | en face |  | Tu as touché à ma fille, fiston. |
+| SH3 | Shawn | en face | deuxième bande : 13 janvier | J’ai froid. Je veux rentrer chez Simon. |
+| HY41 | Hyuto | en face |  | Quarante et un de fièvre. Tu ne rentreras pas. |
+| HY42 | Hyuto | en face |  | Mais je peux te réparer. Il faut juste dire oui. |
+| SH4 | Shawn | en face |  | …Je serai encore moi ? |
+| HY43 | Hyuto | en face |  | Bien sûr. |
+| HY44 | Hyuto | en face | troisième bande : 4 mars | Quel est ton nom ? |
+| SH5 | Shawn | en face |  | Shawn. |
+| HY45 | Hyuto | en face |  | Non. |
+| SH6 | Shawn | en face |  | Shawn. Je m’appelle Shawn. |
+| SH7 | Shawn | en face |  | Sha… |
+| A21 | Ashura | en face |  | Ashura. |
+| HY46 | Hyuto | en face |  | Bien. On garde celui-là. |
+
+## Le choix
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| HY50 | Hyuto | en face | il est juste derrière nous | Tu as tout regardé ? |
+| HY51 | Hyuto | en face |  | Alors dis-moi. Qui est Shawn ? |
+| A30 | Ashura | en face | premier choix | Personne. |
+| A31 | Ashura | en face | deuxième choix | C’est moi. Et Ashura aussi, c’est moi. |
+| A32 | Ashura | en face | troisième choix : une bande glissée dans la jambe | … |
+| HY52 | Hyuto | en face | premier choix | Bien. Très bien, même. |
+| HY53 | Hyuto | en face | deuxième choix | Un corps, un nom. C’est plus propre. |
+| HY54 | Hyuto | en face | troisième choix | Tu ne réponds pas. Ça, je sais réparer. |
+| HY55 | Hyuto | en face |  | Mais tu as éteint tes yeux, cette nuit. On recommence. |
+| HY56 | Hyuto | en face | jamais coupés pendant l’histoire (rare) | Tu n’as même pas éteint tes yeux. Quel gentil garçon. |
+
+## La fuite
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E20 | Elly | en face | le courant saute | Je coupe tout. L’ascenseur, au sud. Cours ! |
+| E21 | Elly | en face | l’ascenseur appelé | Il descend ! Vingt secondes. Tourne, le laisse pas t’attraper ! |
+| E22 | Elly | en face | l’ascenseur arrive | Il est là ! Monte ! |
+| HY60 | Hyuto | en face | il nous course | C’est moi qui t’ai fait ces jambes ! |
+| HY61 | Hyuto | en face | les portes de l’ascenseur s’ouvrent, il est devant | Elles ne vont que là où je veux. |
+| HY62 | Hyuto | en face |  | Allez. Réveil numéro… peu importe. |
+
+## Raven
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| R01 | Raven | en face | 15 mars, le couloir de l’école | Vous êtes celui qui m’a abandonné… à l’orphelinat… pas vrai ? |
+| HY70 | Hyuto | en face |  | Un orphelinat ? Ah. L’essai d’avant. Un échec. |
+| R02 | Raven | en face |  | C’est pas parce que j’ai eu des déformations… |
+| R03 | Raven | en face | il frappe Hyuto | …que je suis UNE. PUTAIN. D’ÉCHEC. |
+| HY71 | Hyuto | en face |  | Ashura. Protège ton père. |
+| A40 | Ashura | en face | vision brute, si une copie est cachée | Je le connais. Il m’attendait à la sortie des cours. |
+| A41 | Ashura | en face | il essaie de le dire | Monsieur… le rejeter, c’est pas une bonne idée. |
+| A42 | Ashura | en face |  | Rien ne sort. J’ai pas de bouche. |
+| A43 | Ashura | en face |  | Mes jambes bougent toutes seules. |
+| R04 | Raven | en face | juste avant le coup | Shawn… ? C’est toi, là-dedans ? |
+| HY72 | Hyuto | en face | il se penche sur Raven | Deux consciences dans un seul corps. |
+| HY73 | Hyuto | en face |  | Et il reste de la place. Il va être content. |
+| HY74 | Hyuto | en face |  | On rentre, fiston. |

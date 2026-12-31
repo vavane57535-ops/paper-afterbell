@@ -9,7 +9,9 @@ La référence est [CONCEPTION.md](CONCEPTION.md) : histoire générale, saison,
 | Introduction | jouable du début à la fin |
 | 01 DANIEL N'EST PAS LÀ | jouable du début au générique, deux fins |
 | 02 LA DERNIÈRE DANSE | jouable du début au générique, deux fins |
-| 03 à 15 | jaquette, titre et point de bascule écrits, scène à produire |
+| 03 | jouable, refaite en 0.7 : noire, traque de Werewolf, bois piégé d'∆iden |
+| 04 | jouable (0.7) : laboratoire de Hyuto, deux visions |
+| 05 à 15 | jaquette, titre et point de bascule écrits, scène à produire |
 | Finale (Yiero, Agetha, Noa) | écrite dans la conception, à produire après la 15 |
 
 ## Choix faits
@@ -38,7 +40,6 @@ La référence est [CONCEPTION.md](CONCEPTION.md) : histoire générale, saison,
 
 ## À prévoir pour les prochaines cassettes
 
-- Raven doit être refait d'après la nouvelle référence : cheveux noirs courts, gilet, chemise, pipe, et le visage moitié noir, moitié blanc.
 - Les autres personnages sont à comparer aux nouvelles références avant leur première apparition.
 - Certaines références portent la signature de leur auteur : elles servent à s'orienter et ne sont jamais copiées dans le projet.
 

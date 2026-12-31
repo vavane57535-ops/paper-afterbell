@@ -1,5 +1,5 @@
 THE KAATIEVERSE TAPES {VERSION}
-L'introduction et trois cassettes : 01 DANIEL N'EST PAS LÀ, 02 LA DERNIÈRE DANSE, 03 LES TRACES DU RETOUR
+L'introduction et quatre cassettes : 01 DANIEL N'EST PAS LÀ, 02 LA DERNIÈRE DANSE, 03 LES TRACES DU RETOUR, 04 QUI EST SHAWN ?
 
 LANCER LE JEU
 1. Clic droit sur le zip, puis « Extraire tout ». Le jeu ne démarre pas depuis l'intérieur du zip.
@@ -21,7 +21,6 @@ Cassette 01. Le soir, tu es Claire, seule dans la maison. La nuit, Simon te cher
 - La télé, la radio, la lumière : il va voir. Sers-t'en pour l'éloigner.
 - Le premier coup te blesse, et sa hache reste plantée un instant : cours. Le deuxième te tue.
 
-Cassette 03. Tu es Shoda, l'ombre de Simon. Le bus est coincé dans la neige : porte un mot à Fen, et fais attention à tes traces de pas.
 Cassette 02. Tu es Elly, le médecin de l'école, le soir du bal d'Halloween. Alice est venue jouer à cache-cache.
 - Elle compte jusqu'à vingt, puis elle cherche. Elle dit par où elle commence. Si elle rit avant, elle ment.
 - Elle voit et elle entend. Pour la semer : claque une porte en courant (E juste après l'avoir passée), tourne, cache-toi.
@@ -29,6 +28,17 @@ Cassette 02. Tu es Elly, le médecin de l'école, le soir du bal d'Halloween. Al
 - On peut porter un blessé, le poser (G), se cacher, revenir le prendre.
 - Quand le sol craque, fais un pas de côté.
 - Le flash de l'appareil l'aveugle un instant, et l'énerve. N'en abuse pas.
+
+Cassette 03. Tu es Shoda, l'ombre de Simon. Les bus sont coincés dans la neige : porte un mot à Fen.
+- Werewolf suit tes empreintes. Sur la roche et dans l'eau, tu n'en laisses pas.
+- De la neige tombe d'un arbre : elle est au-dessus. Elle s'arrête avant de lancer quelque chose : change de côté.
+- F couvre l'étoile. Dans le noir, accroupie et immobile, on ne te voit presque plus.
+- Regarde où tu marches : cordes, fils, fosses, pièges.
+
+Cassette 04. Tu te réveilles dans un laboratoire. On te dit que tu t'appelles Ashura.
+- F change ta vision. Assistée, tu vois bien, mais il voit la même chose que toi. Brute, tu vois mal, mais tu vois vrai.
+- Yeux coupés, accroupi, immobile : il ne te trouve pas.
+- S'il t'attrape, martèle E.
 
 Si tu meurs, la cassette se rembobine jusqu'à l'objectif en cours. Tu gardes tes objets.
 
@@ -39,7 +49,7 @@ Maj .............. courir, sans limite ; dans une cachette, retenir son souffle
 C ou Ctrl ........ s'accroupir
 E ................ agir (garder appuyé quand c'est indiqué)
 Maj + E .......... claquer une porte au lieu de la fermer doucement
-F ................ lampe
+F ................ lampe ; couvrir l'étoile (03) ; changer de vision (04)
 Clic droit puis clic gauche : dans la cassette 02, viser et déclencher le flash
 G ................ poser quelqu'un, se bander
 Clic droit ....... se rapprocher ; contre une porte ou une vitre, tendre l'oreille
@@ -48,7 +58,7 @@ Tab .............. carnet ; dans le local, la liste des cassettes
 F11 .............. plein écran
 
 SI C'EST TROP DUR
-Réglages > Jeu > Difficulté : Histoire. Simon et Alice vont plus lentement, te repèrent moins vite, et il leur faut trois coups.
+Réglages > Jeu > Difficulté : Histoire. Les poursuivants vont plus lentement, te repèrent moins vite, et il leur faut trois coups.
 
 SI TU N'ENTENDS PAS
 Réglages > Confort > Écrire les bruits à l'écran. C'est coupé au départ.
@@ -58,7 +68,7 @@ Réglages > Image > Qualité : Léger. La qualité ne change jamais toute seule.
 
 SAUVEGARDE
 Automatique, à chaque objectif. Une cassette éjectée reprend au dernier. Si tu avais joué une version plus ancienne, la cassette 01 peut repartir du début.
-Les cassettes 03 à 15 sont marquées « en restauration » et ne se lancent pas encore.
+Les cassettes 05 à 15 sont marquées « en restauration » et ne se lancent pas encore.
 
-Poursuite, homme armé, coups, sang, corps démembrés (adultes), obscurité, orage, sursauts et images qui sautent. L'intensité des sursauts, les clignotements, les secousses et la violence (« Violence réduite ») se règlent dans Réglages.
+Poursuite, homme armé, coups, sang, corps démembrés (adultes), piqûres, enfermement, obscurité, orage, sursauts et images qui sautent. L'intensité des sursauts, les clignotements, les secousses et la violence (« Violence réduite ») se règlent dans Réglages.
 Joue dans le noir, avec un casque. Les fins sont expliquées dans « SPOILERS - les fins.txt ».

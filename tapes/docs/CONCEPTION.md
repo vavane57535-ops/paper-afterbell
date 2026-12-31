@@ -23,13 +23,13 @@ Yiero a gagné, la Terre est à lui. Noa se cache dans une vieille école et tro
 
 ## 3. La saison : l'effet papillon
 
-Chaque cassette part d'un moment marquant du RP et n'en change **qu'une chose**. Le joueur incarne quelqu'un qui était là (jamais Noa). La fin est toujours mauvaise pour la Terre, même quand le personnage s'en sort. Au retour, une note d'Agetha dit en une ligne ce qui aurait dû se passer.
+Chaque cassette part d'un moment marquant du RP et n'en change **qu'une chose**. **Les cassettes se suivent** : ce qui finit mal dans l'une prépare la suivante, et personne ne meurt s'il doit revenir plus tard. Le joueur incarne quelqu'un qui était là (jamais Noa). La fin est toujours mauvaise pour la Terre, même quand le personnage s'en sort. Au retour, une note d'Agetha dit en une ligne ce qui aurait dû se passer.
 
 | N° | Titre | Moment d'origine | Ce qui change |
 | --- | --- | --- | --- |
 | 01 | DANIEL N'EST PAS LÀ | Simon vient chercher Alice à la ferme, Daniel l'arrête | Daniel est parti ce soir-là. Personne n'arrête Simon |
 | 02 | LA DERNIÈRE DANSE | Le bal d'Halloween, Fen repousse Alice | Frigy a mis la chaîne sur la sortie. Fen entre trop tard |
-| 03 | LES TRACES DU RETOUR | Le séjour au ski, les secours arrivent | Le mot avec l'adresse s'envole. Les bus ne repartent pas |
+| 03 | LES TRACES DU RETOUR | Le séjour au ski, les secours arrivent | Le mot avec l'adresse est déchiré en deux. Les secours arrivent quatre jours trop tard |
 | 04 | QUI EST SHAWN ? | Ashura plaide pour Raven | Il obéit. Yiero trouve son hôte |
 | 05 | LAQUELLE DES DEUX ? | Simon ouvre la porte d'Alice pour arrêter l'autre Fen | La porte reste fermée. La mauvaise Fen garde l'école |
 | 06 | QUATORZE | Le Bélier Noir retient trois monstres pour que les élèves fuient | Une élève se retourne |
@@ -103,10 +103,10 @@ C'est le cœur de la cassette : dans l'autre histoire, son bras ne s'abaisse jam
 | 5 | Monte dans la vieille voiture | Le jardin sous la pluie. Il est derrière. Il court, maintenant. |
 | 6 | Démarre | Le moteur tousse. Il marche dans les phares. Le moteur tousse. La hache traverse le pare-brise. Troisième essai : on part. Dans le rétroviseur, il ne court pas. Il regarde la maison. |
 
-**Fin** : caméra fixe sur le bureau. Le téléphone sonne. Le répondeur : « C'est Daniel. On est arrivés. On est chez Aiden, au chalet. Alice dort. Rappelle-moi, Claire. » La tête de Simon se tourne. Il ramasse la hache. Neige.
-Carton : « Claire s'en est sortie. » / « Au lever du jour, Simon a trouvé Alice. »
-**Fin cachée** : si l'on a débranché le répondeur, il reste devant l'appareil muet. Carton : « Il a mis trois jours de plus. »
-**Note d'Agetha, au retour** : « Normalement Daniel est là. Il l'arrête. Simon rentre à la maison un jour. Dix minutes, ça change tout. — A. »
+**Fin** : caméra fixe sur le bureau. Le téléphone sonne. Le répondeur : Daniel et Alice sont chez Aiden, au chalet. La tête de Simon se tourne : il a entendu l'adresse. Il ramasse la hache. Neige.
+Cartons : Claire s'en est sortie. Simon est allé au chalet et a pris Alice. Il l'a donnée à ceux qui le contrôlent. En octobre, on les a rendus tous les deux : Simon ne se souvenait de rien, Alice n'était plus la même. **C'est cette Alice-là que l'on rencontre au bal, dans la cassette 02.**
+**Fin cachée** : si l'on a débranché le répondeur, il attend Daniel et le suit trois jours après.
+**Note d'Agetha, au retour** : « Normalement, Daniel est là. Il arrête Simon, et personne ne touche à Alice. — A. »
 
 ### Les dialogues
 
@@ -222,10 +222,10 @@ On rencontre Fen avant Alice, à la fenêtre de l'infirmerie : une main blessée
 | 11 `fuite` | Ouvre la sortie de secours | « J'AI FINI DE COMPTER. » Un mur de pics : il faut faire le tour par la salle de musique. |
 | 12 `duel` | Sors du gymnase | Fen entre. Coup pour coup, puis front contre front. Le sol cède. |
 
-**Fin normale, « Plus personne »** : l'école s'écroule sur elles. Les cartons disent qui est sorti avec Elly, et combien d'élèves cachés sont ressortis. Quand Yiero est venu, personne n'était assez fort.
-**Fin cachée, « Devant la porte »** : Usayuko, Lysia et Frigy au refuge, Simon ramené jusqu'à la sortie, et la chaîne ramassée. À cinq, on enchaîne Alice. L'école reste debout, mais Fen doit garder la porte. Quand Yiero est venu, elle n'a pas pu la quitter.
+**Fin normale, « Plus personne »** : l'école s'écroule sur elles. Tout le monde est sorti des gravats vivant, Fen comprise. Alice, personne ne l'a retrouvée. L'école ferme jusqu'à Noël et tout le monde part au ski : c'est la cassette 03.
+**Fin cachée, « Devant la porte »** : Usayuko, Lysia et Frigy au refuge, Simon ramené jusqu'à la sortie, et la chaîne ramassée. À cinq, on enchaîne Alice. Fen garde la porte jusqu'à Noël, puis part au ski avec les autres. La porte est restée toute seule.
 
-**Notes d'Agetha** : « Normalement, Frigy renonce. Fen entre à temps, et l'école reste debout. — A. » / « Normalement, Frigy renonce. Et Fen peut rentrer dormir. — A. »
+**Notes d'Agetha** : « Normalement, Frigy renonce. Fen entre à temps, et Alice retourne dormir. — A. » / « Normalement, Frigy renonce. Et quelqu'un reste toujours près de la porte. — A. »
 
 ### Et si le joueur…
 Chaque étape attend un **fait du monde**, jamais un ordre d'actions. Un fait déjà vrai la valide en silence : on peut trouver Frigy avant Usayuko, prendre le scalpel d'avance, pousser la sortie de secours avant l'infirmerie. Si personne n'aide Simon, il saute tout seul à la neuvième manche. Si l'on ne coupe pas le cordon à temps, la clé tombe sur la scène et elle est à ramasser, avec Alice en vraie forme dans les couloirs. Une mort fait reprendre à la même étape ; les alliés, les portes cassées et la colère restent.
@@ -236,14 +236,39 @@ Le sang et les membres arrachés, sur les **adultes** seulement (les surveillant
 ### Où c'est
 `js/bandes/bal/histoire.js` (étapes), `attaque.js` (étape 4), `fins.js` (duel et fins), `allies.js`, `fen.js`, `figurants.js`, `danse.js` (gestes), `textes.js` (tous les textes). L'histoire est vérifiée par `test/scenarios_bal.mjs`.
 
-## 6 ter. Cassette 03 : « LES TRACES DU RETOUR » (10 à 15 minutes, version 0.6)
+## 6 ter. Cassette 03 : « LES TRACES DU RETOUR » (refaite en 0.7)
 
-La règle : **tes pas te trahissent**. On est Shoda, petite, sans arme. Deux dangers opposés : Werewolf suit les empreintes de près, ∆iden voit de loin et ne parle pas. La fin dépend de ce que l'on a appris : rentrer par l'eau ou laisser une piste jusqu'aux autres.
+La règle : **tu es une proie**. On est Shoda, petite, sans arme, l'étoile de Simon pour seule lampe. La nuit est noire, on ne voit pas venir. Deux dangers opposés :
 
-- Joueur qui fonce : Werewolf coupe la route, ∆iden tire deux fois.
-- Joueur qui tourne en rond : elle s'énerve, anticipe, lance son grappin.
-- Joueur qui reste caché : elle fouille les rochers un par un.
-- Les morts d'élèves ne sont jamais montrées : le noir, une date, un silence.
+- **Werewolf** joue avec nous. Elle suit les empreintes, saute d'arbre en arbre (la neige qui tombe des branches prévient), lance des rochers et des troncs, plaque, puis nous laisse repartir pour continuer. La roche et l'eau coupent la piste, les boules de Simon l'éblouissent.
+- **∆iden** ne parle pas. Son bois est piégé : collets, fils tendus, fosses sous la neige trop lisse, mâchoires. Ses lunettes brillent dans le noir. Il faut couvrir l'étoile, se baisser, et ouvrir la cage de Fen.
+
+Étapes : `bus`, `foret`, `abattis`, `clairiere`, `cabane`, `grotte`, `fen`, `bois`, `fuite`, `retour`, puis la fin.
+
+**Fins** : le mot est déchiré, Fen n'a que « route 99 ». Les secours arrivent le 13 janvier au lieu du 9. Tout le monde rentre, sauf Shawn, qui a de la fièvre : Karl Hyuto signe pour lui. C'est la cassette 04. Selon que l'on rentre par la neige ou par le ruisseau, Werewolf suit jusqu'au bus ou non.
+
+## 6 quater. Cassette 04 : « QUI EST SHAWN ? » (version 0.7)
+
+La règle : **tes yeux te mentent, et il s'en sert**. On est Ashura, qui se réveille sur une table. Hyuto dit qu'il est son père.
+
+- **Vision assistée** : claire, bien rangée, tout est étiqueté. Mais Hyuto voit ce que l'on voit, et il s'efface de l'image : il ne reste qu'une étiquette « RIEN À SIGNALER » là où il se tient.
+- **Vision brute** (touche F) : sombre, sale, vraie. On lit ce qui est écrit pour de bon, et on le voit, lui. Yeux coupés, accroupi, immobile, il ne nous trouve pas.
+
+| Étape | Objectif | Ce qui se passe |
+| --- | --- | --- |
+| `reveil` | Suis la lumière du regard | Réglage des yeux, jusqu'à son visage : « FAMILLE ». Trois portraits deviennent « DANGER ». Il dit bonne nuit, puis il est encore là. |
+| `sortir` | Ouvre la porte du bloc | Les sangles, le câble bleu. |
+| `couloir` | Retrouve les trois bandes | Elly à l'interphone. Dans l'ordre que l'on veut : la réserve (faisceaux), la réparation (Lysia, yeux rouges puis bleus), la chambre froide (le tiroir). Hyuto fait sa ronde, écoute, fouille, retient les cachettes. |
+| `operation` | Passe les bandes dans l'ordre | Trois prises d'une caméra de surveillance. Shawn et Elly libèrent Lysia ; Shawn malade dit oui ; « Quel est ton nom ? » |
+| `choix` | Réponds | Il est derrière nous. « Qui est Shawn ? » |
+| `traque` | Appelle l'ascenseur | Le courant saute. Il court. |
+| `raven` | — | Onze jours plus tard. Raven frappe Hyuto. « Ashura. Protège ton père. » Les jambes bougent toutes seules. |
+
+**Fins** : « La version de père », « Deux noms », « Dans la jambe gauche » (la bande cachée se glisse en vision brute, au moment de répondre). Les trois finissent pareil pour la Terre : Raven a une troisième voix dans la tête, et Yiero a trouvé son corps.
+**Note d'Agetha** : « Normalement, Ashura lui tient tête. Une phrase, et Raven devient son ami. — A. »
+Au retour, la bande ressort à moitié et la touche « Rembobiner » s'appelle « Renommer » pendant neuf secondes. « Ce nom est déjà pris. »
+
+Fichiers : `js/bandes/labo/` (`index.js` étapes, `hyuto.js` le tueur, `vision.js` les deux visions, `decor.js`, `textes.js`).
 
 ## 7. L'école, un seul bâtiment pour deux époques
 
@@ -259,3 +284,5 @@ Si le joueur tourne autour d'une table ou d'un meuble pendant une poursuite, Sim
 
 - Un personnage visible est fait d'après le dessin que l'utilisateur a donné, jamais d'après un texte ou un modèle d'un autre jeu. Sans dessin, il n'est pas montré.
 - Un personnage retiré à sa demande n'existe plus nulle part : ni image, ni nom, ni allusion.
+- **Shoda** : peau noire, pics de cheveux noirs et bleu nuit rejetés en arrière, casque blanc, un œil blanc plissé (l'autre sous la mèche), grand col noir, veste blanche ouverte, gants sombres, pantalon très évasé, grosses chaussures blanches. Le personnage au visage pâle, aux cheveux de flamme et à l'étoile est une forme de **Simon**, pas elle.
+- Usayuko est un garçon : voix de garçon, « il ».
