@@ -97,7 +97,7 @@ export class Fen {
   // ── où elle est, selon l'histoire
   va(lieu) {
     const F = this.F, c = this.c; if (this.lieu === lieu) return; this.lieu = lieu; this.bas = 0; this.bras.G.but = this.bras.D.but = 0; this.wV = null; this.oeil = null; this.clip && c.stop(this.clip, .2); this.clip = null; c.chemin = null; c.montre(lieu !== 'loin'); const joue = (n, o) => { this.clip = n; c.geste(n, { boucle: true, fondu: .3, ...o }); };
-    if (lieu === 'fenetre') { c.place(FEN.x + .02, FEN.z + (this.phase === 'ferme' ? 1.27 : .80), PI, 0); this.bas = 1; this.main('G', new V(FEN.x - .42, .98, -3.46), 3); c.humeur('triste'); } if (lieu === 'assise') { c.place(FEN.x - 1.2, FEN.z + 2.4, .35, 0); joue('assis'); c.humeur('fatigue'); } if (lieu === 'porte') { c.place(.4, -50.05, 0, 0); c.humeur('serre'); } if (lieu === 'vitre') c.montre(false);
+    if (lieu === 'fenetre') { c.place(FEN.x + .02, FEN.z + (this.phase === 'ferme' ? 1.27 : .80), PI, 0); this.bas = 1; this.main('G', new V(FEN.x - .42, .98, -3.46), 3); c.humeur('triste'); } if (lieu === 'assise') { c.place(FEN.x - 1.2, FEN.z + 2.4, .35, 0); joue('cache'); c.humeur('fatigue'); } if (lieu === 'porte') { c.place(.4, -50.05, 0, 0); c.humeur('serre'); } if (lieu === 'vitre') c.montre(false);
   }
   regleLieu() { const k = this.F.e.etape; if (this.lieu === 'scene' || this.lieu === 'ronde') return; if (k === 'fenetre') this.va('fenetre'); else if (['couloir', 'bal', 'princesse'].includes(k)) this.va(this.phase === 'finie' || k !== 'couloir' ? 'assise' : 'suivre'); else if (VITRES.includes(k)) this.va('vitre'); else if (PORTE.includes(k)) this.va('porte'); else this.va('loin'); }
   derriere(oui) { if (oui) this.va('porte'); this.aux = !!oui; }

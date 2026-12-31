@@ -61,9 +61,11 @@ export const REPLIQUES = {
   K06: { ...C, t: 'Démarre. Démarre !' },
   K07: { ...C, t: 'Trop haut. Je me casse une jambe.', si: 'devant le balcon enchaîné' },
   // ── la fin
-  Z01: { ...D, canal: 'hp', t: 'C’est Daniel. On est arrivés.' },
-  Z02: { ...D, canal: 'hp', t: 'On est chez Aiden, au chalet. Alice dort.' },
-  Z03: { ...D, canal: 'hp', t: 'Rappelle-moi, Claire.' },
+  Z01: { ...D, canal: 'hp', t: 'Claire ? C’est Daniel. On est bien arrivés.' },
+  Z02: { ...D, canal: 'hp', t: 'On est au chalet, à la montagne. Alice dort.' },
+  Z03: { ...D, canal: 'hp', t: 'Si Simon passe… lui dis surtout pas où on est.' },
+  Z04: { ...S, t: 'Alice. Au chalet.', si: 'il a tout entendu' },
+  Z05: { ...S, t: 'Il va revenir la chercher. J’attends.', si: 'l’autre fin : le répondeur est débranché, il parle de Daniel et de Claire' },
 };
 // verbe + chose + lieu, six mots environ. Un seul à la fois.
 export const OBJECTIFS = {
@@ -92,8 +94,8 @@ export const CONSEILS = {
 };
 export const CARTONS = {
   debut: [['18 août.', 'La maison de Daniel.'], ['Tu es Claire.', 'Tu vis ici.']],
-  fin: [['Claire s’en est sortie.'], ['Au lever du jour,', 'Simon a trouvé Alice.']],
-  cachee: [['Claire s’en est sortie.'], ['Simon a trouvé Alice quand même.', 'Il a mis trois jours de plus.']],
+  fin: [['Claire s’en est sortie.'], ['Simon a tout entendu.', 'Il est allé au chalet, et il a pris Alice.'], ['Il l’a donnée à ceux qui le contrôlent.'], ['En octobre, on les a rendus tous les deux.', 'Simon ne se souvenait de rien.'], ['Alice, elle, n’était plus la même.']],
+  cachee: [['Claire s’en est sortie.'], ['Sans le message, Simon ne savait pas où aller.', 'Alors il a attendu Daniel.'], ['Trois jours après, Daniel est rentré.', 'Simon l’a suivi jusqu’au chalet.'], ['En octobre, on a rendu Alice.', 'Elle n’était plus la même.']],
 };
-export const NOTE_AGETHA = 'Normalement Daniel est là. Il l’arrête. Simon rentre à la maison un jour. Dix minutes, ça change tout. — A.';
+export const NOTE_AGETHA = 'Normalement, Daniel est là. Il arrête Simon, et personne ne touche à Alice. — A.';
 export const FINS = { matin: 'Au lever du jour', jours: 'Trois jours de plus' };

@@ -4,58 +4,61 @@ import os, sys
 sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from outils_quatre import *
 ENCRE = '#17111f'; NOIR, VESTE, CLAIR, PANT, GRIS = '#322b3e', '#3b3348', '#e4dfe4', '#5a5660', '#979198'
-def fabrique():
+def fabrique(autre=None):
+    """autre(s, M, Hc, R, os_ch, TT) : la variante Shoda (shoda.py) pose ses propres cheveux et rend son visage."""
     s = rig(H=1.80, tete=.365, epaule=.134, hanche=.090, jambe=.490, bras=.258, avant=.240, main=.108, pied=.24, cou=.03); M = []; ny, hy, sy = s.ny, s.hy, s.sy; Hc = V3(0, ny + .178, -.002); R = V3(.206, .184, .186); tp = crane(Hc, R); ch = {}
     K = .000700; D = releve(486, 640, K, Hc)  # pixels du dessin (tête agrandie deux fois)
     TT = tete_ronde(Hc, R * [.985, 1, 1], CLAIR, .06, .045, pointu=.05, bas=1.10); M.append(TT); M.append(tuyau('cou', [(0, ny + .05, -.01), (0, sy - .06, -.012)], [(0, .05, .048), (1, .056, .05)], CLAIR, ['tete', 'cou', 'torse'], n=12, anneaux=4, plume=.5))
     # ── cheveux : aplats, presque aucun trait à l'intérieur, comme sur le dessin ──
-    calotte = boule('calotte', Hc + [0, .010, -.012], R * [1.07, 1.10, 1.10], NOIR, 'tete', n=28, m=18, deforme=lambda d: 1 - .20 * ss(.0, .16, d[:, 2] - .22 - .62 * np.maximum(d[:, 1], 0) ** 1.4 + .35 * np.maximum(-d[:, 1], 0))); M.append(calotte)
     def os_ch(nom, pts):
         l = []; p = 'tete'
         for i in range(len(pts) - 1): o = f'{nom}{i}'; s.os(o, p, pts[i], pts[i + 1]); p = o; l.append(o)
         ch[nom] = l; return ('chaine', ['tete', *l])
-    dev = casque(Hc, R[0] * 1.10, R[1] * 1.14, R[2] * 1.10)
-    def pm(P, T):  # peint : fond + quelques traits du dessin
-        q = plan(P, D); return lambda c: (c.fond(NOIR), [c.trait(q(t), e, ENCRE, pr) for t, e, pr in T])
-    def piece(nom, px, z0, T, traits=(), att='tete', **k): P = D(px); M.append(galbe(nom, P, z0, T, pm(P, traits), att, **k)); return P
-    # frange d'un seul tenant : mèche balayée à gauche, pointe entre les yeux, rideau rond sur l'œil gauche
-    FR = [(330, 330), (245, 350), (228, 410), (190, 480), (120, 565), (30, 635), (95, 655), (180, 655), (245, 630), (312, 585), (320, 620), (348, 670), (398, 738), (455, 778), (458, 715), (474, 655), (487, 696), (500, 640), (556, 520), (566, 565), (586, 625), (622, 680), (668, 704), (735, 706), (790, 600), (800, 530), (750, 470), (640, 405), (540, 370), (430, 345)]
-    z = lambda x, y: dev(x, y) + .004 + .05 * np.clip((Hc[0] - .19 - x) / .13, 0, 1); a = os_ch('ch_balai', [V3(*D([(210, 500)])[0], .105), V3(*D([(130, 580)])[0], .060), V3(*D([(30, 635)])[0], .050)])
-    piece('frange', FR, z, .040, [([(312, 500), (312, 545), (318, 600)], 6.5, (.1, .8, 1)), ([(536, 512), (506, 570), (484, 640)], 6, (.3, 1, .6)), ([(556, 520), (552, 505)], 4, (1, .1)), ([(718, 548), (704, 600), (712, 680)], 6, (.1, 1, .5)), ([(420, 352), (370, 370), (330, 388)], 5, (.1, 1, .1))], a, pas=.0205)
-    # tempe gauche : longue mèche devant l'oreille, trois pointes fines sur la joue
-    TG = [(742, 640), (738, 720), (712, 790), (676, 836), (618, 856), (556, 838), (588, 880), (640, 898), (700, 890), (668, 912), (610, 920), (650, 950), (690, 944), (672, 984), (700, 966), (722, 922), (738, 900), (736, 932), (764, 900), (800, 880), (796, 820), (804, 740), (800, 600), (780, 560)]
-    a = os_ch('ch_tempeG', [V3(*D([(765, 700)])[0], .055), V3(*D([(735, 830)])[0], .080), V3(*D([(690, 960)])[0], .100)]); piece('tempeG', TG, lambda x, y: .072 + .034 * np.clip((Hc[1] - .02 - y) / .20, 0, 1) - np.clip(x - .16, 0, 1) * .6, .020, [([(700, 838), (660, 866), (600, 862)], 4.5, (1, .7, .1))], a, pas=.0150, arete=.4, vif=30)
-    # tempe droite : mèches qui rebiquent vers l'extérieur, bouts effilés
-    TD = [(300, 640), (225, 680), (205, 740), (150, 812), (70, 874), (150, 850), (205, 822), (150, 860), (126, 915), (128, 975), (164, 1036), (160, 985), (185, 930), (222, 900), (212, 950), (168, 1000), (222, 988), (264, 948), (290, 890), (300, 800)]
-    a = os_ch('ch_tempeD', [V3(*D([(250, 740)])[0], .03), V3(*D([(200, 850)])[0], .045), V3(*D([(160, 1000)])[0], .055)]); piece('tempeD', TD, lambda x, y: .046 + .022 * np.clip((Hc[1] - .06 - y) / .2, 0, 1), .024, [([(215, 815), (180, 825), (150, 850)], 5, (1, .8, .1))], a, pas=.0160, arete=.35, vif=30)
-    # trois ailerons du dessin : vus de face, ce contour ; vus de côté, ils filent en arrière
-    F1 = [(300, 345), (380, 305), (470, 258), (560, 215), (645, 188), (750, 190), (860, 214), (930, 245), (968, 272), (890, 300), (826, 345), (780, 402), (770, 500), (600, 470), (420, 420)]
-    F2 = [(640, 400), (780, 398), (880, 425), (985, 474), (1085, 545), (1130, 640), (1165, 745), (1080, 725), (985, 712), (902, 708), (850, 760), (740, 700)]
-    F3 = [(760, 600), (902, 700), (985, 790), (1085, 890), (1066, 1000), (1035, 1092), (1000, 1012), (940, 932), (865, 850), (800, 800)]
-    for i, (F, T, z, w, pts) in enumerate(((F1, .085, lambda x, y: .000 - .95 * np.maximum(x - .03, 0), .075, ((700, 300), (830, 270), (968, 272))), (F2, .085, lambda x, y: -.035 - .80 * np.maximum(x - .10, 0), .075, ((860, 540), (1000, 600), (1165, 745))), (F3, .075, lambda x, y: -.055 - .72 * np.maximum(x - .12, 0), .065, ((900, 780), (990, 880), (1035, 1090))))):
-        a = os_ch(f'ch_aile{i}', [V3(*p, z(p[0], p[1])) for p in D(pts)]); piece(f'aile{i}', F, z, T * .8, (), a, larg=w, dos=.9, pas=.030, arete=.75, vif=24)
-    # tout l'arrière d'un seul tenant : la nappe part sous le casque et fait le tour, sans couture ni trou
-    def nappe_ch(nom, LL, idx, n_os=2, **k):
-        n = len(LL); a = ['tete']; k = dict(dict(haut=14., k0=1.05, k=1.15), **k); _, f = chevelure(nom, Hc, R, LL, NOIR, 'tete', **k)
-        for i in idx: a += os_ch(f'ch_{nom}{i}_', [f(2 * i, u) for u in np.linspace(.62, 1, n_os + 1)])[1][1:]
-        M.extend(chevelure(nom, Hc, R, LL, chev_peint(NOIR, n // 2 + 1, ENCRE, 7), ('chaine', a), **k)[0])
-    nappe_ch('nuque', [(52, -.04, 1.08), (62, -.135, 1.10), (74, -.10, 1.12), (88, -.245, 1.20), (102, -.135, 1.16), (118, -.315, 1.34, 4), (134, -.165, 1.18), (150, -.345, 1.42, 4), (164, -.185, 1.2), (180, -.375, 1.46), (196, -.185, 1.2), (211, -.350, 1.42, -3), (227, -.165, 1.18), (243, -.315, 1.34, -4), (258, -.135, 1.16), (272, -.245, 1.20), (286, -.10, 1.12), (298, -.135, 1.10), (308, -.04, 1.08)], (3, 5, 7, 9, 11, 13, 15), creux=.075, nt=10)
-    # hérisson : grandes lames qui partent en arrière, de profil comme de dos
-    def pique(nom, P, w, e=.62, **k):
-        P = [V3(*p) for p in P]; a = os_ch('ch_' + nom, [P[1], P[2], P[3]]); M.append(lame(nom, P, w, e, k.get('de', (0, .55, -1)), lambda c: (c.fond(NOIR), c.trait([(90, .30), (86, .62), (90, .92)], 6, ENCRE, (.1, 1, .1))), a, n=8, c=8, net=.25, dos=.9, feuille='pique'))
-    H_ = lambda x, y, z: Hc + [x, y, z]
-    pique('p_haut', [H_(.02, .13, -.05), H_(.03, .235, -.20), H_(.03, .235, -.36), H_(.01, .165, -.50)], [.09, .100, .062, 0])
-    pique('p_mil', [H_(-.05, .04, -.10), H_(-.09, .095, -.25), H_(-.12, .060, -.39), H_(-.15, -.050, -.52)], [.09, .095, .060, 0], de=(-.45, .5, -1))
-    pique('p_milG', [H_(.08, .02, -.10), H_(.12, .055, -.25), H_(.15, .010, -.37), H_(.17, -.105, -.47)], [.08, .088, .056, 0], de=(.45, .5, -1))
-    pique('p_bas', [H_(.0, -.05, -.12), H_(-.02, -.055, -.27), H_(-.03, -.130, -.38), H_(-.04, -.270, -.44)], [.08, .085, .055, 0])
-    # épi en croissant et sa petite pointe
-    e = lambda x, y, z=.03: V3(*D([(x, y)])[0], z); P = [e(372, 350, .06), e(312, 285, .05), e(282, 200), e(300, 115), e(368, 55), e(440, 40), e(506, 64)]; a = os_ch('ch_epi', [P[0], P[2], P[4]]); M.append(lame('epi', P, [.006, .013, .021, .022, .017, .010, 0], .55, (0, .1, 1), NOIR, a, n=20, plume=1.2)); M.append(lame('epi2', [e(370, 352, .06), e(400, 305, .05), e(455, 250, .04), e(516, 190, .03)], [.012, .020, .013, 0], .6, (0, .2, 1), NOIR, 'tete', n=9))
-    # ── casque audio : bande blanche fine au centre, écouteurs ──
-    AR = lambda P: [(x / 1.1 + 20, y / 1.1) for x, y in P]; M.append(bandeau_pose([m for m in M if m.nom in ('calotte', 'frange', 'aile0')], D(AR([(316, 432), (370, 410), (440, 400), (540, 407), (640, 428), (715, 466), (775, 510), (826, 552)])), np.array([.05, .4, .75, 1., 1.05, .95, .6, .05]) * .0185, CLAIR, 'tete'))
-    for g in (1, -1):  # écouteurs : deux morceaux à facettes, serrés contre la tête
-        o = Hc + [g * R[0] * 1.105, .004, .012]; q = nz(V3(.30 * g, 0, 1)); hx = q * -g
-        A1 = [(-.050, .040), (-.026, .078), (.022, .086), (.050, .046), (.052, -.022), (.026, -.052), (-.030, -.046), (-.052, -.012)]; A2 = [(-.034, -.052), (.024, -.060), (.040, -.082), (.030, -.112), (-.022, -.108), (-.040, -.080)]
-        M.append(facettes(extrude('coque', A1, .034, .012, (o, hx, (-.10 * g, 1, 0)), lambda c: (c.fond(CLAIR), c.ligne([(.70, -.1), (.80, .30), (.80, .72), (.62, 1.1)], 6)), 'tete'))); M.append(facettes(extrude('coque2', A2, .028, .010, (o, hx, (-.10 * g, 1, 0)), CLAIR, 'tete')))
+    V_ = autre(s, M, Hc, R, os_ch, TT) if autre else None
+    if not autre:
+        calotte = boule('calotte', Hc + [0, .010, -.012], R * [1.07, 1.10, 1.10], NOIR, 'tete', n=28, m=18, deforme=lambda d: 1 - .20 * ss(.0, .16, d[:, 2] - .22 - .62 * np.maximum(d[:, 1], 0) ** 1.4 + .35 * np.maximum(-d[:, 1], 0))); M.append(calotte)
+        dev = casque(Hc, R[0] * 1.10, R[1] * 1.14, R[2] * 1.10)
+        def pm(P, T):  # peint : fond + quelques traits du dessin
+            q = plan(P, D); return lambda c: (c.fond(NOIR), [c.trait(q(t), e, ENCRE, pr) for t, e, pr in T])
+        def piece(nom, px, z0, T, traits=(), att='tete', **k): P = D(px); M.append(galbe(nom, P, z0, T, pm(P, traits), att, **k)); return P
+        # frange d'un seul tenant : mèche balayée à gauche, pointe entre les yeux, rideau rond sur l'œil gauche
+        FR = [(330, 330), (245, 350), (228, 410), (190, 480), (120, 565), (30, 635), (95, 655), (180, 655), (245, 630), (312, 585), (320, 620), (348, 670), (398, 738), (455, 778), (458, 715), (474, 655), (487, 696), (500, 640), (556, 520), (566, 565), (586, 625), (622, 680), (668, 704), (735, 706), (790, 600), (800, 530), (750, 470), (640, 405), (540, 370), (430, 345)]
+        z = lambda x, y: dev(x, y) + .004 + .05 * np.clip((Hc[0] - .19 - x) / .13, 0, 1); a = os_ch('ch_balai', [V3(*D([(210, 500)])[0], .105), V3(*D([(130, 580)])[0], .060), V3(*D([(30, 635)])[0], .050)])
+        piece('frange', FR, z, .040, [([(312, 500), (312, 545), (318, 600)], 6.5, (.1, .8, 1)), ([(536, 512), (506, 570), (484, 640)], 6, (.3, 1, .6)), ([(556, 520), (552, 505)], 4, (1, .1)), ([(718, 548), (704, 600), (712, 680)], 6, (.1, 1, .5)), ([(420, 352), (370, 370), (330, 388)], 5, (.1, 1, .1))], a, pas=.0205)
+        # tempe gauche : longue mèche devant l'oreille, trois pointes fines sur la joue
+        TG = [(742, 640), (738, 720), (712, 790), (676, 836), (618, 856), (556, 838), (588, 880), (640, 898), (700, 890), (668, 912), (610, 920), (650, 950), (690, 944), (672, 984), (700, 966), (722, 922), (738, 900), (736, 932), (764, 900), (800, 880), (796, 820), (804, 740), (800, 600), (780, 560)]
+        a = os_ch('ch_tempeG', [V3(*D([(765, 700)])[0], .055), V3(*D([(735, 830)])[0], .080), V3(*D([(690, 960)])[0], .100)]); piece('tempeG', TG, lambda x, y: .072 + .034 * np.clip((Hc[1] - .02 - y) / .20, 0, 1) - np.clip(x - .16, 0, 1) * .6, .020, [([(700, 838), (660, 866), (600, 862)], 4.5, (1, .7, .1))], a, pas=.0150, arete=.4, vif=30)
+        # tempe droite : mèches qui rebiquent vers l'extérieur, bouts effilés
+        TD = [(300, 640), (225, 680), (205, 740), (150, 812), (70, 874), (150, 850), (205, 822), (150, 860), (126, 915), (128, 975), (164, 1036), (160, 985), (185, 930), (222, 900), (212, 950), (168, 1000), (222, 988), (264, 948), (290, 890), (300, 800)]
+        a = os_ch('ch_tempeD', [V3(*D([(250, 740)])[0], .03), V3(*D([(200, 850)])[0], .045), V3(*D([(160, 1000)])[0], .055)]); piece('tempeD', TD, lambda x, y: .046 + .022 * np.clip((Hc[1] - .06 - y) / .2, 0, 1), .024, [([(215, 815), (180, 825), (150, 850)], 5, (1, .8, .1))], a, pas=.0160, arete=.35, vif=30)
+        # trois ailerons du dessin : vus de face, ce contour ; vus de côté, ils filent en arrière
+        F1 = [(300, 345), (380, 305), (470, 258), (560, 215), (645, 188), (750, 190), (860, 214), (930, 245), (968, 272), (890, 300), (826, 345), (780, 402), (770, 500), (600, 470), (420, 420)]
+        F2 = [(640, 400), (780, 398), (880, 425), (985, 474), (1085, 545), (1130, 640), (1165, 745), (1080, 725), (985, 712), (902, 708), (850, 760), (740, 700)]
+        F3 = [(760, 600), (902, 700), (985, 790), (1085, 890), (1066, 1000), (1035, 1092), (1000, 1012), (940, 932), (865, 850), (800, 800)]
+        for i, (F, T, z, w, pts) in enumerate(((F1, .085, lambda x, y: .000 - .95 * np.maximum(x - .03, 0), .075, ((700, 300), (830, 270), (968, 272))), (F2, .085, lambda x, y: -.035 - .80 * np.maximum(x - .10, 0), .075, ((860, 540), (1000, 600), (1165, 745))), (F3, .075, lambda x, y: -.055 - .72 * np.maximum(x - .12, 0), .065, ((900, 780), (990, 880), (1035, 1090))))):
+            a = os_ch(f'ch_aile{i}', [V3(*p, z(p[0], p[1])) for p in D(pts)]); piece(f'aile{i}', F, z, T * .8, (), a, larg=w, dos=.9, pas=.030, arete=.75, vif=24)
+        # tout l'arrière d'un seul tenant : la nappe part sous le casque et fait le tour, sans couture ni trou
+        def nappe_ch(nom, LL, idx, n_os=2, **k):
+            n = len(LL); a = ['tete']; k = dict(dict(haut=14., k0=1.05, k=1.15), **k); _, f = chevelure(nom, Hc, R, LL, NOIR, 'tete', **k)
+            for i in idx: a += os_ch(f'ch_{nom}{i}_', [f(2 * i, u) for u in np.linspace(.62, 1, n_os + 1)])[1][1:]
+            M.extend(chevelure(nom, Hc, R, LL, chev_peint(NOIR, n // 2 + 1, ENCRE, 7), ('chaine', a), **k)[0])
+        nappe_ch('nuque', [(52, -.04, 1.08), (62, -.135, 1.10), (74, -.10, 1.12), (88, -.245, 1.20), (102, -.135, 1.16), (118, -.315, 1.34, 4), (134, -.165, 1.18), (150, -.345, 1.42, 4), (164, -.185, 1.2), (180, -.375, 1.46), (196, -.185, 1.2), (211, -.350, 1.42, -3), (227, -.165, 1.18), (243, -.315, 1.34, -4), (258, -.135, 1.16), (272, -.245, 1.20), (286, -.10, 1.12), (298, -.135, 1.10), (308, -.04, 1.08)], (3, 5, 7, 9, 11, 13, 15), creux=.075, nt=10)
+        # hérisson : grandes lames qui partent en arrière, de profil comme de dos
+        def pique(nom, P, w, e=.62, **k):
+            P = [V3(*p) for p in P]; a = os_ch('ch_' + nom, [P[1], P[2], P[3]]); M.append(lame(nom, P, w, e, k.get('de', (0, .55, -1)), lambda c: (c.fond(NOIR), c.trait([(90, .30), (86, .62), (90, .92)], 6, ENCRE, (.1, 1, .1))), a, n=8, c=8, net=.25, dos=.9, feuille='pique'))
+        H_ = lambda x, y, z: Hc + [x, y, z]
+        pique('p_haut', [H_(.02, .13, -.05), H_(.03, .235, -.20), H_(.03, .235, -.36), H_(.01, .165, -.50)], [.09, .100, .062, 0])
+        pique('p_mil', [H_(-.05, .04, -.10), H_(-.09, .095, -.25), H_(-.12, .060, -.39), H_(-.15, -.050, -.52)], [.09, .095, .060, 0], de=(-.45, .5, -1))
+        pique('p_milG', [H_(.08, .02, -.10), H_(.12, .055, -.25), H_(.15, .010, -.37), H_(.17, -.105, -.47)], [.08, .088, .056, 0], de=(.45, .5, -1))
+        pique('p_bas', [H_(.0, -.05, -.12), H_(-.02, -.055, -.27), H_(-.03, -.130, -.38), H_(-.04, -.270, -.44)], [.08, .085, .055, 0])
+        # épi en croissant et sa petite pointe
+        e = lambda x, y, z=.03: V3(*D([(x, y)])[0], z); P = [e(372, 350, .06), e(312, 285, .05), e(282, 200), e(300, 115), e(368, 55), e(440, 40), e(506, 64)]; a = os_ch('ch_epi', [P[0], P[2], P[4]]); M.append(lame('epi', P, [.006, .013, .021, .022, .017, .010, 0], .55, (0, .1, 1), NOIR, a, n=20, plume=1.2)); M.append(lame('epi2', [e(370, 352, .06), e(400, 305, .05), e(455, 250, .04), e(516, 190, .03)], [.012, .020, .013, 0], .6, (0, .2, 1), NOIR, 'tete', n=9))
+        # ── casque audio : bande blanche fine au centre, écouteurs ──
+        AR = lambda P: [(x / 1.1 + 20, y / 1.1) for x, y in P]; M.append(bandeau_pose([m for m in M if m.nom in ('calotte', 'frange', 'aile0')], D(AR([(316, 432), (370, 410), (440, 400), (540, 407), (640, 428), (715, 466), (775, 510), (826, 552)])), np.array([.05, .4, .75, 1., 1.05, .95, .6, .05]) * .0185, CLAIR, 'tete'))
+        for g in (1, -1):  # écouteurs : deux morceaux à facettes, serrés contre la tête
+            o = Hc + [g * R[0] * 1.105, .004, .012]; q = nz(V3(.30 * g, 0, 1)); hx = q * -g
+            A1 = [(-.050, .040), (-.026, .078), (.022, .086), (.050, .046), (.052, -.022), (.026, -.052), (-.030, -.046), (-.052, -.012)]; A2 = [(-.034, -.052), (.024, -.060), (.040, -.082), (.030, -.112), (-.022, -.108), (-.040, -.080)]
+            M.append(facettes(extrude('coque', A1, .034, .012, (o, hx, (-.10 * g, 1, 0)), lambda c: (c.fond(CLAIR), c.ligne([(.70, -.1), (.80, .30), (.80, .72), (.62, 1.1)], 6)), 'tete'))); M.append(facettes(extrude('coque2', A2, .028, .010, (o, hx, (-.10 * g, 1, 0)), CLAIR, 'tete')))
     # ── gilet ──
     def pg(c):
         c.fond(VESTE)
@@ -78,7 +81,7 @@ def fabrique():
     S_ = lambda P: [((x - 555) * .00056, (255 - y) * .00058) for x, y in P]
     et = S_([(405, 58), (452, 102), (492, 158), (518, 196), (555, 188), (592, 196), (628, 164), (674, 118), (727, 80), (706, 138), (672, 184), (640, 218), (634, 258), (622, 292), (634, 340), (647, 408), (606, 366), (578, 318), (555, 322), (530, 318), (492, 352), (424, 412), (440, 356), (464, 304), (482, 270), (472, 228), (436, 166)])
     def pe(c): c.fond('#f4eff8'); m = np.array(et); mn, mx = m.min(0), m.max(0); o = (0 - mn) / (mx - mn); q = lambda r, n=22: [(o[0] + math.cos(a) * r / (mx - mn)[0], 1 - o[1] - math.sin(a) * r / (mx - mn)[1]) for a in np.linspace(0, 2 * np.pi, n)]; c.forme(q(.0245), VESTE, trait=6)
-    M.append(extrude('etoile', et, .014, .004, ((.100, sy - .110, .116), (1, 0, -.30), (0, 1, .06)), pe, 'torse', brille=.8))
+    M.append(extrude('etoile', et, .014, .004, ((.100, sy - .110, .116), (1, 0, -.30), (0, 1, .06)), pe, 'torse', brille=.8, lueur=.35 if autre else 0.))
     # ── manches ──
     a, b, w = s.P['bras_G'], s.P['avant_G'], s.P['main_G']; d = s.d; P = [a - d * .035 + [0, .004, 0], a, b, w - d * .004]
     def pm(c):
@@ -126,14 +129,15 @@ def fabrique():
     lg = [(-.050, -.05), (.050, -.05), (.072, .030), (.064, .054), (-.064, .054), (-.072, .030)]; SM.append(F.pose(extrude('langue', lg, .026, .008, ((0, .232, .425 * F.L), (1, 0, 0), (0, 1, .10)), lambda c: (c.fond(SO), c.forme([(.20, -.1), (.80, -.1), (.76, .44), (.66, .56), (.34, .56), (.24, .44)], BA, False, trait=6)), 'pied_G')))
     SM.append(F.pose(lame('tirant', [(0, .150, .03 * F.L), (0, .190, .0), (0, .222, -.03 * F.L), (0, .232, -.055 * F.L)], [.020, .020, .020, .017], .5, (0, .3, -1), BA, 'pied_G', n=6, c=6)))
     M += SM + [reflet(m) for m in SM]
-    # ── visage : relevé sur le dessin ──
-    U = vers_visage(s, TT, lambda P: D([(170 + x / 2, 480 + y / 2) for x, y in P])); IR, PU = '#332b3f', '#17111f'
-    G = oeil_trace(U, [(598, 530), (645, 486), (700, 448), (770, 414), (840, 398), (960, 394), (1070, 402), (1135, 450)], [(598, 538), (660, 580), (745, 622), (850, 648), (935, 618), (1015, 568), (1080, 505), (1135, 450)], .036, .024, (725, 490), [dict(p=[(664, 330), (826, 330), (822, 440), (800, 505), (764, 568), (724, 592), (690, 576), (664, 520), (654, 450)], col=IR), dict(p=[(706, 430), (744, 426), (762, 462), (738, 514), (710, 530), (692, 490)], col=PU)],
-        dans=[dict(p=[(838, 340), (862, 424), (912, 478), (1000, 504), (1100, 492), (1170, 440), (1100, 330)], col='#40364e', h=1), dict(p=[(842, 390), (864, 426), (914, 480), (1002, 506), (1104, 494)], l=.022, pr=[.6, 1, 1, .8], h=1)], ph=(.35, .8, 1, 1.25, 1.2, .7), pb=(.5, .9, 1.1, .8, .3), pend=1)
-    d_ = oeil_trace(U, [(108, 352), (150, 325), (235, 316), (310, 328), (372, 402), (425, 524)], [(108, 352), (118, 430), (150, 508), (210, 566), (262, 574), (345, 558), (425, 528)], .036, .024, (235, 450), [dict(p=[(176, 290), (302, 290), (303, 385), (275, 465), (243, 530), (225, 537), (205, 512), (182, 440)], col=IR)], ph=(.6, 1.2, 1.3, .9, .3), pb=(.3, .7, 1, 1, .4), pend=1)
-    V_ = dict(trait=ENCRE, peau=CLAIR, oeil=dict(x=.225, y=.640, l=.192, h=.165, blanc='#efeaf0', trace=G), oeilD=dict(trace=d_), base=dict(c=1.05, w=1.), bouche=dict(x=.02, y=.868, l=.105, t=.0145, trace=U(fin([(486, 762), (530, 790), (590, 800), (655, 788), (715, 752), (756, 708)], 18)), pr=[.4, .9, 1, 1, .8]))
+    if not autre:
+        # ── visage : relevé sur le dessin ──
+        U = vers_visage(s, TT, lambda P: D([(170 + x / 2, 480 + y / 2) for x, y in P])); IR, PU = '#332b3f', '#17111f'
+        G = oeil_trace(U, [(598, 530), (645, 486), (700, 448), (770, 414), (840, 398), (960, 394), (1070, 402), (1135, 450)], [(598, 538), (660, 580), (745, 622), (850, 648), (935, 618), (1015, 568), (1080, 505), (1135, 450)], .036, .024, (725, 490), [dict(p=[(664, 330), (826, 330), (822, 440), (800, 505), (764, 568), (724, 592), (690, 576), (664, 520), (654, 450)], col=IR), dict(p=[(706, 430), (744, 426), (762, 462), (738, 514), (710, 530), (692, 490)], col=PU)],
+            dans=[dict(p=[(838, 340), (862, 424), (912, 478), (1000, 504), (1100, 492), (1170, 440), (1100, 330)], col='#40364e', h=1), dict(p=[(842, 390), (864, 426), (914, 480), (1002, 506), (1104, 494)], l=.022, pr=[.6, 1, 1, .8], h=1)], ph=(.35, .8, 1, 1.25, 1.2, .7), pb=(.5, .9, 1.1, .8, .3), pend=1)
+        d_ = oeil_trace(U, [(108, 352), (150, 325), (235, 316), (310, 328), (372, 402), (425, 524)], [(108, 352), (118, 430), (150, 508), (210, 566), (262, 574), (345, 558), (425, 528)], .036, .024, (235, 450), [dict(p=[(176, 290), (302, 290), (303, 385), (275, 465), (243, 530), (225, 537), (205, 512), (182, 440)], col=IR)], ph=(.6, 1.2, 1.3, .9, .3), pb=(.3, .7, 1, 1, .4), pend=1)
+        V_ = dict(trait=ENCRE, peau=CLAIR, oeil=dict(x=.225, y=.640, l=.192, h=.165, blanc='#efeaf0', trace=G), oeilD=dict(trace=d_), base=dict(c=1.05, w=1.), bouche=dict(x=.02, y=.868, l=.105, t=.0145, trace=U(fin([(486, 762), (530, 790), (590, 800), (655, 788), (715, 752), (756, 708)], 18)), pr=[.4, .9, 1, 1, .8]))
     po = dict(repos=poses(s)); echelle(s, M, .91, po)
-    return s, M, dict(nom='Simon', visage=V_, chaines=list(ch.values()), poses=po, souples={c[0]: dict(raide=300, amorti=11, max=.22, poids=.02) if 'aile' in c[0] or '_p_' in c[0] or 'balai' in c[0] or 'epi' in c[0] else dict(raide=170, amorti=9, max=.40, poids=.25) for c in ch.values()}, encre=ENCRE)
+    return s, M, dict(nom='Shoda' if autre else 'Simon', visage=V_, chaines=list(ch.values()), poses=po, souples={c[0]: dict(raide=300, amorti=11, max=.22, poids=.02) if 'aile' in c[0] or '_p_' in c[0] or 'balai' in c[0] or 'epi' in c[0] else dict(raide=170, amorti=9, max=.40, poids=.25) for c in ch.values()}, encre=ENCRE)
 
 def poses(s):
     """La pose du dessin : appuyé, bassin déhanché, une jambe croisée devant l'autre, les deux mains dans les poches, tête penchée."""

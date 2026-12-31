@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { Forme } from '../../noyau/geo.js';
 import { papier } from '../../noyau/papier.js';
-import { choisitNote, sortisAvec, ressortis } from './textes.js';
+import { choisitNote, sortisAvec, ressortis, restes } from './textes.js';
 import { NOMS } from './allies.js';
 import { lim, mix, doux } from './danse.js';
 const V = THREE.Vector3, PI = Math.PI, hyp = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), $ = (x, y, z) => new V(x, y, z), vers = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
@@ -127,7 +127,7 @@ export class Duel {
   pose() { const F = this.F, a = F.porter.qui; if (!a) return; F.porter.lache('dehors'); const b = F.allies.de(a), J = F.joueur; F.allies.met(b, J.p.x + .9, J.p.z + .3, 0); F.allies.change(b, 'sorti'); b.c.geste('a_terre', { boucle: true, fondu: .1 }); if (!this.sortis.includes(a)) this.sortis.push(a); }
   *cartons(id) {
     const F = this.F, T = F.TEXTES.CARTONS; if (this.fini) return; this.fini = true; F.i.noir = F.noir = 1; F.commandes(false, false, 'fin'); choisitNote(id); const N_ = ['usayuko', 'lysia', 'frigy', 'simon'].filter(n => this.sortis.includes(n)).map(n => NOMS[n]), r = F.figurants.restants; F.journal('fin', { id, avec: N_, eleves: r });
-    try { for (const L of id === 'porte' ? T.cachee : T.fin) { F.hud.carton(L.map(l => l.replace('{noms}', sortisAvec(N_)).replace('{r}', ressortis(r)))); F.i.noir = F.noir = 1; yield 3; F.hud.carton(null); yield .35; } } finally { F.hud.carton(null); } F.dit('fin', { id });
+    try { for (const L of id === 'porte' ? T.cachee : T.fin) { if (L[0] === '{autres}' && !restes(N_.length)) continue; F.hud.carton(L.map(l => l.replace('{noms}', sortisAvec(N_)).replace('{autres}', restes(N_.length) || '').replace('{r}', ressortis(r)))); F.i.noir = F.noir = 1; yield 3; F.hud.carton(null); yield .35; } } finally { F.hud.carton(null); } F.dit('fin', { id });
   }
 
   // ── chaque image

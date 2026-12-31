@@ -198,11 +198,12 @@ export const voixAlice = k => { for (const id in REPLIQUES) if (REPLIQUES[id].q 
 // cartons de fin : {noms} et {r} sont remplis par fins.js
 export const CARTONS = {
   debut: [['30 octobre.', 'Le bal d’Halloween de l’école.'], ['Tu es Elly, l’infirmier.', 'Ce soir, tu es de garde.']],
-  fin: [['{noms}'], ['{r}'], ['Alice et Fen ne sont jamais remontées.'], ['Quand Yiero est venu, personne n’était assez fort.']],
-  cachee: [['Les quatre élèves ont dormi à l’infirmerie.'], ['Fen s’est assise devant la porte.'], ['Quand Yiero est venu, Fen n’a pas pu la quitter.']],
+  fin: [['{noms}'], ['{autres}'], ['{r}'], ['Fen est ressortie des gravats, vivante.', 'Alice, personne ne l’a retrouvée.'], ['L’école a fermé jusqu’à Noël.', 'Tout le monde est parti au ski.']],
+  cachee: [['Les quatre élèves ont dormi à l’infirmerie.'], ['Fen a gardé la porte d’Alice jusqu’à Noël.'], ['Après, tout le monde est parti au ski.', 'Fen aussi.'], ['La porte est restée toute seule.']],
 };
 const LETTRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze'];
 export const sortisAvec = L => !L.length ? 'Elly est sorti seul.' : `Elly est sorti avec ${L.length > 1 ? L.slice(0, -1).join(', ') + ' et ' : ''}${L[L.length - 1]}.`;
+export const restes = n => n >= 4 ? null : n === 3 ? 'On a sorti le quatrième des gravats. Vivant.' : 'On a sorti les autres des gravats. Vivants.';
 export const ressortis = r => r >= 12 ? 'Les douze élèves cachés sont ressortis.' : r === 1 ? 'Sur douze élèves cachés, un seul est ressorti.' : r <= 0 ? 'Aucun des élèves cachés n’est ressorti.' : `Sur douze élèves cachés, ${LETTRES[r]} sont ressortis.`;
 
 export const FEUILLES = {
@@ -219,7 +220,7 @@ export const INDICES = {
   code: 'Fen : deux coups, c’est oui. Un coup, c’est non.', photo: 'Sur la photo, une main tout en haut de la porte.', regle: 'Elle compte sur la scène, puis elle cherche.', refuge: 'Alice ne tue personne à l’infirmerie.', chaine: 'La chaîne d’Alice ferme la sortie de secours.', cle: 'La clé de la chaîne est au cou d’Alice.', plan: 'Simon lui saute dessus à « seize ». Je coupe le cordon.', frigy: 'C’est Frigy qui a mis la chaîne.',
 };
 // la note dépend de la fin : fins.js appelle choisitNote(id), et le local lit NOTE_AGETHA juste après
-export let NOTE_AGETHA = 'Normalement, Frigy renonce. Fen entre à temps, et l’école reste debout. — A.';
-export const NOTES_AGETHA = { ecole: NOTE_AGETHA, porte: 'Normalement, Frigy renonce. Et Fen peut rentrer dormir. — A.' };
+export let NOTE_AGETHA = 'Normalement, Frigy renonce. Fen entre à temps, et Alice retourne dormir. — A.';
+export const NOTES_AGETHA = { ecole: NOTE_AGETHA, porte: 'Normalement, Frigy renonce. Et quelqu’un reste toujours près de la porte. — A.' };
 export const choisitNote = id => { NOTE_AGETHA = NOTES_AGETHA[id] || NOTE_AGETHA; };
-export const FINS = { ecole: 'Plus personne', porte: 'Devant la porte' };
+export const FINS = { ecole: 'Sous les gravats', porte: 'Devant la porte' };
