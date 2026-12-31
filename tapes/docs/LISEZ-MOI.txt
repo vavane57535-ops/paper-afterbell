@@ -1,5 +1,5 @@
 THE KAATIEVERSE TAPES {VERSION}
-L'introduction, la cassette 01 : DANIEL N'EST PAS LÀ, et la cassette 02 : LA DERNIÈRE DANSE
+L'introduction et trois cassettes : 01 DANIEL N'EST PAS LÀ, 02 LA DERNIÈRE DANSE, 03 LES TRACES DU RETOUR
 
 LANCER LE JEU
 1. Clic droit sur le zip, puis « Extraire tout ». Le jeu ne démarre pas depuis l'intérieur du zip.
@@ -21,6 +21,7 @@ Cassette 01. Le soir, tu es Claire, seule dans la maison. La nuit, Simon te cher
 - La télé, la radio, la lumière : il va voir. Sers-t'en pour l'éloigner.
 - Le premier coup te blesse, et sa hache reste plantée un instant : cours. Le deuxième te tue.
 
+Cassette 03. Tu es Shoda, l'ombre de Simon. Le bus est coincé dans la neige : porte un mot à Fen, et fais attention à tes traces de pas.
 Cassette 02. Tu es Elly, le médecin de l'école, le soir du bal d'Halloween. Alice est venue jouer à cache-cache.
 - Elle compte jusqu'à vingt, puis elle cherche. Elle dit par où elle commence. Si elle rit avant, elle ment.
 - Elle voit et elle entend. Pour la semer : claque une porte en courant (E juste après l'avoir passée), tourne, cache-toi.

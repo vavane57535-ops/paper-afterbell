@@ -1,4 +1,4 @@
-# SPOILERS : les cassettes 01 et 02
+# SPOILERS : les cassettes 01, 02 et 03
 
 Ne lis pas la suite avant d'avoir terminé les cassettes au moins une fois.
 
@@ -68,3 +68,21 @@ Dans l'histoire d'origine, Frigy renonce à mettre la chaîne, et Fen entre à t
 - Caché, retiens ton souffle quand l'œil est à la fente, puis garde E appuyé quand la poignée bouge.
 - Caché plus de vingt secondes, elle va chercher des élèves. Tape dans la cachette : elle revient vers toi, eux sont saufs.
 - Trois flashs en deux minutes, et elle prend sa vraie forme.
+
+# La cassette 03
+
+Tu es Shoda, l'ombre de Simon. Dans l'histoire d'origine, Fen part avec le mot et les secours arrivent. Ici, le mot s'envole.
+
+## Le chemin
+
+1. **Le panneau** : sors du bus, lis-le, écris l'adresse sur le mot (maintenir).
+2. **La forêt** : suis les rubans rouges. Werewolf voit mal, mais suit les empreintes. Sur la roche ou dans l'eau, elle perd la piste. Si tu cours tout du long, elle te coupe la route. Les creux sous les rochers cachent, sauf si tes traces y mènent.
+3. **La clairière** : ∆iden vise tant que la lunette brille. Baisse-toi derrière un couvert, cours quand elle recharge. Le premier tir rate, le deuxième non. Contourne les petits tas de neige.
+4. **La cabane** : donne le mot à Fen. Il s'envole.
+5. **La grotte** : ramasse le mot, éteins la lanterne, glisse-toi dans une fente. Quand elle te tourne le dos, sors accroupi.
+6. **Le lac** : traverse-le en courant. Elle est trop lourde pour la glace.
+
+## Les deux fins
+
+- **Elle a suivi tes traces** : rentrer au bus par la neige.
+- **Personne n'est venu** : rentrer par le ruisseau, sans laisser de traces.

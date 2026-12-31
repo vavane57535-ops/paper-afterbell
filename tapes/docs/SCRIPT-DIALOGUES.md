@@ -460,3 +460,107 @@ Dans `js/bandes/bal/textes.js`.
 | C18 | Alice | en face | le compte | Dix-huit. |
 | C19 | Alice | en face | le compte | Dix-neuf. |
 | C20 | Alice | en face | le compte | Vingt. |
+
+# Cassette 03 : Les traces du retour
+
+Dans `js/bandes/ski/textes.js`.
+
+**Écrit à l’écran, début** : Une route de montagne. Nuit du 3 janvier. / Les bus sont coincés depuis treize jours. Personne ne sait où ils sont.
+
+**Objectifs affichés, un seul à la fois** : Sors lire le panneau de la route · Écris l’adresse sur le mot · Suis les rubans rouges jusqu’à la cabane · Traverse la clairière sans te faire viser · Donne le mot à Fen · Rattrape le mot · Trouve le mot au fond de la grotte · Cache-toi ! · Sors sans faire de bruit · Rapporte le mot à Fen · Cours sur le lac ! · Rentre au bus · Dégage-toi du piège !
+
+## Le bus
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| S01 | Simon | en face | au début, dans le bus | Shoda… t’es sûre que tu veux y aller ? |
+| H01 | Shoda | en face |  | Fen court vite, mais elle parle pas. Faut lui écrire l’adresse. |
+| L01 | Lysia | en face |  | Elle t’attend à la cabane. Suis les rubans rouges. |
+| E01 | Elly | en face |  | Évite la clairière tant que ça brille. Là-haut, ça tire. |
+| H02 | Shoda | en face |  | Je suis une ombre. Personne me voit. |
+| U01 | Usayuko | en face | le mot « elle » : Werewolf | Elle a pas besoin de te voir. Elle suit les traces. |
+| U02 | Usayuko | en face |  | Sur la roche et dans l’eau, t’en laisses pas. |
+| U03 | Usayuko | en face |  | Au retour, prends le ruisseau. Sinon tu la ramènes ici. |
+| S02 | Simon | en face |  | Reviens, hein. |
+| S03 | Simon | en face | on lui reparle | Ça devait être des vacances. |
+| L02 | Lysia | en face | on lui reparle | J’ai compté les biscuits. Il en reste quatre. |
+| U04 | Usayuko | en face | on lui reparle | Dans l’eau, t’en laisses pas. Oublie pas. |
+| E02 | Elly | en face | on lui reparle | Si ça brille, tu te caches. Si ça claque, tu cours. |
+| H03 | Shoda | en face | le panneau est lu | Route 99, kilomètre 14. Voilà. C’est là qu’on est. |
+| H00 | Shoda | en face | on part sans avoir lu le panneau | L’adresse d’abord. Le panneau est au bord de la route. |
+| H04 | Shoda | en face | le mot est écrit | Bon. La cabane, maintenant. |
+
+## La forêt
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| H05 | Shoda | en face | les premières traces de Werewolf | C’est pas un ours, ça. |
+| H06 | Shoda | en face | elle trouve la piste | Mes pas. Elle va les voir. |
+| W01 | Werewolf | en face | première fois qu’elle suit la piste | Cache-cache… sauf que cette fois on va jouer avec mes règles… |
+| W04 | Werewolf | en face |  | Ça sent encore chaud. |
+| W05 | Werewolf | en face |  | Des petits pas. Tout petits. |
+| W06 | Werewolf | en face | la piste s’arrête | Où t’es passée ? |
+| W07 | Werewolf | en face | on lui tourne autour | Arrête de tourner. |
+| W08 | Werewolf | en face | on reste caché trop longtemps | Sors. Je sais que t’es là. |
+| W09 | Werewolf | en face | elle tire Shoda de sa cachette | Trouvée. |
+
+## La clairière
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| H07 | Shoda | en face | premier éclat de la lunette | Ça brille, là-haut. Pas bouger. |
+| H08 | Shoda | en face | premier clic du fusil | Ça recharge. Maintenant. |
+| H09 | Shoda | en face | premier piège vu de près | Des tas de neige tout ronds. Bizarre. |
+
+## La cabane
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| H10 | Shoda | en face | on arrive à la cabane | Fen ! T’as un pansement neuf, dis donc. |
+| H11 | Shoda | en face |  | Tiens. Tu cours à l’école et tu donnes ça. |
+| H12 | Shoda | en face | un tir, une bourrasque : le mot s’envole | Le mot ! Reste là, Fen. Bouge pas, je reviens. |
+
+## La grotte
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| H13 | Shoda | en face |  | Dans une grotte. Évidemment. |
+| H14 | Shoda | en face | au fond | Ça pue le chien mouillé. |
+| H15 | Shoda | en face | le mot est ramassé | Je l’ai. |
+| H16 | Shoda | en face | des pas dans l’entrée | Elle rentre. Elle rentre chez elle. |
+| W02 | Werewolf | en face | elle renifle devant la cachette | Quel honneur… de me ramener de la nourriture en bon état… |
+
+## La cabane, vide
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| H17 | Shoda | en face |  | Fen ? |
+| H18 | Shoda | en face | devant la cabane vide | Du sang. Et ses pas. Elle a dû filer. |
+| H19 | Shoda | en face |  | Sans le mot. |
+| W03 | Werewolf | en face | elle est derrière | VOUS !!! |
+
+## Le lac et le retour
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| H20 | Shoda | en face |  | La glace. Elle est trop lourde pour la glace. |
+| H21 | Shoda | en face | de l’autre côté du lac | Le ruisseau part d’ici. |
+| H22 | Shoda | en face | elle remet le pied dans la neige | J’ai laissé des traces jusqu’ici… |
+| H23 | Shoda | en face | un hurlement, derrière | Elle est ressortie. |
+
+## Les fins
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| S10 | Simon | en face |  | T’es revenue ! Alors ? Fen est partie ? |
+| H30 | Shoda | en face |  | Oui. |
+| L10 | Lysia | en face |  | Avec le mot ? |
+| H31 | Shoda | en face | elle le sort de sa poche | … Non. |
+| U10 | Usayuko | en face |  | Shoda. T’es rentrée par où ? |
+| H32 | Shoda | en face | fin « traces » | Par la forêt. |
+| H33 | Shoda | en face | fin « hiver » | Par le ruisseau. |
+| E10 | Elly | en face |  | Alors on attend. |
+| S11 | Simon | en face | 5 janvier | Ils vont venir quand même. Hein ? |
+| L11 | Lysia | en face | 9 janvier | C’est l’heure où ils devaient arriver. |
+| U11 | Usayuko | en face | 12 janvier | La batterie est morte. |
+| S12 | Simon | en face | dernière image | Maman, j’ai froid… |

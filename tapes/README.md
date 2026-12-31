@@ -2,7 +2,7 @@
 
 Anthologie d'horreur en vue subjective, pour une personne, hors ligne. Une cassette, une histoire. On allume un téléviseur dans un local audiovisuel, on choisit une cassette, et on y entre.
 
-**Version 0.5.0** : une introduction jouable (Noa, la forêt, l'école abandonnée, la porte), le local et ses quinze jaquettes, et les cassettes **01, DANIEL N'EST PAS LÀ** (une soirée seule, puis une nuit à survivre à Simon) et **02, LA DERNIÈRE DANSE** (le bal de l'école, puis Alice). Les cassettes 03 à 15 sont affichées « en restauration » et ne se lancent pas.
+**Version 0.6.0** (la cassette **03, LES TRACES DU RETOUR**, est jouable) : une introduction jouable (Noa, la forêt, l'école abandonnée, la porte), le local et ses quinze jaquettes, et les cassettes **01, DANIEL N'EST PAS LÀ** (une soirée seule, puis une nuit à survivre à Simon) et **02, LA DERNIÈRE DANSE** (le bal de l'école, puis Alice). Les cassettes 03 à 15 sont affichées « en restauration » et ne se lancent pas.
 
 ## Jouer
 
@@ -38,6 +38,7 @@ Tests : `npm install --no-save && npx playwright install chromium`, puis `node t
 | `js/bandes/avant/` | L'introduction : forêt, école, ombres, porte |
 | `js/bandes/maison/` | La cassette 01 ; toutes ses valeurs de réglage sont dans `valeurs.js`, tous ses textes dans `textes.js` |
 | `js/bandes/bal/` | La cassette 02, rangée de la même façon |
+| `js/bandes/ski/` | La cassette 03 : la montagne, Werewolf, ∆iden |
 | `js/bandes/ecole/` | L'école, commune à l'introduction (abandonnée) et à la cassette 02 (en fête) |
 | `res/`, `outils/` | Ressources, et scripts qui les fabriquent |
 | `pc/`, `test/` | Version PC, essais |

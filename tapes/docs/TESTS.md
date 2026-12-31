@@ -1,4 +1,4 @@
-# Tests de la version 0.5.0
+# Tests de la version 0.6.0
 
 Tout ce qui est noté ici a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
 
@@ -53,6 +53,12 @@ L'essai réécrit chaque programme d'image avec les règles de Direct3D et compt
 | `carte.mjs bal` | aucun pixel invalide |
 
 Un robot qui suivait bien les règles est resté une fois sur plusieurs devant l'infirmerie sans finir de poser Usayuko ; l'endroit où l'on peut le poser a été élargi depuis.
+
+## La cassette 03 (`node test/ski_partie.mjs`, `node test/ski_erre.mjs`)
+
+- Parties entières jouées au clavier par un robot, ennemis réels : prudent, qui fonce, qui tourne en rond, mode histoire. Les deux fins sont atteintes, toutes les morts reprennent à l'étape en cours.
+- Un joueur qui erre au hasard, 24 passages de 80 secondes sur les huit étapes : jamais hors du décor ni sous le sol.
+- Un robot qui connaît le chemin finit en 5 minutes environ ; la durée annoncée pour un joueur est une estimation.
 
 ## Trous et murs invisibles (`node test/murs.mjs`)
 

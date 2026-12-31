@@ -236,6 +236,15 @@ Le sang et les membres arrachés, sur les **adultes** seulement (les surveillant
 ### Où c'est
 `js/bandes/bal/histoire.js` (étapes), `attaque.js` (étape 4), `fins.js` (duel et fins), `allies.js`, `fen.js`, `figurants.js`, `danse.js` (gestes), `textes.js` (tous les textes). L'histoire est vérifiée par `test/scenarios_bal.mjs`.
 
+## 6 ter. Cassette 03 : « LES TRACES DU RETOUR » (10 à 15 minutes, version 0.6)
+
+La règle : **tes pas te trahissent**. On est Shoda, petite, sans arme. Deux dangers opposés : Werewolf suit les empreintes de près, ∆iden voit de loin et ne parle pas. La fin dépend de ce que l'on a appris : rentrer par l'eau ou laisser une piste jusqu'aux autres.
+
+- Joueur qui fonce : Werewolf coupe la route, ∆iden tire deux fois.
+- Joueur qui tourne en rond : elle s'énerve, anticipe, lance son grappin.
+- Joueur qui reste caché : elle fouille les rochers un par un.
+- Les morts d'élèves ne sont jamais montrées : le noir, une date, un silence.
+
 ## 7. L'école, un seul bâtiment pour deux époques
 
 L'école est construite une fois, en dur (`js/bandes/ecole/`) : murs épais, deux faces, matières, plinthes, encadrements, vraies fenêtres avec quelque chose derrière. Elle a deux états : **le bal** (cassette 02) et **l'abandon** (introduction). Le joueur doit reconnaître les lieux d'une époque à l'autre : la porte glitchée de l'introduction est exactement là où se trouvait le couloir d'Alice, muré depuis.
