@@ -412,6 +412,9 @@ def presence_s(r, l=24., f=33.):  # quelqu'un est là : une masse d'air très gr
 @son
 def piqure_s(r, l=2.6, f=392.):  # le regard qui tombe sur toi : archets serrés d'un coup, coup sourd, longue queue qui grince
     a = archets(r, l, f, (0, 1, 6, 11, 13), .006, .85, 5600, .7, -.3, .2); k = min(len(a), int(l * SR)); o = np.zeros(int(l * SR)); o[:k] += norme_e(a)[:k]; b = boum(r, 1.6, (92, 31), .8, .3, .3, .5); m = min(len(b), len(o)); o[:m] += norme(b)[:m] * 3.4; return sature(o, 1.6)
+@son
+def coup_corps(r, l=1.1, f=(62, 27), d=.16):  # un coup dans la poitrine : presque pas de son, l'air bouge et s'arrête. Aucun claquement, aucune note qui traîne
+    n = int(l * SR); t = T(l); fr = f[1] + (f[0] - f[1]) * np.exp(-t / .05); x = np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(l, .007, .035, d, 3.2); x = sature(x, 2.8) + .34 * norme(passe(bruit(r, n, -3), 70, 300)) * env(l, .005, .012, .05, 4); return passe(x, 24, 900) * np.clip((l - t) / .08, 0, 1)
 # ════ ajouts de la refonte 0.2 : perles, clés, phalange de métal, orage, petits appareils de la maison
 def cercle(x, n):  # replie la fin d'un son sur son début : les queues qui débordent retombent au début de la boucle
     o = np.zeros(n)

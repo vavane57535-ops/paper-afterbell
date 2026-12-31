@@ -55,9 +55,9 @@ On joue **Noa**. Style papier et encre du monde de l'école, ciel rouge, lune ro
 | Forêt, 60 à 80 s | On est déjà en train de courir. Des ombres entre les troncs ; elles avancent quand on regarde ailleurs. Des yeux s'ouvrent dans l'écorce. Un tronc tombe (s'accroupir). Une voix douce : « Noa ? Attends-moi… ». Au loin, dépassant les arbres, **Yiero**, immense, six yeux rouges, qui tourne la tête. Une main s'abat devant nous. Une ombre attend sous la seule lanterne allumée : la lanterne claque, l'ombre charge. Au bord du chemin, un enfant de dos demande qu'on l'attende ; de près, sa tête fait un demi-tour. | Cours |
 | La grille | Une lampe tient encore au-dessus du portail de l'école. Dans la lumière, les ombres s'arrêtent. Elles attendent. | Entre dans l'école |
 | Le hall | On bloque la porte. Silence complet, enfin. Avis d'évacuation signé Miss Grace, trois bus au mur, photo de groupe avec les prénoms. | Trouve une lampe |
-| Le couloir, deux salles | Casiers renversés. Une radio répète le dernier message. Dans une classe, des élèves en ombre, immobiles, tournés vers le tableau ; au retour, ils sont tournés vers la porte. Au tableau : « IL N'AIME PAS LA LUMIÈRE ». | Trouve un endroit où te cacher |
-| Salle 101 | Huit élèves de papier, en deux rangs. Dès qu'on leur tourne le dos, ils se remettent face à nous. Une armoire fermée à clé. | Trouve d'où vient la voix |
-| Il entre | La porte du hall cède. Une voix lente, polie : « La récréation est finie, mon enfant. » Se cacher dans un casier. Quelque chose de trop grand passe, s'arrête, et un œil rouge se colle à la fente. | Cache-toi |
+| Le couloir, deux salles | Casiers renversés. Une radio répète le dernier message. Une présence, une seule : à l'étage derrière les carreaux, dans la vitre de la cour, sous le dernier néon ; quand on regarde de nouveau, elle n'y est plus. Dans la salle 102, elle se tient dans l'embrasure, puis la porte claque (premier des deux sursauts). | Trouve un endroit où te cacher |
+| Salle 101 | Elle était fermée à clé ; elle s'est ouverte dans notre dos. Au tableau : « IL N'AIME PAS LA LUMIÈRE ». Une chaise face au tableau, une bougie allumée. Quand on se retourne, la flamme est soufflée et la chaise nous fait face, plus près. Puis des pas dans le couloir, qui s'arrêtent derrière la porte. | Trouve d'où vient la voix |
+| Il entre | On frappe trois fois, dehors. La présence va ôter la barre et ouvre. Une voix lente, polie : « La récréation est finie, mon enfant. » Se cacher dans un casier. Quelque chose de trop grand passe, s'arrête, et un œil rouge se colle à la fente. | Cache-toi |
 | La porte | Au bout du couloir, dans un mur nu que l'on a longé deux fois, une porte clignote en pixels cyan. Une voix rapide, abîmée : « Hé. Psst. J'ai pas le droit de t'aider. » / « Alors je t'aide pas. J'ai juste… oublié de fermer une porte. » / « Cours. » Les lampes meurent une par une derrière. Une main attrape la cheville au dernier mètre. La porte claque. | Cours vers la porte |
 | Le local | Un téléviseur chaud, quinze cassettes, un mot : « Regarde-les dans l'ordre. — A. » | Regarde la première cassette |
 
@@ -80,7 +80,7 @@ Mourir dans l'intro : neige, et l'on reprend au dernier passage, en moins de tro
 | 4 | Ferme les rideaux du salon | Trois fenêtres. À la dernière, quelqu'un traverse le jardin, dans le noir. |
 | 5 | Regarde la télé | Assise sur le canapé. Les infos : la photo de Simon, disparu le 9 juillet. Pendant ce temps, **une ombre passe sur le rideau de gauche, derrière la télé, puis sur celui de droite**. *(Apparition 2.)* L'image saute. Le téléphone sonne. |
 | 6 | Réponds au téléphone | Une respiration. On entend dans le combiné l'horloge du hall. On raccroche. |
-| 7 | Retourne voir la télé | Elle est éteinte. **Le rideau de droite est grand ouvert.** En allant le refermer, un éclair : quelqu'un se tient derrière la vitre. *(Apparition 3.)* On ferme, ou on se retourne : plus personne. |
+| 7 | Retourne voir la télé | Elle est éteinte. **Le rideau de droite est grand ouvert.** Sur le carreau, dehors, une trace de main noire dans la buée, encore mouillée, qui coule. On tire le rideau d'un geste ; une lame de parquet craque derrière nous. On ne voit personne. |
 | 8 | Va voir dans la cuisine | Un bruit de fourchette. **L'assiette de Simon est vide.** « Simon ? » Des pas à l'étage. Elle est contente : il est rentré. |
 | 9 | Monte voir Simon | Des traces mouillées montent l'escalier, puis l'échelle du grenier. **Aucune ne redescend.** |
 | 10 | (dans le grenier) | Personne. Le lit d'Alice est fendu en deux. Sur le mur, à la hache : **OÙ EST ALICE**. Près des caisses, une grosse pince coupante. En bas, le téléphone sonne. |
@@ -166,7 +166,7 @@ Carton : « Claire s'en est sortie. » / « Au lever du jour, Simon a trouvé Al
 ### Les sursauts écrits (dans l'ordre)
 
 1. *(faux)* Le grille-pain, au moment où l'on se penche sur l'évier.
-2. La vitre du salon : un éclair, et il est là, dehors.
+2. *(sans sursaut)* La vitre du salon : une main noire et mouillée, dehors. Une lame de parquet craque derrière nous.
 3. « Raccroche. », puis la hache dans le mur.
 4. Dans la première cachette : sa main se pose sur la porte. Il repart.
 5. La porte dont on vient de couper la chaîne : elle cogne contre le reste, et son visage est dans l'entrebâillement.

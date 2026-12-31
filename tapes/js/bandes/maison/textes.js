@@ -87,6 +87,7 @@ export const GESTES = {
 };
 // conseil donné après une mort, selon ce qui s'est vraiment passé
 export const CONSEILS = {
+  etrangle: 'Quand il baisse la tête, il va charger : tourne à un angle ou fais un pas de côté au dernier moment.', coupe: 'Quand on ne l’entend plus, il attend plus loin. Change de chemin.', plafond: 'Quand ça craque au-dessus de toi, écarte-toi.',
   lancee: 'Quand il se fige et arme son bras, change de direction.', course: 'Il court moins vite que toi. Ne t’arrête pas, ferme les portes.', cachette: 'Il t’avait vue te cacher. Sème-le d’abord.', souffle: 'Il t’a entendue respirer. Retiens ton souffle quand il s’approche.', souvent: 'Tu t’es trop cachée là. Change de place.', bruit: 'Il t’a entendue. Accroupie, tu ne fais presque pas de bruit.', auto: 'Tourne la clé sans t’arrêter.', face: 'Quand il lève la hache, pars.',
 };
 export const CARTONS = {

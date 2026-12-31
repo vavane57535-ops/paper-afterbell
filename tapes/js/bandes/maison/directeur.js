@@ -16,7 +16,8 @@ export class Directeur {
   maj(dt) {
     const F = this.F, S = F.simon, W = F.V, J = F.joueur, d = S.dj ?? 99, chasse = S.enChasse, meme = Math.abs(S.c.p.y - J.p.y) < 1.8; let m = -2; if (!S.actif) { this.M = Math.max(0, this.M - 3 * dt); return; }
     if (chasse) m = 8; else if (S.voit && d < 8) m = 6; else if (J.cache && S.piece === F.zone && meme) m = 5; else if (S.piece === F.zone && meme) m = 3; else if (meme && F.t - S.dernierPas < 1.5) m = 2; else if (this.absent) m = -3; this.M = lim(this.M + m * dt, 0, 100); if (F.t - S.dernierPas < 1 && S.audible > .06 || chasse) this.signe = F.t;
-    if (this.M >= W.menaceMax && !this.absent && !chasse && (S.tache?.prio || 0) < 4) { this.eloigne(); this.M = W.menaceMax * .7; S.libere(3); }
+    // lumière rallumée : il a une raison de rester, il va la couper
+    if (this.M >= W.menaceMax && !F.e.courant && !this.absent && !chasse && (S.tache?.prio || 0) < 4) { this.eloigne(); this.M = W.menaceMax * .7; S.libere(3); }
   }
   // deux ou trois pièces, jamais la position du joueur
   zone() {

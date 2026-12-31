@@ -51,7 +51,7 @@ const boites = (F, p, r) => [...F.espace.boites].filter(b => b.corps !== undefin
 export const gestes = {
   ouvrePorte(n, qui) { const p = this.M.portes[n]; if (p.bloquee || p.cassee) return false; p.ouvre(qui === 'joueur' ? 2.2 : 1.7); p.remue(); p.perles?.pousse(.8); this.son('porte_ouvre', { p: p.milieu().setY(p.y + 1.1), v: .7 }); if (qui === 'joueur') { this.bruit(p.milieu(), this.V.bruit.porte, NOM_PORTE[n]); this.evt('porte_ouverte', n); } return true; },
   fermePorte(n, fort, qui = 'joueur') { const p = this.M.portes[n]; p.ferme(fort ? 8 : 1.7); p.fort = fort; p.qui = qui; },
-  porteFermee(n) { const p = this.M.portes[n], c = p.milieu().setY(p.y + 1.1); this.son(p.fort ? 'porte_claque' : 'porte_ferme', { p: c, v: p.fort ? 1 : .55 }); if (p.qui === 'joueur') this.bruit(c, p.fort ? this.V.bruit.claque : 1.6, NOM_PORTE[n]); p.fort = false; this.evt('porte_fermee', n); },
+  porteFermee(n) { const p = this.M.portes[n], c = p.milieu().setY(p.y + 1.1); this.son(p.fort ? 'porte_claque' : 'porte_ferme', { p: c, v: p.fort ? 1 : .55 }); if (p.qui === 'joueur') this.bruit(c, p.fort ? this.V.bruit.claque : 1.6, NOM_PORTE[n]); if (p.fort && p.qui === 'joueur') this.simon?.colere.porteClaquee(c); p.fort = false; this.evt('porte_fermee', n); },
   // le côté du verrou, pour toutes les portes
   dedansPorte(p, q = this.joueur.p) { return Math.sign((q.x - p.x) * Math.sin(p.dir) + (q.z - p.z) * Math.cos(p.dir)) === (p.dedans ?? 1); },
   verrou(n, etat, qui) { const p = this.M.portes[n], c = p.milieu().setY(p.y + 1.3); p.verrou = etat; this.son(etat === 'mis' ? 'verrou_clac' : 'verrou_ouvre', { p: c, v: .8 }); if (qui === 'joueur') this.bruit(c, this.V.bruit.verrou, 'le verrou'); this.evt('verrou', { n, etat, qui }); },

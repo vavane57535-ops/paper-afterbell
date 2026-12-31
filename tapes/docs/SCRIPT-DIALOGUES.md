@@ -27,7 +27,7 @@ Dans `js/bandes/avant/textes.js`.
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| N04 | Noa | à voix basse |  | Les ombres s’arrêtent. C’est la lumière. |
+| N04 | Noa | à voix basse |  | Elles s’arrêtent. C’est la lumière. |
 | N05 | Noa | à voix basse |  | La lampe va lâcher ! |
 
 ## Le hall
@@ -58,9 +58,9 @@ Dans `js/bandes/avant/textes.js`.
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| N15 | Noa | à voix basse |  | Ils sont huit. Ils ne respirent pas. |
+| N15 | Noa | à voix basse |  | Huit places. Huit taches d’encre. |
 | N16 | Noa | à voix basse |  | « Il n’aime pas la lumière. » |
-| N17 | Noa | à voix basse |  | Sept. Il en manque un. |
+| N17 | Noa | à voix basse |  | Cette chaise… elle regardait le tableau. |
 | N18 | Noa | à voix basse |  | Je dois sortir d’ici. |
 | N20 | Noa | à voix basse |  | Fermée à clé. |
 
