@@ -54,6 +54,6 @@ class Jeu {
   // ── boucle
   boucle(t) { requestAnimationFrame(x => this.boucle(x)); const dt = Math.min(.05, Math.max(.001, (t - this.dernier) / 1000)); this.dernier = t; this.ips = Math.round((this.ips || 60) * .95 + .05 / dt); if (q.has('main')) return; this.image(dt); }
   pas(dt) { if (this.etat === 'bande') { if (this.ent.presse('pause') && !this.pause && !this.hud.carnetOuvert && !this.hud.lecture) this.metPause(); if (!this.pause) { this.scene.ips = this.ips; this.scene.maj(dt); } this.hud.souris(!this.pause && this.ent.veut && !this.ent.verrou && !this.ent.sansVerrou); } else this.local.maj(dt, this.etat !== 'titre'); this.ent.fin(); }
-  image(dt) { this.pas(dt); const s = this.etat === 'bande' ? this.scene : this.local; if (this.etat !== 'titre' && s) this.rendu.image(s.scene, s.cam, this.pause ? .0001 : dt, { lum: s.lum, i: s.i, adapt: s.i ? 1 : undefined }); }
+  image(dt) { this.pas(dt); const s = this.etat === 'bande' ? this.scene : this.local; if (this.etat !== 'titre' && s) this.rendu.image(s.scene, s.cam, this.pause ? .0001 : dt, { lum: s.lum, i: s.i, adapt: s.i ? 1 : undefined }); s?.apresImage?.(this.rendu.R.domElement); }
 }
 const jeu = window.jeu = new Jeu(); jeu.debut().catch(e => { console.error(e); const c = $('#charge'); c.classList.remove('non'); c.textContent = 'Le jeu n’a pas pu démarrer : ' + e.message; window.erreur = e.stack; });

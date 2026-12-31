@@ -1,9 +1,9 @@
-// Ce que Shoda voit d'elle : sa manche blanche bouffante, sa main pâle, l'étoile qu'elle tient, la main gauche qui serre le mot, et les boules de Simon.
+// Ce que Shoda voit d'elle : sa manche blanche bouffante, son gant sombre, l'étoile de Simon qu'elle tient, la main gauche qui serre le mot, et les boules de Simon.
 import * as THREE from 'three';
 import { Forme } from '../../noyau/geo.js';
 import { hachette } from './jets.js';
 import { papier } from '../../noyau/papier.js';
-const PEAU = '#e9e5ee', MANCHE = '#e6e3ea', BORD = '#b9b5c4';
+const PEAU = '#3a3846', MANCHE = '#efeae4', BORD = '#2b2935';
 const devant = (...L) => { for (const o of L) { o.material.u.uDevant.value = 1; o.userData.sansOmbre = 1; } return L; };
 // une main refermée : s = 1 droite, -1 gauche. Le poignet part vers (dx, dy, dz), hors du champ
 function main(f, s, serre = 1) {
@@ -11,9 +11,9 @@ function main(f, s, serre = 1) {
   f.boule([s * .040, -.002, .038], [.026, .042, .036], 'uni', PEAU, { n: 12 }); f.tube([[s * .034, .030, .044], [s * .004, .046, .022], [-s * .018, .044, .004]], [.014, .013, .009], 'uni', PEAU, { n: 8 });
   f.tube([[s * .048, -.018, .058], [s * .062, -.048, .092]], [.023, .026], 'uni', PEAU, { n: 10 });
   f.tube([[s * .058, -.040, .082], [s * .064, -.052, .096], [s * .070, -.064, .108]], [.037, .041, .038], 'tissu', BORD, { n: 14 }); // le poignet resserré
-  f.tube([[s * .070, -.064, .106], [s * .082, -.090, .140], [s * .108, -.150, .220], [s * .150, -.250, .340], [s * .19, -.36, .46]], [.040, .066, .078, .084, .086], 'tissu', MANCHE, { n: 16 }); for (let i = 0; i < 3; i++) f.tube([[s * (.045 + i * .02), -.075 - i * .05, .20 + i * .05], [s * (.10 + i * .02), -.055 - i * .055, .19 + i * .06], [s * (.155 + i * .02), -.105 - i * .055, .15 + i * .06]], .0022, 'uni', '#a9a5b6', { n: 4 });
+  f.tube([[s * .070, -.064, .106], [s * .082, -.090, .140], [s * .108, -.150, .220], [s * .150, -.250, .340], [s * .19, -.36, .46]], [.040, .066, .078, .084, .086], 'tissu', MANCHE, { n: 16 }); for (let i = 0; i < 3; i++) f.tube([[s * (.045 + i * .02), -.075 - i * .05, .20 + i * .05], [s * (.10 + i * .02), -.055 - i * .055, .19 + i * .06], [s * (.155 + i * .02), -.105 - i * .055, .15 + i * .06]], .0022, 'uni', '#8f8d92', { n: 4 });
 }
-// l'étoile à quatre branches de sa veste
+// l'étoile à quatre branches de la veste de Simon
 function branches(f, R = .062) { for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2, c = Math.cos(a), s = Math.sin(a), k = i > 1 ? .82 : 1.12, p = [c * R * k, s * R * k, 0], u = [-s * .017, c * .017], m = [c * R * .42, s * R * .42]; for (const z of [.006, -.006]) f.quad([0, 0, z], [m[0] + u[0], m[1] + u[1], 0], p, [m[0] - u[0], m[1] - u[1], 0], 'uni', '#ffffff', { lueur: 1 }); } f.boule([0, 0, 0], [.013, .013, .010], 'uni', '#c9bfff', { n: 10, lueur: 1 }); }
 export function etoile() {
   const g = new THREE.Group(), f = new Forme(), h = new Forme(); main(f, 1); branches(h); const m = f.mesh(papier({ garde: 1 })), v = h.mesh(papier({ garde: 1 })); v.position.set(-.030, .086, -.012); v.rotation.set(-.12, .28, .10); v.material.side = THREE.DoubleSide; devant(m, v); g.add(m, v); g.userData.v = v; g.visible = false; return g;
