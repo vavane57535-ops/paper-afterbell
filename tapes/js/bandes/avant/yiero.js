@@ -5,6 +5,7 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { LUMIERES, commun, NL } from '../../noyau/lumiere.js';
 import { modele } from '../../noyau/perso.js';
 import { reglages } from '../../noyau/reglages.js';
+import { present, parti } from '../../noyau/parleurs.js';
 import { Papiers, atteint, vers, wp, wq, horloge, bruit, joueurDe } from './entites.js';
 const V = THREE.Vector3, Q = THREE.Quaternion, PI = Math.PI, lim = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, k) => a + (b - a) * k, doux = (x, a = 0, b = 1) => { x = lim((x - a) / (b - a)); return x * x * (3 - 2 * x); }, hz = (a = 0, b = 1) => a + Math.random() * (b - a);
 const v1 = new V(), v2 = new V(), v3 = new V(), v4 = new V(), v5 = new V(), v6 = new V(), q1 = new Q(), q2 = new Q(), q3 = new Q(), e1 = new THREE.Euler(), HAUT = new V(0, 1, 0), H0 = new V(), M1 = new THREE.Matrix4(), M2 = new THREE.Matrix4();
@@ -13,8 +14,9 @@ const v1 = new V(), v2 = new V(), v3 = new V(), v4 = new V(), v5 = new V(), v6 =
 const VS = /*glsl*/`
 #include <common>
 #include <skinning_pars_vertex>
-in vec4 _encre; out vec3 vN, vW, vL; out vec2 vU; out vec4 vE; uniform float uSol;
+in vec4 _encre; out vec3 vN, vW, vL; out vec2 vU; out vec4 vE; uniform float uSol, uGueule;
 void main(){ vec3 transformed = position, objectNormal = normal; vU = uv; vE = _encre; vL = position;
+ if (uGueule > 0. && position.y > 1.19 && position.y < 1.304 && abs(position.x) < .15 && position.z > .06) transformed.y -= uGueule * (1.304 - position.y) * (1. - 28. * position.x * position.x); // la mâchoire descend
  #include <skinbase_vertex>
  mat4 sm = skinWeight.x * boneMatX + skinWeight.y * boneMatY + skinWeight.z * boneMatZ + skinWeight.w * boneMatW; sm = bindMatrixInverse * sm * bindMatrix;
  vec4 p = modelMatrix * (sm * vec4(transformed, 1.)); vN = normalize(mat3(modelMatrix) * mat3(sm) * objectNormal + vec3(0., 1e-9, 0.)); if (uSol > -90.) p.y = max(p.y, uSol + .012); vW = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }`;
@@ -32,7 +34,7 @@ void main(){
  c = mix(uBr.rgb, c, exp(-d * uBr.w * uBrk)); s = vec4(sain(c), 1.); sn = vec4(normalize((viewMatrix * vec4(N, 0.)).xyz), -d); }`;
 export function papierNoir(carte, o = {}) {
   carte.colorSpace = THREE.NoColorSpace; carte.anisotropy = 8;
-  const u = { ...commun, uCarte: { value: carte }, uBase: { value: new THREE.Color(...(o.base || [.02, .018, .018])) }, uBord: { value: new THREE.Color(...(o.bord || [.006, .0052, .0046])) }, uBrk: { value: o.brume ?? .4 }, uFeu: { value: 1 }, uGrain: { value: o.grain ?? 1 }, uCoupe: { value: new THREE.Vector4() }, uCoupeL: { value: 0 }, uMur: { value: new THREE.Vector4(0, 0, 0, 0) }, uFond: { value: 0 }, uSol: { value: -99 }, uTac: { value: 0 } };
+  const u = { ...commun, uCarte: { value: carte }, uBase: { value: new THREE.Color(...(o.base || [.02, .018, .018])) }, uBord: { value: new THREE.Color(...(o.bord || [.006, .0052, .0046])) }, uBrk: { value: o.brume ?? .4 }, uFeu: { value: 1 }, uGrain: { value: o.grain ?? 1 }, uCoupe: { value: new THREE.Vector4() }, uCoupeL: { value: 0 }, uMur: { value: new THREE.Vector4(0, 0, 0, 0) }, uFond: { value: 0 }, uSol: { value: -99 }, uGueule: { value: 0 }, uTac: { value: 0 } };
   const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, vertexShader: VS, fragmentShader: FS }); m.u = u; return m;
 }
 async function etre(F, nom, o) { const g = await modele(nom, (F.base || 'res/') + 'perso/'), s = clone(g.scene), os = new Map(); let m = null; s.traverse(n => { if (n.isBone) os.set(n.name, n); if (n.isSkinnedMesh) m = n; }); const M = papierNoir(m.material.map, o); m.material = M; m.frustumCulled = false; const b0 = new Map(); os.forEach((b, n) => b0.set(n, b.position.clone())); return { s, m, os, M, b0, x: g.parser.json.extras }; }
@@ -55,7 +57,7 @@ export class Yiero {
   constructor(F, o = {}) { Object.assign(this, { F, o, g: new THREE.Group(), ech: o.ech || 5, k: 0, kT: 0, kY: 0, t: 0, ry: 0, mode: 'horizon', p: new V(), tSac: 1, visible: true, etape: null, fini: false, kO: 0, kC: 0, kR: 0, surEtape: o.surEtape || null }); this.prete = false; }
   async charge() {
     const E = await etre(this.F, 'yiero', { brume: .1 }); Object.assign(this, { m: E.m, os: E.os, b0: E.b0, mat: E.M, u: E.M.u }); this.os.get('racine').scale.setScalar(TAILLE); this.g.add(E.s); this.g.visible = false; this.F.scene.add(this.g); const L = E.x.chaines || []; this.meches = L.map((c, i) => ({ l: c.map(n => this.os.get(n)), pan: /^(pan|cravate)/.test(c[0]), gros: /corne|boucle/.test(c[0]), g: i * 2.399 })); this.flotte = [...this.os.keys()].filter(n => n.startsWith('flotte')).map((n, i) => ({ b: this.os.get(n), p0: this.b0.get(n), i }));
-    const mo = this.matO = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VO, fragmentShader: FO, uniforms: { uReg: { value: new THREE.Vector2() }, uOuv: { value: 0 }, uPup: { value: .3 }, uTac: { value: 0 }, uFeu: { value: 1 } } }); this.o1 = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), mo); this.o1.userData.sansOmbre = 1; this.o1.visible = false; this.F.scene.add(this.o1); this.prete = true; return this;
+    const mo = this.matO = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VO, fragmentShader: FO, uniforms: { uReg: { value: new THREE.Vector2() }, uOuv: { value: 0 }, uPup: { value: .3 }, uTac: { value: 0 }, uFeu: { value: 1 } } }); this.o1 = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), mo); this.o1.userData.sansOmbre = 1; this.o1.visible = false; this.F.scene.add(this.o1); this.prete = true; present(this.voixP = { nom: 'yiero', modele: 'yiero', p: this.p, visible: true, perso: { visage: 1 }, dit: (k, v) => { this.bip = .13; this.bipK = [1, .6, .45, .8, .5, .6, .75, .95][k] ?? .8; } }); return this;
   }
   montre(oui) { this.visible = oui; if (!oui) { this.tais(); this.g.visible = this.o1.visible = false; if (this.lampe) this.lampe.allumee = false; } return this; }
   tais() { this.souf?.stop?.(.8); this.souf = null; if (this.lueur) this.lueur.allumee = false; }
@@ -76,20 +78,23 @@ export class Yiero {
   }
   derive(ouv) { const c = this.F.cam.position, t = this.t; for (const f of this.flotte) { const o = ouv * doux(this.kY * 1.6 - .3 - f.i * .03, 0, .3), p = (t * .29 + f.i * .83) % 6.1; f.b.visible = true; f.b.position.set(f.p0.x + Math.sin(t * .31 + f.i * 2.1) * .018, f.p0.y + Math.sin(t * .43 + f.i * 1.3) * .022, f.p0.z); f.b.scale.set(Math.max(.001, o), Math.max(.001, o * (p < .24 ? Math.abs(p / .12 - 1) : 1)), Math.max(.001, o)); if (o > .001) { f.b.updateWorldMatrix(true, false); wp(f.b, v1); v2.copy(c).sub(v1); q1.setFromEuler(e1.set(-Math.atan2(v2.y, Math.hypot(v2.x, v2.z)), Math.atan2(v2.x, v2.z), Math.sin(f.i * 5) * .12, 'YXZ')); e1.order = 'XYZ'; wq(f.b.parent, q3).invert(); f.b.quaternion.copy(q3.multiply(q1)); } } }
   maj(dt) {
-    if (!this.prete) return; const F = this.F; this.t += dt; if (this.auto) this.avance(dt); if (!this.visible) return; const la = this.mode === 'horizon' ? this.k > .002 : this.kC > 0 && this.kR < 1; this.g.visible = la; if (this.mode === 'ecole') this.majOeil(dt); if (!la) { this.tais(); return; }
+    if (!this.prete) return; const F = this.F; this.t += dt; this.bip = Math.max(0, (this.bip || 0) - dt); { const but = Math.max(this.bip > 0 ? this.bipK : 0, this.mode === 'horizon' ? .55 * lim(this.kY * 1.5 - .5) + 1.1 * (this.coup || 0) : .35 * this.kC); this.gueule = mix(this.gueule || 0, but, 1 - Math.exp(-dt * 16)); this.u.uGueule.value = this.gueule; } if (this.auto) this.avance(dt); if (!this.visible) return; const la = this.mode === 'horizon' ? this.k > .002 : this.kC > 0 && this.kR < 1; this.g.visible = la; if (this.mode === 'ecole') this.majOeil(dt); if (!la) { this.tais(); return; }
     const so = this.mode === 'horizon' ? doux(this.k, .3, 1) : 1; if (so > .05 && !this.souf) this.souf = bruit(F, 'yiero_souffle', { p: this.pS ||= new V(), v: .9, boucle: true, portee: this.mode === 'horizon' ? 160 : 16 }); if (this.souf) { this.oeilP(this.pS); this.souf.vol?.(.9 * so); }
-    this.tSac += dt; if (this.mode === 'ecole') this.poseEcole(dt); else if (this.tSac > 1 / 8) { this.poseHorizon(); this.tSac = 0; } // au loin, il bouge comme un dessin refait image par image
+    this.tSac += dt; if (this.mode === 'ecole') this.poseEcole(dt); else { this.kM = mix(this.kM || 0, this.kY > .4 && !(this.tC < 6) ? 1 : 0, 1 - Math.exp(-dt * 2.4)); this.tC = this.tC === undefined ? 9 : this.tC + dt; this.coup = this.tC < .14 ? this.tC / .14 : Math.exp(-(this.tC - .14) * 1.1); this.poseHorizon(); }
   }
-  // ── à l'horizon : la pose du dessin
+  // il abat le bras : à appeler quand la main tombe du ciel
+  abat() { this.tC = 0; return this; }
+  // ── à l'horizon : il se déplie derrière les arbres, voûté, les bras pendants ; quand ses yeux s'ouvrent il lève la main géante, puis l'abat
   poseHorizon() {
     const F = this.F, c = F.cam.position, t = this.t, k = this.k, f = lim(k / .4), D = doux(k, .32, 1), d = Math.hypot(this.p.x - c.x, this.p.z - c.z), o = n => this.os.get(n), w = Math.sin(t * .21); this.u.uBrk.value = -Math.log(mix(.015, this.o.net ?? .93, f * f)) / Math.max(1, d * commun.uBr.value.w);
     this.g.position.copy(this.p); this.g.position.y -= (1 - D) * .58 * 1.5 * TAILLE * this.ech; const face = Math.atan2(c.x - this.p.x, c.z - this.p.z); this.g.rotation.y = this.ry + mix(0, Math.atan2(Math.sin(face - this.ry), Math.cos(face - this.ry)), .8 * D); this.neuve(); o('aureole').scale.setScalar(Math.max(.001, doux(k, .55, 1)));
-    this.plie('bassin', .02, w * .03, 0); this.plie('colonne', .05 + .02 * w, 0, -.02); this.plie('torse', .06, 0, .035 + w * .012); this.plie('epaule_D', 0, 0, -.10 - .03 * Math.sin(t * .5)); this.plie('epaule_G', 0, 0, -.10); this.g.updateMatrixWorld(true);
+    const kM = this.kM || 0, co = this.coup || 0, vo = 1 - D, so = Math.sin(t * .9), le = kM * (1 - co), pl = 1 - doux(this.kT); this.plie('bassin', .02 + .22 * vo, w * .05, Math.sin(t * .33) * .025); this.plie('colonne', .06 + .42 * vo + .02 * so + .26 * co - .10 * le, .10 * pl * w, Math.sin(t * .33 + .6) * .03); this.plie('torse', .08 + .30 * vo + .025 * so + .22 * co - .06 * le, .16 * le - .20 * co, Math.sin(t * .33 + 1.1) * .03); this.plie('epaule_D', 0, 0, -.04 - .025 * so - .30 * le); this.plie('epaule_G', 0, 0, .04 + .025 * so); this.g.updateMatrixWorld(true);
     { const q = this.kT * 3, n = Math.floor(Math.min(q, 2.999)), a = (n + doux(q - n, .45, .95)) / 3, l = face + (1 - a) * (this.o.profil ?? 1.6); wp(o('tete'), v4); v3.set(this.p.x + Math.sin(l) * 60, v4.y - 6 - 14 * a, this.p.z + Math.cos(l) * 60); this.tourneTete(v3.clone(), .04, (a - .5) * -.10 + Math.sin(t * .17) * .02, 1); } // elle vient par crans, comme quelque chose de rouillé
     // la main géante devant lui, griffes ouvertes ; l'autre pend, un peu écartée
     const av = v => this.l(0, 0, 1, new V()).sub(this.l(0, 0, 0, new V())).normalize().multiplyScalar(v), dr = v => this.l(1, 0, 0, new V()).sub(this.l(0, 0, 0, new V())).normalize().multiplyScalar(v), b = Math.sin(t * .33) * .02; o('main_D').scale.setScalar(1.02);
-    atteint(o('bras_D'), o('avant_D'), o('main_D'), this.l(-.34, 1.03 + b, .25), new V().add(dr(-1)).add(av(-.25)).setY(.35)); oriente(o('main_D'), LONG.D, AVANT, new V(0, -1, 0).add(dr(-.20)).add(av(.06)), av(1).setY(.10)); this.doigts(.0, -.06, .04, .04);
-    atteint(o('bras_G'), o('avant_G'), o('main_G'), this.l(.375, .60 - b, .10), new V().add(dr(1)).add(av(-.4)).setY(.1)); oriente(o('main_G'), LONG.G, AVANT, new V(0, -1, 0).add(dr(.10)).add(av(.05)), av(1).add(dr(-.25))); this.vit(1); this.derive(doux(k, .6, 1)); this.g.updateMatrixWorld(true);
+    const pend = this.l(-.40 + b, .60 - b, .10 + .05 * so), haut = this.l(-.46, 1.72 + b * 2, .10), bas = this.l(-.10, .62, .78), M = pend.lerp(haut, doux(le)).lerp(bas, co);
+    atteint(o('bras_D'), o('avant_D'), o('main_D'), M, new V().add(dr(-1)).add(av(-.35)).setY(.15)); { const L0 = new V(0, -1, 0).add(dr(-.12)).add(av(.08)), L1 = new V(0, 1, 0).add(av(.45)).add(dr(-.1)), L2 = new V(0, -.75, 0).add(av(.8)); oriente(o('main_D'), LONG.D, AVANT, L0.lerp(L1, doux(le)).lerp(L2, co), av(1).setY(-.35 * le)); } this.doigts(mix(-.22, .10, le) - .25 * co, mix(-.34, .06, le) - .2 * co, .02 + .12 * le, .06);
+    atteint(o('bras_G'), o('avant_G'), o('main_G'), this.l(.385 - b, .60 + b, .08 + .06 * Math.sin(t * .9 + 1)), new V().add(dr(1)).add(av(-.4)).setY(.1)); oriente(o('main_G'), LONG.G, AVANT, new V(0, -1, 0).add(dr(.08)).add(av(.12 + .05 * so)), av(1).add(dr(-.25))); this.vit(1); this.derive(doux(k, .6, 1)); this.g.updateMatrixWorld(true);
   }
   // ── dans l'école : trop grand pour le couloir, il glisse, la tête baissée sous le plafond ; la main géante se plante devant lui et le tire
   approche(cas, o = {}) {
@@ -129,7 +134,7 @@ export class Yiero {
     if ((r.t -= dt) < 0) { r.n = (r.n || 0) + 1; const trouve = r.n > 4; r.tx = trouve ? 0 : hz(-.55, .55); r.ty = trouve ? 0 : hz(-.32, .28); r.t = trouve ? 9 : hz(.28, .75); if (r.n === 3) r.cl = 1; } if (k < .05) r.n = 0; const v = 1 - Math.exp(-dt * 26); r.x += (r.tx - r.x) * v; r.y += (r.ty - r.y) * v; r.cl = Math.max(0, r.cl - dt * 4.5); const cl = Math.sin(PI * r.cl); u.uReg.value.set(r.x, r.y); u.uOuv.value = doux(k, .3, 1) * (1 - cl); r.pu = mix(r.pu ?? .5, r.n > 4 ? .16 : .55, 1 - Math.exp(-dt * (r.n > 4 ? 9 : 2))); u.uPup.value = r.pu; u.uTac.value = horloge(this.t); u.uFeu.value = 1;
   }
   etat() { return { mode: this.mode, k: this.k, kT: this.kT, kY: this.kY, p: this.p.toArray(), ry: this.ry }; }
-  libere() { this.tais(); this.g.removeFromParent(); this.o1?.removeFromParent(); this.o1?.geometry.dispose(); this.matO?.dispose(); this.mat?.dispose(); this.m?.skeleton.dispose(); for (const l of [this.lampe, this.lueur]) if (l) this.F.lum.retire?.(l); this.prete = false; }
+  libere() { this.tais(); this.g.removeFromParent(); this.o1?.removeFromParent(); this.o1?.geometry.dispose(); this.matO?.dispose(); this.mat?.dispose(); this.m?.skeleton.dispose(); for (const l of [this.lampe, this.lueur]) if (l) this.F.lum.retire?.(l); if (this.voixP) parti(this.voixP); this.prete = false; }
 }
 
 // ───────────────────────────── la main
