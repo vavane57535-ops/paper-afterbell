@@ -1,5 +1,7 @@
 // Qui parle ? Chaque bip d'une voix ouvre la bouche du personnage à qui elle appartient.
 const LA = new Set();
+// l'œil du joueur : mis à jour à chaque image par rendu.js
+export const VUE = { x: 0, y: -999, z: 0 };
 export const present = P => { LA.add(P); }, parti = P => { LA.delete(P); };
 /* voix : gabarit (babil.js) ; p : d'où part le son ; k : voyelle ; v : force. Le nom d'abord, sinon le plus proche de la bouche. */
 export function bip(voix, p, k, v) {

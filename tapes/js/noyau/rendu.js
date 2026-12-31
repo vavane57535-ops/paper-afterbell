@@ -1,4 +1,5 @@
 // Chaîne d'image : scène (couleur + relief), ombre de contact, traits d'encre, puis bande vidéo. Une seule caméra principale.
+import { VUE } from './parleurs.js';
 import * as THREE from 'three';
 import { commun, Lumieres, SAIN } from './lumiere.js';
 import { prepare, partage } from './papier.js';
@@ -68,6 +69,7 @@ void main(){ vec3 c = vec3(0.); if (k < .5) { for (int i = 0; i < 4; i++) { vec2
   }
   // o.lum : lampes de la scène ; o.i, o.adapt : réglages d'image propres ; o.vers, o.aspect : dessiner dans une texture
   image(scene, cam, dt, o = {}) {
+    VUE.x = cam.position.x; VUE.y = cam.position.y; VUE.z = cam.position.z;
     const R = this.R, u = this.u; R.info.reset(); commun.uT.value += dt; u.T.value = (u.T.value + dt) % 600; const I = o.i || this.i, ad = o.adapt ?? this.adapt, lum = o.lum || this.lum; for (const k in this.i) u[k].value = I[k] ?? IMAGE[k]; cam.aspect = o.aspect || this.l / this.h; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     u.contact.value = this.q.contact; u.lumi.value = (o.vers ? 1 : this.lumi) * ad; u.contr.value = this.contraste; if (!this.accrocs) u.accroc.value = 0; partage.uExpoM.value = I.expo * ad * .5; partage.uCv.value = I.cv; partage.uHach.value = I.hache; lum.sec = !!o.sec;
     scene.updateMatrixWorld(); if (scene.userData.chauffe) { scene.userData.chauffe = false; this.chauffe(scene, cam, lum); } lum.maj(scene, cam.position, this.q.faces, dt); R.setRenderTarget(this.rt); R.setClearColor(0, 1); R.render(scene, cam); this.tris = R.info.render.triangles; this.appels = R.info.render.calls;

@@ -4,7 +4,7 @@ import { Perso } from './perso.js';
 import { Biblio } from './anim.js';
 import { Demarche } from './demarche.js';
 import { commun, NP } from './lumiere.js';
-import { present, parti } from './parleurs.js';
+import { VUE, present, parti } from './parleurs.js';
 const ang = a => { a = (a + Math.PI) % (2 * Math.PI); return (a < 0 ? a + 2 * Math.PI : a) - Math.PI; }, V = THREE.Vector3;
 const FERME = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 1.42)), POUCE = new THREE.Quaternion().setFromEuler(new THREE.Euler(.5, 0, .75));
 const X = new V(1, 0, 0), Z = new V(0, 0, 1), QA = new THREE.Quaternion(), QB = new THREE.Quaternion(), E1 = new THREE.Euler();
@@ -36,6 +36,13 @@ export class Personnage {
   }
   // les yeux suivent la cible quoi que fasse la tête ; sans cible, ils se perdent un peu vers le haut
   yeux() { const v = this.perso.visage, b = this.perso.os.get('tete'), q = this.qy ||= new V(); if (!this.regard) { v.rx = 0; v.ry = -.4; return; } b.updateWorldMatrix(true, false); b.worldToLocal(q.copy(this.regard)); q.y -= .15; const l = Math.max(.05, q.z); v.rx = Math.max(-1, Math.min(1, Math.atan2(q.x, l) / .75)); v.ry = Math.max(-1, Math.min(1, -Math.atan2(q.y, l) / .55)); }
+  // personne ne fixe un point tout le temps : il te regarde quand tu es là, détourne les yeux, revient ; loin de tout, il regarde autour de lui
+  coupdoeil(dt) {
+    const g = this.oe ||= { p: new V(), but: new V(), t: 0, toi: false, x: 0, y: 0 }, h = this.tete(this.qz ||= new V()), dx = VUE.x - h.x, dz = VUE.z - h.z, d = Math.hypot(dx, dz), a = Math.abs(ang(Math.atan2(dx, dz) - this.ry)), pres = d < 5.5 && d > .2 && a < 1.7 && Math.abs(VUE.y - h.y) < 2, parle = this.muetDepuis < .5;
+    if ((g.t -= dt) < 0 || g.toi && !pres) { g.toi = pres && (!g.toi || parle && Math.random() < .5 || Math.random() < .25); g.t = g.toi ? 2 + Math.random() * 3.5 : .7 + Math.random() * (pres ? 1.1 : 2.6); g.x = (Math.random() < .5 ? -1 : 1) * (.15 + Math.random() * .75); g.y = (Math.random() - .55) * .55; if (this.vit > .3) { g.x *= .4; g.y *= .4; } }
+    if (g.toi) g.but.set(VUE.x, VUE.y, VUE.z); else { const l = this.ry + g.x; g.but.set(h.x + Math.sin(l) * 3, h.y + g.y * 2, h.z + Math.cos(l) * 3); } return g.but;
+  }
+  regardVif() { const v = this.perso.visage, b = this.perso.os.get('tete'); if (!v || v.fixeYeux) return; const c = this.perso.anim.regard; if (!c) { v.rx = v.ry = 0; return; } b.updateWorldMatrix(true, false); const q = b.worldToLocal((this.qy ||= new V()).copy(c)); q.y -= .15; const l = Math.max(.05, q.z); v.rx = Math.max(-1, Math.min(1, Math.atan2(q.x, l) / .6)); v.ry = Math.max(-1, Math.min(1, -Math.atan2(q.y, Math.hypot(q.x, l)) / .5)); }
   // le poing droit reste fermé sur le manche
   poing(dt) {
     if (this.spectre) this.posture(dt); const o = n => this.perso.os.get(n); o('doigts_D').quaternion.copy(FERME); o('pouce_D').quaternion.copy(POUCE); this.haut += ((this.leve || 0) - this.haut) * Math.min(1, dt * (this.leve ? 9 : 4)); const k = this.haut; if (k < .004) return;
@@ -52,7 +59,7 @@ export class Personnage {
   tete(o = new V()) { const b = this.perso?.os.get('tete'); if (!b) return o.set(this.p.x, this.p.y + 1.45, this.p.z); b.getWorldPosition(o); o.y += .14 * this.ech; return o; }
   main(cote = 'G', o = new V()) { const b = this.perso?.os.get('doigts_' + cote) || this.perso?.os.get('main_' + cote); return b ? b.getWorldPosition(o) : o.copy(this.p).setY(this.p.y + 1); }
   maj(dt) {
-    this.dtv = dt; const P = this.perso; if (!P || !this.visible) return; this.rb = this.rb ?? this.ry; this.rb += ang(this.ry - this.rb) * Math.min(1, dt * 12); P.racine.position.copy(this.p); P.racine.rotation.y = this.rb; P.anim.allure = this.allure; P.anim.regard = this.regard; if (this.spectre) { P.anim.maj(dt * (this.vit < .05 && !this.vif && !P.anim.gestes.length && this.haut < .01 ? .24 : 1), this.vit, 0); this.yeux(); if (P.visage.maj(dt)) P.tv.needsUpdate = true; P.voile(); } else P.maj(dt, this.vit, 0); // immobile, il respire à peine
+    this.dtv = dt; const P = this.perso; if (!P || !this.visible) return; this.rb = this.rb ?? this.ry; this.rb += ang(this.ry - this.rb) * Math.min(1, dt * 12); P.racine.position.copy(this.p); P.racine.rotation.y = this.rb; P.anim.allure = this.allure; const vivant = !this.spectre && !this.tueur && !this.gele && !this.pasDeRegard && !/^(alice|fen|yiero)/.test(this.modele); P.anim.regard = this.regard || (vivant ? this.coupdoeil(dt) : null); if (vivant) this.regardVif(); if (this.spectre) { P.anim.maj(dt * (this.vit < .05 && !this.vif && !P.anim.gestes.length && this.haut < .01 ? .24 : 1), this.vit, 0); this.yeux(); if (P.visage.maj(dt)) P.tv.needsUpdate = true; P.voile(); } else P.maj(dt, this.vit, 0); // immobile, il respire à peine
     if (this.causerie && ((this.muetDepuis += dt) > .7 || this.vit > .3)) { this.causerie.fin = true; this.causerie = null; }
     const a = this.ambiante?.() || commun.uPAmb.value[this.piece()]; { const l = (this.lueur || 0) * .07; const g = this.spectre ? .55 : 0, m = (a.x + a.y + a.z) / 3; /* la lumière colorée ne mange plus le sang ni les gris de Simon */ P.u.uAmb.value.setRGB((a.x + (m - a.x) * g) * 1.5 + l, (a.y + (m - a.y) * g) * 1.5 + l * .86, (a.z + (m - a.z) * g) * 1.5 + l * .92); if (this.spectre) P.u.uYeux.value = .30; } P.u.uDirL.value.set(0, .001, 0); const c = (this.contour || 0) * Math.max(0, 1 - a.y * 22); P.u.uRim.value.setRGB(a.x * .6 + .52 * c, a.y * .62 + .66 * c, a.z * .8 + c); P.u.uFil.value = Math.max(this.spectre ? .035 : 0, (this.fil || 0) * Math.max(.12, 1 - a.y * 24)); // liseré froid des dessins
     this.bouge = (this.bouge || 0) + dt; if (this.bouge > (this.vit > .05 || P.anim.gestes.length ? 0 : .12)) { this.bouge = 0; this.q.set(this.p.x, this.p.y + .85, this.p.z); this.lum.bouge(this.q, .95); }
