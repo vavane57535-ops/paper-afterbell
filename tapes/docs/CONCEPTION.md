@@ -28,14 +28,14 @@ Chaque cassette part d'un moment marquant du RP et n'en change **qu'une chose**.
 | N° | Titre | Moment d'origine | Ce qui change |
 | --- | --- | --- | --- |
 | 01 | DANIEL N'EST PAS LÀ | Simon vient chercher Alice à la ferme, Daniel l'arrête | Daniel est parti ce soir-là. Personne n'arrête Simon |
-| 02 | LA DERNIÈRE DANSE | Le bal d'Halloween, Fen repousse Alice | Une porte est restée fermée à clé. Alice finit sa danse |
+| 02 | LA DERNIÈRE DANSE | Le bal d'Halloween, Fen repousse Alice | Frigy a mis la chaîne sur la sortie. Fen entre trop tard |
 | 03 | LES TRACES DU RETOUR | Le séjour au ski, les secours arrivent | Le mot avec l'adresse s'envole. Les bus ne repartent pas |
 | 04 | QUI EST SHAWN ? | Ashura plaide pour Raven | Il obéit. Yiero trouve son hôte |
 | 05 | LAQUELLE DES DEUX ? | Simon ouvre la porte d'Alice pour arrêter l'autre Fen | La porte reste fermée. La mauvaise Fen garde l'école |
 | 06 | QUATORZE | Le Bélier Noir retient trois monstres pour que les élèves fuient | Une élève se retourne |
 | 07 | NE QUITTEZ PAS | L'école est évacuée sans réveiller Alice | Un téléphone sonne dans le couloir |
 | 08 | LA PORTE DE L'INTÉRIEUR | Alice et Simon brisent le fragment à deux mains | Il lâche sa main une seconde |
-| 09 | LE DERNIER POUR CENT | Bleuette éteint Lysia pour la libérer | Un faux cri la fait céder |
+| 09 | LE DERNIER POUR CENT | On éteint Lysia pour la libérer | Un faux cri la fait céder |
 | 10 | RESTE EN LIGNE | Agetha parle à Lun et lui ôte les voix un moment | Personne ne décroche |
 | 11 | SERVICE DE NUIT | Colt est sorti de l'atelier de Voltage | Le surveillant ferme les yeux |
 | 12 | LE FUSIBLE ROUGE | La nuit de Lune de sang, l'infirmerie reste éclairée | Le courant saute dix minutes trop tôt |
@@ -185,60 +185,56 @@ Après une mort, un sursaut déjà joué ne se rejoue pas.
 - Simon filmé de face, de profil et de dos, en silhouette : la démarche doit inquiéter sans décor ni son.
 - Toutes les répliques sont lues à voix haute.
 
-## 6. Cassette 02 : « LA DERNIÈRE DANSE » (14 à 18 minutes)
+## 6 bis. Cassette 02 : « LA DERNIÈRE DANSE » (14 à 17 minutes, version 0.5)
 
-**Qui** : Bleuette, déguisée en vampire. Petite (1 m 45, on voit le monde d'un peu plus bas), vive, courageuse, un peu tête brûlée.
-**Quand** : le 31 octobre, le soir du bal d'Halloween de l'école.
-**Le détail qui change** : Frigy voulait fermer les portes du gymnase pour faire une mauvaise blague. Dans l'autre histoire, elle y renonce. Ici, elle en a déjà fermé **une**, la sortie de secours, et elle n'ose le dire à personne. C'est par là que Fen devait entrer.
-**Ce que veut Alice** : danser. Elle a entendu la musique, personne ne l'a invitée, elle est vexée. Elle danse jusqu'à minuit. Si on la laisse finir, plus rien ne la retient.
+**Qui** : Elly, l'infirmier de l'école. Un adulte, seul de garde ce soir-là. Les élèves le vouvoient.
+**Quand** : le 30 octobre, le soir du bal d'Halloween de l'école.
+**Le détail qui change** : Frigy voulait fermer les portes pour faire une mauvaise blague. Dans l'autre histoire, elle y renonce. Ici, elle a décroché la chaîne de la chambre d'Alice pour la mettre sur la sortie de secours. La chambre s'est ouverte toute seule, et la seule qui sache arrêter Alice, Fen, est dehors, derrière la chaîne.
+**Ce que veut Alice** : jouer. Personne ne l'a invitée. Elle entre, elle tue, puis elle propose un cache-cache.
 
 ### La règle de la cassette, en une phrase
-**« Quand la musique s'arrête, plus personne ne bouge. »** C'est Alice qui le dit, et c'est toute sa mécanique.
+**« Vous vous cachez. Je compte jusqu'à vingt. »** Elle compte sur la scène, à voix haute, et tout le monde l'entend partout. Le compte est le moment d'agir ; après « vingt », elle cherche.
 
-- **La musique joue** : elle danse. Elle tourne, les yeux clos, d'une pièce à l'autre. Elle n'entend que ce qui est tout près et ne voit presque rien. C'est le moment d'avancer.
-- **La musique ralentit, puis se coupe** (toujours le même ralenti d'une seconde et demie : c'est l'avertissement) : elle s'arrête net et elle regarde. Tout ce qui **bouge** dans son champ de vision est vu, même loin. Immobile, on ne risque rien, même en pleine lumière, sauf à la toucher presque.
-- **Vu** : elle glisse vers sa proie, vite. On court (elle est un peu moins rapide), on casse la ligne de vue, on se cache.
-- **Les platines** : trois endroits peuvent rejouer la musique (gymnase, salle de musique, cantine). Elle y va en dansant. C'est le leurre.
-- **L'appareil photo** : un flash l'aveugle trois secondes et efface les ombres. Il siffle en se rechargeant, douze secondes.
-- **Les ombres** : des couples noirs qui valsent. En frôler un l'appelle. Le flash les efface.
-- **Attrapé** : elle vous prend la main et vous fait tourner. La première fois, elle vous lâche (« Tu m'as marché sur le pied. ») et on est blessé. La deuxième, la danse va jusqu'au bout.
+- **Elle triche** : elle saute des nombres, elle annonce une salle et va dans une autre. Elle rit juste avant de mentir.
+- **Elle s'énerve** : sa colère n'est jamais affichée. On la lit sur son corps (droite, puis la tête penchée, puis l'araignée) et dans les pics noirs des fenêtres. Au bout, c'est la vraie forme : quatre pattes, le dos contre le plafond, plus rapide que nous. Les petites portes la coincent.
+- **Le flash l'aveugle** et l'énerve. Trois flashs rapprochés, et ce n'est plus Alice.
+- **Porter un blessé** prend les deux mains. On peut le poser, se cacher, revenir.
+- **Tant qu'elle mange, elle discute.** L'infirmerie est un refuge dès qu'on lui a laissé la viande du frigo.
+- **Personne ne disparaît.** Chaque ami est toujours quelque part, à l'image ou au bout d'une trace. Pris une fois, il attend au pied de la scène ; pris deux fois, il reste un objet à lui, là où il était.
 
-### Les couleurs
-Le bal est chaud et coloré : orange, violet, guirlandes, papier découpé. À l'instant où Alice entre, **toutes les couleurs s'en vont**. Il ne reste que du noir, du blanc et du gris, et **elle seule est en couleur** (brun, rouge). On la repère donc de loin, et c'est pire.
+### Fen et Alice, à égalité
+On rencontre Fen avant Alice, à la fenêtre de l'infirmerie : une main blessée, un éclat noir à retirer, un bandage, un lapin dessiné dans la buée. Elle ne parle jamais. **Deux coups, c'est oui. Un coup, c'est non.** Elle reste dehors toute la nuit, on la voit couper les pics aux vitres. Quand elle entre enfin, aucune des deux ne peut finir l'autre.
 
-### Acte 1 : le bal (4 à 5 minutes)
-
-| | Objectif affiché | Ce qui se passe |
-| --- | --- | --- |
-| 1 | Rejoins Simon près de la scène | Cartons, puis le gymnase en fête. Élèves qui dansent, stands, boule à facettes. En chemin, Lysia fait le pont, la tête à l'envers, juste devant nous. *(Premier sursaut, drôle.)* |
-| 2 | Prends la photo du groupe | Simon, Lysia, Usayuko posent. L'appareil est à nous pour la soirée. Sur la photo qui se développe : derrière eux, tout au fond, une personne très grande que personne n'a vue. *(Apparition 1.)* |
-| 3 | Apporte les pansements à Elly | L'infirmerie est à l'autre bout. Couloirs vides, le bal étouffé derrière les murs. On apprend le chemin et les cachettes. En passant : le couloir d'Alice, entrouvert, et tout au bout quelqu'un qui tourne sur place, très lentement. *(Apparition 2, ratable.)* |
-| 4 | (à l'infirmerie) | Elly explique qui est Alice, en trois phrases. « Et sa porte est fermée ? » « Bien sûr. Personne ne va là-bas. » |
-| 5 | Retourne au bal | À mi-chemin, la musique ralentit, et se coupe au milieu d'une note. Miss Grace au haut-parleur : « Alice est sortie de sa… » Coupure. Les lampes du couloir s'éteignent une par une, vers nous. |
-
-### Acte 2 : la règle (2 minutes)
-Le gymnase dans le noir, la boule tourne encore. Tous les élèves sont figés. Sur la scène, elle. « Un bal n'est pas un bal sans la princesse Alice. » « Vous avez oublié de m'inviter. » « On va danser. Quand la musique s'arrête, plus personne ne bouge. » La musique repart. Elle se coupe. Un élève bouge : le noir du sol l'avale, sans un cri. Il faut tenir six secondes, immobile, pendant qu'elle passe devant nous et se penche. Puis Simon : « Hé ! Par ici ! » Il jette une flashbang. « **Cours, Bleuette !** » Objectif : **COURS**.
-
-### Acte 3 : la chasse (8 à 11 minutes)
+### Le déroulé
 
 | | Objectif affiché | Ce qui se passe |
 | --- | --- | --- |
-| 1 | Cache-toi | Elle passe dans le couloir en fredonnant. |
-| 2 | Ouvre la sortie de secours du gymnase | Elly au haut-parleur, tout bas : Fen arrive, elle est la seule à pouvoir l'arrêter, elle est dehors derrière la sortie de secours. |
-| 3 | Lis le mot sur la porte | Fermée à clé. De l'autre côté, on frappe : « Ouvre… » C'est Fen. Un mot scotché : « C'est moi qui ai fermé. Je voulais juste vous faire peur. J'ai glissé la clé sous la porte d'Alice. Personne n'ira la chercher là. Pardon. Frigy » |
-| 4 | Prends la clé dans la chambre d'Alice | Il faut l'éloigner (les platines) ou passer pendant qu'elle danse ailleurs. Sa chambre : des dessins, une table mise pour deux, une robe, des bougies. La clé est au milieu du tapis. Quand on la prend, la musique se coupe. Elle rentre. Se cacher, chez elle. |
-| 5 | Rapporte la clé au gymnase | Le chemin du retour n'est plus le même : des ombres valsent dans les couloirs, et le couloir coupe-feu est fermé. |
-| 6 | Ouvre la sortie de secours | Le gymnase plein de couples d'ombres sous la boule à facettes. Trois tours de clé, trois bruits. Au dernier, minuit sonne. |
+| 1 `fenetre` | Ouvre la fenêtre à Fen | On la soigne. On apprend à maintenir une action, et son code. Miss Grace appelle. |
+| 2 `couloir` | Va au gymnase | L'école vide, le bal au loin. On croise Frigy qui traîne un sac lourd. Le couloir d'Alice est entrouvert, un lampion allumé devant. |
+| 3 `bal` | Prends le groupe en photo | Usayuko et son doigt, Lysia en pont, Simon et son appareil. Sur la photo : une main, tout en haut de la porte. |
+| 4 `princesse` | (aucun) | Une minute, les commandes restent au joueur. Alice entre, salue, soulève un fantôme en drap. La foule se jette sur la sortie : la chaîne tient. |
+| 5 `manche1` | Cours, puis Cache-toi | Premier compte. |
+| 6 `usayuko` | Ramène Usayuko à l'infirmerie | Il est blessé au pied de la scène. |
+| 7 `viande` | Montre la viande à Alice | Trois coups polis à la porte. Quatre bras noirs vident le frigo autour de nous. On voit la clé à son cou. |
+| 8 `chaine` | Va à la sortie de secours | La porte cède de dix centimètres : un doigt bandé, un œil. Fen crève le mur, il est plein de pics. C'est non pour les pics, oui pour la clé. |
+| 9 `plan` | Rejoins Simon dans les coulisses | Simon lui sautera dessus à « seize ». Il faut le scalpel. Lysia et Frigy manquent encore. |
+| 10 `collier` | Coupe le collier d'Alice | Simon la tient trente secondes. On coupe le cordon, devant elle. Sa main de métal éclate. |
+| 11 `fuite` | Ouvre la sortie de secours | « J'AI FINI DE COMPTER. » Un mur de pics : il faut faire le tour par la salle de musique. |
+| 12 `duel` | Sors du gymnase | Fen entre. Coup pour coup, puis front contre front. Le sol cède. |
 
-**Fin** : la porte s'ouvre. Fen entre, grande, muette, et se jette sur Alice. Dans l'autre histoire elle la repousse jusque dans sa chambre. Mais minuit est passé, la danse est finie : Alice devient ce qu'elle est vraiment, et Fen disparaît dans le noir. Bleuette court dehors dans l'herbe. Derrière elle, toutes les fenêtres de l'école s'allument en rouge, une par une. La musique reprend.
-Carton : « Bleuette s'en est sortie. » / « Alice a fini sa danse. Il n'y a plus d'école pour la retenir. »
+**Fin normale, « Plus personne »** : l'école s'écroule sur elles. Les cartons disent qui est sorti avec Elly, et combien d'élèves cachés sont ressortis. Quand Yiero est venu, personne n'était assez fort.
+**Fin cachée, « Devant la porte »** : Usayuko, Lysia et Frigy au refuge, Simon ramené jusqu'à la sortie, et la chaîne ramassée. À cinq, on enchaîne Alice. L'école reste debout, mais Fen doit garder la porte. Quand Yiero est venu, elle n'a pas pu la quitter.
 
-**Fin cachée, « L'invitation »** : sur le stand du maquillage, il reste une carte d'invitation sans nom. Si on la glisse sous la porte du couloir d'Alice pendant l'acte 1, elle entre au bal avec la carte à la main. À la toute fin, elle s'arrête devant nous : « Tu m'as invitée. » Elle laisse la porte ouverte le temps d'une chanson. Carton : « Huit élèves ont pu sortir avec elle. » (Ce sont les huit de la salle 101.)
+**Notes d'Agetha** : « Normalement, Frigy renonce. Fen entre à temps, et l'école reste debout. — A. » / « Normalement, Frigy renonce. Et Fen peut rentrer dormir. — A. »
 
-**Note d'Agetha, au retour** : « Normalement cette porte est ouverte. Fen entre, elle ramène Alice dans sa chambre. Un tour de clé, ça change tout. — A. »
+### Et si le joueur…
+Chaque étape attend un **fait du monde**, jamais un ordre d'actions. Un fait déjà vrai la valide en silence : on peut trouver Frigy avant Usayuko, prendre le scalpel d'avance, pousser la sortie de secours avant l'infirmerie. Si personne n'aide Simon, il saute tout seul à la neuvième manche. Si l'on ne coupe pas le cordon à temps, la clé tombe sur la scène et elle est à ramasser, avec Alice en vraie forme dans les couloirs. Une mort fait reprendre à la même étape ; les alliés, les portes cassées et la colère restent.
 
-### Ce que l'on ne montre pas
-Aucun élève blessé ni mort à l'image. Ils sont avalés par le noir, ou bien l'image se casse. Le mot de Frigy est la seule explication : personne ne fait de discours.
+### Ce que l'on montre
+Le sang et les membres arrachés, sur les **adultes** seulement (les surveillants du bal, Elly) et sur les créatures. Aucun élève n'est mutilé, aucune mort d'élève n'est montrée. Le réglage « Violence réduite » raccourcit les mises à mort.
+
+### Où c'est
+`js/bandes/bal/histoire.js` (étapes), `attaque.js` (étape 4), `fins.js` (duel et fins), `allies.js`, `fen.js`, `figurants.js`, `danse.js` (gestes), `textes.js` (tous les textes). L'histoire est vérifiée par `test/scenarios_bal.mjs`.
 
 ## 7. L'école, un seul bâtiment pour deux époques
 
@@ -253,4 +249,4 @@ Si le joueur tourne autour d'une table ou d'un meuble pendant une poursuite, Sim
 ## 9. Personnages : règles de l'utilisateur
 
 - Un personnage visible est fait d'après le dessin que l'utilisateur a donné, jamais d'après un texte ou un modèle d'un autre jeu. Sans dessin, il n'est pas montré.
-- Un personnage a été retiré du jeu à sa demande (la « grande brute » de la classe, figurant du bal) : ni image, ni nom, ni allusion, dans cette cassette et dans les suivantes.
+- Un personnage retiré à sa demande n'existe plus nulle part : ni image, ni nom, ni allusion.

@@ -2,7 +2,7 @@
 
 Anthologie d'horreur en vue subjective, pour une personne, hors ligne. Une cassette, une histoire. On allume un téléviseur dans un local audiovisuel, on choisit une cassette, et on y entre.
 
-**Version 0.4.0** : une introduction jouable (Noa, la forêt, l'école abandonnée, la porte), le local et ses quinze jaquettes, et les cassettes **01, DANIEL N'EST PAS LÀ** (une soirée seule, puis une nuit à survivre à Simon) et **02, LA DERNIÈRE DANSE** (le bal de l'école, puis Alice). Les cassettes 03 à 15 sont affichées « en restauration » et ne se lancent pas.
+**Version 0.5.0** : une introduction jouable (Noa, la forêt, l'école abandonnée, la porte), le local et ses quinze jaquettes, et les cassettes **01, DANIEL N'EST PAS LÀ** (une soirée seule, puis une nuit à survivre à Simon) et **02, LA DERNIÈRE DANSE** (le bal de l'école, puis Alice). Les cassettes 03 à 15 sont affichées « en restauration » et ne se lancent pas.
 
 ## Jouer
 

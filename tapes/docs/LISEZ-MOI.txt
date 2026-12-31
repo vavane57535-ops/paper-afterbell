@@ -21,11 +21,13 @@ Cassette 01. Le soir, tu es Claire, seule dans la maison. La nuit, Simon te cher
 - La télé, la radio, la lumière : il va voir. Sers-t'en pour l'éloigner.
 - Le premier coup te blesse, et sa hache reste plantée un instant : cours. Le deuxième te tue.
 
-Cassette 02. Tu es Bleuette, au bal d'Halloween de l'école. Puis la lumière se coupe, et Alice veut danser.
-- Quand la musique joue, elle danse les yeux fermés. Ne la frôle pas.
-- Quand la musique s'arrête, ne fais plus un pas. Tourner la tête ne risque rien.
-- Le flash de l'appareil photo l'aveugle et efface les ombres. Il met douze secondes à se recharger.
-- Elle va là où la valse joue. Il y a trois platines dans l'école.
+Cassette 02. Tu es Elly, le médecin de l'école, le soir du bal d'Halloween. Alice est venue jouer à cache-cache.
+- Elle compte jusqu'à vingt, puis elle cherche. Elle dit par où elle commence. Si elle rit avant, elle ment.
+- Elle voit et elle entend. Pour la semer : claque une porte en courant (E juste après l'avoir passée), tourne, cache-toi.
+- Quand elle est contre ta cachette, elle écoute : garde Maj appuyé pour retenir ton souffle. Si la poignée bouge, garde E appuyé.
+- On peut porter un blessé, le poser (G), se cacher, revenir le prendre.
+- Quand le sol craque, fais un pas de côté.
+- Le flash de l'appareil l'aveugle un instant, et l'énerve. N'en abuse pas.
 
 Si tu meurs, la cassette se rembobine jusqu'à l'objectif en cours. Tu gardes tes objets.
 
@@ -36,7 +38,9 @@ Maj .............. courir, sans limite ; dans une cachette, retenir son souffle
 C ou Ctrl ........ s'accroupir
 E ................ agir (garder appuyé quand c'est indiqué)
 Maj + E .......... claquer une porte au lieu de la fermer doucement
-F ................ lampe ; dans la cassette 02, le flash (clic gauche aussi)
+F ................ lampe
+Clic droit puis clic gauche : dans la cassette 02, viser et déclencher le flash
+G ................ poser quelqu'un, se bander
 Clic droit ....... se rapprocher ; contre une porte ou une vitre, tendre l'oreille
 Tab .............. carnet ; dans le local, la liste des cassettes
 Échap ............ pause : réglages, rembobiner, éjecter
@@ -55,5 +59,5 @@ SAUVEGARDE
 Automatique, à chaque objectif. Une cassette éjectée reprend au dernier. Si tu avais joué une version plus ancienne, la cassette 01 peut repartir du début.
 Les cassettes 03 à 15 sont marquées « en restauration » et ne se lancent pas encore.
 
-Poursuite, homme armé, coups, mort suggérée, obscurité, orage, sursauts et images qui sautent. L'intensité des sursauts, les clignotements et les secousses se règlent dans Réglages.
+Poursuite, homme armé, coups, sang, corps démembrés (adultes), obscurité, orage, sursauts et images qui sautent. L'intensité des sursauts, les clignotements, les secousses et la violence (« Violence réduite ») se règlent dans Réglages.
 Joue dans le noir, avec un casque. Les fins sont expliquées dans « SPOILERS - les fins.txt ».

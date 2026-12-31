@@ -1,4 +1,4 @@
-// Le corps d'une danseuse : poses fluides, vrais pas de valse, glissade au ras du sol, tête indépendante. Aucun comportement ici.
+// Le corps d'une danseuse : poses fluides, vrais pas de danse, glissade au ras du sol, tête indépendante. Aucun comportement ici.
 // Remplace, chaque image, la pose des os du corps ; les mèches et la robe restent au moteur (elles continuent donc de bouger quand elle s'arrête net).
 // Repère du corps : +Z devant, +X sa gauche, +Y haut. Angles en degrés, distances en unités du modèle.
 import * as THREE from 'three';
@@ -97,7 +97,7 @@ export class Corps {
 
   squelette(o, e, ry) {
     const X = this.X, G = this.G, os = this.os, st = this.stoop, kg = this.kg, ho = (o.houle ?? 1) * (o.gel ? 0 : 1), q = T2 * this.temps / 3; this.hou = (this.hou ?? 0) + (ho - (this.hou ?? 0)) * (o.gel ? 0 : am(4, this.dt)); const H = this.hou, s1 = Math.sin(q), c1 = Math.cos(q), t = this.t;
-    // la houle de la valse : le corps se balance d'un côté sur une mesure, de l'autre sur la suivante, la tête en dernier
+    // la houle de la danse : le corps se balance d'un côté sur une mesure, de l'autre sur la suivante, la tête en dernier
     const bal = Math.sin(q / 2); this.eul('bassin', X[2] + st * 10, X[3] + 3 * s1 * H, X[4] + 3.4 * bal * H); this.eul('colonne', X[5] + st * 30, X[6] + 4 * s1 * H, X[7] + 5.5 * Math.sin(q / 2 - .35) * H); this.eul('torse', X[8] + st * 44, X[9] + 5 * Math.sin(q - .4) * H, X[10] + 7 * Math.sin(q / 2 - .7) * H);
     const B = this.PB, haut = this.b0.y + X[0] * this.gr + (.018 * this.leve - .014) * H - st * .15 + kg * .035 + .008 * Math.sin(t * 2.1) * kg, vol = this.vol / e; let ymax = 9;
     for (const c of COTES) { const f = this.pied[c]; f.m.copy(f.A).applyMatrix4(this.Mi); f.o.copy(this.hc[c]).applyQuaternion(G.bassin);
@@ -124,3 +124,60 @@ export class Corps {
   get lacetTete() { return this.ry + this.tete.l * DEG; }
 }
 const E = new THREE.Euler(), a1 = new V(), a2 = new V(), b1 = new V(), b2 = new V(), b3 = new V(), b4 = new V(), b5 = new V(), b6 = new V(), q1 = new Q(), q2 = new Q();
+
+// ───────── poses des amis au bal : la photo, et le pont de Lysia
+const PHOTO = {
+  simon: poseDe({ b: [-3, 8, 0], c: [-6, 6, 0], t: [-9, 4, -3], h: [-7, -8, 8] }, [[-4, -10], [.78, -.62, -.10], [-.86, -.46, .22], [-.70, -.50, .50], [0, -.2, 1], .75], [[-4, -10], [.78, -.62, -.10], [-.86, -.46, .22], [-.70, -.50, .50], [0, -.2, 1], .75]),
+  lysia: poseDe({ y: .012, b: [-2, -6, 4], c: [-6, -4, 2], t: [-8, 0, -4], h: [-8, 4, -14] }, [[-24, 2], [.58, .80, .12], [.36, .92, .16], [.30, .94, .10], [-.5, .1, .8], .02], [[-18, 6], [.80, .40, .44], [-.10, .88, .46], [-.18, .96, .16], [-.7, .1, .6], .10]),
+  usayuko: poseDe({ y: -.004, b: [3, 5, 0], c: [4, 4, 0], t: [4, 0, 2], h: [8, -6, 14] }, [[-8, 24], [.30, -.88, .36], [-.60, .36, .72], [-.66, .72, .20], [.1, .3, .9], .55], [[-8, 24], [.30, -.88, .36], [-.56, .30, .77], [-.62, .76, .20], [.1, .3, .9], .55]),
+};
+// Tient la pose d'un personnage après l'animateur. photo : 0 ou 1 voulu ; pont : 0 debout, 1 renversée
+export class Poseur {
+  constructor(F, c, nom) { Object.assign(this, { F, c, nom, but: 0, k: 0, pontBut: 0, pontK: 0, t: Math.random() * 6, o: { v: new V(), but: PHOTO[nom], temps: 0, houle: 0, vif: 6 } }); }
+  photo(oui) { this.but = oui ? 1 : 0; } pont(k) { this.pontBut = lim(k); }
+  maj(dt) {
+    const c = this.c, P = c.perso; if (!P) return; this.t += dt; this.k += lim(this.but - this.k, -dt / .5, dt / .5); this.pontK += lim(this.pontBut - this.pontK, -dt / 1.3, dt / 1.3); const pt = this.pontK, L = this.nom === 'lysia';
+    if (this.k <= 0 && !pt) { if (this.pris) { if (L) for (const h of P.anim.ch) if (h.m0) [h.max, h.raide, h.poids] = h.m0; P.anim.apres = null; this.pris = false; } return; }
+    if (!this.corps) this.corps = new Corps(P, { sol: (x, z, y) => this.F.espace.hauteur(x, z, y) });
+    if (L) for (const h of P.anim.ch) { h.m0 ??= [h.max, h.raide, h.poids]; const e = doux(pt), tresse = h.k.length > 4; h.max = mix(h.m0[0], tresse ? 3.1 : h.m0[0], e); h.raide = h.m0[1] * mix(1, tresse ? .02 : 1, e); h.poids = mix(h.m0[2], tresse ? 1.6 : h.m0[2], e); } // la tête en bas, les tresses pendent vraiment
+    this.pris = true; P.anim.apres = () => {
+      const K = this.corps, o = this.o; if (pt > 0) { K.poids = doux(pt, 0, .22); pont(K, this.t, doux(pt, .08, 1)); return; } K.poids = doux(this.k); if (!o.but) return; o.tr = o.but[13] + 3 * Math.sin(this.t * .9); o.tl = undefined;
+      if (c.regard) { const h = c.tete(pw); o.tl = lim((Math.atan2(c.regard.x - h.x, c.regard.z - h.z) - c.ry) / DEG % 360, -60, 60); } K.maj(dt, o);
+    };
+  }
+}
+// Le pont, à partir de debout : le bassin monte vers le ciel, le dos se renverse, les mains rejoignent le sol, la tête pend.
+const pa = new V(), pb = new V(), pd = new V(), pk = new V(), pu = new V(), pw = new V();
+function pont(C, t, e) {
+  const a = pa, b = pb, d = pd, k = pk, u = pu, w = pw;
+  const G = C.G, l = Math.sin(t * 2.3) * 1.5, la = C.la.G + C.lb.G, H = C.b0.y, hb = mix(H * .985, Math.min(H * .86, la * .92), e), os = C.os; C.eul('bassin', (-82 + l) * e, 0, 0); C.eul('colonne', (-108 + l) * e, 0, 0); C.eul('torse', (-138 + l) * e, 0, 0); C.eul('cou', -158 * e, 0, 0); C.eul('tete', (-176 + l * 2) * e, 0, 9 * Math.sin(t * 1.1) * e); C.PB.set(C.b0.x, hb, C.b0.z + .06 * e);
+  for (const c of ['G', 'D']) { const s = c === 'G' ? 1 : -1; a.copy(C.hc[c]).applyQuaternion(G.bassin).add(C.PB); b.set(s * mix(.09, .13, e), C.ha[c], mix(-.01, .34 * (la / .64), e)); d.copy(b).sub(a); const A = C.la[c], B = C.lb[c], D = lim(d.length(), .1, A + B - .002); d.normalize(); u.set(-1, 0, 0); k.crossVectors(u, d).normalize(); const co = lim((A * A + D * D - B * B) / (2 * A * D), -1, 1), si = Math.sqrt(1 - co * co); w.copy(d).multiplyScalar(co).addScaledVector(k, si); C.viseX('cuisse_' + c, w, u); d.multiplyScalar(D).addScaledVector(w, -A); C.viseX('jambe_' + c, d, u); G['pied_' + c].setFromEuler(E.set(.12, s * .25, 0, 'YXZ')); G['orteil_' + c].setFromEuler(E.set(0, s * .25, 0, 'YXZ'));
+    // épaule : la chaîne bassin, colonne, torse, puis le bras jusqu'au sol
+    a.copy(C.PB); let q = 'bassin'; for (const n of ['colonne', 'torse', 'epaule_' + c, 'bras_' + c]) { a.add(w.copy(os.get(n).position).applyQuaternion(G[q])); q = n; if (n[0] === 'e') G[n].copy(G.torse); } const A2 = os.get('avant_' + c).position.length(), B2 = os.get('main_' + c).position.length(); b.set(s * .20, .035, a.z - .10).lerp(w.set(s * .12, 1, .05).normalize().multiplyScalar(A2 + B2).applyQuaternion(G.torse).add(a), 1 - doux(e, .55, .95)); d.copy(b).sub(a); const D2 = lim(d.length(), .1, A2 + B2 - .002); d.normalize(); const c2 = lim((A2 * A2 + D2 * D2 - B2 * B2) / (2 * A2 * D2), -1, 1), s2 = Math.sqrt(1 - c2 * c2); k.set(s * .5, 0, -.9); k.addScaledVector(d, -k.dot(d)).normalize(); w.copy(d).multiplyScalar(c2).addScaledVector(k, s2); u.set(0, 0, -1); C.vise('bras_' + c, w, u); d.multiplyScalar(D2).addScaledVector(w, -A2); C.vise('avant_' + c, d, u); k.set(s * .35, -.12, -1).lerp(d.normalize(), 1 - doux(e, .7, 1)); C.vise('main_' + c, k, w.set(-s, 0, -.2)); G['doigts_' + c].copy(G['main_' + c]); G['pouce_' + c].copy(G['main_' + c]); }
+  C.applique();
+}
+
+// ───────── ce que partagent alliés, élèves et Fen
+const F0 = new THREE.Frustum(), M0 = new THREE.Matrix4(), S0 = new THREE.Sphere(new V(), 1), H0 = new V(); let vuF = null, vuT = -1;
+// ce point est-il à l'écran, sans mur entre les deux ? r : rayon du corps
+export function enVue(F, p, r = .9) {
+  if (vuF !== F || vuT !== F.t) { vuF = F; vuT = F.t; F.cam.updateMatrixWorld(); F0.setFromProjectionMatrix(M0.multiplyMatrices(F.cam.projectionMatrix, M0.copy(F.cam.matrixWorld).invert())); }
+  S0.center.set(p.x, (p.y || 0) + .9, p.z); S0.radius = r; if (!F0.intersectsSphere(S0)) return false; const c = F.cam.position; for (const [y, d] of [[1.5, 0], [.4, 0], [1, .35], [1, -.35]]) { H0.set(p.x + d, (p.y || 0) + y, p.z + d); if (F.espace.voit(c, H0)) return true; } return false;
+}
+// à l'écran, même derrière un meuble : sert à ne pas animer pour rien
+export function aLEcran(F, p, r = 1.3) { enVue(F, F.cam.position, .01); S0.center.set(p.x, (p.y || 0) + .8, p.z); S0.radius = r; if (!F0.intersectsSphere(S0)) return false; const B = F.B, L = B?.visiblesNoms; if (!L?.length || B.tout) return true; const k = F.espace.piece(p.x, p.z, (p.y || 0) + .3); return !B.groupes[k] || L.includes(k); }
+// fait marcher c vers r = { x, z, vit, arret } en ouvrant les portes devant lui ; vrai à l'arrivée. Coincé et hors de vue : il saute au point suivant.
+export function avance(F, c, r, dt) {
+  r.t = (r.t || 0) + dt; r.tc = (r.tc || 0) - dt; if (!r.C || r.tc <= 0) { r.tc = r.refait || 5 + Math.random(); const C = F.espace.chemin(c.p, H0.set(r.x, r.y || 0, r.z).clone(), a => a.porte ? a.porte.bloquee ? 0 : F.nuit && /^patio/.test(a.porte.ouv?.id) ? 60 : 1.4 : 1); if (C?.length) { r.C = c.chemin = C; r.nul = 0; } else { r.nul = (r.nul || 0) + 1; r.tc = .6; } }
+  if (!r.C) { c.freine(dt); if (r.nul > 3 && !enVue(F, c.p) && !enVue(F, r)) { c.place(r.x, r.z, c.ry, r.y || 0); return true; } return false; }
+  for (const id in F.B.portes) { const p = F.B.portes[id]; if (p.casse || p.a > .8 || p.cible > .8 || p.bloquee || id.endsWith('_b')) continue; const m = p.milieu(H0), d = Math.hypot(m.x - c.p.x, m.z - c.p.z); if (d > 1.5) continue; const s = p.cote(c.p); if (c.chemin?.slice(0, 6).some(q => p.cote(q) !== s && Math.hypot(q.x - m.x, q.z - m.z) < 2.4)) F.ouvrePorte(p.ouv.id, 'allie', 2.8); }
+  const fini = c.suit(dt, r.vit, r.arret ?? .2); if (c.coince > .9) { c.coince = 0; r.bloc = (r.bloc || 0) + 1; r.tc = 0; const q = c.chemin?.[0]; if (q && r.bloc > 1 && (r.bloc > 3 || !enVue(F, c.p)) && !enVue(F, q)) { const i = F.espace.case(q.x, q.z, q.y, 4, 1), w = i >= 0 ? F.espace.point(i) : q; c.p.set(w.x, w.y, w.z); r.bloc = 0; } } return fini;
+}
+// tend un bras (os bras_, avant_, main_) vers un point du monde, coude vers « coude » ; k : 0 à 1. À appeler dans anim.apres.
+const ta = new V(), tb = new V(), tc = new V(), td = new V(), te = new V(), tq = new Q(), tr = new Q(), ts = new Q();
+const tourneOs = (o, de, vers, k) => { if (de.lengthSq() < 1e-9 || vers.lengthSq() < 1e-9) return; tq.setFromUnitVectors(de.normalize(), vers.normalize()); o.getWorldQuaternion(tr); tr.premultiply(tq); o.parent.getWorldQuaternion(ts).invert(); tr.premultiply(ts); o.quaternion.slerp(tr, k); o.updateMatrixWorld(true); };
+export function tend(P, cote, but, k = 1, coude = null) {
+  const a = P.os.get('bras_' + cote), b = P.os.get('avant_' + cote), m = P.os.get('main_' + cote); if (!a || k <= 0) return; a.updateWorldMatrix(true, true); a.getWorldPosition(ta); b.getWorldPosition(tb); m.getWorldPosition(tc); const l1 = tb.distanceTo(ta), l2 = tc.distanceTo(tb); td.copy(but).sub(ta); const d = Math.max(.05, Math.min(td.length(), (l1 + l2) * .995)); td.normalize();
+  if (coude) te.copy(coude); else te.set(0, -1, 0); te.addScaledVector(td, -te.dot(td)); if (te.lengthSq() < 1e-6) te.set(1, 0, 0); te.normalize(); const x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), y = Math.sqrt(Math.max(0, l1 * l1 - x * x)); const e = te.multiplyScalar(y).addScaledVector(td, x).add(ta); const v = tb.sub(ta), w = e.clone().sub(ta); tourneOs(a, v, w, k);
+  b.getWorldPosition(tb); m.getWorldPosition(tc); td.copy(but).sub(ta).normalize().multiplyScalar(d).add(ta).sub(tb); tourneOs(b, tc.sub(tb), td, k);
+}

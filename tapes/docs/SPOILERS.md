@@ -38,19 +38,33 @@ Dans l'histoire d'origine, Daniel est là ce soir-là. Il arrête Simon, et Simo
 
 # La cassette 02
 
+Tu es Elly, le médecin de l'école.
+
 ## Le chemin
 
-1. Rejoins Simon près de la scène, prends la photo du groupe, porte les pansements à Elly, à l'infirmerie.
-2. La musique s'arrête, la lumière aussi. Retourne au gymnase. Quand la musique se coupe, ne bouge plus. Ensuite, sors et cache-toi.
-3. Fen est derrière la sortie de secours du gymnase, mais Frigy l'a fermée à clé. Le mot collé dessus dit où est la clé : dans la chambre d'Alice, au bout du couloir violet.
-4. Prends la clé. Alice rentre : cache-toi, ou file par les coulisses.
-5. Rapporte la clé au gymnase et donne trois tours. On peut lâcher entre deux.
+1. Ouvre la fenêtre à Fen, retire l'éclat de sa main, bande-la. Elle ne parle pas : deux coups, c'est oui ; un coup, c'est non.
+2. Au gymnase, soigne le doigt d'Usayuko, prends l'appareil de Simon, fais la photo du groupe. Regarde bien la photo.
+3. Alice arrive. Elle compte jusqu'à vingt : sors du gymnase et cache-toi.
+4. Porte Usayuko jusqu'à un lit de l'infirmerie. La première fois, Alice commence par la cuisine, juste en face : pose-le dans le couloir, cache-toi, laisse-la passer, reprends-le.
+5. À l'infirmerie, trois coups à la porte. Ouvre le frigo : elle mange, et elle parle. La clé est à son cou.
+6. À la sortie de secours, regarde la chaîne puis pousse la porte, pendant qu'Alice cherche loin de là.
+7. Simon est aux coulisses. Il veut ton scalpel, à l'infirmerie. Lysia est dans la salle de classe, Frigy dans les toilettes : on peut les ramener d'abord.
+8. Quand Simon tient Alice, monte sur la scène. Attends son coup de griffe, puis coupe le cordon.
+9. Un mur de pics barre le gymnase. Fais le tour : couloir, salle de musique, coulisses. Alice passe mal les petites portes.
 
 ## Les deux fins
 
-- **Minuit passé** : Fen entre trop tard. Bleuette s'en sort seule.
-- **L'invitation** : au stand de maquillage du gymnase, pendant le bal, il y a une invitation sans nom. Glisse-la sous la porte d'Alice avant la coupure, ou pose-la plus tard dans sa chambre, à la place vide de la table. Huit élèves sortent aussi.
+- **Plus personne** : Fen et Alice se battent à égalité, l'école s'écroule sur elles. Les cartons disent qui est sorti avec toi.
+- **Devant la porte** : Usayuko, Lysia et Frigy à l'infirmerie, Simon porté jusqu'à la sortie, puis la chaîne ramassée par terre pendant le duel. À cinq, on enchaîne Alice. L'école reste debout, et Fen garde la porte.
 
 ## Ce que ça change
 
-Dans l'histoire d'origine, la porte est ouverte et Fen ramène Alice dans sa chambre. Ici, un tour de clé l'en empêche. Alice devient sa vraie forme, et l'école est perdue.
+Dans l'histoire d'origine, Frigy renonce à mettre la chaîne, et Fen entre à temps. Ici, la porte est fermée.
+
+## Pour respirer
+
+- Quand elle rit avant d'annoncer une salle, elle ment.
+- Claque une porte derrière toi : E juste après l'avoir passée, en courant.
+- Caché, retiens ton souffle quand l'œil est à la fente, puis garde E appuyé quand la poignée bouge.
+- Caché plus de vingt secondes, elle va chercher des élèves. Tape dans la cachette : elle revient vers toi, eux sont saufs.
+- Trois flashs en deux minutes, et elle prend sa vraie forme.

@@ -12,7 +12,9 @@ export const C = { orange: '#e8741f', orange2: '#c9540f', violet: '#6b3a9e', vio
 const FAMILLES = ['a', 'b', 'bougie', 'lampion', 'citrouille'];
 
 export class Atelier {
-  constructor(B) { this.B = B; this.P = {}; this.murs = {}; this.feux = Object.fromEntries(FAMILLES.map(k => [k, papier()])); this.R = hasard(31101); this.objets = []; this.boites = []; }
+  // autre : partage ses lumières et ce qui est déjà au mur (un second atelier dont les objets s'affichent et se cachent d'un bloc)
+  constructor(B, autre, g = 31101) { this.B = B; this.P = {}; this.murs = autre?.murs || {}; this.veto = autre?.veto; this.feux = autre?.feux || Object.fromEntries(FAMILLES.map(k => [k, papier()])); this.R = hasard(g); this.objets = []; this.boites = []; }
+  montre(oui) { oui = !!oui; if (this.vu === oui) return false; this.vu = oui; for (const o of this.objets) o.visible = oui; for (const b of this.boites) b.actif = oui; return true; }
   la(k) { if (this.P[k]) return this.P[k]; const f = new Forme(); return this.P[k] = { f, s: /^(gym|hall)$/.test(k) ? new Forme() : f, d: new Forme(), br: new Forme(), T: new Tas(), ...Object.fromEntries(FAMILLES.map(n => ['e_' + n, new Forme()])) }; }
   // repère local partagé par toutes les formes d'une pièce : tout ce qu'on y façonne suit
   dans(k, p, r, fn) { const A = this.la(k), L = [A.f, ...(A.s !== A.f ? [A.s] : []), A.d, A.br, ...FAMILLES.map(n => A['e_' + n])], m = new THREE.Matrix4().compose(new V(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler((Array.isArray(r) ? r[0] : 0) * DEG, (Array.isArray(r) ? r[1] : r) * DEG, (Array.isArray(r) ? r[2] : 0) * DEG, 'YXZ')), new V(1, 1, 1)); for (const f of L) f.pile.push(f.m.clone().multiply(m)); fn(A); for (const f of L) f.pile.pop(); }

@@ -159,10 +159,6 @@ def bras(r, l=.3):  # le bras qui retombe : plastique et ressort
     t = T(l); return norme(modes(r, l, [240, 590, 1320, 2700, 5100], [.09, .06, .035, .02, .01], [1, .8, .6, .4, .3]) + .6 * passe(r.standard_normal(len(t)), 900, 6000) * np.exp(-t / .006))
 def frein(t, d=1.36, reste=.16): return reste + (1 - reste) * np.maximum(0, 1 - (t / d) ** 1.7)
 @son
-def b_valse(r): return boucle(valse())
-@son
-def b_valse_loin(r): x = valse().mean(1); y = tourne(x, reponse(2.6, .2, .9, 9)); y = x / x.std() * .5 + y / y.std(); return boucle(filtre(y, lambda f: hp(110, 1)(f) * lp(820, 2)(f)))
-@son
 def b_fete(r): return boucle(fete())
 @son
 def b_fete_loin(r):
@@ -171,36 +167,10 @@ def b_fete_loin(r):
 def b_coupe(r, qui='valse', de=12.):
     x = ralentit(valse() if qui == 'valse' else fete(), de, 1.5, frein); x = x / x[:SR // 2].std() * .2; n = len(x); c = int(1.385 * SR); x[c:] *= np.exp(-np.arange(n - c) / 60)[:, None]; k = bras(r, .11)[:, None]; x[c:c + len(k)] += .34 * k[:n - c]; return x
 @son
-def b_frein(r, l=1.5):  # le moteur qui cale, l'aiguille qui racle, le bras
-    n = int(l * SR); v = frein(np.arange(n) / SR); p = np.cumsum(v) / SR; o = .5 * norme_e(passe(scie(46 * v + .5), 60, 700)) * v + .4 * norme_e(passe(r.standard_normal(n), 700, 4500)) * (.25 + .75 * np.abs(np.sin(2 * np.pi * 2.2 * p))) * v; o = o / 4; c = int(1.385 * SR); o[c:] *= np.exp(-np.arange(n - c) / 60); k = bras(r, .11); o[c:c + len(k)] += k[:n - c]; return o
-@son
 def b_relance(r, l=2.7, cale=2.52):  # bouton, moteur, aiguille, puis la valse prend sa vitesse ; à « cale » elle passe juste là où sa boucle commence, le reste sert au fondu
     n = int(l * SR); t = np.arange(n) / SR; v = np.interp(t, [0, .55, 1.0, 1.6, 1.9, 2.15, l], [.0, .12, .5, .95, 1.03, 1., 1.]); X = valse(); de = len(X) / SR - v[:int(cale * SR)].sum() / SR; x = ralentit(X, de, l, lambda _: v); x = x / x[-SR // 2:].std() * .2 * np.clip((t - .5) / .06, 0, 1)[:, None]; o = np.zeros(n + SR)
     Y.ajoute(o, .0, bras(r, .2), .8); Y.ajoute(o, .5, modes(r, .12, [130, 420, 2100], [.08, .03, .01], [1, .5, .4]), .5); o = o[:n]; o += .035 * norme_e(passe(scie(49 * np.maximum(v, .05)), 60, 600)) * np.minimum(1, t / .2) * np.clip((l - t) / 1.2, 0, 1) + .05 * norme_e(passe(r.standard_normal(n), 900, 6000)) * np.exp(-np.maximum(0, t - .5) / .35) * (t > .5); return x + o[:, None]
-# ── elle nous a vus : la même valse, emballée, dans le grave ; elle monte d'un cran toutes les huit mesures, puis retombe d'un triton
-@son
-def b_poursuite(r):
-    L = 24.; m_ = .75; b = m_ / 3; P, C, G = Piste(L), Piste(L), Piste(L); TH = lit('|'.join(THEME.split('|')[:8]))
-    for s, tr in enumerate((0, 1, 3, 6)):
-        for q, k, d in TH:
-            t = s * 8 * m_ + q * b; C.pose(t - .01, corde_papier(r, k - 24 + tr, d * b * .9, 1, .025, .12, .08, .4, voix=5), .62, -.12); C.pose(t - .01, corde_papier(r, k - 12 + tr, d * b * .9, 1, .025, .12, .1, .4, voix=4), .36, .2)
-            if s % 2: P.pose(t, lame(r, k + 12 + tr, .9, 1.2, .3), .34, .4)
-        for m in range(8):
-            t = (s * 8 + m) * m_; G.pose(t, boum(r, .6, (92, 41), .17, .5, .6, .3), 1.); m % 2 and G.pose(t + 2 * b, boum(r, .4, (120, 60), .08, .5, .5, .2), .5)
-            for j in range(6): k = (45, 51, 52, 51, 45, 44)[j] + tr; C.pose(t + j * b / 2, corde_papier(r, k, .07, 1, .012, .07, 0, .7, voix=3), .5 if j % 2 == 0 else .34, -.3)
-            for j in (1, 2): C.pose(t + j * b, corde_papier(r, 63 + tr, .08, 1, .012, .08, 0, .6, voix=2), .22, .5); C.pose(t + j * b, corde_papier(r, 64 + tr, .08, 1, .012, .08, 0, .6, voix=2), .22, -.5)
-        C.pose(s * 8 * m_, corde_papier(r, 81 + tr, 8 * m_ - .3, 1, 3., .4, .2, .5, .6, 4), .20, .3); C.pose(s * 8 * m_, corde_papier(r, 82 + tr, 8 * m_ - .3, 1, 4., .4, .2, .5, .6, 4), .16, -.3)
-    x = .5 * filtre(P.x, hp(300, 1)) + filtre(C.x, lambda f: hp(65, 1)(f) * lp(5200, 1)(f) * cloche_g(240, 1.2, 3)(f)) + .42 * G.x; x = np.tanh(x / x.std() * .45); P.x = x; P.salle(1.1, .2, .4, .6); return boucle(P.x)
 # ── les fenêtres rouges : la valse au ralenti, énorme
-@son
-def b_rouge(r, l=30.):
-    P = Piste(l + 6); C = Piste(l + 6); G = Piste(l + 6); m_ = 2.25; b = m_ / 3; N = lit('A5:2 D#5:1|E5:3|G5:2 C#5:1|D5:3|F5:2 B4:1|C5:2 E5:1|A4:1 C5:1 F5:1|E5:3|A5:2 D#5:1|E5:2 G#5:1|A5:2 D#5:1|A4:3'); H = [(45, 60, 64), (45, 60, 63), (45, 57, 64), (45, 57, 65), (43, 59, 65), (48, 55, 64), (41, 57, 60), (40, 56, 62), (45, 60, 64), (44, 59, 62), (39, 57, 63), (33, 57, 64)]
-    for q, k, d in N:
-        t = .1 + q * b; m = q / 36; C.pose(t, corde_papier(r, k - 24, d * b * .97, 1, .12, .6, .12, .3, voix=6), .7, -.2); C.pose(t, corde_papier(r, k - 12, d * b * .97, 1, .16, .6, .16, .3, voix=5), .32 + .3 * m, .25); P.pose(t, lame(r, k, 1, 3.4), .34, 0); P.pose(t + .05, lame(r, k + 12, .8, 3., .35), .2, .5)
-    for m, (bb, x, y) in enumerate(H):
-        t = .1 + m * m_; dur = m_ if m < 11 else 4.; G.pose(t, boum(r, 2., (78, 31), .7, .4, .5, .5), .9 + .03 * m); m > 5 and G.pose(t + 2 * b, boum(r, 1., (96, 44), .3, .4, .5, .3), .5); C.pose(t, corde_papier(r, bb - 12 if bb > 40 else bb, dur * .98, 1, .1, .7, .04, .4, voix=6), .55, 0)
-        for k, p in ((x, -.6), (y, .6), (y + 12, .1)): n = int((dur + .8) * SR); u = np.arange(n) / SR; f = hz(k) * 2 ** ((.15 * np.sin(2 * np.pi * 4.8 * u + r.uniform(0, 6)) + .1 * lent(r, n, 1.5)) / 12); v = norme_e(masque(sum(glotte(r, f * 2 ** (c / 1200), .08, 0, .05) for c in (-14, 0, 13)), formants('ou', 'a', 1.05, .18, (1, .6, .3, .2), .03))) * np.minimum(1, u / .5) * np.clip((dur + .6 - u) / .7, 0, 1); C.pose(t, v, (.08 + .10 * m / 11) * (.6 if k > 70 else 1), p)  # un chœur sans mots, loin derrière
-    x = .42 * filtre(P.x, hp(220, 1)) + filtre(C.x, lambda f: hp(38)(f) * lp(4200, 1)(f)) + .5 * G.x; x = np.tanh(x / x.std() * .4); P.x = x; P.salle(3., .4, .35, .9); o = P.x[:int(l * SR)]; t = np.arange(len(o)) / SR; return o * np.clip((l - t) / 3, 0, 1)[:, None] ** 1.4
 # ── fonds
 @son
 def b_chambre(r, l=24.):  # sa chambre : l'air d'une cave, et une boîte à musique presque arrêtée qui cherche encore ses notes
@@ -226,41 +196,13 @@ def b_foule(r, l=24.):
     x = foule(r, l); P = Piste(l); P.x = x * .1
     for _ in range(150): P.pose(r.uniform(0, l), passe(r.standard_normal(4000), 90, r.uniform(400, 1100)) * np.exp(-np.arange(4000) / 500), r.uniform(.05, .16), r.uniform(-.8, .8))  # des semelles sur le parquet
     P.salle(1.5, .3, .4, .8); return boucle(P.x)
-@son
-def b_ombres(r, l=12.):  # des couples qui tournent sans pieds : la robe balaie au premier temps, deux frôlements suivent, des bouches comptent tout bas
-    P = Piste(l)
-    for m in range(8):
-        for c, (g, p) in enumerate(((1., -.4), (.6, .5), (.35, .1))):
-            for j in range(3): d = (.62, .4, .38)[j]; P.pose(m * 1.5 + j * .5 + c * .07 - .1 + r.uniform(0, .03), norme(Y.whoosh(r, d, (300, (1150, 1900, 1600)[j] * r.uniform(.85, 1.15), 350), .7, .4, .5)), g * (.5, .22, .2)[j], p + r.uniform(-.2, .2))
-    a = Y.chuchotis(r, l + 1, 4, 1.25, 0, 3., .5, 1); k = SR; w = np.linspace(0, np.pi / 2, k); m = a[:len(a) - k].copy(); m[:k] = a[:k] * np.sin(w) + a[-k:] * np.cos(w); P.x += .05 * norme_e(m)[:P.n, None]; P.salle(1.8, .35, .3, .7); return boucle(filtre(P.x, lambda f: hp(90, 1)(f) * lp(4200, 1)(f)))
 # ── Alice
-@son
-def b_fredonne(r, phrase=0, f0=440.):  # bouche fermée, la mélodie de sa valse, au même pas
-    N = (((0, 0, .92), (1., -6, .42), (1.5, -5, 1.25), (3., -2, .92), (4., -8, .42), (4.5, -7, 1.3)), ((0, 0, .92), (1., -6, .42), (1.5, -5, .9), (2.5, -1, .42), (3., 3, .92), (4., -3, .42), (4.5, -2, 1.35)), ((0, 0, 1.3), (1.55, -6, 1.5)))[phrase]; l = N[-1][0] + N[-1][2] + .5
-    n = int(l * SR); x = Y.fredonne(r, l, f0, N, .93, 'ou', .10, .010); h = passe(norme_e(x), None, 1500, 2); return salle(h, 1.6, .3, .35, .6, False)
 @son
 def b_deux(r, l=2.6): o = np.zeros(int(l * SR)); Y.ajoute(o, 0, lame(r, 81, 1), 1); Y.ajoute(o, .75, lame(r, 75, .9), .95); return salle(o, 2., .4, .4, .7, False)
 @son
-def b_glisse(r, l=6.):  # elle ne marche pas : l'ourlet file sur le sol, la soie bat au rythme de ses tours
-    n = int(l * SR); t = np.arange(n) / SR; P = Piste(l); s = filtre(r.standard_normal(n), lambda f: np.exp(-.5 * (np.log2(np.maximum(f, 5) / 1500) / .9) ** 2)); g = filtre(r.standard_normal(n), lambda f: np.exp(-.5 * (np.log2(np.maximum(f, 5) / 170) / .6) ** 2)); e = .55 + .45 * np.cos(2 * np.pi * t / .75) ; P.x += (.10 * norme_e(s) * e + .09 * norme_e(g) * (.7 + .3 * e))[:, None]
-    for i in range(8): P.pose(i * .75 - .1, norme(Y.whoosh(r, .5, (400, 2100 * r.uniform(.85, 1.15), 500), .6, .45, .4)), .5, (-.5, .5)[i % 2]); P.pose(i * .75 + r.uniform(.2, .4), modes(r, .4, [3140 * r.uniform(.98, 1.02), 4720, 6880], [.3, .2, .1], [1, .6, .4]), .035, r.uniform(-.5, .5))  # les perles
-    return boucle(P.x)
-@son
 def b_cri(r, l=1.8, haut=1.):  # aveuglée : une voix de fille et une voix énorme en même temps
     f = [(0, 330 * haut), (.07, 1040 * haut), (.3, 930 * haut), (.62, 760 * haut), (1, 250)]; a = norme_e(Y.cri(r, l, f, ('i', 'a'), .92, .55, .3, .6, 2.6, .35, .012, .7)); b = norme_e(Y.cri(r, l, [(q, h * .32) for q, h in f], ('a', 'o'), 1.5, .95, .6, .5, 3., .8, .03, .7)); return salle(a + .75 * b, 1.7, .28, .45, .7, False)
-@son
-def b_tourne(r, l=5., mort=0):  # la danse à deux : la valse part au pas, le décor file autour de nous
-    n = int(l * SR); t = np.arange(n) / SR; u = t / l; v = np.interp(u, [0, .15, .7, 1], [.8, 1., 1.75, 2.5] if mort else [.8, 1.1, 1.55, .5]); X = valse(); x = ralentit(X, 24., l, lambda _: v); x = x / x.std() * .12; w = np.cumsum(v) / SR / .75; tour = np.cos(2 * np.pi * w / 2); a = np.stack([.55 + .45 * tour, .55 - .45 * tour], 1); s = norme_e(masque(bruit(r, n, -1), bande([(i / 24, float(500 + 1500 * (.5 + .5 * np.cos(2 * np.pi * w[min(n - 1, int(i / 24 * n))])))) for i in range(25)], .7), 1024)) * (.5 + .5 * np.cos(2 * np.pi * w)) ** 1.5 * v; o = x * (.4 + a) + .07 * s[:, None] * a
-    if mort: g = norme_e(masque(bruit(r, n, -5), bas([(0, 90), (.6, 220), (1, 900)], 2))) * u ** 2.6 * .3; sub = np.sin(2 * np.pi * np.cumsum(np.interp(u, [0, .5, 1], [38, 44, 72])) / SR) * u ** 2 * .34; o = o + (g + sub)[:, None]; o = np.tanh(o * (1 + 1.6 * u ** 2)[:, None] * 1.6); o *= np.interp(t, [0, .05, l - .75, l - .74, l], [0, 1, 1, 0, 0])[:, None]; z = boum(r, .74, (70, 26), .3, .2, .3, .3); o[-len(z):] += .8 * z[:, None]
-    else: o *= np.interp(u, [0, .02, .82, .97, 1], [0, 1, 1, .1, 0])[:, None]
-    return o
 # ── le noir, l'appareil, l'école
-@son
-def b_avale(r, l=2.5, ton=1.):  # le sol s'ouvre comme de l'encre : tout descend, une voix part à l'envers, et le noir se referme sans bruit
-    n = int(l * SR); u = np.linspace(0, 1, n); c = .72; g = np.where(u < c, (u / c) ** 1.6, 0) * 1.; d = norme_e(masque(bruit(r, n, -1.5), bande([(0, 3200 * ton), (.35, 1400 * ton), (c, 90), (1, 60)], .75), 1024)) * np.interp(u, [0, .04, .5, c, c + .02, 1], [0, .8, 1, .7, 0, 0]); f = np.exp(np.interp(u, [0, c, 1], np.log([210 * ton, 30, 26]))); s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.interp(u, [0, .1, c - .05, c, 1], [0, .7, 1.2, 0, 0])
-    m = int(c * n); w = norme_e(Y.parole(r, m / SR, 'souffle', debit=3., taille=.9)); w = w[::-1][:m] if len(w) >= m else np.pad(w[::-1], (0, m - len(w))); bul = np.zeros(n + SR)
-    for i in range(26): q = r.uniform(.15, c) ; k = int(.07 * SR); h = r.uniform(90, 420) * (1.3 - q); z = np.sin(2 * np.pi * np.cumsum(h * (1 + 1.4 * np.linspace(0, 1, k) ** 2)) / SR) * np.hanning(k); i0 = int(q * n); bul[i0:i0 + k] += z * r.uniform(.2, .7)
-    o = d + 1.1 * s + .8 * bul[:n]; o[:m] += .35 * w * np.linspace(0, 1, m) ** 1.5 * np.interp(np.linspace(0, 1, m), [0, .95, 1], [1, 1, 0]); e = int(c * n); z = boum(r, l * (1 - c), (58, 30), .25, 0., .2, .2); o[e:e + len(z)] += .9 * z[:n - e]; return o
 @son
 def b_recharge(r, l=12.):  # le condensateur : un sifflement qui grimpe vite, puis de plus en plus lentement
     n = int(l * SR); t = np.arange(n) / SR; k = (1 - np.exp(-t / 4.2)) / (1 - np.exp(-l / 4.2)); f = 1350 * (6100 / 1350) ** k * (1 + .0012 * lent(r, n, 6)); p = 2 * np.pi * np.cumsum(f) / SR; a = (1 - .55 * k) * np.minimum(1, t / .015) * (1 - .10 * (.5 + .5 * np.sin(2 * np.pi * np.cumsum(13 + 15 * k) / SR))); o = (np.sin(p) + .22 * np.sin(p / 2) + .10 * np.sin(2 * p)) * a + .05 * norme_e(passe(r.standard_normal(n), 1500, 7000)) * a; c = int(.02 * SR); o[-c:] *= np.linspace(1, 0, c); return o
@@ -273,52 +215,28 @@ def b_pret(r, l=.5): o = np.zeros(int(l * SR)); Y.ajoute(o, 0, modes(r, .4, [209
 def b_sort(r, l=2.8):  # l'appareil pousse la photo dehors : petit moteur, deux rouleaux, le carton qui frotte
     n = int(l * SR); a = norme_e(Y.servo(r, 1.9, (150, 232, 226, 228, 190), .5, .6)); o = np.zeros(n + SR); Y.ajoute(o, .06, a * .2); Y.ajoute(o, 0, bras(r, .15), .5); f = norme_e(Y.frottement(r, 1.7, (1200, 2600, 1800, 2400), .7)); Y.ajoute(o, .2, f, .07); Y.ajoute(o, 1.98, bras(r, .2), .7); return o[:n]
 @son
-def b_minuit(r, l=24., n_=12, f=146.8):  # l'horloge de l'école : une cloche fêlée, un coup par mesure de valse, l'air de la cour autour
-    o = np.zeros(int(l * SR) + 8 * SR)
-    for i in range(n_): x = Y.airain(r, 6.2, f * 2 ** (r.normal(0, .02) / 12), duree=5.2, frappe=.5, desac=.004); z = norme(x) + .10 * norme(modes(r, 6.2, [f * 2.03, f * 2.09], [1.1, .9], [1, 1])); Y.ajoute(o, .03 + i * 1.5, z, r.uniform(.9, 1) * (1 if i < n_ - 1 or n_ == 1 else 1.1))
-    o = salle(o, 3.2, .4, .25, .9, False)[:int(l * SR)]; t = np.arange(len(o)) / SR; return passe(o, 90, 5200, 1) * np.clip((l - t) / min(4.5, l * .5), 0, 1) ** 1.3
-@son
 def b_coup_fer(r, l=.5, f=1.):  # un poing sur une porte coupe-feu : la tôle sonne creux, la barre tremble
     x = np.zeros(int(l * SR)); k = int(.012 * SR); x[:k] = passe(r.standard_normal(k), None, 1400) * np.hanning(k); o = norme(Y.resonne(x, [f * h for h in (74, 131, 212, 334, 527, 861, 1390)], [.34, .3, .22, .16, .1, .07, .04], [1, 1, .9, .7, .45, .3, .2])); Y.ajoute(o, .01, modes(r, .3, [2140 * f, 3480 * f, 5230], [.14, .08, .05], [1, .6, .4]), .06); return o
-@son
-def b_fenetre(r, l=1.6, k=0):  # un relais claque, le rouge s'installe : un accord de tubes et de voix, un demi-ton plus haut à chaque fenêtre
-    n = int(l * SR); t = np.arange(n) / SR; f = 110 * 2 ** ((0, 1, 6)[k] / 12); o = norme_e(masque(choeur(r, np.full(n, f), 5, 14) + .7 * choeur(r, np.full(n, f * 1.4983), 4, 14) + .6 * choeur(r, np.full(n, f * 2.828), 3, 18), bas([(0, 2600), (.25, 900), (1, 260)], 1.4))) * np.minimum(1, t / .012) * np.exp(-t / .55) * .25; Y.ajoute(o, 0, bras(r, .2), .7); Y.ajoute(o, .0, boum(r, 1., (96, 38), .3, .6, .6, .5), .9); return o
 # ── la liste
+PREMIER = 'valse_bal'
 def s(n, *c, **d): S[n] = (list(c), d)
-s('valse', Z('b_valse', 1), tour=96., fixe=1, boucle=1, st=1, v=.75, avance=.02, kb=44)
-s('valse_loin', Z('b_valse_loin', 1), tour=96., fixe=1, boucle=1, v=.5, avance=.02, kb=18)
 s('valse_bal', Z('b_fete', 1), tour=64., fixe=1, boucle=1, st=1, v=.7, avance=.02, kb=42)
 s('bal_loin', Z('b_fete_loin', 1), tour=64., fixe=1, boucle=1, v=.5, avance=.02, kb=18)
-s('valse_coupe', Z('b_coupe', 3), st=1, v=.42, fo=.012)
 s('bal_coupe', Z('b_coupe', 4, qui='fete', de=8.), st=1, v=.4, fo=.012)
-s('valse_frein', Z('b_frein', 5), v=.35, fo=.012)
 s('platine_relance', Z('b_relance', 6), st=1, v=.42, fo=.2)
-s('poursuite_bal', Z('b_poursuite', 7), tour=24., fixe=1, boucle=1, st=1, v=.85, gf=2.5, avance=.02, kb=52)
-s('valse_rouge', Z('b_rouge', 8), st=1, v=.85, gf=-3, kb=40, fo=.5)
 s('chambre_alice', Z('b_chambre', 9), tour=24., fixe=1, boucle=1, st=1, v=.4, kb=24)
 s('silence_alice', Z('b_silence', 10), tour=12., fixe=1, boucle=1, v=.32, kb=24)
-s('alice_fredonne', *[Z('b_fredonne', 11 + i, phrase=i) for i in (0, 1, 2)], v=.6, echo=.35, kb=32)
-s('alice_deux_notes', Z('b_deux', 14), v=.55, echo=.4)
-s('alice_apparait', M(Z('montee', 15, l=1.2, f=(98, 392), notes=(0, 1, 6), bruit_=.9, puiss=2.8, g=-3), Z('boum', 215, l=2.4, f=(92, 27), chute=1.1, clac=.4, queue=.8, _t=1.2, g=2), Z('archets', 216, l=2.2, f=220, notes=(0, 6, 7), att=.02, chute=1.6, clair=2600, _t=1.2, g=-4), Z('b_deux', 17, _t=1.75, g=-2), salle=[2.2, .2, .4]), v=.95, l=4., fo=1.2)
 s('alice_vue', M(Z('archets', 218, l=1.7, f=440, notes=(0, 6, 7, 18), att=.003, chute=.8, g=3), Z('archets', 219, l=1.4, f=932, notes=(0, 1, 6), att=.003, chute=.5, g=-3), Z('boum', 220, l=1.6, f=(150, 36), chute=.5, clac=1., sale=.8, g=2), Z('b_cri', 221, l=.9, haut=.9, g=-6), K(MB + 'metal_slam_01', r=.7, pic=.008, g=-7), sat=1.7, salle=[1.4, .18, .5]), M(Z('archets', 222, l=1.6, f=415, notes=(0, 5, 6, 12), att=.003, chute=.7, g=2), Z('boum', 223, l=1.6, f=(170, 34), chute=.55, clac=1.1, sale=.9, g=3), Z('lames', 224, l=1.9, notes=((0, 0), (0, 6), (0, 11), (.01, 1)), f=1244, g=-1), K(CR + 'scream_02', r=.8, g=-6), sat=1.7, salle=[1.4, .18, .5]), v=1, plein=1, gf=5, l=1.9, fo=.5)
 s('alice_robe', *[M(Z('whoosh', 230 + i, l=(.8, .7, .85, .72)[i], f=(420, (1500, 1800, 1350, 1650)[i], 500), larg=.65, corps=.5), K(RP + 'cloth%d' % (i + 1), r=.72, g=-8, t=.16, fo=.1)) for i in range(4)], v=.5, var=.08, echo=.3)
-s('alice_glisse', Z('b_glisse', 24), tour=6., fixe=1, boucle=1, v=.55, echo=.3, kb=40)
 s('alice_craque', *[M(Z('frottement', 235 + i, l=.9, f=(900, 2300, 1300), larg=.6, rugueux=1.1, g=-5), *[LI.bo('light', j % 5, r=1.5 - .1 * j, t=.08 + q, g=-3 - 2 * (j % 2)) for j, q in enumerate(((0, .11, .19, .33, .52), (0, .16, .22, .47))[i])], salle=[1., .2, .4]) for i in (0, 1)], v=.55, var=.06, l=1.3)
 s('alice_cri', Z('b_cri', 26), Z('b_cri', 27, l=1.6, haut=1.15), v=.95, var=.04, gf=4, l=1.9, fo=.4)
 s('alice_vraie', M(Z('b_cri', 28, l=2.6, haut=.55, g=0), Z('grognement', 240, l=3.8, f=(74, 58, 38), taille=2., g=1, _t=.3), K(CR + 'monster_05', r=.55, g=-2, t=.2), Z('cuivre', 241, l=3.6, f=55, notes=(0, 1, 6, 12), att=.03, tenue=1.2, chute=1.6, clair=2600, g=-1), Z('boum', 242, l=2.6, f=(110, 25), chute=1.3, clac=.8, sale=.8, queue=.8, g=1), Z('b_deux', 29, _t=2.1, _r=.5, g=-4), sat=1.8, salle=[2.6, .22, .4]), v=1, plein=1, gf=2, l=4.5, fo=1.2)
-s('danse_prise', Z('b_tourne', 30), st=1, v=.9, l=5., gf=-2, fo=.3)
-s('danse_mort', Z('b_tourne', 31, l=6., mort=1), st=1, v=1, l=6., gf=-.5, fo=.1)
 s('fen_bond', M(Z('whoosh', 243, l=.75, f=(200, 900, 260), larg=.8, corps=1.2, g=0), K(I + 'impactPunch_heavy_002', r=.55, pic=.62, g=2), Z('boum', 244, l=.95, f=(130, 34), chute=.4, clac=.6, _t=.6, g=1), Z('frottement', 245, l=.8, f=(900, 2400, 700), larg=.8, _t=.62, g=-7), Z('grognement', 246, l=.6, f=(66, 92, 60), taille=1.8, g=-7), salle=[1.6, .22, .4]), v=.9, l=1.6)
-s('ombres_valsent', Z('b_ombres', 32), tour=12., fixe=1, boucle=1, v=.45, echo=.35, kb=36)
-s('ombre_frole', *[M(Z('whoosh', 250 + i, l=.8, f=(260, 1200 + 400 * i, 200), larg=.7, corps=.9, g=0), Z('chuchotis', 252 + i, l=1.1, n=3, inv=1, taille=1.25, g=-2), Z('archets', 254 + i, l=1., f=233, notes=(0, 1), att=.05, chute=.6, clair=2200, glisse=-2, g=-8), salle=[1.6, .3, .35]) for i in (0, 1)], v=.7, var=.05, l=1.3, fo=.5)
-s('ombre_efface', M(Z('frottement', 256, l=1.3, f=(5200, 2400, 900), larg=.9, e=((0, 0), (.02, 1), (.4, .5), (1, 0)), rugueux=.8, g=0), Z('chuchotis', 257, l=1.2, n=5, taille=1.3, g=-4), Z('boum', 258, l=.7, f=(120, 48), chute=.2, clac=.1, g=-6), salle=[1.8, .35, .5]), v=.65, l=1.6, fo=.7)
-s('avale_noir', Z('b_avale', 33), Z('b_avale', 34, l=2.2, ton=1.25), v=.85, l=2.6)
 s('flash', M(Z('b_eclair', 35), K(U + 'switch2', r=1.3, g=-12), salle=[.8, .12, .6]), v=.9, plein=1, l=1.4)
 s('flash_recharge', Z('b_recharge', 36), v=.3, l=12., fo=.03, kb=28)
 s('flash_pret', Z('b_pret', 37), v=.4)
 s('flash_vide', M(K(U + 'switch2', r=1.15), K(RP + 'metalClick', r=1.5, g=-9, t=.03)), v=.5, l=.3)
 s('photo_sort', Z('b_sort', 38), v=.5, l=2.8)
-s('flashbang', M(K(SF + 'explosion_01', r=1.25, pic=.01, g=2), Z('boum', 260, l=1.6, f=(190, 34), chute=.5, clac=1.3, sale=1., queue=.7, g=3), Z('b_eclair', 39, g=0), Z('acouphene_s', 261, l=3.9, f=3150., _t=.12, g=-7), sat=1.5), v=1, plein=1, gf=2, l=4., fo=1.2)
 s('foule_bal', Z('b_foule', 40), tour=24., fixe=1, boucle=1, st=1, v=.4, kb=36)
 RI = lambda n, **o: E(n, hp=180, **o)
 s('foule_rit', M(RI('3-118487-A', a=2.6, g=-2), RI('1-36164-A', a=2.6, t=.15, r=1.12, g=-1), RI('1-73123-A', a=2.4, t=.3, r=1.15, g=-4), RI('4-181599-A', a=2.4, t=.1, r=1.1, g=-4), Z('clameur', 262, l=2.4, n_=12, genre='hou', f=(190, 340), g=-5), salle=[1.4, .3, .4]), v=.55, l=3., fo=.9)
@@ -329,11 +247,101 @@ s('secours_coups', FER(270, ((0, 0), (.24, -1), (.5, .5)), 1.), FER(280, ((0, 0)
 s('secours_barre', M(Z('b_coup_fer', 300, f=1.2, g=0), K(RP + 'metalLatch', r=.7, g=-1), K(I + 'impactMetal_medium_001', r=.75, t=.12, g=-5), K(RB + 'lock_01', r=.8, t=.2, g=-6), salle=[1.2, .18, .4]), v=.8, var=.05, l=.9)
 s('cle_tour', *[M(Z('frottement', 302 + i, l=.4, f=(1500, 3000, 1900), larg=.4, rugueux=.9, g=-7), K(RB + 'lock_0%d' % (i + 1), r=.85, t=.16, g=-2), K(I + 'impactMetal_heavy_00%d' % i, r=.8 - .05 * i, t=.4, g=0), K(RP + 'metalClick', r=.6, t=.4, g=0), Z('boum', 306 + i, l=.5, f=(140, 62), chute=.12, clac=.4, _t=.4, g=-5), salle=[1.6, .25, .4]) for i in (0, 1, 2)], v=.9, var=.03, echo=.35, l=1.)
 s('secours_ouvre', M(Z('b_coup_fer', 310, f=.85, g=0), K(RP + 'metalLatch', r=.6, g=0), Z('frottement', 311, l=1.3, f=(300, 700, 420), larg=.7, _t=.15, g=-4), E('1-51805-H', r=.62, t=.25, g=-6, a=1.6), Z('vent_siffle', 312, l=2.8, lo=180, hi=620, corps=1., _t=.3, _fi=.8, g=-3), K(I + 'impactMetal_heavy_003', r=.6, t=1.55, g=-2), salle=[1.6, .2, .4]), v=.95, l=3., fo=1.1)
-s('minuit', Z('b_minuit', 41), v=.8, l=24., kb=32, fo=.2)
-s('minuit_coup', Z('b_minuit', 42, l=6., n_=1), v=.8, l=6., fo=.3)
 s('invitation', M(Z('frottement', 313, l=.75, f=(1500, 3400, 2300), larg=.7, rugueux=.7), K(R1 + 'paper_02', r=1.1, g=-6)), v=.5, var=.05, l=1.)
 s('hp_coupe', M(Z('parasites', 314, l=.85, voix=1., bruit_=.5, coupures=5), Z('larsen_s', 315, l=.8, monte=.5, _t=.2, g=-7), K(U + 'switch7', r=.6, t=.98, g=3), Z('saute', 316, l=.3, _t=.96, g=-3)), v=.6, l=1.3)
-s('fenetre_rouge', *[Z('b_fenetre', 43 + i, k=i) for i in (0, 1, 2)], v=.8, l=1.6, fo=.6, echo=.4)
+# ═════════ LA NUIT (0.5). Chaque son mélange du calcul et des prises libres déjà au générique. Grave, court, mat : rien qui couine, rien de comique.
+BR, W, QB, AD, bo = LI.BR, LI.W, LI.QB, LI.AD, LI.bo
+EAU, BET = 'oga-rubberduck-water-40/', 'oga-rubberduck-creatures-80-v2/'
+@son
+def b_mouille(r, l=.7, n_=16, clair=2300., corps=1.):  # de la chair : des paquets de bruit étouffés qui se décollent, jamais une bulle qui chante
+    n = int(l * SR); o = np.zeros(n + SR); q = np.sort(r.beta(1.1, 2.6, n_)) * l * .8
+    for t in q: k = int(r.uniform(.012, .055) * SR); f = r.uniform(260, clair) * (1.1 - .6 * t / l); x = passe(r.standard_normal(k + 400), f * .55, f * 1.5, 1)[200:200 + k] * np.hanning(k) ** .6; Y.ajoute(o, t, norme(x), r.uniform(.25, .8) * (1 - .6 * t / l))
+    b = norme(passe(r.standard_normal(n), 60, 520, 2)) * np.exp(-np.arange(n) / SR / .07) * corps; return passe(o[:n] * .7 + b, 45, 4200, 1)
+@son
+def b_serre(r, l=.5, n_=9, f=1500.):  # un os qui cède : quelques fibres sèches, serrées, puis la rupture
+    o = np.zeros(int(l * SR) + SR); T0 = np.sort(np.concatenate([r.uniform(0, l * .45, n_ - 2), [l * .46, l * .475]]))
+    for i, t in enumerate(T0): g = .3 + .7 * (t / (l * .47)) ** 2; Y.ajoute(o, t, modes(r, .05, [f * r.uniform(.6, 1.3), f * r.uniform(1.7, 2.4), 420 * r.uniform(.8, 1.2)], [.006, .004, .013], [1, .5, .9]) + .5 * passe(r.standard_normal(int(.05 * SR)), 700, 5200) * np.exp(-T(.05) / .004), g)
+    return passe(o[:int(l * SR)], 120, 6500, 1)
+@son
+def b_griffe_bois(r, l=1.1, n_=4, f=(700, 1350, 850), vit=.9):  # quatre griffes tirées dans du bois : elles accrochent les fibres, chacune à son rythme
+    n = int(l * SR); o = np.zeros(n); u = np.linspace(0, 1, n)
+    for j in range(n_): v = vit * (1 + .4 * lent(r, n, 3.)).clip(.2); p = np.cumsum(v * r.uniform(42, 74)) / SR; c = np.abs((p % 1) - .5) * 2; x = passe(r.standard_normal(n), f[0] * r.uniform(.8, 1.2), f[1] * r.uniform(1.6, 2.6), 1); o += norme_e(x) * c ** 5 * np.clip((u - .03 * j) * 14, 0, 1) * np.clip((1 - u) * 7, 0, 1)
+    return norme_e(passe(o, 180, 5200, 1)) * .3 + .10 * norme_e(passe(r.standard_normal(n), 90, 300, 1)) * np.sin(np.pi * u) ** .6
+@son
+def b_gorge(r, l=2., f=70., inspire=0.):  # sa vraie voix : une poitrine trop grande, de l'air qui racle, aucun mot
+    n = int(l * SR); t = np.arange(n) / SR; u = t / l; g = np.interp(u, [0, .5, 1], [1.12, 1., .78] if not inspire else [.8, 1., 1.25]) * f * (1 + .05 * lent(r, n, 7)); v = norme_e(masque(glotte(r, g, .55, .8, .5), formants('o', 'a', 1.75, .2, (1, .7, .35, .2), .04))); a = norme_e(masque(bruit(r, n, -3), formants('eu', 'o', 1.5, .5, (1, .8, .5, .3), .1))); e = np.interp(u, [0, .12, .6, 1], [0, 1, .8, 0]); return passe((v * (.75 - .6 * inspire) + a * .7) * e, 38, 3600, 1)
+@son
+def b_ricane(r, l=1.7):  # elle ricane bouche fermée : cinq souffles par le nez, réguliers, et une note de fille dessous
+    o = np.zeros(int(l * SR) + SR)
+    for i, t in enumerate((.0, .19, .37, .55, .74)): k = int((.13 - .006 * i) * SR); u = np.linspace(0, 1, k); f = 392 * 2 ** ((-1.3 * i - 1.8 * u) / 12); v = norme_e(masque(np.pad(glotte(r, f, .10, 0, .25), (0, 1200)), formants('ou', 'eu', .92, .16, (1, .5, .2, .1), .03)))[:k]; a = norme_e(passe(r.standard_normal(k), 700, 3800, 1)); e = np.sin(np.pi * u) ** .8 * (1 - .13 * i); Y.ajoute(o, .03 + t, (v * .8 + a * .35) * e, 1)
+    return salle(passe(o[:int(l * SR)], 170, 3600, 1), 1.3, .22, .35, .6, False)
+@son
+def b_chantonne(r, l=5.2):  # elle compte en chantonnant : une comptine à deux notes, jamais finie
+    N = ((0, 0, .5), (.55, -3, .5), (1.1, 0, .5), (1.65, -3, .75), (2.6, 0, .5), (3.15, 2, .5), (3.7, -1, 1.1)); x = Y.fredonne(r, l, 415., N, .95, 'ou', .14, .008); return salle(passe(norme_e(x), 200, 1700, 2), 1.8, .34, .3, .7, False)
+@son
+def b_gemit(r, l=.9, f=190., taille=1.05, haut=1.12):  # une plainte retenue, dents serrées
+    n = int(l * SR); u = np.linspace(0, 1, n); g = f * np.interp(u, [0, .2, 1], [1, haut, .80]) * (1 + .025 * lent(r, n, 9)); v = norme_e(masque(glotte(r, g, .30, .15, .25), formants('eu', 'ou', taille, .18, (1, .55, .2, .1), .03))); a = norme_e(passe(r.standard_normal(n), 500, 3000, 1)); e = np.interp(u, [0, .10, .45, 1], [0, 1, .6, 0]); return passe((v + .28 * a) * e, 95, 2600, 1)
+@son
+def b_renifle(r, l=.75, fois=2):  # le nez pris : deux petites aspirations, bouche fermée
+    o = np.zeros(int(l * SR) + SR)
+    for i in range(fois): k = int((.16 + .05 * i) * SR); u = np.linspace(0, 1, k); Y.ajoute(o, .02 + .27 * i, norme_e(masque(np.pad(bruit(r, k, -2), (0, 1024)), bande([(0, 900), (1, 1900)], .7), 512))[:k] * np.sin(np.pi * u ** .7) * (1 + .5 * np.sin(2 * np.pi * 38 * u)), (.7, 1)[i])
+    return passe(o[:int(l * SR)], 350, 4200, 1)
+@son
+def b_verre_pointe(r, l=1.6):  # le verre noir que l'on tire : une plainte très fine, presque rien
+    n = int(l * SR); u = np.linspace(0, 1, n); a = 0.
+    for f, g in ((1870, 1), (3120, .5), (4710, .25)): a = a + g * np.sin(2 * np.pi * np.cumsum(f * (1 + .03 * u + .002 * lent(r, n, 20))) / SR) * (.4 + .6 * np.clip(.5 + .7 * lent(r, n, 11), 0, 1))
+    return (.5 * a + .5 * norme_e(passe(r.standard_normal(n), 1500, 6000, 1))) * np.sin(np.pi * u) ** .7
+@son
+def b_moteur(r, l=2.4, f=(24., 46.), rate=0):  # un petit moteur de voiture, dehors, derrière un mur : il monte, il retombe
+    n = int(l * SR); u = np.linspace(0, 1, n); g = np.interp(u, [0, .12, .45, .7, 1], [f[0], f[0] * 1.1, f[1], f[1] * .92, f[0]]) * (1 + .02 * lent(r, n, 9)); p = np.cumsum(g) / SR; e = np.exp(-((p * 2) % 1) * 5.) + .5 * np.exp(-((p * 2 + .37) % 1) * 7.); x = np.tanh(1.4 * passe(e - e.mean(), 28, 1500, 1)) + .30 * norme_e(passe(r.standard_normal(n), 120, 1800, 1)) * e; return passe(x, 34, 2600, 1) * np.interp(u, [0, .02, .9, 1], [0, 1, .8, 0])
+@son
+def grains_drap(r, l=.8):  # un drap qui se déchire : des centaines de fils, de plus en plus serrés, aucun sifflement
+    n = int(l * SR); o = np.zeros(n + SR); q = np.sort(1 - r.random(int(520 * l)) ** 1.5) * l * .9
+    for t in q: k = int(.006 * SR); Y.ajoute(o, t, passe(r.standard_normal(k + 200), r.uniform(500, 1300), r.uniform(2200, 5200), 1)[100:100 + k] * np.exp(-np.arange(k) / (.0014 * SR)), r.uniform(.2, 1) * (.5 + t / l))
+    return passe(o[:n], 300, 5600, 1)
+def pierre(n, r_, t, g, **o): return K(BR + n, r=r_, t=t, g=g, **o)
+# ── Alice
+s('alice_appuis', *[M(*[Z('phalange', 400 + i * 4 + j, l=.12, f=(1180, 1320, 1090, 940, 1010, 880)[i] * (1 + .07 * j), d=.018, _t=.030 * j + .012 * (i % 2) * j, g=-3 * j) for j in range(2 + i % 3)], K(I + 'impactPlank_medium_00%d' % (i % 5), r=(.86, .80, .92, .62, .58, .66)[i], g=-1), bo('light', i % 5, r=(.8, .86, .75, .6, .64, .56)[i], t=.012, g=-3), Z('boum', 430 + i, l=.25, f=(120, 58), chute=.06, clac=.1, queue=.1, g=-7 if i < 3 else -2), salle=[.5, .10, .35]) for i in range(6)], v=.95, var=.06, l=.5, fo=.15)
+s('alice_diademe', *[M(Z('frottement', 440 + i, l=.35, f=(2600, 4200, 3000), larg=.4, rugueux=.5, g=-6), K(I + 'impactMetal_light_00%d' % (i + 1), r=1.25, g=-3), K(I + 'impactMetal_light_00%d' % (i + 2), r=1.6, t=.14, g=-9), Z('phalange', 445 + i, l=.4, f=3100, d=.09, coups=((0, .7), (.16, .4)), g=-6)) for i in (0, 1)], v=.35, var=.05, l=.7)
+s('alice_ricane', Z('b_ricane', 450), v=.6, echo=.25)
+s('alice_chantonne', Z('b_chantonne', 452), v=.45, echo=.35, l=5.2)
+s('alice_griffe_traine', *[M(Z('b_griffe_bois', 455 + i, l=(1.5, 1.9, 1.3)[i], n_=(3, 4, 2)[i], vit=.6), Z('b_griffe_bois', 460 + i, l=(1.5, 1.9, 1.3)[i], n_=2, f=(300, 700, 400), vit=.35, g=-5), salle=[.9, .16, .35]) for i in range(3)], v=.5, var=.05, l=2., fo=.2)
+s('alice_gratte_porte', *[M(Z('b_griffe_bois', 465 + i, l=.55, n_=4, vit=1.2), Z('b_griffe_bois', 470 + i, l=.6, n_=4, vit=1.1, _t=.62, g=-2), Z('b_griffe_bois', 475 + i, l=.9, n_=3, f=(400, 900, 500), vit=.7, _t=1.35, g=0), Z('pese', 480 + i, l=1.2, f=60, _t=.3, g=-9)) for i in (0, 1)], v=.65, var=.05, l=2.4, fo=.2)
+s('alice_os', *[M(Z('b_serre', 485 + i, l=.55, n_=(9, 12, 7)[i], f=(1500, 1250, 1750)[i]), K(W + 'wood_cracking_0%d' % (i + 1), r=1.25, t=.18, g=-7, hp=200), Z('boum', 490 + i, l=.3, f=(130, 70), chute=.06, clac=.2, _t=.25, g=-7), Z('b_mouille', 495 + i, l=.3, n_=6, clair=1500, _t=.24, g=-9)) for i in range(3)], v=.7, var=.05, l=.8)
+# ── le compte : une griffe frappe le bois, toujours un peu plus haut. Le vingtième est double
+for i in range(1, 21): s('compte_%d' % i, M(*[M(bo('heavy', 1, r=.60 * 2 ** ((i - 1) / 19 * 1.5), g=0), bo('medium', 2, r=.66 * 2 ** ((i - 1) / 19 * 1.5), g=-3), Z('phalange', 500, l=.12, f=760 * 2 ** ((i - 1) / 19 * 1.5), d=.016, g=-7), Z('boum', 530, l=.4, f=(110 * 2 ** ((i - 1) / 19 * 1.5), 58 * 2 ** ((i - 1) / 19 * 1.5)), chute=.07, clac=.1, queue=.1, g=-8), t=q, g=v) for q, v in (((0, 0), (.24, 1)) if i == 20 else ((0, 0),))], salle=[1.5, .24, .35]), v=.75, echo=.2, l=1.3, fo=.5)
+# ── ce qu'elle fait aux gens
+s('chair_courte', *[M(Z('b_mouille', 560 + i, l=.5, n_=(14, 18, 12)[i], clair=(2100, 1800, 2400)[i]), K(EAU + 'slime_0%d' % (i + 2), r=.62, lp=2400, t=.02, g=-7), QB((3, 8, 2)[i], r=.68, pic=.01, g=-2, lp=2600), AD('inventory/cloth-heavy', r=.8, t=.02, g=-9), Z('boum', 565 + i, l=.35, f=(125, 48), chute=.10, clac=.2, g=-3)) for i in range(3)], v=.8, var=.05, l=.7, fo=.2)
+s('drap_dechire', *[M(Z('grains_drap', 570 + i, l=(.75, 1.)[i]), K(RP + 'cloth%d' % (i + 2), r=.62, g=-6), AD('inventory/cloth-heavy', r=.7, t=.1, g=-9)) for i in (0, 1)], v=.7, var=.05, l=1.2, fo=.2)
+s('corps_tombe', *[M(K(I + 'impactSoft_heavy_00%d' % i, r=.56, pic=.01, g=1), K(I + 'footstep_wood_00%d' % i, r=.45, lp=700, t=.01, g=-1), K(RP + 'cloth%d' % (i + 1), r=.6, t=.03, g=-9), K(I + 'impactSoft_medium_00%d' % (i + 1), r=.6, t=(.17, .23, .13)[i], g=-5), Z('boum', 575 + i, l=.5, f=(92, 40), chute=.13, clac=.1, queue=.2, g=0), Z('boum', 580 + i, l=.3, f=(86, 46), chute=.07, clac=.1, _t=(.17, .23, .13)[i], g=-6), salle=[.7, .12, .3]) for i in range(3)], v=.85, var=.05, l=1., fo=.3)
+s('goutte', *[M(K(I + 'impactSoft_medium_00%d' % i, r=1.5, lp=1800, g=-4), Z('b_mouille', 585 + i, l=.12, n_=3, clair=1500, corps=.7)) for i in range(3)], v=.3, var=.08, l=.25, fo=.08)
+s('foule_crie', M(*[M(Z('cri', 590 + i, l=1.1 + .12 * (i % 4), f=((0, h * .7), (.12, h), (.6, h * .9), (1, h * .6)), v=(('a', 'e'), ('o', 'a'), ('e', 'i'))[i % 3], taille=.95, rauque=.25, sous=.05, sat=1.4, gorge=.5), t=.06 + .09 * (i * 5 % 9), g=-2 - (i % 3) * 2) for i, h in enumerate((410, 520, 350, 610, 300, 470, 560, 380, 440))], Z('clameur', 605, l=2.2, n_=18, genre='aie', f=(180, 380), g=-1), Z('brouhaha', 606, l=3.2, n=14, dist=.4, f=(180, 360), g=-6), salle=[1.8, .34, .35]), v=.75, l=3.4, fo=1.2)
+# ── les pics, les murs, les portes
+s('pic_fissure', *[M(Z('gravier', 610 + i, l=.7, dens=150, e=((0, 0), (.1, 1), (.6, .4), (1, 0)), grave=.4, g=-4), pierre('rock_falling_0%d' % (i + 1), .75, .05, -5), K(W + 'wood_cracking_0%d' % (i + 1), r=.55, g=-3), Z('boum', 613 + i, l=.6, f=(70, 38), chute=.2, clac=.05, g=-3)) for i in (0, 1)], v=.6, var=.05, l=.9, fo=.3)
+s('pic_sort', *[M(Z('whoosh', 616 + i, l=.32, f=(260, 1500, 500), larg=.6, pic=.7, corps=1., g=-5), pierre('rock_breaking_0%d' % (i + 1), .72, .12, 0, pic=.004), K(I + 'impactMining_00%d' % i, r=.6, t=.14, g=-3), bo('heavy', i, r=.6, t=.13, g=-3), Z('boum', 620 + i, l=.5, f=(130, 44), chute=.14, clac=.6, _t=.13, g=1), Z('lame_nue', 624 + i, l=.5, f=620, d=.09, _t=.15, g=-12), salle=[.7, .12, .35]) for i in range(3)], v=.85, var=.05, l=.95, fo=.3)
+s('pic_casse', *[M(K(I + 'impactGlass_heavy_00%d' % (i + 1), r=.52, pic=.006, g=-2), pierre('rock_breaking_0%d' % (i + 1), 1., .01, -1), pierre('glass_falling_0%d' % (i + 1), .70, .12, -8), Z('boum', 630 + i, l=.35, f=(150, 60), chute=.08, clac=.5, g=-2)) for i in range(3)], v=.75, var=.06, l=1.1, fo=.4)
+s('porte_fend', *[M(K(W + 'wood_breaking_0%d' % (i + 1), r=.74, pic=.008, g=1), K(W + 'wood_cracking_0%d' % (i + 2), r=.62, t=.06, g=-2), bo('heavy', i, r=.55, g=0), Z('boum', 634 + i, l=.6, f=(125, 42), chute=.18, clac=.6, queue=.4, g=1), K(BR + 'wood_falling_0%d' % (i + 1), r=.9, t=.26, g=-9), salle=[.8, .12, .35]) for i in (0, 1)], v=.95, var=.04, l=1.2, fo=.4)
+s('chaise_brise', *[M(K(W + 'wood_breaking_0%d' % (i + 1), r=1.0, pic=.006, g=0), bo('medium', i, r=.8, g=0), K(W + 'wood_falling_0%d' % (5 + i), r=1., t=.12, g=-4), K(BR + 'wood_falling_0%d' % (i + 1), r=1.05, t=.3, g=-8), Z('boum', 638 + i, l=.3, f=(150, 70), chute=.07, clac=.4, g=-4)) for i in (0, 1)], v=.8, var=.05, l=1.2, fo=.4)
+s('mur_creve', M(Z('boum', 640, l=1.7, f=(120, 30), chute=.7, clac=1., sale=.7, queue=.8, g=3), pierre('rock_breaking_01', .55, 0, 2, pic=.008), pierre('rock_breaking_03', .62, .05, 1), K(W + 'wood_breaking_02', r=.6, t=.03, g=0), pierre('rock_falling_03', .7, .2, -1), pierre('rock_falling_05', .8, .5, -4), pierre('rock_falling_08', .9, .95, -8), Z('gravier', 642, l=1.8, dens=240, grave=.5, _t=.25, g=-6), sat=1.3, salle=[1.2, .16, .35]), v=1, plein=1, l=2.8, fo=.9)
+s('brique_bombe', *[M(Z('boum', 645 + i, l=.8, f=(96, 34), chute=.24, clac=.35, queue=.4, g=2), pierre('rock_hit_01', .55, 0, 0, pic=.006), pierre('rock_falling_0%d' % (i + 2), .8, .10, -6), Z('gravier', 648 + i, l=.7, dens=120, grave=.4, _t=.08, g=-10), K(W + 'wood_cracking_0%d' % (i + 1), r=.6, t=.02, g=-6), salle=[1., .16, .3]) for i in range(3)], v=.9, var=.04, l=1.3, fo=.4)
+s('vitre_brise', *[M(K(I + 'impactGlass_heavy_00%d' % i, r=.75, pic=.005, g=0), pierre('glass_breaking_0%d' % (i + 1), .86, .005, 0), pierre('glass_falling_0%d' % (i + 1), .95, .25, -6), Z('boum', 652 + i, l=.35, f=(170, 70), chute=.07, clac=.6, g=-4), salle=[1.1, .16, .4]) for i in range(3)], v=.8, var=.05, l=1.6, fo=.6)
+s('buffet_tombe', M(K(W + 'wood_breaking_01', r=.62, pic=.008, g=2), K(BR + 'wood_breaking_03', r=.68, t=.05, g=0), Z('boum', 656, l=1.2, f=(120, 34), chute=.4, clac=.8, queue=.7, g=3), K(I + 'impactSoft_heavy_002', r=.6, t=.01, g=0), pierre('glass_breaking_02', .95, .10, -4), K(I + 'impactPlate_heavy_001', r=.8, t=.18, g=-5), pierre('glass_falling_01', 1., .4, -8), K(BR + 'wood_falling_01', r=.85, t=.45, g=-5), K(I + 'impactMetal_medium_002', r=.75, t=.62, g=-8), Z('b_mouille', 658, l=.8, n_=10, clair=1700, _t=.55, g=-14), sat=1.2, salle=[1.4, .20, .35]), v=1, plein=1, l=2.4, fo=.8)
+s('ecole_tombe', M(Z('gronde_sol', 660, l=8., f=40, cailloux=1.3, _env=[[0, 0], [1.2, 1], [5.5, 1], [8, 0]], g=0), *[M(Z('boum', 662 + i, l=2.2, f=(92 - 5 * i, 26), chute=.9, clac=.7, sale=.8, queue=.8, g=2), pierre('rock_breaking_0%d' % (1 + i % 3), .42 + .03 * i, 0, 1), K(W + 'wood_breaking_0%d' % (1 + i % 2), r=.45, t=.12, g=0), pierre('rock_falling_0%d' % (1 + i), .58, .25, -1), t=t, g=v) for i, (t, v) in enumerate(((0, 0), (1.25, -2), (2.1, 1), (3.3, -1), (4.2, 2), (5.6, -1)))], Z('frottement', 670, l=3., f=(140, 340, 190), larg=.9, rugueux=1.2, _t=2.2, g=-5), pierre('glass_breaking_03', .7, 1.4, -8), pierre('glass_breaking_05', .7, 3.4, -8), sat=1.4, salle=[2.6, .2, .3]), v=1, plein=1, l=9., fo=2.2, kb=64)
+# ── sa vraie forme
+s('vraie_souffle', *[M(Z('b_gorge', 675 + i, l=1.5, f=62, inspire=1., g=-3), Z('b_gorge', 678 + i, l=1.9, f=(58, 52)[i], _t=1.45, g=0), salle=[1., .12, .3]) for i in (0, 1)], v=.6, var=.04, l=3.5, fo=.3)
+s('vraie_galop', *[M(*[M(K(I + 'impactPlank_medium_00%d' % ((i + j) % 5), r=.5, g=0), bo('heavy', (i + j) % 5, r=.5, g=-2), Z('phalange', 680 + i * 5 + j, l=.12, f=760, d=.014, g=-9), Z('boum', 700 + i * 5 + j, l=.35, f=(98, 44), chute=.08, clac=.2, queue=.2, g=1), t=q, g=v) for j, (q, v) in enumerate(((0, 0), (.07 + .01 * i, -3), (.19, -1), (.255, -4)))], salle=[.7, .12, .3]) for i in range(3)], v=.85, var=.05, l=.8, fo=.25)
+# ── les mains, le duel, les autres
+s('moteur_lysia', *[M(Z('b_moteur', 720 + i, l=(2.4, 2.8)[i], f=((24, 44), (24, 52))[i]), Z('b_moteur', 725 + i, l=(2.4, 2.8)[i], f=((24.4, 45), (24.3, 53))[i], g=-6), eq=[(210, 1., 4), (900, 1., -4)], salle=[.6, .14, .25]) for i in (0, 1)], v=.6, var=.03, l=3., fo=.5)
+s('main_simon', M(QB(8, r=.8, pic=.008, g=0), K(I + 'impactSoft_heavy_001', r=.8, pic=.008, g=0), K(RP + 'handleSmallLeather2', r=.7, t=.03, g=-3), K(RP + 'cloth3', r=.75, t=.05, g=-6), Z('boum', 730, l=.3, f=(120, 60), chute=.07, clac=.2, g=-4), l=.7), v=.75, l=.8, fo=.25)
+s('main_eclate', *[M(Z('b_mouille', 733 + i, l=.6, n_=20, clair=2000), QB((2, 8)[i], r=.6, pic=.008, g=1), Z('b_serre', 736 + i, l=.25, n_=6, f=1400, g=-6), K(EAU + 'slime_0%d' % (4 + i), r=.55, lp=2200, t=.05, g=-6), Z('boum', 739 + i, l=.5, f=(140, 42), chute=.13, clac=.4, g=1), sat=1.3, salle=[.5, .1, .3]) for i in (0, 1)], v=.95, var=.04, l=.9, fo=.3)
+s('duel_choc', *[M(Z('boum', 742 + i, l=1.4, f=(118, 29), chute=.5, clac=.9, sale=.7, queue=.7, g=3), K(I + 'impactPunch_heavy_00%d' % i, r=.5, pic=.008, g=2), QB((2, 8, 3)[i], r=.55, pic=.008, g=1), (pierre('rock_breaking_0%d' % (i + 1), .6, .03, -2)), K(W + 'wood_breaking_0%d' % (1 + i % 2), r=.55, t=.05, g=-3), Z('lame_nue', 746 + i, l=.8, f=520, d=.14, _t=.01, g=-9), pierre('rock_falling_0%d' % (i + 4), .8, .3, -8), sat=1.4, salle=[1.5, .18, .35]) for i in range(3)], v=1, var=.04, plein=1, l=2., fo=.7)
+s('usayuko_gemit', *[Z('b_gemit', 750 + i, l=(.8, .65, 1.)[i], f=(215, 235, 200)[i], taille=1.0) for i in range(3)], v=.45, var=.03)
+s('simon_gemit', *[Z('b_gemit', 755 + i, l=(.9, .7, .6)[i], f=(158, 170, 150)[i], taille=1.12, haut=1.18) for i in range(3)], v=.5, var=.03)
+s('frigy_pleure', *[M(Z('plainte', 760 + i, l=2.1, f=330, bouffees=(((.05, .4), (.6, .28), (1.05, .5)), ((.05, .3), (.45, .3), (.95, .6)))[i], taille=.95, v=('ou', 'eu')), Z('b_renifle', 763 + i, l=.6, fois=1, _t=1.6, g=-6), lp=1500, salle=[.7, .25, .25]) for i in (0, 1)], v=.4, var=.03, l=2.3, fo=.4)
+s('frigy_renifle', Z('b_renifle', 766), Z('b_renifle', 767, fois=1, l=.5), v=.35, var=.05)
+s('fen_grogne', *[M(Z('grognement', 770 + i, l=1.7, f=(58, 68, 48), taille=1.85, coups=22, v=('o', 'ou'), souffle=.4, sat=1.6), Z('b_gorge', 772 + i, l=1.7, f=54, g=-3), lp=1600, salle=[1., .14, .25]) for i in (0, 1)], v=.7, var=.03, l=2., fo=.4)
+s('fenetre_ouvre', M(K(RP + 'metalLatch', r=.75, g=-3), Z('frottement', 775, l=.9, f=(350, 900, 480), larg=.6, _t=.14, g=-1), K(I + 'impactGlass_light_002', r=.6, t=.95, g=-9), bo('medium', 2, r=.75, t=.94, g=-3), Z('vent_siffle', 777, l=1.6, lo=170, hi=520, corps=1., _t=.5, _fi=.5, _fo=.7, g=-9)), v=.6, l=2.1, fo=.5)
+s('pointe_verre', Z('b_verre_pointe', 780), v=.3)
 # ── une boucle encodée sans couture : le codec démarre un peu avant la boucle et s'arrête un peu après, et l'en-tête du fichier dit d'ignorer ces bords
 def crc(b):
     c = 0
@@ -370,7 +378,7 @@ def un(n):
 if __name__ == '__main__':
     import json, sons
     from multiprocessing import Pool
-    miens = list(S)[list(S).index('valse'):]; noms = sys.argv[1:] or miens
+    miens = list(S)[list(S).index(PREMIER):]; noms = sys.argv[1:] or miens
     with Pool(int(os.environ.get('SONS_PROC') or 2)) as p:
         F = {}
         for n, t in p.imap_unordered(un, noms, 1): F[n] = t; print(n, t['d'], end=' · ', flush=True)

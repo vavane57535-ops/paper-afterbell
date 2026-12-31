@@ -191,122 +191,272 @@ Dans `js/bandes/maison/textes.js`.
 
 Dans `js/bandes/bal/textes.js`.
 
-**Écrit à l’écran, début** : 31 octobre. Le bal de l’école. / Tu es Bleuette. Ce soir, tu es un vampire.
+**Écrit à l’écran, début** : 30 octobre. Le bal d’Halloween de l’école. / Tu es Elly, l’infirmier. Ce soir, tu es de garde.
 
-**Écrit à l’écran, minuit** : Bleuette s’en est sortie. / Alice a fini sa danse. Il n’y a plus d’école pour la retenir.
+**Écrit à l’écran, fin** : {noms} / {r} / Alice et Fen ne sont jamais remontées. / Quand Yiero est venu, personne n’était assez fort.
 
-**Écrit à l’écran, invitation** : Bleuette s’en est sortie. / Huit élèves ont pu sortir avec elle.
+**Écrit à l’écran, autre fin** : Les quatre élèves ont dormi à l’infirmerie. / Fen s’est assise devant la porte. / Quand Yiero est venu, Fen n’a pas pu la quitter.
 
-**Objectifs affichés, un seul à la fois** : Rejoins Simon près de la scène · Prends la photo du groupe · Porte les pansements à l’infirmerie · Retourne au bal · Ne bouge plus · Sors du gymnase · COURS · Cache-toi · Ouvre la sortie de secours du gymnase · Lis le mot sur la porte · Prends la clé dans la chambre d’Alice · Rapporte la clé au gymnase · Ouvre la sortie de secours · Sors dehors
+**Objectifs affichés, un seul à la fois** : Ouvre la fenêtre à Fen · Soigne la main de Fen · Va au gymnase · Prends le groupe en photo · COURS · Cache-toi · Ramène Usayuko à l’infirmerie · Montre la viande à Alice · Va à la sortie de secours · Rejoins Simon dans les coulisses · Prends ton scalpel à l’infirmerie · Retourne voir Simon · Attends qu’elle compte · Coupe le collier d’Alice · Ramasse la clé sur la scène · Ouvre la sortie de secours · Sors du gymnase · Ramasse la chaîne
+
+## La fenêtre
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E01 | Elly | en face | on voit Fen à la vitre | Fen. La porte, tu connais ? |
+| E02 | Elly | en face | la fenêtre est ouverte | Fais voir ta main. |
+| E03 | Elly | en face | éclat retiré ; Fen hoche la tête et tape deux coups | Un éclat noir. C’est Alice, ça ? |
+| E04 | Elly | en face | pendant le bandage ; deux coups | Et elle ? Aussi amochée que toi ? |
+| E04b | Elly | en face |  | Elle est enfermée, ce soir. C’est déjà ça. |
+| E05 | Elly | en face | le lapin dessiné dans la buée | C’est moi, ça ? J’ai pas les oreilles si longues. |
+| E06a | Elly | en face | Fen secoue la tête et tape un coup | Tu vas au bal, toi ? |
+| E06b | Elly | en face |  | Moi non plus. |
+| G01 | Miss Grace | par un haut-parleur |  | Docteur, au gymnase, s’il vous plaît. Un doigt coupé. |
+| E06 | Elly | en face |  | Un doigt coupé. Évidemment. |
+| E07 | Elly | en face | à Fen, en partant | Va finir ta ronde. Et touche pas au pansement. |
+| G02 | Miss Grace | par un haut-parleur | on traîne deux minutes | Docteur. Le gymnase. Aujourd’hui, si possible. |
+| E16 | Elly | en face | l’étui de fusil vide | Confisqué. Pour la soirée. Merci, Miss Grace. |
+| E17 | Elly | en face | le scalpel, avant l’attaque | Pas besoin de ça pour un doigt. |
+
+## Le couloir
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E08 | Elly | en face | on la croise | Frigy ? C’est quoi, ce sac ? |
+| Y01 | Frigy | en face | elle serre le sac | Rien… |
+| E09 | Elly | en face | devant la porte d’Alice | Sa porte est ouverte. J’ai bien fait de remplir le frigo. |
+| G06 | Miss Grace | par un haut-parleur | juste après | J’ai vu, docteur. Au gymnase. Ne courez pas. |
 
 ## Le bal
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| L01 | Lysia | en face |  | Bouh ! Alors, on a eu peur ? |
-| B01 | Bleuette | en face |  | Même pas. Tu as vu tes tresses ? |
-| S01 | Simon | en face |  | Bleuette ! Enfin ! On t’attendait pour la photo. |
-| S02 | Simon | en face |  | Tiens, prends l’appareil. Moi, je fais le beau. |
-| B02 | Bleuette | en face |  | Serrez-vous un peu. |
-| S03 | Simon | en face |  | Alors ? Je suis beau ? |
-| B03 | Bleuette | en face |  | C’est qui, derrière ? Tout au fond. |
-| L02 | Lysia | en face |  | Personne n’est aussi grand, ici. |
-| S04 | Simon | en face |  | Un prof déguisé. Ou une citrouille sur un balai. |
-| U01 | Usayuko | en face |  | Bleuette ? Elly n’a plus de pansements. |
-| U02 | Usayuko | en face |  | Tu lui en portes ? L’infirmerie, à côté du grand hall. |
-| B04 | Bleuette | en face |  | J’y vais. Gardez-moi du punch. |
-| B05 | Bleuette | en face | ramassée au stand de maquillage | Une invitation. Sans nom. |
-| B06 | Bleuette | en face |  | Quelqu’un a oublié d’inviter quelqu’un. |
-| B07 | Bleuette | en face | glissée sous la porte d’Alice | Voilà. Comme ça, personne n’est oublié. |
-| B08 | Bleuette | en face | au bout du couloir d’Alice | Il y a quelqu’un, là-bas ? |
-| B09 | Bleuette | en face | devant le couloir d’Alice, avant minuit | Je n’entre pas là. |
-| Y01 | Frigy | en face | près de la sortie de secours, pendant le bal | Tu verras, à minuit. On va bien rire. |
-| B15 | Bleuette | en face |  | Frigy… Tu as fait quoi ? |
-| Y02 | Frigy | en face |  | Rien. Enfin… presque rien. |
+| P01 | Le fantôme | en face | près du surveillant au drap | Bouh ! Allez, docteur, faites semblant. |
+| E10 | Elly | en face |  | J’ai vu pire. Ce matin. |
+| P02 | Le fantôme | en face |  | Il fait une chaleur, là-dessous… |
+| U01 | Usayuko | en face |  | M’sieur ! Je me suis battu avec une citrouille ! |
+| E11 | Elly | en face |  | Et c’est elle qui a gagné. |
+| U02 | Usayuko | en face | doigt bandé | Vous restez danser, m’sieur ? |
+| E12 | Elly | en face |  | Plutôt mourir. |
+| L01 | Lysia | en face |  | Devinez en quoi je suis déguisée ! |
+| E13 | Elly | en face | elle fait le pont | En élève qui va se faire un tour de reins. |
+| L02 | Lysia | en face |  | Non, en zombie ! Ils ne font pas ça ? |
+| S01 | Simon | en face |  | Monsieur, vous nous prenez en photo ? |
+| S02 | Simon | en face |  | Visez bien. Le flash, il arrache les yeux. |
+| S03 | Simon | en face | on regarde la photo | Attendez. C’est à qui, la main, derrière ? |
+| S18 | Simon | en face | flashé au bal | Eh ! Mes yeux ! |
+| E14 | Elly | en face | on remarque la chaîne pendant le bal | Frigy, tu m’enlèves ça tout de suite. |
+| Y02 | Frigy | en face | elle ne bouge pas | Mh… Oui. |
 
-## L'infirmerie
+## La princesse
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| E01 | Elly | en face |  | Mes pansements ! Tu me sauves la soirée. |
-| B10 | Bleuette | en face | on l’a vue | Quelqu’un dansait dans le couloir d’Alice. |
-| B11 | Bleuette | en face | on n’a rien vu | Pourquoi il est tout noir, le couloir du fond ? |
-| E02 | Elly | en face |  | C’est chez Alice. Elle adore danser. |
-| E03 | Elly | en face |  | Mais elle ne supporte pas qu’on l’oublie. |
-| E04 | Elly | en face |  | Le soir du bal, Fen vient lui tenir compagnie. |
-| B12 | Bleuette | en face |  | Et sa porte est fermée ? |
-| E05 | Elly | en face |  | Bien sûr. Personne ne va là-bas. |
-| E06 | Elly | en face |  | File, tu vas rater la dernière danse. |
-| E07 | Elly | en face | on est encore à l’infirmerie quand la musique se coupe | Je vais voir Miss Grace. Toi, retrouve les autres. |
-| G01 | Miss Grace | par un haut-parleur |  | Votre attention. Restez calmes. Alice est sortie de sa |
-| B13 | Bleuette | en face |  | La musique s’est arrêtée. |
-| B14 | Bleuette | en face |  | Simon ? Lysia ? |
+| G03a | Miss Grace | par un haut-parleur | coupée net | Chers élèves… |
+| S06 | Simon | en face | tout bas, quand Alice entre | C’est pas un costume. |
+| A01 | Alice | en face | elle salue | Un bal n’est pas un bal sans la princesse Alice. |
+| P03 | Le fantôme | en face | il tire sur sa cape | Ah, tu fais Alice ! C’est qui, là-dessous ? |
+| A02 | Alice | en face | elle soulève le drap | Et là-dessous, il y a qui ? |
+| A03 | Alice | en face | après, en s’essuyant | Je n’ai pas reçu mon invitation. |
+| S04 | Simon | en face |  | C’est bloqué ! Y a une chaîne sur la porte ! |
+| A04 | Alice | en face |  | Quelqu’un a déjà fermé. Comme c’est gentil. |
+| U03 | Usayuko | en face | juste avant d’être saisi | Les petits, derrière moi ! |
+| E15 | Elly | en face |  | Usayuko ! |
+| A05 | Alice | en face |  | Voulez-vous jouer à cache-cache ? Je compte jusqu’à vingt. |
+| A06 | Alice | en face |  | Le but ? Ne. Pas. Mourir. |
 
-## La règle
-
-| | Qui | Comment | Quand | Réplique |
-|---|---|---|---|---|
-| A01 | Alice | en face |  | Un bal n’est pas un bal sans la princesse Alice. |
-| A02 | Alice | en face |  | Vous avez oublié de m’inviter. |
-| A02b | Alice | en face | l’invitation a été glissée | Une seule personne m’a invitée. Une seule. |
-| A03 | Alice | en face |  | On va danser. Quand la musique s’arrête, plus personne ne bouge. |
-| A04 | Alice | en face |  | Toi. Tu as bougé. |
-| S05 | Simon | en face |  | Hé ! Par ici ! |
-| S06 | Simon | en face |  | Cours, Bleuette ! |
-| S07 | Simon | en face | depuis le gymnase, quand on est dans le couloir | Pars ! Je la retiens ! |
-| B26 | Bleuette | en face | le noir l’a pris | Simon ? |
-| A05 | Alice | en face |  | Tu m’as marché sur le pied. |
-| A06 | Alice | en face |  | Encore. En rythme, cette fois. |
-
-## Le haut-parleur
+## Cache-cache
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| E10 | Elly | par un haut-parleur |  | Bleuette ? C’est Elly. Je me suis enfermée à la direction. |
-| E11 | Elly | par un haut-parleur |  | Fen arrive. Elle seule peut arrêter Alice. |
-| E12 | Elly | par un haut-parleur |  | Elle est dehors, derrière la sortie du gymnase. |
-| E13 | Elly | par un haut-parleur |  | Ouvre-lui. Et si la musique s’arrête, ne bouge plus. |
-| F01 | Fen | en face |  | Ouvre… C’est fermé, de mon côté. |
-| B20 | Bleuette | en face |  | C’est fermé à clé ! |
-| F02 | Fen | en face |  | Il faut la clé. Vite. Avant minuit. |
-| B21 | Bleuette | en face |  | Frigy… Elle a fermé pour nous faire peur. |
-| B22 | Bleuette | en face |  | La clé est chez Alice. |
-| A10 | Alice | en face |  | Qui est entré chez moi ? |
-| A11 | Alice | en face |  | Tu veux jouer ? D’accord. |
-| B23 | Bleuette | en face |  | Elle est repartie. |
-| B24 | Bleuette | en face |  | Les portes rouges se sont fermées. |
-| E14 | Elly | par un haut-parleur | on part chercher la clé | Alice va là où la valse joue. |
-| E15 | Elly | par un haut-parleur |  | Remets-la ailleurs : à la cantine, ou en musique. |
-| E20 | Elly | par un haut-parleur |  | Les ombres qui dansent… Ce sont les élèves. |
-| E21 | Elly | par un haut-parleur |  | Ne les frôle pas. Elle le sentirait. |
-| B25 | Bleuette | en face | la première ombre que l’on voit de près | Simon… C’est toi ? |
-| E30 | Elly | en face | on frappe à la direction, la nuit | C’est toi ? Je ne peux pas ouvrir. Pas avant Fen. |
-| E31 | Elly | en face |  | Ne reste pas là ! Elle t’entend ! |
+| S05 | Simon | en face |  | Restez pas là ! Courez ! |
+| G03 | Miss Grace | par un haut-parleur | dans les couloirs, au premier compte | Alice est de sortie. Élèves, protégez-vous. |
+| G03b | Miss Grace | par un haut-parleur |  | Professeurs, protégez les élèves. En toutes circonstances. |
+| A07 | Alice | en face | on l’interrompt | Tricheur. |
+| A08 | Alice | en face | on approche pendant le compte | Je vous entends, docteur. |
+| A09 | Alice | en face | la grâce, une seule fois | Déjà ? Non. Courez, docteur. |
+| A10 | Alice | en face | elle a pris quelqu’un | Trouvé. |
+| A11 | Alice | en face | elle rentre vers la scène | Bon. On recommence ! |
+| A12 | Alice | en face | elle n’a trouvé personne | Personne ? Vous n’êtes pas drôles. |
+| A13 | Alice | en face | elle ramène un ami à la scène | Toi, je te repose là. Tu restes sage. |
+| A14 | Alice | en face | après un flash, encore polie | Vous m’avez fait mal aux yeux. |
+| A15 | Alice | en face | après un flash, très en colère | Encore une fois. Vas-y. Essaie. |
+| A16 | Alice | en face | on tourne en rond | Vous tournez, vous tournez… |
+| A17 | Alice | en face | la même, très en colère | Tu tournes, tu tournes… |
+| E18 | Elly | en face | on se pique à une porte du dehors | Aïe. Y en a partout, de ces saletés. |
+| E19 | Elly | en face | on tape dans sa cachette pour l’attirer | Eh ! Par ici ! |
 
-## Chez Alice : ce que l'on regarde
+## Usayuko
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| B40 | Bleuette | en face |  | Deux assiettes. Une seule a servi. |
-| B41 | Bleuette | en face |  | Sa robe de bal. Elle est devenue trop grande. |
-| B42 | Bleuette | en face |  | Elle se mesurait ici. Ça continue jusqu’au plafond. |
-| B43 | Bleuette | en face |  | Tous les jours sont barrés. Sauf ce soir. |
-| B44 | Bleuette | en face |  | Un, deux, trois. Elle a appris toute seule. |
-| B45 | Bleuette | en face | l’invitation posée à la place vide | Voilà. Cette fois, quelqu’un t’invite. |
-| F03 | Fen | en face |  | Je t’entends ! Tourne la clé ! |
-| F04 | Fen | en face |  | Encore ! Elle est dure ! |
-| F05 | Fen | en face |  | Le dernier tour ! Vas-y ! |
+| E20 | Elly | en face | fin de la première manche | Usayuko est resté devant la scène. Avec elle. |
+| E21 | Elly | en face |  | Quand elle compte, elle regarde pas. Bon. |
+| E22 | Elly | en face | on prend Usayuko | Accroche-toi. Pas à la gorge. |
+| U04 | Usayuko | en face |  | Je sens plus mon bras, m’sieur. |
+| E23 | Elly | en face |  | Il est encore là. J’ai vérifié. |
+| U05 | Usayuko | en face | quand c’est vrai | Elle compte plus vite, là, non ? |
+| E24 | Elly | en face | on le pose | Bouge pas. Je reviens. |
+| U06 | Usayuko | en face |  | Ouais… C’est ce qu’on dit. |
+| E25 | Elly | en face | arrivé au lit | Si tu te lèves, je te sangle au lit. |
+| U07 | Usayuko | en face |  | Et Fen ? Elle est où, Fen ? |
+| E26 | Elly | en face | on a déjà vu la chaîne | Dehors. Derrière cette foutue chaîne. |
+| E26b | Elly | en face | on n’a pas encore vu la chaîne | Dehors. Et nous, on est dedans. |
 
-## Les fins
+## De la viande ou la mort
 
 | | Qui | Comment | Quand | Réplique |
 |---|---|---|---|---|
-| F10 | Fen | en face |  | Alice ! Ça suffit. On rentre. |
-| A20 | Alice | en face |  | Il est minuit passé, Fen. |
-| F11 | Fen | en face |  | Bleuette… cours. |
-| B30 | Bleuette | en face |  | Fen ? |
-| A30 | Alice | en face |  | Tu m’as invitée. |
-| A31 | Alice | en face |  | Personne ne m’invite jamais. |
-| A32 | Alice | en face |  | Une chanson. La porte reste ouverte une chanson. |
-| B31 | Bleuette | en face |  | Sortez ! Tous ! Vite ! |
-| F12 | Fen | en face | fin cachée | Alice… tu trembles. |
+| A20 | Alice | en face | trois coups à la porte | De la viande ou la mort ? |
+| E30 | Elly | en face | tout bas | Ah. Elle a faim. |
+| E31 | Elly | en face | porte ouverte | Le frigo est là. Sers-toi. |
+| A21 | Alice | en face |  | Vous, docteur, au moins, vous savez recevoir. |
+| A22 | Alice | en face |  | Vous avez de la chance. Ici, vous allez vivre. |
+| A23 | Alice | en face |  | Mais dehors, vous jouez. |
+| A24 | Alice | en face | on n’a pas ouvert | J’ai faim, docteur. J’entre. |
+| A25 | Alice | en face | on tend la main vers la clé | Non. |
+| A26 | Alice | en face | plus de 20 s à l’infirmerie, plus tard | Vous restez longtemps, docteur. J’ai encore faim. |
+| E32 | Elly | en face | elle est partie | Journée normale, quoi. |
+
+## La chaîne
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E33 | Elly | en face | devant la sortie | Ça, c’est pas une chaîne de vélo. |
+| E34 | Elly | en face |  | C’est la chaîne de la porte d’Alice. |
+| E35 | Elly | en face | on frappe dehors ; deux coups | Fen ? C’est toi ? |
+| E36 | Elly | en face |  | Vas-y, tire ! |
+| E45 | Elly | en face | elle a crevé la brique | Y en a jusque dans les murs. |
+| E37 | Elly | en face | un coup | Ça tient Alice. Alors ça te tient aussi. |
+| E38 | Elly | en face | deux coups | La clé du crochet. Alice l’a autour du cou. |
+| E39 | Elly | en face |  | J’aurais dû rester couché. |
+| S10 | Simon | en face | à la porte des coulisses | Psst. Monsieur. Par ici. |
+
+## Le plan
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| S19 | Simon | en face | aux coulisses, avant le plan | Usa… il est vivant ? |
+| E42 | Elly | en face | Usayuko est à l’infirmerie | Il râle. Donc oui. |
+| E43 | Elly | en face | Usayuko est encore dehors | Je vais le chercher. |
+| S11 | Simon | en face |  | Elle repère les ombres. Moi, j’en ai plus. |
+| S12 | Simon | en face |  | Elle compte, je lui saute dessus, vous prenez la clé. |
+| E40 | Elly | en face |  | C’est ça, ton plan ? |
+| S13 | Simon | en face |  | Vous en avez un autre ? |
+| E41 | Elly | en face | scalpel pas encore pris | …Non. J’ai un scalpel, à l’infirmerie. |
+| E44 | Elly | en face | scalpel déjà en poche | …Non. J’ai un scalpel. |
+| S14 | Simon | en face | des amis manquent | Il en reste dehors. Vous y allez, ou on y va ? |
+| S15 | Simon | en face | on sort chercher quelqu’un | Moi, je bouge pas. Faites vite. |
+| S26 | Simon | en face | trop tôt dans la nuit | Pas ce coup-ci. Faut qu’elle s’ennuie d’abord. |
+| S16 | Simon | en face | on y va | Prêt ? Au prochain compte. |
+| S17 | Simon | en face | on part trop tôt | Attendez. À seize. |
+| S08 | Simon | en face | flashé aux coulisses | Gardez ça pour elle ! |
+| G04 | Miss Grace | par un haut-parleur | tout bas, après le plan | Lysia est en salle de classe. Elle ne bouge plus. |
+| G05 | Miss Grace | par un haut-parleur | plus tard | On pleure aux toilettes. Alice va l’entendre. |
+
+## Lysia et Frigy
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E50 | Elly | en face |  | Lysia. C’est moi. Regarde pas la porte. |
+| L10 | Lysia | en face |  | J’essaie de bouger, monsieur. Je n’y arrive pas. |
+| E51 | Elly | en face | on tente de la soulever | Ah oui. J’avais oublié ce que tu pèses. |
+| E52 | Elly | en face |  | Donne ta main. Un pas. Voilà. |
+| L11 | Lysia | en face | en route | J’ai entendu du métal. C’était moi, monsieur ? |
+| E53 | Elly | en face |  | On en parlera demain. |
+| L12 | Lysia | en face | elle se fige | Elle est là. Elle est là. |
+| E54 | Elly | en face |  | Je sais. Regarde-moi. Avance. |
+| L13 | Lysia | en face | à l’infirmerie | Je peux rester debout ? Assise, j’ai peur. |
+| Y10 | Frigy | en face |  | C’est moi, la chaîne. |
+| Y11 | Frigy | en face |  | Ils s’amusaient sans moi. J’ai voulu les enfermer. Un peu. |
+| E55 | Elly | en face |  | Tu pleureras après. Là, tu me suis. |
+| Y12 | Frigy | en face | en route | Il est mort… à cause de moi ? |
+| E56 | Elly | en face | on lui répond ; elle ne renifle plus | À cause d’elle. Baisse la tête et marche. |
+| Y13 | Frigy | en face | à l’infirmerie | Je… peux plier les bandages. |
+
+## Le collier
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| S20 | Simon | en face | il la tient | Maintenant ! Venez ! |
+| A30 | Alice | en face | les dix premières secondes | Ça chatouille. Encore. |
+| S21 | Simon | en face | à dix secondes | Dépêchez-vous ! Je suis pas Fen, moi ! |
+| A34 | Alice | en face | à vingt secondes | Bon. Je m’ennuie. |
+| S22 | Simon | en face | on est derrière elle | Devant ! Le nœud est devant ! |
+| S23 | Simon | en face |  | Mais flashez pas ! Je vois plus rien ! |
+| A31 | Alice | en face | pendant que le cordon cède | Vous tremblez, docteur. |
+| S24 | Simon | en face | sa main de métal rougeoie | Eh, princesse. Souris. |
+| A32 | Alice | en face | la vraie forme | J’AI FINI DE COMPTER. |
+
+## La fuite
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E57 | Elly | en face | devant le mur de pics, avec Simon | La salle de musique ! On fait le tour ! |
+| E46 | Elly | en face | la même, seul | La salle de musique. Faire le tour. Vite. |
+| S25 | Simon | en face | on le porte | Laissez-moi là… Vous êtes con ou quoi ? |
+| E58 | Elly | en face |  | T’es blessé. Donc tu te tais. |
+| E59 | Elly | en face | la clé est dans le cadenas | Fen ! Pousse ! |
+
+## L'égale
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A33 | Alice | en face | Fen entre ; nulle part ailleurs | Encore toi. |
+| E60 | Elly | en face | on tire la chaîne sans les autres | Tout seul, j’y arriverai pas. |
+| Y20 | Frigy | en face | l’autre fin | C’est moi qui l’ai mise. Je vous aide. |
+| E61 | Elly | en face |  | Tous ! Tirez tous ! |
+| L20 | Lysia | en face |  | Je suis très lourde. Pour une fois, ça sert ! |
+| U20 | Usayuko | en face |  | Il me reste un bras ! Il est bon ! |
+| E62 | Elly | en face |  | C’est bon, Fen. Lâche-la. On la tient. |
+| E63 | Elly | en face | devant la chambre d’Alice, au matin | Cette porte s’est ouverte toute seule. Tu le sais. |
+| E64 | Elly | en face | elle hoche la tête, deux coups sur le plancher | Tu vas rester là, hein. |
+
+## Alice annonce où elle commence
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A40 | Alice | en face |  | Je commence par la cantine. |
+| A41 | Alice | en face |  | Je commence par la bibliothèque. |
+| A42 | Alice | en face |  | Je commence par les toilettes. |
+| A43 | Alice | en face |  | Je commence par la cuisine. |
+| A44 | Alice | en face |  | Je commence par les salles de classe. |
+| A45 | Alice | en face |  | Je commence par le hall. |
+| A46 | Alice | en face |  | Je commence par la musique. |
+| A47 | Alice | en face |  | Je commence par la réserve. |
+| A48 | Alice | en face |  | Je commence par les coulisses. |
+| A49 | Alice | en face |  | Je commence par chez moi. |
+
+## Les portes que l'on frappe
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| X01 | Derrière la porte | en face |  | C’est occupé ! |
+| X02 | Derrière la porte | en face |  | Allez-vous-en, elle va nous entendre… |
+| X03 | Derrière la porte | en face |  | Vous êtes qui ? Vous êtes elle ? |
+| X04 | Derrière la porte | en face | Alice gratte à leur porte | Y a personne ! Y a personne… |
+
+## 
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| C01 | Alice | en face | le compte | Un. |
+| C02 | Alice | en face | le compte | Deux. |
+| C03 | Alice | en face | le compte | Trois. |
+| C04 | Alice | en face | le compte | Quatre. |
+| C05 | Alice | en face | le compte | Cinq. |
+| C06 | Alice | en face | le compte | Six. |
+| C07 | Alice | en face | le compte | Sept. |
+| C08 | Alice | en face | le compte | Huit. |
+| C09 | Alice | en face | le compte | Neuf. |
+| C10 | Alice | en face | le compte | Dix. |
+| C11 | Alice | en face | le compte | Onze. |
+| C12 | Alice | en face | le compte | Douze. |
+| C13 | Alice | en face | le compte | Treize. |
+| C14 | Alice | en face | le compte | Quatorze. |
+| C15 | Alice | en face | le compte | Quinze. |
+| C16 | Alice | en face | le compte | Seize. |
+| C17 | Alice | en face | le compte | Dix-sept. |
+| C18 | Alice | en face | le compte | Dix-huit. |
+| C19 | Alice | en face | le compte | Dix-neuf. |
+| C20 | Alice | en face | le compte | Vingt. |

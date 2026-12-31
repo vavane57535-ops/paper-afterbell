@@ -1,4 +1,4 @@
-# Tests de la version 0.4.0
+# Tests de la version 0.5.0
 
 Tout ce qui est noté ici a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
 
@@ -42,9 +42,17 @@ L'essai réécrit chaque programme d'image avec les règles de Direct3D et compt
 | 16 | Bruits écrits à l'écran | jamais, sauf si on le demande |
 | 17 à 24 | Tourner autour des meubles, meubles cassés, glissade, hache lancée et reprise, anciennes sauvegardes | il répond à chaque fois, on n'est jamais enfermé |
 
-## La cassette 02 (`node test/scenarios_bal.mjs`)
+## La cassette 02
 
-Vingt et un cas, joués avec plusieurs tirages au sort : partie entière, partie en désordre, immobile, mort à chaque étape, éjection et reprise, touches au hasard pendant quarante secondes à chaque étape, les deux fins, changement de difficulté. Tous passent. Le robot met environ douze minutes pour une partie entière.
+| Essai | Résultat |
+| --- | --- |
+| `bal_partie.mjs` : un robot joue la cassette entière, avec la vraie Alice, en suivant ses règles ou en abusant du flash | finie dans les deux styles, vers les deux fins, en 10 à 16 minutes de jeu et une à deux morts |
+| `scenarios_bal.mjs` : l'histoire, dans l'ordre et dans le désordre, mourir à chaque étape, se jeter sur Alice pendant l'attaque, toutes les issues, les textes | tout passe |
+| `bal_alice.mjs` : compte, rires, course, flashs répétés, cachettes répétées, tourner en rond | elle répond à chaque abus, sans enfermer le joueur |
+| `bal_gestes.mjs`, `bal_decor.mjs`, `bal_socle.mjs` : portes, porter, cachettes, soins, papiers, objets cassés, son manquant | tout passe |
+| `carte.mjs bal` | aucun pixel invalide |
+
+Un robot qui suivait bien les règles est resté une fois sur plusieurs devant l'infirmerie sans finir de poser Usayuko ; l'endroit où l'on peut le poser a été élargi depuis.
 
 ## Trous et murs invisibles (`node test/murs.mjs`)
 
@@ -82,7 +90,7 @@ Corrigé grâce à ces parties : on pouvait passer à travers Simon ; il ne voya
 
 - Vérifié sur captures : chaque étape de l'introduction, les apparitions du soir, Simon qui marche, court, frappe, défonce une porte, fouille, la voiture, les fins, les quinze jaquettes.
 - Son enregistré en temps réel et mesuré : la poursuite monte d'environ 15 décibels au-dessus de la maison calme, sans saturer.
-- Voix : 4277 contrôles automatiques (hauteur, durée, une seule réplique à la fois).
+- Voix : 5666 contrôles automatiques (hauteur, durée, une seule réplique à la fois).
 
 ## Application
 

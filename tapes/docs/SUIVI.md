@@ -15,10 +15,13 @@ La référence est [CONCEPTION.md](CONCEPTION.md) : histoire générale, saison,
 ## Choix faits
 
 - **Univers parallèle.** Yiero a gagné. Chaque cassette part d'un moment du RP et n'en change qu'une chose. La finale remet ces moments à leur place.
-- **Noa n'est jamais dans une cassette.** On y joue quelqu'un du RP. Dans la 01 : Claire. Dans la 02 : Bleuette.
+- **Noa n'est jamais dans une cassette.** On y joue quelqu'un du RP. Dans la 01 : Claire. Dans la 02 : Elly.
 - **Simon tue.** Il ne négocie pas, il cherche Alice. Le premier coup blesse, le deuxième tue. L'image se casse avant l'impact.
 - **Un seul objectif affiché**, toujours une action simple.
 - **Pas de bruits écrits à l'écran.** L'option existe dans Réglages > Confort, coupée au départ.
+- **Alice joue à cache-cache** (`js/bandes/bal/manches.js`, `alice.js`) : elle rentre, compte, annonce, cherche. Elle triche quand elle est fâchée, mais elle rit toujours avant. Sa colère a trois paliers et ne s'affiche jamais.
+- **Fen ne parle jamais.** Deux coups, oui. Un coup, non.
+- **Le sang et les membres arrachés** : sur les adultes et les créatures seulement, jamais sur un élève. Réglage « Violence réduite ».
 - **Simon a deux cerveaux** : un directeur sait où est le joueur et dose la pression, Simon ne connaît que ce qu'il voit et entend (`directeur.js`, `simon.js`).
 - **Pas de barre d'endurance.** Le prix de la course, c'est le bruit. Simon court moins vite que le joueur.
 - **Sa démarche** est calculée (`js/noyau/demarche.js`) : lente, ample, tête vissée sur sa proie, hache qui pend ; penchée en avant quand il court. Si l'on tourne autour d'un meuble, il le casse, glisse par-dessus ou lance sa hache (`ajouts/cercle.js`).
@@ -36,7 +39,6 @@ La référence est [CONCEPTION.md](CONCEPTION.md) : histoire générale, saison,
 ## À prévoir pour les prochaines cassettes
 
 - Raven doit être refait d'après la nouvelle référence : cheveux noirs courts, gilet, chemise, pipe, et le visage moitié noir, moitié blanc.
-- Bleuette n'a pas de dessin : on ne voit jamais son visage.
 - Les autres personnages sont à comparer aux nouvelles références avant leur première apparition.
 - Certaines références portent la signature de leur auteur : elles servent à s'orienter et ne sont jamais copiées dans le projet.
 

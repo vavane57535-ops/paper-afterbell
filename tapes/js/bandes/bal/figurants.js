@@ -1,74 +1,81 @@
-// Les figurants du bal : douze élèves et trois amis. Ils dansent, ils se figent, ils posent pour la photo, et le noir du sol peut les prendre.
+// La foule : douze élèves et deux surveillants. Ils dansent, prennent peur, courent vraiment jusqu'aux salles où ils se cachent, et on les y retrouve.
 // Prix léger : animés plus rarement de loin, pas du tout hors du champ, aucune ombre portée pour les élèves (un simple disque sous les pieds).
 import * as THREE from 'three';
 import { Personnage } from '../../noyau/personnage.js';
-import { Corps, poseDe, lim, mix, am, doux } from './danse.js';
-import { Flaque } from './ombres.js';
-const V = THREE.Vector3, PI = Math.PI, DEG = PI / 180, SANS = { bouge() {}, liste: [] };
-export const ELEVES = Array.from({ length: 12 }, (_, i) => 'eleve_' + (i + 1)), AMIS = ['simon', 'lysia', 'usayuko'];
+import { Forme } from '../../noyau/geo.js';
+import { papier } from '../../noyau/papier.js';
+import { lim, enVue, aLEcran, avance } from './danse.js';
+const V = THREE.Vector3, PI = Math.PI, SANS = { bouge() {}, liste: [] }, hyp = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const TEINTES = [[1, 1, 1], [1, .84, .70], [.80, .90, 1], [.88, 1, .82], [1, .80, .90], [.86, .82, 1], [1, .96, .74], [.76, .96, .94], [.94, .86, .80], [.98, .76, .72], [.80, .84, .92], [.95, .92, 1]];
-// danses : [clip, vitesse]. Chacun part à un moment différent, personne ne fait la même chose que son voisin.
-const DANSES = [['danse1', 1], ['danse2', 1], ['danse4', .95], ['danse3', .8], ['danse2', 1.08], ['danse1', .93]];
-// poses de la photo : Simon plastronne, Lysia lève les bras, Usayuko serre les mains
-const PHOTO = {
-  simon: poseDe({ b: [-3, 8, 0], c: [-6, 6, 0], t: [-9, 4, -3], h: [-7, -8, 8] }, [[-4, -10], [.78, -.62, -.10], [-.86, -.46, .22], [-.70, -.50, .50], [0, -.2, 1], .75], [[-4, -10], [.78, -.62, -.10], [-.86, -.46, .22], [-.70, -.50, .50], [0, -.2, 1], .75]),
-  lysia: poseDe({ y: .012, b: [-2, -6, 4], c: [-6, -4, 2], t: [-8, 0, -4], h: [-8, 4, -14] }, [[-24, 2], [.58, .80, .12], [.36, .92, .16], [.30, .94, .10], [-.5, .1, .8], .02], [[-18, 6], [.80, .40, .44], [-.10, .88, .46], [-.18, .96, .16], [-.7, .1, .6], .10]),
-  usayuko: poseDe({ y: -.004, b: [3, 5, 0], c: [4, 4, 0], t: [4, 0, 2], h: [8, -6, 14] }, [[-8, 24], [.30, -.88, .36], [-.60, .36, .72], [-.66, .72, .20], [.1, .3, .9], .55], [[-8, 24], [.30, -.88, .36], [-.56, .30, .77], [-.62, .76, .20], [.1, .3, .9], .55]),
-};
-const HUM = { simon: 'rire', lysia: 'rire', usayuko: 'content' }, GARDE = { simon: [.66, .1], lysia: [-.74, .0], usayuko: [.02, -.40] };
+const DANSES = [['danse1', 1], ['danse2', 1], ['danse4', .95], ['danse3', .8], ['danse2', 1.08], ['danse1', .93]], HUM = ['content', 'sourire', 'rire', 'content'];
+// où chaque groupe se cache : quatre en maths, quatre à la bibliothèque, quatre derrière le comptoir d'informatique
+const SALLES = [{ piece: 'maths', porte: 'maths', x: -25.4, z: -24.2 }, { piece: 'biblio', porte: 'biblio_s', x: 3.2, z: -25.8 }, { piece: 'info', porte: 'info', x: -8.4, z: -5.2 }];
+export const FANTOME = { x: 5.2, z: -39.4, ry: PI }, PUNCH = { x: 14.35, z: -40.7, ry: -PI / 2 }, SOUS_BUFFET = { x: 14.2, z: -41.3, ry: 2.1 };
+const FETE = ['fenetre', 'couloir', 'bal', 'princesse'];
 
 export class Figurants {
+  static SONS = ['foule_bal', 'foule_rit', 'foule_applaudit', 'foule_tait', 'foule_crie', 'toc_porte'];
   constructor(F) {
-    this.F = F; this.G = {}; this.t = 0; this.k = 0; this.gel = false; this.n = 0; this.fr = new THREE.Frustum(); this.mm = new THREE.Matrix4(); this.s = new THREE.Sphere(new V(), 1.2); const mk = (nom, modele, i, o) => { const c = new Personnage(F.scene, F.espace, o.lum, { nom, modele, base: F.base, ech: o.ech, allure: 'normal', visage: o.hum || 'content', etat: { visible: false, fin: o.fin } }); this.G[nom] = { nom, i, c, visible: false, pris: null, acc: Math.random() * .1, d: 9, k: 0, pose: null, poids: 0, dep: Math.random() * 6, ry: 0, eleve: o.eleve, photo: false }; };
-    ELEVES.forEach((n, i) => mk(n, 'eleve' + (i % 4 + 1), i, { lum: SANS, ech: .94 + (i * 37 % 11) / 100, fin: 160, eleve: 1, hum: ['content', 'sourire', 'rire', 'content'][i * 7 % 4] })); AMIS.forEach((n, i) => mk(n, n, i, { lum: F.lum, ech: { simon: 1.02, lysia: 1, usayuko: 1 }[n], fin: 320 })); this.flaques = [new Flaque(F.scene)]; // la première est prête d'avance : son programme ne se compile pas au moment où quelqu'un disparaît
-    const g = new THREE.CircleGeometry(.34, 18).rotateX(-PI / 2); this.disques = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, vertexShader: 'out vec2 u; void main(){ u = position.xz / .34; gl_Position = projectionMatrix * viewMatrix * modelMatrix * instanceMatrix * vec4(position, 1.); }', fragmentShader: 'precision highp float; in vec2 u; layout(location = 0) out vec4 s; layout(location = 1) out vec4 n; void main(){ float a = 1. - smoothstep(.15, 1., length(u)); s = vec4(0., 0., 0., a * .62); n = vec4(0.); }' }), ELEVES.length); this.disques.frustumCulled = false; this.disques.userData.sansOmbre = true; this.disques.renderOrder = 1; F.scene.add(this.disques); this.im = new THREE.Matrix4(); }
-  async charge() { const L = Object.values(this.G); await Promise.all(L.map(g => g.c.charge())); for (const g of L) { const P = g.c.perso; if (g.eleve) { P.u.uTeinte.value.setRGB(...TEINTES[g.i]); P.mail.userData.sansOmbre = true; P.contour.userData.sansOmbre = true; } else P.contour.userData.sansOmbre = true; P.anim.t = Math.random() * 5; } return this; }
+    this.F = F; this.t = 0; this.w = new V(); const mk = (nom, modele, i, o) => ({ nom, i, etat: 'cache', c: new Personnage(F.scene, F.espace, o.lum, { nom, modele, base: F.base, ech: o.ech, allure: 'normal', visage: 'content', etat: { visible: false, fin: o.fin } }), acc: Math.random() * .1, dep: Math.random() * 6, ry: 0, salle: i / 4 | 0 });
+    this.E = Array.from({ length: 12 }, (_, i) => mk('eleve_' + (i + 1), 'eleve' + (i % 4 + 1), i, { lum: SANS, ech: .94 + (i * 37 % 11) / 100, fin: 160 })); this.S = { fantome: mk('fantome', 'daniel', 0, { lum: F.lum, ech: 1.12, fin: 160 }), citrouille: mk('citrouille', 'daniel', 1, { lum: F.lum, ech: 1.04, fin: 160 }) }; this.tous = [...this.E, ...Object.values(this.S)];
+  }
+  async monte() {
+    const F = this.F; await Promise.all(this.tous.map(g => g.c.charge())); for (const g of this.tous) { const P = g.c.perso; if (P.contour) P.contour.userData.sansOmbre = true; if (this.E.includes(g)) { P.u.uTeinte?.value.setRGB?.(...TEINTES[g.i]); P.mail.userData.sansOmbre = true; } else { P.u.uTeinte?.value.setRGB?.(...(g.nom === 'fantome' ? [.82, .82, .9] : [.95, .8, .74])); F.solide({ p: g.c.p, r: .42, si: () => g.c.visible && g.etat !== 'mort' }); } P.anim.t = Math.random() * 5; }
+    // le masque de citrouille de la surveillante
+    { const f = new Forme(); for (let i = 0; i < 9; i++) { const a = i / 9 * 2 * PI; f.boule([Math.sin(a) * .085, 0, Math.cos(a) * .085], .125, 'papier', i % 2 ? '#d9772b' : '#c9661f', { n: 10 }); } f.cyl([0, .12, 0], [.02, .2, .01], .022, .014, 'veine', '#5d6b34', { n: 7 }); for (const s of [-1, 1]) f.boite([s * .075, .035, .2], [.055, .045, .02], 'tissu', '#17110d', { r: [0, 0, s * 24], b: .008 }); f.boite([0, -.055, .205], [.14, .03, .02], 'tissu', '#17110d', { b: .008 }); const m = this.masque = f.mesh(papier()); m.userData.sansOmbre = true; const b = this.S.citrouille.c.perso.os.get('tete'); m.position.set(0, .13, .015); m.scale.setScalar(1.12); b.add(m); }
+    // une chaussure d'élève, seule, dans le couloir
+    this.chaussures = Array.from({ length: 3 }, () => { const f = new Forme(); f.boite([0, .018, 0], [.085, .03, .24], 'tissu', '#e6e0d2', { b: .012 }); f.boite([0, .055, -.045], [.08, .06, .14], 'tissu', '#8d3b3f', { b: .024 }); f.boite([0, .045, .065], [.076, .035, .09], 'tissu', '#8d3b3f', { b: .016 }); f.boite([0, .088, -.03], [.03, .008, .09], 'tissu', '#efe9dc'); const m = f.mesh(papier()); m.visible = false; m.userData.sansOmbre = true; F.scene.add(m); return m; });
+    const g = new THREE.CircleGeometry(.34, 18).rotateX(-PI / 2); this.disques = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, vertexShader: 'out vec2 u; void main(){ u = position.xz / .34; gl_Position = projectionMatrix * viewMatrix * modelMatrix * instanceMatrix * vec4(position, 1.); }', fragmentShader: 'precision highp float; in vec2 u; layout(location = 0) out vec4 s; layout(location = 1) out vec4 n; void main(){ float a = 1. - smoothstep(.15, 1., length(u)); s = vec4(0., 0., 0., a * .62); n = vec4(0.); }' }), 12); this.disques.frustumCulled = false; this.disques.userData.sansOmbre = true; this.disques.renderOrder = 1; F.scene.add(this.disques); this.im = new THREE.Matrix4();
+    F.ecoute('ouvre', d => { if (d.qui !== 'joueur' || FETE.includes(F.e.etape)) return; const k = SALLES.findIndex(s => s.porte === d.id || d.id === 'biblio_n' && s.piece === 'biblio' || d.id === 'classe_maths' && s.piece === 'maths' || d.id === 'hall_info' && s.piece === 'info'); if (k >= 0 && F.e.eleves[k] > 0) this.parle(k); });
+    F.ecoute('gratte', d => { const k = SALLES.findIndex(s => s.porte === d?.porte); if (k >= 0 && F.e.eleves[k] > 0) F.fils.lance(F.X.seul('X04', { p: F.D.portes.get(SALLES[k].porte).milieu().clone(), portee: 22 }), 'eleveX4'); }); F.ecoute('flash', () => this.flash());
+  }
+  parle(k) { const F = this.F, id = 'X0' + (k + 1); if (!F.uni.fois('dit:' + id)) return; const g = this.E.find(g => g.salle === k && g.etat !== 'pris'); F.fils.lance(F.X.seul(id, { p: g ? g.c.p.clone().setY(1) : undefined, portee: 18 }), 'eleveX'); }
+  get restants() { return this.F.e.eleves.reduce((a, b) => a + b, 0); }
 
-  // ── mise en place
-  qui(n) { return this.G[n] || this.G['eleve_' + n]; }
-  place(nom, x, z, ry = 0, y = 0) { const g = this.qui(nom); if (!g) return; g.c.place(x, z, ry, y); g.ry = ry; g.c.regard = null; g.pris = null; g.corps?.remet(); const u = g.c.perso?.u; if (u) u.uEncre.value = 0; g.acc = 1; }
-  montre(nom, oui = true) { if (nom === 'tous' || nom === 'eleves') { for (const n of nom === 'tous' ? Object.keys(this.G) : ELEVES) this.montre(n, oui); return; } const g = this.qui(nom); if (!g) return; g.visible = oui; g.acc = 1; g.c.montre(oui); if (!oui) this.finPris(g); }
-  // éparpille les élèves sur une piste [x0, z0, x1, z1], à distance les uns des autres ; sauf : points à laisser libres [{ x, z, r }]
-  piste(z, sauf = [], y = 0) { const P = [], [x0, z0, x1, z1] = z, E = this.F.espace; ELEVES.forEach((n, i) => { let m = null, dm = -1; for (let e = 0; e < 60; e++) { const x = x0 + Math.random() * (x1 - x0), w = z0 + Math.random() * (z1 - z0); if (sauf.some(s => Math.hypot(s.x - x, s.z - w) < (s.r || 1.4))) continue; if (E.G) { const c = E.case(x, w, y, 1); if (c < 0) continue; } let d = 9; for (const p of P) d = Math.min(d, Math.hypot(p[0] - x, p[1] - w)); if (d > dm) { dm = d; m = [x, w]; } if (d > 2.2) break; } if (!m) return; P.push(m); this.place(n, m[0], m[1], Math.random() * 2 * PI, y); this.montre(n, true); }); }
+  joue(g, clip, o = {}) { if (g.clip === clip) return; if (g.clip) g.c.stop(g.clip, .25); g.clip = clip; if (clip) g.c.geste(clip, { boucle: true, fondu: .3, ...o }); }
+  met(g, x, z, ry = g.c.ry) { g.c.place(x, z, ry, 0); g.ry = ry; g.r = null; g.acc = 1; g.c.regard = null; }
+  // éparpille les élèves sur la piste, à distance les uns des autres, sans jamais boucher le passage des portes à la scène ni l'endroit de la photo
+  piste() {
+    const F = this.F, E = F.espace, P = [], sauf = [[1.6, -33.6, 2.2], [1.6, -36, 1.9], [1.6, -38.5, 2.2], [1.6, -41, 2], [1.6, -43.2, 1.7], [-.6, -40.4, 2.2], [FANTOME.x, FANTOME.z, 1.7], [12, -33.8, 1.8], [.4, -47.6, 1.9], [13.6, -40.7, 1.6]];
+    this.E.forEach((g, i) => { let m = null, dm = -1; for (let e = 0; e < 70; e++) { const x = 3.6 + Math.random() * 8.6, z = -46.6 + Math.random() * 11.4; if (sauf.some(s => Math.hypot(s[0] - x, s[1] - z) < s[2]) || E.case(x, z, 0, 1, 1) < 0) continue; let d = 9; for (const p of P) d = Math.min(d, Math.hypot(p[0] - x, p[1] - z)); if (d > dm) { dm = d; m = [x, z]; } if (d > 2) break; } if (!m) m = [6 + i % 4, -44 + (i >> 2)]; P.push(m); this.met(g, m[0], m[1], Math.random() * 2 * PI); g.c.montre(true); this.danse(g); });
+  }
+  danse(g) { g.etat = 'danse'; const [n, v] = DANSES[g.i * 5 % DANSES.length]; this.joue(g, n, { vitesse: v, fondu: .5 }); g.c.humeur(HUM[g.i * 7 % 4]); }
+  // debout, qui regarde ; hum : son visage
+  debout(L = this.E, hum = 'surpris', p = null) { for (const g of L) { if (g.etat === 'pris') continue; g.etat = 'debout'; this.joue(g, null); g.c.humeur(hum); g.cible = p; } }
+  recule(L, p, d = 1.6) { for (const g of L) { const x = g.c.p.x - p.x, z = g.c.p.z - p.z, l = Math.hypot(x, z) || 1; g.etat = 'debout'; this.joue(g, null); g.c.humeur('peur'); g.cible = p; g.r = { x: g.c.p.x + x / l * d, z: g.c.p.z + z / l * d, vit: 1.1, fin: b => { b.c.face(p, 1, 9); } }; } }
+  court(g, x, z, vit = 3.6, fin) { g.etat = 'court'; this.joue(g, null); g.c.allure = 'normal'; g.c.humeur('terreur'); g.cible = null; g.r = { x, z, vit, fin, refait: 9 }; }
+  // la foule contre la sortie de secours
+  contreLaPorte() { this.E.forEach((g, i) => this.court(g, .4 + (i % 4 - 1.5) * .62, -48.1 + (i >> 2) * .62, 3.2 + (i % 3) * .5, b => { b.etat = 'pousse'; this.joue(b, 'pousse'); b.ry = b.c.ry = PI; })); }
+  // un bras noir les envoie au sol ; ils se relèvent ou rampent, puis repartent
+  projette(L, p) { for (const [i, g] of L.entries()) { const x = g.c.p.x - p.x, z = g.c.p.z - p.z, l = Math.hypot(x, z) || 1; g.r = null; g.etat = 'projete'; g.vol = { t: 0, x: x / l * (3.4 + i % 2) + (i % 3 - 1) * 1.3, z: z / l * 2.6 }; g.c.humeur('mal'); this.joue(g, null); g.c.geste(i % 2 ? 'chute_arriere' : 'chute_avant', { fondu: .06, sortie: .4 }); } }
+  // chacun file à sa salle et s'y cache pour de bon
+  fuit() { this.E.forEach((g, i) => { const go = () => { const q = this.coin(g); this.court(g, q.x, q.z, 3.1 + (i % 4) * .28, b => this.tapi(b)); }; if (g.etat === 'projete') { g.puis = go; return; } go(); }); }
+  coin(g) { const s = SALLES[g.salle], k = g.i % 4, E = this.F.espace, i = E.case(s.x + (k % 2) * .95, s.z + (k >> 1) * .95, 0, 14, 1); return i >= 0 ? E.point(i) : new V(s.x, 0, s.z); }
+  tapi(g) { g.etat = 'cache'; g.r = null; g.c.allure = 'peur'; g.c.humeur('terreur'); this.joue(g, g.i % 3 ? 'cache' : 'a_genoux'); const p = this.F.D.portes.get(SALLES[g.salle].porte).milieu(this.w); g.c.ry = g.ry = Math.atan2(p.x - g.c.p.x, p.z - g.c.p.z); }
+  // Alice en a pris un dans la salle k. On n'en voit rien : une chaussure glisse jusque dans le couloir.
+  pris(k) { const F = this.F, g = [...this.E].reverse().find(g => g.salle === k && !g.aOter && g.etat !== 'pris'); if (g) g.aOter = true; const p = F.D.portes.get(SALLES[k].porte), m = p.milieu(this.w).clone(), n = p.vers, s = -1, o = this.chaussures[k]; o.visible = true; const y = .005, a0 = Math.random() * 3; F.anime(.9, q => { const d = .2 + 1.5 * q; o.position.set(m.x + n.x * s * d, y, m.z + n.z * s * d + (Math.abs(n.x) > .5 ? .3 * q : 0)); o.rotation.set(0, a0 + 5 * q, q > .97 ? .1 : 0); o.updateMatrixWorld(true); }); this.F.son('drap_dechire', m, { v: .25, portee: 14 }); }
+  flash() { const F = this.F, c = F.cam.position, d = new V(0, 0, -1).applyQuaternion(F.cam.quaternion); let n = 0; for (const g of this.E) { if (!g.c.visible || hyp(g.c.p, c) > 8) continue; this.w.copy(g.c.p).setY(1.3).sub(c).normalize(); if (this.w.dot(d) < .85 || !enVue(F, g.c.p)) continue; if (g.etat === 'danse' || g.etat === 'cache') g.c.geste('sursaut', { masque: 'haut', fondu: .08, sortie: .4 }); n++; } return n; }
+  // les fenêtres : au duel, ceux qui restent sortent. Vus de dehors, ils courent dans l'herbe.
+  delivre() { let i = 0; for (const g of this.E) { if (g.etat === 'pris' || g.aOter) continue; const k = i++; if (enVue(this.F, g.c.p)) continue; this.met(g, -9 + k * 1.35, -54.5 - (k % 3) * 1.7, PI); this.court(g, -11 + k * 1.8, -66 - (k % 4), 3.2, b => { b.etat = 'debout'; b.c.humeur('peur'); b.ry = b.c.ry = 0; }); } }
 
-  // ── ce qu'ils font
-  // k : 0 debout, 1 en pleine danse. noms : qui (les élèves par défaut)
-  danse(k = 1, noms = ELEVES) { this.gel = false; this.k = k; for (const n of noms) { const g = this.qui(n); if (!g || g.pris) continue; g.gel = false; g.k = k; g.photo = false; g.c.humeur(g.eleve ? ['content', 'sourire', 'rire', 'content'][g.i * 7 % 4] : HUM[g.nom]); if (k > .05) { const [c, v] = DANSES[(g.i * 5 + (g.eleve ? 0 : 2)) % DANSES.length]; if (g.clip !== c) { g.clip = c; g.c.geste(c, { boucle: true, fondu: .5, vitesse: v * (.9 + .1 * k), v }); } } else if (g.clip) { g.c.stop(g.clip, .6); g.clip = null; } } }
-  // plus personne ne bouge. Les yeux restent ouverts.
-  fige(noms = Object.keys(this.G)) { this.gel = noms.length > 12; for (const n of noms) { const g = this.qui(n); if (!g || g.pris) continue; g.gel = true; g.c.humeur('peur'); g.acc = 1; } }
-  libre(noms = Object.keys(this.G)) { this.gel = false; for (const n of noms) { const g = this.qui(n); if (g) g.gel = false; } }
-  // l'un d'eux n'y tient plus : un sursaut, un pas. À suivre d'avale(nom).
-  bronche(nom) { const g = this.qui(nom); if (!g || g.pris) return; g.gel = false; g.c.humeur('terreur'); if (g.clip) { g.c.stop(g.clip, .15); g.clip = null; } g.c.geste('sursaut', { fondu: .08, sortie: .4 }); }
-  // le groupe prend la pose devant p, tourné vers ry. oui = false : ils se relâchent
-  photo(p, ry = 0, oui = true) { for (const n of AMIS) { const g = this.G[n]; if (!oui) { g.photo = false; continue; } if (!g.visible) continue; if (p) { const [a, b] = GARDE[n], s = Math.sin(ry), c = Math.cos(ry), q = p.x === undefined ? { x: p[0], y: 0, z: p[p.length - 1] } : p; this.place(n, q.x + a * c + b * s, q.z - a * s + b * c, ry, q.y || 0); } if (g.clip) { g.c.stop(g.clip, .3); g.clip = null; } g.gel = false; g.photo = true; g.c.humeur(HUM[n]); } }
-  // Lysia fait le pont : la tête à l'envers, face à qui arrive dans son dos. k de 0 (debout) à 1. Son visage regarde vers -ry : place-la de dos.
-  pont(k = 1) { this.pontBut = lim(k); const g = this.G.lysia; if (k > 0) { g.photo = false; if (g.clip) { g.c.stop(g.clip, .2); g.clip = null; } g.c.humeur('rire'); } }
-  regarde(nom, p) { const g = this.qui(nom); if (g) g.c.regard = p || null; }
-  // le noir du sol le prend, sans un cri : la flaque s'ouvre, il s'enfonce, elle se referme. d : durée en secondes
-  avale(nom, d = 2.4) { const g = this.qui(nom); if (!g || g.pris || !g.visible) return false; const f = this.flaques.find(f => !f.pris) || (this.flaques.push(new Flaque(this.F.scene)), this.flaques[this.flaques.length - 1]); f.pris = g; f.place(g.c.p.x, g.c.p.y, g.c.p.z); g.pris = { t: 0, d, f, y: g.c.p.y }; g.gel = false; this.F.son?.('avale_noir', { p: new V(g.c.p.x, g.c.p.y + .4, g.c.p.z), v: 1, portee: 24 }); return true; }
-  finPris(g) { if (g.pris) { g.c.p.y = g.pris.y; g.pris.f.pris = null; g.pris.f.maj(0, 0); g.pris = null; } }
+  regle() { }
+  applique(e) {
+    const F = this.F, bal = FETE.includes(e.etape), D = F.D; for (const g of this.tous) { Object.assign(g, { r: null, vol: null, puis: null, cible: null, aOter: false, clip: null }); g.c.perso.anim.gestes.length = 0; g.c.allure = 'normal'; g.c.montre(false); } for (const o of this.chaussures) o.visible = false; const { fantome: f, citrouille: c } = this.S;
+    if (bal) { this.piste(); this.met(f, FANTOME.x, FANTOME.z, FANTOME.ry); f.etat = 'debout'; f.c.montre(true); f.c.humeur('rire'); this.met(c, PUNCH.x, PUNCH.z, PUNCH.ry); c.etat = 'debout'; c.c.montre(true); D.drap?.('pose'); return; }
+    this.E.forEach(g => { const reste = e.eleves[g.salle], k = g.i % 4; if (k >= reste) { g.etat = 'pris'; return; } const q = this.coin(g); this.met(g, q.x, q.z); g.c.montre(true); this.tapi(g); }); f.etat = 'mort'; this.corps(c);
+  }
+  corps(c = this.S.citrouille) { this.met(c, SOUS_BUFFET.x, SOUS_BUFFET.z, SOUS_BUFFET.ry); c.etat = 'mort'; c.c.humeur('mort'); c.c.montre(true); this.joue(c, 'a_terre', { fondu: 0, vitesse: 0 }); }
+  prend() { }
 
-  // ── chaque image
   maj(dt) {
-    this.t += dt; this.n++; const F = this.F, cam = F.cam; cam.updateMatrixWorld(); this.fr.setFromProjectionMatrix(this.mm.multiplyMatrices(cam.projectionMatrix, this.mm.copy(cam.matrixWorld).invert())); for (const n in this.G) { const g = this.G[n], c = g.c; if (!g.visible || !c.perso) continue; const R = c.perso.racine, d = g.d = Math.hypot(c.p.x - cam.position.x, c.p.z - cam.position.z); this.s.center.set(c.p.x, c.p.y + .8, c.p.z); this.s.radius = 1.3; const vu = d < 2 || this.fr.intersectsSphere(this.s) && this.ouverte(c.p); g.acc += dt;
-      if (g.pris) { const q = g.pris; q.t += dt; const k = q.t / q.d, s = doux(k, .22, .84); c.p.y = q.y - s * (c.perso.H + .35) * c.ech; c.perso.u.uEncre.value = doux(k, .10, .62) * 1.05; q.f.maj(dt, doux(k, 0, .24) * (1 - doux(k, .80, 1))); if (k >= 1) { this.finPris(g); g.visible = false; c.montre(false); c.perso.u.uEncre.value = 0; continue; } }
-      if (g.eleve) R.visible = vu; if (c.perso.contour.visible !== d < (g.eleve ? 9 : 20)) c.perso.contour.visible = d < (g.eleve ? 9 : 20); if (g.gel && !g.pris) { if (g.acc > 1e3) g.acc = 0; if (!g.fige_) { g.fige_ = true; c.maj(1e-4); } continue; } g.fige_ = false; if (!vu && g.eleve) { g.acc = Math.min(g.acc, .1); continue; }
-      const pas = !g.eleve || d < 4 ? 0 : d < 8 ? 1 / 31 : d < 14 ? 1 / 21 : 1 / 13; if (g.acc < pas) continue; const h = Math.min(g.acc, .1); g.acc = 0; if (g.eleve && g.clip && !g.pris) c.ry = g.ry + .5 * Math.sin(this.t * .37 + g.dep); this.poses(g, h); c.maj(h); }
-    let j = 0; for (const n of ELEVES) { const g = this.G[n]; if (!g.visible || g.pris) continue; this.im.makeTranslation(g.c.p.x, g.c.p.y + .008, g.c.p.z); this.disques.setMatrixAt(j++, this.im); } this.disques.count = j; this.disques.instanceMatrix.needsUpdate = true; }
-  // sa pièce est-elle à l'écran ? (l'école le sait déjà, d'ouverture en ouverture)
-  ouverte(p) { const B = this.F.B, V = B?.visiblesNoms; if (!V?.length || B.tout) return true; const k = this.F.espace.piece(p.x, p.z, p.y + .3); return !B.groupes[k] || V.includes(k); }
-  poses(g, dt) {
-    const c = g.c, P = c.perso, pt = g.nom === 'lysia' ? this.pontK = (this.pontK || 0) + lim((this.pontBut || 0) - (this.pontK || 0), -dt / 1.3, dt / 1.3) : 0; g.poids += lim((g.photo ? 1 : 0) - g.poids, -dt / .5, dt / .5); if (g.poids <= 0 && !pt) { if (P.anim.apres && g.nom === 'lysia') for (const h of P.anim.ch) if (h.m0) [h.max, h.raide, h.poids] = h.m0; P.anim.apres = null; return; } if (!g.corps) { g.corps = new Corps(P, { sol: (x, z, y) => this.F.espace.hauteur(x, z, y) }); g.o = { v: new V(), but: PHOTO[g.nom], temps: 0, houle: 0, vif: 6 }; }
-    if (g.nom === 'lysia') for (const h of P.anim.ch) { h.m0 ??= [h.max, h.raide, h.poids, h.amorti]; const e = doux(pt), tresse = h.k.length > 4; h.max = mix(h.m0[0], tresse ? 3.1 : h.m0[0], e); h.raide = h.m0[1] * mix(1, tresse ? .02 : 1, e); h.poids = mix(h.m0[2], tresse ? 1.6 : h.m0[2], e); } // la tête en bas, les tresses pendent vraiment
-    P.anim.apres = () => { const K = g.corps; if (pt > 0) { K.poids = doux(pt, 0, .22); pont(K, this.t, doux(pt, .08, 1)); return; } K.poids = doux(g.poids); g.o.tr = PHOTO[g.nom][13] + 3 * Math.sin(this.t * .9 + g.dep); g.o.tl = undefined; if (c.regard) { const h = c.tete(new V()); g.o.tl = lim((Math.atan2(c.regard.x - h.x, c.regard.z - h.z) - c.ry) / DEG % 360, -60, 60); } K.maj(dt, g.o); }; }
-  libere() { for (const n in this.G) this.G[n].c.libere(); this.disques.removeFromParent(); this.disques.geometry.dispose(); this.disques.material.dispose(); this.flaques.forEach(f => f.libere()); }
-}
-// Le pont, à partir de debout : le bassin monte vers le ciel, le dos se renverse, les mains rejoignent le sol, la tête pend.
-const a = new V(), b = new V(), d = new V(), k = new V(), u = new V(), w = new V(), E = new THREE.Euler();
-function pont(C, t, e) {
-  const G = C.G, l = Math.sin(t * 2.3) * 1.5, la = C.la.G + C.lb.G, H = C.b0.y, hb = mix(H * .985, Math.min(H * .86, la * .92), e), os = C.os; C.eul('bassin', (-82 + l) * e, 0, 0); C.eul('colonne', (-108 + l) * e, 0, 0); C.eul('torse', (-138 + l) * e, 0, 0); C.eul('cou', -158 * e, 0, 0); C.eul('tete', (-176 + l * 2) * e, 0, 9 * Math.sin(t * 1.1) * e); C.PB.set(C.b0.x, hb, C.b0.z + .06 * e);
-  for (const c of ['G', 'D']) { const s = c === 'G' ? 1 : -1; a.copy(C.hc[c]).applyQuaternion(G.bassin).add(C.PB); b.set(s * mix(.09, .13, e), C.ha[c], mix(-.01, .34 * (la / .64), e)); d.copy(b).sub(a); const A = C.la[c], B = C.lb[c], D = lim(d.length(), .1, A + B - .002); d.normalize(); u.set(-1, 0, 0); k.crossVectors(u, d).normalize(); const co = lim((A * A + D * D - B * B) / (2 * A * D), -1, 1), si = Math.sqrt(1 - co * co); w.copy(d).multiplyScalar(co).addScaledVector(k, si); C.viseX('cuisse_' + c, w, u); d.multiplyScalar(D).addScaledVector(w, -A); C.viseX('jambe_' + c, d, u); G['pied_' + c].setFromEuler(E.set(.12, s * .25, 0, 'YXZ')); G['orteil_' + c].setFromEuler(E.set(0, s * .25, 0, 'YXZ'));
-    // épaule : la chaîne bassin, colonne, torse, puis le bras jusqu'au sol
-    a.copy(C.PB); let q = 'bassin'; for (const n of ['colonne', 'torse', 'epaule_' + c, 'bras_' + c]) { a.add(w.copy(os.get(n).position).applyQuaternion(G[q])); q = n; if (n[0] === 'e') G[n].copy(G.torse); } const A2 = os.get('avant_' + c).position.length(), B2 = os.get('main_' + c).position.length(); b.set(s * .20, .035, a.z - .10).lerp(w.set(s * .12, 1, .05).normalize().multiplyScalar(A2 + B2).applyQuaternion(G.torse).add(a), 1 - doux(e, .55, .95)); d.copy(b).sub(a); const D2 = lim(d.length(), .1, A2 + B2 - .002); d.normalize(); const c2 = lim((A2 * A2 + D2 * D2 - B2 * B2) / (2 * A2 * D2), -1, 1), s2 = Math.sqrt(1 - c2 * c2); k.set(s * .5, 0, -.9); k.addScaledVector(d, -k.dot(d)).normalize(); w.copy(d).multiplyScalar(c2).addScaledVector(k, s2); u.set(0, 0, -1); C.vise('bras_' + c, w, u); d.multiplyScalar(D2).addScaledVector(w, -A2); C.vise('avant_' + c, d, u); k.set(s * .35, -.12, -1).lerp(d.normalize(), 1 - doux(e, .7, 1)); C.vise('main_' + c, k, w.set(-s, 0, -.2)); G['doigts_' + c].copy(G['main_' + c]); G['pouce_' + c].copy(G['main_' + c]); }
-  C.applique();
+    const F = this.F, cam = F.cam.position, J = F.joueur; this.t += dt; let j = 0; for (const g of this.tous) { const c = g.c; if (!c.visible) continue; if (g.aOter && !enVue(F, c.p)) { g.aOter = false; g.etat = 'pris'; c.montre(false); continue; }
+      const d = Math.hypot(c.p.x - cam.x, c.p.z - cam.z), eleve = this.E.includes(g), vu = g !== this.S.fantome && (d < 1.6 || aLEcran(F, c.p)); c.perso.racine.visible = vu; if (c.perso.contour && !c.perso.x?.vivant) c.perso.contour.visible = vu && d < (eleve ? 9 : 18); g.acc += dt;
+      if (g.vol) { const v = g.vol, k = Math.max(0, 1 - v.t / .7); v.t += dt; if (k > 0) { c.v.set(v.x * k, 0, v.z * k); c.vit = 0; F.espace.bouge(c, dt); } if (v.t > 2.3 && !v.leve) { v.leve = true; c.geste('releve_ventre', { fondu: .25, sortie: .3, vitesse: 1.6 }); } if (v.t > 4) { g.vol = null; const f = g.puis; g.puis = null; g.etat = 'debout'; f?.(); } }
+      else if (g.r) { if (avance(F, c, g.r, dt)) { const f = g.r.fin; g.r = null; f?.(g); } }
+      else { c.vit = 0; if (g.etat === 'danse') { c.ry = g.ry + .5 * Math.sin(this.t * .37 + g.dep); if (d < .75 && !J.cache) { const x = c.p.x - J.p.x, z = c.p.z - J.p.z, l = Math.hypot(x, z) || 1; c.v.set(x / l, 0, z / l); F.espace.bouge(c, dt); } } else if (g.cible) { c.face(g.cible, dt, 3); c.regard = g.regard ||= new V(); c.regard.copy(g.cible).setY(2); } else if (g.etat === 'cache') c.regard = vu && d < 4 ? cam : null; else if (g.nom === 'citrouille' && g.etat === 'debout') c.regard = d < 3.5 ? cam : null; }
+      if (g.etat !== 'mort' && eleve) { this.im.makeTranslation(c.p.x, c.p.y + .008, c.p.z); this.disques.setMatrixAt(j++, this.im); }
+      if (g.etat === 'mort') { if (!g.pose_) { c.maj(.05); g.pose_ = true; } c.perso.racine.position.copy(c.p); continue; } g.pose_ = false; if (!vu) { g.acc = Math.min(g.acc, .1); continue; } const pas = !eleve || d < 4 || g.vol ? 0 : d < 8 ? 1 / 31 : d < 14 ? 1 / 21 : 1 / 13; if (g.acc < pas) continue; const h = lim(g.acc, 0, .1); g.acc = 0; c.maj(h); }
+    this.disques.count = j; this.disques.instanceMatrix.needsUpdate = true;
+  }
+  libere() { for (const g of this.tous) g.c.libere(); this.disques.geometry.dispose(); this.disques.material.dispose(); }
 }

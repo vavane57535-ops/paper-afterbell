@@ -1,17 +1,42 @@
-// Tous les réglages de la cassette 02, séparés des comportements. Distances en mètres, durées en secondes.
+// Les réglages du JOUEUR pour la cassette 02 (ceux d'Alice sont dans cadences.js). Mètres, secondes, mètres par seconde.
+// Un chiffre n'existe qu'à un seul endroit : ici, ou dans cadences.js, jamais dans les deux.
 const NORMAL = {
-  mode: 'normal', vies: 2, guerit: 70, repit: 20, sauf: 8,
-  // portée des bruits de Bleuette
-  bruit: { accroupi: 1.1, marche: 3.2, course: 7.5, porte: 3.5, claque: 11, poignee: 4, cle: 17, flash: 7, casier: 3.5 },
-  // le chef d'orchestre : la valse joue, ralentit (1,36 s : on est prévenu), se tait, puis le bras revient sur le disque (2,48 s)
-  musique: { joue: [22, 34], coupe: [7, 11], premier: 15 },
-  flash: { recharge: 12, aveugle: 3, portee: 11, angle: 38 },
-  cle: { tour: 2.4 }, penche: 6, cache: 25, vide: 15, pilier: 20,
-  alice: { portee: 24, cone: 62, reperePres: .34, repereLoin: .80, grace: .45, glisse: 3.35, absence: [12, 20] },
+  mode: 'normal',
+  // vie : nombre de coups que l'on encaisse (le dernier tue) ; guerit : secondes sans poursuite ; soin : E tenu au lavabo ou G tenu
+  vies: 2, guerit: 75, soin: 3, bandages: 2, colereMort: 60,
+  grace: { recule: 2, avance: 3 },
+  surprises: 3, // sursauts dans toute une partie, jamais un de plus
+  // jusqu'où l'on nous entend
+  bruit: {
+    accroupi: 1.1, marche: 3.5, course: 8, porte: 3, claque: 13, caler: 5, taper: 14, poignee: 4, casier: 3.5,
+    usayuko: 3, gemit: 4, lysia: 5, frigy: 4, flash: 9, recharge: 3, souffle: 5, chaine: 18, disque: 40,
+  },
+  // porter quelqu'un, tenir une main
+  porte: { usayuko: 1.4, simon: 2.8, lysia: 1.5, evanoui: .3, evanouiA: 60, reveil: 10, ecart: 1.2 },
+  // durée des gestes tenus
+  tient: { prendre: .8, poser: .5, main: 1.5, caler: .8, doigt: 1, eclat: 1, bandage: 2, bander: 3, collier: 2.2, cadenas: 3, chaine: 3 },
+  claque: { delai: .7, ferme: .2 }, // on claque sans viser dans les 0,7 s après le seuil
+  souffle: { air: 7, revient: 5 },
+  poignee: { delai: .8, premier: 1.1, tient: 1.6 }, // secondes pour l'attraper, la première fois, puis pour la tenir
+  flash: { portee: 9, angle: 34, recharge: 14, cran: 90 }, // cran : secondes sans flash pour retrouver un rang (F.alice.flash(p, d, k))
 };
 const HISTOIRE = {
-  ...NORMAL, mode: 'histoire', vies: 3, guerit: 45, repit: 30, sauf: 11, penche: 4.5,
-  bruit: { ...NORMAL.bruit, marche: 2.2, course: 5.5, cle: 12, flash: 4 }, musique: { joue: [26, 38], coupe: [6, 8.5], premier: 20 }, flash: { ...NORMAL.flash, recharge: 9, aveugle: 4 }, cle: { tour: 1.8 }, pilier: 12,
-  alice: { portee: 18, cone: 55, reperePres: .55, repereLoin: 1.2, glisse: 2.95, absence: [24, 36] },
+  ...NORMAL, mode: 'histoire', vies: 3, guerit: 45,
+  bruit: {
+    ...NORMAL.bruit, accroupi: 1, marche: 2.4, course: 6, porte: 2.5, claque: 9, caler: 3.5,
+    usayuko: 2.4, gemit: 3, lysia: 3.5, frigy: 3, flash: 6, recharge: 2, souffle: 3, chaine: 12,
+  },
+  souffle: { air: 10, revient: 5 }, poignee: { delai: 1.3, premier: 1.6, tient: 1.6 }, flash: { ...NORMAL.flash, recharge: 11 },
 };
 export const valeurs = mode => mode === 'histoire' ? HISTOIRE : NORMAL;
+
+// ce que l'on lit en visant une porte (nom de l'ouverture dans ecole/plan.js)
+export const NOMS_PORTES = {
+  hall: 'L’entrée de l’école', patio_n: 'La porte du patio', patio_s: 'La porte du patio', biblio_n: 'La bibliothèque', biblio_s: 'La bibliothèque',
+  cf_no: 'Les portes coupe-feu', cf_se: 'Les portes coupe-feu', couloir_alice: 'Le couloir d’Alice', musique: 'La salle de musique', gym: 'Le gymnase', gym_e: 'Le gymnase',
+  reserve: 'La réserve', toilettes: 'Les toilettes', info: 'La salle d’informatique', direction: 'Le bureau de la direction', infirmerie: 'L’infirmerie',
+  maths: 'La salle de maths', classe: 'La salle de classe', cantine: 'La cantine', cantine_s: 'La cantine', cuisine: 'La cuisine', classe_maths: 'La porte entre les classes',
+  coulisses: 'Les coulisses', coulisses_o: 'La porte des coulisses', alice: 'La chambre d’Alice', gym_coulisses: 'La porte des coulisses', gym_reserve: 'La réserve',
+  secours: 'La sortie de secours', cuisine_cantine: 'La cuisine', livraison: 'La porte des livraisons', hall_info: 'La salle d’informatique',
+  hall_direction: 'Le bureau de la direction', direction_infirmerie: 'Le bureau de la direction',
+};
