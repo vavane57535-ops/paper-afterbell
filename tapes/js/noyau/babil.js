@@ -59,6 +59,7 @@ VOIX.silva = { ...VOIX.simon_avant, hauteur: 158, debit: 15.4, souffle: .12, mel
 VOIX.korac = { ...VOIX.soldat, hauteur: 84, debit: 13.2, souffle: .10, melodie: .9, rape: .10 }; VOIX.west = { ...VOIX.daniel, hauteur: 128, debit: 16.4, souffle: .16, melodie: 1.8, rape: .12 }; // Korac et Mister West, cassette 07 : on ne les voit pas
 VOIX.amara = { ...VOIX.alice, hauteur: 188, debit: 15.2, souffle: .26, rape: .18, melodie: 1.1 }; // Amara, cassette 14 : des yeux et une voix
 VOIX.anki = { ...VOIX.sourire, hauteur: 148, debit: 19.4, melodie: 2.4, monte: 3.4 }; // Anki, cassette 14 : rien qu'une voix
+VOIX.aduz = { ...VOIX.daniel, hauteur: 136, debit: 14.6, souffle: .20, melodie: 1.5, rape: .03, pause: 1.0 }; VOIX.entite = { ...VOIX.lun, hauteur: 104, debit: 14.8, souffle: .26, melodie: 1.0, metal: .02 }; // cassette 10 : le docteur Aduz, et l'Entité qui parle avec la bouche de Lun
 const voix = n => VOIX[n] || VOIX.daniel;
 
 // ── La partition ──────────────────────────────────────────────
