@@ -39,7 +39,7 @@ export class Double extends Bande {
     const P = A.portes.alice; P.verrouAction = () => this.la('porte') || this.la('appat') ? [{ l: 'Frapper', maintien: .45, fait: () => this.frappe() }] : [{ l: 'Frapper', fait: () => this.son('toc_porte', { p: P.obj.position, v: .8 }) }]; P.titre = () => 'La porte d’Alice';
     for (const [k, H] of [['G', 0], ['D', 1]]) { }
   }
-  pose(n, e) {
+  pose(n) {
     const A = this.A, G = this.gens, f = this.fausse; for (const k of ['alice', 'secours', 'hall', 'reserve']) A.portes[k].verrou = A.portes[k].v0 = 'scelle'; A.tout(0); A.niveau(['hall'], .5); A.niveau(['boucle_s', 'boucle_n'], .26); A.niveau(['boucle_o', 'boucle_e', 'couloir_alice'], .14); A.niveau('cantine', .75); A.nerfs(['boucle_s', 'boucle_n', 'boucle_o', 'boucle_e', 'couloir_alice'], .45); A.nerfs('hall', .2); A.ambiance({ defaut: [.019, .020, .029], hall: [.030, .028, .034], cantine: [.050, .040, .030], dehors: [.030, .034, .060] });
     for (const m of this.taches) m.visible = false; this.tT = 0; this.question = null; this.duel = null; this.musFixe = false; this.posteK = 0; this.suivi = null; f.R.v.traque = 3.75; f.R.acharne = false; f.R.flair = .38; f.perso.racine.scale.setScalar(f.ech); G.vraie.humeur('triste');
     for (const p of this.eleves) { p.montre(false); p.stop(); p.etat = this.e.sauves.includes(p.cle) ? 'sauf' : 'cache'; p.chemin = null; } if (n > 0) for (const [g, x, z, r] of [['lysia', 23, -28.4, -PI / 2], ['usayuko', 21.4, -28.6, -PI / 2], ['shoda', 24.4, -31, -PI / 2]]) { G[g].place(x, z, r); G[g].montre(true); } if (n >= 2) for (const p of this.eleves) this.assis(p);

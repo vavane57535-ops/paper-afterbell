@@ -6,4 +6,9 @@ export const ROBOTS = {
     const H = F.fausse; if (e === 'eleves' && H.m === 'traque' && H.distance < 3.4 && F.e.flashs > 0 && !(H.sonneT > 0)) { a.arret(); const k = tourne(H.p.x, 1.2, H.p.z, .6); touche('objet', k < .3 && n % 8 === 0); return true; }
     if (e === 'eleves' && !F.question && !G.dem && F.gens.vraie.visible && F.voitOn(F.gens.vraie.p, 1.2) && Math.hypot(F.gens.vraie.p.x - J.p.x, F.gens.vraie.p.z - J.p.z) < 8 && !(H.visible && H.m === 'traque')) { vise(F.gens.vraie.cible_); if (F.question) G.dem = 1; G.demT = (G.demT || 0) + 1; if (G.demT > 200) G.dem = 1; return true; } return false;
   },
+  6: (a, e) => {
+    const { F, J, touche, presse, tourne, vise, n, A } = a; if (F.objV === 'bas') { for (const k of ['avant', 'courir', 'agir']) touche(k, false); touche('accroupi', true); return true; } if (F.objV === 'corde') { a.arret(); touche('objet', n % 30 === 0); return true; } touche('objet', false);
+    if (F.reculeR) { a.arret(); const q = A.sur(F.s + 6); tourne(q.x, 1.3, q.z); touche('arriere', true); return true; } if (F.mainR) { a.arret(); touche('agir', true); return true; }
+    if (F.choixT) { const p = a.FIN === 'quinze' ? F.eleves.find(p => p !== F.intrus && p.la_) : F.intrus; if (a.d2(p.p.x, p.p.z) > 1.5) { a.va(p.p.x, p.p.z, { pres: 1.4, droit: true }); return true; } a.arret(); touche('agir', false); tourne(p.p.x, .8, p.p.z, .5); touche('objet', n % 120 > 3); return true; } return false;
+  },
 };
