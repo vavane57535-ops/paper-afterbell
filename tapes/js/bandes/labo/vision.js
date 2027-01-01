@@ -19,10 +19,6 @@ export class Vision {
   }
   libere() { this.e.remove(); this.L.length = 0; }
 }
-// les mains d'Ashura : métal sombre, articulations violettes, manche noire
-export function mains(papier, Forme) {
-  const une = s => { const f = new Forme(), G = '#8f949e', N = '#24252c', K = '#6a55a8'; f.boite([0, 0, 0], [.085, .040, .095], 'metal', G, { b: .014 }); f.boite([0, .022, .004], [.062, .010, .066], 'plastique', N, { b: .004 }); for (let i = 0; i < 4; i++) { const x = (-.031 + i * .0205) * s, l = [.040, .046, .043, .034][s > 0 ? i : i]; f.boule([x, .004, -.050], .0105, 'plastique', K, { n: 8 }); f.tube([[x, .004, -.052], [x * 1.05, .002, -.052 - l], [x * 1.08, -.016, -.060 - l * 1.55]], [.0098, .0090, .0070], 'metal', G, { n: 8 }); } f.boule([-s * .046, -.004, -.012], .013, 'plastique', K, { n: 8 }); f.tube([[-s * .046, -.004, -.014], [-s * .066, -.004, -.044], [-s * .060, -.010, -.070]], [.0118, .0105, .0085], 'metal', G, { n: 8 }); f.cyl([0, 0, .045], [0, -.006, .10], .030, .034, 'plastique', N, { n: 12 }); f.boule([0, -.004, .075], [.038, .036, .018], 'plastique', K, { n: 12 }); f.tube([[0, -.006, .10], [s * .01, -.03, .20], [s * .05, -.09, .40]], [.046, .058, .070], 'tissu', '#17171d', { n: 14 }); f.tube([[0, -.006, .10], [0, -.010, .118]], [.050, .052], 'tissu', '#2c2c36', { n: 14 }); const m = f.mesh(papier({ garde: 1 })); m.material.u.uDevant.value = 1; m.userData.sansOmbre = 1; return m; }; return { D: une(1), G: une(-1) };
-}
 export const jaugeVision = (F, dt) => { // il regarde par nos yeux : plus il est à ses écrans, plus il va vite
   const Y = F.yeux, H = F.hyuto, C = F.joueur.cache; if (Y.oui && !F.sauf && H.enChasse && H.m !== 'traque') Y.vu = lim(Y.vu + dt / ((H.m === 'ecran' ? 13 : 24) * (C ? .45 : 1) * (R.mode === 'histoire' ? 1.6 : 1) * (1 + .8 * (F.pitie || 0)))); else Y.vu = Math.max(0, Y.vu - dt / 5);
 };

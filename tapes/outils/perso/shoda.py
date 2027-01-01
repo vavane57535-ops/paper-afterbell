@@ -1,24 +1,22 @@
-"""Shoda, d'après le dessin de l'utilisateur (debout, seule, les poings sur les hanches) : peau d'ombre, un œil blanc plissé sous la frange, l'autre caché ; grands pics noirs aux reflets bleu nuit rejetés en arrière ; casque blanc ; grand col noir ; veste blanche ouverte ; boucle claire ; gants sombres ; pantalon noir très évasé ; grosses chaussures blanches.
+"""Shoda, d'après le dessin de l'utilisateur (debout, seule, les poings sur les hanches) : peau d'ombre, un œil blanc plissé sous la frange, l'autre caché ; grands pics totalement noirs rejetés en arrière ; casque blanc ; grand col noir ; veste blanche ouverte ; boucle claire ; gants sombres ; pantalon noir très évasé ; grosses chaussures blanches.
 Pose neutre : c'est le jeu qui l'anime. Fabrique : python tapes/outils/perso/shoda.py [sortie.glb]"""
 import os, sys
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'requiem', 'outils')); sys.path.append(ICI)
 from ski import *
 from outils_quatre import vers_visage, oeil_trace, releve, fin, tete_ronde, mains_dessin, facettes, plis3d, Pied, sortie
-ENCRE = '#09080d'; NOIR, BLEU, PEAU, OMBRE, BLANC, GRIS, COL, PANT, PANT2, GANT, LAV = '#15131d', '#17124a', '#47464c', '#322f42', '#f3eee8', '#b9b9b9', '#232228', '#302f33', '#1f1e22', '#33313d', '#bdbcd2'
+ENCRE = '#09080d'; NOIR, CHEV, PEAU, OMBRE, BLANC, GRIS, COL, PANT, PANT2, GANT, LAV = '#15131d', '#050506', '#47464c', '#322f42', '#f3eee8', '#b9b9b9', '#232228', '#302f33', '#1f1e22', '#33313d', '#bdbcd2'
 def fabrique():
     s = rig(H=1.64, tete=.335, epaule=.120, hanche=.082, jambe=.480, bras=.238, avant=.222, main=.094, pied=.24, cou=.03); hy, sy, ny = s.hy, s.sy, s.ny; Hc = V3(0, ny + .176, -.002); R = V3(.190, .170, .174); M, chs, sou = [], [], {}; tp = sur(Hc, R); K = .00196; D = releve(184, 268, K, Hc)
     H_ = lambda x, y, z: Hc + V3(x, y, z)
     def chaine(nom, P, k, **o): a = chaine_os(s, nom, coupe_os(P, k)); chs.append(a); sou[a[0]] = dict(raide=210, amorti=10, max=.22, poids=.0) | o; return ('chaine', ['tete', *a])
-    # noir d'encre, un reflet bleu nuit franc sur une moitié de la mèche : le dessin n'a pas de dégradé
-    def pm(bleu=1):
+    # cheveux totalement noirs, demande de l'auteur : aucun reflet bleu, à peine un pli plus clair pour que les mèches se lisent
+    def pm(bleu=0):
         def f(c):
-            c.fond(NOIR)
-            if bleu: c.forme([(96, .16), (122, .10), (138, .40), (116, .84), (102, .90), (90, .55)], BLEU, True)
-            c.trait([(58, .14), (68, .5), (86, .9)], 4, '#2a2738', (.1, .8, .1))
+            c.fond(CHEV); c.trait([(58, .14), (68, .5), (86, .9)], 3, '#131316', (.1, .8, .1))
         return f
     def me(nom, P, w, ep=.5, k=0, n=11, vers=('c', Hc - V3(0, .06, .02)), bleu=1, **o): M.append(lame(nom, P, w, ep, vers, pm(bleu), chaine('ch_' + nom, P[1:], k, **o) if k else 'tete', n=n, feuille='meche'))
     T = tete_ronde(Hc, R, PEAU, .05, .045, pointu=.10, bas=1.02); M.append(T); M.append(tuyau('cou', [(0, ny + .05, -.01), (0, sy - .06, -.012)], [(0, .048, .046), (1, .056, .052)], OMBRE, ['tete', 'cou', 'torse'], n=12, anneaux=4, plume=.5))
-    M.append(calotte(Hc, R, NOIR, k=1.09, front=.34))
+    M.append(calotte(Hc, R, CHEV, k=1.09, front=.34))
     # ── les cinq grands pics du dessin : ils partent de derrière le casque, montent et filent en arrière, vers sa gauche ──
     for nom, P, w in (('p1', [H_(-.105, .110, -.03), H_(-.128, .215, -.06), H_(-.140, .300, -.085), H_(-.150, .392, -.10)], [.062, .058, .036, 0]),
                       ('p2', [H_(-.040, .120, -.04), H_(-.036, .270, -.09), H_(.018, .400, -.135), H_(.074, .515, -.17)], [.090, .092, .060, 0]),

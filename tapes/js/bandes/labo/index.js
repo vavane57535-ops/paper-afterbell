@@ -8,6 +8,7 @@ import { Interactions } from '../../noyau/interaction.js';
 import { Dialogue } from '../../noyau/dialogue.js';
 import { Personnage } from '../../noyau/personnage.js';
 import { Acoustique } from '../../noyau/acoustique.js';
+import { mains } from '../../noyau/mains.js';
 import { Forme } from '../../noyau/geo.js';
 import { papier, partage } from '../../noyau/papier.js';
 import { commun } from '../../noyau/lumiere.js';
@@ -17,7 +18,7 @@ import { page } from '../ski/mains.js';
 import { construitLabo, STYLE, lim, doux, TABLE, ECOLE, SALLES } from './decor.js';
 import { REPLIQUES, OBJECTIFS, LETTRES, INDICES, CARTONS, CARTON_ONZE, CARTONS_FIN, AIDES, TIROIRS } from './textes.js';
 import { Hyuto, POSTE, ang } from './hyuto.js';
-import { Vision, mains, jaugeVision } from './vision.js';
+import { Vision, jaugeVision } from './vision.js';
 const V = THREE.Vector3, PI = Math.PI, mix = (a, b, k) => a + (b - a) * k, O = new V(), Q = new V(), Q_ = new THREE.Color();
 const ETAPES = { reveil: [0, -1.45, PI], sortir: [.95, -.2, -PI / 2], couloir: [1.0, .6, -PI / 2], operation: [1.0, .6, 0], choix: [-1.8, -2.55, 0], traque: [.95, .4, -PI / 2], raven: [-.75, ECOLE + 25.4, 0] }, ORDRE = Object.keys(ETAPES), BANDES = ['reserve', 'repare', 'froid'];
 const SOLS = { dalle: 'pas_carrelage', lino: 'pas_carrelage' };
@@ -34,7 +35,7 @@ export class Labo {
     const A = this.A = construitLabo({ scene: this.scene, lum: this.lum }), E = this.espace = A.espace; this.inter = new Interactions(E); this.joueur = new Joueur(this.cam, E, this.ent); Object.assign(this.joueur, { yHaut: 1.46, yBas: .78 }); this.joueur.surPas = (a, s) => this.pas(a, s); this.D = new Dialogue(this, REPLIQUES, {}); this.D.moi = { v: 'ashura', q: 'Ashura' };
     this.oeilL = this.lum.ajoute({ nom: 'oeil', type: 'point', couleur: new THREE.Color('#cfd8ff'), force: 0, portee: 9, ombre: false, prio: 5, bonus: 20, allumee: false }); this.stylo = this.lum.ajoute({ nom: 'stylo', type: 'point', couleur: new THREE.Color('#ffffff'), force: 0, portee: 5, ombre: false, prio: 6, bonus: 20, allumee: false });
     this.hyuto = new Hyuto(this); this.gens = {}; for (const [n, ech] of [['lysia', .98], ['shawn', .92], ['elly', 1.08], ['raven', 1.0]]) this.gens[n] = new Personnage(this.scene, E, this.lum, { nom: n, modele: n, base: this.base, ech, etat: { visible: false, fin: 320 } }); await Promise.all([this.hyuto, ...Object.values(this.gens)].map(p => p.charge()));
-    const m = mains(papier, Forme); this.mD = m.D; this.mG = m.G; this.main.add(m.D, m.G); { const f = new Forme(); for (const s of [-1, 1]) f.quad([-2, s * .30 - .25, 0], [2, s * .30 - .25, 0], [2, s * .30 + .25, 0], [-2, s * .30 + .25, 0], 'uni', '#050507'); const k = this.fenteM = f.mesh(papier({ garde: 1 })); k.material.u.uDevant.value = 1; k.userData.sansOmbre = 1; k.position.z = -.4; k.visible = false; k.frustumCulled = false; this.main.add(k); }
+    const m = mains(); this.mD = m.D; this.mG = m.G; this.main.add(m.D, m.G); { const f = new Forme(); for (const s of [-1, 1]) f.quad([-2, s * .30 - .25, 0], [2, s * .30 - .25, 0], [2, s * .30 + .25, 0], [-2, s * .30 + .25, 0], 'uni', '#050507'); const k = this.fenteM = f.mesh(papier({ garde: 1 })); k.material.u.uDevant.value = 1; k.userData.sansOmbre = 1; k.position.z = -.4; k.visible = false; k.frustumCulled = false; this.main.add(k); }
     { const f = new Forme(); f.boule([0, 0, 0], .022, 'uni', '#ffffff', { n: 12, lueur: 1 }); this.point = f.mesh(papier({ garde: 1, emis: 6 })); this.point.userData.sansOmbre = 1; this.point.visible = false; this.scene.add(this.point); }
     // les bandes, et ce qu'il y a dans le tiroir
     const bande = () => { const f = new Forme(); f.boite([0, 0, 0], [.19, .028, .105], 'plastique', '#17171c', { b: .004 }); f.boite([0, .0148, -.012], [.15, .002, .05], 'papier', '#e6dfcb', { b: 0 }); for (const s of [-1, 1]) f.cyl([s * .042, .0146, .034], [s * .042, .0162, .034], .013, .013, 'plastique', '#cfcad8', { n: 10 }); const o = f.mesh(papier({ garde: 1 })); o.visible = false; this.scene.add(o); return o; }; this.tapes = {}; for (const n of BANDES) this.tapes[n] = bande(); this.tapes.reserve.position.set(-12.55, 1.02, -1.60); this.tapes.reserve.rotation.y = .5; this.lect = [0, 1, 2].map(i => { const o = bande(); o.position.set(-3.0 + i * .30, .90, -3.38); o.rotation.y = .1 - i * .14; o.updateMatrixWorld(); return o; });

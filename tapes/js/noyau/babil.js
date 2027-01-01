@@ -55,6 +55,8 @@ export const VOIX = {
   annonce: { hauteur: 186, conduit: .94, ouverture: .55, pente: 6, creux: 0, nasal: 0, rape: 0, souffle: .02, metal: 0, bande: [170, 2400], tenue: .068, attaque: .01, relache: .024, chute: 0, debit: 16, melodie: .5, air: 'plat', monte: 1.2, irregulier: 0, pause: 1, fin: 1, appui: 0 },
 };
 VOIX.clara = { ...VOIX.claire, hauteur: 232, debit: 16.2, souffle: .18, melodie: 1.7, attaque: .014 }; // Clara, cassette 14 : on ne fait que l'entendre
+VOIX.amara = { ...VOIX.alice, hauteur: 188, debit: 15.2, souffle: .26, rape: .18, melodie: 1.1 }; // Amara, cassette 14 : des yeux et une voix
+VOIX.anki = { ...VOIX.sourire, hauteur: 148, debit: 19.4, melodie: 2.4, monte: 3.4 }; // Anki, cassette 14 : rien qu'une voix
 const voix = n => VOIX[n] || VOIX.daniel;
 
 // ── La partition ──────────────────────────────────────────────
