@@ -9,6 +9,7 @@ import { commun, NP } from './lumiere.js';
 import { papier, partage, feuille, verre } from './papier.js';
 import { objet, chargeObjets } from './objets.js';
 import { Coulisse } from './coulisse.js';
+import { pancarte } from './decor.js';
 const V = THREE.Vector3, PI = Math.PI, D = PI / 180;
 export const lim = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, doux = (x, a, b) => { x = lim((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k, hasard = g => () => (g = g * 16807 % 2147483647) / 2147483647, ang = a => { a = (a + PI) % (2 * PI); return (a < 0 ? a + 2 * PI : a) - PI; };
 export { chargeObjets };
@@ -81,7 +82,10 @@ export class Lieu {
   }
   // ── mots et images : un panneau, une affiche, un tag. dessin(x, W, H) ou lignes de texte
   affiche(x, y, z, ry, l, h, t, o = {}) {
-    const lignes = Array.isArray(t) ? t : typeof t === 'string' ? [t] : null, im = feuille(l, h, lignes ? (c, W, H) => { if (o.fond) { c.fillStyle = o.fond; c.fillRect(0, 0, W, H); } if (o.bord) { c.strokeStyle = o.bord; c.lineWidth = W * .014; c.strokeRect(W * .03, W * .03, W * .94, H - W * .06); } c.fillStyle = o.encre || '#ece6d8'; c.textAlign = 'center'; c.textBaseline = 'middle'; lignes.forEach((s, i) => { c.font = `700 ${Math.min(H / lignes.length * .68, W / Math.max(4, s.length) * 1.7)}px ${o.police || 'Barlow'}`; c.fillText(s, W / 2, H * (i + .53) / lignes.length, W * .92); }); } : t, o.px || 512), f = new Forme(); f.image([0, 0, 0], l, h); if (o.emis) f.X.forEach((_, i) => { if (i % 4 === 1) f.X[i] = 255; }); const m = f.mesh(papier({ image: im, garde: 1, simple: 1, emis: o.emis || 0 })); m.userData.sansOmbre = 1; m.position.set(x, y, z); m.rotation.order = 'YXZ'; m.rotation.set((o.rx || 0) * D, ry * D, (o.rz || 0) * D); this.scene.add(m); m.updateMatrixWorld(); m.userData.im = im; this.affiches.push(m); return m;
+    const lignes = Array.isArray(t) ? t : typeof t === 'string' ? [t] : null;
+    // des mots : une vraie feuille cornée, une vraie plaque, jamais une image collée au mur
+    if (lignes && !o.image) { const f = pancarte(new Forme(), lignes, l, h, o), m = f.mesh(papier({ garde: 1, emis: o.emis ? 1.1 : 0 })); m.position.set(x, y, z); m.rotation.order = 'YXZ'; m.rotation.set((o.rx || 0) * D, ry * D, (o.rz || 0) * D); m.userData.sansOmbre = 1; this.scene.add(m); m.updateMatrixWorld(); this.affiches.push(m); return m; }
+    const im = feuille(l, h, lignes ? (c, W, H) => { if (o.fond) { c.fillStyle = o.fond; c.fillRect(0, 0, W, H); } if (o.bord) { c.strokeStyle = o.bord; c.lineWidth = W * .014; c.strokeRect(W * .03, W * .03, W * .94, H - W * .06); } c.fillStyle = o.encre || '#ece6d8'; c.textAlign = 'center'; c.textBaseline = 'middle'; lignes.forEach((s, i) => { c.font = `700 ${Math.min(H / lignes.length * .68, W / Math.max(4, s.length) * 1.7)}px ${o.police || 'Barlow'}`; c.fillText(s, W / 2, H * (i + .53) / lignes.length, W * .92); }); } : t, o.px || 512), f = new Forme(); f.image([0, 0, 0], l, h); if (o.emis) f.X.forEach((_, i) => { if (i % 4 === 1) f.X[i] = 255; }); const m = f.mesh(papier({ image: im, garde: 1, simple: 1, emis: o.emis || 0 })); m.userData.sansOmbre = 1; m.position.set(x, y, z); m.rotation.order = 'YXZ'; m.rotation.set((o.rx || 0) * D, ry * D, (o.rz || 0) * D); this.scene.add(m); m.updateMatrixWorld(); m.userData.im = im; this.affiches.push(m); return m;
   }
   // un écran : une toile que l'on redessine quand on veut
   ecran(x, y, z, ry, l, h, px = 320, emis = .9) { const m = this.affiche(x, y, z, ry, l, h, () => {}, { px, emis }), t = m.userData.im; return { m, t, c: t.image, x: t.image.getContext('2d'), W: t.image.width, H: t.image.height, fini() { t.needsUpdate = true; } }; }
