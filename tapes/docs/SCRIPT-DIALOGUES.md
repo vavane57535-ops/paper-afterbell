@@ -1028,3 +1028,236 @@ Dans `js/bandes/telephone/textes.js`.
 | G22 | Miss Grace | à voix basse | le téléphone du hall sonne une dernière fois | Encore ? |
 | N11 | Le standard | en face | elle a décroché | Ne quittez pas. |
 | A06 | Alice | en face |  | Merci de m’avoir réveillée. |
+
+# Cassette 08 : La porte de l’intérieur
+
+Dans `js/bandes/porte/textes.js`.
+
+**Écrit à l’écran, début** : 13 décembre. Il neige sur ce qui reste de la ville. / Tu es Simon. Alice s’est endormie debout. Tu es entré.
+
+**Objectifs affichés, un seul à la fois** : Prends la main d’Alice · Avance, sans lâcher sa main · Ce n’est pas sa main. Lâche ! · Reprends la main d’Alice · Tire le levier de la chambre · Passe la porte avec Alice avant qu’elle se ferme · Traverse le bal. Ne bouge pas dans le silence · Ramasse le diadème, ensemble · Ouvre la porte du fond, ensemble · Tourne les deux treuils (0/2) · Tourne les deux treuils (1/2) · Passe la grille avec Alice · Cassez l’éclat, sans lâcher sa main · Cours jusqu’à la sortie ! · Ramène-la à la sortie · Dégage-toi !
+
+## Le seuil
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A01 | Alice | en face | derrière la porte | Tu es entré par où, bouffon ? |
+| S01 | Simon | à voix basse |  | Par toi. Tu dormais debout, la bouche ouverte. |
+| A02 | Alice | en face |  | L’éclat est au fond. Il ne veut pas qu’on avance. |
+| S02 | Simon | à voix basse |  | Alors on avance. Donne ta main. |
+| A03 | Alice | en face | main dans la main | Si tu me lâches, je redeviens l’autre. |
+| S03 | Simon | à voix basse |  | Je ne lâche pas. |
+
+## La mauvaise main
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| S04 | Simon | à voix basse | dans le noir du couloir | Tu as les doigts gelés. |
+| A04 | Alice | en face | sa voix vient de devant | Simon ? Pourquoi tu t’es arrêté ? |
+| S05 | Simon | à voix basse |  | Je ne me suis pas arrêté. Je te tiens. |
+| A05 | Alice | en face |  | Non. |
+| S06 | Simon | à voix basse | il l’a lâchée | C’était la main de qui ? |
+| A06 | Alice | en face |  | De ceux qui parlent. Reprends la mienne. |
+
+## La chambre blanche
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A07 | Alice | en face | la chambre blanche | C’est ma première chambre. Elle n’avait pas de poignée. |
+| S07 | Simon | à voix basse |  | Il y a un levier, là-bas. Il me faut mes deux mains. |
+| A08 | Alice | en face |  | Fais vite. Ils parlent dès que tu lâches. |
+| V01 | Les voix | en face | quand on la lâche | Il est parti. |
+| V02 | Les voix | en face |  | Il ne reviendra pas te chercher. |
+| V03 | Les voix | en face |  | Montre-lui ce que tu es. |
+| A09 | Alice | en face |  | Simon… dépêche-toi… |
+| A10 | Alice | en face | juste avant de changer | Tes yeux d’abord. Après, tes os. |
+| S08 | Simon | à voix basse | il reprend sa main | Je suis là. Je te tiens. |
+| A11 | Alice | en face |  | Tu as été long. |
+| A12 | Alice | en face | le jouet sur le lit | On me donnait un jouet quand j’étais sage. |
+| S09 | Simon | à voix basse |  | Tu en as eu combien ? |
+| A13 | Alice | en face |  | Un. |
+
+## Le bal
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A14 | Alice | en face | la salle de bal | Le bal. Tu m’avais invitée. |
+| S10 | Simon | à voix basse |  | Et tu es venue avec des griffes. |
+| A15 | Alice | en face |  | Quand la musique s’arrête, on ne bouge plus. |
+| A16 | Alice | en face | il a bougé pendant le silence | Ils ont vu. Recommence, sans bouger. |
+| A17 | Alice | en face | le diadème | Mon diadème. Je le croyais cassé. |
+
+## La mine
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A18 | Alice | en face | la mine | Lui, je l’ai rêvé trop fort. |
+| S11 | Simon | à voix basse |  | Miller. Le vrai dort, dehors. |
+| A19 | Alice | en face |  | Celui-là ne dort pas. Il écoute la pierre. |
+| M01 | Miller | en face | il cherche | Alice… je croyais que t’étais morte. |
+| M02 | Miller | en face |  | Ça a grincé. Par là. |
+| M03 | Miller | en face |  | Je vais creuser jusqu’à vous. |
+| M04 | Miller | en face |  | TROUVÉ. |
+| S12 | Simon | à voix basse | le premier treuil | Un treuil sur deux. |
+| S13 | Simon | à voix basse | le deuxième | La grille s’ouvre. Ta main ! |
+
+## L'éclat
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| S14 | Simon | à voix basse | devant l’éclat | Je te fais toujours confiance. Et toi ? |
+| A20 | Alice | en face |  | Pourquoi toujours moi… |
+| S15 | Simon | à voix basse |  | Ensemble. À trois. |
+| V04 | Les voix | en face | pendant qu’ils le cassent | Lâche-la, et tu rentres chez toi. |
+| S16 | Simon | à voix basse |  | Non. |
+| V05 | Les voix | en face |  | Elle a déjà lâché, elle. |
+| A21 | Alice | en face |  | Simon… tu me fais mal. Lâche. |
+| A22 | Alice | en face | une seconde a suffi | Tu as lâché. |
+| S17 | Simon | à voix basse |  | Une seconde ! Juste une seconde ! |
+| A23 | Alice | en face | il n’a pas lâché | Il est cassé. On rentre ? |
+| S18 | Simon | à voix basse |  | On rentre. Reste contre moi. |
+
+## Le retour
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| A24 | Alice | en face | une voix, loin derrière | Simon ? |
+| A25 | Alice | en face |  | Simon, attends-moi ! |
+| S19 | Simon | à voix basse | devant la sortie | Tu as les doigts gelés… |
+| A26 | Alice | en face | celle qu’il tient | Avance, bouffon. |
+| A27 | Alice | en face | elle le poursuit | C’est à moi, cette porte ! |
+
+# Cassette 09 : Le dernier pour cent
+
+Dans `js/bandes/pourcent/textes.js`.
+
+**Écrit à l’écran, début** : Fin janvier. Ils sont trois, dans une cave. / Tu es Lysia. Il te reste trente-quatre pour cent.
+
+**Objectifs affichés, un seul à la fois** : Va chercher la fleur, au jardin · Range-la dans le coffre de l’entrée · Sauve tes souvenirs (1/7) · Rapporte-le au coffre · Coupe le courant dans l’atelier · Résiste ! · Dégage-toi !
+
+## Le réveil
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| L01 | Lysia | à voix basse | quand elle ouvre les yeux | Je retourne à la maison… |
+| E01 | Elly | en face |  | Lysia ? C’est Elly. Tu m’entends ? |
+| L02 | Lysia | à voix basse |  | Oui. Je te vois pas. |
+| E02 | Elly | en face |  | Normal. Tu es dans ta mémoire. Moi, dans ta nuque. |
+| U01 | Usayuko | en face |  | Et moi je tiens le bouton. J’ai une crampe. |
+| E03 | Elly | en face | pourquoi on fait ça | Hyuto te donne encore des ordres. Je dois t’éteindre. |
+| E04 | Elly | en face |  | Avant, range tes souvenirs dans le coffre. Il efface tout. |
+| L03 | Lysia | à voix basse |  | J’ai le droit d’en garder combien ? |
+| E05 | Elly | en face |  | Tous ceux que tu attrapes avant lui. |
+
+## Les souvenirs
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| L04 | Lysia | à voix basse | la fleur | Les fleurs du lac. J’en mangeais. Ça goûtait le vert. |
+| L05 | Lysia | à voix basse | la fourchette | Des couverts au micro-ondes. Boum. Trois heures de colle. |
+| L06 | Lysia | à voix basse | le ruban | Mon nœud. Simon l’a refait, avec une seule main. |
+| L07 | Lysia | à voix basse | le masque | J’ai fait le pont au milieu du bal. Ils ont hurlé. |
+| L08 | Lysia | à voix basse | le tournevis | Elly m’a réparée, ici. Je savais pas que j’étais cassée. |
+| L19 | Lysia | à voix basse | la craie | J’ai écrit mon nom cent fois. Pour pas l’oublier. |
+| L20 | Lysia | à voix basse | la photo | Simon, Usayuko, Shawn et moi. Personne regarde l’objectif. |
+| U02 | Usayuko | en face | après la fourchette | C’est Simon qui l’a fait exploser, pas toi. |
+| E06 | Elly | en face | après le tournevis | Tu m’as demandé si une machine pouvait avoir peur. |
+| L09 | Lysia | à voix basse | au coffre | Celui-là, il est rangé. |
+| L10 | Lysia | à voix basse |  | Un de plus. |
+| L11 | Lysia | à voix basse | une pièce effacée | Il manque quelque chose, dans cette pièce. Je sais plus quoi. |
+
+## Lui
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| H01 | Hyuto | en face | il arrive | Qui a ouvert ce coffre ? |
+| E07 | Elly | en face |  | C’est lui. Il tape au clavier. Ne le laisse pas te voir. |
+| H02 | Hyuto | en face | quand il efface | Cette pièce ne sert à rien. Je supprime. |
+| H03 | Hyuto | en face | quand il cherche | Une amie ? Ce n’est qu’un système. |
+| H04 | Hyuto | en face | quand il la voit | Je te vois. Ne bouge pas. |
+| H05 | Hyuto | en face | quand elle résiste | Tu obéissais mieux, avant. |
+| H06 | Hyuto | en face | quand il l’attrape | Bonne machine. |
+| L12 | Lysia | à voix basse | le premier ordre | C’est pas moi qui bouge mes jambes ! |
+| E08 | Elly | en face |  | Résiste ! Ça coûte de la batterie, mais résiste ! |
+| E09 | Elly | en face | à vingt pour cent | Vingt pour cent. Ne cours pas pour rien. |
+| E10 | Elly | en face | à dix pour cent | Dix. Garde ta lumière pour les couloirs. |
+
+## La fin
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E11 | Elly | en face | quand il ne reste plus rien à sauver | J’ai trouvé son émetteur ! Je vide ta batterie. |
+| E19 | Elly | en face |  | Coupe le reste. Le disjoncteur, tout au fond, dans l’atelier. |
+| L13 | Lysia | à voix basse |  | Et après ? |
+| E12 | Elly | en face |  | Après, tu dors. Et demain matin, tu es libre. |
+| E13 | Elly | en face | à deux pour cent | Tu vas perdre le son. Si tu entends ma v— |
+| L14 | Lysia | à voix basse |  | Elly ? … Elly ? |
+| X01 | Elly ? | en face | derrière la porte d’entrée | Lysia ! C’est moi ! Ouvre la porte ! |
+| X02 | Elly ? | en face |  | Il est dans l’escalier ! Ouvre-moi, vite ! |
+| X03 | Elly ? | en face |  | Il me fait mal ! LYSIA ! |
+| X04 | Elly ? | en face |  | Tu m’entends et tu n’ouvres pas ? |
+| L15 | Lysia | à voix basse | si elle s’éloigne de la porte | Elly n’a jamais crié comme ça. |
+| H07 | Hyuto | en face | la porte est ouverte | Bonsoir. J’ai enregistré sa voix. Elle est bien, non ? |
+| H08 | Hyuto | en face |  | On rentre à la maison. |
+
+## Dehors
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E14 | Elly | en face | dehors, dans le noir | Zéro. Elle est éteinte. |
+| U03 | Usayuko | en face |  | Elle a mal ? |
+| E15 | Elly | en face |  | Elle dort. Garde le bouton enfoncé, j’en ai pour la nuit. |
+| L16 | La voix de Lysia | en face | un enregistrement | ARRÊTEZ ! J’AI MAL ! |
+| U04 | Usayuko | en face |  | Elly ! Elle crie ! |
+| E16 | Elly | en face |  | C’est un enregistrement. Ne lâche pas ! |
+| L17 | La voix de Lysia | en face |  | USAYUKO ! S’IL TE PLAÎT ! |
+| U05 | Usayuko | en face | il lâche | Je peux pas… Je peux pas, pardon. |
+| E17 | Elly | en face | quand elle se rallume | Qu’est-ce que tu as fait ? |
+| U06 | Usayuko | en face |  | Elle criait ! … Lysia ? Ça va ? |
+| L18 | Lysia | à voix basse | ce n’est pas elle qui parle | Bonsoir. Tout va bien. |
+| E18 | Elly | en face |  | Usayuko. Recule. |
+
+# Cassette 10 : Reste en ligne
+
+Dans `js/bandes/ligne/textes.js`.
+
+**Écrit à l’écran, début** : Avril. Il pleut depuis neuf jours. / Tu es Lun. Quelqu’un habite dans ta tête. Plusieurs, en fait.
+
+**Objectifs affichés, un seul à la fois** : Appelle Agetha. Le téléphone est au salon · Sors de l’appartement · Sors de l’appartement · Compose le numéro d’Agetha · Reste en ligne · Dégage-toi !
+
+## Règles : une réplique à la fois, douze mots au plus. On joue Lun : jamais « il » ni « elle », aucun accord.
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| L01 | Lun | à voix basse | au réveil | Elles ont recommencé. Toutes en même temps. |
+| L02 | Lun | à voix basse |  | Agetha sait les faire taire. Il faut que j’appelle. |
+| L03 | Lun | à voix basse | après la note du téléphone | Quatre chiffres… Je les ai effacés de ma tête. Exprès. |
+| L04 | Lun | à voix basse |  | De l’air. Je sors. |
+| L05 | Lun | à voix basse | la première boucle | C’est chez moi. Je viens de sortir de chez moi. |
+| V01 | Les voix | en face |  | Tu n’as jamais bougé. |
+| L06 | Lun | à voix basse | quand ça recommence | Encore. |
+| L07 | Lun | à voix basse | le miroir | De la buée… Il y a quelque chose d’écrit. |
+| L08 | Lun | à voix basse | le premier chiffre | Un chiffre. Il en reste trois. |
+| L09 | Lun | à voix basse | le deuxième | Deux. |
+| L10 | Lun | à voix basse | le troisième | Trois. Plus qu’un. |
+| L11 | Lun | à voix basse | le dernier | J’ai tout. Je peux appeler. |
+| V02 | Les voix | en face | dans le couloir | Tu ne nous entends pas. |
+| V03 | Les voix | en face | près du lit | Il dort. Approche. |
+| L12 | Lun | à voix basse |  | Ça gratte. Sous mon lit. |
+| V04 | Les voix | en face | l’autre est là | Il te ressemble, tu trouves ? |
+| L13 | Lun | à voix basse | dans le couloir, suivi de près | Pas courir. Pas courir. |
+| L14 | Lun | à voix basse | la lampe le fait reculer | La lumière. Ça lui brûle les yeux, comme à moi. |
+| D01 | Lun ? | en face | l’autre Lun | Pourquoi tu ne fais pas ce qu’on te dit ? |
+| D02 | Lun ? | en face |  | On est bien, ici. Entre nous. |
+| L15 | Lun | à voix basse | au téléphone | Ça sonne. Décroche, s’il te plaît… |
+| L16 | Lun | à voix basse | pendant que ça sonne | C’est Lun. Elles sont là. Elles sont toutes là. |
+| D03 | Lun ? | en face |  | Personne ne décroche jamais pour nous. |
+| L17 | Lun | à voix basse |  | Encore une sonnerie. Encore une. |
+| V05 | Les voix | en face | un mauvais numéro | Allô ? C’est nous. |
+| A01 | Agetha | en face | le répondeur | Vous êtes chez Agetha. Je ne suis pas là. |
+| A02 | Agetha | en face |  | Parlez après le bip. |
+| L18 | Lun | à voix basse | après le bip | … |
+| L19 | Lun | à voix basse |  | C’est pas grave. |
+| D04 | Lun ? | en face | c’est l’autre qui finit la phrase | On va se débrouiller entre nous. |
+| L20 | Lun | à voix basse | en raccrochant | Personne. Il n’y a personne. |
+| D05 | Lun ? | en face |  | Si. Il y a nous. |
