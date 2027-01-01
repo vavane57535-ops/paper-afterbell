@@ -1,1 +1,1 @@
-{ "name": "kaatieverse-tapes", "productName": "The Kaatieverse Tapes", "version": "0.7.0", "description": "Une cassette, une histoire", "main": "main.js", "private": true }
+{ "name": "kaatieverse-tapes", "productName": "The Kaatieverse Tapes", "version": "0.8.0", "description": "Une cassette, une histoire", "main": "main.js", "private": true }

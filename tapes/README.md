@@ -2,7 +2,7 @@
 
 Anthologie d'horreur en vue subjective, pour une personne, hors ligne. Une cassette, une histoire. On allume un téléviseur dans un local audiovisuel, on choisit une cassette, et on y entre.
 
-**Version 0.7.0** : une introduction jouable (Noa, la forêt, l'école abandonnée, la porte), le local et ses quinze jaquettes, et quatre cassettes : **01, DANIEL N'EST PAS LÀ** (une soirée seule, puis une nuit à survivre à Simon), **02, LA DERNIÈRE DANSE** (le bal de l'école, puis Alice), **03, LES TRACES DU RETOUR** (la montagne, Werewolf et le bois piégé d'∆iden) et **04, QUI EST SHAWN ?** (le laboratoire de Hyuto, deux façons de voir). Elles se suivent. Les cassettes 05 à 15 sont affichées « en restauration » et ne se lancent pas.
+**Version 0.8.0** : une introduction jouable (Noa, la forêt, l'école abandonnée, la porte), le local et ses quinze jaquettes, et sept cassettes : **01, DANIEL N'EST PAS LÀ** (une soirée seule, puis une nuit à survivre à Simon), **02, LA DERNIÈRE DANSE** (le bal de l'école, puis Alice), **03, LES TRACES DU RETOUR** (la montagne, Werewolf et le bois piégé d'∆iden), **04, QUI EST SHAWN ?** (le laboratoire de Hyuto, deux façons de voir), **05, LAQUELLE DES DEUX ?** (deux Fen dans l'école), **06, QUATORZE** (ramener les élèves sans se retourner) et **07, NE QUITTEZ PAS** (vider l'école sans réveiller Alice). Elles se suivent. Les cassettes 08 à 15 sont affichées « en restauration » et ne se lancent pas.
 
 ## Jouer
 

@@ -11,7 +11,10 @@ La référence est [CONCEPTION.md](CONCEPTION.md) : histoire générale, saison,
 | 02 LA DERNIÈRE DANSE | jouable du début au générique, deux fins |
 | 03 | jouable, refaite en 0.7 : noire, traque de Werewolf, bois piégé d'∆iden |
 | 04 | jouable (0.7) : laboratoire de Hyuto, deux visions |
-| 05 à 15 | jaquette, titre et point de bascule écrits, scène à produire |
+| 05 | jouable (0.8) : deux Fen dans l'école, deux fins |
+| 06 | jouable (0.8) : la corde et les quatorze élèves, deux fins |
+| 07 | jouable (0.8) : les téléphones et Alice qui dort, deux fins |
+| 08 à 15 | jaquette, titre et point de bascule écrits, scène à produire |
 | Finale (Yiero, Agetha, Noa) | écrite dans la conception, à produire après la 15 |
 
 ## Choix faits

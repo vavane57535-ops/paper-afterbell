@@ -765,3 +765,266 @@ Dans `js/bandes/labo/textes.js`.
 | HY72 | Hyuto | en face | il se penche sur Raven | Deux consciences dans un seul corps. |
 | HY73 | Hyuto | en face |  | Et il reste de la place. Il va être content. |
 | HY74 | Hyuto | en face |  | On rentre, fiston. |
+
+# Cassette 05 : Laquelle des deux ?
+
+Dans `js/bandes/double/textes.js`.
+
+**Écrit à l’écran, début** : 9 février, 19 h 30. Paper School, couloir principal. / Tu es Simon. Celle qui te suit n’est pas Fen.
+
+**Objectifs affichés, un seul à la fois** : Trouve les élèves cachés et ramène-les à la cantine (0/4) · Trouve les élèves cachés et ramène-les à la cantine (1/4) · Trouve les élèves cachés et ramène-les à la cantine (2/4) · Ramène le dernier élève à la cantine (3/4) · Ramène-le à la cantine, au bout du couloir nord · Sors et attire-la · Cours jusqu’à la porte d’Alice ! · Frappe à la porte d’Alice · Aveugle la fausse · Dégage-toi !
+
+## La grande entrée
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| S01 | Simon | à voix basse | il rentre en courant | Fermez cette porte ! Elle est juste derrière ! |
+| U01 | Usayuko | en face |  | Qui ça, elle ? |
+| S02 | Simon | à voix basse |  | Fen. |
+| U02 | Usayuko | en face |  | Mais Fen elle est DANS l’école, Simon. Depuis une heure. |
+| S03 | Simon | à voix basse |  | …Alors y en a deux. |
+| SH01 | Shoda | en face |  | Bravo. C’est encore toi qui as ramené ça. |
+| S04 | Simon | à voix basse |  | La vraie, elle répond quand on lui parle. Deux coups, c’est oui. |
+| L01 | Lysia | en face |  | Il manque quatre élèves à l’appel. Ils se sont cachés. |
+| S05 | Simon | à voix basse |  | Vous, à la cantine. Moi je vais les chercher. |
+| SH02 | Shoda | en face |  | Tiens. Trois flashs. Tu vises les yeux et tu cours. |
+
+## Les élèves cachés
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E01 | Élève | en face | premier élève trouvé | C’est toi, Simon ? C’est vraiment toi ? |
+| E02 | Élève | en face | deuxième | Elle est passée trois fois. Elle riait pas. |
+| E03 | Élève | en face | troisième | J’ai cru que c’était la gentille. J’ai failli sortir. |
+| E04 | Élève | en face | quatrième | Le mur a changé de couleur quand elle l’a touché. |
+| S06 | Simon | à voix basse |  | Viens. Reste derrière moi, et pas un bruit. |
+| S07 | Simon | à voix basse |  | On y va. Si je m’arrête, tu t’arrêtes. |
+| E05 | Élève | en face | la fausse Fen approche de l’élève | Elle est là ! |
+| S08 | Simon | à voix basse | un élève s’est enfui | Il est retourné se cacher. Merde. |
+| U03 | Usayuko | en face | à la porte de la cantine | Allez, rentre, rentre ! |
+| L02 | Lysia | en face | à la cantine | C’est bon, je l’ai. Il en reste d’autres. |
+
+## « c'est toi ? »
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| Q01 | Simon | à voix basse | il demande à celle qu’il voit | Fen ? C’est toi ? |
+| Q02 | Simon | à voix basse |  | Si c’est toi, tape. |
+| Q03 | Simon | à voix basse |  | Réponds-moi. C’est bien toi ? |
+| S09 | Simon | à voix basse | deux coups | Deux coups. C’est elle. |
+| S10 | Simon | à voix basse | trois coups | Trois ? |
+| S11 | Simon | à voix basse | la vraie montre un endroit | Elle montre quelque chose. |
+| S12 | Simon | à voix basse | première tache de couleur | De la peinture fraîche. Elle est passée là. |
+| S13 | Simon | à voix basse | plus de flash | J’ai plus de flash. |
+
+## L'appât
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| L03 | Lysia | en face |  | Ils sont tous là. Simon, tu saignes. |
+| SH03 | Shoda | en face |  | Elle est devant la porte. Elle va la casser. |
+| S14 | Simon | à voix basse |  | Y a quelqu’un de plus fort qu’elle, ici. Au fond du couloir. |
+| U04 | Usayuko | en face |  | Alice ? T’es malade ?! |
+| S15 | Simon | à voix basse |  | C’est pas la première fois. Comptez jusqu’à dix et fermez derrière moi. |
+| S16 | Simon | à voix basse | il l’attire | HÉ ! C’est pas la première fois qu’une proie t’échappe ?! |
+
+## La porte d'Alice
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| S17 | Simon | à voix basse | il frappe | Alice ! J’ai un cadeau pour toi ! Ouvre ! |
+| S18 | Simon | à voix basse | deuxième fois | Alice, je rigole pas, OUVRE ! |
+| S19 | Simon | à voix basse | troisième fois | S’il te plaît… |
+| A01 | Alice | en face | derrière la porte | Non. |
+| A02 | Alice | en face |  | La dernière fois que j’ai ouvert, vous m’avez enfermée. |
+| A03 | Alice | en face |  | Débrouille-toi, petit prince. |
+| S20 | Simon | à voix basse | deux Fen dans le couloir | Elles sont là toutes les deux. |
+| S21 | Simon | à voix basse |  | Il me reste un flash. Un seul. |
+| S22 | Simon | à voix basse | dernière question | FEN ! Le bal ! T’as cassé quoi, pour entrer ? |
+| S23 | Simon | à voix basse | celle de gauche a répondu | Un coup. |
+| S24 | Simon | à voix basse | celle de droite a répondu | Elle a montré le mur. |
+| S25 | Simon | à voix basse | il a visé la fausse | Cours, Fen ! Sors de là ! |
+| S26 | Simon | à voix basse | il a visé la vraie | Non… non, c’était pas… FEN ! |
+
+# Cassette 06 : Quatorze
+
+Dans `js/bandes/quatorze/textes.js`.
+
+**Écrit à l’écran, début** : 16 août, 23 h 10. La forêt derrière Paper School. / Tu es Lysia. Ils sont quatorze. Ramène-les.
+
+**Objectifs affichés, un seul à la fois** : Compte les élèves · Suis le chemin. Ne te retourne pas · Compte-les : tire sur la corde · Accroupis-toi et ne bouge plus ! · Recule jusqu’à lui, sans te retourner · Trouve celui qui est de trop · Cours ! Ne te retourne pas ! · Tends la main derrière toi ! · Fais-les entrer · Ferme la grille ! · Dégage-toi !
+
+## La lisière
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| B01 | Bélier Noir | en face | au fond de la forêt | Mademoiselle Lysia. Ils sont quatorze. Comptez-les. |
+| L01 | Lysia | à voix basse |  | Quatorze. Et vous ? |
+| B02 | Bélier Noir | en face |  | Il y en a trois qui vous suivent. Je vais les retenir. |
+| B03 | Bélier Noir | en face |  | Le chemin mène à l’école. Vous marchez devant. Ils tiennent la corde. |
+| B04 | Bélier Noir | en face |  | Et personne ne se retourne. Personne. |
+| L02 | Lysia | à voix basse |  | Pourquoi ? |
+| B05 | Bélier Noir | en face |  | Ce qui nous suit ne connaît pas encore la route. |
+| B06 | Bélier Noir | en face |  | Si on le regarde, il la connaît. |
+| E01 | Élève | en face | la marche commence | Madame, il fait noir. |
+| L03 | Lysia | à voix basse |  | Tenez la corde. Regardez mon dos. |
+| L04 | Lysia | à voix basse | premier comptage | Je tire sur la corde, ils répondent un par un. |
+
+## Pendant la marche
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| B07 | Bélier Noir | en face | loin derrière : il en tient un | Un. |
+| B08 | Bélier Noir | en face | il en tient deux | Deux. |
+| B09 | Bélier Noir | en face | le troisième lui a échappé | Lysia. Il en manque un. BAISSEZ-VOUS. |
+| L05 | Lysia | à voix basse |  | Tous accroupis. On ne bouge plus. |
+| L06 | Lysia | à voix basse | il est parti | C’est bon. Doucement. |
+| F01 | Élève | en face | une voix juste derrière ; ce n’est pas un élève | Madame ? J’ai lâché la corde. Regardez-moi. |
+| F02 | ??? | en face | sa propre voix, dans son dos | Lysia. Derrière toi. |
+| F03 | Élève | en face | une voix tout près | Madame, il est à côté de vous. |
+| L07 | Lysia | à voix basse | elle ne se retourne pas | Non. On regarde devant. |
+| L08 | Lysia | à voix basse | elle s’est retournée : il en manque un | La corde est plus légère. |
+| L09 | Lysia | à voix basse |  | Je me suis retournée. C’est ma faute. |
+| L10 | Lysia | à voix basse | un élève est resté en arrière | Il en manque un. Reculez. Sans regarder. |
+| E02 | Élève | en face | on a reculé jusqu’à lui | Je suis là ! Je suis là… |
+| E03 | Élève | en face | on reste trop longtemps sur place | On s’arrête pourquoi ? |
+
+## Sous la lanterne
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| L11 | Lysia | à voix basse | première lanterne | Ici, il y a de la lumière. Je peux vous regarder. |
+| L12 | Lysia | à voix basse |  | Comptez-vous. |
+| L13 | Lysia | à voix basse |  | Quatorze. Parfait. |
+| E04 | Élève | en face | le dernier de la corde | Madame… quelqu’un me tient la main, derrière. |
+| L14 | Lysia | à voix basse |  | Tu es le dernier. |
+| E05 | Élève | en face |  | Je sais. |
+| L15 | Lysia | à voix basse |  | On repart. Tout de suite. |
+
+## La clairière : quinze
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| L16 | Lysia | à voix basse | dans la clairière | Comptez-vous encore. |
+| L17 | Lysia | à voix basse |  | Quinze. |
+| L18 | Lysia | à voix basse |  | Il y en a un de trop. |
+| P01 | Élève | en face | un élève répond | J’ai froid, madame. |
+| P02 | Élève | en face |  | On rentre quand ? |
+| P03 | Élève | en face |  | C’est moi, madame ! |
+| P04 | Élève | en face |  | Me laissez pas là. |
+| P05 | Élève | en face |  | J’ai rien fait, moi. |
+| P06 | Élève | en face |  | Je veux rentrer. |
+| L19 | Lysia | à voix basse | elle parle à un élève | Comment tu t’appelles ? |
+| X01 | Élève | en face | celui de trop répète | Comment tu t’appelles ? |
+| L20 | Lysia | à voix basse | elle a trouvé le bon | Toi, tu restes ici. |
+| E06 | Élève | en face | elle s’est trompée | Madame ? Non ! C’est moi ! MADAME ! |
+| L21 | Lysia | à voix basse |  | On y va. Ne l’écoutez pas. |
+
+## La course
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| B10 | Bélier Noir | en face | très loin, essoufflé | Lysia… je n’en tiens plus aucun. |
+| B11 | Bélier Noir | en face |  | COUREZ. |
+| E07 | Élève | en face | un élève tombe derrière elle | Aïe ! Madame, attendez ! |
+| L22 | Lysia | à voix basse |  | Prends ma main ! Vite ! |
+| E08 | Élève | en face |  | C’est bon, je l’ai ! |
+| L23 | Lysia | à voix basse | elle ne s’est pas arrêtée | La corde… je l’ai perdu. |
+
+## La grille
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| L24 | Lysia | à voix basse | à la grille de l’école | Rentrez ! Un par un ! |
+| L25 | Lysia | à voix basse |  | Il en manque un. |
+| L26 | Lysia | à voix basse |  | Hé ! Viens ! Ne te retourne pas ! |
+| E09 | Élève | en face | il s’est retourné | Madame… ils sont trois. |
+| L27 | Lysia | à voix basse |  | Ils ont vu la route. |
+| L28 | Lysia | à voix basse | à la grille, avec celui de trop | Quatorze. Tout le monde est là. |
+| L29 | Lysia | à voix basse |  | Attends. J’en ai laissé un là-bas. |
+| X02 | Élève | en face | il répète | Tout le monde est là. |
+
+# Cassette 07 : Ne quittez pas
+
+Dans `js/bandes/telephone/textes.js`.
+
+**Écrit à l’écran, début** : 21 novembre, 5 h 40. Paper School. Il fait encore nuit. / Tu es Miss Grace. Fais sortir tout le monde sans réveiller Alice.
+
+**Objectifs affichés, un seul à la fois** : Réponds au téléphone · Va chercher les élèves dans la classe, au sud-ouest · Amène-les dans le hall, sans courir · Va chercher les élèves à la bibliothèque · Décroche avant qu’elle se réveille ! · Trouve le dernier élève, en salle de musique · Ramène-le dans le hall · Décroche le téléphone devant la chambre d’Alice · Cours jusqu’au hall ! · Sors de l’école · Dégage-toi !
+
+## La direction
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| K01 | Le capitaine | en face | au téléphone, avant l’aube | On est devant l’école. Trois camions, moteurs coupés. |
+| G01 | Miss Grace | à voix basse |  | Elle dort. Je la vois à la caméra. |
+| K02 | Le capitaine | en face |  | Alors sortez les élèves. Sans un bruit. |
+| G02 | Miss Grace | à voix basse |  | Et si elle se réveille ? |
+| K03 | Le capitaine | en face |  | On ferme la route. Avec vous dedans. |
+| G03 | Miss Grace | à voix basse |  | J’ai coupé la sonnerie de l’école. Il reste les vieux téléphones. |
+
+## Les classes
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| G04 | Miss Grace | à voix basse | dans la classe | Debout. Sans parler. On sort. |
+| E01 | Élève | en face |  | C’est un exercice, maîtresse ? |
+| G05 | Miss Grace | à voix basse |  | Oui. Le dernier de l’année. |
+| G06 | Miss Grace | à voix basse | à la bibliothèque | Posez ces livres. On s’en va, et on chuchote. |
+| E02 | Élève | en face |  | Elle est derrière quelle porte ? |
+| G07 | Miss Grace | à voix basse |  | Aucune. Marche. |
+| G08 | Miss Grace | à voix basse | dans le hall | Dehors. Vous ne courez pas avant les camions. |
+| G09 | Miss Grace | à voix basse |  | Il en manque un. Le petit qui joue de la musique. |
+| E03 | Élève | en face | dans la salle de musique | J’ai rien touché ! Le téléphone a sonné tout seul ! |
+| G10 | Miss Grace | à voix basse |  | Tais-toi. Donne ta main. |
+
+## Les téléphones
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| G11 | Miss Grace | à voix basse | la première sonnerie | Un téléphone. Il faut que je décroche avant elle. |
+| N01 | Le standard | en face | premier appel | Paper School ? Ne quittez pas. |
+| N02 | Le standard | en face |  | Ne quittez pas. Je cherche votre correspondant. |
+| N03 | Le standard | en face |  | Merci d’avoir patienté. |
+| N04 | Le standard | en face | deuxième appel | Ne quittez pas. Une dame veut parler à sa fille. |
+| G12 | Miss Grace | à voix basse |  | Laquelle ? |
+| N05 | Le standard | en face |  | Celle qui dort. |
+| N06 | Le standard | en face | troisième appel | Combien en reste-t-il à l’intérieur ? |
+| G13 | Miss Grace | à voix basse |  | Qui est à l’appareil ? |
+| N07 | Le standard | en face |  | Ne quittez pas. |
+| N08 | Ta voix | en face | un autre appel : sa propre voix | Elle dort. Je la vois à la caméra. |
+| N09 | Ta voix | en face |  | Et si elle se réveille ? |
+| G14 | Miss Grace | à voix basse | elle a lâché la ligne trop tôt | Ça a raccroché. Ça va resonner. |
+
+## Elle se lève
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| G15 | Miss Grace | à voix basse | Alice marche en dormant | Sa porte est ouverte. |
+| G16 | Miss Grace | à voix basse |  | Elle dort encore. Elle n’entend que le bruit. |
+| E04 | Élève | en face | l’élève la voit | Maîtresse, elle a les yeux fermés. |
+| G17 | Miss Grace | à voix basse |  | Ne dis rien. Ne cours pas. |
+| A01 | Alice | en face | elle marche vers une sonnerie | Mmh… c’est pour moi ? |
+| A02 | Alice | en face |  | Qui… appelle… |
+
+## La dernière ligne
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| K04 | Le capitaine | par un haut-parleur | par les haut-parleurs, tout bas | Grace. Ils sont tous dehors. Sortez. |
+| G18 | Miss Grace | à voix basse |  | Il y en a encore un qui sonne. Devant sa chambre. |
+| N10 | Le standard | en face | le téléphone devant la chambre d’Alice | Merci d’avoir patienté. Je vous la passe. |
+| A03 | Alice | en face |  | Allô ? |
+| A04 | Alice | en face |  | Maîtresse ? Pourquoi c’est tout silencieux ? |
+| G19 | Miss Grace | à voix basse |  | …Rendors-toi, Alice. |
+| A05 | Alice | en face | juste derrière elle | Je n’ai jamais aimé quand tout est silencieux. |
+| G20 | Miss Grace | à voix basse | la fuite | L’école s’écroule ! |
+| G21 | Miss Grace | à voix basse |  | La porte. La porte ! |
+
+## Le hall
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| G22 | Miss Grace | à voix basse | le téléphone du hall sonne une dernière fois | Encore ? |
+| N11 | Le standard | en face | elle a décroché | Ne quittez pas. |
+| A06 | Alice | en face |  | Merci de m’avoir réveillée. |

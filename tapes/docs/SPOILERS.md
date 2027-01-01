@@ -1,4 +1,4 @@
-# SPOILERS : les cassettes 01, 02, 03 et 04
+# SPOILERS : les cassettes 01 à 07
 
 Ne lis pas la suite avant d'avoir terminé les cassettes au moins une fois.
 
@@ -136,3 +136,45 @@ Tu es Ashura. Ou Shawn.
 ## Ce que ça change
 
 Dans l'histoire d'origine, Ashura tient tête à Hyuto et défend Raven, qui devient son ami. Ici, il obéit. Hyuto emmène Raven, et Yiero a trouvé le corps qu'il cherchait.
+
+# La cassette 05
+
+Tu es Simon. Alice n'a pas ouvert sa porte, et l'autre Fen est restée dans l'école.
+
+1. **Les quatre élèves cachés** : toque, écoute la réponse, puis ramène chacun à la cantine. Deux coups, c'est Fen. Trois coups, recule.
+2. **L'appât** : elle arrive par le couloir est, derrière toi. Cours vers l'ouest, jusqu'à la porte d'Alice.
+3. **La porte** : Alice n'ouvre pas. Deux Fen se battent devant toi, et il ne te reste qu'un flash.
+
+- **Tu as reconnu Fen** : flashe la fausse.
+- **Deux coups** : flashe la vraie, ou ne choisis pas.
+
+Dans l'histoire d'origine, Alice ouvre et met la fausse Fen dehors.
+
+# La cassette 06
+
+Tu es Lysia. Bélier Noir est devant, quatorze élèves tiennent la corde derrière toi.
+
+1. **La marche** : suis le chemin, ne te retourne pas. Tire sur la corde pour compter. Sous la lanterne, tu peux regarder.
+2. **Celui qui passe** : accroupi, immobile, jusqu'à ce que Bélier le dise.
+3. **Celui qui est resté** : recule vers lui sans te retourner.
+4. **La clairière** : ils sont quinze. Celui de trop ne tremble pas, et il répète ce que tu dis. Laisse-le avec G.
+5. **La course**, puis ferme la grille.
+
+- **Treize** : tu as laissé le bon.
+- **Quinze** : tu as laissé un élève.
+
+Dans l'histoire d'origine, personne ne se retourne, et Bélier Noir rentre à l'aube.
+
+# La cassette 07
+
+Tu es Miss Grace. Trois camions attendent dehors.
+
+1. **La classe, puis la bibliothèque** : emmène les élèves dans le hall en marchant. À chaque sonnerie, va décrocher et garde la ligne jusqu'au bout.
+2. **Le dernier élève** : il est en salle de musique. Alice marche en dormant. Accroupis-toi près d'elle, et ne reste pas à côté d'un téléphone qui sonne.
+3. **La dernière ligne** : le téléphone devant sa chambre.
+4. **La fuite** : le couloir, à gauche, puis le hall. La poussière tombe avant le plafond.
+
+- **La dernière dehors** : sors, sans t'occuper du téléphone du hall.
+- **Ne quittez pas** : décroche-le.
+
+Dans l'histoire d'origine, aucun téléphone ne sonne. Alice se réveille deux semaines plus tard, dans une école vide.

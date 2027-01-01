@@ -1,5 +1,6 @@
 THE KAATIEVERSE TAPES {VERSION}
-L'introduction et quatre cassettes : 01 DANIEL N'EST PAS LÀ, 02 LA DERNIÈRE DANSE, 03 LES TRACES DU RETOUR, 04 QUI EST SHAWN ?
+L'introduction et sept cassettes : 01 DANIEL N'EST PAS LÀ, 02 LA DERNIÈRE DANSE, 03 LES TRACES DU RETOUR, 04 QUI EST SHAWN ?,
+05 LAQUELLE DES DEUX ?, 06 QUATORZE, 07 NE QUITTEZ PAS
 
 LANCER LE JEU
 1. Clic droit sur le zip, puis « Extraire tout ». Le jeu ne démarre pas depuis l'intérieur du zip.
@@ -40,6 +41,18 @@ Cassette 04. Tu te réveilles dans un laboratoire. On te dit que tu t'appelles A
 - Yeux coupés, accroupi, immobile : il ne te trouve pas.
 - S'il t'attrape, martèle E.
 
+Cassette 05. Tu es Simon. Il y a deux Fen dans l'école, et une seule est la vraie.
+- Toque et écoute : la vraie répond deux coups. L'autre en répond trois.
+- G ou clic : un flash en pleine face arrête la fausse quelques secondes. Ne flashe pas la vraie.
+
+Cassette 06. Tu es Lysia. Tu ramènes quatorze élèves à travers la forêt, à la corde.
+- Ne te retourne pas quand il fait noir, même si on t'appelle. Sous une lanterne, tu peux.
+- G ou clic : tirer sur la corde. Ils répondent un par un. Compte.
+
+Cassette 07. Tu es Miss Grace. Fais sortir tout le monde sans réveiller Alice.
+- Elle dort, mais elle écoute. Ne cours pas dans les couloirs.
+- Un téléphone sonne : garde E appuyé jusqu'au bout de l'appel. Si tu lâches, il resonne.
+
 Si tu meurs, la cassette se rembobine jusqu'à l'objectif en cours. Tu gardes tes objets.
 
 TOUCHES (tout se change dans Réglages > Commandes)
@@ -68,7 +81,7 @@ Réglages > Image > Qualité : Léger. La qualité ne change jamais toute seule.
 
 SAUVEGARDE
 Automatique, à chaque objectif. Une cassette éjectée reprend au dernier. Si tu avais joué une version plus ancienne, la cassette 01 peut repartir du début.
-Les cassettes 05 à 15 sont marquées « en restauration » et ne se lancent pas encore.
+Les cassettes 08 à 15 sont marquées « en restauration » et ne se lancent pas encore.
 
 Poursuite, homme armé, coups, sang, corps démembrés (adultes), piqûres, enfermement, obscurité, orage, sursauts et images qui sautent. L'intensité des sursauts, les clignotements, les secousses et la violence (« Violence réduite ») se règlent dans Réglages.
 Joue dans le noir, avec un casque. Les fins sont expliquées dans « SPOILERS - les fins.txt ».
