@@ -2,7 +2,7 @@
 
 Anthologie d'horreur en vue subjective, pour une personne, hors ligne. Une cassette, une histoire. On allume un téléviseur dans un local audiovisuel, on choisit une cassette, et on y entre.
 
-**Version 0.9.0** : une introduction jouable (Noa, la forêt, l'école abandonnée, la porte), le local et ses quinze jaquettes, et onze cassettes : **01, DANIEL N'EST PAS LÀ** (une soirée seule, puis une nuit à survivre à Simon), **02, LA DERNIÈRE DANSE** (le bal de l'école, puis Alice), **03, LES TRACES DU RETOUR** (la montagne, Werewolf et le bois piégé d'∆iden), **04, QUI EST SHAWN ?** (le laboratoire de Hyuto, deux façons de voir), **05, LAQUELLE DES DEUX ?** (deux Fen dans l'école), **06, QUATORZE** (ramener les élèves sans se retourner), **07, NE QUITTEZ PAS** (vider l'école sans réveiller Alice), **08, LA PORTE DE L'INTÉRIEUR** (ramener Alice par la main), **09, LE DERNIER POUR CENT** (Lysia dans sa propre mémoire), **10, RESTE EN LIGNE** (l'appartement de Lun, où le rouge ment) et **11, SERVICE DE NUIT** (neuf caméras et un chariot). Elles se suivent. Les cassettes 12 à 15 sont affichées « en restauration » et ne se lancent pas.
+**Version 1.0.0** : une introduction jouable (Noa, la forêt, l'école abandonnée, la porte), le local, quinze cassettes et un acte final : **01, DANIEL N'EST PAS LÀ** (une soirée seule, puis une nuit à survivre à Simon), **02, LA DERNIÈRE DANSE** (le bal de l'école, puis Alice), **03, LES TRACES DU RETOUR** (la montagne, Werewolf et le bois piégé d'∆iden), **04, QUI EST SHAWN ?** (le laboratoire de Hyuto, deux façons de voir), **05, LAQUELLE DES DEUX ?** (deux Fen dans l'école), **06, QUATORZE** (ramener les élèves sans se retourner), **07, NE QUITTEZ PAS** (vider l'école sans réveiller Alice), **08, LA PORTE DE L'INTÉRIEUR** (ramener Alice par la main), **09, LE DERNIER POUR CENT** (Lysia dans sa propre mémoire), **10, RESTE EN LIGNE** (l'appartement de Lun, où le rouge ment), **11, SERVICE DE NUIT** (neuf caméras et un chariot), **12, LE FUSIBLE ROUGE** (trois circuits, deux fusibles), **13, DOSSIER 99** (ne pas quitter le Sourire des yeux), **14, TIR AMI** (des vrais et des faux dans la brume) et **15, PISTE ZÉRO** (trois leviers, et ses propres doubles). Elles se suivent. Quand les quinze sont vues, **l'acte final** commence.
 
 ## Jouer
 
@@ -12,8 +12,8 @@ Extraire le zip, puis ouvrir « The Kaatieverse Tapes.exe ». Notice, commandes 
 
 | | |
 | --- | --- |
-| [docs/CONCEPTION.md](docs/CONCEPTION.md) | L'histoire générale, la saison, la finale, et le plan de l'introduction et des cassettes 01 à 04. **Spoilers** |
-| [docs/SPOILERS.md](docs/SPOILERS.md) | Le chemin et les fins des cassettes 01 à 04. **Spoilers** |
+| [docs/CONCEPTION.md](docs/CONCEPTION.md) | L'histoire générale, la saison, la finale, et le plan des cassettes. **Spoilers** |
+| [docs/SPOILERS.md](docs/SPOILERS.md) | Le chemin et les fins de chaque cassette, et l'acte final. **Spoilers** |
 | [docs/SCRIPT-DIALOGUES.md](docs/SCRIPT-DIALOGUES.md) | Toutes les répliques. **Spoilers** |
 | [docs/TESTS.md](docs/TESTS.md) | Ce qui a été testé, mesuré, et ce qui ne l'a pas été |
 | [docs/SUIVI.md](docs/SUIVI.md) | État de la saison, choix faits, suite |
@@ -26,7 +26,7 @@ Il faut Node 22.
 npm install --no-save && node pc/build.mjs Kaatieverse-Tapes-PC.zip
 ```
 
-Tests : `npm install --no-save && npx playwright install chromium`, puis `node test/intro.mjs` (l'introduction), `node test/scenarios.mjs` (la cassette 01), `node test/scenarios_bal.mjs` (la cassette 02), `node test/ski_partie.mjs eau` (la cassette 03), `node test/labo_partie.mjs copie` (la cassette 04), `node test/murs.mjs ecole` (trous et murs invisibles), `node test/joueurs.mjs touche 500 1 cles` (un joueur qui fait n'importe quoi, la nuit), `node test/babil.mjs` (les voix), `node test/bureau.mjs <dossier>` (l'application installée ailleurs). Ajouter `test` à l'adresse de la page affiche l'état de Simon, le dernier bruit entendu et la phase en cours.
+Tests : `npm install --no-save && npx playwright install chromium`, puis `node test/intro.mjs` (l'introduction), `node test/scenarios.mjs` (la cassette 01), `node test/scenarios_bal.mjs` (la cassette 02), `node test/ski_partie.mjs eau` (la cassette 03), `node test/labo_partie.mjs copie` (la cassette 04), `node test/bandes.mjs 12` (les cassettes 05 à 15, et 16 pour l'acte final), `node test/final.mjs` (l'acte final vu du local), `node test/murs.mjs ecole` (trous et murs invisibles), `node test/joueurs.mjs touche 500 1 cles` (un joueur qui fait n'importe quoi, la nuit), `node test/babil.mjs` (les voix), `node test/bureau.mjs <dossier>` (l'application installée ailleurs). Ajouter `test` à l'adresse de la page affiche l'état de Simon, le dernier bruit entendu et la phase en cours.
 
 ## Rangement
 
@@ -39,6 +39,8 @@ Tests : `npm install --no-save && npx playwright install chromium`, puis `node t
 | `js/bandes/maison/` | La cassette 01 ; toutes ses valeurs de réglage sont dans `valeurs.js`, tous ses textes dans `textes.js` |
 | `js/bandes/bal/` | La cassette 02, rangée de la même façon |
 | `js/bandes/ski/` | La cassette 03 : la montagne, Werewolf, ∆iden |
+| `js/bandes/labo/`, `double/`, `quatorze/`, `telephone/`, `porte/`, `pourcent/`, `ligne/`, `nuit/`, `fusible/`, `dossier/`, `tir/`, `zero/` | Les cassettes 04 à 15, dans l'ordre. À partir de la 05, elles partagent `js/noyau/bande.js` |
+| `js/bandes/final/` | L'acte final |
 | `js/bandes/ecole/` | L'école, commune à l'introduction (abandonnée) et à la cassette 02 (en fête) |
 | `res/`, `outils/` | Ressources, et scripts qui les fabriquent |
 | `pc/`, `test/` | Version PC, essais |

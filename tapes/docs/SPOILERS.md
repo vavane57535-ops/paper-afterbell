@@ -228,3 +228,57 @@ Tu es gardien de nuit. Une élève sort son ami de l'atelier de M. Voltage, sur 
 
 - **Dix secondes** : tu fermes les yeux.
 - **De bons yeux** : tu ouvres la porte.
+
+# La cassette 12
+
+Tu es Frigy, une nuit de Lune de sang. Tu te gardes d'eux autant que tu les gardes.
+
+1. **Le volet et le tableau** : baisse le dernier volet, mets le fusible dans « infirmerie ».
+2. **La buanderie** : Elly reste. Tu passes par la classe, tu évites Raven, lampe éteinte quand il est proche.
+3. **Dix minutes** : « couloir » pour la porte, « sous-sol » pour la trappe, « infirmerie » pour la lumière. Elly tape trois coups ; deux, ce n'est pas lui.
+4. **Le fusible rouge** : il vient de la machine de Voltage.
+
+- **La lune dans la lampe** : tu mets le fusible rouge.
+- **Même pas à moi** : tu sors et tu fermes derrière toi.
+
+# La cassette 13
+
+Tu es le Bélier Noir. Personne ne sait que tu es là.
+
+1. **La porte 99** : elle veut une main chaude. Le tuyau rouge est à la chaufferie, à l'est.
+2. **Les deux noms** : un dossier à la réserve, un à la salle d'observation.
+3. **Les archives**, à l'ouest, puis le 99 sur la table du fond.
+4. **La cellule** : attire-le dedans et tourne autour du pilier. Il faut une main de chaque côté pour la fermer.
+
+- **Onze jours** : tu la fermes de l'intérieur.
+- **La deuxième main** : tu la fermes du dehors. Quelqu'un a posé l'autre main.
+
+# La cassette 14
+
+Tu es Simon, dans les Abysses, avec Alice.
+
+1. **Les voix dans la brume** : allume le feu avant de donner la main. L'ombre ment rarement.
+2. **Les trois yeux** : tire quand ils s'ouvrent.
+3. **La grande salle** : une ombre est penchée sur Alice. On entend une clochette : c'est Clara, elle veut changer de camp. Yiero te dit de tirer.
+
+- **Trop tôt** : tu tires.
+- **Trop gentil** : tu baisses ton arme, et Alice la ramasse.
+
+# La cassette 15
+
+Tu es Ashura. Agetha te rend une minute, quatre fois.
+
+1. **Le rouge** (la réserve), **le jaune** (le gymnase), **le bleu** (la classe) : un levier par tour. Tes tours d'avant tiennent les autres.
+2. **Le quatrième** : ce n'est pas toi. Il suit ta trace et il se rapproche.
+3. **La porte** : il manque une seconde.
+
+- **Trois doigts** : tu passes, la porte se ferme trop tard.
+- **Du mauvais côté** : tu restes, elle se ferme à temps.
+
+# L'acte final
+
+Tu es Noa. Les démons ont trouvé la pièce. On court dans les quinze bandes, mises bout à bout, et on remet chaque détail à sa place.
+
+01 ouvrir à Daniel · 02 faire entrer Fen · 03 recoller le mot · 04 parler à Raven · 05 rallumer la lampe · 06 avancer sans se retourner · 07 débrancher le téléphone · 08 tenir la main d'Alice · 09 arracher le haut-parleur · 10 décrocher · 11 crier dans le micro · 12 relever le fusible · 13 ouvrir la cellule · 14 baisser l'arme de Simon · 15 fermer la porte, tous ensemble, une seconde plus tôt.
+
+**Une pièce sans porte** : tout le monde rentre, personne ne se souvient. Agetha reste dans la pièce pour la garder, et la porte disparaît. Au bout du couloir de l'école, il n'y a qu'un mur. Pose la main dessus.

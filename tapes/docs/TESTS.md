@@ -1,4 +1,4 @@
-# Tests de la version 0.7.0
+# Tests de la version 1.0.0
 
 Tout ce qui est noté ici a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
 
@@ -71,6 +71,31 @@ Refaite pour la 0.7.0 : tout a été rejoué.
 | Hyuto t'attrape pile au moment où tu entres dans le bloc | la partie reprend normalement |
 | Un chariot lancé devant le lecteur de bandes | bloquait la partie (trouvé par un robot) ; il repart à sa place et on ne peut plus en lancer à ce moment-là |
 | Au retour, le bouton « Renommer » et sa réponse | vérifié, une seule fois |
+
+## Les cassettes 05 à 15 et l'acte final (`node test/bandes.mjs NN`, `node test/final.mjs`)
+
+Un robot suit l'objectif affiché, avec les vraies touches et les vrais ennemis. Les deux fins de chaque cassette ont été atteintes au moins une fois pendant la production. Parties rejouées pour la 1.0 (le robot connaît le chemin : une personne mettra deux à trois fois plus longtemps) :
+
+| Cassette | Difficulté | Durée du robot | Morts |
+| --- | --- | --- | --- |
+| 05 | Histoire | 5 min 50 | 0 |
+| 06 | Histoire | 5 min | 0 |
+| 07 | Histoire | 8 min 50 | 2 |
+| 08 | Histoire | 3 min 50 | 1 |
+| 09 | Histoire | 2 min 40 | 0 |
+| 10 | Histoire | 2 min 55 | 0 |
+| 11 | normale | 4 min 25 | 0 |
+| 12 | normale | 7 min 20 | 1 |
+| 13 | Histoire | 5 min 10 | 4 |
+| 14 | Histoire | 2 min 30 | 0 |
+| 15 | Histoire | 2 min 50 | 0 |
+| Acte final | normale | 3 min 15, dont 55 s de course | 0 |
+
+Acte final, en plus : rester immobile, se retourner dans la forêt, ne pas pousser la porte : on meurt en sept à huit secondes, et l'on reprend au dernier groupe de bandes. `final.mjs` vérifie le local : rien avant la 15, le bouton après, le départ tout seul quand les quinze sont vues, quitter, reprendre, le générique, la pièce sans porte.
+
+`carte.mjs` : aucun programme d'image refusé dans ces cassettes ni dans l'acte final.
+
+Dans la 14, tirer sur un vrai ami : la partie continue jusqu’au bout, il le dit, et les cartouches qu’il portait sont perdues.
 
 ## Trous et murs invisibles (`node test/murs.mjs`)
 

@@ -43,7 +43,7 @@ Chaque cassette part d'un moment marquant du RP et n'en change **qu'une chose**.
 | 14 | TIR AMI | Aux Abysses, Clara change de camp | Un tir part trop tôt |
 | 15 | PISTE ZÉRO | Agetha arrive à la dernière seconde et enferme Yiero | Iel arrive une seconde trop tard : c'est le monde de Noa |
 
-**L'acte final** (à produire après la 15) : la dernière cassette s'arrête, le téléviseur reflète une ombre derrière Noa. Les démons ont trouvé la pièce. Agetha intervient au dernier moment et propose la seule chose qui reste : **entrer dans les quinze bandes et remettre chaque détail à sa place**. Course à trois, très courte et très rapide : Noa et Agetha rouvrent une porte, déposent une assiette, rattrapent un mot, décrochent un téléphone, pendant que Yiero arrache les décors derrière eux. À chaque bande réparée, quelqu'un revient les aider ; Simon, redevenu lui-même, est le premier. Fin : le monde d'avant, et une pièce sans porte.
+**L'acte final** (`js/bandes/final/`) : la dernière cassette s'arrête, le téléviseur reflète une ombre derrière Noa. Les démons ont trouvé la pièce. Agetha intervient au dernier moment et propose la seule chose qui reste : **entrer dans les quinze bandes et remettre chaque détail à sa place**. Course à trois, très courte et très rapide : Noa et Agetha rouvrent une porte, déposent une assiette, rattrapent un mot, décrochent un téléphone, pendant que Yiero arrache les décors derrière eux. À chaque bande réparée, quelqu'un revient les aider ; Simon, redevenu lui-même, est le premier. Fin : le monde d'avant, et une pièce sans porte.
 
 ## 4. L'intro jouable : « AVANT LES CASSETTES » (5 à 7 minutes)
 
@@ -269,6 +269,26 @@ La règle : **tes yeux te mentent, et il s'en sert**. On est Ashura, qui se rév
 Au retour, la bande ressort à moitié et la touche « Rembobiner » s'appelle « Renommer » pendant neuf secondes. « Ce nom est déjà pris. »
 
 Fichiers : `js/bandes/labo/` (`index.js` étapes, `hyuto.js` le tueur, `vision.js` les deux visions, `decor.js`, `textes.js`).
+
+## 6 quinquies. Cassettes 05 à 15 et acte final (versions 0.8 à 1.0)
+
+Elles partagent un même moteur (`js/noyau/bande.js` : étapes, objectifs, dialogues un par un, mort et reprise ; `chasseur.js` : ronde, vue, ouïe, traque). Chacune a **une seule règle à elle**, apprise dans la première minute et retournée contre le joueur à la fin.
+
+| | On joue | La règle | Comment elle se retourne | Ce qu'il en reste |
+| --- | --- | --- | --- | --- |
+| 05 | Simon | Toquer : la vraie Fen répond deux coups | l'autre apprend à en faire deux | la fausse, ou la vraie, est dehors |
+| 06 | Lysia | Ne pas se retourner, compter à la corde | quinze réponses pour quatorze élèves | il en manque un, ou il y en a un de trop |
+| 07 | Miss Grace | Décrocher et tenir l'appel, sans réveiller Alice | l'appel vient de l'école | Alice est réveillée |
+| 08 | Simon | Tenir sa main, la lâcher pour les portes à deux | la main n'est plus la sienne | Alice est du côté de Yiero |
+| 09 | Lysia | Les ordres tapés bougent le corps, on résiste | le dernier cri est un faux | Hyuto reprend Lysia |
+| 10 | Lun | Ce qui est rouge est faux | on ne sait plus ce qui est rouge | les voix parlent par Lun |
+| 11 | un gardien | Le chariot n'avance que si l'on regarde ailleurs | regarder, c'est les livrer | la machine de Voltage est sortie |
+| 12 | Frigy | Trois circuits, deux fusibles | le troisième fusible est un piège | Frigy rentre chez Hyuto |
+| 13 | Bélier Noir | Il ne bouge pas tant qu'on le regarde, et l'œil sèche | il faut une main de chaque côté | le Bélier est perdu |
+| 14 | Simon | L'ombre dit si c'est un vrai | on ne voit que son ombre | Clara n'est plus là, Alice reste en bas |
+| 15 | Ashura | Ses propres tours recommencent et l'aident | un double en trop suit sa trace | la porte reste dans le mur de l'école, avec un téléviseur derrière : c'est l'introduction |
+
+**Acte final.** `piece` (le reflet, Agetha) → `course1` (01 à 05) → `course2` (06 à 10) → `course3` (11 à 14) → `porte` (15) → `matin`. Quatorze décors de neuf mètres, chacun fermé par de la neige de télévision tant que le détail (une lueur dorée) n'est pas réparé. Yiero rampe derrière, plus vite quand on est loin, arrêté une seconde et demie à chaque réparation : on l'entend toujours, il rattrape celui qui hésite. À la porte, ceux que l'on a ramenés viennent pousser un par un. Clara n'a pas de dessin : on ne l'entend que par sa clochette. Après, le local n'a plus de porte, et les cassettes restent.
 
 ## 7. L'école, un seul bâtiment pour deux époques
 

@@ -18,13 +18,16 @@ La référence est [CONCEPTION.md](CONCEPTION.md) : histoire générale, saison,
 | 09 | jouable (0.9) : sept souvenirs, des ordres tapés, deux fins |
 | 10 | jouable (0.9) : l'appartement en boucle et les objectifs menteurs, deux fins |
 | 11 | jouable (0.9) : neuf caméras, un chariot, des câbles, deux fins |
-| 12 à 15 | jaquette, titre et point de bascule écrits, scène à produire |
-| Finale (Yiero, Agetha, Noa) | écrite dans la conception, à produire après la 15 |
+| 12 | jouable (1.0) : l'infirmerie, trois circuits et deux fusibles, deux fins |
+| 13 | jouable (1.0) : le bunker du Sourire, deux fins |
+| 14 | jouable (1.0) : les Abysses, des vrais et des faux, deux fins |
+| 15 | jouable (1.0) : trois leviers et ses propres doubles, deux fins |
+| Acte final | jouable (1.0) : Noa dans les quinze bandes, une fin. Il part seul quand les quinze sont vues |
 
 ## Choix faits
 
-- **Univers parallèle.** Yiero a gagné. Chaque cassette part d'un moment du RP et n'en change qu'une chose. La finale remet ces moments à leur place.
-- **Noa n'est jamais dans une cassette.** On y joue quelqu'un du RP. Dans la 01 : Claire. Dans la 02 : Elly.
+- **Univers parallèle.** Yiero a gagné. Chaque cassette part d'un moment du RP et n'en change qu'une chose. L'acte final remet ces moments à leur place.
+- **Noa n'est jamais dans une cassette**, sauf dans l'acte final. On y joue quelqu'un du RP : Claire (01), Elly (02), Shoda (03), Ashura (04, 15), Simon (05, 08, 14), Lysia (06, 09), Miss Grace (07), Lun (10), un gardien (11), Frigy (12), le Bélier Noir (13).
 - **Simon tue.** Il ne négocie pas, il cherche Alice. Le premier coup blesse, le deuxième tue. L'image se casse avant l'impact.
 - **Un seul objectif affiché**, toujours une action simple.
 - **Pas de bruits écrits à l'écran.** L'option existe dans Réglages > Confort, coupée au départ.
@@ -45,9 +48,8 @@ La référence est [CONCEPTION.md](CONCEPTION.md) : histoire générale, saison,
 - **Les mouvements et les élèves du bal** : repris de Paper Requiem.
 - Le bandeau des infos à la télé (orages, coupures, route du barrage) est inventé pour l'ambiance.
 
-## À prévoir pour les prochaines cassettes
+## À savoir
 
-- Les autres personnages sont à comparer aux nouvelles références avant leur première apparition.
 - Certaines références portent la signature de leur auteur : elles servent à s'orienter et ne sont jamais copiées dans le projet.
 
 ## Ajouter une cassette

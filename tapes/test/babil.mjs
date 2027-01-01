@@ -1,7 +1,7 @@
 // Contrôle des voix en onomatopées, sans navigateur.   node test/babil.mjs [--wav dossier]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { VOIX, chronologie, grains, installe } from '../js/noyau/babil.js';
-const FE = 48000, noms = Object.keys(VOIX), LETTRE = /[\p{L}\p{N}]/u, PONCT = /[,;:.!?…—–]/; const GRAVE = new Set(['yiero']); /* voix d'entité : très grave, très lente, hors des limites d'une voix humaine */ let bons = 0; const fautes = [];
+const FE = 48000, noms = Object.keys(VOIX), LETTRE = /[\p{L}\p{N}]/u, PONCT = /[,;:.!?…—–]/; const GRAVE = new Set(['yiero', 'belier']); /* voix d'entité : très grave, très lente, hors des limites d'une voix humaine */ let bons = 0; const fautes = [];
 const ok = (c, t) => { if (c) bons++; else fautes.push(t); }, max = L => L.reduce((a, b) => Math.max(a, Math.abs(b)), 0), med = L => [...L].sort((a, b) => a - b)[L.length >> 1], moy = L => L.reduce((a, b) => a + b, 0) / L.length, dt = (a, b) => 12 * Math.log2(a / b);
 
 // ── toutes les répliques du jeu, chacune avec sa voix ──
