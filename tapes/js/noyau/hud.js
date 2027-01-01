@@ -16,7 +16,7 @@ export class Hud {
   // indice sonore : « Trois coups, fenêtre de la cuisine », avec une flèche si on connaît sa direction
   legende(t, p, dur = 3.2) { if (!R.legendes) return; const d = this.legs.find(l => l.x === t); if (d) { d.t = dur; d.p = p; return; } const e = el('g', this.leg, 'p'); e.innerHTML = '<i></i><span></span><i></i>'; e.children[1].textContent = t; this.legs.push({ e, t: dur, p, x: t }); while (this.legs.length > 3) this.ote(this.legs, this.legs[0]); }
   ote(L, o) { const i = L.indexOf(o); if (i >= 0) L.splice(i, 1); o.e.remove(); }
-  vide() { for (const L of [this.lignes, this.legs]) while (L.length) this.ote(L, L[0]); this.parole(null); this.choix(null); this.vise(null); this.info.className = 'info'; this.objectif(''); this.carton(null); this.souffle(null); this.carnet(null); this.lit(null); }
+  vide() { if (this.ordE) this.ordre(null); for (const L of [this.lignes, this.legs]) while (L.length) this.ote(L, L[0]); this.parole(null); this.choix(null); this.vise(null); this.info.className = 'info'; this.objectif(''); this.carton(null); this.souffle(null); this.carnet(null); this.lit(null); }
   maj(dt, cam) {
     for (const L of [this.lignes, this.legs]) for (const o of [...L]) { o.t -= dt; if (o.t <= 0) this.ote(L, o); else if (o.p && cam) { const x = o.p.x - cam.position.x, z = o.p.z - cam.position.z, m = cam.matrixWorld.elements, a = Math.atan2(x * m[0] + z * m[2], -(x * m[8] + z * m[10])), d = Math.abs(a) < .45 ? '' : a < 0 ? 'g' : 'd', v = Math.abs(a) > 2.5 ? 'dos' : d; if (o.v !== v) { o.v = v; o.e.children[0].textContent = v === 'g' ? '◀' : v === 'dos' ? '▼' : ''; o.e.children[2].textContent = v === 'd' ? '▶' : v === 'dos' ? '▼' : ''; } } }
     if (this.ti > 0 && (this.ti -= dt) <= 0) this.info.classList.remove('oui');
@@ -32,6 +32,8 @@ export class Hud {
   // l'objectif du moment : un seul, toujours au même endroit. Un nouveau remplace l'ancien.
   // le même au milieu de l'écran noir : [ligne, ligne] ; null l'enlève
   carton(L) { const E = this.cartE ||= el('carton', this.r); E.classList.toggle('oui', !!L); this.viseur.style.opacity = L ? 0 : ''; if (L) { E.innerHTML = ''; for (const l of L) el('', E, 'p').textContent = l; } }
+  // un ordre tapé en travers de l'image ; k : la résistance, 0 à 1
+  ordre(t, k = null, cls = '') { const E = this.ordE ||= (() => { const e = el('ordre', this.r); e.innerHTML = '<b></b><i><u></u></i>'; return e; })(); E.className = 'ordre ' + (t ? 'oui ' : '') + cls + (k === null ? '' : ' tient'); if (t && E.firstChild.textContent !== t) E.firstChild.textContent = t; if (k !== null) E.lastChild.firstChild.style.transform = `scaleX(${k.toFixed(3)})`; }
   // souffle retenu : ce qu'il en reste, 0 à 1 ; null l'enlève
   souffle(v) { const E = this.soufE ||= (() => { const e = el('souffle', this.r); e.innerHTML = '<i></i>'; return e; })(), la = v !== null && v !== undefined; if (la !== this.soufL) { this.soufL = la; E.classList.toggle('oui', la); } if (la) { E.firstChild.style.transform = `scaleX(${v.toFixed(3)})`; E.classList.toggle('bas', v < .3); } }
   objectifFait() { const E = this.objE; if (!this.obt) return; E.classList.add('fait'); clearTimeout(this.obm); this.obt = null; this.obm = setTimeout(() => { E.classList.remove('fait'); E.innerHTML = ''; }, 1500); }
