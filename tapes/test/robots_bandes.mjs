@@ -48,4 +48,12 @@ export const ROBOTS = {
     if (e === 'cage' && F.finRobot === 'dehors' && !F.e.fin_) { const P = J.p, jd = Math.abs(P.x) < 2.95 && Math.abs(P.z) < 2.95, hd = Math.abs(H.p.x) < 2.95 && Math.abs(H.p.z) < 2.95; if (jd && hd && F.chaud > .3 && !F.rot) { const c = H.p.x >= 0 ? -1 : 1; if (H.p.z > .1 && d > 1.9) { a.arret(); a.touche('agir', false); a.tourne(0, 1.7, -2.7, .3); return true; } F.rot = { c, i: 0 }; } if (F.rot) { const W = [[F.rot.c * 1.7, -1.6], [F.rot.c * 1.7, 1.2], [0, 2.5], [0, 4.4]]; const w = W[F.rot.i]; if (!w || !hd) { F.rot = null; return false; } if (a.d2(...w) < .5) F.rot.i++; else a.va(...w, { court: true }); return true; } } else F.rot = null;
     return false;
   },
+  // 14 : allume, regarde, tire sur les faux et sur les yeux ouverts
+  14: (a, e) => {
+    const { F, J, K } = a; F.finRobot = a.FIN || 'tir'; if (F.mort) return false; const tirer = () => { if (F.tirT <= 0 && a.n % 8 === 0) { K.neuf.add('KeyG'); K.bas.add('KeyG'); } else K.bas.delete('KeyG'); }; K.bas.delete('KeyG');
+    if ((e === 'yeux' && F.murs.trois.ouvert || e === 'chute' && F.murs.un.ouvert) && !J.fige) { const k = a.tourne(0, 1.3, e === 'yeux' ? -44 : -3, .4); a.arret(); a.touche('agir', false); if (Math.abs(J.p.x) > .9 && Math.abs(J.p.z - (e === 'yeux' ? -40 : 1.9)) < 2.5) a.touche(J.p.x > 0 ? 'gauche' : 'droite', true); else a.touche('avant', k < .5); return true; }
+    if (e === 'arene' && F.peutTir) { if (F.finRobot === 'tir') { a.arret(); a.tourne(-1, 3.6, -59.5, .3); if (a.n % 50 === 49) { K.neuf.add('KeyG'); } return true; } return false; }
+    const H = F.chasseurs.filter(h => h.visible && !h.brule && (h.m === 'traque' || h.poste && !h.poste.vrai && h.poste.l.k > .3 && h.poste.tF > 3)).sort((x, y) => x.distance - y.distance)[0]; if (H && F.e.cart > 0 && H.distance < 11 && F.espace.voit(F.cam.position, { x: H.p.x, y: 1, z: H.p.z, clone() { return this; } })) { a.arret(); a.touche('agir', false); const k = a.tourne(H.p.x, 1.05, H.p.z, .5); if (k < .05) tirer(); return true; }
+    const M = e === 'chute' && F.armeOn ? F.murs.un : e === 'yeux' ? F.murs.trois : null, y = M && !F.sauf && (e === 'chute' ? F.surOeil : !F.gens.ashura.visible) && M.yeux.find(y => y.vif && y.ouv > .8) ; if (y && F.e.cart > 0 && Math.abs(J.p.z - y.z) < 6) { a.arret(); const k = a.tourne(y.x, y.y, y.z, .5); if (k < .03) tirer(); return true; } return false;
+  },
 };

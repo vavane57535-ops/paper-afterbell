@@ -1435,3 +1435,72 @@ Dans `js/bandes/dossier/textes.js`.
 | B23 | Bélier Noir | à voix basse |  | Qui… qui est là ? |
 | N11 | Porte 99 | par un haut-parleur |  | Deuxième nom : Le Sourire. Dossier complet. |
 | S12 | Le Sourire | en face |  | Il suffisait de demander. |
+
+# Cassette 14 : Tir ami
+
+Dans `js/bandes/tir/textes.js`.
+
+**Écrit à l’écran, début** : Date incertaine. Les Abysses. / Tu es Simon. Alice est quelque part, en bas.
+
+**Objectifs affichés, un seul à la fois** : Ramasse le pistolet · Tire dans l’œil · Crève les trois yeux · Rejoins Alice · Tire, ou baisse ton arme · Dégage-toi !
+
+## Règles : une réplique à la fois, douze mots au plus. On joue Simon, dans les Abysses. Clara n'est jamais montrée : une voix, une clochette, une ombre sur un mur.
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| S01 | Simon | à voix basse | au début | Aïe. Bon. Je suis en bas. |
+| S02 | Simon | à voix basse |  | Alice ? Je viens te chercher ! |
+| Y01 | Yiero | en face |  | Encore un petit. Il en tombe tous les jours. |
+| S03 | Simon | à voix basse | quand il ramasse le pistolet | Le pistolet à lumière. Il reste quatre cartouches. |
+| S04 | Simon | à voix basse | devant le premier œil | Cet œil bouche le passage. Ferme-toi. |
+| Y02 | Yiero | en face | le premier œil crevé | Tu m’as crevé un œil. J’en ai d’autres. |
+| C01 | Une voix | en face | la clochette | Regarde leur ombre. Jamais leur visage. |
+| S05 | Simon | à voix basse |  | Qui parle ? |
+| C02 | Une voix | en face |  | Quelqu’un qui voudrait partir aussi. |
+| D01 | Daniel ? | en face | on approche | Simon ? C’est moi, Daniel ! |
+| D02 | Daniel ? | en face | le feu allumé | Éteins ça, tu m’éblouis. |
+| D03 | Daniel ? | en face | le vrai | Je ne suis qu’un bout de moi. Prends ça. |
+| D04 | Daniel ? | en face | le vrai, touché | Mais… c’était vraiment moi. |
+| L01 | Lysia ? | en face | on approche | Simon ! Viens, j’ai peur ici ! |
+| L02 | Lysia ? | en face | le feu allumé | Pourquoi tu regardes derrière moi ? |
+| L03 | Lysia ? | en face | la vraie | Ils m’ont oubliée là. Tiens, cours ! |
+| L04 | Lysia ? | en face | la vraie, touchée | Simon… pourquoi ? |
+| E01 | Elly ? | en face | on approche | Simon, t’es blessé ? Approche. |
+| E02 | Elly ? | en face | le feu allumé | Allez, donne ta main. |
+| E03 | Elly ? | en face | le vrai | J’ai gardé ça pour toi. Soigne-toi bien. |
+| E04 | Elly ? | en face | le vrai, touché | Je voulais juste t’aider. |
+| U01 | Usayuko ? | en face | on approche | Hé, Simon. T’en as mis, du temps. |
+| U02 | Usayuko ? | en face | le feu allumé | Baisse ton truc, c’est moi. |
+| U03 | Usayuko ? | en face | le vrai | Alice est au fond. Prends mes cartouches. |
+| U04 | Usayuko ? | en face | le vrai, touché | T’as tiré trop vite, frère. |
+| Y03 | Yiero | en face | un faux se montre | Presque. |
+| Y04 | Yiero | en face | un faux, touché | Il avait pourtant sa voix, non ? |
+| Y05 | Yiero | en face | un vrai, touché | Celui-là était vrai. |
+| Y06 | Yiero | en face |  | Tu tires d’abord. J’aime bien. |
+| S06 | Simon | à voix basse | après un vrai | Non. Non, non, non. |
+| S07 | Simon | à voix basse | après un faux | Son ombre ne bougeait pas pareil. |
+| S08 | Simon | à voix basse | plus de cartouche | Plus rien dedans. Faut que j’en trouve. |
+| S09 | Simon | à voix basse | la grande porte | Trois yeux. Trois cartouches. |
+| A01 | Ashura | en face | la grande porte | Tire pas ! C’est Ashura, pour de vrai ! |
+| A02 | Ashura | en face |  | La clochette, c’est Clara. Elle veut changer de camp. |
+| A03 | Ashura | en face |  | Alors la clochette, tu tires pas. Promis ? |
+| S10 | Simon | à voix basse |  | Promis. |
+| A04 | Ashura | en face | Ashura, touché | AÏE ! J’ai dit : c’est moi ! Bon, débrouille-toi. |
+| Y07 | Yiero | en face | la porte ouverte | Elle est là. Elle est derrière. Tu arrives trop tard. |
+| S11 | Simon | à voix basse | Alice | Alice ! C’est moi. On rentre. |
+| Z01 | Alice | en face |  | Simon… derrière moi. Il y a quelqu’un. |
+| Y08 | Yiero | en face |  | Elle va lui faire du mal. Tire. |
+| K01 | Clara | en face |  | Ne tire pas. J’ai juste besoin de… |
+| Z02 | Alice | en face |  | Tire, Simon ! Tire ! |
+| S12 | Simon | à voix basse |  | Je vois que son ombre. |
+| K02 | Clara | en face |  | Encore une seconde. S’il te plaît. |
+| K03 | Clara | en face | on a tiré | J’allais… la soigner. |
+| S13 | Simon | à voix basse |  | J’ai… j’ai cru que… |
+| Z03 | Alice | en face |  | Bien visé. |
+| Y09 | Yiero | en face |  | C’était la seule qui voulait partir. Merci, Simon. |
+| K04 | Clara | en face | on a baissé l’arme | Merci. Donne-moi ta main, vite. |
+| Z04 | Alice | en face |  | Non. Donne-la-moi. |
+| S14 | Simon | à voix basse |  | Alice, lâche ! C’est pas elle ! |
+| K05 | Clara | en face |  | Simon… |
+| Z05 | Alice | en face |  | Tu es trop gentil. Ça m’a toujours énervée. |
+| Y10 | Yiero | en face |  | Plus personne ne changera de camp. |

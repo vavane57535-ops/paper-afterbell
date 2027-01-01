@@ -54,6 +54,7 @@ export const VOIX = {
   voltage: { hauteur: 84, conduit: 1.2, ouverture: .6, pente: 1.2, creux: .15, nasal: .2, rape: .1, souffle: .02, metal: .22, bande: [120, 3000], tenue: .082, attaque: .004, relache: .02, chute: 0, debit: 13.2, melodie: .5, air: 'plat', monte: .6, irregulier: .02, pause: 1.2, fin: 1, appui: .2 },
   annonce: { hauteur: 186, conduit: .94, ouverture: .55, pente: 6, creux: 0, nasal: 0, rape: 0, souffle: .02, metal: 0, bande: [170, 2400], tenue: .068, attaque: .01, relache: .024, chute: 0, debit: 16, melodie: .5, air: 'plat', monte: 1.2, irregulier: 0, pause: 1, fin: 1, appui: 0 },
 };
+VOIX.clara = { ...VOIX.claire, hauteur: 232, debit: 16.2, souffle: .18, melodie: 1.7, attaque: .014 }; // Clara, cassette 14 : on ne fait que l'entendre
 const voix = n => VOIX[n] || VOIX.daniel;
 
 // ── La partition ──────────────────────────────────────────────

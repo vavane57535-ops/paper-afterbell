@@ -17,6 +17,6 @@ export const BANDES = [
   { ...r(11, 'SERVICE DE NUIT', 'Un surveillant a fermé les yeux.', 'Août', 'École reconstruite', '10 à 15 min', 'Surveillance, courant, culpabilité'), ...joue(() => import('./nuit/index.js'), 'Nuit', () => import('./nuit/textes.js')), fins: [['fermes', 'Dix secondes'], ['ouverts', 'De bons yeux']] },
   { ...r(12, 'LE FUSIBLE ROUGE', 'Le courant a sauté dix minutes trop tôt.', 'Lune de sang', 'L’infirmerie', '10 à 15 min', 'Siège, lumière, folie'), ...joue(() => import('./fusible/index.js'), 'Fusible', () => import('./fusible/textes.js')), fins: [['rouge', 'La lune dans la lampe'], ['dehors', 'Même pas à moi']] },
   { ...r(13, 'DOSSIER 99', 'Un nom n’est pas venu.', 'Date inconnue', 'Confinement', '10 à 15 min', 'Enfermement, regard, secret'), ...joue(() => import('./dossier/index.js'), 'Dossier', () => import('./dossier/textes.js')), fins: [['dedans', 'Onze jours'], ['dehors', 'La deuxième main']] },
-  r(14, 'TIR AMI', 'Un tir est parti trop tôt.', 'Date incertaine', 'Abysses', '—', 'Armes à feu, doute'),
+  { ...r(14, 'TIR AMI', 'Un tir est parti trop tôt.', 'Date incertaine', 'Abysses', '10 à 15 min', 'Armes à feu, doute'), ...joue(() => import('./tir/index.js'), 'Tir', () => import('./tir/textes.js')), fins: [['tir', 'Trop tôt'], ['baisse', 'Trop gentil']] },
   r(15, 'PISTE ZÉRO', 'Une seconde de retard.', 'La dernière seconde', 'Le ciel rouge', '—', 'Fin du monde'),
 ];
