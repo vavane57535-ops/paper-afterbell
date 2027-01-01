@@ -56,6 +56,7 @@ export const VOIX = {
 };
 VOIX.clara = { ...VOIX.claire, hauteur: 232, debit: 16.2, souffle: .18, melodie: 1.7, attaque: .014 }; // Clara, cassette 14 : on ne fait que l'entendre
 VOIX.silva = { ...VOIX.simon_avant, hauteur: 158, debit: 15.4, souffle: .12, melodie: 1.3 }; // Silva, cassette 05 : sa voix et son grappin
+VOIX.korac = { ...VOIX.soldat, hauteur: 84, debit: 13.2, souffle: .10, melodie: .9, rape: .10 }; VOIX.west = { ...VOIX.daniel, hauteur: 128, debit: 16.4, souffle: .16, melodie: 1.8, rape: .12 }; // Korac et Mister West, cassette 07 : on ne les voit pas
 VOIX.amara = { ...VOIX.alice, hauteur: 188, debit: 15.2, souffle: .26, rape: .18, melodie: 1.1 }; // Amara, cassette 14 : des yeux et une voix
 VOIX.anki = { ...VOIX.sourire, hauteur: 148, debit: 19.4, melodie: 2.4, monte: 3.4 }; // Anki, cassette 14 : rien qu'une voix
 const voix = n => VOIX[n] || VOIX.daniel;

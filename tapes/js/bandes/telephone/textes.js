@@ -1,40 +1,42 @@
 // Tous les textes de la cassette 07. Aucun import : outils/script_dialogues.mjs lit ce fichier tout seul.
 // Règles : une réplique à la fois, douze mots au plus. On joue Miss Grace.
-const G = { v: 'grace', q: 'Miss Grace', canal: 'moi' }, K = { v: 'soldat', q: 'Le capitaine' }, E = { v: 'eleves', q: 'Élève' }, N = { v: 'claire', q: 'Le standard' }, A = { v: 'alice', q: 'Alice' };
+const G = { v: 'grace', q: 'Miss Grace', canal: 'moi' }, K = { v: 'korac', q: 'Korac' }, E = { v: 'eleves', q: 'Élève' }, N = { v: 'annonce', q: 'Le standard' }, A = { v: 'alice', q: 'Alice' }, S = { v: 'simon_avant', q: 'Simon' }, U = { v: 'usayuko', q: 'Usayuko' }, F = { v: 'frigy', q: 'Frigy' }, W = { v: 'west', q: 'Mister West' };
 export const REPLIQUES = {
   // ── la direction
-  K01: { ...K, t: 'On est devant l’école. Trois camions, moteurs coupés.', si: 'au téléphone, avant l’aube' }, G01: { ...G, t: 'Elle dort. Je la vois à la caméra.' }, K02: { ...K, t: 'Alors sortez les élèves. Sans un bruit.' }, G02: { ...G, t: 'Et si elle se réveille ?' }, K03: { ...K, t: 'On ferme la route. Avec vous dedans.' },
-  G03: { ...G, t: 'J’ai coupé la sonnerie de l’école. Il reste les vieux téléphones.' },
+  G01: { ...G, t: 'Les camions. Ils ont encerclé l’école.', si: 'les phares passent sur les vitres' }, G02: { ...G, t: 'Sa porte ne bouge pas. Elle dort.', si: 'à la caméra, la porte d’Alice' },
+  G03: { ...G, canal: 'hp', t: 'Merci de bien sortir de l’école sans faire d’histoire.', si: 'au micro, dans toute l’école' }, G031: { ...G, canal: 'hp', t: 'C’est un conseil.' },
+  G04: { ...G, t: 'Ce téléphone est mort. Je l’ai fracassé contre le mur.', si: 'il sonne quand même' }, N01: { ...N, t: 'Paper School ? Ne quittez pas.', si: 'premier appel' }, G05: { ...G, t: 'Qui est à l’appareil ?' }, N02: { ...N, t: 'Je cherche votre correspondante.' }, G06: { ...G, t: 'Ça sonne. Partout. Elle va entendre.' },
   // ── les classes
-  G04: { ...G, t: 'Debout. Sans parler. On sort.', si: 'dans la classe' }, E01: { ...E, t: 'C’est un exercice, maîtresse ?' }, G05: { ...G, t: 'Oui. Le dernier de l’année.' },
-  G06: { ...G, t: 'Posez ces livres. On s’en va, et on chuchote.', si: 'à la bibliothèque' }, E02: { ...E, t: 'Elle est derrière quelle porte ?' }, G07: { ...G, t: 'Aucune. Marche.' },
-  G08: { ...G, t: 'Dehors. Vous ne courez pas avant les camions.', si: 'dans le hall' }, G09: { ...G, t: 'Il en manque un. Le petit qui joue de la musique.' },
-  E03: { ...E, t: 'J’ai rien touché ! Le téléphone a sonné tout seul !', si: 'dans la salle de musique' }, G10: { ...G, t: 'Tais-toi. Donne ta main.' },
+  G07: { ...G, t: 'Debout. On sort. Et on se tait.', si: 'dans la classe' }, E01: { ...E, t: 'C’est un exercice, Miss Grace ?' }, G08: { ...G, t: 'Oui. Le dernier de l’année.' },
+  S01: { ...S, t: 'On part pas sans Lysia !', si: 'à la bibliothèque' }, G09: { ...G, t: 'Elle est éteinte. Personne ne lui fera de mal.' }, F01: { ...F, t: 'Lâchez-moi, je sais marcher.' }, U01: { ...U, t: 'Viens, Simon. On reviendra la chercher.' }, G10: { ...G, t: 'Vous ne courez pas avant les camions.', si: 'dans le hall' }, S02: { ...S, t: 'C’est qui, tous ces soldats ?' },
+  W01: { ...W, t: 'Claire ! Je peux pas te laisser mourir ici !', si: 'quelque part, derrière les murs' }, W02: { ...W, t: 'T’es ma fille !' }, G11: { ...G, t: 'Silence, West. Par pitié.' }, W03: { ...W, t: 'J’ai laissé Loïc. En salle de musique. Il dort.', si: 'dans le hall, à bout de souffle' },
+  G12: { ...G, t: 'Ne te réveille pas, petit. Surtout pas maintenant.', si: 'le fauteuil roulant' }, W04: { ...W, t: 'Je l’ai. Merci, Miss Grace.', si: 'sur le seuil' },
   // ── les téléphones
-  G11: { ...G, t: 'Un téléphone. Il faut que je décroche avant elle.', si: 'la première sonnerie' }, N01: { ...N, t: 'Paper School ? Ne quittez pas.', si: 'premier appel' }, N02: { ...N, t: 'Ne quittez pas. Je cherche votre correspondant.' }, N03: { ...N, t: 'Merci d’avoir patienté.' },
-  N04: { ...N, t: 'Ne quittez pas. Une dame veut parler à sa fille.', si: 'deuxième appel' }, G12: { ...G, t: 'Laquelle ?' }, N05: { ...N, t: 'Celle qui dort.' },
-  N06: { ...N, t: 'Combien en reste-t-il à l’intérieur ?', si: 'troisième appel' }, G13: { ...G, t: 'Qui est à l’appareil ?' }, N07: { ...N, t: 'Ne quittez pas.' },
-  N08: { v: 'grace', q: 'Ta voix', t: 'Elle dort. Je la vois à la caméra.', si: 'un autre appel : sa propre voix' }, N09: { v: 'grace', q: 'Ta voix', t: 'Et si elle se réveille ?' },
-  G14: { ...G, t: 'Ça a raccroché. Ça va resonner.', si: 'elle a lâché la ligne trop tôt' },
+  G13: { ...G, t: 'Un autre. Il faut que je décroche avant elle.', si: 'la première sonnerie' }, N03: { ...N, t: 'Ne quittez pas. Je vous la cherche.' }, N04: { ...N, t: 'Merci d’avoir patienté.' },
+  N05: { ...N, t: 'Ne quittez pas. Une dame veut parler à sa fille.', si: 'deuxième appel' }, G14: { ...G, t: 'Laquelle ?' }, N06: { ...N, t: 'Celle qui dort.' },
+  N07: { ...N, t: 'Combien en reste-t-il à l’intérieur ?', si: 'troisième appel' }, G15: { ...G, t: 'Je ne vous dirai rien.' }, N08: { ...N, t: 'Ne quittez pas.' },
+  N09: { v: 'grace', q: 'Ta voix', t: 'Sa porte ne bouge pas.', si: 'un autre appel : sa propre voix' }, N10: { v: 'grace', q: 'Ta voix', t: 'Elle dort.' },
+  G16: { ...G, t: 'Ça a raccroché. Ça va resonner.', si: 'elle a lâché la ligne trop tôt' },
   // ── elle se lève
-  G15: { ...G, t: 'Sa porte est ouverte.', si: 'Alice marche en dormant' }, G16: { ...G, t: 'Elle dort encore. Elle n’entend que le bruit.' }, E04: { ...E, t: 'Maîtresse, elle a les yeux fermés.', si: 'l’élève la voit' }, G17: { ...G, t: 'Ne dis rien. Ne cours pas.' },
+  G17: { ...G, t: 'Sa porte est ouverte.', si: 'Alice marche en dormant' }, G18: { ...G, t: 'Elle dort encore. Elle n’entend que le bruit.' }, G19: { ...G, t: 'Ces roues. Doucement.', si: 'le fauteuil grince' },
   A01: { ...A, t: 'Mmh… c’est pour moi ?', si: 'elle marche vers une sonnerie' }, A02: { ...A, t: 'Qui… appelle…' },
   // ── la dernière ligne
-  K04: { ...K, canal: 'hp', t: 'Grace. Ils sont tous dehors. Sortez.', si: 'par les haut-parleurs, tout bas' }, G18: { ...G, t: 'Il y en a encore un qui sonne. Devant sa chambre.' },
-  N10: { ...N, t: 'Merci d’avoir patienté. Je vous la passe.', si: 'le téléphone devant la chambre d’Alice' }, A03: { ...A, t: 'Allô ?' }, A04: { ...A, t: 'Maîtresse ? Pourquoi c’est tout silencieux ?' }, G19: { ...G, t: '…Rendors-toi, Alice.' }, A05: { ...A, canal: 'direct', t: 'Je n’ai jamais aimé quand tout est silencieux.', si: 'juste derrière elle' },
-  G20: { ...G, t: 'L’école s’écroule !', si: 'la fuite' }, G21: { ...G, t: 'La porte. La porte !' },
-  // ── le hall
-  G22: { ...G, t: 'Encore ?', si: 'le téléphone du hall sonne une dernière fois' }, N11: { ...N, t: 'Ne quittez pas.', si: 'elle a décroché' }, A06: { ...A, canal: 'direct', t: 'Merci de m’avoir réveillée.' },
+  K01: { ...K, canal: 'hp', t: 'Grace. Ils sont tous dehors. Sortez.', si: 'par les haut-parleurs, tout bas' }, G20: { ...G, t: 'Il y en a encore un qui sonne. Devant sa chambre.' },
+  N11: { ...N, t: 'Merci d’avoir patienté. Je vous la passe.', si: 'le téléphone devant la chambre d’Alice' }, A03: { ...A, t: 'Allô ?' }, A04: { ...A, t: 'Pourquoi c’est tout silencieux ?' }, G21: { ...G, t: '…Rendors-toi, Alice.' }, A05: { ...A, canal: 'direct', t: 'Je n’ai jamais aimé quand tout est silencieux.', si: 'juste derrière elle' },
+  G22: { ...G, t: 'L’école s’écroule !', si: 'la fuite' }, G23: { ...G, t: 'La porte. La porte !' },
+  // ── le hall, puis le parvis
+  G24: { ...G, t: 'Encore ?', si: 'le téléphone du hall sonne une dernière fois' }, N12: { ...N, t: 'Ne quittez pas.', si: 'elle a décroché' }, A06: { ...A, canal: 'direct', t: 'Merci de m’avoir réveillée.' },
+  K02: { ...K, t: 'Plus un geste ! Les mains en l’air !', si: 'sur le parvis, toutes les armes sur elle' }, K03: { ...K, t: 'Baissez vos armes.' }, G25: { ...G, t: 'Ça fait un bail, Korac.' }, S03: { ...S, t: '…Papa ?', si: 'caché derrière Miss Grace' }, K04: { ...K, t: 'Grace. C’était quoi, ce bruit ?' }, G26: { ...G, t: 'Elle est réveillée.' }, K05: { ...K, t: 'REPLIEZ-VOUS !', si: 'au-dessus du toit, un œil s’ouvre' },
 };
-export const OBJECTIFS = { bureau: 'Réponds au téléphone', classe: 'Va chercher les élèves dans la classe, au sud-ouest', hall: 'Amène-les dans le hall, sans courir', biblio: 'Va chercher les élèves à la bibliothèque', tel: 'Décroche avant qu’elle se réveille !', dernier: 'Trouve le dernier élève, en salle de musique', hall1: 'Ramène-le dans le hall', ligne: 'Décroche le téléphone devant la chambre d’Alice', fuis: 'Cours jusqu’au hall !', sors: 'Sors de l’école', libere: 'Dégage-toi !' };
-export const PISTES = { classe: 'Couloir sud, tout au bout à gauche en sortant de la direction.', hall: 'Le hall est au milieu du couloir sud.', biblio: 'La bibliothèque donne sur les deux couloirs, au nord et au sud.', dernier: 'La salle de musique est dans le couloir nord, à l’ouest.', hall1: 'Le hall est au milieu du couloir sud.', ligne: 'Couloir nord, tout à l’ouest, puis au fond.' };
-export const LETTRES = { liste: { titre: 'Évacuation', l: ['Sans sirène. Sans courir.', '', 'Classe 2 ........ 4', 'Bibliothèque .... 4', 'Musique ......... 1', '', 'Elle n’ouvre pas les yeux.', 'Elle ÉCOUTE.', 'Un téléphone qui sonne', 'suffit.'] } };
-export const INDICES = { liste: 'Elle n’ouvre pas les yeux. Elle écoute.', tel: 'Si je raccroche trop tôt, ça resonne ailleurs.', dort: 'Alice marche en dormant. Elle va vers ce qui sonne.', voix: 'Au téléphone, c’était ma propre voix.', derniere: 'On m’a passé Alice. Elle était derrière moi.' };
-export const CARTONS = [['21 novembre, 5 h 40.', 'Paper School. Il fait encore nuit.'], ['Tu es Miss Grace.', 'Fais sortir tout le monde sans réveiller Alice.']];
+export const OBJECTIFS = { camera: 'Surveille la porte d’Alice à la caméra', micro: 'Fais l’annonce au micro', bureau: 'Décroche', classe: 'Va chercher les élèves dans la classe, au sud-ouest', hall: 'Amène-les dans le hall, sans courir', biblio: 'Va chercher ceux de la bibliothèque', tel: 'Décroche avant qu’elle se réveille !', dernier: 'Trouve Loïc, en salle de musique', hall1: 'Pousse le fauteuil jusqu’au hall', ligne: 'Décroche le téléphone devant la chambre d’Alice', fuis: 'Cours jusqu’au hall !', sors: 'Sors de l’école', mains: 'Lève les mains', libere: 'Dégage-toi !' };
+export const PISTES = { camera: 'Les écrans sont contre le mur, à côté du téléphone cassé.', micro: 'Le micro est posé sur le bureau.', classe: 'Couloir sud, tout au bout à gauche en sortant de la direction.', hall: 'Le hall est au milieu du couloir sud.', biblio: 'La bibliothèque donne sur les deux couloirs, au nord et au sud.', dernier: 'La salle de musique est dans le couloir nord, à l’ouest.', hall1: 'Le hall est au milieu du couloir sud.', ligne: 'Couloir nord, tout à l’ouest, puis au fond.' };
+export const LETTRES = { liste: { titre: 'Évacuation', l: ['21 novembre, le soir.', 'Annonce courte. Pas de sirène.', '', 'Classe 2 ........ 4', 'Bibliothèque .... 4', 'Loïc ............ son fauteuil', '', 'Restent dedans :', 'Daniel, Oliver, Lysia (éteinte).', '', 'Ne pas attirer ALICE.'] } };
+export const INDICES = { liste: 'Tout le monde dehors, sans attirer Alice.', casse: 'Le téléphone que j’ai cassé sonne.', tel: 'Si je raccroche trop tôt, ça resonne ailleurs.', dort: 'Alice marche en dormant. Elle va vers ce qui sonne.', voix: 'Au téléphone, c’était ma propre voix.', derniere: 'On m’a passé Alice. Elle était derrière moi.' };
+export const CARTONS = [['21 novembre, le soir.', 'Les militaires viennent évacuer Paper School.'], ['Tu es Miss Grace, la directrice.', 'Alice dort. Il ne faut pas qu’elle se réveille.']];
 export const CARTONS_FIN = {
-  dehors: [['Miss Grace est sortie la dernière.', 'L’école est tombée derrière elle.'], ['Alice s’est relevée des gravats à l’aube.', 'Elle faisait quinze mètres.'], ['À midi, il n’y avait plus de ville.']],
-  allo: [['On a retrouvé Miss Grace devant la grille.', 'Elle tenait un combiné sans fil au bout.'], ['Elle dit qu’on lui a demandé de ne pas quitter.', 'Elle attend encore.'], ['Alice faisait quinze mètres.', 'À midi, il n’y avait plus de ville.']],
+  dehors: [['L’école devait être vide', 'quand Alice se réveillerait.'], ['Ce soir-là, les camions étaient encore devant.', 'Elle faisait quinze mètres.'], ['Trois sont repartis.', 'Un seul est arrivé.']],
+  allo: [['Dehors, ils ont attendu Miss Grace.', 'Puis le toit s’est soulevé.'], ['On a retrouvé un combiné, sans fil au bout.', 'Il y avait quelqu’un en ligne.'], ['« Ne quittez pas. »']],
 };
 export const AIDES = { pris: 'Elle dort : elle n’a que ses oreilles. Marche accroupi près d’elle.', reveil: 'Décroche vite et garde la ligne jusqu’au bout. Ne cours pas dans les couloirs.', vraie: 'Ne t’arrête pas. Couloir, puis à gauche, puis le hall.', ecrase: 'La poussière tombe avant le plafond : écarte-toi.' };
-export let NOTE_AGETHA = 'Normalement, aucun téléphone ne sonne. Alice se réveille deux semaines plus tard, et l’école est vide. — A.';
+export let NOTE_AGETHA = 'Normalement, le téléphone cassé ne sonne pas. Alice n’est jamais sortie, ce soir-là. — A.';
 export const FINS = { dehors: 'La dernière dehors', allo: 'Ne quittez pas' };
