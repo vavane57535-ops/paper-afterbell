@@ -1316,3 +1316,63 @@ Dans `js/bandes/nuit/textes.js`.
 | V11 | M. Voltage | en face |  | Merci. |
 | B12 | Une élève | en face | la porte ouverte | Regarde, Colt. C’est ça, le ciel. |
 | V12 | M. Voltage | en face | sous la bâche | Celui-là a de bons yeux. On va s’en servir. |
+
+# Cassette 12 : Le fusible rouge
+
+Dans `js/bandes/fusible/textes.js`.
+
+**Écrit à l’écran, début** : Septembre. La lune est rouge. / Tu es Frigy. Un soir de bal, tu as enfermé toute une école.
+
+**Objectifs affichés, un seul à la fois** : Baisse le dernier volet · Mets le fusible dans « infirmerie » · Ferme la porte derrière Elly · Va chercher un fusible à la buanderie · Rentre à l’infirmerie · Tiens dix minutes · Le fusible rouge, ou la porte · Dégage-toi !
+
+## Règles : une réplique à la fois, douze mots au plus. On joue Frigy, la fille adoptive de Hyuto. Elly : « il ».
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| E01 | Elly | en face | au début | Tous les volets sont baissés ? Il en manque un. |
+| F01 | Frigy | à voix basse |  | J’y vais. |
+| E02 | Elly | en face | le volet baissé | Cette nuit, les démons ne reconnaissent plus personne. |
+| E03 | Elly | en face |  | Tant que c’est allumé ici, ils n’entrent pas. |
+| E04 | Elly | en face |  | Et toi, Frigy ? Ça va ? |
+| F02 | Frigy | à voix basse |  | Tant que c’est allumé, ça va. |
+| P01 | Une élève | en face |  | Encore dix minutes, et la lune se couche. |
+| E05 | Elly | en face | le courant saute | Non. Pas maintenant. C’est trop tôt ! |
+| E06 | Elly | en face |  | La machine de Voltage a tout pris. Regarde les fusibles. |
+| F03 | Frigy | à voix basse | devant le tableau | Il en reste un. Pour trois circuits. |
+| E07 | Elly | en face |  | L’infirmerie d’abord. Mets-le. |
+| E08 | Elly | en face | la lumière revient | Je vais relancer le tableau principal. Ferme derrière moi. |
+| E09 | Elly | en face |  | Je taperai trois coups. Trois. Sinon, tu n’ouvres pas. |
+| E10 | Elly | en face |  | Et le rouge, tu n’y touches pas. Il vient de sa machine. |
+| P02 | Une élève | en face | Elly est parti | Frigy… la dernière fois, tu avais fermé les portes. |
+| F04 | Frigy | à voix basse |  | Je sais. Pas ce soir. |
+| F05 | Frigy | à voix basse |  | Il y a un fusible à la buanderie. Je reviens. |
+| F06 | Frigy | à voix basse | dans le couloir, sans lampe | Sans lumière, je l’entends. La lune. |
+| F07 | Frigy | à voix basse | elle la voit | C’est Raven. Mais ses yeux, non. |
+| R01 | Raven | en face | Raven cherche | Petite sœur. |
+| R02 | Raven | en face |  | Papa dit de rentrer. |
+| R03 | Raven | en face | Raven la voit | Te voilà. |
+| F08 | Frigy | à voix basse | le fusible en main | Je l’ai. Vite, la lumière. |
+| Q01 | Un élève | en face | quand elle reste dans le noir | Tes yeux… Frigy, tes yeux ! |
+| F09 | Frigy | à voix basse | presque partie | Rallume. Rallume. Rallume. |
+| P03 | Une élève | en face | Raven à la porte | Ça tape à la porte ! |
+| Q02 | Un élève | en face | la trappe | La trappe ! Ça pousse, en dessous ! |
+| P04 | Une élève | en face | le volet | Le volet ! Il remonte tout seul ! |
+| H01 | Hyuto | en face | derrière le volet | Frigy. C’est papa. |
+| H02 | Hyuto | en face |  | Il fait froid dehors. Tu m’ouvres ? |
+| H05 | Hyuto | en face | quand il entre | Merci, ma fille. |
+| P05 | Une élève | en face | une attaque finie | C’est reparti… C’est parti ? |
+| X01 | Elly ? | en face | deux coups à la porte | C’est Elly. Ouvre, vite. |
+| F10 | Frigy | à voix basse |  | Deux coups. Il avait dit trois. |
+| X02 | Elly | en face | trois coups à la porte | C’est moi ! Ils sont derrière moi ! |
+| E11 | Elly | en face | si on lui ouvre | Merci… Le tableau est mort. Il n’y aura plus rien. |
+| E12 | Elly | en face | si on n’ouvre pas | Frigy ? J’ai tapé trois coups… Frigy ? |
+| P06 | Une élève | en face | à la fin | Ça sent le brûlé. |
+| F11 | Frigy | à voix basse |  | Ils ont grillé. Tous les deux. |
+| H03 | Hyuto | en face | dans le noir | C’est fini, la lumière. Viens, ma fille. |
+| F12 | Frigy | à voix basse |  | Il reste le rouge. Ou il reste la porte. |
+| P07 | Une élève | en face | les dernières secondes | Frigy… on a peur de toi. |
+| P08 | Une élève | en face | le fusible rouge | Ça marche ! Ça… pourquoi c’est rouge ? |
+| F13 | Frigy | à voix basse |  | C’est la lune. J’ai mis la lune dans la lampe. |
+| F14 | Frigy | à voix basse | elle sort | Fermez derrière moi. N’ouvrez à personne. Même pas à moi. |
+| H04 | Hyuto | en face | dans le couloir | Voilà. On rentre à la maison. |
+| F15 | Frigy | à voix basse |  | Oui, papa. |

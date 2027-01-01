@@ -15,7 +15,7 @@ export const BANDES = [
   { ...r(9, 'LE DERNIER POUR CENT', 'Un cri a fait céder quelqu’un.', 'Fin janvier', 'Dans la mémoire de Lysia', '10 à 15 min', 'Panne, solitude, contrôle'), ...joue(() => import('./pourcent/index.js'), 'PourCent', () => import('./pourcent/textes.js')), fins: [['ouverte', 'Elle ouvre toujours'], ['eteinte', 'Quatre secondes']] },
   { ...r(10, 'RESTE EN LIGNE', 'Personne n’a décroché.', 'Le printemps', 'Chez Lun', '10 à 15 min', 'Voix, confusion, solitude'), ...joue(() => import('./ligne/index.js'), 'Ligne', () => import('./ligne/textes.js')), fins: [['raccroche', 'Vingt-deux sonneries'], ['message', 'Après le bip']] },
   { ...r(11, 'SERVICE DE NUIT', 'Un surveillant a fermé les yeux.', 'Août', 'École reconstruite', '10 à 15 min', 'Surveillance, courant, culpabilité'), ...joue(() => import('./nuit/index.js'), 'Nuit', () => import('./nuit/textes.js')), fins: [['fermes', 'Dix secondes'], ['ouverts', 'De bons yeux']] },
-  r(12, 'LE FUSIBLE ROUGE', 'Le courant a sauté dix minutes trop tôt.', 'Lune de sang', 'L’infirmerie', '—', 'Siège, choix difficiles'),
+  { ...r(12, 'LE FUSIBLE ROUGE', 'Le courant a sauté dix minutes trop tôt.', 'Lune de sang', 'L’infirmerie', '10 à 15 min', 'Siège, lumière, folie'), ...joue(() => import('./fusible/index.js'), 'Fusible', () => import('./fusible/textes.js')), fins: [['rouge', 'La lune dans la lampe'], ['dehors', 'Même pas à moi']] },
   r(13, 'DOSSIER 99', 'Un nom n’est pas venu.', 'Date inconnue', 'Confinement', '—', 'Enfermement, secret'),
   r(14, 'TIR AMI', 'Un tir est parti trop tôt.', 'Date incertaine', 'Abysses', '—', 'Armes à feu, doute'),
   r(15, 'PISTE ZÉRO', 'Une seconde de retard.', 'La dernière seconde', 'Le ciel rouge', '—', 'Fin du monde'),
