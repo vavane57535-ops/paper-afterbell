@@ -164,7 +164,7 @@ export function construitSki({ scene, lum }) {
 }
 
 // ── empreintes : des ovales sombres posés sur la neige, tous dans un seul maillage
-function traces(scene, N) {
+export function traces(scene, N) {
   const S = 9, P = new Float32Array(N * S * 3), Nn = new Float32Array(N * S * 3), U = new Float32Array(N * S * 2), K = new Uint8Array(N * S * 4), X = new Uint8Array(N * S * 4), F = []; for (let i = 0; i < N; i++) { for (let k = 0; k < S; k++) { const j = i * S + k; P[j * 3 + 1] = -5; Nn[j * 3 + 1] = 1; K.set(k ? [128, 148, 190, 255] : [84, 100, 142, 255], j * 4); X[j * 4] = 18; } for (let k = 1; k < S; k++) F.push(i * S, i * S + (k % (S - 1)) + 1, i * S + k); }
   const g = new THREE.BufferGeometry(), p = new THREE.BufferAttribute(P, 3), uv = new THREE.BufferAttribute(U, 2); g.setAttribute('position', p); g.setAttribute('normal', new THREE.BufferAttribute(Nn, 3)); g.setAttribute('uv', uv); g.setAttribute('couleur', new THREE.BufferAttribute(K, 4, true)); g.setAttribute('mat4x', new THREE.BufferAttribute(X, 4)); g.setIndex(F); const m = new THREE.Mesh(g, papier()); m.frustumCulled = false; m.userData.sansOmbre = 1; m.material.polygonOffset = true; m.material.polygonOffsetFactor = -2; m.material.polygonOffsetUnits = -2; scene.add(m); let n = 0;
   const col = g.getAttribute('couleur'), rouge = new Uint8Array(N), teint = (i, v) => { if (rouge[i] === v) return; rouge[i] = v; for (let k = 0; k < S; k++) K.set(v ? k ? [92, 14, 18, 255] : [58, 6, 10, 255] : k ? [128, 148, 190, 255] : [84, 100, 142, 255], (i * S + k) * 4); col.needsUpdate = true; };

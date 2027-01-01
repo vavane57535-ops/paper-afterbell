@@ -46,12 +46,14 @@ return false;
     if (!F.mis.infirmerie && F.enMain > 0) return va('tab', F.log.infirmerie); if (F.enMain > 0) return va('tab', F.log[veut || (T.direction && !dOk ? 'direction' : 'couloir')]); if (veut && second && veut !== second) return va('tab', F.log[second]);
     if (T.volet && F.volet < .97) return va('volet', O.volet); if (pOuv) return va('porte', O.porte); if (dOuv) return va('direction', O.direction); a.touche('agir', false); a.touche('objet', false); a.va(...P.tab, { pres: .6 }); return true;
   },
-  // 13 : garde Le Sourire à l'œil quand il est près, cligne quand il est loin, tourne autour du pilier pour ressortir
+  // 13 : garde Le Sourire à l'œil quand il est près, cligne quand il est loin, dégèle près d'un feu, sonne en le regardant
   13: (a, e) => {
-    const { F, J } = a; F.finRobot = a.FIN || 'dehors'; const H = F.sou, d = H.actif ? H.distance : 99; if (F.mort) return false; a.touche('lampe', F.oeil < (d > 9 ? .8 : d > 6 ? .5 : .12) && d > 3.5 || a.K.bas.has('KeyF') && F.oeil < .9 && d > 4); if (e === 'garde' || !H.actif) return false;
+    const { F, J } = a; F.finRobot = a.FIN || 'seul'; const H = F.sou, d = H.actif ? H.distance : 99; if (F.mort) return false; F.auto_ = e === 'minuit' && F.e.fin_ === 'seul'; const act = H.actif && H.vu_ && !F.sauf;
+    a.touche('lampe', act && (F.oeil < (d > 9 ? .8 : d > 6 ? .5 : .10) && d > 3.5 || a.K.bas.has('KeyF') && F.oeil < .9 && d > 4.5)); if (!act) { a.touche('objet', false); return false; }
     if (F.t - (F.rTap || -9) > 5 && d < 2.3 && F.averts < 3) { F.rTap = F.t; a.touche('objet', true); return false; } a.touche('objet', false);
+    if (e === 'minuit' && F.joue) { if (F.inter.tient) { a.touche('agir', true); a.tourne(H.p.x, 2.0, H.p.z, .35); return true; } return false; }
     if (F.inter.tient) { a.touche('agir', true); if (d < 7) a.tourne(H.p.x, 2.2, H.p.z, .4); return true; }
-    if (e === 'cage' && F.finRobot === 'dehors' && !F.e.fin_) { const P = J.p, jd = Math.abs(P.x) < 2.95 && Math.abs(P.z) < 2.95, hd = Math.abs(H.p.x) < 2.95 && Math.abs(H.p.z) < 2.95; if (jd && hd && F.chaud > .3 && !F.rot) { const c = H.p.x >= 0 ? -1 : 1; if (H.p.z > .1 && d > 1.9) { a.arret(); a.touche('agir', false); a.tourne(0, 1.7, -2.7, .3); return true; } F.rot = { c, i: 0 }; } if (F.rot) { const W = [[F.rot.c * 1.7, -1.6], [F.rot.c * 1.7, 1.2], [0, 2.5], [0, 4.4]]; const w = W[F.rot.i]; if (!w || !hd) { F.rot = null; return false; } if (a.d2(...w) < .5) F.rot.i++; else a.va(...w, { court: true }); return true; } } else F.rot = null;
+    if (d < 5 && a.STYLE === 'prudent' && F.t - (F.rVu || -9) > 2.2) { a.arret(); a.tourne(H.p.x, 2.0, H.p.z, .5); if (F.leVoit) F.rVu = F.t; return true; }
     return false;
   },
   // 14 : passe d'un rocher à l'autre quand le faisceau approche, marche près des morts, regarde les yeux violets, tire sur ceux sans ombre
