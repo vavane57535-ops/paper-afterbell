@@ -14,7 +14,11 @@ La référence est [CONCEPTION.md](CONCEPTION.md) : histoire générale, saison,
 | 05 | jouable (0.8) : deux Fen dans l'école, deux fins |
 | 06 | jouable (0.8) : la corde et les quatorze élèves, deux fins |
 | 07 | jouable (0.8) : les téléphones et Alice qui dort, deux fins |
-| 08 à 15 | jaquette, titre et point de bascule écrits, scène à produire |
+| 08 | jouable (0.9) : Alice par la main, deux fins |
+| 09 | jouable (0.9) : sept souvenirs, des ordres tapés, deux fins |
+| 10 | jouable (0.9) : l'appartement en boucle et les objectifs menteurs, deux fins |
+| 11 | jouable (0.9) : neuf caméras, un chariot, des câbles, deux fins |
+| 12 à 15 | jaquette, titre et point de bascule écrits, scène à produire |
 | Finale (Yiero, Agetha, Noa) | écrite dans la conception, à produire après la 15 |
 
 ## Choix faits

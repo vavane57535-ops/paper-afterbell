@@ -1,4 +1,4 @@
-# SPOILERS : les cassettes 01 à 07
+# SPOILERS : les cassettes 01 à 11
 
 Ne lis pas la suite avant d'avoir terminé les cassettes au moins une fois.
 
@@ -178,3 +178,53 @@ Tu es Miss Grace. Trois camions attendent dehors.
 - **Ne quittez pas** : décroche-le.
 
 Dans l'histoire d'origine, aucun téléphone ne sonne. Alice se réveille deux semaines plus tard, dans une école vide.
+
+# La cassette 08
+
+Tu es Simon. Alice est enfermée à l'intérieur d'elle-même, et tu lui tiens la main.
+
+1. **Le couloir** : dans le noir, la main que tu tiens change. Elle est froide, elle ne répond plus : lâche-la (G) et reprends la vraie.
+2. **La chambre** : le levier se baisse à deux mains. Lâche Alice, baisse-le, reprends-la avant que la porte se referme.
+3. **Le bal** : quand la musique s'arrête, ne bouge plus.
+4. **La mine** : Miller chasse au bruit. Deux treuils, et il entend la manivelle.
+5. **L'éclat** : garde E appuyé, avec elle.
+
+- **Les doigts gelés** : tu tiens jusqu'au bout.
+- **Une seconde** : tu lâches.
+
+# La cassette 09
+
+Tu es Lysia, dans sa mémoire. Hyuto efface les pièces une par une.
+
+1. **Les souvenirs** : il y en a sept. Un seul à la fois, jusqu'au coffre de l'entrée. Ce qu'il efface est perdu.
+2. **Les ordres** : BOUGE, VIENS, TOURNE, ÉTEINS. Garde E pour résister.
+3. **Le dernier** : quelqu'un crie derrière la porte d'entrée avec la voix d'Elly.
+
+- **Elle ouvre toujours** : tu ouvres. C'est un téléphone.
+- **Quatre secondes** : tu coupes le courant dans l'atelier.
+
+# La cassette 10
+
+Tu es Lun. Il te faut quatre chiffres pour appeler Agetha. Ce qui est écrit en rouge est toujours faux.
+
+1. **« Il n'y a rien sur le miroir »** : fais couler l'eau chaude.
+2. **« Il n'y a rien derrière toi »** : retourne-toi, regarde la porte d'entrée fermée.
+3. **« Il n'y a personne sous ton lit »** : reste loin, éclaire le mur au-dessus.
+4. **Les ordres** : COURS, ARRÊTE-TOI, RETOURNE-TOI. Ne le fais pas.
+5. **« Éteins ta lampe »** : garde-la, braque-la sur l'autre Lun, et ouvre le frigo.
+6. **Le numéro** : il est dans ton carnet. Le rouge en donne un faux.
+
+- **Vingt-deux sonneries** : tu raccroches.
+- **Après le bip** : tu restes en ligne jusqu'au bout.
+
+# La cassette 11
+
+Tu es gardien de nuit. Une élève sort son ami de l'atelier de M. Voltage, sur un chariot, sous une bâche.
+
+1. **Les caméras** : le chariot s'arrête quand tu le regardes. Regarde ailleurs pour qu'il avance.
+2. **Les câbles** : une caméra brouillée, c'est eux. Va sur une pièce loin du chariot et parle au micro.
+3. **La caméra 9** : quand elle se brouille, ils sont au-dessus de toi. Éteins les écrans, attends, rallume.
+4. **La réserve** : tout au fond du couloir est, lampe éteinte. Abaisse le levier et reviens.
+
+- **Dix secondes** : tu fermes les yeux.
+- **De bons yeux** : tu ouvres la porte.

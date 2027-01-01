@@ -1,6 +1,7 @@
 THE KAATIEVERSE TAPES {VERSION}
-L'introduction et sept cassettes : 01 DANIEL N'EST PAS LÀ, 02 LA DERNIÈRE DANSE, 03 LES TRACES DU RETOUR, 04 QUI EST SHAWN ?,
-05 LAQUELLE DES DEUX ?, 06 QUATORZE, 07 NE QUITTEZ PAS
+L'introduction et onze cassettes : 01 DANIEL N'EST PAS LÀ, 02 LA DERNIÈRE DANSE, 03 LES TRACES DU RETOUR, 04 QUI EST SHAWN ?,
+05 LAQUELLE DES DEUX ?, 06 QUATORZE, 07 NE QUITTEZ PAS, 08 LA PORTE DE L'INTÉRIEUR,
+09 LE DERNIER POUR CENT, 10 RESTE EN LIGNE, 11 SERVICE DE NUIT
 
 LANCER LE JEU
 1. Clic droit sur le zip, puis « Extraire tout ». Le jeu ne démarre pas depuis l'intérieur du zip.
@@ -52,6 +53,22 @@ Cassette 06. Tu es Lysia. Tu ramènes quatorze élèves à travers la forêt, à
 Cassette 07. Tu es Miss Grace. Fais sortir tout le monde sans réveiller Alice.
 - Elle dort, mais elle écoute. Ne cours pas dans les couloirs.
 - Un téléphone sonne : garde E appuyé jusqu'au bout de l'appel. Si tu lâches, il resonne.
+
+Cassette 08. Tu es Simon. Tu es venu chercher Alice, à l'intérieur d'elle.
+- Tiens sa main. G ou clic : la lâcher. Si sa main est froide, ce n'est pas la sienne.
+- Certaines portes demandent deux mains. Lâche-la, mais pas longtemps.
+
+Cassette 09. Tu es Lysia. Il te reste peu de batterie.
+- Porte tes souvenirs un par un jusqu'au coffre, à l'entrée.
+- Quand un ordre s'écrit, ton corps obéit. Garde E appuyé pour résister.
+
+Cassette 10. Tu es Lun. La sortie de l'appartement mène à l'entrée.
+- Quand c'est écrit en rouge, c'est faux. Fais le contraire.
+- F : ta lampe. L'autre Lun ne la supporte pas.
+
+Cassette 11. Tu es gardien de nuit, devant neuf caméras.
+- Le chariot n'avance que si tu regardes ailleurs. Une caméra brouillée : quelque chose est dans la pièce.
+- E : parler au micro pour attirer la chose ailleurs. F : éteindre les écrans, ou ta lampe. Elle sent le courant.
 
 Si tu meurs, la cassette se rembobine jusqu'à l'objectif en cours. Tu gardes tes objets.
 
