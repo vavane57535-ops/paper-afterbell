@@ -75,7 +75,7 @@ return false;
   },
   // l'acte final : tout droit, d'une lueur à l'autre ; on passe par le milieu pour changer de décor
   16: (a, e) => {
-    const { F, J } = a; F.finRobot = 'matin'; if (F.mort || J.fige) return false; const T = F.but_; if (!T || !/^(course|matin)/.test(e)) return false; const p = T.p, loin = J.p.z - p.z, x = loin > 4.2 && Math.abs(J.p.x) > .5 ? 0 : loin > 1.3 ? p.x * .25 : p.x, z = loin > 4.2 && Math.abs(J.p.x) > .5 ? J.p.z - 1.6 : loin > 1.3 ? J.p.z - 2.5 : p.z;
-    const d = Math.hypot(J.p.x - p.x, J.p.z - p.z); if (d < .62 && T.agir) { a.arret(); const k = a.tourne(T.obj.position.x, T.obj.position.y, T.obj.position.z, .45); a.touche('agir', k < .3); return true; } a.touche('agir', false); const k = a.tourne(x, 1.45, z, .4); a.touche('avant', k < .7); a.touche('courir', k < .4 && d > 1.2); return true;
+    const { F, J } = a; F.finRobot = a.FIN || 'matin'; if (e === 'midi' && F.peutGout) { a.touche('agir', a.tourne(F.oDes.position.x, F.oDes.position.y, F.oDes.position.z, .4) < .05); return true; } if (F.mort || J.fige) return false; const T = F.but_; if (!T || !/^(course|choix|matin|soir|seize)/.test(e) ) return false; if (e === 'soir' && T.p.z > J.p.z) { a.touche('agir', false); a.touche('avant', a.tourne(0, 1.45, J.p.z + 3, .4) < .7); return true; } const p = T.p, loin = J.p.z - p.z, x = loin > 4.2 && Math.abs(J.p.x) > .5 ? 0 : loin > 1.3 ? p.x * .25 : p.x, z = loin > 4.2 && Math.abs(J.p.x) > .5 ? J.p.z - 1.6 : loin > 1.3 ? J.p.z - 2.5 : p.z;
+    const d = Math.hypot(J.p.x - p.x, J.p.z - p.z); if (d < .62 && T.agir) { a.arret(); const k = a.tourne(T.obj.position.x, T.obj.position.y, T.obj.position.z, .45); a.touche('agir', k < (e === 'choix' ? .05 : .3)); return true; } a.touche('agir', false); const k = a.tourne(x, 1.45, z, .4); a.touche('avant', k < .7); a.touche('courir', k < .4 && d > 1.2); return true;
   },
 };

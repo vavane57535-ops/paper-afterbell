@@ -168,6 +168,7 @@ s('arcade', Z('borne', 3), boucle=1, v=.24, l=12)
 s('jouet_remonte', Z('jouet_s', 6), v=.45)
 s('guitare_corde', *[Z('guitare', 3 + i, f=f, clair=.4 + .03 * i) for i, f in enumerate((109.1, 147.9, 194.6))], v=.5, fo=1.)
 s('clavier_note', *[Z('clavier', 3 + i, f=f) for i, f in enumerate((220.6, 262.4, 311.9))], v=.45, fo=.4)
+s('peluche_danse', Z('galop_papier', 11), tour=14.545454545, fixe=1, boucle=1, st=1, v=.5, kb=56)
 s('peluche_couine', Z('couineur', 4), v=.45, var=.08)
 # ── cuisine, bains, entrée
 s('grille_pain', M(K(R1 + 'metal_04', g=-4), K(G2 + 'switch_02', r=.7, t=.10), Z('frottement', 72, l=.18, f=(700, 1900), larg=.5, g=-8), Z('neon_b', 7, l=.9, grain=.2, _lp=1500, _t=.14, g=-20), K(R1 + 'spring_04', r=1.1, t=1.08, g=0), K(MB + 'metal_spring_01', r=1.2, t=1.09, g=-7), K(RP + 'metalClick', r=.8, t=1.07, g=-3)), v=.55, var=.04)
