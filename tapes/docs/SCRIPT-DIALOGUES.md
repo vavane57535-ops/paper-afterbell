@@ -1504,3 +1504,62 @@ Dans `js/bandes/tir/textes.js`.
 | K05 | Clara | en face |  | Simon… |
 | Z05 | Alice | en face |  | Tu es trop gentil. Ça m’a toujours énervée. |
 | Y10 | Yiero | en face |  | Plus personne ne changera de camp. |
+
+# Cassette 15 : Piste zéro
+
+Dans `js/bandes/zero/textes.js`.
+
+**Écrit à l’écran, début** : La dernière seconde. L’école, sous un ciel rouge. / Tu es Ashura. Yiero est sorti de toi ce matin.
+
+**Objectifs affichés, un seul à la fois** : Suis le câble rouge, tiens le levier · Suis le câble jaune, tiens le levier · Suis le câble bleu, tiens le levier · Cours à la porte, au bout des câbles · Tire la porte · Écoute Agetha · Dégage-toi !
+
+## Règles : une réplique à la fois, douze mots au plus. On joue Ashura, sur ses rollers, pendant la dernière minute. Yiero parle en capitales, comme dans le RP.
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| G01 | Agetha | par un haut-parleur | au début | Ashura ? C’est Agetha. Tu m’entends ? |
+| H01 | Ashura | à voix basse |  | Ouais. J’suis dans le hall. T’es où ? |
+| G02 | Agetha | par un haut-parleur |  | Derrière la porte, au bout du couloir nord. |
+| G03 | Agetha | par un haut-parleur |  | Trois leviers la bloquent. Et lui, il arrive. |
+| H02 | Ashura | à voix basse |  | Il est où, là ? |
+| G04 | Agetha | par un haut-parleur |  | Regarde dehors. |
+| Y01 | Yiero | en face | dehors | LA RÉCRÉATION EST FINIE, MON ENFANT. |
+| G05 | Agetha | par un haut-parleur | le temps part | Suis le câble rouge. Vite ! |
+| H03 | Ashura | à voix basse | le premier levier | Je le tiens ! C’est bon ? |
+| G06 | Agetha | par un haut-parleur |  | Il faut les trois. En même temps. |
+| H04 | Ashura | à voix basse |  | J’suis tout seul ! |
+| G07 | Agetha | par un haut-parleur |  | Alors on rembobine. |
+| H05 | Ashura | à voix basse | la deuxième boucle | Attends… c’est moi, devant ? |
+| G08 | Agetha | par un haut-parleur |  | C’est ta piste d’avant. Elle refait tout pareil. |
+| G09 | Agetha | par un haut-parleur |  | Laisse-la tenir le rouge. Toi, prends le jaune. |
+| Y02 | Yiero | en face | le deuxième levier | TU RECOMMENCES. MOI, JE ME SOUVIENS. |
+| H06 | Ashura | à voix basse |  | Dépêche, dépêche… |
+| H07 | Ashura | à voix basse | la troisième boucle | Agetha. Y en a trois, là. |
+| G10 | Agetha | par un haut-parleur |  | Trois ? Non. Tu n’en as enregistré que deux. |
+| F01 | Ashura ? | en face | celui qui est en trop | Attends-moi. |
+| G11 | Agetha | par un haut-parleur |  | Il suit tes pas. Ne t’arrête pas ! |
+| G12 | Agetha | par un haut-parleur | la troisième boucle | Le bleu ! Le dernier ! |
+| F02 | Ashura ? | en face | il rattrape | On est pareils, toi et moi. |
+| Y03 | Yiero | en face | le troisième levier | NOUS SOMMES PAREILS, MON ENFANT ! |
+| H08 | Ashura | à voix basse | on se dégage | Lâche-moi ! |
+| G13 | Agetha | par un haut-parleur | la dernière boucle | Les trois vont tenir. Cours à la porte ! |
+| H09 | Ashura | à voix basse |  | Il est où, l’autre ? |
+| G14 | Agetha | par un haut-parleur |  | Ne te retourne pas. |
+| H10 | Ashura | à voix basse | à la porte | Ouvre ! Agetha, ouvre ! |
+| G15 | Agetha | par un haut-parleur |  | Tire de ton côté ! Encore ! |
+| G16 | Agetha | en face | la porte ouverte | Une seconde. Il nous reste une seconde. |
+| G17 | Agetha | en face |  | Donne ta main ! |
+| H11 | Ashura | à voix basse |  | Et si je la lâche, qui la tient ? |
+| H12 | Ashura | à voix basse | on passe | Tire-moi de là ! |
+| G18 | Agetha | en face |  | Je ferme ! |
+| G19 | Agetha | en face |  | Non. Non, non… sa main ! |
+| Y04 | Yiero | en face |  | UNE SECONDE TROP TARD. |
+| H13 | Ashura | à voix basse | on reste | Ferme ! J’le retiens, ferme ! |
+| G20 | Agetha | en face |  | Je reviendrai te chercher. |
+| H14 | Ashura | à voix basse |  | C’est bon. C’est fini. Il est resté derrière. |
+| F03 | Ashura ? | en face |  | Derrière quoi ? |
+| Y05 | Ashura | en face |  | J’ÉTAIS DÉJÀ DE CE CÔTÉ. |
+| H15 | Ashura | à voix basse | la main tombe | L’ombre, par terre… freine ! |
+| G21 | Agetha | par un haut-parleur | le temps | Trente secondes. |
+| G22 | Agetha | par un haut-parleur | le temps | Dix secondes ! |
+| G23 | Agetha | par un haut-parleur | le temps est fini | Trop tard. Je te remets au début. |

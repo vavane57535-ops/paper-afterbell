@@ -18,5 +18,5 @@ export const BANDES = [
   { ...r(12, 'LE FUSIBLE ROUGE', 'Le courant a sauté dix minutes trop tôt.', 'Lune de sang', 'L’infirmerie', '10 à 15 min', 'Siège, lumière, folie'), ...joue(() => import('./fusible/index.js'), 'Fusible', () => import('./fusible/textes.js')), fins: [['rouge', 'La lune dans la lampe'], ['dehors', 'Même pas à moi']] },
   { ...r(13, 'DOSSIER 99', 'Un nom n’est pas venu.', 'Date inconnue', 'Confinement', '10 à 15 min', 'Enfermement, regard, secret'), ...joue(() => import('./dossier/index.js'), 'Dossier', () => import('./dossier/textes.js')), fins: [['dedans', 'Onze jours'], ['dehors', 'La deuxième main']] },
   { ...r(14, 'TIR AMI', 'Un tir est parti trop tôt.', 'Date incertaine', 'Abysses', '10 à 15 min', 'Armes à feu, doute'), ...joue(() => import('./tir/index.js'), 'Tir', () => import('./tir/textes.js')), fins: [['tir', 'Trop tôt'], ['baisse', 'Trop gentil']] },
-  r(15, 'PISTE ZÉRO', 'Une seconde de retard.', 'La dernière seconde', 'Le ciel rouge', '—', 'Fin du monde'),
+  { ...r(15, 'PISTE ZÉRO', 'Une seconde de retard.', 'La dernière seconde', 'Le ciel rouge', '8 à 12 min', 'Fin du monde, doubles'), ...joue(() => import('./zero/index.js'), 'Zero', () => import('./zero/textes.js')), fins: [['passe', 'Trois doigts'], ['reste', 'Du mauvais côté']] },
 ];

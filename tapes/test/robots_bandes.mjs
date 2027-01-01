@@ -56,4 +56,8 @@ export const ROBOTS = {
     const H = F.chasseurs.filter(h => h.visible && !h.brule && (h.m === 'traque' || h.poste && !h.poste.vrai && h.poste.l.k > .3 && h.poste.tF > 3)).sort((x, y) => x.distance - y.distance)[0]; if (H && F.e.cart > 0 && H.distance < 11 && F.espace.voit(F.cam.position, { x: H.p.x, y: 1, z: H.p.z, clone() { return this; } })) { a.arret(); a.touche('agir', false); const k = a.tourne(H.p.x, 1.05, H.p.z, .5); if (k < .05) tirer(); return true; }
     const M = e === 'chute' && F.armeOn ? F.murs.un : e === 'yeux' ? F.murs.trois : null, y = M && !F.sauf && (e === 'chute' ? F.surOeil : !F.gens.ashura.visible) && M.yeux.find(y => y.vif && y.ouv > .8) ; if (y && F.e.cart > 0 && Math.abs(J.p.z - y.z) < 6) { a.arret(); const k = a.tourne(y.x, y.y, y.z, .5); if (k < .03) tirer(); return true; } return false;
   },
+  // la boucle : on file au levier, on s'arrête devant une ombre, on tient
+  15: (a, e) => {
+    const { F, J } = a; F.finRobot = a.FIN || 'passe'; if (F.mort) return false; const C = F.coup; if (C && C.ici < 2 && !F.tenu && !F.tirePorte) { const d = Math.hypot(J.p.x - C.x, J.p.z - C.z); if (d < 2.7) { a.arret(); if (d < 1.7) { a.tourne(J.p.x * 2 - C.x, 1.4, J.p.z * 2 - C.z, 1); a.touche('avant', true); } return true; } } if (F.tenu) { a.arret(); a.touche('agir', true); return true; } return false;
+  },
 };
