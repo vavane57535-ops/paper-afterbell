@@ -43,51 +43,54 @@ Cassette 04. Tu te réveilles dans un laboratoire. On te dit que tu t'appelles A
 - Yeux coupés, accroupi, immobile : il ne te trouve pas.
 - S'il t'attrape, martèle E.
 
-Cassette 05. Tu es Simon. Il y a deux Fen dans l'école, et une seule est la vraie.
-- Toque et écoute : la vraie répond deux coups. L'autre en répond trois.
-- G ou clic : un flash en pleine face arrête la fausse quelques secondes. Ne flashe pas la vraie.
+Cassette 05. Tu es Simon. Une autre Fen est entrée dans l'école, et quatre élèves sont cachés.
+- G ou clic : un flash en pleine face l'arrête cinq secondes. Il n'y en a pas beaucoup.
+- Accroupi, elle t'entend moins. Ferme les portes derrière toi.
 
-Cassette 06. Tu es Lysia. Tu ramènes quatorze élèves à travers la forêt, à la corde.
-- Ne te retourne pas quand il fait noir, même si on t'appelle. Sous une lanterne, tu peux.
+Cassette 06. Tu es Lysia. Tu ramènes les élèves à travers la forêt, à la corde.
+- Ne te retourne pas, même si on t'appelle.
 - G ou clic : tirer sur la corde. Ils répondent un par un. Compte.
 
 Cassette 07. Tu es Miss Grace. Fais sortir tout le monde sans réveiller Alice.
 - Elle dort, mais elle écoute. Ne cours pas dans les couloirs.
-- Un téléphone sonne : garde E appuyé jusqu'au bout de l'appel. Si tu lâches, il resonne.
+- Un téléphone sonne : garde E appuyé jusqu'au bout de l'appel. Si tu lâches, ça resonne ailleurs.
 
-Cassette 08. Tu es Simon. Tu es venu chercher Alice, à l'intérieur d'elle.
-- Tiens sa main. G ou clic : la lâcher. Si sa main est froide, ce n'est pas la sienne.
-- Certaines portes demandent deux mains. Lâche-la, mais pas longtemps.
+Cassette 08. Tu es Simon. Alice et toi, vous cherchez un fragment.
+- G ou clic : prendre ou lâcher sa main. Si la voix vient d'ailleurs que la main, ce n'est pas la sienne.
+- Un trait rouge te suit : il se fige juste avant le tir.
 
-Cassette 09. Tu es Lysia. Il te reste peu de batterie.
+Cassette 09. Tu es Lysia. Ce n'est pas toi qui commandes ton corps.
+- Martèle E pour résister aux ordres.
 - Porte tes souvenirs un par un jusqu'au coffre, à l'entrée.
-- Quand un ordre s'écrit, ton corps obéit. Garde E appuyé pour résister.
 
-Cassette 10. Tu es Lun. La sortie de l'appartement mène à l'entrée.
+Cassette 10. Tu es Lun.
 - Quand c'est écrit en rouge, c'est faux. Fais le contraire.
-- F : ta lampe. L'autre Lun ne la supporte pas.
+- F : ouvrir l'œil d'Aduz. L'Entité ne supporte pas sa lumière. Referme-le entre deux.
 
 Cassette 11. Tu es gardien de nuit, devant neuf caméras.
 - Le chariot n'avance que si tu regardes ailleurs. Une caméra brouillée : quelque chose est dans la pièce.
-- E : parler au micro pour attirer la chose ailleurs. F : éteindre les écrans, ou ta lampe. Elle sent le courant.
+- E : parler au micro pour l'attirer ailleurs. F : éteindre les écrans, ou ta lampe. Ça sent le courant.
 
-Cassette 12. Tu es Frigy, une nuit de Lune de sang. L'infirmerie doit tenir dix minutes.
-- Trois circuits, deux fusibles : « couloir » ferme la porte, « sous-sol » ferme la trappe, « infirmerie » allume la lumière. Sans lumière, la lune t'appelle.
-- Un fusible se retire et se remet ailleurs. Une porte tient aussi si tu es contre elle.
+Cassette 12. Tu es Elly, une nuit de Lune de sang. L'infirmerie doit tenir.
+- E maintenu : retirer un fusible, ou le mettre ailleurs. Il n'y en a pas pour tout.
+- Une porte tient aussi si tu es contre elle. Ta lampe éclaire, mais elle se voit.
+- Clic : une fléchette. De tout près.
 
-Cassette 13. Tu es le Bélier Noir, dans un bunker.
-- Il ne bouge pas tant que tu le regardes. Ton œil sèche : cligne quand il est loin, jamais quand il est près.
-- Les lecteurs veulent une main chaude. Tiens le gros tuyau rouge.
+Cassette 13. Tu es le Bélier Noir.
+- Il ne bouge pas tant que tu le regardes. Ton œil sèche : F pour le fermer, quand il est loin. Près d'un feu, il dégèle.
+- G : rugir. Trois fois, pas plus.
 
-Cassette 14. Tu es Simon, avec un pistolet et peu de cartouches.
-- On t'appelle dans la brume. Allume un feu et regarde l'ombre au mur : elle dit si c'est un vrai.
-- Un vrai donne des cartouches. Un faux te mange.
+Cassette 14. Tu es Simon, dans les Abysses.
+- Il fait noir. Clic : lancer un éclat de lumière.
+- Quand l'œil te cherche, reste derrière un rocher. Ceux qui n'ont pas d'ombre mentent.
 
-Cassette 15. Tu es Ashura, en rollers, contre la montre.
-- Trois leviers à tenir en même temps, et tu es seul. À chaque tour, ton tour d'avant recommence avec toi.
+Cassette 15. Tu es Ashura, en rollers, dans le Royaume du vide.
+- Trois chaînes à tenir en même temps, et tu es seul. À chaque tour, ton tour d'avant recommence avec toi.
 - Une ombre grandit par terre : sors de là, une main tombe.
 
-L'acte final. Il part tout seul quand les quinze cassettes ont été vues. Dès que la 15 est vue, il est aussi dans la liste (Tab).
+L'acte final. Il part tout seul après la cassette 15. Il est aussi dans la liste (Tab). Il a deux fins, et l'on peut revenir au dernier choix.
+
+Sur le bureau, il y a une peluche. Clique dessus.
 - Va droit sur chaque lueur dorée et garde E appuyé. Ne ralentis pas.
 
 Si tu meurs, la cassette se rembobine jusqu'à l'objectif en cours. Tu gardes tes objets.

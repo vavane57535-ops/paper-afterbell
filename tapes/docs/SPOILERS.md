@@ -1,4 +1,4 @@
-# SPOILERS : les cassettes 01 à 11
+# SPOILERS : les quinze cassettes et les deux vraies fins
 
 Ne lis pas la suite avant d'avoir terminé les cassettes au moins une fois.
 
@@ -139,146 +139,175 @@ Dans l'histoire d'origine, Ashura tient tête à Hyuto et défend Raven, qui dev
 
 # La cassette 05
 
-Tu es Simon. Alice n'a pas ouvert sa porte, et l'autre Fen est restée dans l'école.
+Tu es Simon, le 9 février. Tu reviens du monde coloré et quelque chose t'a suivi : une autre Fen.
 
-1. **Les quatre élèves cachés** : toque, écoute la réponse, puis ramène chacun à la cantine. Deux coups, c'est Fen. Trois coups, recule.
-2. **L'appât** : elle arrive par le couloir est, derrière toi. Cours vers l'ouest, jusqu'à la porte d'Alice.
-3. **La porte** : Alice n'ouvre pas. Deux Fen se battent devant toi, et il ne te reste qu'un flash.
+1. **Les quatre élèves** : l'armoire de la classe 2, la salle de musique, la salle de maths, la direction. Ramène-les un par un à la cantine. Accroupi, elle t'entend moins. Quand elle s'arrête, c'est un piège : un élève peut sortir vers elle, rattrape-le.
+2. **L'appât** : sors, attire-la, et cours jusqu'à la porte d'Alice. Garde un flash.
+3. **La porte** : tu frappes, Alice n'ouvre pas. Deux Fen se battent devant toi.
 
-- **Tu as reconnu Fen** : flashe la fausse.
-- **Deux coups** : flashe la vraie, ou ne choisis pas.
+- **Tu as reconnu Fen** : aveugle l'autre. Fen ne parle pas, ne sourit pas, et ne laisse pas de couleur derrière elle.
+- **Ce n'était pas l'autre** : aveugle la vraie, ou n'aveugle personne.
 
-Dans l'histoire d'origine, Alice ouvre et met la fausse Fen dehors.
+Dans l'histoire d'origine, Alice ouvre et met l'autre Fen dehors.
 
 # La cassette 06
 
-Tu es Lysia. Bélier Noir est devant, quatorze élèves tiennent la corde derrière toi.
+Tu es Lysia, le 16 août, enfermée avec douze élèves dans un laboratoire sous la forêt.
 
-1. **La marche** : suis le chemin, ne te retourne pas. Tire sur la corde pour compter. Sous la lanterne, tu peux regarder.
-2. **Celui qui passe** : accroupi, immobile, jusqu'à ce que Bélier le dise.
-3. **Celui qui est resté** : recule vers lui sans te retourner.
-4. **La clairière** : ils sont quinze. Celui de trop ne tremble pas, et il répète ce que tu dis. Laisse-le avec G.
-5. **La course**, puis ferme la grille.
+1. **L'encre** : attends, puis cours vers la lumière bleue. Accroupis-toi sous les poutres et soulève celle de Frigy.
+2. **La forêt** : suis le chemin sans te retourner. Tire sur la corde pour compter. Quand quelque chose passe devant, accroupi et immobile.
+3. **Celui qui reste derrière** : recule jusqu'à lui.
+4. **La clairière** : ils sont quinze. Celui qui est de trop répète ce que tu dis.
+5. **La course** : tends la main derrière toi, fais-les entrer, ferme la grille.
 
 - **Treize** : tu as laissé le bon.
 - **Quinze** : tu as laissé un élève.
 
-Dans l'histoire d'origine, personne ne se retourne, et Bélier Noir rentre à l'aube.
+Dans l'histoire d'origine, personne ne se retourne et ils rentrent tous.
 
 # La cassette 07
 
-Tu es Miss Grace. Trois camions attendent dehors.
+Tu es Miss Grace, le 21 novembre. Les militaires évacuent l'école.
 
-1. **La classe, puis la bibliothèque** : emmène les élèves dans le hall en marchant. À chaque sonnerie, va décrocher et garde la ligne jusqu'au bout.
-2. **Le dernier élève** : il est en salle de musique. Alice marche en dormant. Accroupis-toi près d'elle, et ne reste pas à côté d'un téléphone qui sonne.
-3. **La dernière ligne** : le téléphone devant sa chambre.
-4. **La fuite** : le couloir, à gauche, puis le hall. La poussière tombe avant le plafond.
+1. **Le bureau** : regarde la porte d'Alice à la caméra, fais l'annonce. Puis le téléphone que tu as cassé sonne.
+2. **La classe, la bibliothèque** : emmène les élèves dans le hall, en marchant. À chaque sonnerie, décroche et garde la ligne jusqu'au bout.
+3. **Loïc**, en salle de musique : pousse son fauteuil jusqu'au hall. Alice marche en dormant, elle va vers ce qui sonne.
+4. **La dernière ligne**, devant sa chambre. Puis la fuite : le couloir, à gauche, le hall. La poussière tombe avant le plafond.
 
-- **La dernière dehors** : sors, sans t'occuper du téléphone du hall.
-- **Ne quittez pas** : décroche-le.
+- **La dernière dehors** : sors sans décrocher.
+- **Ne quittez pas** : décroche celui du hall.
 
-Dans l'histoire d'origine, aucun téléphone ne sonne. Alice se réveille deux semaines plus tard, dans une école vide.
+Dans l'histoire d'origine, aucun téléphone ne sonne.
 
 # La cassette 08
 
-Tu es Simon. Alice est enfermée à l'intérieur d'elle-même, et tu lui tiens la main.
+Tu es Simon, le 6 avril, dans un cabaret sous la ville. Alice est cachée sous une nappe.
 
-1. **Le couloir** : dans le noir, la main que tu tiens change. Elle est froide, elle ne répond plus : lâche-la (G) et reprends la vraie.
-2. **La chambre** : le levier se baisse à deux mains. Lâche Alice, baisse-le, reprends-la avant que la porte se referme.
-3. **Le bal** : quand la musique s'arrête, ne bouge plus.
-4. **La mine** : Miller chasse au bruit. Deux treuils, et il entend la manivelle.
-5. **L'éclat** : garde E appuyé, avec elle.
+1. **Le blackjack** : joue, et perds bruyamment. Rejoins Alice derrière la scène.
+2. **Le noir** : prends sa main. Si la voix vient d'ailleurs que la main, lâche.
+3. **Miller** : de pilier en pilier. Le trait rouge se fige juste avant le tir. Près de lui, lâche Alice, elle fait le reste.
+4. **Lun** : dos au gouffre, face à Miller, laisse-le charger.
+5. **Alice** : elle frappe, avance ; elle se tourne, plus un geste. Pose ta main sur la sienne et brisez le fragment.
 
 - **Les doigts gelés** : tu tiens jusqu'au bout.
 - **Une seconde** : tu lâches.
 
+Dans l'histoire d'origine, il ne lâche pas, et elle ressort avec lui.
+
 # La cassette 09
 
-Tu es Lysia, dans sa mémoire. Hyuto efface les pièces une par une.
+Tu es Lysia, le 29 mars. Hyuto tape des ordres, ton corps obéit.
 
-1. **Les souvenirs** : il y en a sept. Un seul à la fois, jusqu'au coffre de l'entrée. Ce qu'il efface est perdu.
-2. **Les ordres** : BOUGE, VIENS, TOURNE, ÉTEINS. Garde E pour résister.
-3. **Le dernier** : quelqu'un crie derrière la porte d'entrée avec la voix d'Elly.
+1. **La rue** : martèle E pour freiner. Usayuko doit te rattraper.
+2. **La mémoire** : sept souvenirs, un à la fois, jusqu'au coffre de l'entrée. Ce que Hyuto efface ne revient pas. « Ne bouge pas » : résiste, puis casse la ligne de vue.
+3. **Le dernier pour cent** : quelqu'un crie derrière la porte avec la voix d'Elly.
 
-- **Elle ouvre toujours** : tu ouvres. C'est un téléphone.
+- **Elle ouvre toujours** : tu ouvres. C'est un enregistrement.
 - **Quatre secondes** : tu coupes le courant dans l'atelier.
+
+Dans l'histoire d'origine, personne n'écoute le cri, et au matin elle est libre.
 
 # La cassette 10
 
-Tu es Lun. Il te faut quatre chiffres pour appeler Agetha. Ce qui est écrit en rouge est toujours faux.
+Tu es Lun, le 13 avril, dans le grand village abandonné. Ce qui est écrit en rouge est toujours faux : fais le contraire.
 
-1. **« Il n'y a rien sur le miroir »** : fais couler l'eau chaude.
-2. **« Il n'y a rien derrière toi »** : retourne-toi, regarde la porte d'entrée fermée.
-3. **« Il n'y a personne sous ton lit »** : reste loin, éclaire le mur au-dessus.
-4. **Les ordres** : COURS, ARRÊTE-TOI, RETOURNE-TOI. Ne le fais pas.
-5. **« Éteins ta lampe »** : garde-la, braque-la sur l'autre Lun, et ouvre le frigo.
-6. **Le numéro** : il est dans ton carnet. Le rouge en donne un faux.
+1. **La leçon d'Aduz** : évite les piques et les cubes, puis écoute Simon et Alice.
+2. **Le village** : les deux routes se rejoignent.
+3. **L'hôpital** : trouve les quatre chiffres d'Agetha. Le bon numéro est dans ton carnet, le rouge en donne un faux.
+4. **L'Entité** : elle était sous le lit, avec ton visage. Braque l'œil d'Aduz sur elle, et referme-le entre deux.
+5. **L'appel** : vingt-deux sonneries.
 
 - **Vingt-deux sonneries** : tu raccroches.
-- **Après le bip** : tu restes en ligne jusqu'au bout.
+- **Après le bip** : tu restes jusqu'au bout.
+
+Dans l'histoire d'origine, Agetha décroche.
 
 # La cassette 11
 
-Tu es gardien de nuit. Une élève sort son ami de l'atelier de M. Voltage, sur un chariot, sous une bâche.
+Tu es le gardien de nuit, le 7 août. Blue sort Colt de l'atelier de M. Voltage, sur un chariot, sous une bâche.
 
-1. **Les caméras** : le chariot s'arrête quand tu le regardes. Regarde ailleurs pour qu'il avance.
-2. **Les câbles** : une caméra brouillée, c'est eux. Va sur une pièce loin du chariot et parle au micro.
-3. **La caméra 9** : quand elle se brouille, ils sont au-dessus de toi. Éteins les écrans, attends, rallume.
-4. **La réserve** : tout au fond du couloir est, lampe éteinte. Abaisse le levier et reviens.
+1. **Les caméras** : le chariot s'arrête quand tu le regardes. Regarde ailleurs.
+2. **Les câbles** : une caméra brouillée, ils sont dans la pièce. Va loin du chariot et parle au micro.
+3. **La caméra 9** : ils sont au-dessus de toi. Éteins les écrans, ne bouge plus, rallume.
+4. **La réserve** : va couper le verrou, lampe éteinte, sans toucher les câbles.
+5. **Le hall**, puis la porte.
 
 - **Dix secondes** : tu fermes les yeux.
-- **De bons yeux** : tu ouvres la porte.
+- **De bons yeux** : tu ouvres. Pousse Colt jusqu'au portail, et débranche-le quand ça l'attrape.
+
+Dans l'histoire d'origine, elle l'a fait en plein jour.
 
 # La cassette 12
 
-Tu es Frigy, une nuit de Lune de sang. Tu te gardes d'eux autant que tu les gardes.
+Tu es Elly, le 27 mars, une nuit de Lune de sang.
 
-1. **Le volet et le tableau** : baisse le dernier volet, mets le fusible dans « infirmerie ».
-2. **La buanderie** : Elly reste. Tu passes par la classe, tu évites Raven, lampe éteinte quand il est proche.
-3. **Dix minutes** : « couloir » pour la porte, « sous-sol » pour la trappe, « infirmerie » pour la lumière. Elly tape trois coups ; deux, ce n'est pas lui.
-4. **Le fusible rouge** : il vient de la machine de Voltage.
+1. **Avant** : baisse le volet, ouvre à Simon, va chercher Lysia au bout du couloir, ramène-la, répare-la.
+2. **Le courant saute** : trois coups, c'est Simon. Mets le fusible dans « infirmerie », va chercher l'autre à la cuisine.
+3. **Le siège** : « couloir » ferme la porte du couloir, « direction » celle du bureau. Une porte tient aussi si tu es contre elle. Sans lumière, Hyuto parle dans la tête de Lysia.
+4. **Le choix** : le fusible rouge, c'est celui de Lysia.
 
-- **La lune dans la lampe** : tu mets le fusible rouge.
-- **Même pas à moi** : tu sors et tu fermes derrière toi.
+- **C'est qui, Lysia ?** : tu prends son fusible.
+- **Six fléchettes** : tu lui rends, et tu tiens le couloir. Les fléchettes n'endorment que de tout près.
+
+Dans l'histoire d'origine, le courant tient toute la nuit.
 
 # La cassette 13
 
-Tu es le Bélier Noir. Personne ne sait que tu es là.
+Tu es le Bélier Noir, le 7 septembre, à l'entrée de la forêt enneigée.
 
-1. **La porte 99** : elle veut une main chaude. Le tuyau rouge est à la chaufferie, à l'est.
-2. **Les deux noms** : un dossier à la réserve, un à la salle d'observation.
-3. **Les archives**, à l'ouest, puis le 99 sur la table du fond.
-4. **La cellule** : attire-le dedans et tourne autour du pilier. Il faut une main de chaque côté pour la fermer.
+1. **Les trois feux**, puis la feuille : il faut être deux.
+2. **Les trois clochettes** de la petite. Le Sourire n'avance que si tu ne le regardes pas. Ferme l'œil quand il est loin, dégèle-le près d'un feu.
+3. **Le dossier**, sur la souche.
+4. **La mélodie** : sonne-la en le regardant. Personne n'est venu t'aider.
 
-- **Onze jours** : tu la fermes de l'intérieur.
-- **La deuxième main** : tu la fermes du dehors. Quelqu'un a posé l'autre main.
+- **Un chapeau dans la neige** : tu chantes, seul.
+- **Le deuxième nom** : tu écris son nom à lui.
+
+Dans l'histoire d'origine, quelqu'un est venu.
 
 # La cassette 14
 
-Tu es Simon, dans les Abysses, avec Alice.
+Tu es Simon, le 17 avril. Un portail s'est ouvert sous Alice, tu as sauté derrière.
 
-1. **Les voix dans la brume** : allume le feu avant de donner la main. L'ombre ment rarement.
-2. **Les trois yeux** : tire quand ils s'ouvrent.
-3. **La grande salle** : une ombre est penchée sur Alice. On entend une clochette : c'est Clara, elle veut changer de camp. Yiero te dit de tirer.
+1. **L'œil** : il te cherche. Attends derrière un rocher que sa lumière passe.
+2. **Les morts** : marche, ne cours pas vers eux. Réveille Alice.
+3. **Amara** : reste sous les tentacules d'Alice. Quand la pluie s'arrête, elle est derrière toi : regarde-la. Puis vise les yeux violets, pas Alice.
+4. **L'arène** : protège les élèves. Ceux qui n'ont pas d'ombre mentent.
+5. **La clochette** : Clara veut changer de camp. Yiero te dit de tirer.
+6. **La fuite** : tout droit, jusqu'à l'œil. Arrête-toi seulement devant un nœud rouge.
 
 - **Trop tôt** : tu tires.
-- **Trop gentil** : tu baisses ton arme, et Alice la ramasse.
+- **La clochette** : tu baisses les mains.
+
+Dans l'histoire d'origine, Clara arrive avant le portail.
 
 # La cassette 15
 
-Tu es Ashura. Agetha te rend une minute, quatre fois.
+Tu es Ashura, le 21 mai, dans le Royaume du vide. Simon est empoisonné.
 
-1. **Le rouge** (la réserve), **le jaune** (le gymnase), **le bleu** (la classe) : un levier par tour. Tes tours d'avant tiennent les autres.
-2. **Le quatrième** : ce n'est pas toi. Il suit ta trace et il se rapproche.
-3. **La porte** : il manque une seconde.
+1. **Simon** : porte-le jusqu'à la lumière, puis lance-le.
+2. **Les trois chaînes** : rouge, dorée, violette. Une fois une chaîne tenue, le temps file. Tes pistes d'avant refont ce que tu as fait et tiennent les autres.
+3. **Celui qui est en trop** suit tes pas. Ne reviens pas en arrière.
+4. **La porte** : tire, puis choisis.
 
-- **Trois doigts** : tu passes, la porte se ferme trop tard.
-- **Du mauvais côté** : tu restes, elle se ferme à temps.
+- **Trois doigts** : tu passes. Agetha ferme une seconde trop tard.
+- **Du mauvais côté** : tu te lâches, et tu restes dedans.
+
+Dans l'histoire d'origine, Agetha arrive à temps.
 
 # L'acte final
 
-Tu es Noa. Les démons ont trouvé la pièce. On court dans les quinze bandes, mises bout à bout, et on remet chaque détail à sa place.
+Tu es Noa. On traverse les bandes, mises bout à bout, et on remet chaque détail à sa place.
 
-01 ouvrir à Daniel · 02 faire entrer Fen · 03 recoller le mot · 04 parler à Raven · 05 rallumer la lampe · 06 avancer sans se retourner · 07 débrancher le téléphone · 08 tenir la main d'Alice · 09 arracher le haut-parleur · 10 décrocher · 11 crier dans le micro · 12 relever le fusible · 13 ouvrir la cellule · 14 baisser l'arme de Simon · 15 fermer la porte, tous ensemble, une seconde plus tôt.
+01 ouvrir à Daniel · 02 ôter la chaîne · 03 recoller le mot · 04 dire quelque chose à Raven · 05 frapper chez Alice · 06 avancer sans se retourner · 07 arracher le fil du téléphone · 08 ne pas lâcher sa main · 09 couper le cri · 10 raccrocher · 11 lever le rideau · 12 relever le fusible · 13 sonner la cloche · 14 baisser l'arme de Simon · 15 fermer la porte, tous ensemble, une seconde plus tôt.
 
-**Une pièce sans porte** : tout le monde rentre, personne ne se souvient. Agetha reste dans la pièce pour la garder, et la porte disparaît. Au bout du couloir de l'école, il n'y a qu'un mur. Pose la main dessus.
+Après la porte, il reste deux choses dans la pièce : Agetha, et une seizième cassette.
+
+- **Bonne fin, « Une place à table »** : dis au revoir à Agetha et pars. Noa se réveille à l'école. Tout le monde est là. Le midi, on lui a gardé une place. Le soir, il pose la main sur un mur sans savoir pourquoi, et il rejoint les autres.
+- **Mauvaise fin, « La seizième »** : mets la seizième cassette. C'est Noa qui est dessus. L'école est vide, la porte donne sur la même école, et il regarde encore.
+
+Après la mauvaise fin, la seizième cassette reste à côté du lecteur : clique dessus, ou Tab puis « Revenir au dernier choix ».
+
+# La peluche
+
+Sur le bureau, à gauche du téléviseur. Clique dessus. Un deuxième clic l'arrête.

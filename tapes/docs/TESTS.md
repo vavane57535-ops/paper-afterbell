@@ -1,4 +1,4 @@
-# Tests de la version 1.0.0
+# Tests de la version 1.1.0
 
 Tout ce qui est noté ici a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
 
@@ -52,6 +52,8 @@ L'essai réécrit chaque programme d'image avec les règles de Direct3D et compt
 | `bal_gestes.mjs`, `bal_decor.mjs`, `bal_socle.mjs` : portes, porter, cachettes, soins, papiers, objets cassés, son manquant | tout passe |
 | `carte.mjs bal` | aucun pixel invalide |
 
+Rejoué pour la 1.1.0 avec les nouveaux mouvements : `scenarios_bal.mjs` passe, sauf une fois sur onze le cas « dans le désordre », où le robot, attrapé en portant Usayuko, n'a pas su revenir à l'infirmerie. Les neuf essais suivants de ce cas passent.
+
 Un robot qui suivait bien les règles est resté une fois sur plusieurs devant l'infirmerie sans finir de poser Usayuko ; l'endroit où l'on peut le poser a été élargi depuis.
 
 ## La cassette 03 (`node test/ski_partie.mjs`, `node test/ski_erre.mjs`)
@@ -60,6 +62,7 @@ Refaite pour la 0.7.0 : tout a été rejoué.
 
 - Partie entière jusqu'à la fin « hiver » : 16 minutes de jeu, sept morts. L'autre fin est atteinte six fois sur six en partant du bois d'∆iden.
 - Le bois d'∆iden est le passage le plus dur : 2 à 8 minutes et une à cinq morts selon le tirage pour un robot prudent. Une partie entière y était encore au bout de onze minutes, la limite de l'essai, après y être mort cinq fois : elle n'a pas été menée à terme.
+- Rejoué pour la 1.1.0 : partie entière jusqu'à la fin « hiver », quatre morts.
 - Un joueur qui erre au hasard dans le bus, la forêt et le bois : jamais hors du décor ni sous le sol.
 
 ## La cassette 04 (`node test/labo_partie.mjs`, `node test/labo_erre.mjs`)
@@ -72,30 +75,36 @@ Refaite pour la 0.7.0 : tout a été rejoué.
 | Un chariot lancé devant le lecteur de bandes | bloquait la partie (trouvé par un robot) ; il repart à sa place et on ne peut plus en lancer à ce moment-là |
 | Au retour, le bouton « Renommer » et sa réponse | vérifié, une seule fois |
 
+Rejoué pour la 1.1.0 : trois parties entières, une par fin, en 8 à 9 minutes de jeu.
+
 ## Les cassettes 05 à 15 et l'acte final (`node test/bandes.mjs NN`, `node test/final.mjs`)
 
-Un robot suit l'objectif affiché, avec les vraies touches et les vrais ennemis. Les deux fins de chaque cassette ont été atteintes au moins une fois pendant la production. Parties rejouées pour la 1.0 (le robot connaît le chemin : une personne mettra deux à trois fois plus longtemps) :
+Refaites pour la 1.1.0 : tout a été rejoué. Un robot suit l'objectif affiché, avec les vraies touches et les vrais ennemis, du début de la cassette jusqu'à la fin demandée. Il connaît le chemin : une personne mettra plus longtemps.
 
-| Cassette | Difficulté | Durée du robot | Morts |
-| --- | --- | --- | --- |
-| 05 | Histoire | 5 min 50 | 0 |
-| 06 | Histoire | 5 min | 0 |
-| 07 | Histoire | 8 min 50 | 2 |
-| 08 | Histoire | 3 min 50 | 1 |
-| 09 | Histoire | 2 min 40 | 0 |
-| 10 | Histoire | 2 min 55 | 0 |
-| 11 | normale | 4 min 25 | 0 |
-| 12 | normale | 7 min 20 | 1 |
-| 13 | Histoire | 5 min 10 | 4 |
-| 14 | Histoire | 2 min 30 | 0 |
-| 15 | Histoire | 2 min 50 | 0 |
-| Acte final | normale | 3 min 15, dont 55 s de course | 0 |
+| Cassette | Une fin | L'autre fin |
+| --- | --- | --- |
+| 05 | la vraie : 6 min 50, 1 mort | la fausse : 7 min 40, 1 mort |
+| 06 | treize : 6 min, 0 mort | quinze : 5 min 10, 0 mort |
+| 07 | dehors : 12 min 30, 4 morts | au téléphone : 10 min 50, 5 morts |
+| 08 | la main tenue : 4 min 40, 0 mort | la main lâchée : 4 min 50, 1 mort |
+| 09 | porte ouverte : 5 min 20, 2 morts | éteinte : 6 min 30, 2 morts |
+| 10 | le message : 7 min 40, 2 morts | raccrocher : 6 min 30, 0 mort |
+| 11 | yeux ouverts : 5 min, 0 mort | yeux fermés : 5 min 20, 1 mort |
+| 12 | dehors : 8 min, 0 mort | le fusible rouge : 7 min 50, 0 mort |
+| 13 | à deux : 4 min 10, 0 mort | seul : 4 min 10, 0 mort |
+| 14 | tirer : 6 min, 1 mort | baisser l'arme : 6 min, 1 mort |
+| 15 | passer : 4 min 40, 0 mort | rester : 5 min, 0 mort |
+| Acte final | le matin : 5 min, 0 mort | la seizième : 3 min 50, 0 mort |
 
-Acte final, en plus : rester immobile, se retourner dans la forêt, ne pas pousser la porte : on meurt en sept à huit secondes, et l'on reprend au dernier groupe de bandes. `final.mjs` vérifie le local : rien avant la 15, le bouton après, le départ tout seul quand les quinze sont vues, quitter, reprendre, le générique, la pièce sans porte.
+Trouvé en rejouant : dans la 06, les zones des élèves se chevauchaient et l'on pouvait laisser le mauvais en visant le bon. La file est plus espacée ; neuf parties sur neuf prennent ensuite l'élève visé.
+
+`final.mjs` vérifie le local : rien avant la 15, l'acte final qui part tout seul quand les quinze sont vues, quitter, reprendre, les deux fins, « Revenir au dernier choix », la peluche qui danse, et une sauvegarde de la 1.0.0 qui reçoit bien le nouvel acte final.
 
 `carte.mjs` : aucun programme d'image refusé dans ces cassettes ni dans l'acte final.
 
-Dans la 14, tirer sur un vrai ami : la partie continue jusqu’au bout, il le dit, et les cartouches qu’il portait sont perdues.
+## Les mouvements
+
+Simon, Werewolf, Alice, Yiero, Fen, Lysia et Miller filmés image par image, avant et après : départ, virage, course, demi-tour sur place, attente, marches. Aucun corps cassé. Les pieds s'enfoncent moins dans les marches (Simon : 8 cm avant, 4 cm après). Toutes les cassettes ont été rejouées avec ces mouvements.
 
 ## Trous et murs invisibles (`node test/murs.mjs`)
 
@@ -133,11 +142,11 @@ Corrigé grâce à ces parties : on pouvait passer à travers Simon ; il ne voya
 
 - Vérifié sur captures : chaque étape de l'introduction, les apparitions du soir, Simon qui marche, court, frappe, défonce une porte, fouille, la voiture, les fins, les quinze jaquettes.
 - Son enregistré en temps réel et mesuré : la poursuite monte d'environ 15 décibels au-dessus de la maison calme, sans saturer.
-- Voix : 6440 contrôles automatiques (hauteur, durée, une seule réplique à la fois).
+- Voix : 8654 contrôles automatiques (hauteur, durée, une seule réplique à la fois).
 
 ## Application
 
-Version Linux, copiée dans un dossier neuf et lancée hors ligne : 27 contrôles sur 27 (introduction au premier lancement, cassette 01 jouée jusqu'à la fin, fermeture et relance, reprise en cours de partie, aucune demande vers Internet). La cassette 04 s'y ouvre et démarre sans erreur ; les cassettes 02, 03 et 04 n'ont été jouées en entier que hors de l'application.
+Version Linux, copiée dans un dossier neuf et lancée hors ligne : 27 contrôles sur 27 (introduction au premier lancement, cassette 01 jouée jusqu'à la fin, fermeture et relance, reprise en cours de partie, aucune demande vers Internet). Un premier passage s'était arrêté au générique : la capture d'écran de l'essai avait dépassé son délai sur cette machine sans carte graphique ; le deuxième est allé au bout. Les cassettes 02 à 15 et l'acte final ont été joués en entier hors de l'application, pas dedans.
 
 ## Pas vérifié
 

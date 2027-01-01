@@ -14,5 +14,6 @@ const VIDE = { encours: null, reprise: null, derniere: null, fins: {}, indices: 
 const MONTAGE = { 1: 3, ...Object.fromEntries([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map(n => [n, 2])) }; const remonte = (d, m) => { if ((d.montage || 1) === m) return d; const vu = d.jouee || d.reprise || Object.keys(d.indices).length; return vu ? { ...structuredClone(VIDE), montage: m, remontee: true, anciennes: { fins: d.fins, jouee: d.jouee } } : { ...d, montage: m }; };
 export const bande = n => { const r = lis('bande.' + n, VIDE); return { ...remonte(r.d, MONTAGE[n] || 1), abimee: !r.ok }; };
 export const gardeBande = (n, d) => { const { abimee, ...x } = d; garde('bande.' + n, x); };
-export const local = () => lis('local', { details: [], ouvertures: 0, saisonFinie: false, intro: 0, introReprise: null }).d;
+// l'acte final a changé avec la 1.1 : la fin d'avant ne compte plus, la nouvelle doit pouvoir se lancer toute seule
+export const local = () => { const d = lis('local', { details: [], ouvertures: 0, saisonFinie: false, intro: 0, introReprise: null }).d; if (d.finale && d.finV !== 2) { d.finale = 0; delete d.finId; } return d; };
 export const gardeLocal = d => garde('local', d);

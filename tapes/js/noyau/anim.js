@@ -1,5 +1,6 @@
 // Moteur d'animation maison : mélange de marches synchronisées, gestes, calques, regard, élan, mèches souples.
 import * as THREE from 'three';
+import { Vie } from './vie.js';
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, PI = Math.PI, clamp = (x, a, b) => x < a ? a : x > b ? b : x, amorti = (k, dt) => 1 - Math.exp(-k * dt);
 export class Biblio {
   constructor(buf) {
@@ -43,6 +44,8 @@ export class Animateur {
     const cl = S.map(n => b.clips[n]).filter(Boolean), vs = cl.map((c, i) => i ? Math.max(c.v, i === 1 && c.v < .05 ? 1 : c.v) : 0); let w = {}; const vv = this.vit; if (vv <= .02 || cl.length < 2) w[0] = 1; else { let i = 1; while (i < cl.length - 1 && vv > vs[i]) i++; const u = clamp((vv - vs[i - 1]) / Math.max(.01, vs[i] - vs[i - 1]), 0, 1); if (i === 1) { const k = clamp(vv / (vs[1] * .55), 0, 1); w[0] = 1 - k; w[1] = k; } else { w[i - 1] = 1 - u; w[i] = u; } }
     const arr = Math.abs(dir) > 1.9; this.dirL += (((arr ? dir - Math.sign(dir) * PI : dir)) - this.dirL) * amorti(9, dt); let foulee = 0, tw = 0; for (const i in w) if (+i) { foulee += w[i] * vs[i] * cl[i].dur; tw += w[i]; } if (tw > 0) foulee /= tw; const ph0 = this.phase; if (tw > .01) this.phase += dt * vv / Math.max(.05, foulee) * (arr ? -1 : 1); if (tw > .3 && this.surPas) { const a = Math.floor(ph0 * 2 + .15), c = Math.floor(this.phase * 2 + .15); if (a !== c) this.surPas(c & 1 ? 'D' : 'G', vv); }
     let acc = 0, un = true; const nw = this.poids; for (const c of new Set([...cl.map(c => c.nom), ...Object.keys(nw)])) { const i = cl.findIndex(k => k.nom === c), cible = i >= 0 ? w[i] || 0 : 0; nw[c] = (nw[c] ?? (Object.keys(nw).length ? 0 : cible)) + (cible - (nw[c] ?? 0)) * amorti(12, dt); if (nw[c] < .004 && !cible) { delete nw[c]; continue; } const k = b.clips[c], t = k.v || i > 0 ? (this.phase - Math.floor(this.phase)) * k.dur : this.t; if (un) { b.lis(k, t, q, r); acc = nw[c]; un = false; } else { b.lis(k, t, p, s); acc += nw[c]; const a = nw[c] / Math.max(acc, 1e-5); melange(q, p, a, null, J); for (let z = 0; z < 3; z++) r[z] += (s[z] - r[z]) * a; } }
+    // 1 bis. il pivote sur place : des petits pas, au lieu de glisser
+    const vi = this.vivant; if (vi) { if (!this.vie) this.vie = new Vie(this); this.vie.prepare(dt, vi); if (this.vie.pivot > .01 && cl[1] && cl[1] !== cl[0]) { b.lis(cl[1], (this.vie.ph - Math.floor(this.vie.ph)) * cl[1].dur, p, s); melange(q, p, this.vie.pivot * (1 - clamp(vv, 0, 1)), b.masques.bas, J); r[1] += (s[1] - r[1]) * this.vie.pivot; } }
     // 2. calque continu (porter, lampe…)
     this.cw += ((this.calque ? this.calque.f : 0) - this.cw) * amorti(10, dt); if (this.cw > .01 && this.cal) { b.lis(this.cal.c, this.t, p, s); melange(q, p, this.cw, this.cal.m, J); }
     // 3. gestes
@@ -52,6 +55,7 @@ export class Animateur {
     // 5. corps vivant : hanches vers le déplacement, inclinaison, recul des coups
     const I = b.I, plein = this.gestes.some(g => g.masque === 'tout' && g.w > .5) ? .15 : 1, d = this.dirL * Math.min(1, vv * 1.4) * plein; if (Math.abs(d) > .01) { A.setFromAxisAngle(Y, d * .85); ba.quaternion.premultiply(A); O[I.colonne].quaternion.premultiply(B.setFromAxisAngle(Y, -d * .42)); O[I.torse].quaternion.premultiply(B); }
     this.lean += ((this.accel || 0) - this.lean) * amorti(6, dt); this.roul += ((this.vire || 0) - this.roul) * amorti(6, dt); this.penche.multiplyScalar(Math.exp(-dt * 7)); E.set(clamp(this.lean * .05, -.16, .2) + this.penche.z, 0, clamp(-this.roul * .05, -.2, .2) - this.penche.x); A.setFromEuler(E); O[I.colonne].quaternion.premultiply(A); O[I.torse].quaternion.premultiply(B.identity().slerp(A, .6));
+    if (vi) this.vie.applique(dt, vv, vi);
     // 6. regard
     const cib = this.regard; this.rw += ((cib ? 1 : 0) - this.rw) * amorti(6, dt); if (this.rw > .01) { if (cib) { O[I.torse].updateWorldMatrix(true, false); a3.copy(cib); O[I.torse].worldToLocal(a3); a3.sub(O[I.cou].position); a3.y -= this.hy * .3; const yaw = clamp(Math.atan2(a3.x, a3.z), -1.25, 1.25), pit = clamp(-Math.atan2(a3.y, Math.hypot(a3.x, a3.z)), -.7, .7), k = amorti(8, dt), der = Math.abs(Math.atan2(a3.x, a3.z)) > 2.2; this.ry += ((der ? 0 : yaw) - this.ry) * k; this.rx += ((der ? 0 : pit) - this.rx) * k; } E.set(this.rx * .4 * this.rw, this.ry * .4 * this.rw, 0, 'YXZ'); O[I.cou].quaternion.premultiply(A.setFromEuler(E)); E.set(this.rx * .55 * this.rw, this.ry * .5 * this.rw, 0, 'YXZ'); O[I.tete].quaternion.premultiply(A.setFromEuler(E)); E.order = 'XYZ'; }
     if (this.apres) this.apres(this, dt); this.souple(dt);

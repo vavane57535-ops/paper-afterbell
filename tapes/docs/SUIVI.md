@@ -11,23 +11,27 @@ La référence est [CONCEPTION.md](CONCEPTION.md) : histoire générale, saison,
 | 02 LA DERNIÈRE DANSE | jouable du début au générique, deux fins |
 | 03 | jouable, refaite en 0.7 : noire, traque de Werewolf, bois piégé d'∆iden |
 | 04 | jouable (0.7) : laboratoire de Hyuto, deux visions |
-| 05 | jouable (0.8) : deux Fen dans l'école, deux fins |
-| 06 | jouable (0.8) : la corde et les quatorze élèves, deux fins |
-| 07 | jouable (0.8) : les téléphones et Alice qui dort, deux fins |
-| 08 | jouable (0.9) : Alice par la main, deux fins |
-| 09 | jouable (0.9) : sept souvenirs, des ordres tapés, deux fins |
-| 10 | jouable (0.9) : l'appartement en boucle et les objectifs menteurs, deux fins |
-| 11 | jouable (0.9) : neuf caméras, un chariot, des câbles, deux fins |
-| 12 | jouable (1.0) : l'infirmerie, trois circuits et deux fusibles, deux fins |
-| 13 | jouable (1.0) : le bunker du Sourire, deux fins |
-| 14 | jouable (1.0) : les Abysses, des vrais et des faux, deux fins |
-| 15 | jouable (1.0) : trois leviers et ses propres doubles, deux fins |
-| Acte final | jouable (1.0) : Noa dans les quinze bandes, une fin. Il part seul quand les quinze sont vues |
+| 05 | jouable, refaite en 1.1 : l'autre Fen et les quatre élèves cachés, deux fins |
+| 06 | jouable, refaite en 1.1 : le laboratoire, la corde, la course, deux fins |
+| 07 | jouable, refaite en 1.1 : l'évacuation et le téléphone cassé, deux fins |
+| 08 | jouable, refaite en 1.1 : le cabaret, Miller, Lun, le fragment, deux fins |
+| 09 | jouable, refaite en 1.1 : la fuite en ville, puis la mémoire, deux fins |
+| 10 | jouable, refaite en 1.1 : Aduz, le village, l'hôpital, l'Entité, deux fins |
+| 11 | jouable, refaite en 1.1 : le gardien, Blue et Colt, deux fins |
+| 12 | jouable, refaite en 1.1 : Elly tient l'infirmerie, deux fins |
+| 13 | jouable, refaite en 1.1 : la forêt, le Sourire, le deuxième nom, deux fins |
+| 14 | jouable, refaite en 1.1 : les Abysses, immenses et noirs, deux fins |
+| 15 | jouable, refaite en 1.1 : le Royaume du vide, les trois chaînes, deux fins |
+| Acte final | jouable, refait en 1.1 : quatorze salles décorées, et deux vraies fins pour Noa. Il part seul après la 15 |
 
 ## Choix faits
 
 - **Univers parallèle.** Yiero a gagné. Chaque cassette part d'un moment du RP et n'en change qu'une chose. L'acte final remet ces moments à leur place.
-- **Noa n'est jamais dans une cassette**, sauf dans l'acte final. On y joue quelqu'un du RP : Claire (01), Elly (02), Shoda (03), Ashura (04, 15), Simon (05, 08, 14), Lysia (06, 09), Miss Grace (07), Lun (10), un gardien (11), Frigy (12), le Bélier Noir (13).
+- **Fidélité au RP (1.1).** On joue la vraie scène, avec ses lieux et ses présents ; un seul détail bouge, et tard.
+- **Pas de mains en vue subjective** (1.1), à la demande de l'utilisateur.
+- **Des corps qui vivent** (1.1, `js/noyau/vie.js`) : les personnages se penchent au départ et dans les virages, font des petits pas pour pivoter, soufflent après avoir couru, changent de jambe d'appui et posent leurs pieds sur les marches et les pentes.
+- **Cassettes remontées.** Les parties commencées sur les anciennes 05 à 15 repartent du début (`MONTAGE`, dans `js/noyau/sauvegarde.js`) ; les anciennes fins sont gardées de côté.
+- **Noa n'est jamais dans une cassette**, sauf dans l'acte final. On y joue quelqu'un du RP : Claire (01), Elly (02), Shoda (03), Ashura (04, 15), Simon (05, 08, 14), Lysia (06, 09), Miss Grace (07), Lun (10), un gardien (11), Elly (12), le Bélier Noir (13).
 - **Simon tue.** Il ne négocie pas, il cherche Alice. Le premier coup blesse, le deuxième tue. L'image se casse avant l'impact.
 - **Un seul objectif affiché**, toujours une action simple.
 - **Pas de bruits écrits à l'écran.** L'option existe dans Réglages > Confort, coupée au départ.

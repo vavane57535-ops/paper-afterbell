@@ -1,4 +1,4 @@
-# THE KAATIEVERSE TAPES : document de conception, version slasher
+# THE KAATIEVERSE TAPES : document de conception, version 1.1
 
 Ce document remplace les anciennes consignes de récit et de jeu (`anciens/`) partout où elles se contredisent. La maison, les voix en bips et le moteur sont gardés. L'histoire, les dialogues, le but du jeu et Simon sont refaits.
 
@@ -25,25 +25,32 @@ Yiero a gagné, la Terre est à lui. Noa se cache dans une vieille école et tro
 
 Chaque cassette part d'un moment marquant du RP et n'en change **qu'une chose**. **Les cassettes se suivent** : ce qui finit mal dans l'une prépare la suivante, et personne ne meurt s'il doit revenir plus tard. Le joueur incarne quelqu'un qui était là (jamais Noa). La fin est toujours mauvaise pour la Terre, même quand le personnage s'en sort. Au retour, une note d'Agetha dit en une ligne ce qui aurait dû se passer.
 
-| N° | Titre | Moment d'origine | Ce qui change |
+| N° | Titre | Le moment du RP | La seule chose qui change |
 | --- | --- | --- | --- |
-| 01 | DANIEL N'EST PAS LÀ | Simon vient chercher Alice à la ferme, Daniel l'arrête | Daniel est parti ce soir-là. Personne n'arrête Simon |
-| 02 | LA DERNIÈRE DANSE | Le bal d'Halloween, Fen repousse Alice | Frigy a mis la chaîne sur la sortie. Fen entre trop tard |
-| 03 | LES TRACES DU RETOUR | Le séjour au ski, les secours arrivent | Le mot avec l'adresse est déchiré en deux. Les secours arrivent quatre jours trop tard |
-| 04 | QUI EST SHAWN ? | Ashura plaide pour Raven | Il obéit. Yiero trouve son hôte |
-| 05 | LAQUELLE DES DEUX ? | Simon ouvre la porte d'Alice pour arrêter l'autre Fen | La porte reste fermée. La mauvaise Fen garde l'école |
-| 06 | QUATORZE | Le Bélier Noir retient trois monstres pour que les élèves fuient | Une élève se retourne |
-| 07 | NE QUITTEZ PAS | L'école est évacuée sans réveiller Alice | Un téléphone sonne dans le couloir |
-| 08 | LA PORTE DE L'INTÉRIEUR | Alice et Simon brisent le fragment à deux mains | Il lâche sa main une seconde |
-| 09 | LE DERNIER POUR CENT | On éteint Lysia pour la libérer | Un faux cri la fait céder |
-| 10 | RESTE EN LIGNE | Agetha parle à Lun et lui ôte les voix un moment | Personne ne décroche |
-| 11 | SERVICE DE NUIT | Colt est sorti de l'atelier de Voltage | Le surveillant ferme les yeux |
-| 12 | LE FUSIBLE ROUGE | La nuit de Lune de sang, l'infirmerie reste éclairée | Le courant saute dix minutes trop tôt |
-| 13 | DOSSIER 99 | Le Sourire est vaincu | Le second nom ne vient pas |
-| 14 | TIR AMI | Aux Abysses, Clara change de camp | Un tir part trop tôt |
-| 15 | PISTE ZÉRO | Agetha arrive à la dernière seconde et enferme Yiero | Iel arrive une seconde trop tard : c'est le monde de Noa |
+| 01 | DANIEL N'EST PAS LÀ | 18 août, la ferme. Simon vient chercher Alice, hache en main ; Daniel l'arrête | Daniel est parti ce soir-là. Personne n'arrête Simon |
+| 02 | LA DERNIÈRE DANSE | 30 octobre, le bal d'Halloween. Frigy renonce à bloquer les portes, Fen repousse Alice | Frigy a mis la chaîne. Fen entre trop tard |
+| 03 | LES TRACES DU RETOUR | Le séjour au ski. Werewolf, les pièges d'∆iden, puis les secours | Le mot avec l'adresse est déchiré en deux. Les secours arrivent quatre jours trop tard |
+| 04 | QUI EST SHAWN ? | 4 mars, le réveil ; 15 mars, Ashura s'interpose, puis plaide pour Raven | Il obéit. Yiero trouve son hôte |
+| 05 | LAQUELLE DES DEUX ? | 9 février. L'autre Fen, venue du monde coloré, attaque l'école ; Alice ouvre et la met dehors | Alice n'ouvre pas sa porte |
+| 06 | QUATORZE | 16 août. Treize élèves fuient le laboratoire ; une petite fille les guide, le Bélier Noir retient trois monstres | Quelqu'un se retourne |
+| 07 | NE QUITTEZ PAS | 21 novembre. Les militaires évacuent l'école, sans attirer Alice | Le téléphone cassé de la directrice sonne |
+| 08 | LA PORTE DE L'INTÉRIEUR | 6 avril. Le cabaret de l'Underground, puis la salle de Miller : Alice et Simon brisent le fragment à deux mains | Il lâche sa main une seconde, pour un fusil |
+| 09 | LE DERNIER POUR CENT | 29 et 30 mars. Usayuko rattrape Lysia, Elly la libère pendant la nuit | Un faux cri fait céder quelqu'un |
+| 10 | RESTE EN LIGNE | 13 avril. Aduz, le village abandonné, l'Entité à l'hôpital ; Agetha décroche | Personne ne décroche |
+| 11 | SERVICE DE NUIT | 7 août. Blue sort Colt de l'atelier de M. Voltage | Elle a attendu la nuit, et il y a un gardien |
+| 12 | LE FUSIBLE ROUGE | 27 mars, la Lune de sang. Hyuto devient fou, l'infirmerie tient | Le courant saute |
+| 13 | DOSSIER 99 | 7 septembre. Le Bélier Noir et un deuxième nom battent le Sourire | Le deuxième nom n'est pas venu |
+| 14 | TIR AMI | 17 avril. Les Abysses : l'œil, Amara, l'arène des morts ; Clara change de camp | Ashura arrive une minute trop tôt. Un tir part |
+| 15 | PISTE ZÉRO | 21 mai. Le Royaume du vide : Simon empoisonné, trois chaînes, et Agetha qui enferme Yiero | Iel arrive une seconde trop tard : c'est le monde de Noa |
 
-**L'acte final** (`js/bandes/final/`) : la dernière cassette s'arrête, le téléviseur reflète une ombre derrière Noa. Les démons ont trouvé la pièce. Agetha intervient au dernier moment et propose la seule chose qui reste : **entrer dans les quinze bandes et remettre chaque détail à sa place**. Course à trois, très courte et très rapide : Noa et Agetha rouvrent une porte, déposent une assiette, rattrapent un mot, décrochent un téléphone, pendant que Yiero arrache les décors derrière eux. À chaque bande réparée, quelqu'un revient les aider ; Simon, redevenu lui-même, est le premier. Fin : le monde d'avant, et une pièce sans porte.
+**Règle depuis la 1.1.** On joue la vraie scène : ses lieux, ses présents, son ordre, sa date. Le détail changé tombe tard, et c'est après lui que tout dérape. Si un passage n'existe pas dans le RP, il n'a pas sa place, sauf pour relier deux moments.
+
+**L'acte final** (`js/bandes/final/`) : la quinzième cassette s'arrête, le téléviseur montre Noa de dos, et quelque chose derrière lui. Agetha propose la seule chose qui reste : **traverser les bandes et remettre chaque détail à sa place**. Yiero suit. À chaque bande réparée, quelqu'un revient aider. Ils ferment la porte ensemble, une seconde plus tôt. Alors Agetha demande à Noa de partir sans regarder derrière. Et sur la table, le lecteur a recraché **une seizième cassette**, qu'iel n'a pas faite.
+
+- **Une place à table** (bonne fin) : Noa part. Il se réveille à l'école, on lui garde une place à midi, et le soir il s'arrête devant un mur sans porte, avec l'impression d'oublier quelqu'un.
+- **La seizième** (mauvaise fin) : Noa regarde la cassette. Le même matin recommence, sans personne, et il est à l'écran. Il est devenu une bande de plus.
+
+Le local garde la trace de la fin : pièce douce, mot d'Agetha et plus de porte d'un côté ; lumière rouge, « REGARDE ENCORE » sur le mur et la seizième cassette de l'autre. On peut revenir au dernier choix depuis la liste.
 
 ## 4. L'intro jouable : « AVANT LES CASSETTES » (5 à 7 minutes)
 
@@ -270,25 +277,29 @@ Au retour, la bande ressort à moitié et la touche « Rembobiner » s'appelle �
 
 Fichiers : `js/bandes/labo/` (`index.js` étapes, `hyuto.js` le tueur, `vision.js` les deux visions, `decor.js`, `textes.js`).
 
-## 6 quinquies. Cassettes 05 à 15 et acte final (versions 0.8 à 1.0)
+## 6 quinquies. Cassettes 05 à 15 et acte final (refaits en 1.1)
 
-Elles partagent un même moteur (`js/noyau/bande.js` : étapes, objectifs, dialogues un par un, mort et reprise ; `chasseur.js` : ronde, vue, ouïe, traque). Chacune a **une seule règle à elle**, apprise dans la première minute et retournée contre le joueur à la fin.
+Elles partagent un même moteur (`js/noyau/bande.js` : étapes, objectifs, dialogues un par un, mort et reprise ; `chasseur.js` : ronde, vue, ouïe, traque ; `garni.js` : fenêtres, rayonnages, plantes, tableaux, façades). Chacune suit sa scène du RP et a **une règle à elle**.
 
-| | On joue | La règle | Comment elle se retourne | Ce qu'il en reste |
+| | On joue | La scène, dans l'ordre | La règle | Ce qu'il en reste |
 | --- | --- | --- | --- | --- |
-| 05 | Simon | Toquer : la vraie Fen répond deux coups | l'autre apprend à en faire deux | la fausse, ou la vraie, est dehors |
-| 06 | Lysia | Ne pas se retourner, compter à la corde | quinze réponses pour quatorze élèves | il en manque un, ou il y en a un de trop |
-| 07 | Miss Grace | Décrocher et tenir l'appel, sans réveiller Alice | l'appel vient de l'école | Alice est réveillée |
-| 08 | Simon | Tenir sa main, la lâcher pour les portes à deux | la main n'est plus la sienne | Alice est du côté de Yiero |
-| 09 | Lysia | Les ordres tapés bougent le corps, on résiste | le dernier cri est un faux | Hyuto reprend Lysia |
-| 10 | Lun | Ce qui est rouge est faux | on ne sait plus ce qui est rouge | les voix parlent par Lun |
-| 11 | un gardien | Le chariot n'avance que si l'on regarde ailleurs | regarder, c'est les livrer | la machine de Voltage est sortie |
-| 12 | Frigy | Trois circuits, deux fusibles | le troisième fusible est un piège | Frigy rentre chez Hyuto |
-| 13 | Bélier Noir | Il ne bouge pas tant qu'on le regarde, et l'œil sèche | il faut une main de chaque côté | le Bélier est perdu |
-| 14 | Simon | L'ombre dit si c'est un vrai | on ne voit que son ombre | Clara n'est plus là, Alice reste en bas |
-| 15 | Ashura | Ses propres tours recommencent et l'aident | un double en trop suit sa trace | la porte reste dans le mur de l'école, avec un téléviseur derrière : c'est l'introduction |
+| 05 | Simon | quatre élèves cachés, l'appât, la porte d'Alice, deux Fen | l'autre colore tout et prend la voix des copines ; un flash l'arrête | l'autre Fen garde l'école la nuit |
+| 06 | Lysia | l'encre monte, la petite fille, la forêt, la clairière, la course, la grille | ne pas se retourner, compter à la corde | il en manque un, ou il y en a un de trop ; le Bélier a disparu |
+| 07 | Miss Grace | caméra, annonce, la classe, la bibliothèque, Loïc, la ligne, la fuite | décrocher et tenir l'appel, sans courir | Alice est réveillée |
+| 08 | Simon | le blackjack, la porte noire, Miller, Lun, le fragment, la sortie | tenir sa main, la lâcher au bon moment | Alice est du côté de Yiero |
+| 09 | Lysia | la fuite en ville, Usayuko, la mémoire, l'atelier | les ordres tapés bougent le corps, on résiste | Hyuto a repris Lysia, ou il attend |
+| 10 | Lun | la leçon d'Aduz, le village, l'hôpital, l'Entité, l'appel | ce qui est rouge est faux | les voix ont la place |
+| 11 | un gardien | les caméras, le chariot, les câbles, le hall, le portail | le chariot n'avance que si l'on regarde ailleurs | Colt est revenu au fond de la classe |
+| 12 | Elly | le volet, Simon, Lysia, le siège, Raven puis Hyuto, le matin | deux circuits, un fusible ; le rouge, c'est Lysia | Lysia ne sait plus qui elle est, ou dort la lumière allumée |
+| 13 | Bélier Noir | les feux, la feuille, les clochettes, le dossier, la mélodie | il ne bouge pas tant qu'on le regarde, et l'œil sèche | plus personne ne garde la forêt |
+| 14 | Simon | la chute, l'œil, Alice, Amara, l'arène, Clara, la fuite | ceux sans ombre mentent | le Royaume du vide les attend |
+| 15 | Ashura | Simon porté, la voix, trois chaînes, la porte | ses propres pistes refont ce qu'il a fait | la porte, un téléviseur, quinze cassettes : c'est l'introduction |
 
-**Acte final.** `piece` (le reflet, Agetha) → `course1` (01 à 05) → `course2` (06 à 10) → `course3` (11 à 14) → `porte` (15) → `matin`. Quatorze décors de neuf mètres, chacun fermé par de la neige de télévision tant que le détail (une lueur dorée) n'est pas réparé. Yiero rampe derrière, plus vite quand on est loin, arrêté une seconde et demie à chaque réparation : on l'entend toujours, il rattrape celui qui hésite. À la porte, ceux que l'on a ramenés viennent pousser un par un. Clara n'a pas de dessin : on ne l'entend que par sa clochette. Après, le local n'a plus de porte, et les cassettes restent.
+**La 14.** Les Abysses n'ont pas de murs : un gouffre, des os grands comme des maisons, un œil qui cherche au loin, aucune autre lumière que celle qu'on lance ou celle qui nous cherche.
+
+**Acte final.** `piece` → `course1` (01 à 05) → `course2` (06 à 10) → `course3` (11 à 14) → `porte` (15) → `choix` → `matin`, `midi`, `soir` ou `seize`. Quatorze salles de neuf mètres, chacune avec le décor de sa cassette, fermée par de la neige de télévision tant que le détail (une lueur dorée) n'est pas réparé. Yiero rampe derrière, plus vite quand on est loin, arrêté une seconde et demie à chaque réparation. Clara n'a pas de dessin : on ne l'entend que par sa clochette. On ne voit jamais Noa, sauf de dos, en ombre, sur un écran.
+
+**La peluche** (`js/local/peluche.js`) : sur le bureau du local, une peluche de Simon. On clique, elle se lève et fait la danse du cheval sur une musique écrite pour le jeu. Après la mauvaise fin, elle la fait au ralenti et ne quitte plus le joueur des yeux.
 
 ## 7. L'école, un seul bâtiment pour deux époques
 
