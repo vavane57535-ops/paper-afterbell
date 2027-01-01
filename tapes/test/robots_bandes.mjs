@@ -69,7 +69,9 @@ return false;
   },
   // la boucle : on file au levier, on s'arrête devant une ombre, on tient
   15: (a, e) => {
-    const { F, J } = a; F.finRobot = a.FIN || 'passe'; if (F.mort) return false; const C = F.coup; if (C && C.ici < 2 && !F.tenu && !F.tirePorte) { const d = Math.hypot(J.p.x - C.x, J.p.z - C.z); if (d < 2.7) { a.arret(); if (d < 1.7) { a.tourne(J.p.x * 2 - C.x, 1.4, J.p.z * 2 - C.z, 1); a.touche('avant', true); } return true; } } if (F.tenu) { a.arret(); a.touche('agir', true); return true; } return false;
+    const { F, J } = a; F.finRobot = a.FIN || 'passe'; F.auto_ = e === 'seconde' || e === 'course' && F.sauf; if (F.mort) return false;
+    if (e === 'course') { if (J.fige || !F.vagOn) return false; const x = F.voie(J.p.z); a.va(x ?? J.p.x * .8, J.p.z - 5, { court: true, pres: .3, droit: true }); return true; }
+    const C = F.coup; if (C && C.ici < 2 && !F.tenu && !F.tirePorte) { const d = Math.hypot(J.p.x - C.x, J.p.z - C.z); if (d < 3.1) { a.arret(); if (d < 1.9) { a.tourne(J.p.x * 2 - C.x, 1.4, J.p.z * 2 - C.z, 1); a.touche('avant', true); } return true; } } if (F.tenu) { a.arret(); a.touche('agir', true); return true; } return false;
   },
   // l'acte final : tout droit, d'une lueur à l'autre ; on passe par le milieu pour changer de décor
   16: (a, e) => {
