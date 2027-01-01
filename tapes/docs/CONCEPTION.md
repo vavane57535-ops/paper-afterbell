@@ -301,7 +301,7 @@ Elles partagent un même moteur (`js/noyau/bande.js` : étapes, objectifs, dialo
 
 **La peluche** (`js/local/peluche.js`) : sur le bureau du local, une vraie peluche de Simon, cousue pièce par pièce par `outils/peluche.py` (cent six pièces, des mèches souples, un visage brodé qui regarde droit devant). Elle n'a plus rien en commun avec le modèle de Simon. Assise, elle respire à peine. On clique, elle se lève et danse : huit temps de rênes, huit de lasso, huit de pas de côté, huit pour revenir. Il n'y a pas d'images clés : la pose est calculée à partir du temps de la musique, les mèches suivent par ressorts, et le mouvement est le même à 30 ou à 144 images par seconde. La caméra se penche vers elle et se redresse dès que la souris part ailleurs. Après la mauvaise fin, ses yeux sont rouges, elle danse au ralenti et ne quitte plus le joueur des yeux.
 
-**Sa musique** (`js/local/musique.js`) : un air écrit pour le jeu. Dans la version PC, un fichier posé dans « Musique de la peluche », à côté de l'exécutable, le remplace. Le jeu cherche le tempo et le premier temps, coupe le morceau sur des mesures entières pour qu'il boucle, et cale la danse sur l'horloge du son. Aucune chanson du commerce n'est fournie.
+**Sa musique** (`js/local/musique.js`) : celle du dossier « Musique de la peluche », à côté de l'exécutable, et l'air écrit pour le jeu si ce dossier est vide. Le jeu cherche le tempo et le premier temps, coupe le morceau sur des mesures entières pour qu'il boucle, et cale la danse sur l'horloge du son. Le dépôt ne contient aucune chanson du commerce ; `MUSIQUE=… node pc/build.mjs` range un morceau à soi dans une version à soi.
 
 ## 7. L'école, un seul bâtiment pour deux époques
 

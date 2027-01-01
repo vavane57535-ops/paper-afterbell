@@ -102,7 +102,7 @@ Trouvé en rejouant : dans la 06, les zones des élèves se chevauchaient et l'o
 
 `final.mjs` vérifie le local : rien avant la 15, l'acte final qui part tout seul quand les quinze sont vues, quitter, reprendre, les deux fins, « Revenir au dernier choix », la peluche qui danse, et une sauvegarde de la 1.0.0 qui reçoit bien le nouvel acte final. Il suit aussi les mains, les pieds et la tête de la peluche pendant mille images de danse : aucun à-coup.
 
-`peluche_app.mjs` ouvre la vraie application avec un morceau dans « Musique de la peluche » : dossier vide, morceau ajouté pendant la partie, tempo trouvé, boucle sur des mesures entières, danse calée au début et huit secondes plus tard, fichier illisible. 11 sur 11, avec un fichier ogg comme avec le son d'une vidéo mp4. Écart entre la danse et le son : moins d'un centième de battement.
+`peluche_app.mjs` ouvre la vraie application avec un morceau dans « Musique de la peluche » : morceau livré avec le jeu qui joue dès le premier clic, dossier vide, morceau ajouté pendant la partie, tempo trouvé, boucle sur des mesures entières, danse calée au début et huit secondes plus tard, fichier illisible. 13 sur 13, avec un fichier ogg comme avec le son d'une vidéo mp4. Écart entre la danse et le son : moins d'un centième de battement.
 
 `carte.mjs` : aucun programme d'image refusé dans ces cassettes ni dans l'acte final.
 
