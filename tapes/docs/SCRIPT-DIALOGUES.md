@@ -1376,3 +1376,62 @@ Dans `js/bandes/fusible/textes.js`.
 | F14 | Frigy | à voix basse | elle sort | Fermez derrière moi. N’ouvrez à personne. Même pas à moi. |
 | H04 | Hyuto | en face | dans le couloir | Voilà. On rentre à la maison. |
 | F15 | Frigy | à voix basse |  | Oui, papa. |
+
+# Cassette 13 : Dossier 99
+
+Dans `js/bandes/dossier/textes.js`.
+
+**Écrit à l’écran, début** : Date inconnue. Un bunker, sous la forêt enneigée. / Tu es le Bélier Noir. Tu gardes une porte.
+
+**Objectifs affichés, un seul à la fois** : Pose ta main sur la porte 99 · Réchauffe ta main à la chaufferie · Trouve le deuxième nom · Ouvre les archives, main chaude · Lis les dossiers des archives · Attire-le dans la cellule 99 · Ta main. Dedans, ou dehors. · Dégage-toi !
+
+## Règles : une réplique à la fois, douze mots au plus. On joue le Bélier Noir. Il parle peu. « N » est la voix enregistrée du bunker.
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| N01 | Porte 99 | par un haut-parleur | au début | Relève de minuit. Porte 99 : fermée. |
+| B01 | Bélier Noir | à voix basse |  | Toujours fermée. C’est mon travail. |
+| N02 | Porte 99 | par un haut-parleur |  | Contrôle. Deux mains demandées. |
+| B02 | Bélier Noir | à voix basse |  | Deux. Toujours deux. Et je suis toujours tout seul. |
+| N03 | Porte 99 | par un haut-parleur | main froide sur le lecteur | Main froide. Refusée. |
+| B03 | Bélier Noir | à voix basse |  | J’ai toujours froid. Le tuyau de la chaufferie, alors. |
+| B04 | Bélier Noir | à voix basse | la main chaude | Ça ira. Ça refroidit vite. |
+| N04 | Porte 99 | par un haut-parleur | main chaude sur la 99 | Première main : Bélier Noir. Acceptée. |
+| N05 | Porte 99 | par un haut-parleur |  | Deuxième main : en attente. |
+| B05 | Bélier Noir | à voix basse |  | Il manque un nom. On me l’avait promis. |
+| S01 | Le Sourire | en face | derrière la porte | Personne ne vient, hein ? |
+| B06 | Bélier Noir | à voix basse |  | Silence là-dedans. Premier avertissement. |
+| S02 | Le Sourire | en face |  | Un sur trois. J’adore quand tu comptes. |
+| N06 | Porte 99 | par un haut-parleur | le courant saute | Courant coupé. Porte 99 : ouverte. |
+| B07 | Bélier Noir | à voix basse |  | Non. |
+| S03 | Le Sourire | en face | la porte ouverte | Tu as un seul œil. Il va fatiguer. |
+| B08 | Bélier Noir | à voix basse |  | Tant que je le regarde, il ne bouge pas. |
+| N07 | Porte 99 | par un haut-parleur |  | Pour refermer : deux mains. Un nom manque au dossier. |
+| B09 | Bélier Noir | à voix basse |  | Le nom est ici, quelque part. Je vais le trouver. |
+| S04 | Le Sourire | en face | quand il est près | Cligne. |
+| S05 | Le Sourire | en face |  | Je suis juste derrière. |
+| S06 | Le Sourire | en face |  | Tu as les yeux rouges. Enfin, l’œil. |
+| S07 | Le Sourire | en face |  | Retourne-toi, j’ai changé de pose. |
+| B10 | Bélier Noir | à voix basse | quand il rugit | RECULE ! |
+| B11 | Bélier Noir | à voix basse | au troisième | Trois avertissements. Je n’en donne jamais quatre. |
+| B12 | Bélier Noir | à voix basse | les dossiers | Lysia. Rayée. |
+| B13 | Bélier Noir | à voix basse |  | Lun. Rayé aussi. |
+| B14 | Bélier Noir | à voix basse |  | Il en reste aux archives. |
+| N08 | Porte 99 | par un haut-parleur |  | Archives : ouvertes. |
+| B15 | Bélier Noir | à voix basse |  | Frigy. Simon. Tous rayés. |
+| B16 | Bélier Noir | à voix basse | le dossier 99 | Il n’y a pas de deuxième nom. |
+| S08 | Le Sourire | en face |  | Je les ai tous lus. Je t’aurais prévenu. |
+| B17 | Bélier Noir | à voix basse |  | Alors il rentre quand même. Il me suit, non ? |
+| B18 | Bélier Noir | à voix basse | dans la cellule | Le tuyau passe dans sa cellule. Évidemment. |
+| B19 | Bélier Noir | à voix basse | le Sourire est dans la cellule | Il est dedans. Ma main. Vite. |
+| N09 | Porte 99 | par un haut-parleur | les fins | Première main : Bélier Noir. Deuxième main : en attente. |
+| S09 | Le Sourire | en face | on est resté dedans | Tu restes avec moi ? C’est gentil. |
+| B20 | Bélier Noir | à voix basse |  | Je te regarde. Ça suffit. |
+| S10 | Le Sourire | en face |  | Et demain ? |
+| B21 | Bélier Noir | à voix basse |  | Demain aussi. |
+| S11 | Le Sourire | en face |  | Tu as cligné. |
+| B22 | Bélier Noir | à voix basse | on est sorti | Fermée. Il ne manque que l’autre main. |
+| N10 | Porte 99 | par un haut-parleur |  | Deuxième main : acceptée. |
+| B23 | Bélier Noir | à voix basse |  | Qui… qui est là ? |
+| N11 | Porte 99 | par un haut-parleur |  | Deuxième nom : Le Sourire. Dossier complet. |
+| S12 | Le Sourire | en face |  | Il suffisait de demander. |
