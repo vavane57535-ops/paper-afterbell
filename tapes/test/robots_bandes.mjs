@@ -35,16 +35,16 @@ return false;
     if (e === 'ronde' && F.cab.visible) { const d = Math.hypot(F.cab.p.x - J.p.x, F.cab.p.z - J.p.z); a.touche('courir', false); if (d < 5.5 && !J.cache) { const x = J.p.x - F.cab.p.x, z = J.p.z - F.cab.p.z; const A = a.abri(7); if (A && d > 2.2) { a.va(A.x ?? A.p?.x, A.z ?? A.p?.z, { court: true, pres: .6 }); if (a.d2(A.x ?? A.p?.x, A.z ?? A.p?.z) < 1.3) { a.vise(A.o, false); } return true; } a.va(J.p.x + x / d * 3, J.p.z + z / d * 3, { court: true, pres: .5 }); return true; } if (J.cache) { if (d > 8) { a.presse('agir', 20); } return true; } }
     return false;
   },
-  // 12 : garde la lumière, tient ce qui pousse à la main, déplace le second fusible, ouvre aux trois coups seulement
+  // 12 : attend d'être à bout portant, garde la lumière, tient ce qui pousse, ouvre aux trois coups seulement
   12: (a, e) => {
-    const { F, J, A } = a; F.finRobot = a.FIN; if (F.mort) return false;
-    if (e === 'sortie') { const r = F.raven, d = r.actif ? r.distance : 99; const veut = d > 7 || F.esprit < .45; if (F.torcheOn !== veut) a.presse('lampe', 20); return false; }
-    const P = { porte: [-1.1, -5.8], trappe: [-2.5, -1.9], volet: [2.3, -1.3], tab: [1.5, -5.6] }, O = { porte: A.porteO_, trappe: A.trappeO_, volet: A.manO_ }, T = F.att, va = (k, obj, tient) => { if (a.d2(...P[k]) > .75) { a.touche('agir', false); a.va(...P[k], { court: true, pres: .5 }); return true; } a.arret(); if (tient === 'objet') { a.touche('agir', false); a.tourne(...a.pos(obj), .5); a.touche('objet', !!F.inter.tient || a.n % 60 > 3); } else a.vise(obj, tient); return true; };
-    if (e === 'garde' && F.noirci && !F.mis.infirmerie) return va('tab', F.log.infirmerie, true); if (e === 'rouge' && F.choisis && a.FIN === 'rouge') return va('tab', F.rougeM ? F.log.infirmerie : A.rougeO_, true);
-    if (F.toc && (F.toc.vrai || a.STYLE === 'fonce' && !a.G.morts.some(m => m[2] === 'faux')) && !T.trappe) return va('porte', A.porteO_, true); if (e !== 'siege') return false;
-    const veut = T.porte && T.trappe ? 'couloir' : T.trappe && T.volet ? 'soussol' : T.porte && T.volet ? 'couloir' : null, second = F.mis.couloir ? 'couloir' : F.mis.soussol ? 'soussol' : null;
-    if (!F.mis.infirmerie && F.enMain > 0) return va('tab', F.log.infirmerie, true); if (F.enMain > 0) return va('tab', F.log[veut || (T.trappe ? 'soussol' : 'couloir')], true); if (veut && second && veut !== second) return va('tab', F.log[second], true);
-    if (T.volet && (F.volet < .97)) return va('volet', O.volet, true); if (T.porte && !F.mis.couloir) return va('porte', O.porte, true); if (T.trappe && !F.mis.soussol) return va('trappe', O.trappe, true); a.touche('agir', false); a.touche('objet', false); a.va(...P.tab, { pres: .6 }); return true;
+    const { F, J, A } = a; F.finRobot = a.FIN; if (F.mort) return false; if (!F.peurK) F.peurK = 0;
+    if (e === 'couloir' || e === 'dehors') { let B = null, D = 9; for (const o of F.ombres) if (o.m === 'court' && o.d < D) { B = o; D = o.d; } if (!B) { a.touche('objet', false); return false; } a.touche('agir', false); a.arret(); a.tourne(B.p.x, 1.3, B.p.z, .5); a.touche('objet', F.arme.t <= 0 && D < (a.STYLE === 'fonce' ? 3.4 : 2.5) && a.n % 4 < 2); return true; }
+    if (e === 'sortie') { const r = F.hyuto, d = r.actif ? r.distance : 99, veut = d > 8; if (F.torcheOn !== veut) a.presse('lampe', 20); return false; }
+    const P = { porte: [16, -9.8], direction: [14.6, -9.3], volet: [19.9, -5.3], tab: [14.8, -9.6] }, O = { porte: A.porteO_, direction: A.dirO_, volet: A.manO_ }, T = F.att, va = (k, obj) => { if (a.d2(...P[k]) > .6) { a.touche('agir', false); a.va(...P[k], { court: true, pres: .45 }); return true; } a.arret(); a.vise(obj, true); return true; };
+    if (e !== 'siege') return false; if (F.toc && (F.toc.vrai || a.STYLE === 'fonce' && !a.G.morts.some(m => m[2] === 'faux')) && !(T.direction && !F.mis.direction)) return va('porte', A.porteO_);
+    const dOk = F.e.simon === true, pOuv = T.porte && !F.mis.couloir, dOuv = T.direction && !F.mis.direction && !dOk, second = F.mis.couloir ? 'couloir' : F.mis.direction ? 'direction' : null, veut = T.direction && !dOk && (T.volet || T.porte) ? 'direction' : T.porte && (T.volet || T.direction) ? 'couloir' : null;
+    if (!F.mis.infirmerie && F.enMain > 0) return va('tab', F.log.infirmerie); if (F.enMain > 0) return va('tab', F.log[veut || (T.direction && !dOk ? 'direction' : 'couloir')]); if (veut && second && veut !== second) return va('tab', F.log[second]);
+    if (T.volet && F.volet < .97) return va('volet', O.volet); if (pOuv) return va('porte', O.porte); if (dOuv) return va('direction', O.direction); a.touche('agir', false); a.touche('objet', false); a.va(...P.tab, { pres: .6 }); return true;
   },
   // 13 : garde Le Sourire à l'œil quand il est près, cligne quand il est loin, tourne autour du pilier pour ressortir
   13: (a, e) => {
