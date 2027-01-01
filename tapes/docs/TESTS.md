@@ -1,4 +1,6 @@
-# Tests de la version 1.1.0
+# Tests de la version 1.1.1
+
+La 1.1.1 ne touche qu'à la peluche du local et à sa musique. Les quinze cassettes et l'acte final sont ceux de la 1.1.0 : leurs essais, ci-dessous, datent de cette version.
 
 Tout ce qui est noté ici a été réellement exécuté. Ce qui n'a pas pu l'être est écrit à la fin.
 
@@ -98,7 +100,9 @@ Refaites pour la 1.1.0 : tout a été rejoué. Un robot suit l'objectif affiché
 
 Trouvé en rejouant : dans la 06, les zones des élèves se chevauchaient et l'on pouvait laisser le mauvais en visant le bon. La file est plus espacée ; neuf parties sur neuf prennent ensuite l'élève visé.
 
-`final.mjs` vérifie le local : rien avant la 15, l'acte final qui part tout seul quand les quinze sont vues, quitter, reprendre, les deux fins, « Revenir au dernier choix », la peluche qui danse, et une sauvegarde de la 1.0.0 qui reçoit bien le nouvel acte final.
+`final.mjs` vérifie le local : rien avant la 15, l'acte final qui part tout seul quand les quinze sont vues, quitter, reprendre, les deux fins, « Revenir au dernier choix », la peluche qui danse, et une sauvegarde de la 1.0.0 qui reçoit bien le nouvel acte final. Il suit aussi les mains, les pieds et la tête de la peluche pendant mille images de danse : aucun à-coup.
+
+`peluche_app.mjs` ouvre la vraie application avec un morceau dans « Musique de la peluche » : dossier vide, morceau ajouté pendant la partie, tempo trouvé, boucle sur des mesures entières, danse calée au début et huit secondes plus tard, fichier illisible. 11 sur 11, avec un fichier ogg comme avec le son d'une vidéo mp4. Écart entre la danse et le son : moins d'un centième de battement.
 
 `carte.mjs` : aucun programme d'image refusé dans ces cassettes ni dans l'acte final.
 

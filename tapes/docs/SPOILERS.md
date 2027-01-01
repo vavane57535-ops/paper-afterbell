@@ -310,4 +310,6 @@ Après la mauvaise fin, la seizième cassette reste à côté du lecteur : cliqu
 
 # La peluche
 
-Sur le bureau, à gauche du téléviseur. Clique dessus. Un deuxième clic l'arrête.
+Sur le bureau, à gauche du téléviseur. Clique dessus : elle danse. Un deuxième clic l'arrête.
+
+Dans le dossier du jeu, « Musique de la peluche » : mets-y ta chanson, ou une vidéo, et elle danse dessus.

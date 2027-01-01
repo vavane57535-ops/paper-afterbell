@@ -89,9 +89,12 @@ Cassette 15. Tu es Ashura, en rollers, dans le Royaume du vide.
 - Une ombre grandit par terre : sors de là, une main tombe.
 
 L'acte final. Il part tout seul après la cassette 15. Il est aussi dans la liste (Tab). Il a deux fins, et l'on peut revenir au dernier choix.
-
-Sur le bureau, il y a une peluche. Clique dessus.
 - Va droit sur chaque lueur dorée et garde E appuyé. Ne ralentis pas.
+
+LA PELUCHE
+Sur le bureau, à gauche du téléviseur. Clique dessus, elle danse. Reclique, elle s'arrête.
+Pour choisir sa musique : mets ta chanson ou ta vidéo dans le dossier
+« Musique de la peluche », à côté du jeu. La danse se cale toute seule dessus.
 
 Si tu meurs, la cassette se rembobine jusqu'à l'objectif en cours. Tu gardes tes objets.
 

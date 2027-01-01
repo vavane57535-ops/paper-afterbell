@@ -1,2 +1,2 @@
-// Le seul lien entre le jeu et la fenêtre : quitter.
-const { contextBridge, ipcRenderer } = require('electron'); contextBridge.exposeInMainWorld('tapes', { quitte: () => ipcRenderer.send('quitte') });
+// Les seuls liens entre le jeu et la fenêtre : quitter, et savoir qu'un dossier de musique existe à côté du jeu.
+const { contextBridge, ipcRenderer } = require('electron'); contextBridge.exposeInMainWorld('tapes', { musique: true, quitte: () => ipcRenderer.send('quitte') });

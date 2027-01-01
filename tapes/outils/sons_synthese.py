@@ -524,34 +524,47 @@ def carillon(r, l=2.9, f=(698.5, 554.4), t_=(0., .62)):  # sonnette d'entrée : 
     for j, (q, h) in enumerate(zip(t_, f)): d = l - q; x = modes(r, d, [h, h * 1.0021, h * 2.76, h * 5.4, h * 8.9], [1.7, 1.5, .5, .16, .06], [1, .45, .28, .16, .08], .0006) * np.minimum(1, T(d) / .0012); ajoute(o, q, x, (1, .85)[j]); ajoute(o, q, sec(r, [420, 1300, 2900], [.03, .02, .01], [1, .6, .4], .7), .35)
     o += .02 * np.sin(2 * np.pi * 100 * T(l)) * (T(l) < t_[1]) * np.minimum(1, T(l) / .01); return salle(cloches_eq(passe(o, 180), (900, 1.5, 2)), .9, .22, .5, .5, False)
 @son
-def galop_papier(r, L=14.545454545):  # l'air de la peluche : petite electro de foire écrite pour le jeu, huit mesures à 132, ré mineur ; un poney de manège qui a trop bu de soda
-    n = int(round(L * SR)); o = np.zeros((n + 2 * SR, 2)); pas = L / 128; hz = lambda k: 293.66 * 2 ** (k / 12)
-    def met(i, x, g, pan=0.): q = int(i * pas * SR); m = min(len(x), len(o) - q); o[q:q + m, 0] += x[:m] * g * np.sqrt(.5 - pan / 2); o[q:q + m, 1] += x[:m] * g * np.sqrt(.5 + pan / 2)
-    def ouvre_(d, a=.004, c=.02): t = T(d); return np.minimum(1, t / a) * np.minimum(1, (d - t) / c)
-    def caisse(): t = T(.34); return np.sin(2 * np.pi * np.cumsum(50 + 150 * np.exp(-t / .018)) / SR) * np.exp(-t / .11)
-    def claque(): t = T(.22); return norme(passe(r.standard_normal(len(t)), 1000, 7500)) * (np.exp(-t / .055) + .6 * (t > .011) * np.exp(-np.maximum(0, t - .011) / .02) + .4 * (t > .023) * np.exp(-np.maximum(0, t - .023) / .03))
-    def cymb(d): t = T(d * 4); return norme(passe(r.standard_normal(len(t)), 7000, 15000)) * np.exp(-t / d)
+def galop_papier(r, L=14.545454545):  # l'air de la peluche, écrit pour le jeu : electro de foire à 132, ré mineur, huit mesures qui suivent sa danse (rênes, lasso, pas de côté qui montent, puis tout le monde)
+    n = int(round(L * SR)); P = np.zeros((n + 2 * SR, 2)); Y = np.zeros((n + 2 * SR, 2)); pas = L / 128; hz = lambda k: 293.66 * 2 ** (k / 12)  # P : percussions ; Y : synthés, qui s'écrasent sous la grosse caisse
+    def met(o, i, x, g, pan=0.): q = int(round(i * pas * SR)); m = min(len(x), len(o) - q); o[q:q + m, 0] += x[:m] * g * np.sqrt(.5 - pan / 2); o[q:q + m, 1] += x[:m] * g * np.sqrt(.5 + pan / 2)
+    def ouvre_(d, a=.003, c=.018): t = T(d); return np.minimum(1, t / a) * np.minimum(1, (d - t) / c)
+    def caisse(): t = T(.36); return np.tanh(1.8 * (np.sin(2 * np.pi * np.cumsum(47 + 190 * np.exp(-t / .016) + 30 * np.exp(-t / .07)) / SR) * np.exp(-t / .13))) + .25 * passe(r.standard_normal(len(t)), 2500, 9000) * np.exp(-t / .004)
+    def claque(d=.055): t = T(.30); return norme(passe(r.standard_normal(len(t)), 900, 8500)) * (np.exp(-t / d) + .6 * (t > .010) * np.exp(-np.maximum(0, t - .010) / .02) + .4 * (t > .022) * np.exp(-np.maximum(0, t - .022) / .03))
+    def cymb(d): t = T(d * 4); return norme(passe(r.standard_normal(len(t)), 7500, 16000)) * np.exp(-t / d)
     def sabot(f): t = T(.10); return (np.sin(2 * np.pi * f * t) + .6 * np.sin(2 * np.pi * f * 1.52 * t)) * np.exp(-t / .020)  # noix de coco
-    def basse(k, d): f = hz(k - 24); m = int(d * SR); return norme(masque(scie(np.full(m, f)) + .8 * scie(np.full(m, f * 1.006)) + .5 * np.sign(np.sin(2 * np.pi * f / 2 * T(d)))[:m], bas([(0, 2600), (.35, 900), (1, 380)], 2), 1024)) * ouvre_(d)[:m]
-    def orgue(k, d): t = T(d); f = hz(k); v = 1 + .004 * np.sin(2 * np.pi * 6 * t); return norme(sum(g * np.sin(2 * np.pi * f * h * t * v) for h, g in ((1, 1), (2, .55), (3, .32), (4, .16), (6, .08)))) * ouvre_(d, .006, .03)
-    def perce(k, d): t = T(d); f = hz(k) * (1 + .06 * np.exp(-t / .012)); p = np.cumsum(f) / SR % 1; return passe(np.where(p < .28, 1., -.39), 180, 6500, 1) * np.exp(-t / .16) * ouvre_(d)
-    B_ = [(-7 + 7, 'i'), (-4, 'VI'), (3, 'III'), (-2, 'VII')] * 2; AC_ = {'i': (0, 3, 7), 'VI': (-4, 0, 3), 'III': (-2, 3, 7), 'VII': (-2, 2, 5)}
-    CH = ((0, 12, 2), (3, 15, 1), (4, 14, 2), (7, 12, 1), (8, 10, 2), (10, 7, 2), (12, 10, 1), (13, 12, 3)), ((0, 8, 2), (3, 12, 1), (4, 10, 2), (7, 8, 1), (8, 7, 2), (10, 3, 2), (12, 5, 1), (13, 7, 3)), ((0, 10, 2), (3, 14, 1), (4, 15, 2), (7, 14, 1), (8, 10, 2), (10, 7, 2), (12, 7, 1), (13, 10, 3)), ((0, 9, 2), (3, 10, 1), (4, 9, 2), (7, 5, 1), (8, 9, 1), (9, 10, 1), (10, 12, 1), (11, 14, 1), (12, 17, 3))
+    def fouet(): t = T(.34); u = t / .34; x = norme(masque(r.standard_normal(len(t)), bande([(0, 600), (.55, 2400), (.62, 5200), (1, 1800)], .45), 512)) * (np.clip(u / .55, 0, 1) ** 3 * .35 * (u < .6)); k = int(.20 * SR); x[k:] += norme(passe(r.standard_normal(len(t) - k), 1500, 12000)) * np.exp(-T(.34)[:len(t) - k] / .018); return x
+    def nappe(K, d, f0, f1, c=18): m = int(d * SR); x = sum(choeur(r, np.full(m, hz(k)), 5, c) for k in K); return norme(masque(x, bas([(0, f0), (1, f1)], 2), 1024)) * ouvre_(d)[:m]
+    def basse(k, d, f=2400): h = hz(k - 24); m = int(d * SR); x = scie(np.full(m, h)) + .8 * scie(np.full(m, h * 1.007)) + .9 * np.sign(np.sin(2 * np.pi * h / 2 * np.arange(m) / SR)); return np.tanh(1.6 * norme(masque(x, bas([(0, f), (.4, f * .4), (1, 420)], 2), 1024))) * ouvre_(d)[:m]
+    def perce(k, d): t = T(d); f = hz(k) * (1 + .05 * np.exp(-t / .010)); p = np.cumsum(f) / SR % 1; return passe(np.where(p < .25, 1., -.33) + .4 * np.sin(2 * np.pi * p), 200, 7500, 1) * np.exp(-t / .20) * ouvre_(d)
+    AC_ = ((0, 3, 7), (-4, 0, 3), (-2, 3, 7), (-2, 2, 5)); RA = (0, -4, 3, -2); AIR = (((0, 12), (3, 15), (6, 14), (8, 12), (10, 10), (12, 7), (14, 10)), ((0, 8), (3, 12), (6, 10), (8, 7), (11, 5), (12, 3), (14, 7)), ((0, 10), (3, 14), (6, 15), (8, 17), (10, 15), (12, 14), (14, 10)), ((0, 9), (2, 10), (4, 14), (6, 17), (8, 14), (10, 10), (12, 9), (14, 5)))
     for m_ in range(8):
-        d = m_ * 16; ra, ac = B_[m_]
-        for i in range(0, 16, 4): met(d + i, caisse(), .95)
-        for i in (4, 12): met(d + i, claque(), .42, .08)
-        for i in range(2, 16, 4): met(d + i, cymb(.045), .17, -.25)
-        for i in range(16): met(d + i, cymb(.012), .05 + .03 * (i % 2), .3)
-        for i, f in ((0, 980), (3, 760), (4, 980), (6, 880), (8, 980), (11, 760), (12, 980), (14, 880)): met(d + i, sabot(f * r.uniform(.98, 1.02)), .17, .45 if i % 8 < 4 else -.45)
-        for i, k, q in ((0, 0, 1.6), (2, 0, .8), (3, 12, .8), (6, 0, 1.6), (8, 0, .8), (10, 12, 1.5), (12, 0, .8), (14, 7, 1.6)): met(d + i, basse(ra + k, pas * q), .34)
-        for i in (2, 6, 10, 14):
-            for k in AC_[ac]: met(d + i, orgue(k + 12, pas * 1.1), .085, -.2)
-        for i, k, q in CH[m_ % 4]:
-            if m_ < 4: met(d + i, perce(k, pas * q * .95), .20, .12)
-            else: met(d + i, perce(k + 12, pas * q * .95), .15, .2); met(d + i, orgue(k, pas * q * .9), .12, -.1)
-    for i in (62, 126): met(i, couineur(r, .32, ((.0, .18, 700, 1500, 1250, 1.),)), .22)
-    o[:len(o) - n] += o[n:]; return np.tanh(o[:n] * 1.15) * .8
+        d = m_ * 16; j = m_ % 4; ra, ac = RA[j], AC_[j]; br = m_ in (4, 5); fin = m_ > 5
+        if not br:
+            for i in range(0, 16, 4): met(P, d + i, caisse(), .70)
+            for i in (4, 12): met(P, d + i, claque(), .40, .06)
+            for i in range(2, 16, 4): met(P, d + i, cymb(.055), .26, -.2)
+            for i in range(16): met(P, d + i, cymb(.011), .045 + .03 * (i % 2), .3)
+            for i, k, q in ((0, 0, 1.5), (2, 0, .8), (3, 12, .9), (5, 0, .8), (6, 0, 1.5), (8, 0, .8), (10, 12, .9), (11, 0, .8), (13, 7, .8), (14, 12, 1.6)): met(Y, d + i, basse(ra + k, pas * q, 3600 if fin else 2600), .30)
+        for i, f in ((0, 980), (3, 760), (4, 980), (6, 880), (8, 980), (11, 760), (12, 980), (14, 880)): met(P, d + i, sabot(f * r.uniform(.98, 1.02)), .10 if fin else .17, .45 if i % 8 < 4 else -.45)
+        if m_ < 4:
+            for i, k in AIR[j][:4 if m_ < 2 else 9]: met(Y, d + i, perce(k, pas * 1.7), .44, .15)
+            if m_ > 1:
+                for i in (2, 6, 10, 14): met(Y, d + i, nappe([k + 12 for k in ac], pas * 1.3, 4600, 2000), .40, -.15)
+                met(P, d, fouet(), .34, -.5)
+        elif br:  # pas de côté : la grosse caisse se tait, tout s'ouvre et accélère
+            u = (m_ - 4) * 16
+            for i in range(0, 16, 4): met(P, d + i, claque(.07), .34, .0)
+            for i in range(0, 16, 2): v = (u + i) / 32; met(Y, d + i, nappe([k + 12 for k in ac], pas * 1.5, 500 + 5200 * v ** 1.5, 400 + 2600 * v ** 1.5), .34 + .16 * v, .2 * (-1) ** (i // 2))
+            for i, k in AIR[j]: met(Y, d + i, perce(k + 12, pas * 1.5), .10 + .006 * (u + i), -.2)
+            if m_ == 5:
+                for i in [*range(0, 8, 2), *range(8, 12), *np.arange(12, 14, .5)]: met(P, d + i, claque(.03), .14 + .018 * i)
+        else:  # tout ensemble
+            for i, k in AIR[j]: met(Y, d + i, nappe([k, k + 12], pas * 1.9, 8000, 3000, 22), .62); met(Y, d + i, perce(k + 12, pas * 1.8), .22, .25)
+            for i in (2, 6, 10, 14): met(Y, d + i, nappe([k + 12 for k in ac], pas * 1.2, 5000, 2200), .30, -.3)
+    m = int(28 * pas * SR); u = np.linspace(0, 1, m); met(P, 64, norme(masque(r.standard_normal(m), bande([(0, 500), (1, 9000)], .5), 2048)) * u ** 2.2, .30); met(Y, 64, scie(hz(0) * 2 ** (u * 2 - 1)) * u ** 3, .10); met(P, 96, norme(passe(r.standard_normal(int(1.9 * SR)), 3500, 15000)) * np.exp(-T(1.9) / .5), .26); met(P, 0, norme(passe(r.standard_normal(int(1.2 * SR)), 4000, 15000)) * np.exp(-T(1.2) / .3), .12)
+    for i, g in ((93.5, .34), (62, .18), (126, .18)): met(P, i, couineur(r, .32, ((.0, .18, 700, 1500, 1250, 1.),)), g)
+    t = np.arange(len(Y)) / SR; b_ = L / 32; q = (t % b_) / b_; duc = 1 - .78 * np.exp(-q / .22) * np.minimum(1, q / .01 + .3); mes = np.floor((t % L) / (L / 8)); duc = np.where((mes == 4) | (mes == 5), 1., duc); o = P + Y * duc[:, None]
+    o[:len(o) - n] += o[n:]; o = o[:n]; o = o + .10 * np.roll(o[:, ::-1], int(pas * 3 * SR), 0); return np.tanh(o * 1.25) * .82
 @son
 def couineur(r, l=.62, coups=((.0, .19, 620, 1480, 1180, 1.), (.27, .2, 1050, 760, 560, .45))):  # sifflet de caoutchouc dans une peluche : on presse, puis l'air rentre
     o = np.zeros(int(l * SR))

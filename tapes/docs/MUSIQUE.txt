@@ -1,0 +1,13 @@
+LA MUSIQUE DE LA PELUCHE
+
+La peluche de Simon, sur le bureau du local, danse sur un air écrit pour le jeu.
+Tu veux qu'elle danse sur ta musique ? Glisse ton fichier dans ce dossier, puis
+appuie sur la peluche. C'est tout.
+
+- Un son ou une vidéo : mp3, mp4, m4a, wav, ogg, flac, webm. D'une vidéo, le jeu
+  ne prend que le son.
+- Le jeu trouve le tempo tout seul : la danse tombe sur les temps.
+- S'il y a plusieurs fichiers, il prend le plus récent.
+- Pour retrouver l'air du jeu, enlève ton fichier.
+
+Ton fichier reste sur ton ordinateur : le jeu ne l'envoie nulle part.
