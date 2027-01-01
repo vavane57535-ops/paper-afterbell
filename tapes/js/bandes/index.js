@@ -20,3 +20,6 @@ export const BANDES = [
   { ...r(14, 'TIR AMI', 'Un tir est parti trop tôt.', 'Date incertaine', 'Abysses', '10 à 15 min', 'Armes à feu, doute'), ...joue(() => import('./tir/index.js'), 'Tir', () => import('./tir/textes.js')), fins: [['tir', 'Trop tôt'], ['baisse', 'Trop gentil']] },
   { ...r(15, 'PISTE ZÉRO', 'Une seconde de retard.', 'La dernière seconde', 'Le ciel rouge', '8 à 12 min', 'Fin du monde, doubles'), ...joue(() => import('./zero/index.js'), 'Zero', () => import('./zero/textes.js')), fins: [['passe', 'Trois doigts'], ['reste', 'Du mauvais côté']] },
 ];
+// l'acte final n'a ni boîte ni jaquette : il part du local, quand la 15 est vue
+export const FINALE = { n: 16, titre: 'L’ACTE FINAL', change: 'Tout remettre à sa place.', epoque: 'Maintenant', lieu: 'Les quinze bandes', duree: '4 à 8 min', themes: 'Fin', ...joue(() => import('./final/index.js'), 'Final', () => import('./final/textes.js')), fins: [['matin', 'Une pièce sans porte']] };
+export const carteDe = n => n === 16 ? FINALE : BANDES.find(b => b.n === n);

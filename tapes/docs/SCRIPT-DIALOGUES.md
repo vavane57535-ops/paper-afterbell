@@ -1563,3 +1563,81 @@ Dans `js/bandes/zero/textes.js`.
 | G21 | Agetha | par un haut-parleur | le temps | Trente secondes. |
 | G22 | Agetha | par un haut-parleur | le temps | Dix secondes ! |
 | G23 | Agetha | par un haut-parleur | le temps est fini | Trop tard. Je te remets au début. |
+
+# L’acte final
+
+Dans `js/bandes/final/textes.js`.
+
+**Écrit à l’écran, début** : 
+
+**Objectifs affichés, un seul à la fois** : Regarde derrière toi · Ouvre à Daniel · Fais entrer Fen · Recolle le mot · Dis-lui quelque chose · Rallume la lampe · Avance. Ne te retourne pas · Débranche le téléphone · Ne la lâche pas · Coupe le cri · Décroche · Crie dans le micro · Relève le fusible · Ouvre la cellule · Baisse son arme · Passe la porte · Ferme la porte · Va en classe · Approche du mur
+
+## On joue Noa. Chaque bande traversée n'a droit qu'à une ou deux phrases, courtes : on court. Agetha : iel. Usayuko et Elly : il. Fen ne parle pas.
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| N01 | Noa | à voix basse | dans la pièce | C’était la dernière. |
+| G01 | Agetha | en face |  | Noa. Ne te retourne pas. |
+| N02 | Noa | à voix basse |  | Y a quelqu’un derrière moi ? |
+| G02 | Agetha | en face |  | Ils ont trouvé la pièce. Tous. |
+| N03 | Noa | à voix basse |  | On fait quoi ? |
+| G03 | Agetha | en face |  | Ce que je n’ai jamais eu le droit de faire. |
+| G04 | Agetha | en face |  | Les quinze bandes. On remet chaque détail à sa place. |
+| N04 | Noa | à voix basse |  | Combien de temps on a ? |
+| G05 | Agetha | en face |  | Aucun. Cours ! |
+| Y01 | Yiero | en face | il entre dans la bande | PERSONNE NE T’A PERMIS DE SORTIR. |
+| G06 | Agetha | par un haut-parleur | la première bande | Les lueurs ! Chaque lueur est un détail. |
+| A01 | Daniel | en face | 01, Daniel entre | Simon ! Pose ça. Regarde-moi. |
+| A02 | Simon | en face |  | Daniel… ? J’ai dormi longtemps ? |
+| A03 | Simon | en face |  | Cours, toi ! J’te connais pas, mais cours ! |
+| B01 | Frigy | en face | 02, Fen est entrée à temps | D’accord. D’accord, j’arrête tout. |
+| C01 | Shawn | en face | 03, le mot recollé | Le mot est entier. Ils savent où on est ! |
+| E01 | Noa | à voix basse | 04, la phrase | Raven ! T’es pas tout seul ! |
+| E02 | Raven | en face |  | …C’est à moi que tu parles ? |
+| F01 | Alice | en face | 05, la lampe rallumée | Celle-là n’est pas ma sœur. Dehors ! |
+| G07 | Agetha | par un haut-parleur | 06, la forêt | Ici, tu ne te retournes pas. Même si ça t’appelle. |
+| H01 | Lysia ? | en face | 06, derrière nous | Noa ! Attends, je suis tombée ! |
+| H02 | Bélier Noir | en face | 06, traversée | Bien. Je rentre, moi aussi. |
+| I01 | Miss Grace | en face | 07, le téléphone débranché | Bien. Tout le monde dehors, en rang. |
+| J01 | Alice | en face | 08, on a tenu | Tu m’as pas lâchée. |
+| K01 | Elly | en face | 09, le cri coupé | Le silence, enfin. Je finis, et j’arrive ! |
+| L01 | Agetha | tel | 10, on a décroché | Deuxième sonnerie. Je décroche, cette fois. |
+| L02 | Lun | en face |  | On est en direct ! Courez, tous ! |
+| M01 | Noa | à voix basse | 11, le micro | RÉVEILLEZ-VOUS ! |
+| M02 | Lysia | en face |  | J’suis debout ! J’arrive ! |
+| O01 | Werewolf | en face | 12, le fusible relevé | La lune s’éteint. J’ai froid, c’est bien. |
+| P01 | Bélier Noir | en face | 13, la cellule ouverte | Onze jours. Quelqu’un est venu. |
+| R01 | Une voix, et une clochette | en face | 14, l’arme baissée | Je disais… je voudrais partir avec vous. |
+| R02 | Simon | en face |  | J’allais faire une bêtise. Merci. |
+| Y02 | Yiero | en face | vers le milieu | TU NE RÉPARES RIEN. TU RETARDES. |
+| Y03 | Yiero | en face |  | CHAQUE PORTE S’OUVRE, MON ENFANT. |
+| N05 | Noa | à voix basse |  | Agetha ! Il est juste derrière ! |
+| G08 | Agetha | par un haut-parleur | la quinzième | La porte, au bout ! Passe, et ferme-la ! |
+| G09 | Agetha | en face | à la porte | Pousse ! Une seconde plus tôt, c’est tout ! |
+| S03 | Simon | en face | ils arrivent | Bouge, j’suis là ! |
+| D02 | Daniel | en face |  | Tous ensemble ! |
+| L03 | Elly | en face |  | Mes lunettes ! Tant pis. Pousse ! |
+| U01 | Usayuko | en face |  | À trois. Un, deux… |
+| V01 | Ashura | en face |  | Il passera pas. Pas par moi. |
+| F02 | Alice | en face |  | Trois. |
+| Y04 | Yiero | en face | la porte se ferme | NON. |
+| G10 | Agetha | en face | le silence | Une seconde. Il restait une seconde. |
+| N06 | Noa | à voix basse |  | C’est fini ? |
+| G11 | Agetha | en face |  | De ce côté, oui. Ils rentrent chez eux. |
+| N07 | Noa | à voix basse |  | Et toi ? |
+| G12 | Agetha | en face |  | Il faut quelqu’un pour garder la pièce. |
+| N08 | Noa | à voix basse |  | Y a même plus de porte. |
+| G13 | Agetha | en face |  | C’est fait exprès. |
+| G14 | Agetha | en face |  | Normalement, tu ne te souviendras pas de moi. |
+| S04 | Simon | en face | le matin | Hé. C’est toi, le nouveau ? |
+| N09 | Noa | à voix basse |  | Ouais. Noa. |
+| S05 | Simon | en face |  | Simon. Ce midi, tu manges avec nous. |
+| D03 | Daniel | en face | le matin | Simon ! T’as encore oublié ton sac ! |
+| L04 | Lysia | en face | le matin | J’ai fait un rêve bizarre. Y avait une porte. |
+| U02 | Usayuko | en face |  | T’as encore mangé trop de fromage. |
+| F03 | Alice | en face | le matin | Fen, rends-moi mon élastique. |
+| V02 | Ashura | en face | le matin | Viens, j’te prête mes rollers. |
+| E03 | Raven | en face |  | …À moi ? |
+| I02 | Miss Grace | en face | le matin | Noa ? Votre classe est par ici. Prenez votre temps. |
+| N10 | Noa | à voix basse | devant le mur | C’est drôle. J’aurais juré… |
+| N11 | Noa | à voix basse | trois coups, de l’autre côté | Merci. |

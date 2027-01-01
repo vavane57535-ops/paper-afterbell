@@ -60,4 +60,9 @@ export const ROBOTS = {
   15: (a, e) => {
     const { F, J } = a; F.finRobot = a.FIN || 'passe'; if (F.mort) return false; const C = F.coup; if (C && C.ici < 2 && !F.tenu && !F.tirePorte) { const d = Math.hypot(J.p.x - C.x, J.p.z - C.z); if (d < 2.7) { a.arret(); if (d < 1.7) { a.tourne(J.p.x * 2 - C.x, 1.4, J.p.z * 2 - C.z, 1); a.touche('avant', true); } return true; } } if (F.tenu) { a.arret(); a.touche('agir', true); return true; } return false;
   },
+  // l'acte final : tout droit, d'une lueur à l'autre ; on passe par le milieu pour changer de décor
+  16: (a, e) => {
+    const { F, J } = a; F.finRobot = 'matin'; if (F.mort || J.fige) return false; const T = F.but_; if (!T || !/^(course|matin)/.test(e)) return false; const p = T.p, loin = J.p.z - p.z, x = loin > 4.2 && Math.abs(J.p.x) > .5 ? 0 : loin > 1.3 ? p.x * .25 : p.x, z = loin > 4.2 && Math.abs(J.p.x) > .5 ? J.p.z - 1.6 : loin > 1.3 ? J.p.z - 2.5 : p.z;
+    const d = Math.hypot(J.p.x - p.x, J.p.z - p.z); if (d < .62 && T.agir) { a.arret(); const k = a.tourne(T.obj.position.x, T.obj.position.y, T.obj.position.z, .45); a.touche('agir', k < .3); return true; } a.touche('agir', false); const k = a.tourne(x, 1.45, z, .4); a.touche('avant', k < .7); a.touche('courir', k < .4 && d > 1.2); return true;
+  },
 };
