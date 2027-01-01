@@ -7,8 +7,8 @@ export class Acoustique {
   // rend { g : gain, lp : coupure des aigus, d : distance parcourue, p : point d'où le bruit semble venir }
   trajet(p, zp, o, zo, ecoute = 0) {
     const S = zp || this.zone(p.x, p.z, p.y), L = zo || this.zone(o.x, o.z, o.y), droit = Math.hypot(p.x - o.x, (p.y ?? 1) - (o.y ?? 1), p.z - o.z); if (S === L) return { g: 1, lp: 16000, d: droit, p };
-    const F = (g, d) => g / (1 + d * .22), vu = {}, file = [{ z: L, x: o.x, zz: o.z, y: o.y ?? 1, d: 0, g: 1, lp: 16000, pr: null }]; let r = null;
-    while (file.length) {
+    const F = (g, d) => g / (1 + d * .22), vu = {}, file = [{ z: L, x: o.x, zz: o.z, y: o.y ?? 1, d: 0, g: 1, lp: 16000, pr: null }]; let r = null, tours = 0;
+    while (file.length && tours++ < 400) {
       let k = 0; for (let i = 1; i < file.length; i++) if (F(file[i].g, file[i].d) > F(file[k].g, file[k].d)) k = i; const n = file.splice(k, 1)[0]; if (n.z === S) { const d = n.d + Math.hypot(p.x - n.x, (p.y ?? 1) - n.y, p.z - n.zz); if (!r || F(n.g, d) > F(r.g, r.d)) r = { g: n.g, lp: n.lp, d, p: n.pr }; continue; } if (vu[n.z] >= F(n.g, n.d) || n.d > 45) continue; vu[n.z] = F(n.g, n.d);
       for (const q of this.passages) { const v = q.a === n.z ? q.b : q.b === n.z ? q.a : null; if (!v || q === n.q) continue; const t = q.passe(); if (n.g * t.g < .015) continue; const y = q.y ?? 1; file.push({ z: v, x: q.x, zz: q.z, y, d: n.d + Math.hypot(q.x - n.x, y - n.y, q.z - n.zz), g: n.g * t.g, lp: Math.min(n.lp, t.lp), pr: n.pr || q, q }); }
     }

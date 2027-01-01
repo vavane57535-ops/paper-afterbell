@@ -1261,3 +1261,58 @@ Dans `js/bandes/ligne/textes.js`.
 | D04 | Lun ? | en face | c’est l’autre qui finit la phrase | On va se débrouiller entre nous. |
 | L20 | Lun | à voix basse | en raccrochant | Personne. Il n’y a personne. |
 | D05 | Lun ? | en face |  | Si. Il y a nous. |
+
+# Cassette 11 : Service de nuit
+
+Dans `js/bandes/nuit/textes.js`.
+
+**Écrit à l’écran, début** : Août. L’école a été reconstruite en quatre mois. / Tu es gardien de nuit. C’est ta première.
+
+**Objectifs affichés, un seul à la fois** : Assieds-toi devant les écrans · Trouve la porte restée ouverte · Trouve le chariot sous la bâche · Amène le chariot jusqu’au hall · Éteins les écrans · Ne bouge plus. Ils sont au-dessus · Rallume les écrans · Va couper le verrou, dans la réserve · Retourne dans le hall · Ouvre la porte · Dégage-toi !
+
+## Règles : une réplique à la fois, douze mots au plus. On ne montre ni Blue, ni Colt, ni M. Voltage : on les entend. « Blue » : elle.
+
+| | Qui | Comment | Quand | Réplique |
+|---|---|---|---|---|
+| G01 | Le gardien | à voix basse | en entrant au poste | Première nuit. Tout sent la peinture. |
+| G02 | Le gardien | à voix basse |  | Neuf écrans, une chaise. Ça devrait aller. |
+| G03 | Le gardien | à voix basse | la porte de l’atelier | Atelier. C’est grand ouvert, là-dedans. |
+| V01 | M. Voltage | en face | au micro | Poste de garde ? Voltage, à l’atelier. |
+| V02 | M. Voltage | en face |  | On m’a pris quelque chose. Sur un chariot, sous une bâche. |
+| V03 | M. Voltage | en face |  | Vous le voyez ? |
+| V04 | M. Voltage | en face | si on le dénonce | Bien. Restez assis. Je m’en charge. |
+| V05 | M. Voltage | en face | si on se tait | Regardez mieux. |
+| G04 | Le gardien | à voix basse | la première fois qu’on voit le chariot | Là. Il y a des pieds, sous la bâche. |
+| B01 | Une élève | en face | dans le haut-parleur, tout bas | Pitié. Ne dites rien. |
+| G05 | Le gardien | à voix basse |  | Qu’est-ce que tu transportes ? |
+| B02 | Une élève | en face |  | Mon ami. Il l’a… branché à une machine. |
+| B03 | Une élève | en face |  | Quand la caméra s’allume, je m’arrête. J’ai peur que ce soit lui. |
+| G06 | Le gardien | à voix basse |  | Alors je regarde ailleurs. Avance. |
+| B04 | Une élève | en face |  | Merci. |
+| G07 | Le gardien | à voix basse | la première caméra brouillée | Les écrans se brouillent. Il y a quelque chose, là. |
+| G08 | Le gardien | à voix basse |  | Il vient quand il entend du bruit. J’ai un micro. |
+| M01 | Le gardien | à voix basse | au micro | Hé ! Par ici ! |
+| M02 | Le gardien | à voix basse |  | Atelier ? Je l’ai vu ! Ici ! |
+| M03 | Le gardien | à voix basse |  | Il y a quelqu’un, ici ! |
+| V06 | M. Voltage | en face | trop d’appels au même endroit | Vous me prenez pour un imbécile ? |
+| B05 | Une élève | en face | les câbles dans la même pièce | Il est là. Il est juste à côté. |
+| B06 | Une élève | en face |  | Il est reparti… Comment vous avez fait ? |
+| G09 | Le gardien | à voix basse | son propre poste se brouille | Caméra neuf. C’est… c’est ici. C’est moi. |
+| G10 | Le gardien | à voix basse | les câbles passent au plafond | Les écrans. Ils sentent le courant. |
+| B07 | Une élève | en face | devant la sortie | On est dans le hall. C’est fermé ! |
+| G11 | Le gardien | à voix basse |  | Verrou électrique. Le tableau est dans la réserve. |
+| G12 | Le gardien | à voix basse |  | Ne bouge pas. J’arrive. |
+| G13 | Le gardien | à voix basse | dans le couloir | Si j’allume, ils viennent. |
+| V07 | M. Voltage | en face | dans les haut-parleurs | Vous n’êtes plus à votre poste. |
+| V08 | M. Voltage | en face |  | Je ne me déplace pas. Ma queue est assez longue. |
+| G14 | Le gardien | à voix basse | au tableau | Le verrou est ouvert. Maintenant, cours. |
+| B08 | Une élève | en face | dans le hall | Vous êtes venu… |
+| C01 | Sous la bâche | en face |  | …erchi. |
+| B09 | Une élève | en face |  | Il dit merci. Il n’a jamais vu le ciel. |
+| V09 | M. Voltage | en face | les câbles entrent dans le hall | Monsieur le gardien. Fermez les yeux. |
+| V10 | M. Voltage | en face |  | Comptez jusqu’à dix. Vous n’avez rien vu, et vous rentrez. |
+| B10 | Une élève | en face |  | Non. Non, s’il vous plaît… |
+| B11 | Une élève | en face | les yeux fermés | Tu sais, le ciel, c’est juste plus grand qu’un plafond. |
+| V11 | M. Voltage | en face |  | Merci. |
+| B12 | Une élève | en face | la porte ouverte | Regarde, Colt. C’est ça, le ciel. |
+| V12 | M. Voltage | en face | sous la bâche | Celui-là a de bons yeux. On va s’en servir. |

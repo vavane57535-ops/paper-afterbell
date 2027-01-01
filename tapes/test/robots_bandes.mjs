@@ -20,4 +20,13 @@ export const ROBOTS = {
     if (e === 'pas' && F.but_) { a.va(F.but_.p.x, F.but_.p.z, { pres: .5 }); a.touche('courir', false); const S = F.A.portes.sortie; if (!S.ouverte && !S.cible && a.d2(5, -18) < 1.6) a.vise(S.obj, false); return true; } if (e === 'ligne' && a.FIN === 'raccroche' && F.kL > .5) { a.arret(); a.touche('agir', false); return true; }
     const S = F.A.portes.sortie; if (F.but_ && F.but_.p.z < -18.5 && !S.ouverte && !S.cible && a.d2(5, -17.4) < 1.2) { a.vise(S.obj, false); return true; } return false;
   },
+  11: (a, e) => {
+    const { F, J } = a, K = ['atelier', 'ouest', 'nord', 'biblio', 'est', 'cantine', 'sud', 'hall', 'poste']; if (e === 'hall') { F.choixRobot = a.FIN === 'ouverts' ? 0 : 1; if (F.ouvrePorte && !F.dehors_) { if (a.d2(0, -1.3) > .5) a.va(0, -1.3, { pres: .4, court: true }); else { a.arret(); a.tourne(0, 1.2, -.05, .4); a.touche('agir', true); } return true; } return false; }
+    if (F.assis && (e === 'poste' || e === 'chariot')) {
+      if (F.hud.C) return false; const but = n => { if (F.cam_ === n) return true; const d = (K.indexOf(n) - K.indexOf(F.cam_) + 9) % 9; a.presse(d < 5 ? 'droite' : 'gauche', 5); return false; }; if (e === 'poste') { but(F.objV === 'ouverte' ? 'atelier' : 'ouest'); return true; } const V = F.vo, C = F.ch; if (!C.libre) return true; if (V.n === 'poste' && V.leurre === 'poste') { if (F.on && (V.al || 0) > 1) a.presse('lampe', 30); return true; } if (!F.on) { a.presse('lampe', 30); return true; }
+      const L = F.trajet(V.n, C.n).length; if (V.actif && !V.leurre && L <= 2 && F.micro >= 1) { const loin = ['cantine', 'atelier', 'est', 'ouest'].filter(k => k !== C.n && k !== V.n).sort((x, y) => F.trajet(C.n, y).length - F.trajet(C.n, x).length)[F.nApp % 2]; if (but(loin)) a.presse('agir', 20); return true; } if (F.cam_ === C.n) a.presse('droite', 8); return true;
+    }
+    if (e === 'ronde' && F.cab.visible) { const d = Math.hypot(F.cab.p.x - J.p.x, F.cab.p.z - J.p.z); a.touche('courir', false); if (d < 5.5 && !J.cache) { const x = J.p.x - F.cab.p.x, z = J.p.z - F.cab.p.z; const A = a.abri(7); if (A && d > 2.2) { a.va(A.x ?? A.p?.x, A.z ?? A.p?.z, { court: true, pres: .6 }); if (a.d2(A.x ?? A.p?.x, A.z ?? A.p?.z) < 1.3) { a.vise(A.o, false); } return true; } a.va(J.p.x + x / d * 3, J.p.z + z / d * 3, { court: true, pres: .5 }); return true; } if (J.cache) { if (d > 8) { a.presse('agir', 20); } return true; } }
+    return false;
+  },
 };
