@@ -84,6 +84,12 @@ export class Bande {
   eclat(v = .6) { this.i.accroc = Math.max(this.i.accroc, v); }
   // ce que l'on voit : p est-il dans l'image, sans rien devant ?
   voitOn(p, h = 1.3, marge = .95) { P0.set(p.x, (p.y || 0) + h, p.z); const o = P0.clone().project(this.cam); if (o.z > 1 || o.z < -1 || Math.abs(o.x) > marge || Math.abs(o.y) > marge * 1.15) return false; return this.espace.voit(this.cam.position, P0); }
+  // quelqu'un marche dans nos pas : q, celui qu'il suit. Il ouvre les portes et on ne le sème jamais.
+  suiveur(p, dt, q = this.joueur, ecart = 1.3) {
+    const J = this.joueur, d = Math.hypot(p.p.x - q.p.x, p.p.z - q.p.z), dj = Math.hypot(p.p.x - J.p.x, p.p.z - J.p.z); p.seul = true; p.allure = J.bas ? 'accroupi' : p.allureS || 'peur'; if (d < ecart) { p.chemin = null; p.freine(dt); p.face(J.p, dt, 3); return; } if ((p.tR = (p.tR || 0) - dt) < 0) { p.tR = .35 + Math.random() * .1; p.chemin = this.espace.chemin(p.p, { x: q.p.x, y: 0, z: q.p.z }, a => a.porteC?.verrou ? 0 : 1); } p.suit(dt, d > ecart + 2.4 ? 4.3 : J.bas ? 1.5 : 2.3);
+    if (dj > 13 && !this.voitOn(p.p)) { if ((p.loinT = (p.loinT || 0) + dt) > 3 && p.chemin?.length > 3) { p.loinT = 0; const c = p.chemin[p.chemin.length >> 1]; if (!this.voitOn(c) && Math.hypot(c.x - J.p.x, c.z - J.p.z) > 3) p.place(c.x, c.z, p.ry); } } else p.loinT = 0;
+    for (const n in this.A.portes) { const P = this.A.portes[n]; if (!P.casse && !P.ouverte && !P.verrou && !P.cible && p.chemin?.length && Math.hypot(P.obj.position.x - p.p.x, P.obj.position.z - p.p.z) < 1.1 && p.chemin.slice(0, 6).some(c => P.cote(c) !== P.cote(p.p))) { P.ouvre(2.4, p.p); P.lui = this.t; this.son('porte_grince', { p: P.obj.position, v: .3 }); } }
+  }
   // ── lampe, carnet, papiers
   bascule(oui = !this.torcheOn) { if (this.def.torche === undefined || this.torcheMorte) return; this.torcheOn = oui; this.son('lampe_clic', { v: .6 }); }
   lit(k) { const c = this.T.LETTRES[k]; this.hud.lit({ recto: page(c), texte: c.l.filter(Boolean).join(' ') }); this.joueur.fige = true; this.litK = k; this.lisait = 0; this.son('papier', { v: .5 }); this.indice(k); }

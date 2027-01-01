@@ -11,4 +11,5 @@ export const ROBOTS = {
     if (F.reculeR) { a.arret(); const q = A.sur(F.s + 6); tourne(q.x, 1.3, q.z); touche('arriere', true); return true; } if (F.mainR) { a.arret(); touche('agir', true); return true; }
     if (F.choixT) { const p = a.FIN === 'quinze' ? F.eleves.find(p => p !== F.intrus && p.la_) : F.intrus; if (a.d2(p.p.x, p.p.z) > 1.5) { a.va(p.p.x, p.p.z, { pres: 1.4, droit: true }); return true; } a.arret(); touche('agir', false); tourne(p.p.x, .8, p.p.z, .5); touche('objet', n % 120 > 3); return true; } return false;
   },
+  7: (a, e) => { const { F } = a; F.choixRobot = a.FIN === 'allo' ? 1 : 0; if (F.chasseurs[0].actif && e === 'dernier' && F.but_ && F.objV !== 'tel') F.but_.bas = F.chasseurs[0].distance < 7; if (e === 'fuite' && F.but_ && !F.mort && !F.fils.L.has('saisi')) { a.va(F.but_.p.x, F.but_.p.z, { court: true, pres: .6 }); return true; } return false; },
 };
