@@ -123,10 +123,11 @@ impl Fen {
     fn dims(&self) -> [i32; 2] { self.corps.as_ref().map_or([self.voulu.hauteur as i32 * 2 / 3, self.voulu.hauteur as i32], |c| c.repere().1.map(|v| (v as f32 * self.ech) as i32)) }
     fn coin(&self, dx: f32, dy: f32) -> (i32, i32) {
         let (Some(c), Some(t)) = (&self.corps, &self.toile) else { return (self.place[0], self.place[1]) };
-        let ([ax, ay], (cl, _)) = (c.repere().0, c.taille());
+        let ([ax, ay], (cl, ch)) = (c.repere().0, c.taille());
         let marge = (t.l as f32 - cl as f32 * self.ech) / 2.0;
         let ax = if self.aspect.miroir { cl as i32 - ax } else { ax } as f32 * self.ech + marge;
-        let bande = self.texte.as_ref().map_or(0, |t| t.h as i32);
+        // le pseudo est sous l'image : on remonte d'autant, et de ce qui dépasse sous les pieds, pour qu'il reste à l'écran
+        let bande = self.texte.as_ref().map_or(0, |t| t.h as i32 + ((ch as i32 - ay).max(0) as f32 * self.ech).ceil() as i32);
         let k = self.voulu.hauteur as f32;
         (self.place[0] - ax.round() as i32 + (dx * k).round() as i32, self.place[1] - (ay as f32 * self.ech).round() as i32 - bande + (dy * k).round() as i32)
     }
@@ -151,14 +152,20 @@ impl Fen {
         let (w, h) = (toile.l, toile.h);
         let bande = self.texte.as_ref().map_or(0, |t| t.h);
         let direct = w == cl && h == ch + bande;
-        let src: &mut [u32] = if direct { unsafe { std::slice::from_raw_parts_mut(toile.bits, cl * ch) } } else { self.feuille.resize(cl * ch, 0); &mut self.feuille };
+        // même fenêtre qu'à l'image d'avant : on n'enverra que le rectangle qui a bougé
+        let suite = direct && !edition && !self.sale && self.montre.as_ref().is_some_and(|m| m.1 == alpha);
+        self.feuille.resize(cl * ch, 0);
+        let src = &mut self.feuille[..];
         match c {
             Corps::Film { film, .. } => if !film.compose(&im, self.aspect.miroir, src, tampon) { return },
             Corps::Png { jeu, .. } => { src.copy_from_slice(&jeu.vues[im.scene as usize]); if self.aspect.miroir { for l in src.chunks_exact_mut(cl) { l.reverse() } } }
         }
         if self.muet { for p in src.iter_mut() { if *p != 0 { let a = *p >> 24; let g = (((*p >> 16 & 255) * 77 + (*p >> 8 & 255) * 150 + (*p & 255) * 29) >> 8) * 3 / 4; *p = a << 24 | g << 16 | g << 8 | g } } }
         let d = unsafe { std::slice::from_raw_parts_mut(toile.bits, w * h) };
-        if !direct {
+        let mut bouge = RECT { left: 0, top: 0, right: w as i32, bottom: h as i32 };
+        if suite { bouge = crate::film::change(&self.feuille, d, cl).map_or(RECT { left: 0, top: 0, right: 0, bottom: 0 }, |[x0, y0, x1, y1]| RECT { left: x0 as i32, top: y0 as i32, right: x1 as i32, bottom: y1 as i32 }) }
+        else if direct { d[..cl * ch].copy_from_slice(&self.feuille) }
+        else {
             d.fill(0);
             let (dl, dh) = (((cl as f32 * self.ech).round() as usize).min(w), h - bande);
             let (ox, pas) = ((w - dl) / 2, (cl as f32 / dl.max(1) as f32, ch as f32 / dh.max(1) as f32));
@@ -179,7 +186,7 @@ impl Fen {
                 }
             }
         }
-        if let Some(t) = &self.texte { let (y0, ox) = (h - t.h, (w - t.l) / 2); for y in 0..t.h { let l = &mut d[(y0 + y) * w..][..w]; l.fill(0); l[ox..ox + t.l].copy_from_slice(&t.px[y * t.l..(y + 1) * t.l]) } }
+        if let (Some(t), false) = (&self.texte, suite) { let (y0, ox) = (h - t.h, (w - t.l) / 2); for y in 0..t.h { let l = &mut d[(y0 + y) * w..][..w]; l.fill(0); l[ox..ox + t.l].copy_from_slice(&t.px[y * t.l..(y + 1) * t.l]) } }
         if edition {
             // cadre doré et fond léger : on voit ce qu'on attrape
             for y in 0..h { for x in 0..w {
@@ -192,7 +199,11 @@ impl Fen {
         }
         let t1 = std::time::Instant::now();
         let b = BLENDFUNCTION { BlendOp: AC_SRC_OVER as u8, BlendFlags: 0, SourceConstantAlpha: alpha, AlphaFormat: AC_SRC_ALPHA as u8 };
-        unsafe { UpdateLayeredWindow(self.h, null_mut(), &POINT { x, y }, &SIZE { cx: w as i32, cy: h as i32 }, toile.dc, &POINT { x: 0, y: 0 }, 0, &b, ULW_ALPHA); }
+        let (ou, taille, zero) = (POINT { x, y }, SIZE { cx: w as i32, cy: h as i32 }, POINT { x: 0, y: 0 });
+        if bouge.right > bouge.left || self.pos != (x, y) { unsafe {
+            let i = UPDATELAYEREDWINDOWINFO { cbSize: size_of::<UPDATELAYEREDWINDOWINFO>() as u32, hdcDst: null_mut(), pptDst: &ou, psize: &taille, hdcSrc: toile.dc, pptSrc: &zero, crKey: 0, pblend: &b, dwFlags: ULW_ALPHA, prcDirty: if suite && bouge.right > bouge.left { &bouge } else { null() } };
+            if UpdateLayeredWindowIndirect(self.h, &i) == 0 { UpdateLayeredWindow(self.h, null_mut(), &ou, &taille, toile.dc, &zero, 0, &b, ULW_ALPHA); }
+        } }
         for (c, v) in chrono.iter().zip([1, (t1 - t0).as_nanos() as u64, t1.elapsed().as_nanos() as u64]) { c.fetch_add(v, Relaxed); }
         (self.pos, self.sale, self.montre) = ((x, y), false, Some((im, alpha)));
     }
@@ -316,11 +327,9 @@ impl Ecran {
     /// Première place libre en bas de l'écran, de gauche à droite.
     fn place_libre(&self, i: usize, c: &crate::config::Config, places: &[u64]) -> [i32; 2] {
         let z = zone_travail();
-        let lg = self.fens[i].dims()[0] * 5 / 4;
-        let pris: Vec<(i32, i32)> = self.fens.iter().filter(|f| f.id != self.fens[i].id && places.contains(&f.id)).filter(|f| c.gens.get(&f.id.to_string()).is_some_and(|g| g.place.is_some()) || f.place != [0, 0]).filter(|f| f.place[1] > z.bottom - 60).map(|f| { let d = f.dims()[0] * 5 / 8; (f.place[0] - d, f.place[0] + d) }).collect();
-        let mut x = z.left + 12;
-        while x + lg < z.right { match pris.iter().find(|r| r.0 < x + lg && r.1 > x) { Some(r) => x = r.1 + 6, None => return [x + lg / 2, z.bottom] } }
-        [(z.left + 12 + lg / 2 + (i as i32 * 90) % (z.right - z.left - lg).max(1)), z.bottom]
+        let large = self.fens[i].dims()[0];
+        let autres: Vec<(i32, i32)> = self.fens.iter().filter(|f| f.id != self.fens[i].id && places.contains(&f.id)).filter(|f| c.gens.get(&f.id.to_string()).is_some_and(|g| g.place.is_some()) || f.place != [0, 0]).filter(|f| f.place[1] > z.bottom - 60).map(|f| (f.place[0], f.dims()[0])).collect();
+        [crate::config::premiere_place(z.left + 12, z.right, large, self.fens.iter().map(|f| f.dims()[0]).sum(), &autres), z.bottom]
     }
 
     /// Demande les images qu'il faut, et les prend dès qu'elles sont prêtes.
@@ -434,7 +443,12 @@ impl Ecran {
     fn traite(&mut self, e: Ev) {
         let num = |s: &Self, h: HWND| s.fens.iter().position(|f| f.h == h);
         match e {
-            Ev::Prend(h) => if let Some(i) = num(self, h).filter(|_| self.edition) { let (x, y) = souris(); let f = &mut self.fens[i]; f.prise = Some((x - f.place[0], y - f.place[1])) },
+            Ev::Prend(h) => if let Some(i) = num(self, h).filter(|_| self.edition) { 
+                // celui qu'on attrape passe devant les autres (et y reste : le dernier de la liste est devant)
+                let (x, y) = souris(); let mut f = self.fens.remove(i); f.prise = Some((x - f.place[0], y - f.place[1]));
+                unsafe { SetWindowPos(f.h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE); }
+                self.fens.push(f)
+            },
             Ev::Glisse(h) => if let Some(i) = num(self, h) { let (x, y) = souris(); let f = &mut self.fens[i]; if let Some((a, b)) = f.prise { f.place = [x - a, y - b] } },
             Ev::Lache(h) => if let Some(i) = num(self, h) { let f = &mut self.fens[i]; if f.prise.take().is_some() { let d = f.dims(); f.place = dans_l_ecran(f.place, d[0], d[1]); let (id, pl) = (f.id, f.place); self.regle(id, |g| g.place = Some(pl)) } },
             Ev::Molette(h, d) => if let Some(i) = num(self, h).filter(|_| self.edition) { self.regle(self.fens[i].id, |g| g.taille *= 1.07f32.powf(d as f32 / 120.0)) },

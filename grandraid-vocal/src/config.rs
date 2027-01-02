@@ -141,3 +141,27 @@ mod essais {
         assert_eq!((c.hauteur, c.ips, c.gens["1"].taille), (90.0, 30, 0.2));
     }
 }
+
+/// Milieu du premier trou assez large entre `gauche` et `droite` ; `autres` = (milieu, largeur) de ceux déjà posés.
+/// `total` = largeur de tout le monde : si ça ne tient pas, on se serre dès le premier, et en dernier recours on prend l'endroit qui en cache le moins.
+pub fn premiere_place(gauche: i32, droite: i32, large: i32, total: i32, autres: &[(i32, i32)]) -> i32 {
+    for k in [10, 8, 6].into_iter().filter(|k| *k == 6 || total * k / 8 + 40 <= droite - gauche) {
+        let (lg, mut x) = (large * k / 8, gauche);
+        while x + lg < droite { match autres.iter().find(|a| a.0 - a.1 * k / 16 < x + lg && a.0 + a.1 * k / 16 > x) { Some(a) => x = a.0 + a.1 * k / 16 + 6, None => return x + lg / 2 } }
+    }
+    let cache = |m: i32| autres.iter().map(|a| ((large + a.1) / 2 - (m - a.0).abs()).max(0) as i64).map(|v| v * v).sum::<i64>();
+    (gauche + large / 2..=(droite - large / 2).max(gauche + large / 2)).step_by(8).min_by_key(|m| cache(*m)).unwrap_or(gauche + large / 2)
+}
+
+#[cfg(test)]
+mod essais_places {
+    use super::premiere_place;
+    #[test]
+    fn chacun_a_sa_place() {
+        for (largeurs, ecart) in [(vec![300, 320, 290, 280], 1.0), (vec![480, 450, 400, 380], 0.7), (vec![300; 7], 0.75), (vec![500; 6], 0.15)] {
+            let mut pris: Vec<(i32, i32)> = vec![];
+            let total = largeurs.iter().sum();
+            for l in largeurs { let m = premiere_place(12, 1920, l, total, &pris); assert!(m - l * 3 / 8 >= 0 && m + l * 3 / 8 <= 1920); for a in &pris { assert!((m - a.0).abs() as f64 >= (l + a.1) as f64 / 2.0 * ecart, "{m} trop près de {a:?}") } pris.push((m, l)) }
+        }
+    }
+}

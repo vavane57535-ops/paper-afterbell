@@ -377,11 +377,36 @@ impl Atelier {
     }
 }
 
+/// Recopie dans `vers` ce qui a changé dans `neuf` et rend le rectangle touché [x0, y0, x1, y1] (rien si tout est pareil).
+#[cfg_attr(not(windows), allow(dead_code))]
+pub fn change(neuf: &[u32], vers: &mut [u32], l: usize) -> Option<[usize; 4]> {
+    let mut r: Option<[usize; 4]> = None;
+    for (y, (n, v)) in neuf.chunks_exact(l).zip(vers.chunks_exact_mut(l)).enumerate() {
+        if n == v { continue }
+        // on ne cherche les bords qu'en dehors de ce qu'on a déjà
+        let (x0, x1) = r.map_or((l, 0), |r| (r[0], r[2]));
+        let g = n[..x0].iter().zip(&v[..x0]).position(|(a, b)| a != b).unwrap_or(x0);
+        let d = n[x1..].iter().zip(&v[x1..]).rposition(|(a, b)| a != b).map_or(x1, |i| x1 + i + 1);
+        v[g..d].copy_from_slice(&n[g..d]);
+        r = Some([g, r.map_or(y, |r| r[1]), d, y + 1]);
+    }
+    r
+}
+
 #[cfg(test)]
 mod essais {
     use super::*;
     fn cle(perso: &str, hauteur: u32, cadrage: Cadrage, contour: bool) -> Cle { Cle { perso: perso.into(), hauteur, cadrage, contour } }
     /// Chaque perso : le repos se prépare, se relit, et les bouches et paupières changent bien l'image sans toucher au reste.
+    #[test]
+    fn seul_ce_qui_bouge_part() {
+        let l = 40; let mut vieux = vec![7u32; l * 30]; let mut neuf = vieux.clone();
+        assert_eq!(change(&neuf, &mut vieux, l), None);
+        for (x, y) in [(12, 5), (30, 9), (3, 20), (12, 21)] { neuf[y * l + x] = 1 }
+        assert_eq!(change(&neuf, &mut vieux, l), Some([3, 5, 31, 22])); assert_eq!(neuf, vieux);
+        neuf[29 * l + 39] = 2; neuf[0] = 3;
+        assert_eq!(change(&neuf, &mut vieux, l), Some([0, 0, 40, 30])); assert_eq!(neuf, vieux);
+    }
     #[test]
     fn repos_bouches_paupieres() {
         let d = std::env::temp_dir().join(format!("grv-film-{}", std::process::id()));
