@@ -44,7 +44,7 @@ def un(cle):
             for j in range(NN):
                 n = f'nuage{j}'; c = np.array([nu.shape[1] / 2, nu.shape[0] / 2]); a = ((i / len(R)) * 2 + j / NN) % 1 if nom == 'souffle' else -1
                 if a < 0: tt[n] = -1; Q[n] = eff[n].V; continue
-                e = U / 100 * (.18 + .62 * a ** .6); b = bouche_xy(p, D['air']); dv = math.radians(D.get('pente', 6) + 9 * math.sin(j * 2.6 + .4)); g = U * (.20 + 1.9 * a ** .8); Q[n] = rot(eff[n].V - c, (0, 0), (j * 1.3 + a * .8) * .35) * (e * (D['sens'] if j % 2 else -D['sens']), e) + b + np.array([D['sens'] * math.cos(dv), math.sin(dv)]) * g; tt[n] = tn; oo[n] = int(255 * lisse(np.array((1 - a) / .25)))
+                e = U / 100 * (.18 + .62 * a ** .6) * float(lisse(np.array((1 - a) / .3)) * .97 + .03); b = bouche_xy(p, D['air']); dv = math.radians(D.get('pente', 6) + 9 * math.sin(j * 2.6 + .4)); g = U * (.20 + 1.9 * a ** .8); Q[n] = rot(eff[n].V - c, (0, 0), (j * 1.3 + a * .8) * .35) * (e * (D['sens'] if j % 2 else -D['sens']), e) + b + np.array([D['sens'] * math.cos(dv), math.sin(dv)]) * g; tt[n] = tn; oo[n] = 255
             for j in range(3):
                 n = f'eclat{j}'; c = np.array([0, ec.shape[0] / 2])
                 if nom != 'crie' and not (nom == 'crie_debut' and i >= 4): tt[n] = -1; Q[n] = eff[n].V; continue
@@ -54,7 +54,7 @@ def un(cle):
         if nom == 'souffle': x['opa'] = op
         sc[nom] = x
     co = [dict(nom=n, sommets=len(C[n].V), uv=list(blob(zlib.compress(np.round(C[n].V * 8).astype(np.int16).tobytes(), 9))), tri=list(blob(zlib.compress(C[n].T.astype(np.int16).tobytes(), 9)))) for n in ordre]
-    P0 = M.pose(dict(anim.BASE)); P0 = np.vstack([P0[n] for n in M.ordre]); b = (*P0.min(0), *P0.max(0)); nom, c = NOMS[cle]; fiche = dict(cle=cle, nom=nom, couleur=c, ips=anim.IPS, corps=[int(v) for v in b], buste=list(D['buste']), tete=list(D['portrait']), textures=tex, couches=co, visage=T['tete'], yeux=yeux, bouches=bouches, scenes=sc, gestes=list(D['gestes']))
+    P0 = M.pose(dict(anim.BASE)); P0 = np.vstack([P0[n] for n in M.ordre]); b = [*P0.min(0), *P0.max(0)]; b[3] = min(b[3], D.get('coupe', 1e9)); nom, c = NOMS[cle]; fiche = dict(cle=cle, nom=nom, couleur=c, ips=anim.IPS, corps=[int(v) for v in b], buste=list(D['buste']), tete=list(D['portrait']), textures=tex, couches=co, visage=T['tete'], yeux=yeux, bouches=bouches, scenes=sc, gestes=list(D['gestes']))
     j = json.dumps(fiche, ensure_ascii=False, separators=(',', ':')).encode(); os.makedirs(SORTIE, exist_ok=True)
     with open(f'{SORTIE}/{cle}.grv', 'wb') as f: f.write(b'GRV1' + len(j).to_bytes(4, 'little') + j + b''.join(blobs))
     return cle, {n: s['images'] for n, s in sc.items()}, [len(C[n].V) for n in ordre], os.path.getsize(f'{SORTIE}/{cle}.grv') // 1024
