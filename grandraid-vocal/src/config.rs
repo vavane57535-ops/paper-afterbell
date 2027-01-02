@@ -114,7 +114,7 @@ impl Config {
     }
     pub fn reglages_voix(&self, id: u64) -> voix::Reglages {
         let g = self.gens.get(&id.to_string());
-        voix::Reglages { sensibilite: (self.sensibilite + g.map_or(0.0, |g| g.sensibilite)).clamp(0.0, 1.0), cri_db: (self.cri_db + g.map_or(0.0, |g| g.cri)).max(2.0), souffle: false, gain_db: g.map_or(0.0, |g| g.gain), ..Default::default() }
+        voix::Reglages { sensibilite: (self.sensibilite + g.map_or(0.0, |g| g.sensibilite)).clamp(0.0, 1.0), cri_db: (self.cri_db + g.map_or(0.0, |g| g.cri)).max(2.0), gain_db: g.map_or(0.0, |g| g.gain), ..Default::default() }
     }
 }
 

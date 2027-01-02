@@ -25,7 +25,7 @@ impl Anime {
         }
         let d = t - self.depuis;
         // ressort : suit la voix, revient tout seul
-        let cible = match etat { Etat::Parle => -0.030 * ouverture, Etat::Crie => -0.035, Etat::Silence | Etat::Souffle => 0.0 };
+        let cible = match etat { Etat::Parle => -0.030 * ouverture, Etat::Crie => -0.035, Etat::Silence => 0.0 };
         let mut reste = dt;
         while reste > 0.0 { let p = reste.min(0.008); self.vy += ((cible - self.y) * 420.0 - self.vy * 26.0) * p; self.y += self.vy * p; reste -= p }
         self.y = self.y.clamp(-0.09, 0.03);
@@ -77,11 +77,11 @@ mod essais {
         assert_eq!((a.vue, a.dy), (Vue::Repos, 0.0));
     }
     #[test]
-    fn crie_mais_ne_souffle_pas() {
+    fn crie_puis_se_calme() {
         let mut a = Anime::new(2, 0.0);
         a.avance(0.02, Etat::Crie, Forme::Grande, 1.0, &S);
         assert_eq!(a.vue, Vue::Crie);
-        a.avance(1.0, Etat::Souffle, Forme::Fermee, 0.0, &S);
+        a.avance(1.0, Etat::Silence, Forme::Fermee, 0.0, &S);
         assert_eq!(a.vue, Vue::Repos);
     }
 }

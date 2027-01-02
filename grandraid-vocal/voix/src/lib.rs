@@ -1,4 +1,4 @@
-//! Oreille de l'appli : dit si une personne parle, crie, souffle dans son micro, ou si c'est juste du bruit.
+//! Oreille de l'appli : dit si une personne parle, crie, ou si c'est juste du bruit (un souffle dans le micro compte comme du bruit).
 //!
 //! Entrée : son mono 16 kHz, par paquets de taille quelconque. Une instance par personne. Rien n'est enregistré.
 //! Trois avis sont croisés toutes les 16 ms : un petit réseau de neurones « voix / pas voix » (earshot), le volume
@@ -18,7 +18,6 @@ pub enum Etat {
     Silence,
     Parle,
     Crie,
-    Souffle,
 }
 
 /// Forme de la bouche pendant la parole.
@@ -39,16 +38,13 @@ pub struct Reglages {
     pub cri_db: f32,
     /// en dessous de ce volume (dBFS), jamais de parole
     pub plancher_db: f32,
-    pub souffle: bool,
-    /// volume du souffle par rapport à la voix habituelle (dB) ; plus haut = il faut souffler plus fort
-    pub souffle_db: f32,
     /// gain appliqué avant l'analyse (dB), pour un micro trop faible
     pub gain_db: f32,
 }
 
 impl Default for Reglages {
     fn default() -> Self {
-        Self { sensibilite: 0.5, cri_db: 9.0, plancher_db: -52.0, souffle: true, souffle_db: -6.0, gain_db: 0.0 }
+        Self { sensibilite: 0.5, cri_db: 9.0, plancher_db: -52.0, gain_db: 0.0 }
     }
 }
 
@@ -95,9 +91,6 @@ pub struct Analyseur {
     reste_voix: u32,
     compte_cri: f32,
     reste_cri: u32,
-    compte_air: f32,
-    reste_air: u32,
-    duree_air: u32,
     ouverture: f32,
     forme: Forme,
     forme_t: u32,
@@ -130,7 +123,7 @@ impl Analyseur {
             reglages, vad: earshot::Detector::default_boxed(),
             buf: r2c.make_input_vec(), spec: r2c.make_output_vec(), acf: c2r.make_output_vec(), r2c, c2r, fenetre, acf_fen: vec![],
             hist: [0.0; FEN], att: [0.0; PAS], n: 0, m: Mesure::default(), habitude: -27.0, hauteur_hab: 150.0, fond: -60.0, fond_min: 0.0, fond_t: 0,
-            voix_liss: 0.0, db_liss: -90.0, timbre: 0.0, appris: 0, part_cri: 0.0, compte_voix: 0.0, reste_voix: 0, compte_cri: 0.0, reste_cri: 0, compte_air: 0.0, reste_air: 0, duree_air: 0,
+            voix_liss: 0.0, db_liss: -90.0, timbre: 0.0, appris: 0, part_cri: 0.0, compte_voix: 0.0, reste_voix: 0, compte_cri: 0.0, reste_cri: 0,
             ouverture: 0.0, forme: Forme::Fermee, forme_t: 0, etat: Etat::Silence,
         };
         // autocorrélation de la fenêtre seule : sert à corriger le biais aux grands décalages
@@ -251,14 +244,6 @@ impl Analyseur {
         if self.compte_voix >= 3.0 { self.reste_voix = tranches(0.20) }
         self.reste_voix = self.reste_voix.saturating_sub(1);
 
-        // ---- souffle : de l'air, aucune note, aussi fort que la voix, nettement au-dessus du fond, et qui dure
-        let air = r.souffle && m.db > (self.habitude + r.souffle_db).max(-38.0) && self.db_liss > self.fond + 15.0 && m.note < 0.55 && self.timbre < 0.30 && (m.graves > 0.45 || m.plat > 0.12);
-        self.compte_air = (self.compte_air + if air { 1.0 } else { -1.2 }).clamp(0.0, 15.0);
-        if self.compte_air >= 10.0 { self.reste_air = tranches(0.18) }
-        self.reste_air = self.reste_air.saturating_sub(1);
-        self.duree_air = if self.reste_air > 0 { self.duree_air + 1 } else { 0 };
-        let souffle = self.reste_air > 0 && self.duree_air < tranches(6.0);
-
         // ---- cri : bien plus fort que d'habitude, avec une vraie note (pas un choc sur le micro, pas un souffle)
         let mut dessus = self.db_liss - self.habitude;
         dessus += (m.effort + 4.0).clamp(0.0, 4.0) * 0.6; // voix forcée : plus d'aigus
@@ -281,11 +266,11 @@ impl Analyseur {
             self.hauteur_hab += (m.hauteur.clamp(80.0, 320.0) - self.hauteur_hab) * v;
         }
 
-        self.etat = if self.reste_cri > 0 { Etat::Crie } else if souffle && self.reste_voix == 0 { Etat::Souffle } else if self.reste_voix > 0 { Etat::Parle } else { Etat::Silence };
+        self.etat = if self.reste_cri > 0 { Etat::Crie } else if self.reste_voix > 0 { Etat::Parle } else { Etat::Silence };
 
         // ---- bouche
         let cible = match self.etat {
-            Etat::Silence | Etat::Souffle => 0.0,
+            Etat::Silence => 0.0,
             _ => ((m.db - (self.habitude - 16.0)) / 20.0).clamp(0.0, 1.0),
         };
         self.ouverture += (cible - self.ouverture) * if cible > self.ouverture { 0.65 } else { 0.35 };
@@ -311,24 +296,24 @@ mod essais {
     use super::*;
     struct Alea(u32);
     impl Alea { fn n(&mut self) -> f32 { self.0 = self.0.wrapping_mul(1664525).wrapping_add(1013904223); (self.0 >> 8) as f32 / 8388608.0 - 1.0 } }
-    fn passe(a: &mut Analyseur, s: &[f32]) -> [usize; 4] { let mut n = [0; 4]; for c in s.chunks(320) { let v: Vec<i16> = c.iter().map(|x| (x.clamp(-1.0, 1.0) * 32767.0) as i16).collect(); a.pousse(&v); n[a.etat() as usize] += 1 } n }
+    fn passe(a: &mut Analyseur, s: &[f32]) -> [usize; 3] { let mut n = [0; 3]; for c in s.chunks(320) { let v: Vec<i16> = c.iter().map(|x| (x.clamp(-1.0, 1.0) * 32767.0) as i16).collect(); a.pousse(&v); n[a.etat() as usize] += 1 } n }
     #[test]
     fn silence_et_bruit_blanc_ne_parlent_pas() {
         let mut r = Alea(1); let mut a = Analyseur::default();
-        assert_eq!(passe(&mut a, &vec![0.0; 16000])[1..], [0, 0, 0]);
+        assert_eq!(passe(&mut a, &vec![0.0; 16000])[1..], [0, 0]);
         let b: Vec<f32> = (0..16000 * 5).map(|_| r.n() * 0.3).collect(); let n = passe(&mut a, &b);
         assert_eq!((n[1], n[2]), (0, 0), "le bruit ne doit jamais faire parler ni crier");
     }
     #[test]
-    fn souffle_dans_le_micro() {
+    fn souffler_ne_fait_rien() {
         let mut r = Alea(7); let mut a = Analyseur::default(); passe(&mut a, &vec![0.0; 16000]);
         let (mut y, mut z) = (0.0, 0.0); let s: Vec<f32> = (0..16000).map(|_| { let x = r.n(); y += (x - y) * 0.06; z += (y - z) * 0.3; (z * 2.2 + x * 0.02).clamp(-0.9, 0.9) }).collect();
-        let n = passe(&mut a, &s); assert!(n[3] > 25, "souffle vu : {n:?}"); assert_eq!((n[1], n[2]), (0, 0), "{n:?}");
+        let n = passe(&mut a, &s); assert_eq!((n[1], n[2]), (0, 0), "{n:?}");
     }
     #[test]
     fn claquement_ignore() {
         let mut r = Alea(3); let mut a = Analyseur::default(); passe(&mut a, &vec![0.0; 16000]);
         let s: Vec<f32> = (0..16000 * 2).map(|i| { let t = (i % 3200) as f32 / 16000.0; r.n() * 0.8 * (-t * 180.0).exp() }).collect();
-        assert_eq!(passe(&mut a, &s)[1..], [0, 0, 0]);
+        assert_eq!(passe(&mut a, &s)[1..], [0, 0]);
     }
 }

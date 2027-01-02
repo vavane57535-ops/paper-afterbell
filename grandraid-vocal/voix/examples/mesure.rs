@@ -7,17 +7,17 @@ fn lit(p: &str) -> Vec<i16> {
 }
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect(); let temps = a.iter().any(|x| x == "-t");
-    println!("{:<30}{:>6}{:>7}{:>7}{:>7}{:>7} |{:>6}{:>6}{:>6}{:>6}{:>7}{:>6}{:>6}", "fichier", "s", "parle", "crie", "souffl", "rien", "dB", "voix", "note", "graves", "plat", "effort", "habit");
+    println!("{:<30}{:>6}{:>7}{:>7}{:>7} |{:>6}{:>6}{:>6}{:>6}{:>7}{:>6}{:>6}", "fichier", "s", "parle", "crie", "rien", "dB", "voix", "note", "graves", "plat", "effort", "habit");
     for p in a.iter().filter(|x| *x != "-t") {
-        let x = lit(p); let mut an = Analyseur::default(); let mut n = [0usize; 4]; let mut t = String::new(); let mut s = [0f32; 6]; let mut k = 0f32;
+        let x = lit(p); let mut an = Analyseur::default(); let mut n = [0usize; 3]; let mut t = String::new(); let mut s = [0f32; 6]; let mut k = 0f32;
         an.silence(500);
         for (i, c) in x.chunks(320).enumerate() {
             an.pousse(c); let e = an.etat(); n[e as usize] += 1;
             if an.m.db > -45.0 { k += 1.0; for (a, b) in s.iter_mut().zip([an.m.db, an.m.voix, an.m.note, an.m.graves, an.m.plat, an.m.effort]) { *a += b } }
-            if i % 5 == 4 { t.push(match e { Etat::Silence => '·', Etat::Parle => match an.forme() { Forme::Fermee => '-', Forme::Petite => 'p', Forme::Grande => 'P', Forme::Ronde => 'o' }, Etat::Crie => '!', Etat::Souffle => '~' }) }
+            if i % 5 == 4 { t.push(match e { Etat::Silence => '·', Etat::Parle => match an.forme() { Forme::Fermee => '-', Forme::Petite => 'p', Forme::Grande => 'P', Forme::Ronde => 'o' }, Etat::Crie => '!' }) }
         }
         let tot = n.iter().sum::<usize>().max(1) as f32; let nom = p.rsplit('/').next().unwrap().trim_end_matches(".wav");
-        println!("{:<30}{:>6.1}{:>6.0}%{:>6.0}%{:>6.0}%{:>6.0}% |{:>6.1}{:>6.2}{:>6.2}{:>6.2}{:>7.3}{:>6.1}{:>6.1}", nom, x.len() as f32 / 16000.0, n[1] as f32 / tot * 100.0, n[2] as f32 / tot * 100.0, n[3] as f32 / tot * 100.0, n[0] as f32 / tot * 100.0, s[0] / k, s[1] / k, s[2] / k, s[3] / k, s[4] / k, s[5] / k, an.habitude);
+        println!("{:<30}{:>6.1}{:>6.0}%{:>6.0}%{:>6.0}% |{:>6.1}{:>6.2}{:>6.2}{:>6.2}{:>7.3}{:>6.1}{:>6.1}", nom, x.len() as f32 / 16000.0, n[1] as f32 / tot * 100.0, n[2] as f32 / tot * 100.0, n[0] as f32 / tot * 100.0, s[0] / k, s[1] / k, s[2] / k, s[3] / k, s[4] / k, s[5] / k, an.habitude);
         if temps { println!("   {t}") }
     }
 }

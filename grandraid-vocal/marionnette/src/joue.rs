@@ -62,8 +62,8 @@ impl Joue {
     /// À appeler une fois par image (`ips` par seconde) ; `t` en secondes.
     pub fn suite(&mut self, t: f64, etat: Etat, forme: Forme) -> Image {
         let ips = self.plan.ips;
-        // tant que le reste n'est pas prêt, il parle au repos ; souffler dans le micro ne fait rien
-        let etat = match etat { Etat::Crie if self.repos_seul => Etat::Parle, Etat::Souffle => Etat::Silence, e => e };
+        // tant que le reste n'est pas prêt, il parle au repos
+        let etat = match etat { Etat::Crie if self.repos_seul => Etat::Parle, e => e };
         // un cri qui faiblit un instant reste un cri
         let etat_tenu = if etat == Etat::Crie { self.tenu = ips / 4; etat } else if self.tenu > 0 { self.tenu -= 1; Etat::Crie } else { etat };
         if etat_tenu == Etat::Parle { self.parle += 1; self.calme = 0 } else { self.calme = self.calme.saturating_add(1); if self.calme > ips / 3 { self.parle = 0 } }
@@ -140,11 +140,6 @@ mod essais {
             assert!(v.iter().any(|x| x.0 == "crie_fin"));
             assert!(j.au_repos());
         }
-    }
-    #[test]
-    fn souffler_ne_fait_rien() {
-        let (mut j, mut t) = (Joue::new(plan(), 3), 0.0);
-        assert!(joue(&mut j, &mut t, 3.0, Etat::Souffle, Forme::Grande).iter().all(|x| x.0 == "repos" && x.1.bouche == 0));
     }
     #[test]
     fn repos_seul_et_sans_gestes() {
