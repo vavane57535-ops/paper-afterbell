@@ -9,19 +9,19 @@ AMOR = dict(regx=1, regy=1, sourcil=.9, lacet=.8, bx=.85, penche=.75, zoom=.8)
 
 def suit(cles, duree, boucle=False, fin=True, noms=(), vif=1.):
     """Ressort amorti image par image entre les poses clés [(temps, {…})] ; rend une liste de dictionnaires."""
-    cles = sorted(cles, key=lambda c: c[0]); noms = set(noms) | set(BASE) | {k for _, c in cles for k in c if not k.startswith('_')}; n = round(duree * IPS); H = 8; dt = 1 / IPS / H
+    cles = sorted(cles, key=lambda c: c[0]); noms = {k for k in set(noms) | set(BASE) | {k for _, c in cles for k in c} if k[0] not in '_='}; n = round(duree * IPS); H = 8; dt = 1 / IPS / H
     K = cles if boucle else [(-1, {})] + cles + ([(duree - .42, {})] if fin else []); q = {k: float(K[0][1].get(k, 0)) for k in noms}; v = dict.fromkeys(noms, 0.); R = []
     for tour in range(3 if boucle else 1):
         R = []
         for i in range(n):
-            R.append(dict(q))
+            t = i / IPS - .07; c = [b for a, b in K if a <= t + 1e-9]; c = c[-1] if c else ({} if not boucle else K[-1][1]); R.append(dict(q, **{k: x for k, x in c.items() if k[0] == '='}))   # =mainD : pose de la main, changée pendant le mouvement
             for h in range(H):
                 t = (i + h / H) / IPS; c = [b for a, b in K if a <= t + 1e-9]; c = c[-1] if c else K[-1][1]
                 for k in noms:
                     w = VIF.get(k, 11 if k[-1] == '0' else 14 if k[-1] == '1' else 17) * vif * c.get('_vif', 1); z = AMOR.get(k, .66); v[k] += ((c.get(k, 0.) - q[k]) * w * w - 2 * z * w * v[k]) * dt; q[k] += v[k] * dt
     if not boucle and fin:                                                     # atterrit pile sur la pose calme
         m = 7
-        for j in range(m): f = 1 - (j + 1) / m; f = f * f * (3 - 2 * f); R[n - m + j] = {k: x * f for k, x in R[n - m + j].items()}
+        for j in range(m): f = 1 - (j + 1) / m; f = f * f * (3 - 2 * f); R[n - m + j] = {k: x * f for k, x in R[n - m + j].items() if k[0] != '='}
     return R
 
 def traine(M, R, boucle, vent=1.):
@@ -58,7 +58,7 @@ def calme(D, T=3.2):
     return R
 
 def scenes(M):
-    D = M.D; S = {}; G = D['gestes']; s = D['sens']; cri, sou = D['cri'], D['souffler']; noms = [k for g in G.values() for _, c in g[1] for k in c] + list(cri) + list(sou); noms = [k for k in noms if not k.startswith('_')]
+    D = M.D; S = {}; G = D['gestes']; s = D['sens']; cri, sou = D['cri'], D['souffler']; noms = [k for g in G.values() for _, c in g[1] for k in c] + list(cri) + list(sou); noms = [k for k in noms if k[0] not in '_=']
     S['repos'] = (traine(M, calme(D), True), True)
     for g, (d, c) in G.items():
         R = suit(c, d, noms=noms); n = len(R)
@@ -69,7 +69,7 @@ def scenes(M):
     for i, p in enumerate(R): a = 2 * math.pi * i / n; p['tx'] += 5 * math.sin(3 * a); p['ty'] += 4 * math.sin(4 * a + 1); p['roul'] += 1.6 * math.sin(2 * a); p['ecrase'] += .012 * math.sin(3 * a); [p.__setitem__(k, p[k] + 5 * math.sin(3 * a + j * 1.7)) for j, k in enumerate(k for k in p if k.startswith('bras') and k[-1] in '12')]
     S['crie'] = (traine(M, R, True, 0), True)
     R = suit([(0, dict(D.get('elan', dict(ecrase=-.07, tang=7, ty=10, zoom=-.03, sourcil=-.6)), _vif=2.4)), (.125, dict(cri, ecrase=cri.get('ecrase', 0) + .05, _vif=1.9))], .375, fin=False, noms=noms); S['crie_debut'] = (traine(M, R, False, 0), False)
-    def fin(P): n = 10; return [{k: v * (1 - a) ** 2 * math.cos(a * 4.2) for k, v in P.items()} for a in np.arange(n) / (n - 1)]
+    def fin(P): n = 10; return [{k: v * (1 - a) ** 2 * math.cos(a * 4.2) if k[0] != '=' else v for k, v in P.items() if k[0] != '=' or a < .3} for a in np.arange(n) / (n - 1)]
     S['crie_fin'] = (traine(M, fin({k: v for k, v in S['crie'][0][-1].items()}), False, 0), False)
     n = 24; R = suit([(0, sou)], n / IPS, True, noms=noms)
     for i, p in enumerate(R): a = 2 * math.pi * i / n; p['tx'] += s * 3 * math.sin(a); p['tang'] += .9 * math.sin(a); p['roul'] += .5 * math.sin(6 * a); p['zoom'] += .004 * math.sin(6 * a)

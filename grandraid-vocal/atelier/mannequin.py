@@ -20,13 +20,13 @@ class Couche:
                     a, b, c, d = som(j, i), som(j, i + 1), som(j + 1, i), som(j + 1, i + 1); T += [(a, b, c), (b, d, c)] if (i + j) % 2 else [(a, b, d), (a, d, c)]
         s.V = np.array(V, float); s.T = np.array(T); s.boite = (max(x0, 0), max(y0, 0), min(x1, img.shape[1]), min(y1, img.shape[0]))
 
-def membre(P, os_, angles, souple=34):
+def membre(P, os_, angles, souple=34, rigide=False):
     """os_ = articulations [épaule, coude, poignet, bout] ; angles en degrés ajoutés à chacune. Le pli est arrondi, pas cassé."""
     Q = P.copy(); O = np.asarray(os_, float); poids = []
     for j in range(len(O) - 1):
         d = O[j + 1] - O[j]; d /= np.hypot(*d); 
         if j: e = O[j] - O[j - 1]; e /= np.hypot(*e); d = d + e; d /= np.hypot(*d)
-        poids.append(lisse(.5 + ((P - O[j]) @ d) / (2 * souple)) if j else np.ones(len(P)))
+        poids.append(lisse(.5 + ((P - O[j]) @ d) / (2 * souple)) if j and not rigide else np.ones(len(P)))
     for j in range(len(O) - 2, -1, -1):
         if j < len(angles) and angles[j]: Q = rot(Q, O[j], math.radians(angles[j]) * poids[j])
     return Q
@@ -55,7 +55,7 @@ def zones(P, L, v):
 class Mannequin:
     """Réglages communs ; chaque perso donne ses points (persos/<cle>.py)."""
     def __init__(s, cle, D, images):
-        s.cle, s.D = cle, D; s.c = {n: Couche(n, i, D.get('pas', {}).get(n, 30 if n == 'corps' else 24)) for n, i in images.items()}; s.ordre = list(images); s.Z = {n: relief(s.c[n].V, D['crane'], D.get('bosses', ())) for n in s.ordre if n.startswith('tete')}
+        s.cle, s.D = cle, D; s.c = {n: Couche(n, i, D.get('pas', {}).get(n, 30 if n == 'corps' else 60 if n.startswith('main') else 24)) for n, i in images.items()}; s.ordre = list(images); s.Z = {n: relief(s.c[n].V, D['crane'], D.get('bosses', ())) for n in s.ordre if n.startswith('tete')}
     def corps(s, P, p):
         D = s.D; hy, py = D['hanche'][1], D['pieds']; h = lisse((py - P[:, 1]) / (py - hy)); ep = D['epaules']; Q = P.copy()
         # respiration : la cage s'ouvre et les épaules montent
@@ -80,7 +80,8 @@ class Mannequin:
         for n in s.ordre:
             P = s.c[n].V
             if n.startswith('tete'): Q = s.accroche(s.tete(P, s.Z[n], p), s.D['cou'], p, .8)
-            elif n in s.D['membres']: M = s.D['membres'][n]; Q = membre(P, M['os'], [p.get(f'{n}{j}', 0) for j in range(3)], M.get('souple', 34)); Q = Q + (p.get(f'{n}x', 0), p.get(f'{n}y', 0)); Q = s.accroche(Q, M['os'][0], p, 1.)
+            elif n[:4] in ('bras', 'main') and 'bras' + n[4:] in s.D['membres']:
+                b = 'bras' + n[4:]; M = s.D['membres'][b]; N = M.get('neutre', (0, 0, 0)); A = [N[j] + p.get(f'{b}{j}', 0) for j in range(3)]; Q = membre(P, M['os'], A, M.get('souple', 34), n[0] == 'm') + (p.get(f'{b}x', 0), p.get(f'{b}y', 0)); Q = s.accroche(Q, M['os'][0], p, 1.)
             else: Q = s.corps(P, p)
             R[n] = Q
         return R
