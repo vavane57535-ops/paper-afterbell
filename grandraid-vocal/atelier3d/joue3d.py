@@ -112,8 +112,8 @@ def TERREUR(s, V):
     zu, zl = bord(13, 1) + .012, bord(14, 0) - .012; v = np.clip(np.abs(u), 0, 1.15); nu = -.375 - .115 * v ** 2.4; nl = -.655 + .150 * v ** 4; zl = np.minimum(zl, zu - .004); nl = np.minimum(nl, nu - .012); haut = -.255
     r = np.where(z > zu, nu + (z - zu) * np.clip((haut - nu) / np.maximum(haut - zu, .03), .3, 3), np.where(z > zl, nl + (z - zl) * (nu - nl) / (zu - zl), nl + (z - zl) * .9)); k = np.isin(L, (8, 13, 14, 17)) * liss(1.55, 1.05, np.abs(u)) * np.where(L == 8, liss(.02, -.05, z - haut + .02) * 1., 1.)
     D = V['Smile6'].copy(); D[:, 2] += (r - z) * k; D[:, 1] -= .17 * k * liss(-.44, -.64, r); return D
-BOUCHES = dict(repos=[('Smile1', .95)], petite=[('Smile4', .9)], grande=[('Smile6', .78)], rond=[('O', .8), ('Surprise1', .55)], cri1=[('Terreur', 1.)], cri2=[('Terreur', .93)], souffle1=[('Center_O', .8), ('Center_W', .5)], souffle2=[('Center_O', 1.05), ('Center_W', .3)], halete=[('A2', .9)])
-def bouche_de(nom, i, b): return {'crie': ('cri1', 'cri2')[(i // 3) % 2], 'crie_debut': 'rond' if i < 2 else 'cri1' if i < 6 else 'cri2', 'crie_fin': 'halete' if i < 18 else None, 'souffle': ('souffle1', 'souffle2')[(i // 4) % 2], 'souffle_debut': 'rond' if 2 < i < 8 else None if i < 9 else 'souffle1'}.get(nom) or ('repos', 'petite', 'grande', 'rond')[b]
+BOUCHES = dict(repos=[('Smile1', .95)], entre=[('Smile4', .5)], petite=[('Smile4', .95)], grande=[('Smile6', .52)], rond=[('O', .72)], cri1=[('Terreur', 1.)], cri2=[('Terreur', .93)], souffle1=[('Center_O', .8), ('Center_W', .5)], souffle2=[('Center_O', 1.05), ('Center_W', .3)], halete=[('A2', .9)])
+def bouche_de(nom, i, b): return {'crie': ('cri1', 'cri2')[(i // 3) % 2], 'crie_debut': 'rond' if i < 2 else 'cri1' if i < 6 else 'cri2', 'crie_fin': 'halete' if i < 18 else None, 'souffle': ('souffle1', 'souffle2')[(i // 4) % 2], 'souffle_debut': 'rond' if 2 < i < 8 else None if i < 9 else 'souffle1'}.get(nom) or ('repos', 'entre', 'petite', 'grande', 'rond')[b]
 
 class Plateau:
     """Le modèle dans le studio, plus le nuage du souffle et les gouttes de peur."""

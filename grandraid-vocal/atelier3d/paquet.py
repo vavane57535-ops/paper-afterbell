@@ -1,14 +1,14 @@
 """Range les images d'un perso dans un seul petit fichier pour l'appli : paquet.py CLE DOSSIER_IMAGES SORTIE.grv
-Par mouvement : une vidéo « corps » (couleur au-dessus, transparence en dessous) et une vidéo « visage » (3 bouches + 2 paupières qui suivent la
+Par mouvement : une vidéo « corps » (couleur au-dessus, transparence en dessous) et une vidéo « visage » (4 bouches + 2 paupières qui suivent la
 tête : couleur, transparence, et masque des points qui changent). L'appli lit ça avec src/film.rs."""
 import sys, os, json, glob, re, struct, subprocess, cv2, numpy as np
 from concurrent.futures import ThreadPoolExecutor
-ICI = os.path.dirname(os.path.abspath(__file__)); cle, dos, sortie = sys.argv[1:4]; SORTES = ('b1', 'b2', 'b3', 'y1', 'y2'); CRF = os.environ.get('CRF', '19')
+ICI = os.path.dirname(os.path.abspath(__file__)); cle, dos, sortie = sys.argv[1:4]; SORTES = ('b1', 'b2', 'b3', 'b4', 'y1', 'y2'); CRF = os.environ.get('CRF', '19')
 INFO = dict(evan=('Evan', '#3f8cff'), ink=('Ink', '#3fe0e0'), luna=('Luna', '#b06bff'), erzo=('Erzo', '#ff4b4b'))
 plan = json.load(open(f'{ICI}/../modeles/{cle}/fiche.json')); S = {n: s for n, s in plan['scenes'].items() if not n.startswith('souffle')}
 if os.environ.get('SEUL'): S = {n: s for n, s in S.items() if n in os.environ['SEUL'].split(',')}
 P = {a: {b: v for b, v in q.items() if not b.startswith('souffle')} for a, q in plan['passages'].items() if a in S}
-manque = [f'{n}_{i:03}' for n, s in S.items() for i in range(s['images']) if not os.path.exists(f'{dos}/{n}_{i:03}.ok')]
+manque = [f'{n}_{i:03}' for n, s in S.items() for i in range(s['images']) if not os.path.exists(f'{dos}/{n}_{i:03}.ok5')]
 if manque:
     if not os.environ.get('PARTIEL'): sys.exit(f'{len(manque)} images manquent : {manque[:5]}')
     trop = {m[:-4] for m in manque}; S = {n: s for n, s in S.items() if n not in trop}; P = {a: {b: v for b, v in q.items() if b in S or b == 'fin'} for a, q in P.items() if a in S}; print('sans', trop)
@@ -37,7 +37,7 @@ def scene(n):
     if not M: return n, r, None
     im = {k: lis(v[0]) for k, v in M.items()}; G = {}
     for i in range(N):                                                             # certains morceaux ont été calculés un pixel à côté (arrondi du cadre) : on les recale
-        for paire in (('b1', 'y1'), ('b2', 'y2'), ('b3',)):
+        for paire in (('b1', 'y1'), ('b2', 'y2'), ('b3',), ('b4',)):
             Q = []; B0 = cv2.copyMakeBorder(base[i], 2, 2, 2, 2, cv2.BORDER_CONSTANT).astype(np.int16)
             for k in paire:
                 if (i, k) not in M: continue
@@ -88,7 +88,7 @@ def scene(n):
         v = ~np.isnan(R[:, 0]); R = np.stack([np.interp(np.arange(N), np.nonzero(v)[0], R[v, c]) for c in range(4)], 1); w, h = [int((np.ceil((R[:, 2 + c] - R[:, c]).max()) + 1) // 2 * 2) for c in (0, 1)]; w, h = min(w, L), min(h, H)
         pos = np.round((R[:, :2] + R[:, 2:]) / 2 - (w / 2, h / 2)).astype(int); pos = np.clip(pos, 0, (L - w, H - h)); G[g] = (w, h, pos)
     if n == 'repos': VIG.update({k: (*M[0, k][1:], im[0, k]) for k in SORTES})
-    hv = max(G['b'][1], G['y'][1]); lv = 3 * G['b'][0] + 2 * G['y'][0]
+    hv = max(G['b'][1], G['y'][1]); lv = 4 * G['b'][0] + 2 * G['y'][0]
     def visages():
         for i in range(N):
             o = np.zeros((3 * hv, lv, 3), np.uint8); o[:hv] = 96; x = 0
@@ -114,12 +114,12 @@ yx = [f for f in glob.glob(f'{dos}/repos_*_y2_*.png')]; ex = np.median([[int(v) 
 carre = lambda x0, y0, x1, y1: [int(max(0, x0)), int(max(0, y0)), int(min(L, x1)), int(min(H, y1))]
 tete = carre(cx - .36 * hc, c[1] - .03 * hc, cx + .36 * hc, cy + .27 * hc); buste = carre(cx - .46 * hc, c[1] - .03 * hc, cx + .46 * hc, cy + .46 * hc)
 fiche = dict(cle=cle, nom=INFO[cle][0], couleur=INFO[cle][1], l=L, h=H, corps=c, tete=tete, buste=buste, ips=plan['ips'], gestes=plan['gestes'], scenes=idx, passages=P); j = json.dumps(fiche, ensure_ascii=False, separators=(',', ':')).encode()
-import zlib; z = zlib.compress(j, 9); open(sortie, 'wb').write(b'GRV3' + struct.pack('<III', len(z), len(j), zlib.crc32(data)) + z + data)
+import zlib; z = zlib.compress(j, 9); open(sortie, 'wb').write(b'GRV4' + struct.pack('<III', len(z), len(j), zlib.crc32(data)) + z + data)
 print(len(RANGE), 'visages triés, points de paupière rendus :', sum(r[3] for r in RANGE), ', points de bouche rendus :', sum(r[4] for r in RANGE)); print(len(DEC), 'morceaux recalés', {k: [d[3:] for d in DEC].count(k) for k in {d[3:] for d in DEC}}); print(cle, f'{L}×{H}', 'corps', c, 'tête', tete, 'buste', buste, {k: f'{v / 1e6:.2f} Mo' for k, v in t.items()}, f'total {os.path.getsize(sortie) / 1e6:.2f} Mo, {len(toutes)} images')
 # vignettes pour la page des réglages
 d = os.path.splitext(sortie)[0]; os.makedirs(d, exist_ok=True); x0, y0, x1, y1 = [v + o for v, o in zip(tete, (X0, Y0, X0, Y0))]
 def colle(k): b = lis(f'{dos}/repos_000.png'); x, y, q = VIG[k]; x, y = x + X0, y + Y0; b[y:y + q.shape[0], x:x + q.shape[1]] = q; return b
-V = dict(repos=lis(f'{dos}/repos_000.png'), petite=colle('b1'), grande=colle('b2'), rond=colle('b3'), clin=colle('y2')); 
+V = dict(repos=lis(f'{dos}/repos_000.png'), petite=colle('b2'), grande=colle('b3'), rond=colle('b4'), clin=colle('y2')); 
 if 'crie' in S: V['cri'] = lis(f'{dos}/crie_004.png')
 for k, v in V.items():
     q = v[y0:y1, x0:x1].astype(np.float32); q[..., :3] *= q[..., 3:] / 255; e = 168 / q.shape[0]; q = cv2.resize(q, (round(q.shape[1] * e), 168), interpolation=cv2.INTER_AREA); q[..., :3] /= np.maximum(q[..., 3:], 1) / 255; cv2.imwrite(f'{d}/{k}.png', q.clip(0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])

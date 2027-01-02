@@ -20,7 +20,7 @@ struct Fiche { cle: String, nom: String, couleur: String, l: usize, h: usize, co
 pub struct Paquet { f: Fiche, videos: &'static [u8], version: u32 }
 impl Paquet {
     pub fn lit(o: &'static [u8]) -> Result<Self, String> {
-        if o.len() < 16 || &o[..4] != b"GRV3" { return Err("paquet illisible".into()) }
+        if o.len() < 16 || &o[..4] != b"GRV4" { return Err("paquet illisible".into()) }
         let n = |i: usize| u32::from_le_bytes(o[i..i + 4].try_into().unwrap());
         let (z, j) = (n(4) as usize, n(8) as usize);
         let mut t = Vec::with_capacity(j);
@@ -148,8 +148,10 @@ impl Plans {
 }
 
 /// Toutes les images d'un mouvement, prêtes et compressées, telles qu'écrites sur le disque.
-/// Par image : 6 morceaux (corps, 3 bouches, 2 paupières) = où ils sont dans le fichier + leur rectangle.
-const MAGIE: u32 = 0x4752_5631;
+/// Par image : 7 morceaux (corps, 4 bouches, 2 paupières) = où ils sont dans le fichier + leur rectangle.
+const MAGIE: u32 = 0x4752_5632;
+const BOUCHES: usize = 4;
+const MORCEAUX: usize = 3 + BOUCHES;
 const ENTREE: usize = 16;
 /// point d'un morceau de visage qui ne change pas (transparence nulle avec du bleu : n'existe pas dans une vraie image)
 const PAREIL: u32 = 1;
@@ -158,7 +160,7 @@ fn fabrique(p: &Paquet, nom: &str, m: &Mise, arret: &dyn Fn() -> bool) -> Result
     let (s, l, h) = (&p.f.scenes[nom], p.f.l, p.f.h);
     let mut corps = Lecteur::new(p.bout(s.corps))?;
     let mut visage = s.visage.map(|v| Lecteur::new(p.bout(v))).transpose()?;
-    let mut tete = vec![0u8; 8 + s.images * 6 * ENTREE];
+    let mut tete = vec![0u8; 8 + s.images * MORCEAUX * ENTREE];
     tete[..4].copy_from_slice(&MAGIE.to_le_bytes());
     tete[4..8].copy_from_slice(&(s.images as u32).to_le_bytes());
     let mut o = tete;
@@ -167,7 +169,7 @@ fn fabrique(p: &Paquet, nom: &str, m: &Mise, arret: &dyn Fn() -> bool) -> Result
     let pose = |o: &mut Vec<u8>, i: usize, k: usize, [x0, y0, x1, y1]: [usize; 4], px: &[u32]| {
         if x0 >= x1 || y0 >= y1 { return }
         let z = lz4_flex::block::compress(unsafe { std::slice::from_raw_parts(px.as_ptr() as *const u8, px.len() * 4) });
-        let e = 8 + (i * 6 + k) * ENTREE;
+        let e = 8 + (i * MORCEAUX + k) * ENTREE;
         let (a, n) = (o.len() as u32, z.len() as u32);
         o[e..e + 4].copy_from_slice(&a.to_le_bytes());
         o[e + 4..e + 8].copy_from_slice(&n.to_le_bytes());
@@ -187,10 +189,10 @@ fn fabrique(p: &Paquet, nom: &str, m: &Mise, arret: &dyn Fn() -> bool) -> Result
         pose(&mut o, i, 0, [x0, y0, x1, y1], &mor);
         let (Some(v), Some(f)) = (&mut visage, &s.fenetre) else { continue };
         let v = v.suivante()?;
-        for k in 0..5usize {
-            let bouche = k < 3;
+        for k in 0..BOUCHES + 2 {
+            let bouche = k < BOUCHES;
             let ([w, hh], [fx, fy]) = if bouche { (f.b, [f.ou[i][0], f.ou[i][1]]) } else { (f.y, [f.ou[i][2], f.ou[i][3]]) };
-            let gx = if bouche { k * f.b[0] } else { 3 * f.b[0] + (k - 3) * f.y[0] };
+            let gx = if bouche { k * f.b[0] } else { BOUCHES * f.b[0] + (k - BOUCHES) * f.y[0] };
             let avant: Vec<Px> = (0..hh).flat_map(|y| src[(fy + y) * l + fx..][..w].to_vec()).collect();
             let (mut a, mut b, mut c2, mut d2) = (w, hh, 0, 0);
             for y in 0..hh { for x in 0..w {
@@ -225,12 +227,12 @@ struct Bande { f: File, tete: Vec<u8> }
 impl Bande {
     fn ouvre(p: &Path, images: usize) -> Option<Self> {
         let mut f = File::open(p).ok()?;
-        let mut tete = vec![0; 8 + images * 6 * ENTREE];
+        let mut tete = vec![0; 8 + images * MORCEAUX * ENTREE];
         f.read_exact(&mut tete).ok()?;
         let n = |i: usize| u32::from_le_bytes(tete[i..i + 4].try_into().unwrap());
         (n(0) == MAGIE && n(4) as usize == images).then_some(())?;
         // le dernier morceau doit tenir dans le fichier (arrêt brutal, disque plein…)
-        let fin = (0..images * 6).map(|k| n(8 + k * ENTREE) as u64 + n(12 + k * ENTREE) as u64).max()?;
+        let fin = (0..images * MORCEAUX).map(|k| n(8 + k * ENTREE) as u64 + n(12 + k * ENTREE) as u64).max()?;
         (f.metadata().ok()?.len() >= fin).then_some(Self { f, tete })
     }
     fn lis(&self, a: u64, o: &mut [u8]) -> std::io::Result<()> {
@@ -239,7 +241,7 @@ impl Bande {
     }
     /// Lit un morceau : rectangle, et ses points dans `t.px`.
     fn morceau(&self, i: usize, k: usize, t: &mut Tampon) -> Option<[usize; 4]> {
-        let e = &self.tete[8 + (i * 6 + k) * ENTREE..][..ENTREE];
+        let e = &self.tete[8 + (i * MORCEAUX + k) * ENTREE..][..ENTREE];
         let (a, n) = (u32::from_le_bytes(e[..4].try_into().unwrap()), u32::from_le_bytes(e[4..8].try_into().unwrap()) as usize);
         if n == 0 { return None }
         let r: [usize; 4] = std::array::from_fn(|j| u16::from_le_bytes(e[8 + 2 * j..10 + 2 * j].try_into().unwrap()) as usize);
@@ -313,7 +315,7 @@ impl Film {
         if x + w > self.l || y + h > self.h { return false }
         d.fill(0);
         for j in 0..h { d[(y + j) * self.l + x..][..w].copy_from_slice(&t.px[j * w..(j + 1) * w]) }
-        for k in [(bouche > 0).then_some(bouche as usize), (yeux > 0).then_some(3 + yeux as usize)].into_iter().flatten() {
+        for k in [(bouche > 0).then_some(bouche as usize), (yeux > 0).then_some(BOUCHES + yeux as usize)].into_iter().flatten() {
             let Some([x, y, w, h]) = b.morceau(i, k, t) else { continue };
             if x + w > self.l || y + h > self.h { continue }
             for j in 0..h { for (d, s) in d[(y + j) * self.l + x..][..w].iter_mut().zip(&t.px[j * w..(j + 1) * w]) { if *s != PAREIL { *d = *s } } }
@@ -424,7 +426,7 @@ mod essais {
                 let plein = base.iter().filter(|p| **p >> 24 > 200).count();
                 assert!(plein > f.l * f.h / 8, "{} : {plein} points pleins sur {}", p.cle(), f.l * f.h);
                 assert!(base.iter().all(|p| { let a = p >> 24; (p >> 16 & 255) <= a && (p >> 8 & 255) <= a && (p & 255) <= a }), "couleur déjà multipliée");
-                for (y, b) in [(0, 1), (0, 2), (0, 3), (1, 0), (2, 0)] { let n = vue(y, b).iter().zip(&base).filter(|(a, b)| a != b).count(); assert!(n > 15 && n < plein / 2, "{} yeux {y} bouche {b} : {n} points changés", p.cle()) }
+                for (y, b) in [(0, 1), (0, 2), (0, 3), (0, 4), (1, 0), (2, 0)] { let n = vue(y, b).iter().zip(&base).filter(|(a, b)| a != b).count(); assert!(n > 15 && n < plein / 2, "{} yeux {y} bouche {b} : {n} points changés", p.cle()) }
                 let deux = vue(2, 2).iter().zip(&base).filter(|(a, b)| a != b).count();
                 assert!(deux > 40);
                 assert!(Bande::ouvre(&f.dossier.join("repos.bin"), 3).is_none(), "mauvais nombre d'images refusé");
@@ -446,7 +448,7 @@ mod essais {
             f.prepare(s, &|| false).unwrap();
             let (n, mut t, mut d) = (f.paquet.f.scenes[&scene].images, Tampon::default(), vec![0; f.l * f.h]);
             println!("{perso} {scene} {h}px : {n} images préparées en {:.1} s, {} Ko", t0.elapsed().as_secs_f32(), std::fs::metadata(f.dossier.join(format!("{scene}.bin"))).unwrap().len() / 1024);
-            for (j, (yeux, bouche)) in [(0, 0), (1, 0), (2, 0), (0, 1), (0, 2), (2, 3)].into_iter().enumerate() {
+            for (j, (yeux, bouche)) in [(0, 0), (1, 1), (2, 0), (0, 2), (0, 3), (2, 4)].into_iter().enumerate() {
                 assert!(f.compose(&Image { scene: s as u8, i: (n * j / 6) as u16, yeux, bouche, avant: None }, j == 5, &mut d, &mut t));
                 let px: Vec<u8> = d.iter().flat_map(|p| { let a = (p >> 24).max(1); [16, 8, 0, 24].map(|b| if b == 24 { (p >> 24) as u8 } else { ((p >> b & 255) * 255 / a).min(255) as u8 }) }).collect();
                 let mut e = png::Encoder::new(File::create(o.join(format!("{perso}_{scene}_{k}_{j}.png"))).unwrap(), f.l as u32, f.h as u32);
@@ -454,7 +456,7 @@ mod essais {
                 e.write_header().unwrap().write_image_data(&px).unwrap();
             }
             let t0 = std::time::Instant::now();
-            for i in 0..300 { f.compose(&Image { scene: s as u8, i: (i % n) as u16, yeux: 0, bouche: (i % 4) as u8, avant: None }, false, &mut d, &mut t); }
+            for i in 0..300 { f.compose(&Image { scene: s as u8, i: (i % n) as u16, yeux: 0, bouche: (i % 5) as u8, avant: None }, false, &mut d, &mut t); }
             println!("   montrer une image : {:.3} ms", t0.elapsed().as_secs_f32() * 1000.0 / 300.0);
         }
     }

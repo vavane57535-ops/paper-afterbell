@@ -25,6 +25,8 @@ pub enum Etat {
 pub enum Forme {
     #[default]
     Fermee,
+    /// à peine entrouverte
+    Entre,
     Petite,
     Grande,
     Ronde,
@@ -91,6 +93,10 @@ pub struct Analyseur {
     reste_voix: u32,
     compte_cri: f32,
     reste_cri: u32,
+    /// premier son qui ressemble à une voix : la bouche s'entrouvre tout de suite, et se referme si ça ne se confirme pas
+    soupcon: u32,
+    attente: u32,
+    faux: u32,
     ouverture: f32,
     forme: Forme,
     forme_t: u32,
@@ -123,7 +129,7 @@ impl Analyseur {
             reglages, vad: earshot::Detector::default_boxed(),
             buf: r2c.make_input_vec(), spec: r2c.make_output_vec(), acf: c2r.make_output_vec(), r2c, c2r, fenetre, acf_fen: vec![],
             hist: [0.0; FEN], att: [0.0; PAS], n: 0, m: Mesure::default(), habitude: -27.0, hauteur_hab: 150.0, fond: -60.0, fond_min: 0.0, fond_t: 0,
-            voix_liss: 0.0, db_liss: -90.0, timbre: 0.0, appris: 0, part_cri: 0.0, compte_voix: 0.0, reste_voix: 0, compte_cri: 0.0, reste_cri: 0,
+            voix_liss: 0.0, db_liss: -90.0, timbre: 0.0, appris: 0, part_cri: 0.0, compte_voix: 0.0, reste_voix: 0, compte_cri: 0.0, reste_cri: 0, soupcon: 0, attente: 0, faux: 0,
             ouverture: 0.0, forme: Forme::Fermee, forme_t: 0, etat: Etat::Silence,
         };
         // autocorrélation de la fenêtre seule : sert à corriger le biais aux grands décalages
@@ -266,17 +272,32 @@ impl Analyseur {
             self.hauteur_hab += (m.hauteur.clamp(80.0, 320.0) - self.hauteur_hab) * v;
         }
 
-        self.etat = if self.reste_cri > 0 { Etat::Crie } else if self.reste_voix > 0 { Etat::Parle } else { Etat::Silence };
+        // ---- tout début d'un mot : on n'attend pas d'être sûr pour entrouvrir la bouche. Si ce n'était pas une voix, on se méfie de plus en plus.
+        let sur = self.reste_cri > 0 || self.reste_voix > 0;
+        self.attente = self.attente.saturating_sub(1);
+        if sur { if self.soupcon > 0 || self.compte_voix >= 6.0 { self.faux = self.faux.saturating_sub(1) } self.soupcon = 0; self.attente = self.attente.min(2) }
+        else if self.soupcon > 0 { self.soupcon -= 1; if self.soupcon == 0 { self.faux = (self.faux + 1).min(6); self.attente = tranches(0.25 * (1 << self.faux) as f32) } }
+        else if self.attente == 0 && m.db > r.plancher_db + 4.0 && m.db > self.fond + 9.0 && m.db > self.habitude - 20.0
+            && note && m.plat < 0.18 && m.graves < 0.8 && m.voix > seuil * 0.8 { self.soupcon = tranches(0.11) }
+
+        self.etat = if self.reste_cri > 0 { Etat::Crie } else if self.reste_voix > 0 || self.soupcon > 0 { Etat::Parle } else { Etat::Silence };
 
         // ---- bouche
         let cible = match self.etat {
             Etat::Silence => 0.0,
             _ => ((m.db - (self.habitude - 16.0)) / 20.0).clamp(0.0, 1.0),
         };
-        self.ouverture += (cible - self.ouverture) * if cible > self.ouverture { 0.65 } else { 0.35 };
+        self.ouverture += (cible - self.ouverture) * if cible > self.ouverture { 0.6 } else { 0.35 };
         self.forme_t += 1;
-        let f = if self.etat == Etat::Silence || self.ouverture < 0.16 { Forme::Fermee } else if m.note > 0.55 && m.centre < 620.0 && self.ouverture > 0.3 { Forme::Ronde } else if self.ouverture > 0.56 { Forme::Grande } else { Forme::Petite };
-        if f != self.forme && self.forme_t >= tranches(0.065) { self.forme = f; self.forme_t = 0 }
+        let o = self.ouverture;
+        let f = if self.etat == Etat::Silence { Forme::Fermee }
+            else if !sur { Forme::Entre }
+            else if o < 0.13 { Forme::Fermee }
+            else if o < 0.34 { Forme::Entre }
+            else if m.note > 0.55 && m.centre < 620.0 { Forme::Ronde }
+            else if o > 0.66 { Forme::Grande }
+            else { Forme::Petite };
+        if f != self.forme && (self.forme == Forme::Fermee || self.forme_t >= tranches(0.065)) { self.forme = f; self.forme_t = 0 }
     }
 
     pub fn etat(&self) -> Etat { self.etat }

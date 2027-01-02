@@ -1,7 +1,7 @@
 """Images d'un perso pour l'appli : images_appli.py CLE DOSSIER LARGEUR HAUTEUR ECH part/parts
 Pour chaque image de chaque mouvement : SCENE_I.png (bouche fermée, yeux ouverts), puis seulement le morceau qui change
-pour chaque bouche (SCENE_I_b1..b3_X_Y.png) et chaque clignement (SCENE_I_y1..y2_X_Y.png). X, Y = coin haut gauche du morceau."""
-import sys, os, cv2, numpy as np
+pour chaque bouche (SCENE_I_b1..b4_X_Y.png) et chaque clignement (SCENE_I_y1..y2_X_Y.png). X, Y = coin haut gauche du morceau."""
+import sys, os, glob, cv2, numpy as np
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI)
 cle, dos, l, h, ech, part = sys.argv[1:7]; l, h = int(l), int(h); a, b = map(int, part.split('/')); os.makedirs(dos, exist_ok=True)
 if cle == 'evan': import joue3d; pl = joue3d.Plateau(cle, l, h, int(ech)); pts = lambda *q: pl.j.image(*q)[0]
@@ -10,13 +10,14 @@ import bpy; sc = pl.st.sc; r = sc.render; cam = sc.camera; bpy.context.view_laye
 def ecran(W): q = W @ M[:3, :3].T + M[:3, 3]; return np.stack([l / 2 + q[:, 0] / -q[:, 2] * f, h / 2 - q[:, 1] / -q[:, 2] * f], 1)
 L = [(n, i) for n, R in pl.j.S.items() if not n.startswith('souffle') for i in range(len(R['pen']))]; seul = os.environ.get('SEUL'); L = [x for x in L if not seul or x[0] in seul.split(',')]
 for n, i in L[a::b]:
-    fin = f'{dos}/{n}_{i:03}.ok'
+    fin = f'{dos}/{n}_{i:03}.ok5'; corps = f'{dos}/{n}_{i:03}.ok'            # .ok : le corps est fait ; .ok5 : les cinq bouches aussi
     if os.path.exists(fin): continue
-    r.use_border = False; pl.rend(n, i, 0, 0, f'{dos}/{n}_{i:03}.png')
+    if not os.path.exists(corps) or n in ('crie_debut', 'crie_fin'): r.use_border = False; pl.rend(n, i, 0, 0, f'{dos}/{n}_{i:03}.png'); open(corps, 'w').close()
+    for v in glob.glob(f'{dos}/{n}_{i:03}_[by][0-9]_*.png'): os.remove(v)
     if n not in FIXE:
         # une bouche et un clignement dans le même calcul, séparés ensuite au pixel (chaque pixel va au point changé le plus proche)
         W0 = pts(n, i, 0, 0); base = cv2.imread(f'{dos}/{n}_{i:03}.png', -1)
-        for c, d, y, bo in (('b1', 'y1', 1, 1), ('b2', 'y2', 2, 2), ('b3', None, 0, 3)):
+        for c, d, y, bo in (('b1', 'y1', 1, 1), ('b2', 'y2', 2, 2), ('b3', None, 0, 3), ('b4', None, 0, 4)):
             E = {}
             for q, arg in ((c, (0, bo)), (d, (y, 0))):
                 if q is None: continue
