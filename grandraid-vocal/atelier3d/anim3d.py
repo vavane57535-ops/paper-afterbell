@@ -13,9 +13,10 @@ DOIGT = np.array([.05, .03, .01, 0., .02])
 MAINS = dict(poing=((.0, 0, 0, 0, 0), (0,) * 5), molle=((.62, .52, .46, .50, .45), (-10, -3, 3, 9, 0)), ouverte=((.97, .92, .90, .93, .85), (-14, -4, 4, 13, 0)), tendue=((1.05, 1.03, 1.03, 1.05, 1.02), (0,) * 5), pouce=((.0, 0, 0, 0, 1.), (0, 0, 0, 0, 12)), pointe=((1., .06, 0, 0, .12), (-34, 0, 0, 0, 0)), crispee=((.80, .74, .74, .80, .8), (-4, 0, 0, 4, 0)))
 
 class Anim:
+    CAN = CAN
     def __init__(s, bras):
         """bras = {côté: dict(S épaule, l1, l2, U, F, H, P au repos)}"""
-        s.b = bras; s.cal = {n: np.zeros(c[0]) for n, c in CAN.items()}; s.cal['pup'][:] = 1
+        s.b = bras; s.cal = {n: np.zeros(c[0]) for n, c in s.CAN.items()}; s.cal['pup'][:] = 1
         for k, b in bras.items():
             for n in 'UFHP': s.cal[n + k] = np.array(b[n], float)
             s.cal['o' + k] = np.array((.06, .03, .0, .03, .05)); s.cal['e' + k] = np.zeros(5)
@@ -31,7 +32,7 @@ class Anim:
     def suite(s, T, cles, depart=None, fin=True, souffle=1., vie=1., graine=1, vif=1., arrive=None):
         """Une prise : cles = [(temps d'arrivée, durée du mouvement, pose)] ; part du repos (ou de `depart`) et y revient."""
         n = round(T * IPS); t = np.arange(n) / IPS; R = {}; al = np.random.default_rng(graine); H = 6; tf = np.arange(-H * 6, n * H) / (IPS * H); dt = 1 / (IPS * H)
-        for c, (dim, ret, w, z) in CAN.items():
+        for c, (dim, ret, w, z) in s.CAN.items():
             w, ret = w * vif, ret / vif; v0 = np.array((depart or s.cal)[c], float); K = [(-1., v0)]; av = v0
             for a, d, p in cles:
                 if c not in p: continue
@@ -49,7 +50,7 @@ class Anim:
         # rien n'est jamais figé : respiration et petites variations lentes, nulles aux deux bouts
         f = np.minimum(1, np.minimum(t, (n / IPS - t) if fin else 9) / .35); f = f * f * (3 - 2 * f); m = max(1, round(T / 2.)); R['resp'][:, 0] += souffle * np.sin(2 * np.pi * m * t / T)
         for c, a in dict(tete=1.1, bas=.008, UD=.03, UG=.03, FD=.045, FG=.045, HD=.05, HG=.05, oD=.03, oG=.03).items():
-            dim = CAN[c][0]; ph = al.random((3, dim)) * 6.28; fr = np.array([.55, .9, 1.45])[:, None]; R[c] = R[c] + vie * a * f[:, None] * (np.sin(2 * np.pi * fr[:, :, None] * t + ph[:, :, None]) * np.array([.6, .3, .2])[:, None, None]).sum(0).T
+            dim = s.CAN[c][0]; ph = al.random((3, dim)) * 6.28; fr = np.array([.55, .9, 1.45])[:, None]; R[c] = R[c] + vie * a * f[:, None] * (np.sin(2 * np.pi * fr[:, :, None] * t + ph[:, :, None]) * np.array([.6, .3, .2])[:, None, None]).sum(0).T
         if fin:                                                                # finit exactement sur la pose calme
             g = np.clip((n - 1 - np.arange(n)) / 7., 0, 1); g = (g * g * (3 - 2 * g))[:, None]
             for c in R:
@@ -60,11 +61,11 @@ class Anim:
         return R
     def boucle(s, T, base, ondes, n=None):
         """Mouvement sans fin autour d'une pose : ondes = {canal: [(amplitude, tours, phase)]}, toutes les ondes valent 0 au début."""
-        n = n or round(T * IPS); a = 2 * np.pi * np.arange(n) / n; R = {c: np.repeat(np.array(base[c], float)[None], n, 0) for c in CAN}
+        n = n or round(T * IPS); a = 2 * np.pi * np.arange(n) / n; R = {c: np.repeat(np.array(base[c], float)[None], n, 0) for c in s.CAN}
         for c, L in ondes.items():
-            for am, k, ph in L: R[c] = R[c] + np.outer(np.sin(k * a + ph) - math.sin(ph), np.broadcast_to(np.asarray(am, float), (CAN[c][0],)))
+            for am, k, ph in L: R[c] = R[c] + np.outer(np.sin(k * a + ph) - math.sin(ph), np.broadcast_to(np.asarray(am, float), (s.CAN[c][0],)))
         return R
-    def pose(s, *d): r = {c: v.copy() for c, v in s.cal.items()}; [r.update({c: np.broadcast_to(np.asarray(v, float), (CAN[c][0],)).astype(float) for c, v in x.items()}) for x in d]; return r
+    def pose(s, *d): r = {c: v.copy() for c, v in s.cal.items()}; [r.update({c: np.broadcast_to(np.asarray(v, float), (s.CAN[c][0],)).astype(float) for c, v in x.items()}) for x in d]; return r
     def construit(s):
         b = s.br; S = s.S
         hanche = {**b('G', (.47, -.10, -1.13), H=(-.35, -.55, -.75), P=(-.75, .35, -.3), main='poing', coude=(1., .45, .1)), 'epG': .2}
