@@ -25,6 +25,7 @@ Ton pote veut aussi les voir sur son écran ? Il lance la même appli avec son p
 PLACER LES PERSOS
 Ctrl+Shift+F9 (même en jeu) : mode placement.
    glisser = déplacer      molette = taille      double-clic = retourner      clic droit = changer de perso et le reste
+   Celui que tu attrapes passe devant les autres.
 Ctrl+Shift+F9 encore : verrouillé, les clics passent à travers.
 Ctrl+Shift+F10 : tout cacher ou tout montrer.
 Les deux raccourcis se changent dans l'onglet « Appli ».
@@ -40,7 +41,8 @@ Pour que ce soit encore plus léger, onglet « Affichage » :
    Images par seconde : 15
 
 La première fois que tu choisis une taille, l'appli prépare les images pendant un petit moment (le perso est déjà là,
-ses gestes arrivent ensuite). C'est gardé sur le disque : la fois d'après, c'est immédiat.
+ses gestes arrivent ensuite). C'est gardé sur le disque (compte environ 1 Go) : la fois d'après, c'est immédiat.
+Le bloc « Ce que l'appli consomme », dans les réglages, montre ce qu'elle prend vraiment sur ton PC.
 
 
 SI UN PERSO RÉAGIT MAL
