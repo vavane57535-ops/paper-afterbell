@@ -47,7 +47,9 @@ V3 Corps::horsTete(V3 m, float r) const {
 }
 // deux os vers une cible ; la peluche est molle, le membre s'étire un peu quand c'est trop loin
 void Corps::membre(const int* o, V3 but, V3 coude) {
-  int P = mod->os[o[0]].parent; V3 a = pos[P] + rot[P] * off[o[0]]; float l1 = longueur(off[o[1]]), l2 = longueur(off[o[2]]); V3 D = but - a; float L = std::max(.3f, longueur(D)), et = std::max(1.f, L / ((l1 + l2) * .97f)); D = norme(D); float p = l1 * et * l1 * et, q = l2 * et * l2 * et, x = lim((p - q + L * L) / (2 * L), -l1 * et, l1 * et), h = std::sqrt(std::max(0.f, p - x * x));
+  int P = mod->os[o[0]].parent; V3 a = pos[P] + rot[P] * off[o[0]]; float l1 = longueur(off[o[1]]), l2 = longueur(off[o[2]]); V3 D = but - a; float L = std::max(.3f, longueur(D)); if (mollesse > 0) { float mx = (l1 + l2) * .99f + (1 - mollesse) * 9; if (L > mx) { D = D * (mx / L); but = a + D; L = mx; } } // secouée, elle ne perd ni ses mains ni ses chaussures
+  float bon = (l1 + l2) * .97f; if (o[0] == br[0][0] || o[0] == br[1][0]) if (L > bon) { float mx = bon * (1 + .2f * std::tanh((L / bon - 1) / .2f)); V3 c = a + D * (mx / L); but = mele(c, but, lim(longueur(horsTete(c, .55f) - c) / .5f)); D = but - a; L = std::max(.3f, longueur(D)); } // un bras s'étire un peu, jamais au point que la main quitte la manche (sauf s'il fallait passer à travers la tête)
+  float et = std::max(1.f, L / bon); D = norme(D); float p = l1 * et * l1 * et, q = l2 * et * l2 * et, x = lim((p - q + L * L) / (2 * L), -l1 * et, l1 * et), h = std::sqrt(std::max(0.f, p - x * x));
   V3 N = norme(coude - D * point(coude, D)), M = a + D * x + N * h; Q4 base = rot[P]; rot[o[0]] = entre(base * norme(off[o[1]]), norme(M - a)) * base; rot[o[1]] = entre(rot[o[0]] * norme(off[o[2]]), norme(but - M)) * rot[o[0]]; pos[o[0]] = a; pos[o[1]] = M; pos[o[2]] = but; rot[o[2]] = rot[o[1]];
 }
 void Corps::resout(const Pose& e, float dt, V3 pousse) {

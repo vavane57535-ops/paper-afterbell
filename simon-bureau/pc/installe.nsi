@@ -21,7 +21,7 @@ VIAddVersionKey /LANG=1036 "LegalCopyright" ""
 !define MUI_WELCOMEFINISHPAGE_BITMAP "${VOLET}"
 !define MUI_COMPONENTSPAGE_NODESC
 !define MUI_FINISHPAGE_TITLE "Simon est prêt"
-!define MUI_FINISHPAGE_TEXT "Attrape-le avec la souris pour le mettre où tu veux.$\r$\n$\r$\nClic droit sur lui : les danses, ta musique, sa tenue, les réglages."
+!define MUI_FINISHPAGE_TEXT "Attrape-le avec la souris pour le mettre où tu veux.$\r$\n$\r$\nClic droit sur lui : les danses, ta musique, qui danse, les réglages."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\Simon.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Le faire danser tout de suite"
 !insertmacro MUI_PAGE_COMPONENTS

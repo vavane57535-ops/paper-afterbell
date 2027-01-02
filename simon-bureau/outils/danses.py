@@ -2,7 +2,7 @@
 Les relevés (a, b, c, d) viennent des vidéos de référence, qui ne sont pas dans le dépôt ; seules les poses de la peluche y sont. Le temps est compté en temps de musique, pas en secondes."""
 import sys, struct, numpy as np
 from releve_pose import *
-from pas_a_pas import randy, lover, lover_seul, marche
+from pas_a_pas import tourne as vire, randy, lover, lover_seul, marche
 D, SORTIE = sys.argv[1], sys.argv[2]; PAS = 16         # poses par temps
 def relit(n): d = np.load(f'{D}/{n}.npz'); W, P, V = d['W'], d['P'], d['V']; return (W[:, 0], P[:, 0], V[:, 0], float(d['fps'])) if W.ndim == 4 else (W, P, V, float(d['fps']))
 def suite(n, **o): W, P, V, fe = relit(n); return pose(W, P, V.copy(), fe, **o), fe
@@ -73,10 +73,16 @@ danse('lune', 'Le moonwalk', 60 / bt, 0, n, [(E, None)], debut=t0, tenir=False)
 
 # ── Eggman dance : à deux, en miroir de place ; par deux fois ils se croisent en reculant
 bt, t0, n = .5767, 3.995, 52; u = np.arange((n + 2) * PAS) / PAS; t = t0 + u * bt; hz = PAS / bt; G = 9.6; R2 = []; cr = [(13.0, 17.6), (34.8, 38.8)]; pl = sum(lisse((u - a + .8) / .5) * lisse((b + .8 - u) / .5) for a, b in cr)
+def de_face(E, k=.42):                                # de trois quarts plutôt que de profil : on doit voir son visage. Les vrais demi-tours restent entiers
+    y = np.angle(np.exp(1j * (E[:, BY] + .5 * E[:, TY]))); d = passe_bas(-k * y * np.exp(-(np.abs(y) / 1.45) ** 4), 3, hz); E = E.copy(); h = np.c_[E[:, HX], 0 * d, E[:, HZ]]; E[:, BY] += d
+    for c in (PG, PD, MG, MD): E[:, c:c + 3] = h + vire(d, E[:, c:c + 3] - h)
+    for c in (KG, KD, GG, GD): E[:, c:c + 3] = vire(d, E[:, c:c + 3])
+    E[:, PG + 4] += d; E[:, PD + 4] += d; return E
 def va(u): return lisse((u - cr[0][0]) / (cr[0][1] - cr[0][0])) - lisse((u - cr[1][0]) / (cr[1][1] - cr[1][0]))
 for k, s in (('eA', 1.), ('eB', -1.), ('eB', 0.)):
     E = prend(k, force=1.1, ecart=1.5, saut_force=0, echange=True); E = melange(E, miroir(E), lisse((u - 42.6) / .9)) if s else E; x = E[:, HX] - passe_bas(E[:, HX], .25, hz); E = finit(centre(E, 1.1 * np.tanh(passe_bas(x, 2, hz) / 1.1 * .6)), hz)
     E[:, MG:KG] = passe_bas(E[:, MG:KG], 3.8, hz)
+    E = de_face(E)
     if s > 0: E = mains_devant(E, lisse((u - 30.9) / .4) * lisse((32.5 - u) / .5))   # d'un côté à l'autre, sa main traversait le ventre
     if s:
         X = E[:, HX] + s * G * va(u); E = centre(E, X); by = passe_bas(E[:, BY], 1.5, hz); corps = lambda v: (np.interp(v, u, X), np.interp(v, u, E[:, HZ]), np.interp(v, u, by)); g = sum(lisse((u - a + .1) / .45) * lisse((b + .25 - u) / .45) for a, b in cr)[:, None]
