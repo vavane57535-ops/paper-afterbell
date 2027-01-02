@@ -35,6 +35,8 @@ fn main() {
     let j = p.clone();
     tracing_subscriber::fmt().with_ansi(false).without_time().with_max_level(tracing_subscriber::filter::LevelFilter::WARN).with_writer(move || VersJournal(j.clone())).init();
     let adresse = match page::demarre(p.clone()) { Ok(a) => a, Err(e) => { p.note(format!("page des réglages impossible : {e}")); String::new() } };
+    // pour les essais automatiques : où est la page
+    if let Some(f) = std::env::var_os("GRANDRAID_ADRESSE") { let _ = std::fs::write(f, &adresse); }
     let q = p.clone();
     std::thread::Builder::new().name("discord".into()).spawn(move || {
         let r = tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().build().expect("tokio");

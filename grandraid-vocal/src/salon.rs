@@ -43,11 +43,13 @@ pub struct Partage {
     reveil: OnceLock<Box<dyn Fn() + Send + Sync>>,
     pub jeton: tokio::sync::watch::Sender<String>,
     journal: Mutex<VecDeque<String>>,
+    /// pour mesurer : images montrées, temps passé à les préparer, et à les donner à Windows (ns)
+    pub chrono: [AtomicU64; 3],
 }
 
 impl Partage {
     pub fn new(config: Config, jeton: String) -> Self {
-        Self { config: Mutex::new(config), gens: Default::default(), statut: Default::default(), rev: AtomicU32::new(1), edition: false.into(), caches: false.into(), micro: false.into(), fin: false.into(), a_sauver: 0.into(), debut: Instant::now(), reveil: OnceLock::new(), jeton: tokio::sync::watch::channel(jeton).0, journal: Default::default() }
+        Self { config: Mutex::new(config), gens: Default::default(), statut: Default::default(), rev: AtomicU32::new(1), edition: false.into(), caches: false.into(), micro: false.into(), fin: false.into(), a_sauver: 0.into(), debut: Instant::now(), reveil: OnceLock::new(), jeton: tokio::sync::watch::channel(jeton).0, journal: Default::default(), chrono: Default::default() }
     }
     pub fn quand_ca_bouge(&self, f: impl Fn() + Send + Sync + 'static) { let _ = self.reveil.set(Box::new(f)); }
     pub fn reveille(&self) { if let Some(f) = self.reveil.get() { f() } }

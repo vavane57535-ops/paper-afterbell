@@ -2,7 +2,7 @@
 
 use crate::salon::Partage;
 use std::{ffi::c_void, path::Path, ptr::{null, null_mut}, sync::Arc};
-use windows_sys::Win32::{Foundation::*, Security::Cryptography::*, System::{Registry::*, Threading::*}, UI::{Shell::ShellExecuteW, WindowsAndMessaging::*}};
+use windows_sys::Win32::{Foundation::*, Security::Cryptography::*, System::{ProcessStatus::*, Registry::*, Threading::*}, UI::{Shell::ShellExecuteW, WindowsAndMessaging::*}};
 
 pub fn l(s: &str) -> Vec<u16> { s.encode_utf16().chain([0]).collect() }
 
@@ -52,6 +52,19 @@ pub fn demarrage(oui: bool) {
 pub fn eco() {
     let e = PROCESS_POWER_THROTTLING_STATE { Version: PROCESS_POWER_THROTTLING_CURRENT_VERSION, ControlMask: PROCESS_POWER_THROTTLING_EXECUTION_SPEED, StateMask: PROCESS_POWER_THROTTLING_EXECUTION_SPEED };
     unsafe { SetProcessInformation(GetCurrentProcess(), ProcessPowerThrottling, &e as *const _ as *const c_void, size_of_val(&e) as u32); }
+}
+
+/// Processeur (secondes de calcul depuis le début) et mémoire (octets) de l'appli.
+pub fn usage() -> (f64, u64) {
+    unsafe {
+        let mut t: [FILETIME; 4] = std::mem::zeroed();
+        GetProcessTimes(GetCurrentProcess(), &mut t[0], &mut t[1], &mut t[2], &mut t[3]);
+        let s = |f: &FILETIME| ((f.dwHighDateTime as u64) << 32 | f.dwLowDateTime as u64) as f64 / 1e7;
+        let mut m: PROCESS_MEMORY_COUNTERS = std::mem::zeroed();
+        m.cb = size_of::<PROCESS_MEMORY_COUNTERS>() as u32;
+        K32GetProcessMemoryInfo(GetCurrentProcess(), &mut m, m.cb);
+        (s(&t[2]) + s(&t[3]), m.WorkingSetSize as u64)
+    }
 }
 
 /// Les images se préparent quand le processeur n'a rien de mieux à faire : le jeu passe toujours avant.

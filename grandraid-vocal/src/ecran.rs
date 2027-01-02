@@ -3,7 +3,7 @@
 
 use crate::{anime::{Anime, Style}, config::{Afficher, Config, Repos, SiMuet}, film::{Atelier, Film, Tampon}, perso::{self, Cadrage, Cle, Jeu}, salon::{Partage, MICRO}, systeme::{self, l}};
 use marionnette::joue::{Image, Joue};
-use std::{cell::RefCell, ffi::c_void, ptr::{null, null_mut}, sync::{atomic::Ordering::Relaxed, Arc}};
+use std::{cell::RefCell, ffi::c_void, ptr::{null, null_mut}, sync::{atomic::{AtomicU64, Ordering::Relaxed}, Arc}};
 use voix::{Etat, Forme};
 use windows_sys::Win32::{Foundation::*, Graphics::Gdi::*, System::{LibraryLoader::GetModuleHandleW, Threading::*}, UI::{Accessibility::{SetWinEventHook, HWINEVENTHOOK}, Input::KeyboardAndMouse::*, Shell::*, WindowsAndMessaging::*}};
 
@@ -144,13 +144,14 @@ impl Fen {
         self.toile.is_some()
     }
     /// Recopie l'image en cours dans la toile et la donne à Windows.
-    fn peint(&mut self, im: Image, edition: bool, alpha: u8, (x, y): (i32, i32), tampon: &mut Tampon) {
+    fn peint(&mut self, im: Image, edition: bool, alpha: u8, (x, y): (i32, i32), tampon: &mut Tampon, chrono: &[AtomicU64; 3]) {
+        let t0 = std::time::Instant::now();
         let (Some(c), Some(toile)) = (&self.corps, &mut self.toile) else { return };
         let (cl, ch) = c.taille();
         let (w, h) = (toile.l, toile.h);
         let bande = self.texte.as_ref().map_or(0, |t| t.h);
         let direct = w == cl && h == ch + bande;
-        let src: &mut [u32] = if direct { &mut unsafe { std::slice::from_raw_parts_mut(toile.bits, w * h) }[..cl * ch] } else { self.feuille.resize(cl * ch, 0); &mut self.feuille };
+        let src: &mut [u32] = if direct { unsafe { std::slice::from_raw_parts_mut(toile.bits, cl * ch) } } else { self.feuille.resize(cl * ch, 0); &mut self.feuille };
         match c {
             Corps::Film { film, .. } => if !film.compose(&im, self.aspect.miroir, src, tampon) { return },
             Corps::Png { jeu, .. } => { src.copy_from_slice(&jeu.vues[im.scene as usize]); if self.aspect.miroir { for l in src.chunks_exact_mut(cl) { l.reverse() } } }
@@ -189,8 +190,10 @@ impl Fen {
                 d[y * w + x] = m(24) << 24 | m(16) << 16 | m(8) << 8 | m(0);
             } }
         }
+        let t1 = std::time::Instant::now();
         let b = BLENDFUNCTION { BlendOp: AC_SRC_OVER as u8, BlendFlags: 0, SourceConstantAlpha: alpha, AlphaFormat: AC_SRC_ALPHA as u8 };
         unsafe { UpdateLayeredWindow(self.h, null_mut(), &POINT { x, y }, &SIZE { cx: w as i32, cy: h as i32 }, toile.dc, &POINT { x: 0, y: 0 }, 0, &b, ULW_ALPHA); }
+        for (c, v) in chrono.iter().zip([1, (t1 - t0).as_nanos() as u64, t1.elapsed().as_nanos() as u64]) { c.fetch_add(v, Relaxed); }
         (self.pos, self.sale, self.montre) = ((x, y), false, Some((im, alpha)));
     }
 }
@@ -336,9 +339,9 @@ impl Ecran {
         }
         let film = match &f.attente { Some(a) if a.cle == f.voulu => a.clone(), _ => match self.atelier.film(&f.voulu) { Some(a) => a, None => { f.voulu.perso = "evan".into(); match self.atelier.film(&f.voulu) { Some(a) => a, None => return } } } };
         // même perso à une autre taille : on garde l'ancienne jusqu'à ce que tout soit prêt ; sinon le repos suffit pour commencer
-        let meme = f.corps.as_ref().is_some_and(|c| c.cle().perso == f.voulu.perso);
+        let meme = f.corps.as_ref().is_some_and(|c| c.cle().perso == f.voulu.perso && c.cle().cadrage == f.voulu.cadrage);
         if film.complet() || (film.visible() && !meme) {
-            let vieux = match f.corps.take() { Some(Corps::Film { joue, im, .. }) if meme => Some((joue, im)), _ => None };
+            let vieux = match f.corps.take() { Some(Corps::Film { joue, im, .. }) if meme && film.complet() => Some((joue, im)), _ => None };
             let (mut joue, im) = vieux.unwrap_or_else(|| (Box::new(Joue::new(film.plan(), f.id as u32 ^ (f.id >> 32) as u32)), Image { scene: 0, i: 0, yeux: 0, bouche: 0, avant: None }));
             joue.repos_seul = !film.complet();
             (joue.fait_gestes, joue.cligne) = (c.gestes, c.clins);
@@ -400,7 +403,7 @@ impl Ecran {
             }
             let alpha = (f.opacite * 255.0).round().clamp(20.0, 255.0) as u8;
             let pos = if f.prise.is_some() { f.coin(0.0, 0.0) } else { f.coin(dec.0, dec.1) };
-            if f.sale || f.montre != Some((im, alpha)) { f.peint(im, edition, alpha, pos, tampon) }
+            if f.sale || f.montre != Some((im, alpha)) { f.peint(im, edition, alpha, pos, tampon, &self.p.chrono) }
             else if pos != f.pos {
                 unsafe { SetWindowPos(f.h, null_mut(), pos.0, pos.1, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOREDRAW | SWP_NOSENDCHANGING); }
                 f.pos = pos;

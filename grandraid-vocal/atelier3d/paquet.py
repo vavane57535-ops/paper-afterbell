@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 ICI = os.path.dirname(os.path.abspath(__file__)); cle, dos, sortie = sys.argv[1:4]; SORTES = ('b1', 'b2', 'b3', 'y1', 'y2'); CRF = os.environ.get('CRF', '19')
 INFO = dict(evan=('Evan', '#3f8cff'), ink=('Ink', '#3fe0e0'), luna=('Luna', '#b06bff'), erzo=('Erzo', '#ff4b4b'))
 plan = json.load(open(f'{ICI}/../modeles/{cle}/fiche.json')); S = {n: s for n, s in plan['scenes'].items() if not n.startswith('souffle')}
+if os.environ.get('SEUL'): S = {n: s for n, s in S.items() if n in os.environ['SEUL'].split(',')}
 P = {a: {b: v for b, v in q.items() if not b.startswith('souffle')} for a, q in plan['passages'].items() if a in S}
 manque = [f'{n}_{i:03}' for n, s in S.items() for i in range(s['images']) if not os.path.exists(f'{dos}/{n}_{i:03}.ok')]
 if manque:
@@ -25,6 +26,7 @@ def boite(f): a = lis(f)[..., 3] > 6; y, x = np.nonzero(a.any(1))[0], np.nonzero
 toutes = [f'{dos}/{n}_{i:03}.png' for n, s in S.items() for i in range(s['images'])]
 with ThreadPoolExecutor(4) as E: B = np.array(list(E.map(boite, toutes)))
 X0, Y0 = B[:, :2].min(0) // 2 * 2; X1, Y1 = X0 + (B[:, 2].max() - X0 + 1) // 2 * 2, Y0 + (B[:, 3].max() - Y0 + 1) // 2 * 2; L, H = int(X1 - X0), int(Y1 - Y0)
+DEC = []; VIG = {}
 def scene(n):
     N = S[n]['images']; M = {}
     for f in glob.glob(f'{dos}/{n}_[0-9][0-9][0-9]_*.png'):
@@ -34,12 +36,25 @@ def scene(n):
     r = dict(corps=video((np.vstack([remplit(b[..., :3], b[..., 3]), np.repeat(b[..., 3:], 3, 2)]) for b in base), L, 2 * H))
     if not M: return n, r, None
     im = {k: lis(v[0]) for k, v in M.items()}; G = {}
+    for i in range(N):                                                             # certains morceaux ont été calculés un pixel à côté (arrondi du cadre) : on les recale
+        for paire in (('b1', 'y1'), ('b2', 'y2'), ('b3',)):
+            Q = []; B0 = cv2.copyMakeBorder(base[i], 2, 2, 2, 2, cv2.BORDER_CONSTANT).astype(np.int16)
+            for k in paire:
+                if (i, k) not in M: continue
+                f, x, y = M[i, k]; q = im[i, k].astype(np.int16); ax, ay = max(0, -x), max(0, -y); q = q[ay:, ax:]; x, y = x + ax, y + ay; q = q[:H - y, :L - x]; im[i, k] = q.astype(np.uint8); M[i, k] = f, x, y; Q.append((k, x, y, q, (q != base[i][y:y + q.shape[0], x:x + q.shape[1]]).any(2)))
+            if not Q: continue
+            e = {(dx, dy): sum(np.minimum(np.abs(q - B0[y + 2 + dy:y + 2 + dy + q.shape[0], x + 2 + dx:x + 2 + dx + q.shape[1]]).max(2), 24)[n].sum() for _, x, y, q, n in Q) for dx in (0, 1, -1) for dy in (0, 1, -1)}; d = min(e, key=e.get)
+            if d == (0, 0) or e[d] > .9 * e[0, 0]: continue
+            DEC.append((n, i, paire[0], *d))
+            for k, x, y, q, c in Q:                                                # seuls les points vraiment recalculés bougent
+                x2, y2 = x + min(d[0], 0), y + min(d[1], 0); hh, ww = q.shape[0] + abs(d[1]), q.shape[1] + abs(d[0]); o = B0[y2 + 2:y2 + 2 + hh, x2 + 2:x2 + 2 + ww].copy(); yy, xx = np.nonzero(c); o[yy + max(d[1], 0), xx + max(d[0], 0)] = q[yy, xx]; ox, oy = max(0, -x2), max(0, -y2); o = o[oy:, ox:]; M[i, k] = M[i, k][0], x2 + ox, y2 + oy; im[i, k] = o.clip(0, 255).astype(np.uint8)
     for g in 'by':                                                                 # une fenêtre de taille fixe par groupe, qui suit la tête
         R = np.full((N, 4), np.nan)
         for (i, k), (_, x, y) in M.items():
             if k[0] == g: q = im[i, k].shape; a = R[i]; R[i] = (np.nanmin([a[0], x]), np.nanmin([a[1], y]), np.nanmax([a[2], x + q[1]]), np.nanmax([a[3], y + q[0]]))
         v = ~np.isnan(R[:, 0]); R = np.stack([np.interp(np.arange(N), np.nonzero(v)[0], R[v, c]) for c in range(4)], 1); w, h = [int((np.ceil((R[:, 2 + c] - R[:, c]).max()) + 1) // 2 * 2) for c in (0, 1)]; w, h = min(w, L), min(h, H)
         pos = np.round((R[:, :2] + R[:, 2:]) / 2 - (w / 2, h / 2)).astype(int); pos = np.clip(pos, 0, (L - w, H - h)); G[g] = (w, h, pos)
+    if n == 'repos': VIG.update({k: (*M[0, k][1:], im[0, k]) for k in SORTES})
     hv = max(G['b'][1], G['y'][1]); lv = 3 * G['b'][0] + 2 * G['y'][0]
     def visages():
         for i in range(N):
@@ -47,7 +62,10 @@ def scene(n):
             for k in SORTES:
                 w, h, pos = G[k[0]]; px, py = pos[i]; b = base[i]; c = b.copy()
                 if (i, k) in M: _, mx, my = M[i, k]; q = im[i, k]; ax, ay = max(0, -mx), max(0, -my); q = q[ay:, ax:]; mx, my = mx + ax, my + ay; q = q[:H - my, :L - mx]; c[my:my + q.shape[0], mx:mx + q.shape[1]] = q
-                d = np.abs(c.astype(int) - b.astype(int)).max(2); d = np.where(np.maximum(c[..., 3], b[..., 3]) > 6, d, 0); m = cv2.morphologyEx((d > 7).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)); m = cv2.dilate(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), np.ones((3, 3), np.uint8)) * 255
+                d = np.abs(c.astype(int) - b.astype(int)).max(2); d = np.where(np.maximum(c[..., 3], b[..., 3]) > 6, d, 0); m = cv2.morphologyEx((d > 8).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+                if (i, k) in M: z = np.zeros_like(m); z[my + 3:my + q.shape[0] - 3, mx + 3:mx + q.shape[1] - 3] = 1; m *= z       # le bord du morceau calculé est moins net
+                nb, lab, st, _ = cv2.connectedComponentsWithStats(m, connectivity=8); m = np.where(np.r_[0, st[1:, 4] >= 25][lab], 1, 0).astype(np.uint8)          # grains isolés
+                m = cv2.dilate(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), np.ones((3, 3), np.uint8)) * 255
                 c, m = c[py:py + h, px:px + w], m[py:py + h, px:px + w]; o[:h, x:x + w] = remplit(c[..., :3], c[..., 3]); o[hv:hv + h, x:x + w] = c[..., 3:]; o[2 * hv:2 * hv + h, x:x + w] = m[..., None]; x += w
             yield o
     r['visage'] = video(visages(), lv, 3 * hv); return n, r, dict(h=hv, b=[*G['b'][:2]], y=[*G['y'][:2]], ou=[[int(v) for v in (*p, *q)] for p, q in zip(G['b'][2], G['y'][2])])
@@ -64,10 +82,10 @@ carre = lambda x0, y0, x1, y1: [int(max(0, x0)), int(max(0, y0)), int(min(L, x1)
 tete = carre(cx - .36 * hc, c[1] - .03 * hc, cx + .36 * hc, cy + .27 * hc); buste = carre(cx - .46 * hc, c[1] - .03 * hc, cx + .46 * hc, cy + .46 * hc)
 fiche = dict(cle=cle, nom=INFO[cle][0], couleur=INFO[cle][1], l=L, h=H, corps=c, tete=tete, buste=buste, ips=plan['ips'], gestes=plan['gestes'], scenes=idx, passages=P); j = json.dumps(fiche, ensure_ascii=False, separators=(',', ':')).encode()
 import zlib; z = zlib.compress(j, 9); open(sortie, 'wb').write(b'GRV3' + struct.pack('<III', len(z), len(j), zlib.crc32(data)) + z + data)
-print(cle, f'{L}×{H}', 'corps', c, 'tête', tete, 'buste', buste, {k: f'{v / 1e6:.2f} Mo' for k, v in t.items()}, f'total {os.path.getsize(sortie) / 1e6:.2f} Mo, {len(toutes)} images')
+print(len(DEC), 'morceaux recalés', {k: [d[3:] for d in DEC].count(k) for k in {d[3:] for d in DEC}}); print(cle, f'{L}×{H}', 'corps', c, 'tête', tete, 'buste', buste, {k: f'{v / 1e6:.2f} Mo' for k, v in t.items()}, f'total {os.path.getsize(sortie) / 1e6:.2f} Mo, {len(toutes)} images')
 # vignettes pour la page des réglages
 d = os.path.splitext(sortie)[0]; os.makedirs(d, exist_ok=True); x0, y0, x1, y1 = [v + o for v, o in zip(tete, (X0, Y0, X0, Y0))]
-def colle(k): b = lis(f'{dos}/repos_000.png'); f = glob.glob(f'{dos}/repos_000_{k}_*.png'); q = lis(f[0]); x, y = map(int, f[0][:-4].split('_')[-2:]); b[y:y + q.shape[0], x:x + q.shape[1]] = q; return b
+def colle(k): b = lis(f'{dos}/repos_000.png'); x, y, q = VIG[k]; x, y = x + X0, y + Y0; b[y:y + q.shape[0], x:x + q.shape[1]] = q; return b
 V = dict(repos=lis(f'{dos}/repos_000.png'), petite=colle('b1'), grande=colle('b2'), rond=colle('b3'), clin=colle('y2')); 
 if 'crie' in S: V['cri'] = lis(f'{dos}/crie_004.png')
 for k, v in V.items():

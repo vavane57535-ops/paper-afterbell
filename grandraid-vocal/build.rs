@@ -16,8 +16,14 @@ fn main() {
         let obj = Path::new(&sortie).join("ressources.o");
         let ok = Command::new("x86_64-w64-mingw32-windres").args(["-I", &format!("{racine}/assets"), &format!("{racine}/assets/app.rc"), "-O", "coff", "-o"]).arg(&obj).status().map(|s| s.success()).unwrap_or(false);
         if ok { println!("cargo:rustc-link-arg-bins={}", obj.display()) } else { println!("cargo:warning=windres absent : exe sans icône") }
-        // le décodeur vidéo est en C++ : sa bibliothèque va dans l'exe, pas dans une DLL à côté
-        println!("cargo:rustc-link-arg-bins=-static-libstdc++");
-        println!("cargo:rustc-link-arg-bins=-static-libgcc");
+        // le décodeur vidéo est en C++ : sa bibliothèque va dans l'exe, pas dans une DLL à côté.
+        // L'éditeur de liens prend la première trouvée : on lui montre d'abord un dossier où il n'y a que la version à intégrer.
+        let d = Path::new(&sortie).join("statique");
+        fs::create_dir_all(&d).unwrap();
+        for n in ["libstdc++.a", "libwinpthread.a"] {
+            let o = Command::new("x86_64-w64-mingw32-g++").arg(format!("-print-file-name={n}")).output().expect("x86_64-w64-mingw32-g++");
+            fs::copy(String::from_utf8(o.stdout).unwrap().trim(), d.join(n)).expect(n);
+        }
+        println!("cargo:rustc-link-search=native={}", d.display());
     }
 }

@@ -24,7 +24,7 @@ for n, i in L[a::b]:
                 if m.any(): E[q] = np.vstack([ecran(W[m]), ecran(W0[m])])
             if not E: continue
             q = np.vstack(list(E.values())); g = 6; x0, y0 = np.maximum(np.floor(q.min(0)) - g, 0).astype(int); x1, y1 = np.minimum(np.ceil(q.max(0)) + g, (l, h)).astype(int)
-            r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0 / l, x1 / l, 1 - y1 / h, 1 - y0 / h; tmp = f'{dos}/tmp_{a}.png'; pl.rend(n, i, y, bo, tmp); im = cv2.imread(tmp, -1); x1, y1 = x0 + im.shape[1], y0 + im.shape[0]; D = {}
+            r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = (x0 + .3) / l, (x1 + .3) / l, (h - y1 + .3) / h, (h - y0 + .3) / h; tmp = f'{dos}/tmp_{a}.png'; pl.rend(n, i, y, bo, tmp); im = cv2.imread(tmp, -1); x1, y1 = x0 + im.shape[1], y0 + im.shape[0]; D = {}
             for k, v in E.items(): v = np.round(v - (x0, y0)).astype(int); z = np.full(im.shape[:2], 255, np.uint8); z[np.clip(v[:, 1], 0, z.shape[0] - 1), np.clip(v[:, 0], 0, z.shape[1] - 1)] = 0; D[k] = cv2.distanceTransform(z, cv2.DIST_L2, 5)
             for k in E:
                 v = D[k] <= np.minimum.reduce([D[o] + (.01 if o > k else 0) for o in E]); o = np.where(v[..., None], im, base[y0:y1, x0:x1]); p0 = np.maximum(np.floor(E[k].min(0)) - g - (x0, y0), 0).astype(int); p1 = np.ceil(E[k].max(0)).astype(int) + g - (x0, y0); o = o[p0[1]:p1[1], p0[0]:p1[0]]

@@ -94,16 +94,20 @@ fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, Strin
                 let mot = ["silence", "parle", "crie", "silence"][etat as usize];
                 json!({ "id": i.to_string(), "nom": g.nom, "muet": g.muet, "sourd": g.sourd, "etat": mot, "bouche": g.ouverture, "db": g.db, "habitude": g.habitude, "cri": g.habitude + r.cri_db, "voix": g.voix, "paquets": g.paquets, "demo": *i < MICRO, "micro": *i == MICRO })
             }).collect();
-            j(json!({ "statut": &*p.statut.lock(), "gens": gens, "edition": p.edition.load(Relaxed), "caches": p.caches.load(Relaxed), "micro": p.micro.load(Relaxed), "rev": p.rev.load(Relaxed) }))
+            j(json!({ "statut": &*p.statut.lock(), "gens": gens, "edition": p.edition.load(Relaxed), "caches": p.caches.load(Relaxed), "micro": p.micro.load(Relaxed), "rev": p.rev.load(Relaxed), "calcul": systeme::usage().0, "memoire": systeme::usage().1, "coeurs": std::thread::available_parallelism().map_or(1, |n| n.get()), "t": t }))
         }
         ("GET", "/config") => {
             let mut v = serde_json::to_value(&*p.config.lock()).unwrap_or_default();
             let a = v["jeton"].as_str().is_some_and(|s| !s.is_empty());
             v.as_object_mut().map(|o| o.remove("jeton"));
             let persos: Vec<Value> = perso::tous(&config::dossier().join("persos")).iter().map(|(c, n, k)| json!({ "cle": c, "nom": n, "couleur": k })).collect();
-            j(json!({ "config": v, "a_jeton": a, "persos": persos, "version": env!("CARGO_PKG_VERSION") }))
+            j(json!({ "config": v, "a_jeton": a, "disque": crate::film::Atelier::place(&config::dossier().join("cache")) >> 20, "persos": persos, "version": env!("CARGO_PKG_VERSION") }))
         }
-        ("GET", "/journal") => Reponse(200, "text/plain; charset=utf-8", p.journal().into_bytes(), false),
+        ("GET", "/journal") => Reponse(200, "text/plain; charset=utf-8", {
+            let [n, a, b] = [0, 1, 2].map(|i| p.chrono[i].load(Relaxed));
+            let (c, m) = systeme::usage();
+            format!("{}\n\n{n} images montrées : {:.2} ms chacune, plus {:.2} ms pour Windows. Depuis le début : {c:.1} s de calcul en {:.0} s, {} Mo de mémoire.", p.journal(), a as f64 / 1e6 / n.max(1) as f64, b as f64 / 1e6 / n.max(1) as f64, p.t(), m >> 20).into_bytes()
+        }, false),
         ("GET", "/vignette") => {
             let vide = String::new();
             let (k, v) = (q.get("p").unwrap_or(&vide), q.get("v").map_or("", |s| s.as_str()));

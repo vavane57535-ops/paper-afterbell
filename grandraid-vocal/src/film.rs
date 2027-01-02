@@ -7,7 +7,7 @@ use marionnette::joue::{Image, Plan, Scene};
 use openh264::{decoder::Decoder, formats::YUVSource, nal_units};
 use parking_lot::Mutex;
 use serde::Deserialize;
-use std::{collections::{BTreeMap, VecDeque}, fs::File, io::{Read, Write}, path::{Path, PathBuf}, sync::{atomic::{AtomicU32, AtomicUsize, Ordering::*}, Arc, OnceLock, Weak}};
+use std::{collections::{BTreeMap, VecDeque}, fs::File, io::{Read, Write}, path::{Path, PathBuf}, sync::{atomic::{AtomicUsize, Ordering::*}, Arc, OnceLock, Weak}};
 
 #[derive(Deserialize)]
 struct Fenetre { h: usize, b: [usize; 2], y: [usize; 2], ou: Vec<[usize; 4]> }
@@ -51,7 +51,7 @@ fn poids(de: f32, n_src: usize, pas: f32, n: usize) -> Vec<(usize, Vec<f32>)> {
 }
 
 /// Où tombe le perso dans sa fenêtre, pour une taille donnée.
-struct Mise { l: usize, h: usize, marge: usize, tl: usize, th: usize, wx: Vec<(usize, Vec<f32>)>, wy: Vec<(usize, Vec<f32>)>, fondu: [Vec<f32>; 2], trait_: f32, ech: f32, ox: f32, oy: f32 }
+struct Mise { l: usize, h: usize, marge: usize, tl: usize, th: usize, wx: Vec<(usize, Vec<f32>)>, wy: Vec<(usize, Vec<f32>)>, fondu: [Vec<f32>; 2], trait_: f32, disque: Vec<(isize, isize, f32)>, ech: f32, ox: f32, oy: f32 }
 impl Mise {
     fn new(f: &Fiche, c: &Cle) -> Self {
         let plein = c.cadrage == Cadrage::Entier;
@@ -60,12 +60,14 @@ impl Mise {
         let (l, h) = (((r[2] - r[0]) * ech).round().max(8.0) as usize, ((r[3] - r[1]) * ech).round().max(8.0) as usize);
         let trait_ = if c.contour { (c.hauteur as f32 * 0.012).clamp(2.0, 7.0) } else { 0.0 };
         let marge = if c.contour { trait_.ceil() as usize + 1 } else { 0 };
+        let (mut disque, n) = (vec![], trait_.ceil() as isize);
+        for y in -n..=n { for x in -n..=n { let f = (trait_ + 0.5 - ((x * x + y * y) as f32).sqrt()).min(1.0); if f > 0.0 { disque.push((x, y, f)) } } }
         // bord coupé (buste, tête) : il s'efface en douceur
         let doux = |x: f32| { let x = x.clamp(0.0, 1.0); x * x * (3.0 - 2.0 * x) };
         let (b, lf, hf) = (0.08 * h as f32, l as f32, h as f32);
         let fx = (0..l).map(|x| { let x = x as f32 + 0.5; let g = if plein || r[0] <= 0.0 { 1.0 } else { x / b }; let d = if plein || r[2] >= f.l as f32 { 1.0 } else { (lf - x) / b }; doux(g.min(d)) }).collect();
         let fy = (0..h).map(|y| if plein { 1.0 } else { doux((hf - y as f32 - 0.5) / (1.4 * b)) }).collect();
-        Self { l, h, marge, tl: l + 2 * marge, th: h + 2 * marge, wx: poids(r[0], f.l, (r[2] - r[0]) / l as f32, l), wy: poids(r[1], f.h, (r[3] - r[1]) / h as f32, h), fondu: [fx, fy], trait_, ech, ox: r[0], oy: r[1] }
+        Self { l, h, marge, tl: l + 2 * marge, th: h + 2 * marge, wx: poids(r[0], f.l, (r[2] - r[0]) / l as f32, l), wy: poids(r[1], f.h, (r[3] - r[1]) / h as f32, h), fondu: [fx, fy], trait_, disque, ech, ox: r[0], oy: r[1] }
     }
     /// Points d'arrivée touchés par la zone source [x0, x1[ × [y0, y1[
     fn zone(&self, z: [usize; 4]) -> [usize; 4] {
@@ -89,26 +91,31 @@ impl Mise {
             o.fill([0.0; 4]);
             let (a, w) = &self.wy[y];
             for (j, p) in w.iter().enumerate() { for (o, s) in o.iter_mut().zip(&lignes[(a + j - sy0) * lz..][..lz]) { for k in 0..4 { o[k] += s[k] * p } } }
-            let fy = self.fondu[1][y];
-            for (o, fx) in o.iter_mut().zip(&self.fondu[0][x0..x1]) { let f = fx * fy; if f < 1.0 { o.iter_mut().for_each(|v| *v *= f) } }
         }
     }
+    /// Point final : le bord coupé s'efface après le contour, pour que le blanc n'y bave pas.
+    fn range(&self, n: &[Px], x: usize, y: usize) -> u32 {
+        let f = self.fondu[0][x.saturating_sub(self.marge).min(self.l - 1)] * self.fondu[1][y.saturating_sub(self.marge).min(self.h - 1)];
+        range(&n[y * self.tl + x].map(|c| c * f))
+    }
     /// Contour blanc façon autocollant, autour de ce qui est plein (pas autour des lueurs).
-    fn contour(&self, s: &[Px], d: &mut [Px], z: [usize; 4]) {
-        let (r, n) = (self.trait_, self.trait_.ceil() as isize);
-        let mut disque = vec![];
-        for y in -n..=n { for x in -n..=n { let f = (r + 0.5 - ((x * x + y * y) as f32).sqrt()).min(1.0); if f > 0.0 { disque.push((x, y, f)) } } }
-        for y in z[1]..z[3] { for x in z[0]..z[2] {
-            let o = y * self.tl + x;
-            d[o] = s[o];
-            if s[o][3] > 254.0 { continue }
-            let mut m = 0f32;
-            for &(i, j, f) in &disque { let (u, v) = (x as isize + i, y as isize + j); if u >= 0 && v >= 0 && u < self.tl as isize && v < self.th as isize { m = m.max((s[v as usize * self.tl + u as usize][3] - 190.0) * 3.93 * f); if m > 254.0 { break } } }
-            let m = (m.min(255.0) - s[o][3]).max(0.0);
-            d[o].iter_mut().for_each(|c| *c += m);
+    /// Seuls les points du bord posent leur disque : l'intérieur et le vide ne coûtent rien.
+    fn contour(&self, s: &[Px], d: &mut [Px], z: [usize; 4], bord: &mut Vec<f32>) {
+        let (n, tl, th) = (self.trait_.ceil() as usize, self.tl, self.th);
+        bord.clear();
+        bord.resize(tl * th, 0.0);
+        let plein = |i: usize| (s[i][3] - 190.0) * 3.93;
+        for y in z[1].saturating_sub(n)..(z[3] + n).min(th) { for x in z[0].saturating_sub(n)..(z[2] + n).min(tl) {
+            let i = y * tl + x;
+            let v = plein(i).min(255.0);
+            if v <= 0.0 || (x > 0 && y > 0 && x + 1 < tl && y + 1 < th && v >= 254.0 && [i - 1, i + 1, i - tl, i + tl].iter().all(|&j| plein(j) >= 254.0)) { continue }
+            for &(a, b, f) in &self.disque { let (u, w) = (x as isize + a, y as isize + b); if u >= 0 && w >= 0 && u < tl as isize && w < th as isize { let o = &mut bord[w as usize * tl + u as usize]; *o = o.max(v * f) } }
         } }
+        for y in z[1]..z[3] { for x in z[0]..z[2] { let o = y * tl + x; let m = (bord[o] - s[o][3]).max(0.0); d[o] = s[o].map(|c| c + m) } }
     }
 }
+/// Trop peu différent pour se voir (grain de la compression) : on garde le corps, pour que bouche et paupières ne se marchent pas dessus.
+fn proche(a: u32, b: u32) -> bool { (0..4).all(|k| ((a >> (8 * k) & 255) as i32 - (b >> (8 * k) & 255) as i32).abs() <= 9) }
 fn range(c: &Px) -> u32 { let a = (c[3] + 0.5) as u32; if a < 3 { return 0 } let v = |x: f32| ((x + 0.5).max(0.0) as u32).min(a); a << 24 | v(c[2]) << 16 | v(c[1]) << 8 | v(c[0]) }
 
 // ------------------------------------------------------------------------------------------------ vidéo -> images prêtes
@@ -156,8 +163,8 @@ fn fabrique(p: &Paquet, nom: &str, m: &Mise, arret: &dyn Fn() -> bool) -> Result
     tete[4..8].copy_from_slice(&(s.images as u32).to_le_bytes());
     let mut o = tete;
     let (mut src, mut brut, mut net, mut lignes) = (vec![[0f32; 4]; l * h], vec![[0f32; 4]; m.tl * m.th], vec![[0f32; 4]; m.tl * m.th], vec![]);
-    let (mut base, mut mor) = (vec![0u32; m.tl * m.th], vec![]);
-    let mut pose = |o: &mut Vec<u8>, i: usize, k: usize, [x0, y0, x1, y1]: [usize; 4], px: &[u32]| {
+    let (mut base, mut mor, mut bord) = (vec![0u32; m.tl * m.th], vec![], vec![]);
+    let pose = |o: &mut Vec<u8>, i: usize, k: usize, [x0, y0, x1, y1]: [usize; 4], px: &[u32]| {
         if x0 >= x1 || y0 >= y1 { return }
         let z = lz4_flex::block::compress(unsafe { std::slice::from_raw_parts(px.as_ptr() as *const u8, px.len() * 4) });
         let e = 8 + (i * 6 + k) * ENTREE;
@@ -172,9 +179,9 @@ fn fabrique(p: &Paquet, nom: &str, m: &Mise, arret: &dyn Fn() -> bool) -> Result
         let c = corps.suivante()?;
         for y in 0..h { for x in 0..l { src[y * l + x] = c.couleur(x, y, c.lum(x, y + h)) } }
         m.reduit(&src, l, &mut brut, [0, 0, m.l, m.h], &mut lignes);
-        if m.marge > 0 { m.contour(&brut, &mut net, [0, 0, m.tl, m.th]) } else { net.copy_from_slice(&brut) }
+        if m.marge > 0 { m.contour(&brut, &mut net, [0, 0, m.tl, m.th], &mut bord) } else { net.copy_from_slice(&brut) }
         let (mut x0, mut y0, mut x1, mut y1) = (m.tl, m.th, 0, 0);
-        for y in 0..m.th { for x in 0..m.tl { let q = range(&net[y * m.tl + x]); base[y * m.tl + x] = q; if q != 0 { (x0, x1, y0, y1) = (x0.min(x), x1.max(x + 1), y0.min(y), y1.max(y + 1)) } } }
+        for y in 0..m.th { for x in 0..m.tl { let q = m.range(&net, x, y); base[y * m.tl + x] = q; if q != 0 { (x0, x1, y0, y1) = (x0.min(x), x1.max(x + 1), y0.min(y), y1.max(y + 1)) } } }
         mor.clear();
         for y in y0..y1 { mor.extend_from_slice(&base[y * m.tl + x0..y * m.tl + x1]) }
         pose(&mut o, i, 0, [x0, y0, x1, y1], &mor);
@@ -199,11 +206,11 @@ fn fabrique(p: &Paquet, nom: &str, m: &Mise, arret: &dyn Fn() -> bool) -> Result
                 m.reduit(&src, l, &mut brut, z, &mut lignes);
                 let g = m.marge;
                 let r = [z[0], z[1], (z[2] + 2 * g).min(m.tl), (z[3] + 2 * g).min(m.th)];
-                if g > 0 { m.contour(&brut, &mut net, r) } else { for y in r[1]..r[3] { let q = y * m.tl; net[q + r[0]..q + r[2]].copy_from_slice(&brut[q + r[0]..q + r[2]]) } }
+                if g > 0 { m.contour(&brut, &mut net, r, &mut bord) } else { for y in r[1]..r[3] { let q = y * m.tl; net[q + r[0]..q + r[2]].copy_from_slice(&brut[q + r[0]..q + r[2]]) } }
                 let (mut x0, mut y0, mut x1, mut y1) = (r[2], r[3], 0, 0);
-                for y in r[1]..r[3] { for x in r[0]..r[2] { if range(&net[y * m.tl + x]) != base[y * m.tl + x] { (x0, x1, y0, y1) = (x0.min(x), x1.max(x + 1), y0.min(y), y1.max(y + 1)) } } }
+                for y in r[1]..r[3] { for x in r[0]..r[2] { if !proche(m.range(&net, x, y), base[y * m.tl + x]) { (x0, x1, y0, y1) = (x0.min(x), x1.max(x + 1), y0.min(y), y1.max(y + 1)) } } }
                 mor.clear();
-                for y in y0..y1 { for x in x0..x1 { let (q, d) = (range(&net[y * m.tl + x]), base[y * m.tl + x]); mor.push(if q == d { PAREIL } else { q }) } }
+                for y in y0..y1 { for x in x0..x1 { let (q, d) = (m.range(&net, x, y), base[y * m.tl + x]); mor.push(if proche(q, d) { PAREIL } else { q }) } }
                 pose(&mut o, i, 1 + k, [x0, y0, x1, y1], &mor);
                 for (j, y) in (z[1]..z[3]).enumerate() { let n = z[2] - z[0]; brut[(y + g) * m.tl + g + z[0]..][..n].copy_from_slice(&garde[j * n..(j + 1) * n]) }
             }
@@ -251,7 +258,7 @@ pub struct Film {
     pub cle: Cle, pub l: usize, pub h: usize,
     /// milieu des pieds dans l'image, et taille du corps
     pub ancre: [i32; 2], pub corps: [i32; 2],
-    paquet: &'static Paquet, noms: Vec<String>, bandes: Vec<OnceLock<Bande>>, faites: AtomicUsize, rate: AtomicU32, dossier: PathBuf,
+    paquet: &'static Paquet, noms: Vec<String>, bandes: Vec<OnceLock<Bande>>, faites: AtomicUsize, dossier: PathBuf,
 }
 impl Film {
     fn new(cle: Cle, paquet: &'static Paquet, cache: &Path) -> Self {
@@ -263,13 +270,12 @@ impl Film {
         let corps = [if cle.cadrage == Cadrage::Entier { (c[2] - c[0]) * m.ech } else { m.l as f32 } as i32, bas as i32];
         let dossier = cache.join(format!("{}-{}-{}{}-{:08x}", cle.perso, cle.hauteur, ["entier", "buste", "tete"][cle.cadrage as usize], if cle.contour { "-c" } else { "" }, paquet.version));
         let noms: Vec<String> = paquet.f.scenes.keys().cloned().collect();
-        Self { l: m.tl, h: m.th, ancre: [ax.round() as i32, bas.round() as i32], corps, bandes: noms.iter().map(|_| OnceLock::new()).collect(), noms, paquet, cle, faites: 0.into(), rate: 0.into(), dossier }
+        Self { l: m.tl, h: m.th, ancre: [ax.round() as i32, bas.round() as i32], corps, bandes: noms.iter().map(|_| OnceLock::new()).collect(), noms, paquet, cle, faites: 0.into(), dossier }
     }
     pub fn plan(&self) -> Plan { self.paquet.plan() }
     /// Assez pour l'afficher au repos / tout est là
     pub fn visible(&self) -> bool { self.noms.iter().position(|n| n == "repos").is_some_and(|i| self.bandes[i].get().is_some()) }
     pub fn complet(&self) -> bool { self.faites.load(Acquire) == self.noms.len() }
-    pub fn rate(&self) -> bool { self.rate.load(Relaxed) > 0 }
     fn ouvre(&self, i: usize) -> bool {
         let Some(b) = Bande::ouvre(&self.dossier.join(format!("{}.bin", self.noms[i])), self.paquet.f.scenes[&self.noms[i]].images) else { return false };
         if self.bandes[i].set(b).is_ok() { self.faites.fetch_add(1, Release); }
@@ -332,9 +338,10 @@ impl Atelier {
         reste.sort_by_key(|&i| f.noms[i] != "repos");
         let mut file = self.file.lock();
         // le repos d'abord : le perso apparaît tout de suite, ses gestes arrivent après
-        for (n, i) in reste.into_iter().enumerate() { if n == 0 && f.noms[i] == "repos" { file.push_front((Arc::downgrade(&f), i)) } else { file.push_back((Arc::downgrade(&f), i)) } }
+        let presse = f.noms[reste[0]] == "repos";
+        for (n, i) in reste.into_iter().enumerate() { if n == 0 && presse { file.push_front((Arc::downgrade(&f), i)) } else { file.push_back((Arc::downgrade(&f), i)) } }
         drop(file);
-        let max = std::thread::available_parallelism().map_or(1, |n| (n.get() / 4).clamp(1, 3));
+        let max = std::thread::available_parallelism().map_or(1, |n| (n.get() / 2).clamp(1, 4)) + presse as usize;
         while self.fils.load(Relaxed) < max {
             self.fils.fetch_add(1, Relaxed);
             let a = self.clone();
@@ -342,6 +349,8 @@ impl Atelier {
         }
         Some(f)
     }
+    /// Place prise sur le disque (octets)
+    pub fn place(cache: &Path) -> u64 { std::fs::read_dir(cache).into_iter().flatten().flatten().flat_map(|d| std::fs::read_dir(d.path()).into_iter().flatten().flatten()).filter_map(|f| f.metadata().ok()).map(|m| m.len()).sum() }
     fn travaille(self: Arc<Self>) {
         (self.debut_fil)();
         loop {
@@ -352,19 +361,19 @@ impl Atelier {
             match f.prepare(i, &arret) {
                 Ok(true) => if f.complet() { let _ = File::create(f.dossier.join("vu")); self.menage(); (self.averti)(None) } else if f.noms[i] == "repos" { (self.averti)(None) },
                 Ok(false) => {}
-                Err(e) => { f.rate.fetch_add(1, Relaxed); (self.averti)(Some(format!("{} : {e}", f.cle.perso))) }
+                Err(e) => (self.averti)(Some(format!("{} : {e}", f.cle.perso))),
             }
         }
         self.fils.fetch_sub(1, Relaxed);
         // une demande arrivée juste pendant qu'on s'arrêtait
         if !self.file.lock().is_empty() && self.fils.fetch_add(1, Relaxed) == 0 { self.travaille() }
     }
-    /// Garde les tailles en service et les quatre dernières autres.
+    /// Garde les tailles en service et les deux dernières autres.
     fn menage(&self) {
         let garde: Vec<PathBuf> = self.films.lock().iter().filter_map(|f| f.upgrade()).map(|f| f.dossier.clone()).collect();
         let mut v: Vec<_> = std::fs::read_dir(&self.cache).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.is_dir() && !garde.contains(p)).map(|p| (std::fs::metadata(p.join("vu")).and_then(|m| m.modified()).unwrap_or(std::time::UNIX_EPOCH), p)).collect();
         v.sort();
-        for (_, p) in v.iter().rev().skip(4) { let _ = std::fs::remove_dir_all(p); }
+        for (_, p) in v.iter().rev().skip(2) { let _ = std::fs::remove_dir_all(p); }
     }
 }
 
@@ -397,5 +406,31 @@ mod essais {
             }
         }
         let _ = std::fs::remove_dir_all(d);
+    }
+    /// Pour voir de ses yeux : VUES=dossier PERSO=evan SCENE=repos cargo test vues -- --ignored
+    #[test]
+    #[ignore]
+    fn vues() {
+        let v = |n: &str, d: &str| std::env::var(n).unwrap_or(d.into());
+        let (o, perso, scene) = (PathBuf::from(v("VUES", "vues")), v("PERSO", "evan"), v("SCENE", "repos"));
+        std::fs::create_dir_all(&o).unwrap();
+        for (k, (cadrage, contour, h)) in [(Cadrage::Entier, false, 420), (Cadrage::Entier, true, 210), (Cadrage::Buste, false, 300), (Cadrage::Tete, true, 300)].into_iter().enumerate() {
+            let f = Film::new(cle(&perso, h, cadrage, contour), crate::perso::paquet(&perso).unwrap(), &o.join("cache"));
+            let s = f.noms.iter().position(|n| *n == scene).unwrap();
+            let t0 = std::time::Instant::now();
+            f.prepare(s, &|| false).unwrap();
+            let (n, mut t, mut d) = (f.paquet.f.scenes[&scene].images, Tampon::default(), vec![0; f.l * f.h]);
+            println!("{perso} {scene} {h}px : {n} images préparées en {:.1} s, {} Ko", t0.elapsed().as_secs_f32(), std::fs::metadata(f.dossier.join(format!("{scene}.bin"))).unwrap().len() / 1024);
+            for (j, (yeux, bouche)) in [(0, 0), (1, 0), (2, 0), (0, 1), (0, 2), (2, 3)].into_iter().enumerate() {
+                assert!(f.compose(&Image { scene: s as u8, i: (n * j / 6) as u16, yeux, bouche, avant: None }, j == 5, &mut d, &mut t));
+                let px: Vec<u8> = d.iter().flat_map(|p| { let a = (p >> 24).max(1); [16, 8, 0, 24].map(|b| if b == 24 { (p >> 24) as u8 } else { ((p >> b & 255) * 255 / a).min(255) as u8 }) }).collect();
+                let mut e = png::Encoder::new(File::create(o.join(format!("{perso}_{scene}_{k}_{j}.png"))).unwrap(), f.l as u32, f.h as u32);
+                e.set_color(png::ColorType::Rgba); e.set_depth(png::BitDepth::Eight);
+                e.write_header().unwrap().write_image_data(&px).unwrap();
+            }
+            let t0 = std::time::Instant::now();
+            for i in 0..300 { f.compose(&Image { scene: s as u8, i: (i % n) as u16, yeux: 0, bouche: (i % 4) as u8, avant: None }, false, &mut d, &mut t); }
+            println!("   montrer une image : {:.3} ms", t0.elapsed().as_secs_f32() * 1000.0 / 300.0);
+        }
     }
 }
