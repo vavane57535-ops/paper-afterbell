@@ -56,20 +56,25 @@ def scene(n):
         seule = cv2.morphologyEx((ecart(plein('b3')) > 8).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)); nb, lab, st, _ = cv2.connectedComponentsWithStats(seule, connectivity=8)
         if nb < 2: continue
         bouche = cv2.dilate((st[lab][..., 4] * (lab > 0) >= 25).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0                # b3 est calculée seule : là où elle change quelque chose, c'est la bouche
-        zone = np.zeros_like(seule)
+        pres = cv2.dilate((st[lab][..., 4] * (lab > 0) >= 25).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; zone = np.zeros_like(seule)
         for k in ('y1', 'y2'):
             if (i, k) in M: zone |= cv2.morphologyEx((ecart(plein(k)) > 8).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
         zone = cv2.morphologyEx(zone, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))) > 0             # les yeux, trous bouchés
+        def teinte(cb, cy, p):
+            """Points tout près d'une paupière et de sa couleur : c'en est un bout, même au ras du museau."""
+            if p.sum() < 25: return p & False
+            d, l = cv2.distanceTransformWithLabels((~p).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); c = np.zeros((l.max() + 1, 3)); c[l[p]] = cv2.blur(cy, (3, 3))[p][:, :3]; f = cb[..., :3].astype(float)
+            e = np.abs(f - c[l]).max(2); return (d <= 9) & (e < 95) & (e < .9 * np.abs(f - base[i][..., :3]).max(2))
         for kb, ky in (('b1', 'y1'), ('b2', 'y2')):
             if (i, kb) not in M or (i, ky) not in M: continue
-            cb, cy = plein(kb), plein(ky); mb, my_ = ecart(cb) > 0, ecart(cy) > 0; vers = mb & ~bouche & zone                          # bouts de paupière partis avec la bouche
-            oeil = cv2.morphologyEx((my_ & (ecart(cy) > 8)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)); nb, lab, st, _ = cv2.connectedComponentsWithStats(oeil, connectivity=8); retour = np.zeros_like(mb)
+            cb, cy = plein(kb), plein(ky); mb, my_ = ecart(cb) > 8, ecart(cy) > 8; vers = mb & ~my_ & (~pres & zone | teinte(cb, cy, my_))                          # bouts de paupière partis avec la bouche
+            oeil = cv2.morphologyEx(my_.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)); nb, lab, st, _ = cv2.connectedComponentsWithStats(oeil, connectivity=8); retour = np.zeros_like(mb)
             for j in range(1, nb):                                                 # bouts de bouche partis avec la paupière : îlots entièrement dans la bouche et entourés par elle
                 z = lab == j
                 if st[j, 4] < .3 * st[1:, 4].max() and bouche[z].all():
                     tour = (cv2.dilate(z.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & ~z
                     if (ecart(cb)[tour] > 8).mean() > .6: retour |= z
-            RANGE.append((n, i, kb, int((vers & (ecart(cb) > 8)).sum()), int(retour.sum())))
+            RANGE.append((n, i, kb, int(vers.sum()), int(retour.sum())))
             o1, o2 = cb.copy(), cy.copy(); o2[vers] = cb[vers]; o1[vers] = base[i][vers]; o1[retour] = cy[retour]; o2[retour] = base[i][retour]
             for k, o in ((kb, o1), (ky, o2)):
                 y_, x_ = np.nonzero((o != base[i]).any(2))
