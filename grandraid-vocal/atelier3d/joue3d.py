@@ -90,7 +90,7 @@ class Jeu:
             W[h['ipied']] = ap(V, W[h['ipied']]); v = np.array([n + p.get(f'm{k}{a}', 0) for a, n in zip(CH, s.neutre[k])]); S = h['os'][0]; l1, l2 = h['l']; w = v[:3]; d = w - S; D = np.linalg.norm(d); et = max(1, D / ((l1 + l2) * .985)); l1, l2 = l1 * et, l2 * et; u = d / D; a = (l1 * l1 - l2 * l2 + D * D) / (2 * D); hh = math.sqrt(max(l1 * l1 - a * a, 1e-5)); g = np.array((h['sx'] * .55, .75, -.55)); g0 = h['os'][1] - S; g = g if p.get('=' + k) or np.linalg.norm(w - h['os'][2]) > .12 else g0; g = unit(g - (g @ u) * u); E_ = S + u * a + g * hh
             W[h['ib']] = ap(U, c.suit(h['bras0'], S, E_, w)); f = unit(v[3:6]); q = v[6:9] - (v[6:9] @ f) * f; q = unit(q); Rm = np.stack([f, q, np.cross(f, q)], 1) @ h['repere'].T; M = U @ mat(t=w) @ mat(Rm) @ mat(t=-h['os'][2]); W[h['iman']] = ap(M, W[h['iman']]); W[h['ig']] = ap(M, h['mains'][p.get('=' + k, 'poing')])
         return W, p, T, bo
-BOUCHES = dict(repos=[('Smile1', .95)], petite=[('Smile4', .9)], grande=[('Smile6', .78)], rond=[('O', .8), ('Surprise1', .55)], cri1=[('Smile6', 1.12), ('A', .45)], cri2=[('Smile6', 1.28), ('A', .6)], souffle1=[('Center_O', .8), ('Center_W', .5)], souffle2=[('Center_O', 1.05), ('Center_W', .3)])
+BOUCHES = dict(repos=[('Smile1', .95)], petite=[('Smile4', .9)], grande=[('Smile6', .78)], rond=[('O', .8), ('Surprise1', .55)], cri1=[('Smile6', 1.)], cri2=[('Smile6', 1.14)], souffle1=[('Center_O', .8), ('Center_W', .5)], souffle2=[('Center_O', 1.05), ('Center_W', .3)])
 def bouche_de(nom, i, b): return {'crie': ('cri1', 'cri2')[(i // 2) % 2], 'crie_debut': None if i < 3 else 'cri1' if i < 5 else 'cri2', 'souffle': ('souffle1', 'souffle2')[(i // 3) % 2], 'souffle_debut': None if i < 7 else 'souffle1'}.get(nom) or ('repos', 'petite', 'grande', 'rond')[b]
 
 class Plateau:
@@ -113,7 +113,7 @@ class Plateau:
                 if nom == 'souffle_debut' and q > .25: continue
                 e = (.045 + .15 * q ** .7) * (1 if q < .72 else max(.02, 1 - ((q - .72) / .28) ** 1.6)); o = np.array((.06, -.66, -.56)) + np.array((.30 + .12 * math.sin(j * 2.6), -1., -.05 + .12 * math.cos(j * 1.7))) * (.05 + 1.05 * q ** .8); L.append((s.mn, T @ mat(rot('z', j * 1.3) @ rot('x', q * .8) * e, o)))
         if nom == 'crie' or (nom == 'crie_debut' and i >= 4):
-            for j in range(3): k = .5 + .5 * math.sin(2 * math.pi * i / 6 + j * 2); q = ap(T, np.array([(.22, -.80, -.42)]))[0]; g = math.radians((j - 1) * 30 + 2); L.append((s.mc, mat(rot('y', -g) @ np.diag([.15 + .05 * k, .032, .032]), q + np.array((math.cos(g), -.2, math.sin(g))) * (.34 + .07 * k))))
+            for j in range(3): k = .5 + .5 * math.sin(2 * math.pi * i / 6 + j * 2); q = ap(T, np.array([(.22, -.80, -.42)]))[0]; g = math.radians((j - 1) * 27 + 36); L.append((s.mc, mat(rot('y', -g) @ np.diag([.15 + .05 * k, .032, .032]), q + np.array((math.cos(g), -.2, math.sin(g))) * (.34 + .07 * k))))
         from mathutils import Matrix
         while len(s.extra) < len(L): o = s.bpy.data.objects.new('x', L[0][0]); s.bpy.context.scene.collection.objects.link(o); s.extra.append(o)
         for o, q in zip(s.extra, L): o.data = q[0]; o.matrix_world = Matrix(q[1].tolist()); o.hide_render = False
