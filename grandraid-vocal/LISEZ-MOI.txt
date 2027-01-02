@@ -41,7 +41,7 @@ Pour que ce soit encore plus léger, onglet « Affichage » :
    Images par seconde : 15
 
 La première fois que tu choisis une taille, l'appli prépare les images pendant un petit moment (le perso est déjà là,
-ses gestes arrivent ensuite). C'est gardé sur le disque (compte environ 1 Go) : la fois d'après, c'est immédiat.
+ses gestes arrivent ensuite). C'est gardé sur le disque (quelques centaines de Mo) : la fois d'après, c'est immédiat.
 Le bloc « Ce que l'appli consomme », dans les réglages, montre ce qu'elle prend vraiment sur ton PC.
 
 
