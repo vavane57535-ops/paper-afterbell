@@ -20,7 +20,11 @@ pub enum Cadrage { #[default] Entier, Buste, Tete }
 
 /// Ce qui demande de recalculer les images
 #[derive(Clone, PartialEq, Eq, Debug)]
-pub struct Cle { pub perso: String, pub hauteur: u32, pub cadrage: Cadrage, pub contour: bool }
+pub struct Cle {
+    pub perso: String, pub hauteur: u32, pub cadrage: Cadrage, pub contour: bool,
+    /// dans un cadre : rien ne s'efface aux bords, et on garde toute la largeur (c'est le cadre qui coupe)
+    pub cadre: bool, pub skin: crate::skin::Skin,
+}
 
 /// Image RGBA (transparence non multipliée)
 #[derive(Clone)]
@@ -64,6 +68,7 @@ pub fn vignette(cle: &str, vue: &str, dossier: &Path) -> Option<Vec<u8>> {
 
 /// Les expressions d'un perso en PNG, prêtes à la bonne taille : couleur multipliée par la transparence, comme Windows le veut.
 pub struct Jeu { pub l: usize, pub h: usize, pub vues: [Vec<u32>; 4] }
+impl Jeu { pub fn gabarit(&self, hauteur: u32) -> crate::habit::Gabarit { crate::habit::Gabarit { l: self.l, h: self.h, ancre: [self.l as i32 / 2, self.h as i32], corps: [self.l as i32, self.h as i32], hauteur } } }
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[repr(u8)]
 pub enum Vue { Repos, Clin, Parle, Crie }
@@ -108,7 +113,7 @@ mod essais {
         ecrit("repos.png", [200, 100, 50, 128], 80);
         ecrit("parle.png", [0, 255, 0, 255], 80);
         assert_eq!(ajoutes(&d), ["Toto"]);
-        let c = Cle { perso: "perso:Toto".into(), hauteur: 60, cadrage: Cadrage::Entier, contour: false };
+        let c = Cle { perso: "perso:Toto".into(), hauteur: 60, cadrage: Cadrage::Entier, contour: false, cadre: false, skin: Default::default() };
         let j = charge_png(&d.join("Toto"), &c).unwrap();
         assert_eq!((j.l, j.h), (30, 60));
         assert_eq!(j.vues[Vue::Repos as usize][900], 128 << 24 | 100 << 16 | 50 << 8 | 25);

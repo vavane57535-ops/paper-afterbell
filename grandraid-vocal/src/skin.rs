@@ -14,14 +14,15 @@ impl Skin {
 }
 
 /// Une famille de couleurs d'un perso : teintes (degrés), saturation, clarté, et sa couleur moyenne.
-struct Zone { cle: &'static str, nom: &'static str, t: [f32; 2], s: [f32; 2], v: [f32; 2], c: u32 }
-const fn z(cle: &'static str, nom: &'static str, t: [f32; 2], s: [f32; 2], v: [f32; 2], c: u32) -> Zone { Zone { cle, nom, t, s, v, c } }
+/// `sauf` : teintes à laisser même presque grises (le reflet blanc sur une fourrure rouge n'est pas un gant).
+struct Zone { cle: &'static str, nom: &'static str, t: [f32; 2], s: [f32; 2], v: [f32; 2], c: u32, sauf: Option<[f32; 2]> }
+const fn z(cle: &'static str, nom: &'static str, t: [f32; 2], s: [f32; 2], v: [f32; 2], c: u32) -> Zone { Zone { cle, nom, t, s, v, c, sauf: None } }
 const GRIS: [f32; 2] = [0.0, 360.0];
 fn zones(perso: &str) -> &'static [Zone] {
-    const EVAN: [Zone; 5] = [z("fourrure", "Fourrure", [192.0, 258.0], [0.42, 1.1], [0.0, 1.1], 0x2350C4), z("gants", "Gants et chaussettes", GRIS, [-0.1, 0.17], [0.16, 1.1], 0xC9C9D2), z("chaussures", "Chaussures", [338.0, 372.0], [0.5, 1.1], [0.0, 1.1], 0xA8202C), z("peau", "Peau", [-22.0, 42.0], [0.2, 0.5], [0.3, 1.1], 0xD9A488), z("yeux", "Yeux", [85.0, 172.0], [0.4, 1.1], [0.0, 1.1], 0x2FA24A)];
+    const EVAN: [Zone; 5] = [z("fourrure", "Fourrure", [192.0, 258.0], [0.42, 1.1], [0.0, 1.1], 0x2350C4), z("gants", "Gants et chaussettes", GRIS, [-0.1, 0.17], [0.16, 1.1], 0xC9C9D2), z("chaussures", "Chaussures", [338.0, 372.0], [0.5, 1.1], [0.0, 1.1], 0xA8202C), z("peau", "Peau", [-24.0, 44.0], [0.14, 0.54], [0.24, 1.1], 0xD9A488), z("yeux", "Yeux", [85.0, 172.0], [0.4, 1.1], [0.0, 1.1], 0x2FA24A)];
     const INK: [Zone; 5] = [z("fourrure", "Fourrure", GRIS, [-0.1, 0.19], [0.2, 1.1], 0xB4B2BE), z("pouvoir", "Pouvoir (lueurs)", [160.0, 194.0], [0.35, 1.1], [0.84, 1.1], 0x45F0E8), z("bottes", "Bottes", [168.0, 206.0], [0.4, 1.1], [0.0, 0.84], 0x17737F), z("semelles", "Haut des bottes", [208.0, 250.0], [0.3, 1.1], [0.0, 0.6], 0x1C2444), z("or", "Bracelets et museau", [14.0, 50.0], [0.35, 1.1], [0.0, 1.1], 0xBE8D45)];
     const LUNA: [Zone; 5] = [z("fourrure", "Fourrure", [236.0, 300.0], [0.3, 1.1], [0.0, 1.1], 0x8F5CEB), z("gants", "Gants et collants", GRIS, [-0.1, 0.18], [0.18, 1.1], 0xCBC8D4), z("chaussures", "Chaussures", [316.0, 368.0], [0.45, 1.1], [0.0, 1.1], 0xC03C62), z("flamme", "Flamme et yeux", [20.0, 62.0], [0.5, 1.1], [0.0, 1.1], 0xF0A828), z("peau", "Oreilles", [-20.0, 28.0], [0.22, 0.46], [0.4, 1.1], 0xCE9180)];
-    const ERZO: [Zone; 5] = [z("fourrure", "Fourrure et chaussures", [330.0, 374.0], [0.55, 1.1], [0.0, 1.1], 0xA51A2C), z("gants", "Gants", GRIS, [-0.1, 0.16], [0.18, 1.1], 0xC6C5CC), z("chaussettes", "Chaussettes", [68.0, 125.0], [0.45, 1.1], [0.0, 1.1], 0x54751A), z("jaune", "Museau et côtés", [22.0, 62.0], [0.4, 1.1], [0.0, 1.1], 0xC08F42), z("yeux", "Yeux", [250.0, 292.0], [0.4, 1.1], [0.0, 1.1], 0x5A22B4)];
+    const ERZO: [Zone; 5] = [z("fourrure", "Fourrure et chaussures", [330.0, 374.0], [0.55, 1.1], [0.0, 1.1], 0xA51A2C), Zone { sauf: Some([318.0, 395.0]), ..z("gants", "Gants", GRIS, [-0.1, 0.16], [0.18, 1.1], 0xC6C5CC) }, z("chaussettes", "Chaussettes", [68.0, 125.0], [0.45, 1.1], [0.0, 1.1], 0x54751A), z("jaune", "Museau et côtés", [15.0, 66.0], [0.28, 1.1], [0.0, 1.1], 0xC08F42), z("yeux", "Yeux", [250.0, 292.0], [0.4, 1.1], [0.0, 1.1], 0x5A22B4)];
     match perso { "evan" => &EVAN, "ink" => &INK, "luna" => &LUNA, "erzo" => &ERZO, _ => &[] }
 }
 /// Pour la page : zones d'un perso (clé, nom, couleur d'origine), et matières (clé, nom, couleur claire, couleur foncée).
@@ -49,7 +50,8 @@ impl Zone {
     fn poids(&self, [t, s, v]: [f32; 3]) -> f32 {
         let large = self.t[1] - self.t[0] >= 360.0;
         let pt = if large { 1.0 } else { [t - 360.0, t, t + 360.0].into_iter().map(|t| dans(t, self.t, 9.0)).fold(0.0, f32::max) };
-        pt * dans(s, self.s, if large { 0.06 } else { 0.1 }) * dans(v, self.v, 0.06)
+        let sauf = self.sauf.map_or(0.0, |r| [t, t + 360.0].into_iter().map(|t| dans(t, r, 12.0)).fold(0.0, f32::max) * dans(s, [0.055, 2.0], 0.05));
+        pt * dans(s, self.s, if large { 0.06 } else { 0.1 }) * dans(v, self.v, 0.06) * (1.0 - sauf)
     }
 }
 /// La même lumière sur une autre couleur : plus sombre à l'ombre, vers le blanc dans les reflets.
@@ -68,27 +70,29 @@ impl Palette {
         if s.vide() { return None }
         let m = matiere(&s.matiere);
         let zs: Vec<(&Zone, Option<[f32; 3]>)> = zones(perso).iter().map(|z| (z, s.zones.get(z.cle).and_then(|c| couleur(c)))).collect();
+        let iris = if perso == "luna" || perso == "ink" { "flamme" } else { "yeux" };
         let fait = |oeil: bool| (0..N * N * N).map(|i| {
             let c = [i / (N * N), i / N % N, i % N].map(|v| v as f32 / (N - 1) as f32);
             let h = tsv(c);
-            // blanc de l'œil, pupille, reflet
-            let garde = if oeil { (dans(h[1], [-0.1, if perso == "ink" { 0.07 } else { 0.24 }], 0.06) * if perso == "ink" { dans(h[2], [0.8, 1.2], 0.06).max(dans(h[2], [-0.1, 0.14], 0.06)) } else { 1.0 }).max(if zs.iter().any(|z| z.0.cle == "yeux") { zs.iter().find(|z| z.0.cle == "yeux").unwrap().0.poids(h) } else { 0.0 }) } else { 0.0 };
+            // dans l'œil : blanc, pupille et reflet restent ; la fourrure qui dépasse est teinte comme le reste (Ink : même gris que le blanc, seule la forme de l'œil décide)
+            let garde = if !oeil { 0.0 } else if perso == "ink" { 1.0 } else { dans(h[1], [-0.1, 0.24], 0.06).max(dans(h[2], [-0.1, 0.12], 0.05)).max(zs.iter().find(|z| z.0.cle == iris).map_or(0.0, |z| z.0.poids(h))) };
             let mut o = c;
             if let Some(m) = m { let r = rampe(m, lum(c).max(h[2] * 0.62)); o = std::array::from_fn(|k| c[k] + (r[k] - c[k]) * (1.0 - garde)) }
             for (z, v) in &zs {
                 let Some(v) = v else { continue };
-                let p = z.poids(h) * if z.cle == "yeux" { 1.0 } else { 1.0 - garde };
+                let p = z.poids(h) * if z.cle == iris { 1.0 } else { 1.0 - garde };
                 if p > 0.0 { let n = reteinte(c, z.c, *v); for k in 0..3 { o[k] += (n[k] - o[k]) * p } }
             }
             o
         }).collect();
         Some(Self { corps: fait(false), yeux: fait(true) })
     }
-    /// `p` : bleu, vert, rouge, transparence (0..255), couleur déjà multipliée par la transparence
-    #[inline]
-    pub fn teint(&self, p: &mut [f32; 4], oeil: bool) {
+    /// `p` : bleu, vert, rouge, transparence (0..255), couleur déjà multipliée par la transparence ; `oeil` : 0 ailleurs, 1 dans l'œil
+    pub fn teint(&self, p: &mut [f32; 4], oeil: f32) {
         if p[3] < 1.0 { return }
-        let t = if oeil { &self.yeux } else { &self.corps };
+        if oeil <= 0.01 { self.lis(p, &self.corps) } else if oeil >= 0.99 { self.lis(p, &self.yeux) } else { let mut a = *p; self.lis(&mut a, &self.yeux); self.lis(p, &self.corps); for k in 0..3 { p[k] += (a[k] - p[k]) * oeil } }
+    }
+    fn lis(&self, p: &mut [f32; 4], t: &[[f32; 3]]) {
         let e = (N - 1) as f32 / p[3];
         let x = [p[2], p[1], p[0]].map(|v| (v * e).clamp(0.0, (N - 1) as f32 - 0.001));
         let (i, f) = (x.map(|v| v as usize), x.map(|v| v.fract()));
@@ -107,7 +111,7 @@ impl Palette {
 mod essais {
     use super::*;
     fn skin(m: &str, z: &[(&str, &str)]) -> Skin { Skin { matiere: m.into(), zones: z.iter().map(|(a, b)| (a.to_string(), b.to_string())).collect() } }
-    fn passe(p: &Palette, c: u32, oeil: bool) -> [u8; 3] { let r = rvb(c); let mut x = [r[2] * 255.0, r[1] * 255.0, r[0] * 255.0, 255.0]; p.teint(&mut x, oeil); [x[2], x[1], x[0]].map(|v| v.round() as u8) }
+    fn passe(p: &Palette, c: u32, oeil: bool) -> [u8; 3] { let r = rvb(c); let mut x = [r[2] * 255.0, r[1] * 255.0, r[0] * 255.0, 255.0]; p.teint(&mut x, oeil as u32 as f32); [x[2], x[1], x[0]].map(|v| v.round() as u8) }
     #[test]
     fn seule_la_zone_choisie_change() {
         assert!(Palette::new("evan", &Skin::default()).is_none() && skin("rien", &[("fourrure", "rouge")]).vide());

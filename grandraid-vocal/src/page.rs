@@ -1,6 +1,6 @@
 //! Page des réglages, servie seulement sur ce PC (127.0.0.1) avec une clé au hasard : elle ne coûte rien quand elle est fermée.
 
-use crate::{config::{self, Config}, perso, salon::{Partage, MICRO}, systeme};
+use crate::{config::{self, Config}, habit::{self, Tenue}, perso, salon::{Partage, MICRO}, systeme};
 use serde_json::{json, Value};
 use std::{collections::HashMap, hash::{BuildHasher, Hasher}, io::{BufRead, BufReader, Read, Write}, net::{TcpListener, TcpStream}, sync::{atomic::Ordering::Relaxed, Arc}, time::Duration};
 use voix::Etat;
@@ -82,6 +82,12 @@ pub fn applique(p: &Partage, m: &Value) -> Result<(), String> {
     Ok(())
 }
 
+/// Tout ce qu'on peut choisir pour l'allure d'un perso.
+fn tenues() -> Value {
+    let zones: serde_json::Map<String, Value> = perso::paquets().iter().map(|p| (p.cle().to_string(), json!(crate::skin::liste_zones(p.cle())))).collect();
+    json!({ "cadres": habit::cadres().iter().map(|c| (c.cle, c.nom())).collect::<Vec<_>>(), "effets": habit::EFFETS, "objets": habit::OBJETS, "coiffes": habit::COIFFES, "matieres": crate::skin::MATIERES.iter().map(|m| (m.0, m.1)).collect::<Vec<_>>(), "zones": zones })
+}
+
 fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, String>, corps: &[u8]) -> Reponse {
     match (methode, chemin) {
         ("GET", "/") => Reponse(200, "text/html; charset=utf-8", include_bytes!("page.html").to_vec(), false),
@@ -102,13 +108,23 @@ fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, Strin
             let (a, b) = (plein("jeton"), plein("secret"));
             if let Some(o) = v.as_object_mut() { for k in ["jeton", "secret", "acces"] { o.remove(k); } }
             let persos: Vec<Value> = perso::tous(&config::dossier().join("persos")).iter().map(|(c, n, k)| json!({ "cle": c, "nom": n, "couleur": k })).collect();
-            j(json!({ "config": v, "a_jeton": a, "a_secret": b, "micros": systeme::micros(), "disque": crate::film::Atelier::place(&config::dossier().join("cache")) >> 20, "persos": persos, "version": env!("CARGO_PKG_VERSION") }))
+            j(json!({ "config": v, "a_jeton": a, "a_secret": b, "micros": systeme::micros(), "disque": crate::film::Atelier::place(&config::dossier().join("cache")) >> 20, "persos": persos, "tenues": tenues(), "version": env!("CARGO_PKG_VERSION") }))
         }
         ("GET", "/journal") => Reponse(200, "text/plain; charset=utf-8", {
             let [n, a, b] = [0, 1, 2].map(|i| p.chrono[i].load(Relaxed));
             let (c, m) = systeme::usage();
             format!("{}\n\n{n} images montrées : {:.2} ms chacune, plus {:.2} ms pour Windows. Depuis le début : {c:.1} s de calcul en {:.0} s, {} Mo de mémoire.", p.journal(), a as f64 / 1e6 / n.max(1) as f64, b as f64 / 1e6 / n.max(1) as f64, p.t(), m >> 20).into_bytes()
         }, false),
+        ("GET", "/apercu") => {
+            // un perso au repos avec une tenue (celle envoyée) : ce qu'on voit est ce qu'on aura
+            let v = |k: &str| q.get(k).map_or("", |s| s.as_str());
+            let perso = v("p");
+            if perso.contains(['/', '\\']) || perso.contains("..") { return erreur("nom refusé") }
+            let Ok(t) = serde_json::from_str::<Tenue>(v("t")) else { return erreur("tenue illisible") };
+            let cadrage = t.cadrage(serde_json::from_value(json!(v("k"))).ok(), p.config.lock().cadrage);
+            let cle = perso::Cle { perso: perso.into(), hauteur: v("h").parse::<u32>().unwrap_or(150).clamp(40, 480), cadrage, contour: false, cadre: false, skin: Default::default() };
+            match crate::habit::apercu(&cle, &t, match v("e") { "crie" => Etat::Crie, "parle" => Etat::Parle, _ => Etat::Silence }) { Some(o) => Reponse(200, "image/png", o, !perso.starts_with("perso:")), None => erreur("aperçu impossible") }
+        }
         ("GET", "/vignette") => {
             let vide = String::new();
             let (k, v) = (q.get("p").unwrap_or(&vide), q.get("v").map_or("", |s| s.as_str()));

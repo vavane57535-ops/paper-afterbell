@@ -2,7 +2,7 @@
 //! chaque image à cette taille exacte et la rangent dans un cache sur le disque. Ensuite, montrer une image = lire quelques dizaines de Ko
 //! déjà prêts et les recopier : presque rien pour le processeur, rien pour la carte graphique, et très peu de mémoire.
 
-use crate::perso::{Cadrage, Cle};
+use crate::{perso::{Cadrage, Cle}, skin::Palette};
 use marionnette::joue::{Image, Plan, Scene};
 use openh264::{decoder::Decoder, formats::YUVSource, nal_units};
 use parking_lot::Mutex;
@@ -35,10 +35,10 @@ impl Paquet {
 }
 
 // ------------------------------------------------------------------------------------------------ mise à la taille
-type Px = [f32; 4]; // B, V, R, transparence ; couleur déjà multipliée par la transparence
+pub type Px = [f32; 4]; // B, V, R, transparence ; couleur déjà multipliée par la transparence
 
 /// Filtre triangulaire : pour chaque point d'arrivée, (premier point source, poids)
-fn poids(de: f32, n_src: usize, pas: f32, n: usize) -> Vec<(usize, Vec<f32>)> {
+pub fn poids(de: f32, n_src: usize, pas: f32, n: usize) -> Vec<(usize, Vec<f32>)> {
     let s = pas.max(1.0);
     (0..n).map(|i| {
         let c = de + (i as f32 + 0.5) * pas - 0.5;
@@ -55,8 +55,11 @@ struct Mise { l: usize, h: usize, marge: usize, tl: usize, th: usize, wx: Vec<(u
 impl Mise {
     fn new(f: &Fiche, c: &Cle) -> Self {
         let plein = c.cadrage == Cadrage::Entier;
-        let r = match c.cadrage { Cadrage::Entier => [0, 0, f.l as i32, f.h as i32], Cadrage::Buste => f.buste, Cadrage::Tete => f.tete }.map(|v| v as f32);
+        let mut r = match c.cadrage { Cadrage::Entier => [0, 0, f.l as i32, f.h as i32], Cadrage::Buste => f.buste, Cadrage::Tete => f.tete }.map(|v| v as f32);
         let ech = if plein { c.hauteur as f32 / (f.corps[3] - f.corps[1]) as f32 } else { c.hauteur as f32 * 0.72 / (r[3] - r[1]) };
+        // dans un cadre : tout ce qui est au-dessus de la coupe, sur toute la largeur
+        if c.cadre { r = [0.0, 0.0, f.l as f32, r[3]] }
+        let plein = plein || c.cadre;
         let (l, h) = (((r[2] - r[0]) * ech).round().max(8.0) as usize, ((r[3] - r[1]) * ech).round().max(8.0) as usize);
         let trait_ = if c.contour { (c.hauteur as f32 * 0.012).clamp(2.0, 7.0) } else { 0.0 };
         let marge = if c.contour { trait_.ceil() as usize + 1 } else { 0 };
@@ -116,7 +119,7 @@ impl Mise {
 }
 /// Trop peu différent pour se voir (grain de la compression) : on garde le corps, pour que bouche et paupières ne se marchent pas dessus.
 fn proche(a: u32, b: u32) -> bool { (0..4).all(|k| ((a >> (8 * k) & 255) as i32 - (b >> (8 * k) & 255) as i32).abs() <= 9) }
-fn range(c: &Px) -> u32 { let a = (c[3] + 0.5) as u32; if a < 3 { return 0 } let v = |x: f32| ((x + 0.5).max(0.0) as u32).min(a); a << 24 | v(c[2]) << 16 | v(c[1]) << 8 | v(c[0]) }
+pub fn range(c: &Px) -> u32 { let a = (c[3] + 0.5) as u32; if a < 3 { return 0 } let v = |x: f32| ((x + 0.5).max(0.0) as u32).min(a); a << 24 | v(c[2]) << 16 | v(c[1]) << 8 | v(c[0]) }
 
 // ------------------------------------------------------------------------------------------------ vidéo -> images prêtes
 struct Lecteur { d: Decoder, nal: std::vec::IntoIter<&'static [u8]>, file: VecDeque<Plans>, fini: bool }
@@ -156,6 +159,27 @@ const ENTREE: usize = 16;
 /// point d'un morceau de visage qui ne change pas (transparence nulle avec du bleu : n'existe pas dans une vraie image)
 const PAREIL: u32 = 1;
 
+/// Forme de l'œil dans l'image `i` (là où la paupière fermée change quelque chose, moins un petit bord), mise à la taille : 0..1 par point d'arrivée.
+/// `k` : 0 ouvert, 1 à moitié fermé (on retire ce que la paupière couvre), 2 fermé (plus d'œil).
+fn oeil(v: &Plans, f: &Fenetre, i: usize, m: &Mise, [l, h]: [usize; 2], k: usize) -> Vec<f32> {
+    let mut o = vec![0f32; m.tl * m.th];
+    if k == 2 || f.y[0] == 0 { return o }
+    let ([w, hh], [_, _, fx, fy]) = (f.y, f.ou[i]);
+    let lit = |n: usize, x: usize, y: usize| (v.lum(BOUCHES * f.b[0] + n * w + x, 2 * f.h + y) / 255.0).clamp(0.0, 1.0);
+    const R: usize = 3;
+    let mut s = vec![[0f32; 4]; l * h];
+    for y in 0..hh { for x in 0..w {
+        if lit(1, x, y) < 0.5 { continue }
+        // rogné de quelques points : le bord du masque déborde sur la fourrure
+        let plein = x >= R && y >= R && x + R < w && y + R < hh && [(0, R), (2 * R, R), (R, 0), (R, 2 * R), (R / 2, R / 2), (R * 3 / 2, R / 2), (R / 2, R * 3 / 2), (R * 3 / 2, R * 3 / 2)].iter().all(|(a, b)| lit(1, x + a - R, y + b - R) > 0.5);
+        if plein && fy + y < h && fx + x < l { s[(fy + y) * l + fx + x] = [1.0 - if k == 1 { lit(0, x, y) } else { 0.0 }; 4] }
+    } }
+    let mut d = vec![[0f32; 4]; m.tl * m.th];
+    m.reduit(&s, l, &mut d, m.zone([fx, fy, (fx + w).min(l), (fy + hh).min(h)]), &mut vec![]);
+    for (o, d) in o.iter_mut().zip(&d) { *o = d[0] }
+    o
+}
+
 fn fabrique(p: &Paquet, nom: &str, m: &Mise, couleurs: Option<&Palette>, arret: &dyn Fn() -> bool) -> Result<Option<Vec<u8>>, String> {
     let (s, l, h) = (&p.f.scenes[nom], p.f.l, p.f.h);
     let mut corps = Lecteur::new(p.bout(s.corps))?;
@@ -181,17 +205,17 @@ fn fabrique(p: &Paquet, nom: &str, m: &Mise, couleurs: Option<&Palette>, arret: 
         let c = corps.suivante()?;
         for y in 0..h { for x in 0..l { src[y * l + x] = c.couleur(x, y, c.lum(x, y + h)) } }
         m.reduit(&src, l, &mut brut, [0, 0, m.l, m.h], &mut lignes);
-        let oeil = s.fenetre.as_ref().map_or([0; 4], |f| m.zone([f.ou[i][2], f.ou[i][3], f.ou[i][2] + f.y[0], f.ou[i][3] + f.y[1]]));
-        let teint = |brut: &mut [Px], z: [usize; 4]| if let Some(c) = couleurs { for y in z[1]..z[3] { let dy = (oeil[1]..oeil[3]).contains(&y); for (x, p) in brut[(y + m.marge) * m.tl + m.marge + z[0]..][..z[2] - z[0]].iter_mut().enumerate() { c.teint(p, dy && (oeil[0]..oeil[2]).contains(&(x + z[0]))) } } };
-        teint(&mut brut, [0, 0, m.l, m.h]);
+        let vis = match (&mut visage, &s.fenetre) { (Some(v), Some(f)) => Some((v.suivante()?, f)), _ => None };
+        let yeux = match (&vis, couleurs) { (Some((v, f)), Some(_)) => Some([0, 1, 2].map(|k| oeil(v, f, i, m, [l, h], k))), _ => None };
+        let teint = |brut: &mut [Px], z: [usize; 4], k: usize| if let Some(c) = couleurs { for y in z[1]..z[3] { let a = (y + m.marge) * m.tl + m.marge; for x in a + z[0]..a + z[2] { c.teint(&mut brut[x], yeux.as_ref().map_or(0.0, |o| o[k][x])) } } };
+        teint(&mut brut, [0, 0, m.l, m.h], 0);
         if m.marge > 0 { m.contour(&brut, &mut net, [0, 0, m.tl, m.th], &mut bord) } else { net.copy_from_slice(&brut) }
         let (mut x0, mut y0, mut x1, mut y1) = (m.tl, m.th, 0, 0);
         for y in 0..m.th { for x in 0..m.tl { let q = m.range(&net, x, y); base[y * m.tl + x] = q; if q != 0 { (x0, x1, y0, y1) = (x0.min(x), x1.max(x + 1), y0.min(y), y1.max(y + 1)) } } }
         mor.clear();
         for y in y0..y1 { mor.extend_from_slice(&base[y * m.tl + x0..y * m.tl + x1]) }
         pose(&mut o, i, 0, [x0, y0, x1, y1], &mor);
-        let (Some(v), Some(f)) = (&mut visage, &s.fenetre) else { continue };
-        let v = v.suivante()?;
+        let Some((v, f)) = &vis else { continue };
         for k in 0..BOUCHES + 2 {
             let bouche = k < BOUCHES;
             let ([w, hh], [fx, fy]) = if bouche { (f.b, [f.ou[i][0], f.ou[i][1]]) } else { (f.y, [f.ou[i][2], f.ou[i][3]]) };
@@ -209,7 +233,7 @@ fn fabrique(p: &Paquet, nom: &str, m: &Mise, couleurs: Option<&Palette>, arret: 
                 let z = m.zone([fx + a, fy + b, fx + c2, fy + d2]);
                 let garde: Vec<Px> = (z[1]..z[3]).flat_map(|y| brut[(y + m.marge) * m.tl + m.marge + z[0]..][..z[2] - z[0]].to_vec()).collect();
                 m.reduit(&src, l, &mut brut, z, &mut lignes);
-                teint(&mut brut, z);
+                teint(&mut brut, z, if bouche { 0 } else { k - BOUCHES + 1 });
                 let g = m.marge;
                 let r = [z[0], z[1], (z[2] + 2 * g).min(m.tl), (z[3] + 2 * g).min(m.th)];
                 if g > 0 { m.contour(&brut, &mut net, r, &mut bord) } else { for y in r[1]..r[3] { let q = y * m.tl; net[q + r[0]..q + r[2]].copy_from_slice(&brut[q + r[0]..q + r[2]]) } }
@@ -224,6 +248,24 @@ fn fabrique(p: &Paquet, nom: &str, m: &Mise, couleurs: Option<&Palette>, arret: 
         }
     }
     Ok(Some(o))
+}
+
+/// Sa première image au repos, sans rien écrire sur le disque (pour la page des réglages).
+pub fn premiere(c: &Cle) -> Option<(Vec<u32>, crate::habit::Gabarit, ([f32; 2], [f32; 2]))> {
+    let p = crate::perso::paquet(&c.perso)?;
+    let (f, m, l, h) = (Film::new(c.clone(), p, Path::new("")), Mise::new(&p.f, c), p.f.l, p.f.h);
+    let s = p.f.scenes.get("repos")?;
+    let v = Lecteur::new(p.bout(s.corps)).ok()?.suivante().ok()?;
+    let src: Vec<Px> = (0..l * h).map(|i| v.couleur(i % l, i / l, v.lum(i % l, i / l + h))).collect();
+    let mut brut = vec![[0f32; 4]; m.tl * m.th];
+    m.reduit(&src, l, &mut brut, [0, 0, m.l, m.h], &mut vec![]);
+    if let Some(q) = Palette::new(&c.perso, &c.skin) {
+        let o = match (s.visage, &s.fenetre) { (Some(v), Some(f)) => Some(oeil(&Lecteur::new(p.bout(v)).ok()?.suivante().ok()?, f, 0, &m, [l, h], 0)), _ => None };
+        for (i, p) in brut.iter_mut().enumerate() { q.teint(p, o.as_ref().map_or(0.0, |o| o[i])) }
+    }
+    if m.marge > 0 { let b = brut.clone(); m.contour(&b, &mut brut, [0, 0, m.tl, m.th], &mut vec![]) }
+    let px = (0..m.tl * m.th).map(|i| m.range(&brut, i % m.tl, i / m.tl)).collect();
+    Some((px, f.gabarit(), f.tete(&Image { scene: f.noms.iter().position(|n| n == "repos")? as u8, i: 0, yeux: 0, bouche: 0, avant: None }, false).unwrap_or_default()))
 }
 
 // ------------------------------------------------------------------------------------------------ cache et lecture
@@ -264,6 +306,8 @@ pub struct Film {
     pub cle: Cle, pub l: usize, pub h: usize,
     /// milieu des pieds dans l'image, et taille du corps
     pub ancre: [i32; 2], pub corps: [i32; 2],
+    /// coin et échelle de l'image d'origine
+    place: [f32; 4],
     paquet: &'static Paquet, noms: Vec<String>, bandes: Vec<OnceLock<Bande>>, faites: AtomicUsize, dossier: PathBuf,
 }
 impl Film {
@@ -273,12 +317,22 @@ impl Film {
         let g = m.marge as f32;
         let ax = ((c[0] + c[2]) / 2.0 - m.ox) * m.ech + g;
         let bas = if cle.cadrage == Cadrage::Entier { (c[3] - m.oy) * m.ech + g } else { m.th as f32 };
-        let corps = [if cle.cadrage == Cadrage::Entier { (c[2] - c[0]) * m.ech } else { m.l as f32 } as i32, bas as i32];
-        let dossier = cache.join(format!("{}-{}-{}{}-{:08x}", cle.perso, cle.hauteur, ["entier", "buste", "tete"][cle.cadrage as usize], if cle.contour { "-c" } else { "" }, paquet.version).replace("-entier", if cle.cadre { "-entier-k" } else { "-entier" }).replace("-buste", if cle.cadre { "-buste-k" } else { "-buste" }).replace("-tete", if cle.cadre { "-tete-k" } else { "-tete" }) + &cle.skin.signe());
+        let corps = match cle.cadrage { Cadrage::Entier => [((c[2] - c[0]) * m.ech) as i32, bas as i32], q if cle.cadre => { let b = if q == Cadrage::Buste { paquet.f.buste } else { paquet.f.tete }; [((b[2] - b[0]) as f32 * m.ech) as i32, ((b[3] - b[1]) as f32 * m.ech) as i32] } _ => [m.l as i32, bas as i32] };
+        let dossier = cache.join(format!("{}-{}-{}{}{}-{:08x}{}", cle.perso, cle.hauteur, ["entier", "buste", "tete"][cle.cadrage as usize], if cle.cadre { "-k" } else { "" }, if cle.contour { "-c" } else { "" }, paquet.version, cle.skin.signe()));
         let noms: Vec<String> = paquet.f.scenes.keys().cloned().collect();
-        Self { l: m.tl, h: m.th, ancre: [ax.round() as i32, bas.round() as i32], corps, bandes: noms.iter().map(|_| OnceLock::new()).collect(), noms, paquet, cle, faites: 0.into(), dossier }
+        Self { l: m.tl, h: m.th, ancre: [ax.round() as i32, bas.round() as i32], corps, place: [m.ox, m.oy, m.ech, g], bandes: noms.iter().map(|_| OnceLock::new()).collect(), noms, paquet, cle, faites: 0.into(), dossier }
     }
     pub fn plan(&self) -> Plan { self.paquet.plan() }
+    pub fn gabarit(&self) -> crate::habit::Gabarit { crate::habit::Gabarit { l: self.l, h: self.h, ancre: self.ancre, corps: self.corps, hauteur: self.cle.hauteur } }
+    /// Le point entre ses yeux dans cette image, et ce qu'il faut ajouter pour arriver au sommet de sa tête.
+    pub fn tete(&self, im: &Image, miroir: bool) -> Option<([f32; 2], [f32; 2])> {
+        let f = &self.paquet.f;
+        let yeux = |n: &str, i: usize| f.scenes.get(n)?.fenetre.as_ref().and_then(|w| w.ou.get(i).map(|o| [o[2] as f32 + w.y[0] as f32 / 2.0, o[3] as f32 + w.y[1] as f32 / 2.0]));
+        let ([ox, oy, e, g], c, r) = (self.place, yeux(self.noms.get(im.scene as usize)?, im.i as usize)?, yeux("repos", 0)?);
+        let s = [((f.tete[0] + f.tete[2]) as f32 / 2.0 - r[0]) * 0.35 * e, (f.corps[1] as f32 - r[1]) * e];
+        let p = [(c[0] - ox) * e + g, (c[1] - oy) * e + g];
+        Some(if miroir { ([self.l as f32 - p[0], p[1]], [-s[0], s[1]]) } else { (p, s) })
+    }
     /// Assez pour l'afficher au repos / tout est là
     pub fn visible(&self) -> bool { self.noms.iter().position(|n| n == "repos").is_some_and(|i| self.bandes[i].get().is_some()) }
     pub fn complet(&self) -> bool { self.faites.load(Acquire) == self.noms.len() }
@@ -289,7 +343,7 @@ impl Film {
     }
     fn prepare(&self, i: usize, arret: &dyn Fn() -> bool) -> Result<bool, String> {
         if self.bandes[i].get().is_some() || self.ouvre(i) { return Ok(true) }
-        let Some(o) = fabrique(self.paquet, &self.noms[i], &Mise::new(&self.paquet.f, &self.cle), crate::skin::Palette::new(&self.cle.perso, &self.cle.skin).as_ref(), arret)? else { return Ok(false) };
+        let Some(o) = fabrique(self.paquet, &self.noms[i], &Mise::new(&self.paquet.f, &self.cle), Palette::new(&self.cle.perso, &self.cle.skin).as_ref(), arret)? else { return Ok(false) };
         let f = self.dossier.join(format!("{}.bin", self.noms[i]));
         let t = f.with_extension(format!("{}.tmp", std::process::id()));
         let ecrit = || -> std::io::Result<()> { std::fs::create_dir_all(&self.dossier)?; let mut g = File::create(&t)?; g.write_all(&o)?; drop(g); std::fs::rename(&t, &f) };

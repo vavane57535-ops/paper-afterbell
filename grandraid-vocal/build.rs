@@ -11,7 +11,10 @@ fn main() {
         if p.extension().is_some_and(|e| e == "grv") { paquets += &format!("include_bytes!(r\"{}\"),\n", p.display()) }
         if p.is_dir() { for v in liste(&p) { vignettes += &format!("(\"{nom}/{}\", include_bytes!(r\"{}\")),\n", v.file_stem().unwrap().to_str().unwrap(), v.display()) } }
     }
-    fs::write(Path::new(&sortie).join("fichiers.rs"), format!("static PAQUETS: &[&[u8]] = &[\n{paquets}];\nstatic VIGNETTES: &[(&str, &[u8])] = &[\n{vignettes}];\n")).unwrap();
+    let (mut cadres, mut volants) = (String::new(), String::new());
+    for p in liste(&Path::new(&racine).join("assets/cadres")) { if p.extension().is_some_and(|e| e == "webp") { cadres += &format!("(\"{}\", include_bytes!(r\"{}\"), include_bytes!(r\"{}\")),\n", p.file_stem().unwrap().to_str().unwrap(), p.with_extension("json").display(), p.display()) } }
+    for p in liste(&Path::new(&racine).join("assets/volants")) { volants += &format!("(\"{}\", include_bytes!(r\"{}\")),\n", p.file_stem().unwrap().to_str().unwrap(), p.display()) }
+    fs::write(Path::new(&sortie).join("fichiers.rs"), format!("pub static CADRES: &[(&str, &[u8], &[u8])] = &[\n{cadres}];\npub static VOLANTS: &[(&str, &[u8])] = &[\n{volants}];\nstatic PAQUETS: &[&[u8]] = &[\n{paquets}];\nstatic VIGNETTES: &[(&str, &[u8])] = &[\n{vignettes}];\n")).unwrap();
     if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         let obj = Path::new(&sortie).join("ressources.o");
         let ok = Command::new("x86_64-w64-mingw32-windres").args(["-I", &format!("{racine}/assets"), &format!("{racine}/assets/app.rc"), "-O", "coff", "-o"]).arg(&obj).status().map(|s| s.success()).unwrap_or(false);

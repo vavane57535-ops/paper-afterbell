@@ -1,7 +1,7 @@
 //! Les persos à l'écran : une petite fenêtre transparente par perso, toujours au-dessus, que les clics traversent.
 //! Rien n'est injecté dans le jeu. Un seul réveil par image pour tout le monde ; il recopie des images déjà prêtes.
 
-use crate::{anime::{Anime, Style}, config::{Afficher, Config, Repos, SiMuet}, film::{Atelier, Film, Tampon}, perso::{self, Cadrage, Cle, Jeu}, salon::{Partage, MICRO}, systeme::{self, l}};
+use crate::{anime::{Anime, Style}, config::{Afficher, Config, Repos, SiMuet}, film::{Atelier, Film, Tampon}, habit::{Habit, Tenue}, perso::{self, Cadrage, Cle, Jeu}, salon::{Partage, MICRO}, systeme::{self, l}};
 use marionnette::joue::{Image, Joue};
 use std::{cell::RefCell, ffi::c_void, ptr::{null, null_mut}, sync::{atomic::{AtomicU64, Ordering::Relaxed}, Arc}};
 use voix::{Etat, Forme};
@@ -67,7 +67,16 @@ impl Drop for Toile { fn drop(&mut self) { unsafe { SelectObject(self.dc, self.a
 
 /// Pseudo dessiné par Windows : blanc, contour noir, prêt à poser.
 struct Texte { l: usize, h: usize, px: Vec<u32> }
-fn texte(t: &str, px: i32) -> Option<Texte> {
+/// Pseudo gravé sur la plaque d'un cadre : rétréci s'il est trop long, avec un filet clair dessous.
+fn gravure(t: &str, [large, haut]: [i32; 2], c: [f32; 3]) -> Option<(usize, usize, Vec<u32>)> {
+    let mut px = (haut as f32 * 0.8) as i32;
+    let (w, h, v) = loop { let m = lettres(t, px.max(7))?; if m.0 as i32 - 8 <= large || px <= 7 { break m } px = (px as f32 * (large as f32 / (m.0 as f32 - 8.0)).clamp(0.5, 0.94)) as i32 };
+    let clair = (c[0] + c[1] + c[2] < 1.5) as u32;
+    let px = (0..w * h).map(|i| { let (a, r) = (v[i], if i >= w { v[i - w] * clair * 110 / 255 } else { 0 }); let r = r * (255 - a) / 255; let k = |x: f32| (x * a as f32) as u32 + r; (a + r).min(255) << 24 | k(c[0]).min(255) << 16 | k(c[1]).min(255) << 8 | k(c[2]).min(255) }).collect();
+    Some((w, h, px))
+}
+/// Force de chaque point du texte (0..255)
+fn lettres(t: &str, px: i32) -> Option<(usize, usize, Vec<u32>)> {
     unsafe {
         let f = CreateFontW(-px, 0, 0, 0, FW_BOLD as i32, 0, 0, 0, DEFAULT_CHARSET as u32, 0, 0, ANTIALIASED_QUALITY as u32, 0, l("Segoe UI").as_ptr());
         let m: Vec<u16> = t.chars().take(32).collect::<String>().encode_utf16().collect();
@@ -86,6 +95,12 @@ fn texte(t: &str, px: i32) -> Option<Texte> {
         SelectObject(c.dc, a);
         DeleteObject(f);
         let v: Vec<u32> = c.px().iter().map(|p| p >> 8 & 255).collect();
+        Some((w, h, v))
+    }
+}
+fn texte(t: &str, px: i32) -> Option<Texte> {
+    {
+        let (w, h, v) = lettres(t, px)?;
         let lit = |x: isize, y: isize| if x >= 0 && y >= 0 && (x as usize) < w && (y as usize) < h { v[y as usize * w + x as usize] } else { 0 };
         let px = (0..h as isize).flat_map(|y| (0..w as isize).map(move |x| (x, y))).map(|(x, y)| {
             let mut o = 0;
@@ -102,17 +117,18 @@ enum Corps { Film { film: Arc<Film>, joue: Box<Joue>, im: Image }, Png { jeu: Je
 impl Corps {
     fn cle(&self) -> &Cle { match self { Corps::Film { film, .. } => &film.cle, Corps::Png { cle, .. } => cle } }
     fn taille(&self) -> (usize, usize) { match self { Corps::Film { film, .. } => (film.l, film.h), Corps::Png { jeu, .. } => (jeu.l, jeu.h) } }
-    /// milieu des pieds, largeur et hauteur du corps
-    fn repere(&self) -> ([i32; 2], [i32; 2]) { match self { Corps::Film { film, .. } => (film.ancre, film.corps), Corps::Png { jeu, .. } => ([jeu.l as i32 / 2, jeu.h as i32], [jeu.l as i32, jeu.h as i32]) } }
+    fn gabarit(&self) -> crate::habit::Gabarit { match self { Corps::Film { film, .. } => film.gabarit(), Corps::Png { jeu, cle, .. } => jeu.gabarit(cle.hauteur) } }
 }
 
 #[derive(Clone, PartialEq)]
-struct Aspect { miroir: bool, nom: Option<String> }
+struct Aspect { miroir: bool, nom: Option<String>, tenue: Tenue }
 
 struct Fen {
     h: HWND, id: u64, corps: Option<Corps>,
     /// la taille ou le perso demandés, et à partir de quand on les prépare (pas à chaque cran de molette)
     voulu: Cle, des: f64, attente: Option<Arc<Film>>,
+    /// cadre, flammes, objets autour ; `habit_de` : pour quoi il a été préparé
+    habit: Option<Habit>, habit_de: Option<(Cle, Aspect)>, habille: Vec<u32>, hab_tic: u64, voix: (Etat, f32), dec: (f32, f32),
     aspect: Aspect, texte: Option<Texte>, toile: Option<Toile>, ech: f32, feuille: Vec<u32>,
     place: [i32; 2], opacite: f32, muet: bool, visible: bool, sale: bool, montre: Option<(Image, u8)>, pos: (i32, i32), tic: u64, parlait: f64, prise: Option<(i32, i32)>,
 }
@@ -120,12 +136,20 @@ impl Drop for Fen { fn drop(&mut self) { unsafe { DestroyWindow(self.h); } } }
 
 impl Fen {
     /// Largeur et hauteur du corps à l'écran (sans les bras écartés ni les objets autour)
-    fn dims(&self) -> [i32; 2] { self.corps.as_ref().map_or([self.voulu.hauteur as i32 * 2 / 3, self.voulu.hauteur as i32], |c| c.repere().1.map(|v| (v as f32 * self.ech) as i32)) }
+    fn dims(&self) -> [i32; 2] { if self.corps.is_some() { self.repere().1.map(|v| (v as f32 * self.ech) as i32) } else { [self.voulu.hauteur as i32 * 2 / 3, self.voulu.hauteur as i32] } }
+    fn taille(&self) -> (usize, usize) { match (&self.habit, &self.corps) { (Some(h), _) => (h.l, h.h), (_, Some(c)) => c.taille(), _ => (1, 1) } }
+    /// Point posé sur l'écran (milieu des pieds, ou du bas du cadre), largeur et hauteur de ce qu'on attrape.
+    fn repere(&self) -> ([i32; 2], [i32; 2]) {
+        if let Some(h) = &self.habit { return (h.ancre, h.corps) }
+        let Some(c) = &self.corps else { return ([0; 2], [1; 2]) };
+        let g = c.gabarit();
+        ([if self.aspect.miroir { g.l as i32 - g.ancre[0] } else { g.ancre[0] }, g.ancre[1]], g.corps)
+    }
     fn coin(&self, dx: f32, dy: f32) -> (i32, i32) {
-        let (Some(c), Some(t)) = (&self.corps, &self.toile) else { return (self.place[0], self.place[1]) };
-        let ([ax, ay], (cl, ch)) = (c.repere().0, c.taille());
+        let Some(t) = &self.toile else { return (self.place[0], self.place[1]) };
+        let ([ax, ay], (cl, ch)) = (self.repere().0, self.taille());
         let marge = (t.l as f32 - cl as f32 * self.ech) / 2.0;
-        let ax = if self.aspect.miroir { cl as i32 - ax } else { ax } as f32 * self.ech + marge;
+        let ax = ax as f32 * self.ech + marge;
         // le pseudo est sous l'image : on remonte d'autant, et de ce qui dépasse sous les pieds, pour qu'il reste à l'écran
         let bande = self.texte.as_ref().map_or(0, |t| t.h as i32 + ((ch as i32 - ay).max(0) as f32 * self.ech).ceil() as i32);
         let k = self.voulu.hauteur as f32;
@@ -136,46 +160,69 @@ impl Fen {
         let Some(c) = &self.corps else { return false };
         self.ech = self.voulu.hauteur as f32 / c.cle().hauteur as f32;
         if c.cle().cadrage != self.voulu.cadrage { self.ech = 1.0 }
-        let (cl, ch) = c.taille();
+        let de = (c.cle().clone(), self.aspect.clone());
+        if self.habit_de.as_ref() != Some(&de) {
+            // pendant qu'on prépare un autre perso ou une autre taille, l'ancien habit reste avec les anciennes images
+            let mut g = c.gabarit();
+            if self.aspect.miroir { g.ancre[0] = g.l as i32 - g.ancre[0] }
+            // un cadre attend des images de perso faites pour lui
+            let va = self.aspect.tenue.cadre().is_none() || c.cle().cadre || matches!(c, Corps::Png { .. });
+            self.habit = if va { Habit::new(&self.aspect.tenue, g, self.id as u32) } else { None };
+            if let (Some(h), Some(n)) = (&mut self.habit, &self.aspect.nom) { h.nom = h.plaque.and_then(|(_, t, c)| gravure(n, t, c)) }
+            self.habit_de = Some(de);
+        }
+        let (cl, ch) = self.taille();
         let (w, h) = ((cl as f32 * self.ech).round().max(1.0) as usize, (ch as f32 * self.ech).round().max(1.0) as usize);
-        self.texte = self.aspect.nom.as_ref().and_then(|n| texte(n, (self.voulu.hauteur as i32 * 8 / 100).clamp(13, 44)));
+        let grave = self.habit.as_ref().is_some_and(|h| h.nom.is_some());
+        self.texte = self.aspect.nom.as_ref().filter(|_| !grave).and_then(|n| texte(n, (self.voulu.hauteur as i32 * 8 / 100).clamp(13, 44)));
         let (tl, th) = self.texte.as_ref().map_or((w, h), |t| (w.max(t.l), h + t.h));
         if self.toile.as_ref().is_none_or(|t| (t.l, t.h) != (tl, th)) { self.toile = Toile::new(tl, th) }
         (self.sale, self.montre) = (true, None);
         self.toile.is_some()
     }
     /// Recopie l'image en cours dans la toile et la donne à Windows.
-    fn peint(&mut self, im: Image, edition: bool, alpha: u8, (x, y): (i32, i32), tampon: &mut Tampon, chrono: &[AtomicU64; 3]) {
+    fn peint(&mut self, im: Image, tic: u64, edition: bool, alpha: u8, (x, y): (i32, i32), tampon: &mut Tampon, chrono: &[AtomicU64; 3]) {
         let t0 = std::time::Instant::now();
+        let (cl, ch) = self.taille();
         let (Some(c), Some(toile)) = (&self.corps, &mut self.toile) else { return };
-        let (cl, ch) = c.taille();
         let (w, h) = (toile.l, toile.h);
+        let (pl, ph) = c.taille();
         let bande = self.texte.as_ref().map_or(0, |t| t.h);
         let direct = w == cl && h == ch + bande;
         // même fenêtre qu'à l'image d'avant : on n'enverra que le rectangle qui a bougé
         let suite = direct && !edition && !self.sale && self.montre.as_ref().is_some_and(|m| m.1 == alpha);
-        self.feuille.resize(cl * ch, 0);
+        self.feuille.resize(pl * ph, 0);
         let src = &mut self.feuille[..];
         match c {
             Corps::Film { film, .. } => if !film.compose(&im, self.aspect.miroir, src, tampon) { return },
-            Corps::Png { jeu, .. } => { src.copy_from_slice(&jeu.vues[im.scene as usize]); if self.aspect.miroir { for l in src.chunks_exact_mut(cl) { l.reverse() } } }
+            Corps::Png { jeu, .. } => { src.copy_from_slice(&jeu.vues[im.scene as usize]); if self.aspect.miroir { for l in src.chunks_exact_mut(pl) { l.reverse() } } }
         }
         if self.muet { for p in src.iter_mut() { if *p != 0 { let a = *p >> 24; let g = (((*p >> 16 & 255) * 77 + (*p >> 8 & 255) * 150 + (*p & 255) * 29) >> 8) * 3 / 4; *p = a << 24 | g << 16 | g << 8 | g } } }
+        // cadre, flammes… : même image, habillée
+        let mut image = &self.feuille;
+        if let Some(a) = &mut self.habit {
+            self.habille.resize(cl * ch, 0);
+            let tete = match c { Corps::Film { film, .. } => film.tete(&im, self.aspect.miroir), _ => None };
+            let n = if self.hab_tic == 0 { 1 } else { tic.saturating_sub(self.hab_tic).min(4) as u32 };
+            self.hab_tic = tic;
+            a.compose(&self.feuille, n, self.voix.0, self.voix.1, [self.dec.0, self.dec.1].map(|v| v * c.cle().hauteur as f32), tete, &mut self.habille);
+            image = &self.habille;
+        }
         let d = unsafe { std::slice::from_raw_parts_mut(toile.bits, w * h) };
         let mut bouge = RECT { left: 0, top: 0, right: w as i32, bottom: h as i32 };
-        if suite { bouge = crate::film::change(&self.feuille, d, cl).map_or(RECT { left: 0, top: 0, right: 0, bottom: 0 }, |[x0, y0, x1, y1]| RECT { left: x0 as i32, top: y0 as i32, right: x1 as i32, bottom: y1 as i32 }) }
-        else if direct { d[..cl * ch].copy_from_slice(&self.feuille) }
+        if suite { bouge = crate::film::change(image, d, cl).map_or(RECT { left: 0, top: 0, right: 0, bottom: 0 }, |[x0, y0, x1, y1]| RECT { left: x0 as i32, top: y0 as i32, right: x1 as i32, bottom: y1 as i32 }) }
+        else if direct { d[..cl * ch].copy_from_slice(image) }
         else {
             d.fill(0);
             let (dl, dh) = (((cl as f32 * self.ech).round() as usize).min(w), h - bande);
             let (ox, pas) = ((w - dl) / 2, (cl as f32 / dl.max(1) as f32, ch as f32 / dh.max(1) as f32));
-            if dl == cl && dh == ch { for y in 0..ch { d[y * w + ox..][..cl].copy_from_slice(&self.feuille[y * cl..(y + 1) * cl]) } }
+            if dl == cl && dh == ch { for y in 0..ch { d[y * w + ox..][..cl].copy_from_slice(&image[y * cl..(y + 1) * cl]) } }
             else {
                 // pendant qu'on change la taille : on étire l'image en attendant les vraies
                 for y in 0..dh {
                     let v = ((y as f32 + 0.5) * pas.1 - 0.5).clamp(0.0, ch as f32 - 1.0);
                     let (y0, fy) = (v as usize, ((v.fract()) * 256.0) as u32);
-                    let (a, b) = (&self.feuille[y0 * cl..][..cl], &self.feuille[(y0 + 1).min(ch - 1) * cl..][..cl]);
+                    let (a, b) = (&image[y0 * cl..][..cl], &image[(y0 + 1).min(ch - 1) * cl..][..cl]);
                     for x in 0..dl {
                         let u = ((x as f32 + 0.5) * pas.0 - 0.5).clamp(0.0, cl as f32 - 1.0);
                         let (x0, fx) = (u as usize, (u.fract() * 256.0) as u32);
@@ -285,21 +332,21 @@ impl Ecran {
             if !g.visible || (moi && !c.montrer_moi && id != MICRO) || (muet && c.si_muet == SiMuet::Cache && !edition) { continue }
             garde.push(id);
             let hauteur = ((ecran * c.hauteur / 100.0 * g.taille) as u32).clamp(40, 2400);
-            let voulu = Cle { perso: g.perso.clone().unwrap_or_else(|| "evan".into()), hauteur, cadrage: g.cadrage.unwrap_or(c.cadrage), contour: c.contour };
-            let aspect = Aspect { miroir: g.miroir, nom: c.noms.then(|| nom.clone()) };
+            let voulu = Cle { perso: g.perso.clone().unwrap_or_else(|| "evan".into()), hauteur, cadrage: g.tenue.cadrage(g.cadrage, c.cadrage), contour: c.contour, cadre: g.tenue.cadre().is_some(), skin: if g.tenue.skin.vide() { Default::default() } else { g.tenue.skin.clone() } };
+            let aspect = Aspect { miroir: g.miroir, nom: (c.noms || (c.noms_cadres && g.tenue.cadre().is_some())).then(|| nom.clone()), tenue: g.tenue.sans_skin() };
             let i = match self.fens.iter().position(|f| f.id == id) {
                 Some(i) => i,
                 None => {
                     let h = unsafe { CreateWindowExW(ex_style(edition), l(CLASSE_PERSO).as_ptr(), l("Grand Raid").as_ptr(), WS_POPUP, 0, 0, 1, 1, null_mut(), null_mut(), GetModuleHandleW(null()), null()) };
                     if h.is_null() { self.p.note("fenêtre refusée par Windows"); garde.pop(); continue }
-                    self.fens.push(Fen { h, id, corps: None, voulu: voulu.clone(), des: t, attente: None, aspect: aspect.clone(), texte: None, toile: None, ech: 1.0, feuille: vec![], place: [0, 0], opacite: 1.0, muet, visible: false, sale: true, montre: None, pos: (i32::MIN, 0), tic: 0, parlait: -9.0, prise: None });
+                    self.fens.push(Fen { h, id, corps: None, voulu: voulu.clone(), des: t, attente: None, habit: None, habit_de: None, habille: vec![], hab_tic: 0, voix: (Etat::Silence, 0.0), dec: (0.0, 0.0), aspect: aspect.clone(), texte: None, toile: None, ech: 1.0, feuille: vec![], place: [0, 0], opacite: 1.0, muet, visible: false, sale: true, montre: None, pos: (i32::MIN, 0), tic: 0, parlait: -9.0, prise: None });
                     self.fens.len() - 1
                 }
             };
             let f = &mut self.fens[i];
             if f.voulu != voulu {
                 // changer de taille à la molette : on étire tout de suite, et on refait les images quand ça se calme
-                let taille = f.voulu.perso == voulu.perso && f.voulu.cadrage == voulu.cadrage && f.corps.is_some();
+                let taille = f.corps.is_some() && Cle { hauteur: 0, ..f.voulu.clone() } == Cle { hauteur: 0, ..voulu.clone() };
                 (f.voulu, f.attente, f.des) = (voulu, None, if taille { t + 0.5 } else { t });
                 f.cale();
             }
@@ -349,7 +396,7 @@ impl Ecran {
         }
         let film = match &f.attente { Some(a) if a.cle == f.voulu => a.clone(), _ => match self.atelier.film(&f.voulu) { Some(a) => a, None => { f.voulu.perso = "evan".into(); match self.atelier.film(&f.voulu) { Some(a) => a, None => return } } } };
         // même perso à une autre taille : on garde l'ancienne jusqu'à ce que tout soit prêt ; sinon le repos suffit pour commencer
-        let meme = f.corps.as_ref().is_some_and(|c| c.cle().perso == f.voulu.perso && c.cle().cadrage == f.voulu.cadrage);
+        let meme = f.corps.as_ref().is_some_and(|c| c.cle().perso == f.voulu.perso && c.cle().cadrage == f.voulu.cadrage && c.cle().cadre == f.voulu.cadre);
         if film.complet() || (film.visible() && !meme) {
             let vieux = match f.corps.take() { Some(Corps::Film { joue, im, .. }) if meme && film.complet() => Some((joue, im)), _ => None };
             let (mut joue, im) = vieux.unwrap_or_else(|| (Box::new(Joue::new(film.plan(), f.id as u32 ^ (f.id >> 32) as u32)), Image { scene: 0, i: 0, yeux: 0, bouche: 0, avant: None }));
@@ -390,6 +437,7 @@ impl Ecran {
             if parle_seul && !edition { tot(Some(f.parlait + 0.91)) }
             tot(essai);
             let (mut im, mut dec) = (Image { scene: 0, i: 0, yeux: 0, bouche: 0, avant: None }, (0.0, 0.0));
+            f.voix = (etat, ouv);
             match f.corps.as_mut().unwrap() {
                 Corps::Film { joue, im: derniere, .. } => {
                     let bouge = etat != Etat::Silence || !joue.au_repos();
@@ -412,8 +460,15 @@ impl Ecran {
                 Corps::Png { anime, .. } => { tot(anime.avance(t, etat, forme, ouv, &s)); im.scene = anime.vue as u8; dec = (anime.dx, anime.dy) }
             }
             let alpha = (f.opacite * 255.0).round().clamp(20.0, 255.0) as u8;
+            // le feu, les objets et la lumière du cadre bougent même quand le perso ne change pas ; un micro coupé les calme
+            let pas = if etat != Etat::Silence { actif } else { calme };
+            let vit = f.habit.as_ref().is_some_and(|h| h.vit() || etat != Etat::Silence) && !(etat == Etat::Silence && (c.repos == Repos::Fige || f.muet));
+            let anime = vit && tic / pas != f.hab_tic / pas;
+            if vit { tot(Some(((tic / pas + 1) * pas) as f64 / IPS)) }
+            // dans un cadre, c'est le perso qui bondit, pas le cadre
+            f.dec = if f.habit.is_some() { std::mem::take(&mut dec) } else { (0.0, 0.0) };
             let pos = if f.prise.is_some() { f.coin(0.0, 0.0) } else { f.coin(dec.0, dec.1) };
-            if f.sale || f.montre != Some((im, alpha)) { f.peint(im, edition, alpha, pos, tampon, &self.p.chrono) }
+            if anime || f.sale || f.montre != Some((im, alpha)) { f.peint(im, tic, edition, alpha, pos, tampon, &self.p.chrono) }
             else if pos != f.pos {
                 unsafe { SetWindowPos(f.h, null_mut(), pos.0, pos.1, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOREDRAW | SWP_NOSENDCHANGING); }
                 f.pos = pos;

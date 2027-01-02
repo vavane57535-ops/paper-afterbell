@@ -36,9 +36,11 @@ pub struct Gens {
     pub gain: f32,
     /// volume habituel de sa voix (dBFS), appris tout seul
     pub habitude: Option<f32>,
+    /// skin, cadre, effets
+    pub tenue: crate::habit::Tenue,
 }
 impl Default for Gens {
-    fn default() -> Self { Self { nom: String::new(), perso: None, taille: 1.0, cadrage: None, miroir: false, opacite: 1.0, visible: true, place: None, sensibilite: 0.0, cri: 0.0, gain: 0.0, habitude: None } }
+    fn default() -> Self { Self { nom: String::new(), perso: None, taille: 1.0, cadrage: None, miroir: false, opacite: 1.0, visible: true, place: None, sensibilite: 0.0, cri: 0.0, gain: 0.0, habitude: None, tenue: Default::default() } }
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -62,6 +64,8 @@ pub struct Config {
     pub si_muet: SiMuet,
     pub montrer_moi: bool,
     pub noms: bool,
+    /// pseudo gravé sur les cadres qui ont une plaque
+    pub noms_cadres: bool,
     pub contour: bool,
     pub opacite: f32,
     pub animation: f32,
@@ -79,7 +83,7 @@ pub struct Config {
 }
 impl Default for Config {
     fn default() -> Self {
-        Self { jeton: String::new(), secret: String::new(), acces: String::new(), moi: None, micro_moi: true, micro_nom: String::new(), habitude_micro: None, hauteur: 26.0, cadrage: Cadrage::Entier, afficher: Afficher::Toujours, si_muet: SiMuet::Gris, montrer_moi: true, noms: false, contour: false, opacite: 1.0, animation: 1.0, clins: true, repos: Repos::Eco, gestes: true, ips: 30, sensibilite: 0.5, cri_db: 9.0, touche_deplacer: "Ctrl+Shift+F9".into(), touche_cacher: "Ctrl+Shift+F10".into(), demarrage: false, eco: true, gens: BTreeMap::new() }
+        Self { jeton: String::new(), secret: String::new(), acces: String::new(), moi: None, micro_moi: true, micro_nom: String::new(), habitude_micro: None, hauteur: 26.0, cadrage: Cadrage::Entier, afficher: Afficher::Toujours, si_muet: SiMuet::Gris, montrer_moi: true, noms: false, noms_cadres: true, contour: false, opacite: 1.0, animation: 1.0, clins: true, repos: Repos::Eco, gestes: true, ips: 30, sensibilite: 0.5, cri_db: 9.0, touche_deplacer: "Ctrl+Shift+F9".into(), touche_cacher: "Ctrl+Shift+F10".into(), demarrage: false, eco: true, gens: BTreeMap::new() }
     }
 }
 

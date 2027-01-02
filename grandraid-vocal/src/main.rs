@@ -3,10 +3,12 @@ mod anime;
 mod config;
 mod discord;
 mod film;
+mod habit;
 mod local;
 mod page;
 mod perso;
 mod salon;
+mod skin;
 #[cfg(windows)]
 mod ecran;
 #[cfg(windows)]
