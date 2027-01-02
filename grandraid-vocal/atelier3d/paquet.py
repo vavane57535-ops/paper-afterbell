@@ -64,7 +64,8 @@ def scene(n):
             """Points tout près d'une paupière et de sa couleur : c'en est un bout, même au ras du museau."""
             if p.sum() < 25: return p & False
             d, l = cv2.distanceTransformWithLabels((~p).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); c = np.zeros((l.max() + 1, 3)); c[l[p]] = cv2.blur(cy, (3, 3))[p][:, :3]; f = cb[..., :3].astype(float)
-            e = np.abs(f - c[l]).max(2); return (d <= 9) & (e < 95) & (e < .9 * np.abs(f - base[i][..., :3]).max(2))
+            e = np.abs(f - c[l]).max(2); r = (d <= 9) & (e < 95) & (e < .9 * np.abs(f - base[i][..., :3]).max(2)) & (np.abs(f - np.median(cy[p][:, :3], 0)).max(2) < 80)      # la couleur de la peau de la paupière, pas celle des cils
+            nb, q = cv2.connectedComponents((r | p).astype(np.uint8), connectivity=8); ok = np.zeros(nb, bool); ok[np.unique(q[cv2.erode(p.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0])] = True; ok[0] = False; return r & ok[q]      # et qui la touche
         for kb, ky in (('b1', 'y1'), ('b2', 'y2')):
             if (i, kb) not in M or (i, ky) not in M: continue
             cb, cy = plein(kb), plein(ky); mb, my_ = ecart(cb) > 8, ecart(cy) > 8; vers = mb & ~my_ & (~pres & zone | teinte(cb, cy, my_))                          # bouts de paupière partis avec la bouche
