@@ -5,8 +5,8 @@ O ?= build
 DRAP = -std=c++20 -O2 -ffunction-sections -fdata-sections -fno-strict-aliasing -msse3 -DUNICODE -D_UNICODE -DWINVER=0x0A00 -D_WIN32_WINNT=0x0A00 -Wall -Wextra -Wno-cast-function-type -Wno-unknown-pragmas -Wno-misleading-indentation -Wno-missing-field-initializers
 LIE = -static -s -Wl,--gc-sections -Wl,--dynamicbase,--nxcompat,--high-entropy-va
 tout: $(O)/Simon.exe
-# les musiques des vidéos ne sont pas dans le dépôt : MUSIQUES=dossier (trio.ogg, duo.ogg, bras.ogg, lune.ogg, cavalier.ogg) les ajoute au programme
-$(O)/simon.o: res/simon.rc res/simon.manifest res/simon.ico res/simon.peluche res/militaire.peluche res/simon.danses res/defaut.ogg $(wildcard $(MUSIQUES)/*.ogg)
+# les musiques des vidéos ne sont pas dans le dépôt : MUSIQUES=dossier (trio, duo, bras, lune, cavalier, eggman, lover, toktok, randy : .ogg) les ajoute au programme
+$(O)/simon.o: res/simon.rc res/simon.manifest res/simon.ico $(wildcard res/*.peluche) res/simon.danses res/portraits.bin res/defaut.ogg $(wildcard $(MUSIQUES)/*.ogg)
 	@mkdir -p $(O); $(RES) $(if $(MUSIQUES),-DAVEC_MUSIQUES -I $(MUSIQUES)) -I res $< -O coff -o $@
 $(O)/Simon.exe: $(addprefix $(O)/,principal.o appli.o panneau.o reglages.o danses.o son.o tempo.o corps.o rendu.o simon.o)
 	$(CXX) $(LIE) -mwindows -municode -o $@ $^ -lole32 -luuid -ldwmapi -lshell32 -lgdi32 -luser32 -ladvapi32 -lmfuuid

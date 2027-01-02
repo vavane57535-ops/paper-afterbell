@@ -11,7 +11,7 @@ struct Plan { // ce que l'on demande pour une image
   float s = 24;              // pixels par unité de peluche
   float cx = 0, cy = 0;      // où tombe l'origine (entre ses pieds), en pixels dans la toile
   int L = 0, H = 0;          // la toile
-  float tour = 0, ecrase = 0, ombre = 1, x = 0, y = 0; // rotation, écrasement, force de l'ombre, décalage en unités
+  float tour = 0, ecrase = 0, ombre = 1, x = 0, y = 0, sol = 1; // rotation, écrasement, force de l'ombre, décalage en unités, et le sol (0 : elle est en l'air, dans la main)
 };
 constexpr int ANNEAU = 3;
 struct Toile { Com<ID3D11Texture2D> relit[ANNEAU]; Cadre cadre[ANNEAU]; bool plein[ANNEAU] = {}; int L = 0, H = 0, n = 0; }; // l'anneau d'images d'une peluche : on lit la précédente pendant que la carte dessine la suivante

@@ -9,11 +9,11 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 ManifestDPIAware true
 BrandingText " "
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.1.0.0"
 VIAddVersionKey /LANG=1036 "ProductName" "Simon"
 VIAddVersionKey /LANG=1036 "FileDescription" "Installation de Simon, la peluche qui danse"
-VIAddVersionKey /LANG=1036 "FileVersion" "1.0.0"
-VIAddVersionKey /LANG=1036 "ProductVersion" "1.0.0"
+VIAddVersionKey /LANG=1036 "FileVersion" "1.1.0"
+VIAddVersionKey /LANG=1036 "ProductVersion" "1.1.0"
 VIAddVersionKey /LANG=1036 "LegalCopyright" ""
 !define MUI_ICON "${ICONE}"
 !define MUI_UNICON "${ICONE}"
@@ -42,7 +42,7 @@ Section "Simon" PRINCIPAL
   CreateShortcut "$SMPROGRAMS\Simon.lnk" "$INSTDIR\Simon.exe"
   WriteRegStr HKCU "Software\Simon" "Dossier" "$INSTDIR"
   WriteRegStr HKCU "${DES}" "DisplayName" "Simon"
-  WriteRegStr HKCU "${DES}" "DisplayVersion" "1.0.0"
+  WriteRegStr HKCU "${DES}" "DisplayVersion" "1.1.0"
   WriteRegStr HKCU "${DES}" "DisplayIcon" "$INSTDIR\Simon.exe"
   WriteRegStr HKCU "${DES}" "UninstallString" '"$INSTDIR\Desinstaller.exe"'
   WriteRegStr HKCU "${DES}" "QuietUninstallString" '"$INSTDIR\Desinstaller.exe" /S'

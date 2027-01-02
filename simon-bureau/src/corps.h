@@ -8,7 +8,7 @@
 struct Sommet { float p[3]; int8_t n[4]; uint8_t c[4], m[4], o[4], w[4]; };
 struct OsRepos { std::string nom; int parent; V3 place; };
 struct Modele { // une peluche cousue (res/*.peluche)
-  std::vector<OsRepos> os; std::vector<Sommet> sommets; std::vector<uint16_t> faces; uint32_t poilus = 0;
+  std::vector<OsRepos> os; std::vector<Sommet> sommets; std::vector<uint16_t> faces; uint32_t poilus = 0; std::vector<V3> semelle[2]; float cote = 8.75f; // le dessous de ses chaussures ; la place qu'il lui faut de chaque côté, queue et cheveux compris
   bool lit(const uint8_t* d, size_t n); int os_(const char* nom) const;
 };
 
@@ -20,13 +20,13 @@ Pose fond(const Pose& a, const Pose& b, float k); // d'une pose à l'autre, les 
 Pose assise(double t, float genou = 0);
 Pose portee(double t);
 
-struct Meche { int os; float l, w, z, max; V3 d, p, v, r0; bool vu = false; };
+struct Meche { int os; float l, w, z, max, pend = 0; bool sol = false; V3 d, p, v, r0; bool vu = false; }; // pend : 0, elle tient au crâne ; 1, elle pend tout droit · sol : elle se pose par terre au lieu de le traverser
 class Corps {
 public:
   const Modele* mod = nullptr; std::vector<V3> pos; std::vector<Q4> rot; std::vector<float> mat; // 12 nombres par os
   void prend(const Modele& m); void resout(const Pose& p, float dt, V3 pousse = {}); void oublie() { for (auto& m : meches) m.vu = false; mous = false; }
   float mollesse = 0; // 0 : les membres obéissent ; 1 : ils pendent et traînent (quand on la porte)
 private:
-  std::vector<V3> off; std::vector<Meche> meches; int iBas, iVen, iTor, iTet, br[2][3], ja[2][3]; bool mous = false; V3 mp[4], mv[4];
-  void membre(const int* o, V3 but, V3 coude); void souple(float dt, V3 pousse); V3 horsTete(V3 m, float r) const;
+  std::vector<V3> off; std::vector<Meche> meches; std::vector<uint8_t> mou; int iBas, iVen, iTor, iTet, br[2][3], ja[2][3]; bool mous = false; V3 mp[4], mv[4];
+  void membre(const int* o, V3 but, V3 coude); void souple(float dt, V3 pousse, float lacet); V3 horsTete(V3 m, float r) const;
 };

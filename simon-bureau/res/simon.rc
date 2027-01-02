@@ -3,18 +3,30 @@
 1 24 "simon.manifest"
 101 10 "simon.peluche"
 102 10 "militaire.peluche"
-103 10 "simon.danses"
+103 10 "lun.peluche"
+104 10 "usayuko.peluche"
+105 10 "ashura.peluche"
+106 10 "miles.peluche"
+107 10 "tirlot.peluche"
+108 10 "lysia.peluche"
+109 10 "frigy.peluche"
+120 10 "simon.danses"
+121 10 "portraits.bin"
+122 10 "defaut.ogg"
 #ifdef AVEC_MUSIQUES
-110 10 "trio.ogg"
-111 10 "duo.ogg"
-112 10 "bras.ogg"
-113 10 "lune.ogg"
-114 10 "cavalier.ogg"
+130 10 "trio.ogg"
+131 10 "duo.ogg"
+132 10 "bras.ogg"
+133 10 "lune.ogg"
+134 10 "cavalier.ogg"
+135 10 "eggman.ogg"
+136 10 "lover.ogg"
+137 10 "toktok.ogg"
+138 10 "randy.ogg"
 #endif
-119 10 "defaut.ogg"
 1 VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
 FILEFLAGSMASK 0x3f
 FILEOS 0x40004
 FILETYPE 1
@@ -23,12 +35,12 @@ BEGIN
   BEGIN
     BLOCK "040C04B0"
     BEGIN
-      VALUE "FileDescription", "Simon, la peluche qui danse"
-      VALUE "FileVersion", "1.0.0"
+      VALUE "FileDescription", "Simon, les peluches qui dansent"
+      VALUE "FileVersion", "1.1.0"
       VALUE "InternalName", "Simon"
       VALUE "OriginalFilename", "Simon.exe"
       VALUE "ProductName", "Simon"
-      VALUE "ProductVersion", "1.0.0"
+      VALUE "ProductVersion", "1.1.0"
     END
   END
   BLOCK "VarFileInfo"

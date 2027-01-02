@@ -93,3 +93,70 @@ def melange(a, b, k):                                 # d'une pose à l'autre, s
     b = b.copy(); k = np.asarray(k)[:, None]
     for i in ANG: b[:, i] = a[:, i] + (b[:, i] - a[:, i] + np.pi) % (2 * np.pi) - np.pi
     o = a + (b - a) * k; o[:, ANG] = np.unwrap(o[:, ANG], axis=0); return o
+
+# ── les appuis : une danse se tient par terre. Les relevés flottent toujours un peu ; ici, un pied porte vraiment, et un saut est un vrai saut
+def semelle(E, i): a, r = E[:, i + 3], E[:, i + 5]; return E[:, i + 1] + np.minimum(-.8 * np.cos(a) - 2.05 * np.sin(a), -.8 * np.cos(a) + 1.0 * np.sin(a)) - .8 * np.abs(np.sin(r))
+def suites(m):                                        # les intervalles où c'est vrai
+    d = np.diff(np.r_[0, np.asarray(m, int), 0]); return list(zip(np.where(d == 1)[0], np.where(d == -1)[0]))
+def ancre(E, i, h, autre, hz, libre=.8, vite=8.):            # un pied posé ne patine pas : il tient sa place, puis fait un pas
+    T = len(E); p = E[:, [i, i + 2, i + 4]].copy(); o = np.full((T, 3), np.nan); v = np.hypot(*np.gradient(passe_bas(p[:, :2], 7, hz), axis=0).T) * hz; n = max(2, int(.10 * hz)); pas = []
+    for a, b in suites((h < .07) & (v < vite)):
+        j = a
+        while j < b:
+            k = j + 1
+            while k < b and np.hypot(*(p[j:k + 1, :2].max(0) - p[j:k + 1, :2].min(0))) < libre and np.ptp(p[j:k + 1, 2]) < .5: k += 1
+            if k - j >= n: q = np.median(p[j:k], 0); o[j:k] = q - p[j:k]; pas.append((j, k))
+            j = k
+    if not pas: return E
+    for (a, b), (c, d) in zip(pas, pas[1:]):           # deux appuis collés : on libère de quoi lever le pied entre les deux
+        if c - b < int(.16 * hz):
+            r = int(np.ceil((.16 * hz - (c - b)) / 2)); m = np.hypot(*((p[b - 1] + o[b - 1]) - (p[c] + o[c]))[:2])
+            if b - a > 2 * r: o[b - r:b] = np.nan
+            if d - c > 2 * r: o[c:c + r] = np.nan
+            i0, i1 = b - r if b - a > 2 * r else b, c + r if d - c > 2 * r else c; u = np.linspace(0, 1, i1 - i0 + 2)[1:-1]; E[i0:i1, i + 1] += np.maximum(min(.55, .6 * m) * np.sin(np.pi * u) - h[i0:i1], 0) * (m > .12) * lisse(1.5 - autre[i0:i1] / .15)   # jamais les deux pieds à la fois
+    ok = np.isfinite(o[:, 0]); x = np.arange(T)
+    for k in range(3): E[:, [i, i + 2, i + 4][k]] += np.interp(x, x[ok], o[ok, k])
+    return E
+def appuis(E, hz, b0=0, tenir=True, sauts=None, **o):
+    """E : toute la danse, dont la boucle va de b0 à la fin. « sauts » : à quelle hauteur sont les deux pieds, à chaque instant (0 presque partout)"""
+    n = len(E) - b0; B = [E[b0:].copy() for _ in range(3)]
+    for k in range(3):                                # la boucle se suit elle-même : un tour entier ne se défait pas
+        for i in ANG: e = E[-1, i] - E[b0, i]; B[k][:, i] += (k - 1 + (b0 > 0)) * 2 * np.pi * np.round(e / (2 * np.pi))
+    F = np.concatenate([E[:b0], *B] if b0 else B); de = 0 if b0 else n
+    h = np.array([semelle(F, PG), semelle(F, PD)]); m = h.min(0); y = np.zeros(len(F)) if sauts is None else np.r_[sauts[:b0], np.tile(sauts[b0:], 3)]
+    d = passe_bas(y - m, 6, hz); F[:, [HY, MG + 1, MD + 1]] += d[:, None]
+    for i, q in zip((PG, PD), h): u = q - m; F[:, i + 1] += u * lisse(u / .55) + y - q
+    if tenir:
+        for i, j in ((PG, PD), (PD, PG)): F = ancre(F, i, semelle(F, i), semelle(F, j) - y, hz, **o)
+    # la jambe d'appui n'est pas élastique : si le pied est trop loin, c'est le bassin qui descend
+    Rb = rot(F[:, BY], F[:, BX], F[:, BZ]); bas = np.zeros(len(F))
+    for i, x in ((PG, 1.), (PD, -1.)):
+        j = np.c_[F[:, HX], F[:, HY] + .2, F[:, HZ]] + Rb.apply([x * .84, -.2, 0]); q = F[:, i:i + 3]; e = np.hypot(q[:, 0] - j[:, 0], q[:, 2] - j[:, 2]); l = 2.33; bas = np.maximum(bas, (j[:, 1] - q[:, 1] - np.sqrt(np.maximum(l * l - e * e, .8))) * lisse(1.3 - semelle(F, i) / .8 + y / .8))
+    from scipy.ndimage import maximum_filter1d
+    bas = passe_bas(maximum_filter1d(np.maximum(bas, 0), max(3, int(.10 * hz) | 1)), 5, hz).clip(0, 1.3); F[:, HY] -= bas; F[:, [MG + 1, MD + 1]] -= bas[:, None] * .9
+    for i, x in ((PG, 1.), (PD, -1.)):                 # l'autre jambe s'allonge un peu, pas plus
+        j = np.c_[F[:, HX], F[:, HY] + .2, F[:, HZ]] + Rb.apply([x * .84, -.2, 0]); q = F[:, i:i + 3] - j; l = np.linalg.norm(q, axis=1); k = np.where(l > 2.5, (2.5 + .35 * np.tanh((l - 2.5) / .35)) / l, 1); w = lisse((semelle(F, i) - y) / .4); F[:, i:i + 3] = j + q * (1 + (k - 1) * w)[:, None]
+    h = np.array([semelle(F, PG), semelle(F, PD)]); m = h.min(0)   # au bout du compte, il y a toujours un pied par terre
+    for i, q in zip((PG, PD), h): F[:, i + 1] -= (m - y) * lisse(1 - (q - m) / .6); F[:, i + 1] += np.maximum(-semelle(F, i), 0)
+    G = F[de:de + len(E)].copy(); c = min(int(.35 * hz), n // 3); fin = F[de + len(E)] - F[de + b0] if de + len(E) < len(F) else 0 * F[0]
+    for i in ANG: fin[i] -= 2 * np.pi * np.round(fin[i] / 2 / np.pi)
+    G[-c:] -= fin * lisse((np.arange(c) + 1) / (c + 1))[:, None]; return G
+def mains_devant(E, ventre=None):                               # près du visage, une main passe devant, jamais à travers ni derrière
+    # « ventre » : les moments où elle contourne aussi le ventre
+    Rb, Rt = rot(E[:, BY], E[:, BX], E[:, BZ]), rot(E[:, BY] + E[:, TY], E[:, BX] + E[:, TX], E[:, BZ] + E[:, TZ]); t = np.c_[E[:, HX], E[:, HY] + .2, E[:, HZ]] + Rb.apply([0, .9, 0]) + Rt.apply([0, 1., 0]); E = E.copy()
+    for m in (MG, MD): q = Rt.inv().apply(E[:, m:m + 3] - t); q[:, 2] += np.maximum(.7 - q[:, 2], 0) * lisse((q[:, 1] - .6) / .9) * lisse((3.5 - np.abs(q[:, 0])) / .9); q[:, 2] += 0 if ventre is None else np.maximum(1.5 - q[:, 2], 0) * lisse((2.7 - np.abs(q[:, 0])) / .7) * ventre; E[:, m:m + 3] = t + Rt.apply(q)
+    return E
+def articule(E, b0=0):                                # coudes et genoux : ils plient toujours du même côté, même quand le membre passe tout droit
+    Rb, Rt = rot(E[:, BY], E[:, BX], E[:, BZ]), rot(E[:, BY] + E[:, TY], E[:, BX] + E[:, TX], E[:, BZ] + E[:, TZ]); o = np.c_[E[:, HX], E[:, HY] + .2, E[:, HZ]]; t = o + Rb.apply([0, .9, 0]) + Rt.apply([0, 1., 0]); E = E.copy(); T = len(E); m = min(32, T - b0)
+    for c, k, r, att in ((MG, KG, Rt, t + Rt.apply([1.38, .75, 0])), (MD, KD, Rt, t + Rt.apply([-1.38, .75, 0])), (PG, GG, Rb, o + Rb.apply([.84, -.2, 0])), (PD, GD, Rb, o + Rb.apply([-.84, -.2, 0]))):
+        D = r.inv().apply(n_(E[:, c:c + 3] - att)); K = r.inv().apply(n_(E[:, k:k + 3])); K = K - D * np.sum(K * D, 1, keepdims=True); S_ = []    # dans le repère du corps, pour suivre ses tours
+        for sens in (1, -1):
+            idx = np.r_[np.arange(T - m, T), np.arange(T)] if sens > 0 else np.r_[np.arange(b0 + m - 1, b0 - 1, -1), np.arange(T - 1, -1, -1)]; N = K[idx[0]]; F = np.zeros((T, 3))
+            for i in idx: a = N - D[i] * (N @ D[i]); N = a * .55 + K[i] * np.linalg.norm(K[i]) * .6; N = N / max(np.linalg.norm(N), 1e-6); F[i] = N
+            S_.append(F)
+        E[:, k:k + 3] = r.apply(n_(S_[0] + S_[1]))
+    return E
+def mains_loin(E, d=1.35):                            # une main ne rentre pas dans sa propre épaule : elle passe devant
+    Rb, Rt = rot(E[:, BY], E[:, BX], E[:, BZ]), rot(E[:, BY] + E[:, TY], E[:, BX] + E[:, TX], E[:, BZ] + E[:, TZ]); t = np.c_[E[:, HX], E[:, HY] + .2, E[:, HZ]] + Rb.apply([0, .9, 0]) + Rt.apply([0, 1., 0]); E = E.copy()
+    for m, x in ((MG, 1.), (MD, -1.)): s = np.array([x * 1.38, .75, 0]); v = Rt.inv().apply(E[:, m:m + 3] - t) - s; l = np.linalg.norm(v, axis=1); g = lisse((d + .35 - l) / .9)[:, None]; v = v + g * np.array([x * .35, -.45, 1.25]); E[:, m:m + 3] = t + Rt.apply(s + v)
+    return E
