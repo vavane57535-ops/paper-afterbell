@@ -95,6 +95,7 @@ class JeuOs:
         if K.paupiere:                                                          # points des paupières (fermées au repos) : on les relève jusqu'à une ligne
             s.ip = K.paupiere(c); T = c.P[s.ip]; xs = np.linspace(0, np.abs(T[:, 0]).max(), 15); lo, hi = [], []; l = (xs[1] - xs[0]) * 1.5
             for x in xs: q = np.abs(np.abs(T[:, 0]) - x) < l; lo.append(T[q, 2].min() if q.any() else np.nan); hi.append(T[q, 2].max() if q.any() else np.nan)
+            v = np.isin(s.c.tri, s.ip); s.coin = np.nonzero(np.isin(s.ip, s.c.tri[v.any(1) & ~v.all(1)]))[0]            # bord de la paupière relié à la joue : rentré derrière l'œil quand elle se lève
             lo, hi = np.array(lo), np.array(hi); ok = ~np.isnan(lo); s.plo = lambda x: np.interp(np.abs(x), xs[ok], lo[ok]); s.phi = lambda x: np.interp(np.abs(x), xs[ok], hi[ok]); a, b = LinearNDInterpolator(T[:, [0, 2]], T[:, 1]), NearestNDInterpolator(T[:, [0, 2]], T[:, 1]); s.surf = lambda x, y: np.where(np.isnan(a(x, y)), b(x, y), a(x, y))
     def ligne(s, x, f, pente):
         """Bord bas de la paupière : f = 0 ouverte, 1 fermée ; pente > 0 = énervé (bas au milieu), < 0 = inquiet."""
@@ -106,7 +107,7 @@ class JeuOs:
         for f, w in formes.items(): W += c.formes[f] * w
         if K.paupiere:
             f = max(ferme, g('pau')); q = W[s.ip].copy(); zl = s.ligne(q[:, 0], f, g('pente')); z = np.maximum(q[:, 2], zl); q[:, 1] = s.surf(q[:, 0], np.minimum(z, s.phi(q[:, 0]))) - .004; q[:, 2] = z
-            if f < .98: W[s.ip] = q
+            if f < .98: q[s.coin, 1] += .13; W[s.ip] = q
             K.cils(s, W, f, g('pente'))
         W = K.retouche(s, W, p, bo); s._p = p; D = s.corps({**p, '_face': (dep, rt)}); return c.peau(W, D), p, D, bo
     def uv(s, p):

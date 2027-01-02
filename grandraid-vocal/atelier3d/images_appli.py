@@ -1,7 +1,7 @@
 """Images d'un perso pour l'appli : images_appli.py CLE DOSSIER LARGEUR HAUTEUR ECH part/parts
 Pour chaque image de chaque mouvement : SCENE_I.png (bouche fermée, yeux ouverts), puis seulement le morceau qui change
 pour chaque bouche (SCENE_I_b1..b3_X_Y.png) et chaque clignement (SCENE_I_y1..y2_X_Y.png). X, Y = coin haut gauche du morceau."""
-import sys, os, numpy as np
+import sys, os, cv2, numpy as np
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI)
 cle, dos, l, h, ech, part = sys.argv[1:7]; l, h = int(l), int(h); a, b = map(int, part.split('/')); os.makedirs(dos, exist_ok=True)
 if cle == 'evan': import joue3d; pl = joue3d.Plateau(cle, l, h, int(ech)); pts = lambda *q: pl.j.image(*q)[0]
@@ -14,11 +14,19 @@ for n, i in L[a::b]:
     if os.path.exists(fin): continue
     r.use_border = False; pl.rend(n, i, 0, 0, f'{dos}/{n}_{i:03}.png')
     if n not in FIXE:
-        W0 = pts(n, i, 0, 0)
-        for c, (y, bo) in dict(b1=(0, 1), b2=(0, 2), b3=(0, 3), y1=(1, 0), y2=(2, 0)).items():
-            W = pts(n, i, y, bo); m = np.abs(W - W0).max(1) > .002
-            if not m.any(): continue
-            q = np.vstack([ecran(W[m]), ecran(W0[m])]); g = 6; x0, y0 = np.maximum(np.floor(q.min(0)) - g, 0).astype(int); x1, y1 = np.minimum(np.ceil(q.max(0)) + g, (l, h)).astype(int)
-            if x1 - x0 < 4 or y1 - y0 < 4: continue
-            r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0 / l, x1 / l, 1 - y1 / h, 1 - y0 / h; pl.rend(n, i, y, bo, f'{dos}/{n}_{i:03}_{c}_{x0}_{y0}.png')
+        # une bouche et un clignement dans le même calcul, séparés ensuite au pixel (chaque pixel va au point changé le plus proche)
+        W0 = pts(n, i, 0, 0); base = cv2.imread(f'{dos}/{n}_{i:03}.png', -1)
+        for c, d, y, bo in (('b1', 'y1', 1, 1), ('b2', 'y2', 2, 2), ('b3', None, 0, 3)):
+            E = {}
+            for q, arg in ((c, (0, bo)), (d, (y, 0))):
+                if q is None: continue
+                W = pts(n, i, *arg); m = np.abs(W - W0).max(1) > .002
+                if m.any(): E[q] = np.vstack([ecran(W[m]), ecran(W0[m])])
+            if not E: continue
+            q = np.vstack(list(E.values())); g = 6; x0, y0 = np.maximum(np.floor(q.min(0)) - g, 0).astype(int); x1, y1 = np.minimum(np.ceil(q.max(0)) + g, (l, h)).astype(int)
+            r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0 / l, x1 / l, 1 - y1 / h, 1 - y0 / h; tmp = f'{dos}/tmp_{a}.png'; pl.rend(n, i, y, bo, tmp); im = cv2.imread(tmp, -1); x1, y1 = x0 + im.shape[1], y0 + im.shape[0]; D = {}
+            for k, v in E.items(): v = np.round(v - (x0, y0)).astype(int); z = np.full(im.shape[:2], 255, np.uint8); z[np.clip(v[:, 1], 0, z.shape[0] - 1), np.clip(v[:, 0], 0, z.shape[1] - 1)] = 0; D[k] = cv2.distanceTransform(z, cv2.DIST_L2, 5)
+            for k in E:
+                v = D[k] <= np.minimum.reduce([D[o] + (.01 if o > k else 0) for o in E]); o = np.where(v[..., None], im, base[y0:y1, x0:x1]); p0 = np.maximum(np.floor(E[k].min(0)) - g - (x0, y0), 0).astype(int); p1 = np.ceil(E[k].max(0)).astype(int) + g - (x0, y0); o = o[p0[1]:p1[1], p0[0]:p1[0]]
+                if min(o.shape[:2]) >= 4: cv2.imwrite(f'{dos}/{n}_{i:03}_{k}_{x0 + p0[0]}_{y0 + p0[1]}.png', o)
     open(fin, 'w').close()

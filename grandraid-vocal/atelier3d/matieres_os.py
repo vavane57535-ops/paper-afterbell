@@ -24,7 +24,7 @@ def matieres(cle):
     """{numéro de matière du modèle: matière}"""
     m = lambda n, **k: M_(n, cle, **k); OEIL = dict(rug=.08, ver=.6)
     if cle == 'ink':
-        F = m('fourrure', tex='fourrure.png', rug=.8, alpha=True, gain=1.25); corps = m('corps', tex='corps.png', rug=.5, ver=.05, gain=1.28)
+        F = m('fourrure', tex='fourrure.png', rug=.8, alpha=True, gain=1.25); corps = m('corps', tex='corps.png', rug=.5, ver=.05, gain=1.62)
         return {0: corps, 12: corps, 1: m('tenue', tex='tenue.png', rug=.42, ver=.15, lueur=1.6, gain=1.1), 2: m('yeux', tex='yeux.png', **OEIL), 3: F, **{k: m('poil', coul=(.82, .84, .87), rug=.9) for k in (4,)}, 11: m('lumiere', tex='lumiere.png', alpha=True, lueur=2.5)}
     if cle == 'luna':
         blanc = m('blanc', coul=(.86, .85, .88), rug=.55); rouge = m('rouge', coul=(.58, .03, .11), rug=.28, ver=.4)

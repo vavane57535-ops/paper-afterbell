@@ -159,6 +159,9 @@ class Luna(Perso):
         """Le modèle n'a pas de paupières : on en fait avec la surface de l'œil, juste devant."""
         from scipy.sparse import vstack, csr_matrix
         m = c.mat == 15; u, inv = np.unique(c.tri[m], return_inverse=True); n0 = len(c.P); N = np.zeros_like(c.P); t = c.tri[m]; f = np.cross(c.P[t[:, 1]] - c.P[t[:, 0]], c.P[t[:, 2]] - c.P[t[:, 0]]); [np.add.at(N, t[:, k], f) for k in range(3)]; X = c.P[u] + unit(N[u]) * .010; w = csr_matrix((np.ones(len(u)), (np.arange(len(u)), np.full(len(u), c.i['Head']))), (len(u), len(c.os))); c.P = np.vstack([c.P, X]); c.W = csr_matrix(vstack([c.W, w])); c.formes = {}; c.tri = np.vstack([c.tri, (inv.reshape(t.shape) + n0).astype(c.tri.dtype)]); c.uv = np.concatenate([c.uv, c.uv[m]]); c.mat = np.r_[c.mat, np.full(m.sum(), 30)]; s.ip = np.arange(n0, len(c.P)); s.souffle_de(c)
+        W = c.W.tolil(); t = c.i['Head']; x = np.clip((.160 - np.abs(c.P[:, 0])) / .060, 0, 1); x = x * x * (3 - 2 * x)                # la bouche s'ouvre au milieu, ses coins restent fermés
+        for b in ('Lip_btm_C', 'Lip_btm_side_L', 'Lip_btm_side_R', 'Lip_top_side_L', 'Lip_top_side_R'): k = c.i[b]; w0 = W[:, k].toarray()[:, 0]; W[:, k] = (w0 * x)[:, None]; W[:, t] = (W[:, t].toarray()[:, 0] + w0 * (1 - x))[:, None]
+        c.W = W.tocsr()
         q = np.unique(c.tri[c.mat == 26]); q = q[(np.abs(c.P[q, 0]) < .47)]; s.icil = np.unique(c.tri[c.mat == 26]); L = np.abs(c.P[q, 0]); xs = np.linspace(.05, .44, 14); z = [np.median(c.P[q][np.abs(L - x) < .05][:, 2]) for x in xs]; s.zcil = lambda x: np.interp(np.abs(x), xs, z)
         s.ongle = {}
         for X in 'LR': w = c.poids('Index3_' + X) > .5; qq = c.P[w]; d = unit(c.o('Index3_' + X) - c.o('Index1_' + X)); zz = qq @ d; s.ongle[X] = qq[zz > zz.max() - .05].mean(0) + d * (zz.max() - zz[zz > zz.max() - .05].mean())
@@ -167,7 +170,7 @@ class Luna(Perso):
         if f <= 0: return
         k = s.icil; x = W[k, 0]; a = np.clip(1 - (np.abs(x) - .40) / .22, 0, 1); d = np.minimum(0, j.ligne(np.sign(x) * np.minimum(np.abs(x), .40), f, pente) + .01 - s.zcil(x)) * a; y0 = j.surf(x, s.zcil(x)); W[k, 1] += (j.surf(x, s.zcil(x) + d) - y0) * a; W[k, 2] += d
     def visage(s, bo, p, ferme):
-        o, l, z, h = {'ferme': (0, 0, .006, 0), 'petite': (.055, .012, .012, 0), 'grande': (.105, .03, .025, .004), 'rond': (.085, -.05, 0, .008), 'cri1': (.155, .045, .02, .02), 'cri2': (.19, .05, .02, .025), 'souffle': (.05, -.062, 0, .010)}[bo]; av = {'rond': -.02, 'souffle': -.05}.get(bo, 0); d = {'Lip_btm_C': (0, av, -o), 'Lip_top_C': (0, av, h), 'Teeth_Low': (0, .01, -o * .95 - .01)}
+        o, l, z, h = {'ferme': (0, 0, .006, 0), 'petite': (.055, .012, .012, 0), 'grande': (.105, .03, .025, .004), 'rond': (.075, -.030, 0, .008), 'cri1': (.112, .050, .028, .016), 'cri2': (.130, .056, .030, .020), 'souffle': (.05, -.062, 0, .010)}[bo]; av = {'rond': -.012, 'souffle': -.05}.get(bo, 0); d = {'Lip_btm_C': (0, av, -o), 'Lip_top_C': (0, av, h), 'Teeth_Low': (0, .065 * min(1, o * 12), -o * .66 - .01)}
         for x, k in (('L', 1), ('R', -1)): d['Lip_top_side_' + x] = (l * k, av * .7, z); d['Lip_btm_side_' + x] = (l * k, av * .7, z - .42 * o)
         src, pe = float(p['src'][0]), float(p['pente'][0])
         for x in 'LR': d['Brow1_' + x] = (0, 0, .065 * src - .065 * pe); d['Brow2_' + x] = (0, 0, .045 * src + .03 * pe)
@@ -244,15 +247,17 @@ class AnimErzo(AnimOs):
         s.S['crie'] = s.boucle(.8, cri, dict(bas=[((.010, 0, .008), 7, 0), ((0, 0, -.022), 2, 0)], gen=[(.14, 2, 0)], tete=[((1.6, 1., 1.3), 7, 0), ((2.2, 1.6, 1.), 1, .3)], av=[(1.2, 2, .4)], resp=[(.3, 2, 0)], her=[(.13, 5, 0)], pen=[(1.0, 1, 0)], UD=[((.02, -.02, .07), 2, 0), ((.01, 0, .02), 7, 0)], UG=[((-.02, -.02, .07), 2, .3), ((.01, 0, .02), 7, 1.)], FD=[((.02, -.03, .10), 2, -.4), ((.02, .01, .02), 7, .5)], FG=[((-.02, -.03, .10), 2, -.1), ((.02, .01, .02), 7, 1.5)], HD=[((.02, -.03, .08), 2, -.8)], HG=[((-.02, -.03, .08), 2, -.5)], mus=[((.25, .25), 2, 0)])); s.boucles.add('crie')
         s.S['crie_fin'] = s.suite(1.25, [(.28, .24, {**b('D', (.94, -.44, -1.20), H=(.12, -.66, -.66), P=(-.9, .1, -.3), main='moufle', ep=.1), **b('G', (.94, -.44, -1.12), H=(.12, -.66, -.64), P=(-.9, .1, -.3), main='moufle', ep=.1), 'bas': (0, 0, -.14), 'gen': .7, 'av': 9, 'tete': (2, 8, 1), 'to': (0, 0, 0), 'pente': .2, 'src': .2, 'pup': 1., 'her': .1, 'resp': -1.4, 'x': (0,) * 8, 'mus': (0, 0), 'jD': (.18, -.08, 0), 'jG': (.16, .06, 0)})], depart=cri, souffle=0, vie=.3)
 class Erzo(Perso):
-    Anim = AnimErzo; oeil = (4,); iris = np.array((.5, -.5)); taille = 1.35; pouce = (.9, .45); plis = (62, 78, 62); plis_pouce = (22, 40, 40); demi = [('Elbow_L', 'ForeArm_L'), ('Elbow_R', 'ForeArm_R'), ('Knee_L', 'Calf_L'), ('Knee_R', 'Calf_R')]; regard_cam = (.10, 0, -1.12); champ = 4.9; poids_x = np.array((.3, .2, .1, .2, .05, .05, .3, 0)); regard0 = (0., .02); pupille = 1.12; paup0 = 0.
+    Anim = AnimErzo; oeil = (4,); iris = np.array((.5, -.5)); taille = 1.35; pouce = (.9, .45); plis = (62, 78, 62); plis_pouce = (22, 40, 40); demi = [('Elbow_L', 'ForeArm_L'), ('Elbow_R', 'ForeArm_R'), ('Knee_L', 'Calf_L'), ('Knee_R', 'Calf_R')]; regard_cam = (.21, 0, -1.12); champ = 4.9; poids_x = np.array((.3, .2, .1, .2, .05, .05, .3, 0)); regard0 = (0., .02); pupille = 1.12; paup0 = 0.
     chaines = [((f'Hair_{a}_{x}', f'Hair1_{a}_{x}'), k, 34, .20, .5) for a, k in (('B', 46), ('S', 54), ('F', 62)) for x in 'LR'] + [(('Hair_C', 'Hair1_C'), 44, 32, .20, .5), (('Tail 1', 'Tail 2', 'Tail 3'), 70, 26, .24, .5)]
     def visage(s, bo, p, ferme):
         K = [k for k in s.formes_]; a, e, i_, o_, u_, ni, ba, ferm, col, las, inq = K[:11]; src, pe = float(p['src'][0]), float(p['pente'][0])
-        o, l, z, cr, F = {'ferme': (0, 0, 0, 0, {ni: .55}), 'petite': (.035, .01, .01, .01, {e: .9}), 'grande': (.10, .03, .03, .02, {a: 1.}), 'rond': (.09, -.05, .03, 0, {o_: 1.}), 'cri1': (.20, .06, .06, .05, {a: 1.}), 'cri2': (.25, .07, .07, .05, {a: 1.1}), 'souffle': (.03, -.05, .02, 0, {u_: 1.})}[bo]; av = {'rond': -.04}.get(bo, 0)
+        o, l, z, cr, F = {'ferme': (0, 0, 0, 0, {ni: .55}), 'petite': (.035, .01, .01, .01, {e: .9}), 'grande': (.10, .03, .03, .02, {a: 1.}), 'rond': (.09, -.05, .03, 0, {o_: 1.}), 'cri1': (.115, .075, .05, .045, {a: 1.1}), 'cri2': (.145, .085, .06, .045, {a: 1.2}), 'souffle': (.03, -.05, .02, 0, {u_: 1.})}[bo]; av = {'rond': -.04}.get(bo, 0)
         d = {}
         for X, k in (('L', 1), ('R', -1)): d['Jaw_.' + X] = (0, av, -o); d['Lip_C_.' + X] = (0, av, z); d['Lip_L_.' + X] = (-l * k, av, -.3 * o); d['Lip_R_.' + X] = (l * k, av * .5, -.25 * o + cr); d['Brow_' + X] = (0, 0, .07 * src - .03 * pe)
         f = max(ferme, float(p['pau'][0])); F = dict(F); F[ferm] = f; F[col] = max(0, pe) * .55 * (1 - f); F[inq] = max(0, -pe) * .8 * (1 - f); return d, {}, F
-    def prepare(s, c): s.formes_ = list(c.formes); s.souffle_de(c)
+    def prepare(s, c):
+        """Le museau est attaché aux dents du côté sans bouche : on le rattache à la tête, sinon il descend tout entier."""
+        W = c.W.tolil(); i, t = c.i['Teeth_Low_.L'], c.i['Head']; W[:, t] = W[:, t] + W[:, i]; W[:, i] = 0; c.W = W.tocsr(); s.formes_ = list(c.formes); s.souffle_de(c)
     def plus(s, j, p, R, dep, ech):
         for X, k in (('L', 0), ('R', 1)):
             m = float(p['mus'][k])
