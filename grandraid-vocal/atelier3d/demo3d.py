@@ -1,6 +1,7 @@
-"""Monte la vidéo d'essai : demo3d.py LISTE DOSSIER son.wav sortie.mp4 [hauteur]  (légendes dans <son>.txt : début fin texte)"""
+"""Monte la vidéo d'essai : demo3d.py LISTE DOSSIER son.wav sortie.mp4 [hauteur]  (légendes dans <son>.txt : début fin texte)
+LISTE vient de « apercu FICHE SON liste3d » : scène image yeux bouche [ancienne_scène image part] ; les trois derniers = fondu entre deux mouvements."""
 import sys, subprocess, os, numpy as np, cv2, skia
-ICI = os.path.dirname(os.path.abspath(__file__)); liste, dos, son, sortie = sys.argv[1:5]; H = int(sys.argv[5]) if len(sys.argv) > 5 else 1080; L = H * 4 // 3; IPS = 24
+ICI = os.path.dirname(os.path.abspath(__file__)); liste, dos, son, sortie = sys.argv[1:5]; H = int(sys.argv[5]) if len(sys.argv) > 5 else 1080; L = H * 4 // 3; IPS = 30
 leg = [l.strip().split(' ', 2) for l in open(son[:-4] + '.txt')]; pol = skia.Font(skia.Typeface.MakeFromFile(f'{ICI}/../../assets/fonts/Montserrat-Bold.ttf'), H * .036)
 yy, xx = np.mgrid[0:H, 0:L].astype(np.float32); r = np.hypot((xx - L / 2) / L, (yy - H * .45) / H)[..., None]; fond = np.float32([112, 88, 74]) * (1 - np.clip(r * 1.3, 0, 1)) + np.float32([44, 32, 28]) * np.clip(r * 1.3, 0, 1)
 o_ = np.exp(-((xx - L * .5) / (L * .17)) ** 2 - ((yy - H * .955) / (H * .022)) ** 2)[..., None]; fond *= 1 - .55 * o_; cache = {}
@@ -11,7 +12,9 @@ def perso(n):
     return cache[n]
 f = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{L}x{H}', '-r', str(IPS), '-i', '-', '-i', son, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', '16', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', sortie], stdin=subprocess.PIPE); bandes = {}
 for i, x in enumerate(open(liste)):
-    c, a = perso(x.strip().replace(' ', '_')); h, l = c.shape[:2]; X, Y = (L - l) // 2, H - h - int(H * .025); o = fond.copy(); o[Y:Y + h, X:X + l] = o[Y:Y + h, X:X + l] * a + c; o = np.clip(o, 0, 255).astype(np.uint8)
+    m = x.split(); c, a = perso('_'.join(m[:4]))
+    if len(m) > 4: c2, a2 = perso('_'.join(m[4:6] + ['0', '0'])); w = int(m[6]) / 4; c, a = c * (1 - w) + c2 * w, a * (1 - w) + a2 * w
+    h, l = c.shape[:2]; X, Y = (L - l) // 2, H - h - int(H * .025); o = fond.copy(); o[Y:Y + h, X:X + l] = o[Y:Y + h, X:X + l] * a + c; o = np.clip(o, 0, 255).astype(np.uint8)
     for d, g, t in leg:
         if float(d) <= i / IPS < float(g):
             if t not in bandes:

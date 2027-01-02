@@ -4,8 +4,6 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 ICI = os.path.dirname(os.path.abspath(__file__)); E, Z0 = 4., 3.05
 DOIGTS = ('Index', 'Middle', 'Ring', 'Pinky', 'Thumb')
-# ouverture de chaque doigt (0 = plié, 1 = tendu) et angle pour resserrer les doigts tendus
-MAINS = dict(poing=((0, 0, 0, 0, 0), (0, 0, 0, 0, 0)), ouverte=((.96, .9, .88, .9, .85), (-16, -4, 4, 14, 0)), pouce=((0, 0, 0, 0, 1.), (0, 0, 0, 0, 12)), pointe=((1., .05, 0, 0, .15), (-34, 0, 0, 0, 0)))
 def rep(P): return P * (-E, E, E) - (0, 0, Z0)
 class Corps:
     def __init__(s, cle):
@@ -47,10 +45,18 @@ class Corps:
         R = np.array(R); d = np.gradient(R, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]; N = np.cross(B - A, C - B); N = N / (np.linalg.norm(N) + 1e-9); return R, d, N
     def long(s, V, *os_): R, d, N = s.axe(*os_); i = np.linalg.norm(V[:, None] - R[None], axis=-1).argmin(1); q = V - R[i]; b = np.cross(d, N); return i, np.stack([(q * d[i]).sum(1), q @ N, (q * b[i]).sum(1)], 1)
     def suit(s, r, *os_): R, d, N = s.axe(*os_); i, q = r; b = np.cross(d, N); return R[i] + q[:, :1] * d[i] + q[:, 1:2] * N + q[:, 2:] * b[i]
-    def main(s, c, nom):
-        """Points du gant pour une pose de main (mélange des deux poses d'origine, doigt par doigt), repère de la main baissée."""
-        o, ang = MAINS[nom]; f, p, l = c['plan']; V = c['ouverte'].copy()
-        for j, a in enumerate(ang):
-            if a:
-                w = np.radians(a) * (c['tt'][j] * np.where(c['doigt'][j] > .5, 1, 0) * np.clip((c['doigt'][j] - .5) * 4, 0, 1)); q = c['ouverte'] - c['Kd'][j]; x, y = q @ f, q @ l; cs, sn = np.cos(w), np.sin(w); V += ((x * cs - y * sn) - x)[:, None] * f + ((x * sn + y * cs) - y)[:, None] * l
-        k = (np.array(o)[:, None] * c['doigt']).sum(0)[:, None]; return c['pliee'] * (1 - k) + V * k
+    def doigts(s, c):
+        """Chaque doigt tendu : axe, points le long de l'axe, épaisseur, côté (pour le plier phalange par phalange)."""
+        f, p, l = c['plan']; W = c['os'][2]; q = c['ouverte'] - W; c['dg'] = []; g = c['doigt']
+        for j, n in enumerate(DOIGTS):
+            bout = {'Index': (.73, .43), 'Middle': (.90, .20), 'Ring': (.87, -.16), 'Pinky': (.68, -.41), 'Thumb': (.22, .60)}[n]; k = np.array(((c['Kd'][j] - W) @ f, (c['Kd'][j] - W) @ l)) if n != 'Thumb' else np.array((.10, .24)); e2 = np.array(bout) - k; L = np.linalg.norm(e2); e2 /= L; e = e2[0] * f + e2[1] * l; t = -e2[1] * f + e2[0] * l
+            w = np.clip((g[j] - .40) / .25, 0, 1); d = q - k[0] * f - k[1] * l; a = d @ e; dans = (w > .9) & (a > .12); p0 = np.median(d[dans] @ p); c['dg'].append(dict(w=w, a=a, n=d @ p - p0, t=d @ t, e=e, tt=t, o=W + k[0] * f + k[1] * l + p0 * p, L=L))
+    def main(s, c, o, ang):
+        """Gant pour une ouverture donnée de chaque doigt (0 plié, 1 tendu), dans le repère de la main baissée."""
+        if 'dg' not in c: s.doigts(c)
+        f, p, l = c['plan']; V = c['ouverte'].copy(); o = np.clip(np.asarray(o, float), 0, 1.05)
+        for j, h in enumerate(c['dg']):
+            x = 1 - o[j]; z = np.radians(ang[j]) * min(1, max(0, o[j] * 1.5)); pouce = j == 4; L = h['L']; T = np.radians((34, 40, 0) if pouce else (72, 88, 52)) * x; A = np.array((.06, .20, 9.) if pouce else (.03, .40 * L + .03, .72 * L + .03)); u = np.linspace(-.05, L + .12, 60); ph = sum(t * (lambda v: v * v * (3 - 2 * v))(np.clip((u - a0) / .07 + .5, 0, 1)) for t, a0 in zip(T, A)); du = u[1] - u[0]; cx = np.r_[0, np.cumsum(np.cos(ph[:-1]) * du)] + u[0]; cy = np.r_[0, np.cumsum(np.sin(ph[:-1]) * du)]
+            a = np.clip(h['a'], u[0], u[-1]); P_ = np.interp(a, u, ph); X = np.interp(a, u, cx) + (h['a'] - a) - np.sin(P_) * h['n']; Y = np.interp(a, u, cy) + np.cos(P_) * h['n']; e = math.cos(z) * h['e'] + math.sin(z) * h['tt']; t = -math.sin(z) * h['e'] + math.cos(z) * h['tt']
+            R = h['o'] + X[:, None] * e + Y[:, None] * p + h['t'][:, None] * t; r = np.clip(h['a'] / .10 + .3, 0, 1)[:, None] * h['w'][:, None]; V = V + (R - c['ouverte']) * r
+        k = (np.clip(o / .34, 0, 1)[:, None] * c['doigt']).sum(0)[:, None]; k = k * k * (3 - 2 * k); return c['pliee'] * (1 - k) + V * k
