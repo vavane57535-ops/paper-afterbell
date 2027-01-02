@@ -26,7 +26,7 @@ def boite(f): a = lis(f)[..., 3] > 6; y, x = np.nonzero(a.any(1))[0], np.nonzero
 toutes = [f'{dos}/{n}_{i:03}.png' for n, s in S.items() for i in range(s['images'])]
 with ThreadPoolExecutor(4) as E: B = np.array(list(E.map(boite, toutes)))
 X0, Y0 = B[:, :2].min(0) // 2 * 2; X1, Y1 = X0 + (B[:, 2].max() - X0 + 1) // 2 * 2, Y0 + (B[:, 3].max() - Y0 + 1) // 2 * 2; L, H = int(X1 - X0), int(Y1 - Y0)
-DEC = []; VIG = {}
+DEC = []; VIG = {}; RANGE = []
 def scene(n):
     N = S[n]['images']; M = {}
     for f in glob.glob(f'{dos}/{n}_[0-9][0-9][0-9]_*.png'):
@@ -48,6 +48,33 @@ def scene(n):
             DEC.append((n, i, paire[0], *d))
             for k, x, y, q, c in Q:                                                # seuls les points vraiment recalculés bougent
                 x2, y2 = x + min(d[0], 0), y + min(d[1], 0); hh, ww = q.shape[0] + abs(d[1]), q.shape[1] + abs(d[0]); o = B0[y2 + 2:y2 + 2 + hh, x2 + 2:x2 + 2 + ww].copy(); yy, xx = np.nonzero(c); o[yy + max(d[1], 0), xx + max(d[0], 0)] = q[yy, xx]; ox, oy = max(0, -x2), max(0, -y2); o = o[oy:, ox:]; M[i, k] = M[i, k][0], x2 + ox, y2 + oy; im[i, k] = o.clip(0, 255).astype(np.uint8)
+    for i in range(N):                                                             # bouche et paupières calculées ensemble : un bout de paupière rangé avec la bouche (ou l'inverse) retourne à sa place
+        if (i, 'b3') not in M: continue
+        def plein(k):
+            _, x, y = M[i, k]; q = im[i, k]; ax, ay = max(0, -x), max(0, -y); q = q[ay:, ax:]; x, y = x + ax, y + ay; q = q[3:H - y - 3, 3:L - x - 3][:-3, :-3]; x += 3; y += 3; c = base[i].copy(); c[y:y + q.shape[0], x:x + q.shape[1]] = q; return c      # sans le bord du morceau, moins net
+        ecart = lambda c: np.where(np.maximum(c[..., 3], base[i][..., 3]) > 6, np.abs(c.astype(int) - base[i].astype(int)).max(2), 0)
+        seule = cv2.morphologyEx((ecart(plein('b3')) > 8).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)); nb, lab, st, _ = cv2.connectedComponentsWithStats(seule, connectivity=8)
+        if nb < 2: continue
+        bouche = cv2.dilate((st[lab][..., 4] * (lab > 0) >= 25).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0                # b3 est calculée seule : là où elle change quelque chose, c'est la bouche
+        zone = np.zeros_like(seule)
+        for k in ('y1', 'y2'):
+            if (i, k) in M: zone |= cv2.morphologyEx((ecart(plein(k)) > 8).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        zone = cv2.morphologyEx(zone, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))) > 0             # les yeux, trous bouchés
+        for kb, ky in (('b1', 'y1'), ('b2', 'y2')):
+            if (i, kb) not in M or (i, ky) not in M: continue
+            cb, cy = plein(kb), plein(ky); mb, my_ = ecart(cb) > 0, ecart(cy) > 0; vers = mb & ~bouche & zone                          # bouts de paupière partis avec la bouche
+            oeil = cv2.morphologyEx((my_ & (ecart(cy) > 8)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)); nb, lab, st, _ = cv2.connectedComponentsWithStats(oeil, connectivity=8); retour = np.zeros_like(mb)
+            for j in range(1, nb):                                                 # bouts de bouche partis avec la paupière : îlots entièrement dans la bouche et entourés par elle
+                z = lab == j
+                if st[j, 4] < .3 * st[1:, 4].max() and bouche[z].all():
+                    tour = (cv2.dilate(z.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & ~z
+                    if (ecart(cb)[tour] > 8).mean() > .6: retour |= z
+            RANGE.append((n, i, kb, int((vers & (ecart(cb) > 8)).sum()), int(retour.sum())))
+            o1, o2 = cb.copy(), cy.copy(); o2[vers] = cb[vers]; o1[vers] = base[i][vers]; o1[retour] = cy[retour]; o2[retour] = base[i][retour]
+            for k, o in ((kb, o1), (ky, o2)):
+                y_, x_ = np.nonzero((o != base[i]).any(2))
+                if not len(y_): continue
+                x0, y0, x1, y1 = max(0, x_.min() - 6), max(0, y_.min() - 6), min(L, x_.max() + 7), min(H, y_.max() + 7); M[i, k] = M[i, k][0], int(x0), int(y0); im[i, k] = o[y0:y1, x0:x1]
     for g in 'by':                                                                 # une fenêtre de taille fixe par groupe, qui suit la tête
         R = np.full((N, 4), np.nan)
         for (i, k), (_, x, y) in M.items():
@@ -82,7 +109,7 @@ carre = lambda x0, y0, x1, y1: [int(max(0, x0)), int(max(0, y0)), int(min(L, x1)
 tete = carre(cx - .36 * hc, c[1] - .03 * hc, cx + .36 * hc, cy + .27 * hc); buste = carre(cx - .46 * hc, c[1] - .03 * hc, cx + .46 * hc, cy + .46 * hc)
 fiche = dict(cle=cle, nom=INFO[cle][0], couleur=INFO[cle][1], l=L, h=H, corps=c, tete=tete, buste=buste, ips=plan['ips'], gestes=plan['gestes'], scenes=idx, passages=P); j = json.dumps(fiche, ensure_ascii=False, separators=(',', ':')).encode()
 import zlib; z = zlib.compress(j, 9); open(sortie, 'wb').write(b'GRV3' + struct.pack('<III', len(z), len(j), zlib.crc32(data)) + z + data)
-print(len(DEC), 'morceaux recalés', {k: [d[3:] for d in DEC].count(k) for k in {d[3:] for d in DEC}}); print(cle, f'{L}×{H}', 'corps', c, 'tête', tete, 'buste', buste, {k: f'{v / 1e6:.2f} Mo' for k, v in t.items()}, f'total {os.path.getsize(sortie) / 1e6:.2f} Mo, {len(toutes)} images')
+print(len(RANGE), 'visages triés, points de paupière rendus :', sum(r[3] for r in RANGE), ', points de bouche rendus :', sum(r[4] for r in RANGE)); print(len(DEC), 'morceaux recalés', {k: [d[3:] for d in DEC].count(k) for k in {d[3:] for d in DEC}}); print(cle, f'{L}×{H}', 'corps', c, 'tête', tete, 'buste', buste, {k: f'{v / 1e6:.2f} Mo' for k, v in t.items()}, f'total {os.path.getsize(sortie) / 1e6:.2f} Mo, {len(toutes)} images')
 # vignettes pour la page des réglages
 d = os.path.splitext(sortie)[0]; os.makedirs(d, exist_ok=True); x0, y0, x1, y1 = [v + o for v, o in zip(tete, (X0, Y0, X0, Y0))]
 def colle(k): b = lis(f'{dos}/repos_000.png'); x, y, q = VIG[k]; x, y = x + X0, y + Y0; b[y:y + q.shape[0], x:x + q.shape[1]] = q; return b

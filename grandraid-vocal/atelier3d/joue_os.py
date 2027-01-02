@@ -112,7 +112,7 @@ class JeuOs:
         W = K.retouche(s, W, p, bo); s._p = p; D = s.corps({**p, '_face': (dep, rt)}); return c.peau(W, D), p, D, bo
     def uv(s, p):
         """L'iris suit le regard (et reste tourné vers nous quand la tête tourne)."""
-        u = s.c.uv.copy(); k = s.uv_oeil; r = p['reg']; dx = s.K.regard0[0] * s.cote_o + .030 * r[0] - .0016 * p['tete'][0]; dz = np.full(len(dx), s.K.regard0[1] + .030 * r[1]); t = s.K.pupille * float(p['pup'][0]); v = u[k] - s.K.iris - np.einsum('nij,nj->ni', s.Juv, np.stack([dx, dz], 1))[:, None]; u[k] = s.K.iris + np.clip(v / t, -.49, .49); return u
+        u = s.c.uv.copy(); k = s.uv_oeil; r = p['reg']; dx = (s.K.regard0[0] + s.K.ecart_cri * (1 - min(float(p['pup'][0]), 1.))) * s.cote_o + .030 * r[0] - .0016 * p['tete'][0]; dz = np.full(len(dx), s.K.regard0[1] + .030 * r[1] + s.K.baisse_cri * (1 - min(float(p['pup'][0]), 1.))); t = s.K.pupille * float(p['pup'][0]); v = u[k] - s.K.iris - np.einsum('nij,nj->ni', s.Juv, np.stack([dx, dz], 1))[:, None]; u[k] = s.K.iris + np.clip(v / t, -.49, .49); return u
     # ---- passages d'un mouvement à l'autre (même principe que joue3d.py)
     def traits(s, nom):
         R = s.S[nom]; n = len(R['pen']); X = []; c = s.c; nz = ('Head', 'Hips', 'ForeArm_L', 'ForeArm_R', 'Hand_L', 'Hand_R', 'Foot_L', 'Foot_R')

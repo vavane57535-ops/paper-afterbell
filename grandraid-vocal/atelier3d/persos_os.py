@@ -14,7 +14,7 @@ class AnimOs(Anim):
         return s.S[nom]
 def moyen(c, a): return lambda *n: c.poids(*[x for x in n if x in c.i])
 class Perso:
-    pose_base = {}; chaines = []; taille = 1.; pouce = (.7, .7); plis = (72, 92, 55); plis_pouce = (18, 42, 50); demi = []; oeil = (2,); iris = np.array((.5, -.5)); pupille = 1.1; regard0 = (0., 0.); paupiere = None; paup0 = 0.; poids_x = np.zeros(8); regard_cam = (.10, 0, -1.12); champ = 4.9; poils = ()
+    pose_base = {}; chaines = []; taille = 1.; pouce = (.7, .7); plis = (72, 92, 55); plis_pouce = (18, 42, 50); demi = []; oeil = (2,); iris = np.array((.5, -.5)); pupille = 1.1; regard0 = (0., 0.); ecart_cri = 0.; baisse_cri = 0.; paupiere = None; paup0 = 0.; poids_x = np.zeros(8); regard_cam = (.10, 0, -1.12); champ = 4.9; poils = ()
     def __init__(s): pass
     def prepare(s, c): s.souffle_de(c)
     def souffle_de(s, c): w = c.poids('Spine1'); s.souffle_poitrine = w * (c.P[:, 2] < c.o('Head')[2]); s.axe_poitrine = c.o('Spine1') * (1, 1, 1) + (0, 0, .15)
@@ -80,7 +80,7 @@ class AnimInk(AnimOs):
 MAINS['serree'] = ((.55, .50, .48, .46, .5), (2, 1, -1, -3, 0))
 MAINS['pense'] = ((.42, .10, .05, .03, .75), (-10, 0, 0, 0, 0))
 class Ink(Perso):
-    Anim = AnimInk; oeil = (2,); iris = np.array((.5, -.5)); demi = [('Elbow_L', 'ForeArm_L'), ('Elbow_R', 'ForeArm_R'), ('Knee_L', 'Calf_L'), ('Knee_R', 'Calf_R')]; poids_x = np.array((.1, .1, 0, 0, .5, .5, 0, 0)); regard0 = (.008, .055); pupille = 1.22; paup0 = .46
+    Anim = AnimInk; oeil = (2,); iris = np.array((.5, -.5)); demi = [('Elbow_L', 'ForeArm_L'), ('Elbow_R', 'ForeArm_R'), ('Knee_L', 'Calf_L'), ('Knee_R', 'Calf_R')]; poids_x = np.array((.1, .1, 0, 0, .5, .5, 0, 0)); regard0 = (.008, .055); ecart_cri = .28; baisse_cri = -.12; pupille = 1.22; paup0 = .46
     chaines = [(('Needle_A_C', 'Needle1_A_C'), 62, 30, .22, .5)] + [((f'Needle_{a}_{x}', f'Needle1_{a}_{x}'), k, 32, .24, .5) for a, k in (('B', 58), ('C', 44), ('D', 50)) for x in 'LR'] + [((f'Ear_{x}',), 180, 20, .2, .4) for x in 'LR'] + [((f'Wing_{x}',), 90, 24, .2, .5) for x in 'LR'] + [(('Tail',), 110, 24, .2, .5), (('Fur', 'Fur1'), 120, 14, .12, .6)]
     def paupiere(s, c): return np.where((c.poids('Eyelid_bones', 'EyeLidUp1_L', 'EyeLidUp2_L', 'EyeLidUp_C', 'EyeLidUp1_R', 'EyeLidUp2_R') > .5) & (c.P[:, 2] > -.695) & (c.P[:, 1] < -.05))[0]
     def visage(s, bo, p, ferme):
@@ -153,7 +153,7 @@ class AnimLuna(AnimOs):
         s.S['souffle'] = s.boucle(1., vent, dict(av=[(.8, 1, 0)], tete=[((1., 1., .6), 1, .4), ((.3, .3, .3), 6, 0)], resp=[(-.3, 1, 0)], FD=[((.01, .01, .01), 2, 0)], ta=vague((3, 4, 5, 6, 7), 1, 0), x=[((.15, 0, 0, 0, 0, .12, 0, 0), 3, 0)])); s.boucles.add('souffle')
         s.S['souffle_fin'] = s.suite(1.3, [(.10, .09, {'x': (0, 0, 0, 0, 0, .8, 0, 1.)}), (.34, .22, {'av': 1, 'tete': (6, -2, 4), 'resp': 1., 'src': .6, 'pau': .5, 'x': (0, 0, 0, 0, 0, 0, 0, 1.)}), (.80, .12, {'x': (0, 0, 0, 0, 0, 0, 0, 0), 'pau': .1}), (1.0, .14, {'x': (1.4, 0, 0, 0, 0, 0, 0, 0)})], depart=vent, souffle=0, vie=.3)
 class Luna(Perso):
-    Anim = AnimLuna; oeil = (15,); iris = np.array((.5, 1.5)); demi = [('Elbow_L', 'ForeArm_L'), ('Elbow_R', 'ForeArm_R'), ('Knee_L', 'Calf_L'), ('Knee_R', 'Calf_R')]; poids_x = np.array((.1, .2, .2, .2, .5, .3, .2, .2)); pupille = 1.12; paup0 = .30; regard0 = (0, .0)
+    Anim = AnimLuna; oeil = (15,); iris = np.array((.5, 1.5)); demi = [('Elbow_L', 'ForeArm_L'), ('Elbow_R', 'ForeArm_R'), ('Knee_L', 'Calf_L'), ('Knee_R', 'Calf_R')]; poids_x = np.array((.1, .2, .2, .2, .5, .3, .2, .2)); pupille = 1.12; ecart_cri = .16; baisse_cri = .06; paup0 = .30; regard0 = (0, .0)
     chaines = [((f'Hair1_{x}', f'Hair2_{x}'), k, 30, .24, .45) for x, k in (('F', 62), ('B', 48), ('R', 54), ('L', 54))] + [((f'Ear_{x}',), 200, 18, .18, .4) for x in 'LR'] + [((f'Skirt1_{x}', f'Skirt2_{x}'), 90, 22, .16, .6) for x in 'LR']
     def prepare(s, c):
         """Le modèle n'a pas de paupières : on en fait avec la surface de l'œil, juste devant."""
@@ -201,7 +201,7 @@ class Luna(Perso):
         for k, (P, r, h, v) in enumerate(s.feux(j, nom, i, p, D)):
             vis = h > .03; O.met(A['f'][k], O.T(*P) if vis else None, vis)
             if vis: O.flamme_forme(A['f'][k], r, h, (t * tours) % 1, v, k * 1.7)
-            e = 1.9 * h + .10; O.met(A['h'][k], O.T(P[0], P[1] + .30, P[2] + h * .4, e=e) if vis else None, vis); O.halo_force(A['h'][k], .42 * min(1, h * 5) * (1 + .08 * math.sin(2 * math.pi * 5 * t * tours))); A['l'][k].location = (P[0], P[1] - .05, P[2] + .5 * h + .05); A['l'][k].data.energy = (9 * min(1, h * 4) + 7 * max(0, h - .3)) * (1 + .10 * math.sin(2 * math.pi * 4 * t * tours + k)) if vis else 0.
+            e = 1.9 * h + .10; O.met(A['h'][k], O.T(P[0], P[1] + .30 + 2.4 * max(0., h - .25), P[2] + h * .4, e=e) if vis else None, vis); O.halo_force(A['h'][k], .42 * min(1, h * 5) * (1 + .08 * math.sin(2 * math.pi * 5 * t * tours))); A['l'][k].location = (P[0], P[1] - .05, P[2] + .5 * h + .05); A['l'][k].data.energy = (9 * min(1, h * 4) + 7 * max(0, h - .3)) * (1 + .10 * math.sin(2 * math.pi * 4 * t * tours + k)) if vis else 0.
         # fumée quand la bougie s'éteint
         f = float(x[7]); P = s.bout(j, D, 'D')
         for k, o in enumerate(A['fu']): a = (i - 3 - 3 * k) / 22.; v = nom == 'souffle_fin' and 0 < a < 1; O.met(o, O.T(P[0] + .07 * math.sin(5 * a + k), P[1], P[2] + .04 + .62 * a, e=(.022 + .07 * a) * min(1, a * 6) * (1 - a) ** .5 + 1e-4) if v else None, v)
