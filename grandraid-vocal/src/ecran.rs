@@ -1,11 +1,11 @@
 //! Les persos à l'écran : une petite fenêtre transparente par perso, toujours au-dessus, que les clics traversent.
-//! Rien n'est injecté dans le jeu. Le fil dort tant que personne ne parle ; parler = échanger une image déjà prête
-//! et déplacer la fenêtre de quelques pixels.
+//! Rien n'est injecté dans le jeu. Un seul réveil par image pour tout le monde ; il recopie des images déjà prêtes.
 
-use crate::{anime::{Anime, Style}, config::{Afficher, SiMuet}, perso::{self, Cadrage, Demande, Jeu, Source, Texte}, salon::{Partage, MICRO}, systeme::{self, l}};
+use crate::{anime::{Anime, Style}, config::{Afficher, Config, Repos, SiMuet}, film::{Atelier, Film, Tampon}, perso::{self, Cadrage, Cle, Jeu}, salon::{Partage, MICRO}, systeme::{self, l}};
+use marionnette::joue::{Image, Joue};
 use std::{cell::RefCell, ffi::c_void, ptr::{null, null_mut}, sync::{atomic::Ordering::Relaxed, Arc}};
-use voix::Etat;
-use windows_sys::Win32::{Foundation::*, Graphics::Gdi::*, System::{LibraryLoader::GetModuleHandleW, Threading::{CreateEventW, SetEvent, INFINITE}}, UI::{Accessibility::{SetWinEventHook, HWINEVENTHOOK}, Input::KeyboardAndMouse::*, Shell::*, WindowsAndMessaging::*}};
+use voix::{Etat, Forme};
+use windows_sys::Win32::{Foundation::*, Graphics::Gdi::*, System::{LibraryLoader::GetModuleHandleW, Threading::*}, UI::{Accessibility::{SetWinEventHook, HWINEVENTHOOK}, Input::KeyboardAndMouse::*, Shell::*, WindowsAndMessaging::*}};
 
 pub const CLASSE_MAITRE: &str = "GrandRaidVocalMaitre";
 const CLASSE_PERSO: &str = "GrandRaidVocalPerso";
@@ -65,54 +65,133 @@ impl Toile {
 }
 impl Drop for Toile { fn drop(&mut self) { unsafe { SelectObject(self.dc, self.avant); DeleteObject(self.bmp); DeleteDC(self.dc); } } }
 
-/// Pseudo dessiné par Windows, rendu sous forme de masque.
+/// Pseudo dessiné par Windows : blanc, contour noir, prêt à poser.
+struct Texte { l: usize, h: usize, px: Vec<u32> }
 fn texte(t: &str, px: i32) -> Option<Texte> {
     unsafe {
         let f = CreateFontW(-px, 0, 0, 0, FW_BOLD as i32, 0, 0, 0, DEFAULT_CHARSET as u32, 0, 0, ANTIALIASED_QUALITY as u32, 0, l("Segoe UI").as_ptr());
         let m: Vec<u16> = t.chars().take(32).collect::<String>().encode_utf16().collect();
-        let mut essai = Toile::new(4, 4)?;
-        let _ = essai.px();
+        let essai = Toile::new(4, 4)?;
         let a = SelectObject(essai.dc, f);
         let mut s = SIZE { cx: 0, cy: 0 };
         GetTextExtentPoint32W(essai.dc, m.as_ptr(), m.len() as i32, &mut s);
         SelectObject(essai.dc, a);
-        let (w, h) = ((s.cx + 8).clamp(8, 900) as usize, (s.cy + 4).clamp(8, 200) as usize);
+        let (w, h) = ((s.cx + 8).clamp(8, 900) as usize, (s.cy + 6).clamp(8, 200) as usize);
         let mut c = Toile::new(w, h)?;
         let a = SelectObject(c.dc, f);
         SetTextColor(c.dc, 0xFFFFFF);
         SetBkMode(c.dc, TRANSPARENT as i32);
-        TextOutW(c.dc, 4, 2, m.as_ptr(), m.len() as i32);
+        TextOutW(c.dc, 4, 3, m.as_ptr(), m.len() as i32);
         GdiFlush();
         SelectObject(c.dc, a);
         DeleteObject(f);
-        Some(Texte { l: w, h, a: c.px().iter().map(|p| (p >> 8 & 255) as u8).collect() })
+        let v: Vec<u32> = c.px().iter().map(|p| p >> 8 & 255).collect();
+        let lit = |x: isize, y: isize| if x >= 0 && y >= 0 && (x as usize) < w && (y as usize) < h { v[y as usize * w + x as usize] } else { 0 };
+        let px = (0..h as isize).flat_map(|y| (0..w as isize).map(move |x| (x, y))).map(|(x, y)| {
+            let mut o = 0;
+            for j in -2isize..=2 { for i in -2isize..=2 { if i * i + j * j <= 5 { o = o.max(lit(x + i, y + j)) } } }
+            let b = lit(x, y);
+            o << 24 | b << 16 | b << 8 | b
+        }).collect();
+        Some(Texte { l: w, h, px })
     }
 }
 
-struct Fen { h: HWND, id: u64, demande: Demande, jeu: Jeu, toile: Toile, anime: Anime, place: [i32; 2], opacite: f32, muet: bool, visible: bool, montre: Option<(u8, bool, u8)>, pos: (i32, i32), dernier: f64, parlait: f64, prise: Option<(i32, i32)> }
+/// Ce qu'une fenêtre montre : un perso animé, ou des images PNG.
+enum Corps { Film { film: Arc<Film>, joue: Box<Joue>, im: Image }, Png { jeu: Jeu, cle: Cle, anime: Anime } }
+impl Corps {
+    fn cle(&self) -> &Cle { match self { Corps::Film { film, .. } => &film.cle, Corps::Png { cle, .. } => cle } }
+    fn taille(&self) -> (usize, usize) { match self { Corps::Film { film, .. } => (film.l, film.h), Corps::Png { jeu, .. } => (jeu.l, jeu.h) } }
+    /// milieu des pieds, largeur et hauteur du corps
+    fn repere(&self) -> ([i32; 2], [i32; 2]) { match self { Corps::Film { film, .. } => (film.ancre, film.corps), Corps::Png { jeu, .. } => ([jeu.l as i32 / 2, jeu.h as i32], [jeu.l as i32, jeu.h as i32]) } }
+}
+
+#[derive(Clone, PartialEq)]
+struct Aspect { miroir: bool, nom: Option<String> }
+
+struct Fen {
+    h: HWND, id: u64, corps: Option<Corps>,
+    /// la taille ou le perso demandés, et à partir de quand on les prépare (pas à chaque cran de molette)
+    voulu: Cle, des: f64, attente: Option<Arc<Film>>,
+    aspect: Aspect, texte: Option<Texte>, toile: Option<Toile>, ech: f32, feuille: Vec<u32>,
+    place: [i32; 2], opacite: f32, muet: bool, visible: bool, sale: bool, montre: Option<(Image, u8)>, pos: (i32, i32), tic: u64, parlait: f64, prise: Option<(i32, i32)>,
+}
 impl Drop for Fen { fn drop(&mut self) { unsafe { DestroyWindow(self.h); } } }
 
 impl Fen {
-    fn coin(&self, dx: f32, dy: f32) -> (i32, i32) { let t = self.demande.hauteur as f32; (self.place[0] - self.jeu.l as i32 / 2 + (dx * t).round() as i32, self.place[1] - self.jeu.h as i32 + (dy * t).round() as i32) }
-    fn peint(&mut self, vue: u8, gris: bool, edition: bool, alpha: u8, (x, y): (i32, i32)) {
-        let src = if gris { &self.jeu.gris } else { &self.jeu.vues[vue as usize] };
-        let (w, h) = (self.toile.l, self.toile.h);
-        let d = unsafe { std::slice::from_raw_parts_mut(self.toile.bits, w * h) };
+    /// Largeur et hauteur du corps à l'écran (sans les bras écartés ni les objets autour)
+    fn dims(&self) -> [i32; 2] { self.corps.as_ref().map_or([self.voulu.hauteur as i32 * 2 / 3, self.voulu.hauteur as i32], |c| c.repere().1.map(|v| (v as f32 * self.ech) as i32)) }
+    fn coin(&self, dx: f32, dy: f32) -> (i32, i32) {
+        let (Some(c), Some(t)) = (&self.corps, &self.toile) else { return (self.place[0], self.place[1]) };
+        let ([ax, ay], (cl, _)) = (c.repere().0, c.taille());
+        let marge = (t.l as f32 - cl as f32 * self.ech) / 2.0;
+        let ax = if self.aspect.miroir { cl as i32 - ax } else { ax } as f32 * self.ech + marge;
+        let bande = self.texte.as_ref().map_or(0, |t| t.h as i32);
+        let k = self.voulu.hauteur as f32;
+        (self.place[0] - ax.round() as i32 + (dx * k).round() as i32, self.place[1] - (ay as f32 * self.ech).round() as i32 - bande + (dy * k).round() as i32)
+    }
+    /// Recrée la toile quand la taille ou le pseudo changent.
+    fn cale(&mut self) -> bool {
+        let Some(c) = &self.corps else { return false };
+        self.ech = self.voulu.hauteur as f32 / c.cle().hauteur as f32;
+        if c.cle().cadrage != self.voulu.cadrage { self.ech = 1.0 }
+        let (cl, ch) = c.taille();
+        let (w, h) = ((cl as f32 * self.ech).round().max(1.0) as usize, (ch as f32 * self.ech).round().max(1.0) as usize);
+        self.texte = self.aspect.nom.as_ref().and_then(|n| texte(n, (self.voulu.hauteur as i32 * 8 / 100).clamp(13, 44)));
+        let (tl, th) = self.texte.as_ref().map_or((w, h), |t| (w.max(t.l), h + t.h));
+        if self.toile.as_ref().is_none_or(|t| (t.l, t.h) != (tl, th)) { self.toile = Toile::new(tl, th) }
+        (self.sale, self.montre) = (true, None);
+        self.toile.is_some()
+    }
+    /// Recopie l'image en cours dans la toile et la donne à Windows.
+    fn peint(&mut self, im: Image, edition: bool, alpha: u8, (x, y): (i32, i32), tampon: &mut Tampon) {
+        let (Some(c), Some(toile)) = (&self.corps, &mut self.toile) else { return };
+        let (cl, ch) = c.taille();
+        let (w, h) = (toile.l, toile.h);
+        let bande = self.texte.as_ref().map_or(0, |t| t.h);
+        let direct = w == cl && h == ch + bande;
+        let src: &mut [u32] = if direct { &mut unsafe { std::slice::from_raw_parts_mut(toile.bits, w * h) }[..cl * ch] } else { self.feuille.resize(cl * ch, 0); &mut self.feuille };
+        match c {
+            Corps::Film { film, .. } => if !film.compose(&im, self.aspect.miroir, src, tampon) { return },
+            Corps::Png { jeu, .. } => { src.copy_from_slice(&jeu.vues[im.scene as usize]); if self.aspect.miroir { for l in src.chunks_exact_mut(cl) { l.reverse() } } }
+        }
+        if self.muet { for p in src.iter_mut() { if *p != 0 { let a = *p >> 24; let g = (((*p >> 16 & 255) * 77 + (*p >> 8 & 255) * 150 + (*p & 255) * 29) >> 8) * 3 / 4; *p = a << 24 | g << 16 | g << 8 | g } } }
+        let d = unsafe { std::slice::from_raw_parts_mut(toile.bits, w * h) };
+        if !direct {
+            d.fill(0);
+            let (dl, dh) = (((cl as f32 * self.ech).round() as usize).min(w), h - bande);
+            let (ox, pas) = ((w - dl) / 2, (cl as f32 / dl.max(1) as f32, ch as f32 / dh.max(1) as f32));
+            if dl == cl && dh == ch { for y in 0..ch { d[y * w + ox..][..cl].copy_from_slice(&self.feuille[y * cl..(y + 1) * cl]) } }
+            else {
+                // pendant qu'on change la taille : on étire l'image en attendant les vraies
+                for y in 0..dh {
+                    let v = ((y as f32 + 0.5) * pas.1 - 0.5).clamp(0.0, ch as f32 - 1.0);
+                    let (y0, fy) = (v as usize, ((v.fract()) * 256.0) as u32);
+                    let (a, b) = (&self.feuille[y0 * cl..][..cl], &self.feuille[(y0 + 1).min(ch - 1) * cl..][..cl]);
+                    for x in 0..dl {
+                        let u = ((x as f32 + 0.5) * pas.0 - 0.5).clamp(0.0, cl as f32 - 1.0);
+                        let (x0, fx) = (u as usize, (u.fract() * 256.0) as u32);
+                        let x1 = (x0 + 1).min(cl - 1);
+                        let m = |p: u32, q: u32, f: u32| { let k = |p: u32, q: u32| ((p & 0xFF00FF) * (256 - f) + (q & 0xFF00FF) * f) >> 8 & 0xFF00FF; k(p, q) | k(p >> 8, q >> 8) << 8 };
+                        d[y * w + ox + x] = m(m(a[x0], a[x1], fx), m(b[x0], b[x1], fx), fy);
+                    }
+                }
+            }
+        }
+        if let Some(t) = &self.texte { let (y0, ox) = (h - t.h, (w - t.l) / 2); for y in 0..t.h { let l = &mut d[(y0 + y) * w..][..w]; l.fill(0); l[ox..ox + t.l].copy_from_slice(&t.px[y * t.l..(y + 1) * t.l]) } }
         if edition {
             // cadre doré et fond léger : on voit ce qu'on attrape
             for y in 0..h { for x in 0..w {
-                let bord = x < 2 || y < 2 || x + 2 >= w || y + 2 >= h;
-                let (a, f) = if bord { (255, 0xFFFFC53D) } else { (46, 0x2E2E230B) };
-                let s = src[y * w + x];
+                let f: u32 = if x < 2 || y < 2 || x + 2 >= w || y + 2 >= h { 0xFFFFC53D } else { 0x2E2E230B };
+                let s = d[y * w + x];
                 let r = 255 - (s >> 24);
                 let m = |k: u32| (s >> k & 255) + (f >> k & 255) * r / 255;
-                let _ = a;
                 d[y * w + x] = m(24) << 24 | m(16) << 16 | m(8) << 8 | m(0);
             } }
-        } else { d.copy_from_slice(src) }
+        }
         let b = BLENDFUNCTION { BlendOp: AC_SRC_OVER as u8, BlendFlags: 0, SourceConstantAlpha: alpha, AlphaFormat: AC_SRC_ALPHA as u8 };
-        unsafe { UpdateLayeredWindow(self.h, null_mut(), &POINT { x, y }, &SIZE { cx: w as i32, cy: h as i32 }, self.toile.dc, &POINT { x: 0, y: 0 }, 0, &b, ULW_ALPHA); }
-        self.pos = (x, y);
+        unsafe { UpdateLayeredWindow(self.h, null_mut(), &POINT { x, y }, &SIZE { cx: w as i32, cy: h as i32 }, toile.dc, &POINT { x: 0, y: 0 }, 0, &b, ULW_ALPHA); }
+        (self.pos, self.sale, self.montre) = ((x, y), false, Some((im, alpha)));
     }
 }
 
@@ -144,7 +223,7 @@ fn lis_touche(s: &str) -> Option<(u32, u32)> {
     (k != 0).then_some((m, k))
 }
 
-struct Ecran { p: Arc<Partage>, adresse: String, maitre: HWND, fens: Vec<Fen>, rev: u32, edition: bool, touches: (String, String), source: Option<(String, Source)>, bulle: bool }
+struct Ecran { p: Arc<Partage>, adresse: String, maitre: HWND, fens: Vec<Fen>, rev: u32, edition: bool, touches: (String, String), atelier: Arc<Atelier>, tampon: Tampon }
 
 impl Ecran {
     fn icone(&self, op: u32) {
@@ -179,8 +258,7 @@ impl Ecran {
         let edition = self.p.edition.load(Relaxed);
         if edition != self.edition {
             self.edition = edition;
-            for f in &mut self.fens { style(f.h, edition); f.montre = None; f.prise = None }
-            if !edition { self.source = None }
+            for f in &mut self.fens { style(f.h, edition); f.sale = true; f.prise = None }
         }
         let gens: Vec<(u64, String, bool)> = self.p.gens.lock().iter().map(|(i, g)| (*i, g.nom.clone(), g.muet)).collect();
         let ecran = unsafe { GetSystemMetrics(SM_CYSCREEN) }.max(480) as f32;
@@ -192,19 +270,26 @@ impl Ecran {
             if !g.visible || (moi && !c.montrer_moi && id != MICRO) || (muet && c.si_muet == SiMuet::Cache && !edition) { continue }
             garde.push(id);
             let hauteur = ((ecran * c.hauteur / 100.0 * g.taille) as u32).clamp(40, 2400);
-            let d = Demande { cle: g.perso.clone().unwrap_or_else(|| "evan".into()), hauteur, cadrage: g.cadrage.unwrap_or(c.cadrage), miroir: g.miroir, contour: c.contour, nom: c.noms.then(|| nom.clone()) };
-            let i = self.fens.iter().position(|f| f.id == id);
-            if i.is_none_or(|i| self.fens[i].demande != d) {
-                let Some((jeu, toile)) = self.dessine(&d) else { garde.pop(); continue };
-                match i {
-                    Some(i) => { let f = &mut self.fens[i]; (f.demande, f.jeu, f.toile, f.montre) = (d, jeu, toile, None) }
-                    None => {
-                        let h = unsafe { CreateWindowExW(ex_style(edition), l(CLASSE_PERSO).as_ptr(), l("Grand Raid").as_ptr(), WS_POPUP, 0, 0, 1, 1, null_mut(), null_mut(), GetModuleHandleW(null()), null()) };
-                        if h.is_null() { self.p.note("fenêtre refusée par Windows"); garde.pop(); continue }
-                        self.fens.push(Fen { h, id, demande: d, jeu, toile, anime: Anime::new(id as u32 ^ (id >> 32) as u32, t), place: [0, 0], opacite: 1.0, muet, visible: false, montre: None, pos: (i32::MIN, 0), dernier: 0.0, parlait: -9.0, prise: None })
-                    }
+            let voulu = Cle { perso: g.perso.clone().unwrap_or_else(|| "evan".into()), hauteur, cadrage: g.cadrage.unwrap_or(c.cadrage), contour: c.contour };
+            let aspect = Aspect { miroir: g.miroir, nom: c.noms.then(|| nom.clone()) };
+            let i = match self.fens.iter().position(|f| f.id == id) {
+                Some(i) => i,
+                None => {
+                    let h = unsafe { CreateWindowExW(ex_style(edition), l(CLASSE_PERSO).as_ptr(), l("Grand Raid").as_ptr(), WS_POPUP, 0, 0, 1, 1, null_mut(), null_mut(), GetModuleHandleW(null()), null()) };
+                    if h.is_null() { self.p.note("fenêtre refusée par Windows"); garde.pop(); continue }
+                    self.fens.push(Fen { h, id, corps: None, voulu: voulu.clone(), des: t, attente: None, aspect: aspect.clone(), texte: None, toile: None, ech: 1.0, feuille: vec![], place: [0, 0], opacite: 1.0, muet, visible: false, sale: true, montre: None, pos: (i32::MIN, 0), tic: 0, parlait: -9.0, prise: None });
+                    self.fens.len() - 1
                 }
+            };
+            let f = &mut self.fens[i];
+            if f.voulu != voulu {
+                // changer de taille à la molette : on étire tout de suite, et on refait les images quand ça se calme
+                let taille = f.voulu.perso == voulu.perso && f.voulu.cadrage == voulu.cadrage && f.corps.is_some();
+                (f.voulu, f.attente, f.des) = (voulu, None, if taille { t + 0.5 } else { t });
+                f.cale();
             }
+            if f.aspect != aspect { f.aspect = aspect; f.cale(); }
+            self.avance_film(i, t, &c);
             let place = match g.place {
                 Some(p) => p,
                 None => {
@@ -216,11 +301,11 @@ impl Ecran {
                 }
             };
             let f = self.fens.iter_mut().find(|f| f.id == id).unwrap();
-            let (lg, ht) = (f.jeu.l as i32, f.jeu.h as i32);
-            let montree = dans_l_ecran(place, lg, ht);
-            if f.prise.is_none() { f.place = montree }
+            let [lg, ht] = f.dims();
+            if f.prise.is_none() { f.place = dans_l_ecran(place, lg, ht) }
             f.opacite = c.opacite * g.opacite;
-            f.muet = muet && c.si_muet != SiMuet::Normal;
+            let gris = muet && c.si_muet != SiMuet::Normal;
+            if f.muet != gris { (f.muet, f.sale) = (gris, true) }
         }
         self.fens.retain(|f| garde.contains(&f.id));
     }
@@ -228,56 +313,97 @@ impl Ecran {
     /// Première place libre en bas de l'écran, de gauche à droite.
     fn place_libre(&self, i: usize, c: &crate::config::Config, places: &[u64]) -> [i32; 2] {
         let z = zone_travail();
-        let lg = self.fens[i].jeu.l as i32;
-        let pris: Vec<(i32, i32)> = self.fens.iter().filter(|f| f.id != self.fens[i].id && places.contains(&f.id)).filter(|f| c.gens.get(&f.id.to_string()).is_some_and(|g| g.place.is_some()) || f.place != [0, 0]).filter(|f| f.place[1] > z.bottom - 60).map(|f| (f.place[0] - f.jeu.l as i32 / 2, f.place[0] + f.jeu.l as i32 / 2)).collect();
+        let lg = self.fens[i].dims()[0] * 5 / 4;
+        let pris: Vec<(i32, i32)> = self.fens.iter().filter(|f| f.id != self.fens[i].id && places.contains(&f.id)).filter(|f| c.gens.get(&f.id.to_string()).is_some_and(|g| g.place.is_some()) || f.place != [0, 0]).filter(|f| f.place[1] > z.bottom - 60).map(|f| { let d = f.dims()[0] * 5 / 8; (f.place[0] - d, f.place[0] + d) }).collect();
         let mut x = z.left + 12;
         while x + lg < z.right { match pris.iter().find(|r| r.0 < x + lg && r.1 > x) { Some(r) => x = r.1 + 6, None => return [x + lg / 2, z.bottom] } }
         [(z.left + 12 + lg / 2 + (i as i32 * 90) % (z.right - z.left - lg).max(1)), z.bottom]
     }
 
-    fn dessine(&mut self, d: &Demande) -> Option<(Jeu, Toile)> {
-        if self.source.as_ref().is_none_or(|s| s.0 != d.cle) {
-            let dos = crate::config::dossier().join("persos");
-            let s = perso::charge(&d.cle, &dos).or_else(|e| { self.p.note(e); perso::charge("evan", &dos) }).ok()?;
-            self.source = Some((d.cle.clone(), s));
+    /// Demande les images qu'il faut, et les prend dès qu'elles sont prêtes.
+    fn avance_film(&mut self, i: usize, t: f64, c: &Config) {
+        let f = &mut self.fens[i];
+        if f.corps.as_ref().is_some_and(|c| *c.cle() == f.voulu) {
+            if let Some(Corps::Film { film, joue, .. }) = &mut f.corps { joue.repos_seul = !film.complet(); (joue.fait_gestes, joue.cligne) = (c.gestes, c.clins) }
+            return;
         }
-        let t = d.nom.as_ref().and_then(|n| texte(n, (d.hauteur as i32 * 8 / 100).clamp(13, 44)));
-        let jeu = self.source.as_ref()?.1.prepare(d, t.as_ref());
-        if !self.edition { self.source = None } // les grands dessins ne restent pas en mémoire
-        let toile = Toile::new(jeu.l, jeu.h)?;
-        Some((jeu, toile))
+        if t < f.des { return }
+        if let Some(n) = f.voulu.perso.strip_prefix("perso:") {
+            match perso::charge_png(&crate::config::dossier().join("persos").join(n), &f.voulu) {
+                Ok(jeu) => { f.corps = Some(Corps::Png { jeu, cle: f.voulu.clone(), anime: Anime::new(f.id as u32, t) }); f.cale(); return }
+                Err(e) => { self.p.note(e); f.voulu.perso = "evan".into() }
+            }
+        }
+        let film = match &f.attente { Some(a) if a.cle == f.voulu => a.clone(), _ => match self.atelier.film(&f.voulu) { Some(a) => a, None => { f.voulu.perso = "evan".into(); match self.atelier.film(&f.voulu) { Some(a) => a, None => return } } } };
+        // même perso à une autre taille : on garde l'ancienne jusqu'à ce que tout soit prêt ; sinon le repos suffit pour commencer
+        let meme = f.corps.as_ref().is_some_and(|c| c.cle().perso == f.voulu.perso);
+        if film.complet() || (film.visible() && !meme) {
+            let vieux = match f.corps.take() { Some(Corps::Film { joue, im, .. }) if meme => Some((joue, im)), _ => None };
+            let (mut joue, im) = vieux.unwrap_or_else(|| (Box::new(Joue::new(film.plan(), f.id as u32 ^ (f.id >> 32) as u32)), Image { scene: 0, i: 0, yeux: 0, bouche: 0, avant: None }));
+            joue.repos_seul = !film.complet();
+            (joue.fait_gestes, joue.cligne) = (c.gestes, c.clins);
+            f.attente = None;
+            f.tic = 0;
+            f.corps = Some(Corps::Film { film, joue, im });
+            f.cale();
+        } else { f.attente = Some(film) }
     }
 
     /// Fait avancer tout le monde ; rend l'heure du prochain réveil utile.
     fn avance(&mut self) -> Option<f64> {
         let t = self.p.t();
-        let (s, parle_seul) = { let c = self.p.config.lock(); (Style { force: c.animation, clins: c.clins, respire: c.respire, ips: c.ips }, c.afficher == Afficher::Parle) };
+        let c = self.p.config.lock().clone();
+        let s = Style { force: c.animation, clins: c.clins, respire: c.repos != Repos::Fige, ips: c.ips };
+        let parle_seul = c.afficher == Afficher::Parle;
         let caches = self.p.caches.load(Relaxed);
+        for i in 0..self.fens.len() { let f = &self.fens[i]; if f.corps.as_ref().is_none_or(|c| *c.cle() != f.voulu) && f.attente.is_none() && t >= f.des { self.avance_film(i, t, &c) } }
+        // tout le monde avance au même battement : un seul réveil par image, quel que soit le nombre de persos
+        const IPS: f64 = 30.0;
+        let tic = (t * IPS + 0.02) as u64;
+        let (actif, calme) = (if c.ips < 23 { 2 } else { 1 }, match c.repos { Repos::Fluide if c.ips >= 23 => 1, _ => if c.ips < 23 { 3 } else { 2 } });
         let mut suite: Option<f64> = None;
         let mut tot = |x: Option<f64>| if let Some(x) = x { suite = Some(suite.map_or(x, |s| s.min(x))) };
-        let etats: Vec<_> = { let g = self.p.gens.lock(); self.fens.iter().map(|f| g.get(&f.id).map_or((Etat::Silence, voix::Forme::Fermee, 0.0, None), |g| match g.essai.filter(|e| e.1 > t) {
-            Some((e, z)) => { let k = ((t * 7.0) as u32).wrapping_mul(2654435761) >> 29; (e, if e != Etat::Parle { voix::Forme::Grande } else { [voix::Forme::Petite, voix::Forme::Grande, voix::Forme::Ronde, voix::Forme::Fermee][k as usize % 4] }, if e == Etat::Parle { 0.25 + k as f32 * 0.1 } else { 1.0 }, Some(z)) }
+        let etats: Vec<_> = { let g = self.p.gens.lock(); self.fens.iter().map(|f| g.get(&f.id).map_or((Etat::Silence, Forme::Fermee, 0.0, None), |g| match g.essai.filter(|e| e.1 > t) {
+            Some((e, z)) => { let k = ((t * 7.0) as u32).wrapping_mul(2654435761) >> 29; (e, if e != Etat::Parle { Forme::Grande } else { [Forme::Petite, Forme::Grande, Forme::Ronde, Forme::Fermee][k as usize % 4] }, if e == Etat::Parle { 0.25 + k as f32 * 0.1 } else { 1.0 }, Some(z)) }
             None => (g.etat, g.forme, g.ouverture, None),
         })).collect() };
+        let (edition, tampon) = (self.edition, &mut self.tampon);
         for (f, (etat, forme, ouv, essai)) in self.fens.iter_mut().zip(etats) {
+            if f.des > t { tot(Some(f.des)) }
+            if f.corps.is_none() { continue }
             if etat != Etat::Silence { f.parlait = t }
-            let montrer = !caches && (self.edition || !parle_seul || t - f.parlait < 0.9);
-            if !montrer {
-                if f.visible { unsafe { ShowWindow(f.h, SW_HIDE); } f.visible = false }
-                f.anime.avance(t, Etat::Silence, voix::Forme::Fermee, 0.0, &s);
-                continue;
-            }
-            if parle_seul && !self.edition { tot(Some(f.parlait + 0.91)) }
+            let montrer = !caches && (edition || !parle_seul || t - f.parlait < 0.9);
+            if !montrer { if f.visible { unsafe { ShowWindow(f.h, SW_HIDE); } f.visible = false } continue }
+            if parle_seul && !edition { tot(Some(f.parlait + 0.91)) }
             tot(essai);
-            tot(f.anime.avance(t, etat, forme, ouv, &s));
+            let (mut im, mut dec) = (Image { scene: 0, i: 0, yeux: 0, bouche: 0, avant: None }, (0.0, 0.0));
+            match f.corps.as_mut().unwrap() {
+                Corps::Film { joue, im: derniere, .. } => {
+                    let bouge = etat != Etat::Silence || !joue.au_repos();
+                    if !bouge && (c.repos == Repos::Fige || f.muet) {
+                        let (i, s) = joue.fige(t);
+                        (*derniere, f.tic) = (i, tic);
+                        tot(s);
+                    } else {
+                        let pas = if bouge { actif } else { calme };
+                        if tic / pas != f.tic / pas || f.montre.is_none() {
+                            // autant d'images que de temps passé : jamais de ralenti si Windows nous réveille en retard
+                            let n = if f.tic == 0 { 1 } else { tic.saturating_sub(f.tic).clamp(1, 4) };
+                            for _ in 0..n { *derniere = joue.suite(t, etat, forme) }
+                            f.tic = tic;
+                        }
+                        tot(Some(((tic / pas + 1) * pas) as f64 / IPS));
+                    }
+                    im = *derniere;
+                }
+                Corps::Png { anime, .. } => { tot(anime.avance(t, etat, forme, ouv, &s)); im.scene = anime.vue as u8; dec = (anime.dx, anime.dy) }
+            }
             let alpha = (f.opacite * 255.0).round().clamp(20.0, 255.0) as u8;
-            let voulu = (f.anime.vue as u8, f.muet, alpha);
-            let pos = if f.prise.is_some() { f.coin(0.0, 0.0) } else { f.coin(f.anime.dx, f.anime.dy) };
-            if f.montre != Some(voulu) { f.peint(voulu.0, voulu.1, self.edition, alpha, pos); f.montre = Some(voulu); f.dernier = t }
-            else if pos != f.pos && (t - f.dernier > 0.8 / s.ips as f64 || f.prise.is_some()) {
+            let pos = if f.prise.is_some() { f.coin(0.0, 0.0) } else { f.coin(dec.0, dec.1) };
+            if f.sale || f.montre != Some((im, alpha)) { f.peint(im, edition, alpha, pos, tampon) }
+            else if pos != f.pos {
                 unsafe { SetWindowPos(f.h, null_mut(), pos.0, pos.1, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOREDRAW | SWP_NOSENDCHANGING); }
                 f.pos = pos;
-                f.dernier = t;
             }
             if !f.visible { unsafe { ShowWindow(f.h, SW_SHOWNOACTIVATE); SetWindowPos(f.h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE); } f.visible = true }
         }
@@ -307,16 +433,14 @@ impl Ecran {
         match e {
             Ev::Prend(h) => if let Some(i) = num(self, h).filter(|_| self.edition) { let (x, y) = souris(); let f = &mut self.fens[i]; f.prise = Some((x - f.place[0], y - f.place[1])) },
             Ev::Glisse(h) => if let Some(i) = num(self, h) { let (x, y) = souris(); let f = &mut self.fens[i]; if let Some((a, b)) = f.prise { f.place = [x - a, y - b] } },
-            Ev::Lache(h) => if let Some(i) = num(self, h) { let f = &mut self.fens[i]; if f.prise.take().is_some() { f.place = dans_l_ecran(f.place, f.jeu.l as i32, f.jeu.h as i32); let (id, pl) = (f.id, f.place); self.regle(id, |g| g.place = Some(pl)) } },
+            Ev::Lache(h) => if let Some(i) = num(self, h) { let f = &mut self.fens[i]; if f.prise.take().is_some() { let d = f.dims(); f.place = dans_l_ecran(f.place, d[0], d[1]); let (id, pl) = (f.id, f.place); self.regle(id, |g| g.place = Some(pl)) } },
             Ev::Molette(h, d) => if let Some(i) = num(self, h).filter(|_| self.edition) { self.regle(self.fens[i].id, |g| g.taille *= 1.07f32.powf(d as f32 / 120.0)) },
             Ev::Double(h) => if let Some(i) = num(self, h).filter(|_| self.edition) { self.regle(self.fens[i].id, |g| g.miroir = !g.miroir) },
             Ev::Menu(h) => if let Some(i) = num(self, h).filter(|_| self.edition) {
-                let (id, d) = (self.fens[i].id, self.fens[i].demande.clone());
-                let dos = crate::config::dossier().join("persos");
-                let mut persos: Vec<(String, String)> = perso::fiches().into_iter().map(|f| (f.cle, f.nom)).collect();
-                persos.extend(perso::persos_ajoutes(&dos).into_iter().map(|n| (format!("perso:{n}"), n)));
-                let sous = persos.iter().enumerate().map(|(i, p)| (100 + i, p.1.clone(), p.0 == d.cle)).collect();
-                let r = self.menu(&[(1, "Plus grand", false), (2, "Plus petit", false), (3, "Retourner", d.miroir), (0, "", false), (4, "En entier", d.cadrage == Cadrage::Entier), (5, "Buste", d.cadrage == Cadrage::Buste), (6, "Tête seule", d.cadrage == Cadrage::Tete), (0, "", false), (7, "Ne plus l'afficher", false), (8, "Verrouiller les persos", false)], Some(("Perso", sous)));
+                let (id, d, miroir) = (self.fens[i].id, self.fens[i].voulu.clone(), self.fens[i].aspect.miroir);
+                let persos = perso::tous(&crate::config::dossier().join("persos"));
+                let sous = persos.iter().enumerate().map(|(i, p)| (100 + i, p.1.clone(), p.0 == d.perso)).collect();
+                let r = self.menu(&[(1, "Plus grand", false), (2, "Plus petit", false), (3, "Retourner", miroir), (0, "", false), (4, "En entier", d.cadrage == Cadrage::Entier), (5, "Buste", d.cadrage == Cadrage::Buste), (6, "Tête seule", d.cadrage == Cadrage::Tete), (0, "", false), (7, "Ne plus l'afficher", false), (8, "Verrouiller les persos", false)], Some(("Perso", sous)));
                 match r { 1 => self.regle(id, |g| g.taille *= 1.2), 2 => self.regle(id, |g| g.taille /= 1.2), 3 => self.regle(id, |g| g.miroir = !g.miroir), 4 => self.regle(id, |g| g.cadrage = Some(Cadrage::Entier)), 5 => self.regle(id, |g| g.cadrage = Some(Cadrage::Buste)), 6 => self.regle(id, |g| g.cadrage = Some(Cadrage::Tete)), 7 => self.regle(id, |g| g.visible = false), 8 => self.edite(false), n if n >= 100 => if let Some(p) = persos.get(n - 100) { let k = p.0.clone(); self.regle(id, |g| g.perso = Some(k)) }, _ => {} }
             },
             Ev::Icone(m) => match m {
@@ -354,10 +478,13 @@ pub fn boucle(p: Arc<Partage>, adresse: String, ouvrir: bool) {
         p.quand_ca_bouge(move || { SetEvent(adr as HANDLE); });
         let crochet = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, null_mut(), Some(premier_plan), 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
         if crochet.is_null() { p.note("suivi du premier plan impossible") }
-        let mut e = Ecran { p: p.clone(), adresse, maitre, fens: vec![], rev: 0, edition: false, touches: Default::default(), source: None, bulle: false };
+        let q = p.clone();
+        let atelier = Atelier::new(crate::config::dossier().join("cache"), systeme::fil_discret, move |e| { if let Some(e) = e { q.note(e) } q.change() });
+        let mut e = Ecran { p: p.clone(), adresse, maitre, fens: vec![], rev: 0, edition: false, touches: Default::default(), atelier, tampon: Default::default() };
+        // minuterie précise (Windows 10 et plus) : des mouvements réguliers sans accélérer l'horloge de tout le PC
+        let precis = CreateWaitableTimerExW(null(), null(), CREATE_WAITABLE_TIMER_HIGH_RESOLUTION, TIMER_ALL_ACCESS);
         e.icone(NIM_ADD);
         if ouvrir { systeme::ouvre_page(&e.adresse) }
-        let _ = e.bulle;
         loop {
             let mut m: MSG = std::mem::zeroed();
             while PeekMessageW(&mut m, null_mut(), 0, 0, PM_REMOVE) != 0 { TranslateMessage(&m); DispatchMessageW(&m); }
@@ -367,8 +494,10 @@ pub fn boucle(p: Arc<Partage>, adresse: String, ouvrir: bool) {
             if rev != e.rev { e.rev = rev; e.accorde() }
             let suite = e.avance();
             if EVS.with(|v| !v.borrow().is_empty()) { continue }
-            let attente = suite.map_or(INFINITE, |s| ((s - p.t()) * 1000.0).ceil().clamp(1.0, 60000.0) as u32);
-            MsgWaitForMultipleObjectsEx(1, &ev, attente, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
+            let reste = suite.map(|s| (s - p.t()).clamp(0.0005, 60.0));
+            let cible = reste.map_or(0, |s| -(s * 1e7) as i64);
+            if !precis.is_null() && reste.is_some() && SetWaitableTimer(precis, &cible, 0, None, null(), 0) != 0 { MsgWaitForMultipleObjectsEx(2, [ev, precis].as_ptr(), 1000, QS_ALLINPUT, MWMO_INPUTAVAILABLE); }
+            else { MsgWaitForMultipleObjectsEx(1, &ev, reste.map_or(INFINITE, |s| (s * 1000.0).ceil() as u32), QS_ALLINPUT, MWMO_INPUTAVAILABLE); }
         }
         e.icone(NIM_DELETE);
     }

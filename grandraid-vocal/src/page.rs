@@ -1,6 +1,6 @@
 //! Page des réglages, servie seulement sur ce PC (127.0.0.1) avec une clé au hasard : elle ne coûte rien quand elle est fermée.
 
-use crate::{config::{self, Config}, perso::{self, Cadrage, Vue}, salon::{Partage, MICRO}, systeme};
+use crate::{config::{self, Config}, perso, salon::{Partage, MICRO}, systeme};
 use serde_json::{json, Value};
 use std::{collections::HashMap, hash::{BuildHasher, Hasher}, io::{BufRead, BufReader, Read, Write}, net::{TcpListener, TcpStream}, sync::{atomic::Ordering::Relaxed, Arc}, time::Duration};
 use voix::Etat;
@@ -91,7 +91,7 @@ fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, Strin
             let gens: Vec<Value> = p.gens.lock().iter().map(|(i, g)| {
                 let etat = g.essai.filter(|e| e.1 > t).map_or(g.etat, |e| e.0);
                 let r = c.reglages_voix(*i);
-                let mot = ["silence", "parle", "crie", "souffle"][etat as usize];
+                let mot = ["silence", "parle", "crie", "silence"][etat as usize];
                 json!({ "id": i.to_string(), "nom": g.nom, "muet": g.muet, "sourd": g.sourd, "etat": mot, "bouche": g.ouverture, "db": g.db, "habitude": g.habitude, "cri": g.habitude + r.cri_db, "voix": g.voix, "paquets": g.paquets, "demo": *i < MICRO, "micro": *i == MICRO })
             }).collect();
             j(json!({ "statut": &*p.statut.lock(), "gens": gens, "edition": p.edition.load(Relaxed), "caches": p.caches.load(Relaxed), "micro": p.micro.load(Relaxed), "rev": p.rev.load(Relaxed) }))
@@ -100,8 +100,7 @@ fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, Strin
             let mut v = serde_json::to_value(&*p.config.lock()).unwrap_or_default();
             let a = v["jeton"].as_str().is_some_and(|s| !s.is_empty());
             v.as_object_mut().map(|o| o.remove("jeton"));
-            let mut persos: Vec<Value> = perso::fiches().iter().map(|f| json!({ "cle": f.cle, "nom": f.nom, "couleur": f.couleur })).collect();
-            persos.extend(perso::persos_ajoutes(&config::dossier().join("persos")).iter().map(|n| json!({ "cle": format!("perso:{n}"), "nom": n, "couleur": "#c8ccd8" })));
+            let persos: Vec<Value> = perso::tous(&config::dossier().join("persos")).iter().map(|(c, n, k)| json!({ "cle": c, "nom": n, "couleur": k })).collect();
             j(json!({ "config": v, "a_jeton": a, "persos": persos, "version": env!("CARGO_PKG_VERSION") }))
         }
         ("GET", "/journal") => Reponse(200, "text/plain; charset=utf-8", p.journal().into_bytes(), false),
@@ -109,8 +108,7 @@ fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, Strin
             let vide = String::new();
             let (k, v) = (q.get("p").unwrap_or(&vide), q.get("v").map_or("", |s| s.as_str()));
             if k.contains(['/', '\\']) || k.contains("..") { return erreur("nom refusé") }
-            let vue = perso::VUES.iter().find(|x| x.1 == v).map_or(Vue::Repos, |x| x.0);
-            match perso::charge(k, &config::dossier().join("persos")) { Ok(s) => Reponse(200, "image/png", s.vignette(Cadrage::Tete, vue, 168), true), Err(e) => erreur(&e) }
+            match perso::vignette(k, v, &config::dossier().join("persos")) { Some(o) => Reponse(200, "image/png", o, !k.starts_with("perso:")), None => erreur("perso inconnu") }
         }
         ("POST", "/config") => match serde_json::from_slice(corps).map_err(|e| e.to_string()).and_then(|m| applique(p, &m)) { Ok(()) => j(json!({ "ok": true })), Err(e) => erreur(&e) },
         ("POST", "/jeton") => {
@@ -132,12 +130,11 @@ fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, Strin
                 "demo" => p.demo(oui),
                 "micro" => if let Err(e) = systeme::micro(p, oui) { return erreur(&e) },
                 "essai" => {
-                    let e = match v["etat"].as_str() { Some("crie") => Etat::Crie, Some("souffle") => Etat::Souffle, _ => Etat::Parle };
+                    let e = match v["etat"].as_str() { Some("crie") => Etat::Crie, _ => Etat::Parle };
                     let t = p.t();
                     if let Some(g) = v["id"].as_str().and_then(|i| i.parse().ok()).and_then(|i: u64| p.gens.lock().get_mut(&i).map(|g| g.essai = Some((e, t + 2.2)))) { let _ = g; p.reveille() }
                 }
                 "replacer" => { for g in p.config.lock().gens.values_mut() { g.place = None } p.sauve_bientot(); p.change() }
-                "exporter" => { let d = config::dossier().join("images"); let _ = std::fs::create_dir_all(&d); match perso::exporte(&d) { Ok(n) => { systeme::ouvre_dossier(&d); return j(json!({ "ok": true, "message": format!("{n} images PNG créées.") })) } Err(e) => return erreur(&e) } }
                 "dossier" => systeme::ouvre_dossier(&config::dossier().join("persos")),
                 "quitter" => { p.fin.store(true, Relaxed); p.reveille() }
                 _ => return erreur("action inconnue"),

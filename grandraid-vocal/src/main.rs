@@ -2,6 +2,7 @@
 mod anime;
 mod config;
 mod discord;
+mod film;
 mod page;
 mod perso;
 mod salon;

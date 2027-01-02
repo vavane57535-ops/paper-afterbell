@@ -8,6 +8,11 @@ use std::{collections::BTreeMap, path::PathBuf};
 #[serde(rename_all = "lowercase")]
 pub enum Afficher { #[default] Toujours, Parle }
 
+/// Ce que fait un perso quand personne ne parle
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum Repos { Fluide, #[default] Eco, Fige }
+
 #[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum SiMuet { Normal, #[default] Gris, Cache }
@@ -53,12 +58,11 @@ pub struct Config {
     pub opacite: f32,
     pub animation: f32,
     pub clins: bool,
-    pub respire: bool,
+    pub repos: Repos,
+    pub gestes: bool,
     pub ips: u32,
     pub sensibilite: f32,
     pub cri_db: f32,
-    pub souffle: bool,
-    pub souffle_db: f32,
     pub touche_deplacer: String,
     pub touche_cacher: String,
     pub demarrage: bool,
@@ -67,7 +71,7 @@ pub struct Config {
 }
 impl Default for Config {
     fn default() -> Self {
-        Self { jeton: String::new(), moi: None, hauteur: 26.0, cadrage: Cadrage::Entier, afficher: Afficher::Toujours, si_muet: SiMuet::Gris, montrer_moi: true, noms: false, contour: false, opacite: 1.0, animation: 1.0, clins: true, respire: false, ips: 30, sensibilite: 0.5, cri_db: 9.0, souffle: true, souffle_db: -6.0, touche_deplacer: "Ctrl+Shift+F9".into(), touche_cacher: "Ctrl+Shift+F10".into(), demarrage: false, eco: true, gens: BTreeMap::new() }
+        Self { jeton: String::new(), moi: None, hauteur: 26.0, cadrage: Cadrage::Entier, afficher: Afficher::Toujours, si_muet: SiMuet::Gris, montrer_moi: true, noms: false, contour: false, opacite: 1.0, animation: 1.0, clins: true, repos: Repos::Eco, gestes: true, ips: 30, sensibilite: 0.5, cri_db: 9.0, touche_deplacer: "Ctrl+Shift+F9".into(), touche_cacher: "Ctrl+Shift+F10".into(), demarrage: false, eco: true, gens: BTreeMap::new() }
     }
 }
 
@@ -99,8 +103,7 @@ impl Config {
         b(&mut self.animation, 0.0, 2.0, 1.0);
         b(&mut self.sensibilite, 0.0, 1.0, 0.5);
         b(&mut self.cri_db, 3.0, 20.0, 9.0);
-        b(&mut self.souffle_db, -16.0, 6.0, -6.0);
-        self.ips = self.ips.clamp(10, 60);
+        self.ips = if self.ips < 23 { 15 } else { 30 };
         for g in self.gens.values_mut() {
             b(&mut g.taille, 0.2, 4.0, 1.0);
             b(&mut g.opacite, 0.1, 1.0, 1.0);
@@ -111,7 +114,7 @@ impl Config {
     }
     pub fn reglages_voix(&self, id: u64) -> voix::Reglages {
         let g = self.gens.get(&id.to_string());
-        voix::Reglages { sensibilite: (self.sensibilite + g.map_or(0.0, |g| g.sensibilite)).clamp(0.0, 1.0), cri_db: (self.cri_db + g.map_or(0.0, |g| g.cri)).max(2.0), souffle: self.souffle, souffle_db: self.souffle_db, gain_db: g.map_or(0.0, |g| g.gain), ..Default::default() }
+        voix::Reglages { sensibilite: (self.sensibilite + g.map_or(0.0, |g| g.sensibilite)).clamp(0.0, 1.0), cri_db: (self.cri_db + g.map_or(0.0, |g| g.cri)).max(2.0), souffle: false, gain_db: g.map_or(0.0, |g| g.gain), ..Default::default() }
     }
 }
 
@@ -135,6 +138,6 @@ mod essais {
     fn valeurs_folles_bornees() {
         let mut c: Config = serde_json::from_str(r#"{"hauteur":9999,"ips":1000,"gens":{"1":{"taille":-4}}}"#).unwrap();
         c.borne();
-        assert_eq!((c.hauteur, c.ips, c.gens["1"].taille), (90.0, 60, 0.2));
+        assert_eq!((c.hauteur, c.ips, c.gens["1"].taille), (90.0, 30, 0.2));
     }
 }

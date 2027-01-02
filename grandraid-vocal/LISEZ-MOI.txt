@@ -1,0 +1,59 @@
+GRAND RAID VOCAL
+Les persos du Grand Raid parlent sur ton écran quand tes potes parlent sur Discord.
+
+
+INSTALLER
+1. Sors GrandRaidVocal.exe du zip et mets-le où tu veux (un dossier à lui, pas le zip).
+2. Lance-le. Windows peut afficher « Windows a protégé votre ordinateur », parce que l'appli n'est pas signée :
+   clique sur « Informations complémentaires », puis « Exécuter quand même ».
+3. La page des réglages s'ouvre. Plus tard, tu la retrouves en cliquant sur l'icône près de l'horloge.
+
+
+BRANCHER DISCORD (une seule fois, 3 minutes)
+Discord ne laisse entendre chaque personne séparément qu'à un bot. Tu crées donc le tien, c'est gratuit.
+1. Va sur https://discord.com/developers/applications , « New Application », donne un nom.
+2. Menu « Bot », bouton « Reset Token », puis « Copy ».
+3. Colle le jeton dans l'appli, onglet « Bot Discord », et clique sur « Connecter ».
+   Ne donne ce jeton à personne. Il reste sur ton PC, chiffré par Windows.
+4. Clique sur « Inviter le bot » et choisis ton serveur (il faut avoir le droit de gérer ce serveur).
+5. Entre dans un vocal : le bot te rejoint et les persos apparaissent.
+6. Onglet « Le vocal » : clique sur « C'est moi » sous ton pseudo, pour que le bot te suive d'un vocal à l'autre.
+
+Ton pote veut aussi les voir sur son écran ? Il lance la même appli avec son propre bot.
+
+
+PLACER LES PERSOS
+Ctrl+Shift+F9 (même en jeu) : mode placement.
+   glisser = déplacer      molette = taille      double-clic = retourner      clic droit = changer de perso et le reste
+Ctrl+Shift+F9 encore : verrouillé, les clics passent à travers.
+Ctrl+Shift+F10 : tout cacher ou tout montrer.
+Les deux raccourcis se changent dans l'onglet « Appli ».
+
+
+EN JEU
+Mets ton jeu en « plein écran fenêtré » (ou « sans bordure »). En plein écran exclusif, Windows ne laisse rien passer par-dessus.
+L'appli ne touche pas au jeu : elle n'ajoute rien dedans, elle pose juste de petites fenêtres au-dessus.
+
+Pour que ce soit encore plus léger, onglet « Affichage » :
+   Qui afficher : « Seulement ceux qui parlent »
+   Quand personne ne parle : « Il ne bouge plus »
+   Images par seconde : 15
+
+La première fois que tu choisis une taille, l'appli prépare les images pendant un petit moment (le perso est déjà là,
+ses gestes arrivent ensuite). C'est gardé sur le disque : la fois d'après, c'est immédiat.
+
+
+SI UN PERSO RÉAGIT MAL
+Il parle sur du bruit : baisse la « Sensibilité » de cette personne (onglet « Le vocal », « Réglages »).
+Il ne réagit pas quand on chuchote : monte-la.
+Il crie trop vite ou jamais : règle son seuil du cri. Le « Contrôle automatique du gain » de Discord, chez ton pote,
+peut aussi baisser ses cris avant qu'ils arrivent.
+
+
+TES PROPRES IMAGES
+Onglet « Appli », « Ouvrir le dossier » : crée un dossier au nom du perso avec repos.png et parle.png
+(même taille, fond transparent), et si tu veux crie.png et clin.png (yeux fermés).
+
+
+Rien n'est enregistré ni envoyé : le son est écouté sur ton PC, puis oublié.
+Réglages et images préparées : %APPDATA%\GrandRaidVocal (à supprimer pour tout effacer).

@@ -54,6 +54,9 @@ pub fn eco() {
     unsafe { SetProcessInformation(GetCurrentProcess(), ProcessPowerThrottling, &e as *const _ as *const c_void, size_of_val(&e) as u32); }
 }
 
+/// Les images se préparent quand le processeur n'a rien de mieux à faire : le jeu passe toujours avant.
+pub fn fil_discret() { unsafe { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_LOWEST); } }
+
 fn lance(quoi: &str, avec: Option<&str>) -> bool {
     let a = avec.map(l);
     unsafe { ShellExecuteW(null_mut(), l("open").as_ptr(), l(quoi).as_ptr(), a.as_ref().map_or(null(), |a| a.as_ptr()), null(), SW_SHOWNORMAL) as isize > 32 }

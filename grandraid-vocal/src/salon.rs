@@ -87,8 +87,10 @@ impl Partage {
         let g = c.gens.entry(id.to_string()).or_default();
         g.nom = nom.to_string();
         if g.perso.is_none() {
-            let libre = crate::perso::ORDRE.iter().rev().find(|k| !pris.iter().any(|p| p == *k)).copied().unwrap_or("rose");
-            g.perso = Some(config::devine(nom).unwrap_or(libre).to_string());
+            // son perso à lui s'il existe, sinon le premier que personne n'a pris
+            let dispo = crate::perso::paquets();
+            let libre = || dispo.iter().find(|k| !pris.iter().any(|p| p == k.cle())).or_else(|| dispo.get(id as usize % dispo.len().max(1))).map_or("evan", |k| k.cle());
+            g.perso = Some(config::devine(nom).filter(|n| crate::perso::paquet(n).is_some()).unwrap_or_else(libre).to_string());
         }
         drop(c);
         self.sauve_bientot();
@@ -99,7 +101,7 @@ impl Partage {
 
     /// Persos de démonstration, pour placer tout le monde sans être sur Discord.
     pub fn demo(&self, oui: bool) {
-        if oui { for (i, f) in crate::perso::fiches().iter().enumerate() { let id = i as u64 + 1; self.config.lock().gens.entry(id.to_string()).or_default().perso = Some(f.cle.clone()); self.arrive(id, &f.nom, false, false) } } else { self.vide(|i| !(1..=10).contains(&i)) }
+        if oui { for (i, f) in crate::perso::paquets().iter().enumerate() { let id = i as u64 + 1; self.config.lock().gens.entry(id.to_string()).or_default().perso = Some(f.cle().into()); self.arrive(id, f.nom(), false, false) } } else { self.vide(|i| !(1..=10).contains(&i)) }
     }
 }
 
@@ -146,8 +148,9 @@ mod essais {
         let p = std::sync::Arc::new(Partage::new(Config::default(), String::new()));
         p.arrive(500, "Luna", false, false);
         p.arrive(501, "Inconnu", false, false);
-        assert_eq!(p.config.lock().gens["500"].perso.as_deref(), Some("luna"));
-        assert_ne!(p.config.lock().gens["501"].perso.as_deref(), Some("luna"));
+        let perso = |i: &str| p.config.lock().gens[i].perso.clone().unwrap();
+        if crate::perso::paquet("luna").is_some() { assert_eq!(perso("500"), "luna"); assert_ne!(perso("501"), "luna") }
+        assert!(crate::perso::paquet(&perso("501")).is_some());
         let n = std::sync::Arc::new(AtomicU32::new(0));
         let m = n.clone();
         p.quand_ca_bouge(move || { m.fetch_add(1, Relaxed); });
