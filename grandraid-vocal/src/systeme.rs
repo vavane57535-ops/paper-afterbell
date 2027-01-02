@@ -2,7 +2,7 @@
 
 use crate::salon::Partage;
 use std::{ffi::c_void, path::Path, ptr::{null, null_mut}, sync::Arc};
-use windows_sys::Win32::{Foundation::*, Security::Cryptography::*, System::{ProcessStatus::*, Registry::*, Threading::*}, UI::{Shell::ShellExecuteW, WindowsAndMessaging::*}};
+use windows_sys::Win32::{Foundation::*, Graphics::Gdi::*, Storage::FileSystem::*, Security::Cryptography::*, System::{ProcessStatus::*, Registry::*, Threading::*}, UI::{Shell::*, WindowsAndMessaging::*}};
 
 pub fn l(s: &str) -> Vec<u16> { s.encode_utf16().chain([0]).collect() }
 
@@ -69,6 +69,72 @@ pub fn usage() -> (f64, u64) {
 
 /// Les images se préparent quand le processeur n'a rien de mieux à faire : le jeu passe toujours avant.
 pub fn fil_discret() { unsafe { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_LOWEST); } }
+
+// ---- pour les clips
+unsafe extern "system" fn un_ecran(h: HMONITOR, _: HDC, _: *mut RECT, v: LPARAM) -> i32 {
+    let mut i: MONITORINFO = std::mem::zeroed(); i.cbSize = size_of::<MONITORINFO>() as u32;
+    if GetMonitorInfoW(h, &mut i) != 0 { let r = i.rcMonitor; (*(v as *mut Vec<[i32; 4]>)).push([r.left, r.top, r.right - r.left, r.bottom - r.top]) }
+    1
+}
+pub fn ecrans() -> Vec<[i32; 4]> { let mut v: Vec<[i32; 4]> = vec![]; unsafe { EnumDisplayMonitors(null_mut(), null(), Some(un_ecran), &mut v as *mut _ as isize); } v }
+/// L'intérieur de la fenêtre de devant, en points de l'écran
+pub fn premier_plan() -> [i32; 4] {
+    unsafe {
+        let h = GetForegroundWindow();
+        let (mut r, mut p): (RECT, POINT) = (std::mem::zeroed(), POINT { x: 0, y: 0 });
+        if h.is_null() || GetClientRect(h, &mut r) == 0 || ClientToScreen(h, &mut p) == 0 { return [0; 4] }
+        [p.x, p.y, r.right, r.bottom]
+    }
+}
+/// Une fenêtre (autre que le bureau) remplit tout un écran : on est sûrement en jeu.
+pub fn en_jeu() -> bool {
+    unsafe {
+        let h = GetForegroundWindow();
+        if h.is_null() || h == GetShellWindow() || h == GetDesktopWindow() { return false }
+        let mut c = [0u16; 64];
+        let n = GetClassNameW(h, c.as_mut_ptr(), 64).max(0) as usize;
+        if ["WorkerW", "Progman"].contains(&String::from_utf16_lossy(&c[..n]).as_str()) { return false }
+    }
+    let f = premier_plan();
+    ecrans().iter().any(|e| f[0] <= e[0] && f[1] <= e[1] && f[0] + f[2] >= e[0] + e[2] && f[1] + f[3] >= e[1] + e[3])
+}
+/// Venu d'internet (marque posée par les navigateurs) : ce n'est pas un clip à nous.
+pub fn telecharge(f: &Path) -> bool { let mut s = f.as_os_str().to_os_string(); s.push(":Zone.Identifier"); std::fs::File::open(s).is_ok() }
+pub fn dossiers_videos() -> Vec<std::path::PathBuf> {
+    use std::os::windows::ffi::OsStringExt;
+    let mut v = vec![];
+    unsafe {
+        let mut p: *mut u16 = null_mut();
+        if SHGetKnownFolderPath(&FOLDERID_Videos, 0, null_mut(), &mut p) == 0 && !p.is_null() {
+            let n = (0..).take_while(|i| *p.add(*i) != 0).count();
+            v.push(std::path::PathBuf::from(std::ffi::OsString::from_wide(std::slice::from_raw_parts(p, n))));
+            windows_sys::Win32::System::Com::CoTaskMemFree(p as *const c_void);
+        }
+    }
+    // Medal range ses clips à la racine du disque
+    v.extend(('C'..='H').map(|d| std::path::PathBuf::from(format!("{d}:\\Medal"))).filter(|d| d.is_dir()));
+    v
+}
+/// Windows nous réveille quand un fichier arrive dans ce dossier ou un de ses sous-dossiers.
+pub fn guette(d: std::path::PathBuf, tx: std::sync::mpsc::Sender<std::path::PathBuf>) {
+    let _ = std::thread::Builder::new().name("dossier".into()).stack_size(128 << 10).spawn(move || unsafe {
+        let h = CreateFileW(l(&d.display().to_string()).as_ptr(), FILE_LIST_DIRECTORY, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, null(), OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, null_mut());
+        if h == INVALID_HANDLE_VALUE { return }
+        let mut b = vec![0u32; 8192];
+        loop {
+            let mut n = 0u32;
+            if ReadDirectoryChangesW(h, b.as_mut_ptr() as *mut c_void, 32768, 1, FILE_NOTIFY_CHANGE_FILE_NAME, &mut n, null_mut(), None) == 0 { break }
+            let mut i = 0usize;
+            while n > 0 {
+                let e = (b.as_ptr() as *const u8).add(i) as *const FILE_NOTIFY_INFORMATION;
+                let nom = String::from_utf16_lossy(std::slice::from_raw_parts((*e).FileName.as_ptr(), (*e).FileNameLength as usize / 2));
+                if ((*e).Action == FILE_ACTION_ADDED || (*e).Action == FILE_ACTION_RENAMED_NEW_NAME) && tx.send(d.join(nom)).is_err() { return }
+                if (*e).NextEntryOffset == 0 { break }
+                i += (*e).NextEntryOffset as usize;
+            }
+        }
+    });
+}
 
 fn lance(quoi: &str, avec: Option<&str>) -> bool {
     let a = avec.map(l);

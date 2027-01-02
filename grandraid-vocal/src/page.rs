@@ -100,7 +100,7 @@ fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, Strin
                 let mot = ["silence", "parle", "crie", "silence"][etat as usize];
                 json!({ "id": i.to_string(), "nom": g.nom, "muet": g.muet, "sourd": g.sourd, "etat": mot, "bouche": g.ouverture, "db": g.db, "habitude": g.habitude, "cri": g.habitude + r.cri_db, "voix": g.voix, "paquets": g.paquets, "demo": *i < MICRO, "micro": *i == MICRO })
             }).collect();
-            j(json!({ "appli": crate::local::application(&p.jeton.borrow()), "statut": &*p.statut.lock(), "local": { "etape": p.local.lock().0, "message": p.local.lock().1 }, "moi": p.moi().map(|m| m.to_string()), "source": match p.source() { crate::salon::Source::Rien => "", crate::salon::Source::Bot => "bot", crate::salon::Source::Local => "local" }, "gens": gens, "edition": p.edition.load(Relaxed), "caches": p.caches.load(Relaxed), "micro": p.micro.load(Relaxed), "rev": p.rev.load(Relaxed), "calcul": systeme::usage().0, "memoire": systeme::usage().1, "coeurs": std::thread::available_parallelism().map_or(1, |n| n.get()), "t": t }))
+            j(json!({ "appli": crate::local::application(&p.jeton.borrow()), "statut": &*p.statut.lock(), "local": { "etape": p.local.lock().0, "message": p.local.lock().1 }, "moi": p.moi().map(|m| m.to_string()), "source": match p.source() { crate::salon::Source::Rien => "", crate::salon::Source::Bot => "bot", crate::salon::Source::Local => "local" }, "gens": gens, "clips": p.clips.lock().iter().enumerate().rev().take(12).map(|(i, c)| json!({ "n": i, "clip": c })).collect::<Vec<_>>(), "edition": p.edition.load(Relaxed), "caches": p.caches.load(Relaxed), "micro": p.micro.load(Relaxed), "rev": p.rev.load(Relaxed), "calcul": systeme::usage().0, "memoire": systeme::usage().1, "coeurs": std::thread::available_parallelism().map_or(1, |n| n.get()), "t": t }))
         }
         ("GET", "/config") => {
             let mut v = serde_json::to_value(&*p.config.lock()).unwrap_or_default();
@@ -108,7 +108,7 @@ fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, Strin
             let (a, b) = (plein("jeton"), plein("secret"));
             if let Some(o) = v.as_object_mut() { for k in ["jeton", "secret", "acces"] { o.remove(k); } }
             let persos: Vec<Value> = perso::tous(&config::dossier().join("persos")).iter().map(|(c, n, k)| json!({ "cle": c, "nom": n, "couleur": k })).collect();
-            j(json!({ "config": v, "a_jeton": a, "a_secret": b, "micros": systeme::micros(), "disque": crate::film::Atelier::place(&config::dossier().join("cache")) >> 20, "persos": persos, "tenues": tenues(), "version": env!("CARGO_PKG_VERSION") }))
+            j(json!({ "config": v, "a_jeton": a, "a_secret": b, "micros": systeme::micros(), "disque": crate::film::Atelier::place(&config::dossier().join("cache")) >> 20, "persos": persos, "tenues": tenues(), "ffmpeg": crate::clips::ffmpeg().is_some(), "dossiers": crate::clips::dossiers(&p.config.lock().clips).iter().map(|d| d.display().to_string()).collect::<Vec<_>>(), "version": env!("CARGO_PKG_VERSION") }))
         }
         ("GET", "/journal") => Reponse(200, "text/plain; charset=utf-8", {
             let [n, a, b] = [0, 1, 2].map(|i| p.chrono[i].load(Relaxed));
@@ -170,6 +170,7 @@ fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, Strin
                     if let Some(g) = v["id"].as_str().and_then(|i| i.parse().ok()).and_then(|i: u64| p.gens.lock().get_mut(&i).map(|g| g.essai = Some((e, t + 2.2)))) { let _ = g; p.reveille() }
                 }
                 "replacer" => { for g in p.config.lock().gens.values_mut() { g.place = None } p.sauve_bientot(); p.change() }
+                "clip" => if let Some(d) = v["n"].as_u64().and_then(|i| p.clips.lock().get(i as usize).and_then(|c| c.fichier.parent().map(|d| d.to_path_buf()))) { systeme::ouvre_dossier(&d) },
                 "dossier" => systeme::ouvre_dossier(&config::dossier().join("persos")),
                 "quitter" => { p.fin.store(true, Relaxed); p.reveille() }
                 _ => return erreur("action inconnue"),

@@ -79,11 +79,12 @@ pub struct Config {
     pub touche_cacher: String,
     pub demarrage: bool,
     pub eco: bool,
+    pub clips: crate::clips::Reglages,
     pub gens: BTreeMap<String, Gens>,
 }
 impl Default for Config {
     fn default() -> Self {
-        Self { jeton: String::new(), secret: String::new(), acces: String::new(), moi: None, micro_moi: true, micro_nom: String::new(), habitude_micro: None, hauteur: 26.0, cadrage: Cadrage::Entier, afficher: Afficher::Toujours, si_muet: SiMuet::Gris, montrer_moi: true, noms: false, noms_cadres: true, contour: false, opacite: 1.0, animation: 1.0, clins: true, repos: Repos::Eco, gestes: true, ips: 30, sensibilite: 0.5, cri_db: 9.0, touche_deplacer: "Ctrl+Shift+F9".into(), touche_cacher: "Ctrl+Shift+F10".into(), demarrage: false, eco: true, gens: BTreeMap::new() }
+        Self { jeton: String::new(), secret: String::new(), acces: String::new(), moi: None, micro_moi: true, micro_nom: String::new(), habitude_micro: None, hauteur: 26.0, cadrage: Cadrage::Entier, afficher: Afficher::Toujours, si_muet: SiMuet::Gris, montrer_moi: true, noms: false, noms_cadres: true, contour: false, opacite: 1.0, animation: 1.0, clins: true, repos: Repos::Eco, gestes: true, ips: 30, sensibilite: 0.5, cri_db: 9.0, touche_deplacer: "Ctrl+Shift+F9".into(), touche_cacher: "Ctrl+Shift+F10".into(), demarrage: false, eco: true, clips: Default::default(), gens: BTreeMap::new() }
     }
 }
 

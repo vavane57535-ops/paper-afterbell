@@ -311,7 +311,7 @@ pub struct Film {
     paquet: &'static Paquet, noms: Vec<String>, bandes: Vec<OnceLock<Bande>>, faites: AtomicUsize, dossier: PathBuf,
 }
 impl Film {
-    fn new(cle: Cle, paquet: &'static Paquet, cache: &Path) -> Self {
+    pub fn new(cle: Cle, paquet: &'static Paquet, cache: &Path) -> Self {
         let m = Mise::new(&paquet.f, &cle);
         let c = paquet.f.corps.map(|v| v as f32);
         let g = m.marge as f32;
@@ -341,7 +341,7 @@ impl Film {
         if self.bandes[i].set(b).is_ok() { self.faites.fetch_add(1, Release); }
         true
     }
-    fn prepare(&self, i: usize, arret: &dyn Fn() -> bool) -> Result<bool, String> {
+    pub fn prepare(&self, i: usize, arret: &dyn Fn() -> bool) -> Result<bool, String> {
         if self.bandes[i].get().is_some() || self.ouvre(i) { return Ok(true) }
         let Some(o) = fabrique(self.paquet, &self.noms[i], &Mise::new(&self.paquet.f, &self.cle), Palette::new(&self.cle.perso, &self.cle.skin).as_ref(), arret)? else { return Ok(false) };
         let f = self.dossier.join(format!("{}.bin", self.noms[i]));

@@ -68,13 +68,18 @@ pub struct Partage {
     reveil: OnceLock<Box<dyn Fn() + Send + Sync>>,
     pub jeton: tokio::sync::watch::Sender<String>,
     journal: Mutex<VecDeque<String>>,
+    /// ce que les persos ont montré ces dernières minutes, pour les remettre dans les clips
+    pub memoire: Mutex<crate::clips::Memoire>,
+    pub clips: Mutex<Vec<crate::clips::Etat>>,
+    /// petite bulle près de l'horloge
+    pub annonce: Mutex<Option<(String, std::path::PathBuf)>>,
     /// pour mesurer : images montrées, temps passé à les préparer, et à les donner à Windows (ns)
     pub chrono: [AtomicU64; 3],
 }
 
 impl Partage {
     pub fn new(config: Config, jeton: String) -> Self {
-        Self { appels: Default::default(), source: 0.into(), moi_auto: Default::default(), local: Default::default(), demande_local: tokio::sync::watch::channel(0).0, micro_discord: Default::default(), micro_moi: false.into(), entendu: Mutex::new(Entendu { paquet: -9.0, voix: -9.0, parle: false }), config: Mutex::new(config), gens: Default::default(), statut: Default::default(), rev: AtomicU32::new(1), edition: false.into(), caches: false.into(), micro: false.into(), fin: false.into(), a_sauver: 0.into(), debut: Instant::now(), reveil: OnceLock::new(), jeton: tokio::sync::watch::channel(jeton).0, journal: Default::default(), chrono: Default::default() }
+        Self { appels: Default::default(), source: 0.into(), moi_auto: Default::default(), local: Default::default(), demande_local: tokio::sync::watch::channel(0).0, micro_discord: Default::default(), micro_moi: false.into(), entendu: Mutex::new(Entendu { paquet: -9.0, voix: -9.0, parle: false }), config: Mutex::new(config), gens: Default::default(), statut: Default::default(), rev: AtomicU32::new(1), edition: false.into(), caches: false.into(), micro: false.into(), fin: false.into(), a_sauver: 0.into(), debut: Instant::now(), reveil: OnceLock::new(), jeton: tokio::sync::watch::channel(jeton).0, journal: Default::default(), memoire: Default::default(), clips: Default::default(), annonce: Default::default(), chrono: Default::default() }
     }
     pub fn quand_ca_bouge(&self, f: impl Fn() + Send + Sync + 'static) { let _ = self.reveil.set(Box::new(f)); }
     pub fn reveille(&self) { if let Some(f) = self.reveil.get() { f() } }
@@ -187,6 +192,7 @@ impl Oreille {
         let rev = p.rev.load(Relaxed);
         if rev != self.rev { self.rev = rev; let c = p.config.lock(); for (i, (a, _)) in self.an.iter_mut() { a.reglages = c.reglages_voix(*i) } }
         if son.is_none() && !self.an.contains_key(&id) { return }
+        if let Some(s) = son { let moi = p.moi() == Some(id); p.memoire.lock().entend(p.t(), moi as usize, s) }
         let (a, calme) = self.an.entry(id).or_insert_with(|| {
             let c = p.config.lock();
             let mut a = Analyseur::new(c.reglages_voix(id));
@@ -227,6 +233,7 @@ impl MonMicro {
         let Some(moi) = p.moi() else { return };
         let rev = p.rev.load(Relaxed);
         if rev != self.rev { self.rev = rev; self.an.reglages = voix::Reglages { gain_db: 0.0, ..p.config.lock().reglages_voix(moi) } }
+        p.memoire.lock().entend(t, 1, son);
         self.an.pousse(son);
         let dt = (t - self.avant).clamp(0.0, 0.1); self.avant = t;
         let voix = self.an.etat() != Etat::Silence;

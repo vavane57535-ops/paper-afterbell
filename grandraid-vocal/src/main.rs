@@ -1,11 +1,13 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 mod anime;
+mod clips;
 mod config;
 mod discord;
 mod film;
 mod habit;
 mod local;
 mod page;
+mod peintre;
 mod perso;
 mod salon;
 mod skin;
@@ -47,6 +49,8 @@ fn main() {
         let r = tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().build().expect("tokio");
         r.block_on(async move { tokio::select! { _ = discord::tourne(q.clone()) => {}, _ = local::tourne(q.clone()) => {}, _ = async { while !q.fin.load(Relaxed) { tokio::time::sleep(std::time::Duration::from_millis(300)).await; q.sauve_si_besoin(false); systeme::accorde_micro(&q) } } => {} } });
     }).expect("fil discord");
+    let q = p.clone();
+    std::thread::Builder::new().name("clips".into()).spawn(move || clips::tourne(q)).expect("fil clips");
     let discret = std::env::args().any(|a| a == "--discret");
     systeme::boucle(p.clone(), adresse, premiere || !discret);
     p.fin.store(true, Relaxed);
