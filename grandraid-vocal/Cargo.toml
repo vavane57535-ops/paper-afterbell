@@ -1,0 +1,33 @@
+[package]
+name = "grandraid-vocal"
+version = "1.0.0"
+edition = "2021"
+description = "Les persos du Grand Raid parlent quand tes potes parlent sur Discord"
+
+[[bin]]
+name = "GrandRaidVocal"
+path = "src/main.rs"
+
+[dependencies]
+serenity = { version = "0.12.5", default-features = false, features = ["client", "gateway", "model", "cache", "rustls_backend"] }
+songbird = { version = "0.6.1", default-features = false, features = ["serenity", "driver", "gateway", "receive", "rustls", "tungstenite"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "sync", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+realfft = "3"
+earshot = "2.1"
+png = "0.18"
+parking_lot = "0.12"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell", "Win32_UI_HiDpi", "Win32_UI_Accessibility", "Win32_System_LibraryLoader", "Win32_System_Threading",
+  "Win32_System_Registry", "Win32_Security_Cryptography", "Win32_Security", "Win32_System_ProcessStatus"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"
