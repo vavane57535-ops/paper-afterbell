@@ -18,7 +18,7 @@ pub struct Image { pub scene: u8, pub i: u16, pub yeux: u8, pub bouche: u8, pub 
 
 pub struct Joue {
     plan: Plan, noms: Vec<String>, gestes: Vec<u8>, scene: u8, i: usize, fondu: Option<(u8, usize, u8)>,
-    alea: u32, clin: f64, dernier: u8, parle: u32, calme: u32, tenu: (Etat, u32),
+    alea: u32, clin: f64, dernier: u8, parle: u32, calme: u32, muet: u32, tenu: (Etat, u32),
 }
 /// écart de pose au-delà duquel un passage se verrait
 const PROCHE: f32 = 0.40;
@@ -30,7 +30,7 @@ impl Joue {
     pub fn selon(plan: Plan, graine: u32) -> Self {
         let noms: Vec<String> = plan.scenes.keys().cloned().collect();
         let gestes = plan.gestes.iter().filter_map(|g| noms.iter().position(|n| n == g)).map(|i| i as u8).collect();
-        let mut j = Self { plan, noms, gestes, scene: 0, i: 0, fondu: None, alea: graine.wrapping_mul(2654435761) | 1, clin: 0.0, dernier: 255, parle: 0, calme: 99, tenu: (Etat::Silence, 0) };
+        let mut j = Self { plan, noms, gestes, scene: 0, i: 0, fondu: None, alea: graine.wrapping_mul(2654435761) | 1, clin: 0.0, dernier: 255, parle: 0, calme: 99, muet: 99, tenu: (Etat::Silence, 0) };
         j.scene = j.id("repos"); j.clin = 1.0 + 2.0 * j.hasard(); j
     }
     fn hasard(&mut self) -> f64 { self.alea ^= self.alea << 13; self.alea ^= self.alea >> 17; self.alea ^= self.alea << 5; (self.alea >> 8) as f64 / 16777216.0 }
@@ -69,6 +69,8 @@ impl Joue {
             _ => { self.tenu.1 = 0; etat }
         };
         if etat_tenu == Etat::Parle { self.parle += 1; self.calme = 0 } else { self.calme = self.calme.saturating_add(1); if self.calme > ips / 3 { self.parle = 0 } }
+        // images depuis que la bouche ne bouge plus : on le sait un peu avant que la parole soit déclarée finie
+        self.muet = if etat_tenu == Etat::Parle && forme != Forme::Fermee { 0 } else { self.muet.saturating_add(1) };
         let (n, l) = (self.nom(self.scene).to_string(), self.long());
         let fin = self.i >= l; let geste = self.gestes.contains(&self.scene);
         match (etat_tenu, n.as_str()) {
@@ -83,9 +85,11 @@ impl Joue {
             // on ne part dans un geste que si la parole dure un peu
             (Etat::Parle, "repos") if self.parle > ips * 3 / 10 => { if !self.geste(PROCHE) && fin { self.i = 0 } }
             (_, "repos") => if fin { self.i = 0 },
-            _ if fin => { if !(self.calme < ips / 8 && self.geste(9.0)) { self.va("repos") } }
+            _ if fin => { if !(self.muet <= ips / 6 && self.geste(9.0)) { self.va("repos") } }
             // il parle encore : le geste suivant commence avant que celui-ci soit revenu au repos
-            (Etat::Parle, _) if geste && self.i + (ips as usize * 2 / 3) > l => { self.geste(PROCHE); }
+            (Etat::Parle, _) if geste && self.muet <= ips / 6 && self.i + (ips as usize * 2 / 3) > l => { self.geste(PROCHE); }
+            // il s'est tu alors que le geste commençait à peine : on ne le fait pas
+            _ if geste && self.calme > 1 && self.passage("repos").is_some_and(|p| p.1 < 0.25) => self.va("repos"),
             // il s'est tu : on coupe vers la fin du geste dès que la pose s'y prête
             _ if geste && self.calme > ips * 2 / 5 => match self.passage("fin") {
                 Some((j, e)) if e < 0.32 && j > self.i + ips as usize / 4 => { self.fondu = (e > 0.10).then_some((self.scene, self.i, 3)); self.i = j }
