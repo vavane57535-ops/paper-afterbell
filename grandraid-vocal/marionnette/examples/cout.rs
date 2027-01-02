@@ -23,7 +23,7 @@ fn main() {
     let plan: marionnette::joue::Plan = serde_json::from_slice(&std::fs::read(&a[3]).unwrap()).unwrap(); let ips = plan.ips as usize;
     let mut ecran = vec![0u8; taille]; let (mut te, mut tc, mut td, mut pire, mut n, mut manque) = (Duration::ZERO, Duration::ZERO, Duration::ZERO, Duration::ZERO, 0usize, 0usize);
     for _ in 0..20 {
-        let (mut v, mut j) = (voix::Analyseur::default(), marionnette::joue::Joue::selon(plan.clone(), 63)); let (mut fait, mut k) = (0, 0);
+        let (mut v, mut j) = (voix::Analyseur::default(), marionnette::joue::Joue::selon(plan.clone(), 27)); let (mut fait, mut k) = (0, 0);
         while (k + 1) * 16000 / ips <= x.len() {
             let t0 = Instant::now(); let but = (k + 1) * 16000 / ips; while fait + 320 <= but { v.pousse(&x[fait..fait + 320]); fait += 320 }
             let t1 = Instant::now(); let i = j.suite(k as f64 / ips as f64, v.etat(), v.forme()); let t2 = Instant::now();
