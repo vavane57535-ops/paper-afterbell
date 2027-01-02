@@ -1,0 +1,5 @@
+// Cuit l'ancienne danse calculée de la peluche (tapes/js/local/peluche.js) en relevé : node outils/gangnam.mjs sortie.bin [points par temps]
+import fs from 'fs'; const s = fs.readFileSync(new URL('../../tapes/js/local/peluche.js', import.meta.url), 'utf8'), a = s.indexOf('const lim ='), d = s.indexOf('const PAS ='), f = s.indexOf('const dir ='); const pre = s.slice(s.indexOf('lim = (x'), s.indexOf('\n', s.indexOf('lim = (x')));
+const danse = new Function('const PI = Math.PI; const ' + pre + '\n' + s.slice(d, f).replace('export function', 'function') + '\nreturn danse;')(), n = +(process.argv[3] || 16), T = 32, o = new Float32Array(T * n * 42); // 42 nombres : voir src/corps.h
+for (let i = 0; i < T * n; i++) { const e = danse(i / n), G = e.g; o.set([e.hx, e.hy, e.hz, e.by, e.bx, e.bz, e.ty, e.tx, e.tz, e.cy - e.by * .45 - e.ty * .25, e.cx - e.tx * .10 - e.bx * .35, e.cz - e.bz * .10 - e.tz * .35, ...e.p.G, ...e.p.D, ...e.m.G, ...e.m.D, ...e.c.G, ...e.c.D, .55 + 1.1 * G.G, .5 * G.G, 1, -.55 - 1.1 * G.D, .5 * G.D, 1], i * 42); }
+fs.writeFileSync(process.argv[2], Buffer.from(o.buffer)); console.log(T, 'temps', o.length / 42, 'poses');

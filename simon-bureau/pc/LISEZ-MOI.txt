@@ -1,0 +1,41 @@
+SIMON, LA PELUCHE QUI DANSE
+
+INSTALLER
+  Ouvre « Installer Simon.exe » et suis les deux écrans. Aucun droit d'administrateur demandé.
+  Ou bien, sans rien installer : ouvre directement « Simon.exe » du dossier « Sans installation ».
+
+  Windows peut afficher « Windows a protégé votre ordinateur », parce que le logiciel
+  n'a pas de signature payante : clique « Informations complémentaires », puis « Exécuter quand même ».
+
+S'EN SERVIR
+  Attraper avec le clic gauche .. le déplacer
+  Un clic gauche ............... il danse, ou il s'assoit
+  Un clic droit ................ les danses, la musique, le volume, les tenues, les réglages
+  La molette sur lui ........... plus grand, plus petit
+  Glisser une musique sur lui .. il danse dessus, au bon tempo
+
+  Clic droit > « Importer une musique... » : mp3, wav, ogg, flac, m4a, wma, et même une vidéo mp4.
+  S'il danse deux fois trop vite ou trop lentement sur ta musique : « 2x moins vite » ou « 2x plus vite ».
+
+  Combien de Simon : 1, 2 ou 3. Clique sur chacun dans le panneau pour changer sa tenue.
+
+OÙ LE METTRE
+  Devant tout .... il reste par-dessus les fenêtres
+  Sur le bureau .. les fenêtres passent devant lui
+  Fond d'écran ... il est derrière les icônes. La souris ne l'atteint plus :
+                   passe par l'icône près de l'heure, puis « Le déplacer ».
+
+AU DÉMARRAGE DU PC
+  Clic droit > la roue dentée > « Lancer avec Windows ».
+  « Danser dès l'allumage du PC » : sinon il attend assis, sans musique, que tu cliques.
+
+POUR TON PC
+  Il s'arrête tout seul pendant les jeux et les films en plein écran, quand l'écran est éteint
+  ou verrouillé, et ralentit quand une fenêtre le cache ou que le PC est sur batterie.
+  Encore plus léger : la roue dentée > couper « Très fluide ».
+
+LE RETIRER
+  Paramètres de Windows > Applications > Simon > Désinstaller.
+
+Il faut Windows 10 ou 11 en 64 bits.
+Merci à miniaudio (David Reid) et stb_vorbis (Sean Barrett), logiciels libres.
