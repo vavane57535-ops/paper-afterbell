@@ -41,6 +41,7 @@ void Appli::fenetres() {
       else q.h = CreateWindowExW(ex, L"SimonPeluche", L"Simon", WS_POPUP, 0, 0, 1, 1, ou == BUREAU ? bureau : nullptr, nullptr, inst, &q); // au bureau : attaché à lui, il reste visible avec « Afficher le bureau »
       if (!q.h) continue; if (ou != FOND) { DragAcceptFiles(q.h, TRUE); if (ou == BUREAU) { HWND av = bureau ? GetWindow(bureau, GW_HWNDPREV) : nullptr; while (av == q.h && av) av = GetWindow(av, GW_HWNDPREV); SetWindowPos(q.h, !bureau ? HWND_BOTTOM : av ? av : HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER); } } if (!q.corps.mod) q.corps.prend(mod[r.habit[q.i]]); q.toile.n = 0; q.visible = false; }
     if (!voir && q.visible) { ShowWindow(q.h, SW_HIDE); q.visible = false; q.toile.n = 0; } }
+  if (pan) pan->devant(); // un Simon de plus ne doit pas cacher les réglages
 }
 void Appli::toile(Simon& q) {
   float u = unite(q) * 1.13f; int L = ((int)(17.5f * u) + 31) / 16 * 16, H = ((int)(17.6f * u) + 31) / 16 * 16; if (q.dc && q.L == L && q.H == H) return; if (q.dc) { SelectObject(q.dc, q.vieux); DeleteObject(q.dib); DeleteDC(q.dc); } BITMAPINFO b = {}; b.bmiHeader = { sizeof(BITMAPINFOHEADER), L, -H, 1, 32, BI_RGB, 0, 0, 0, 0, 0 }; q.dc = CreateCompatibleDC(nullptr); q.dib = CreateDIBSection(q.dc, &b, DIB_RGB_COLORS, (void**)&q.pix, nullptr, 0); q.vieux = SelectObject(q.dc, q.dib); q.L = L; q.H = H; q.peint = q.garde = {}; q.toile.n = 0;

@@ -11,7 +11,7 @@
 class Appli;
 class Panneau {
 public:
-  explicit Panneau(Appli& a) : A(a) {} ~Panneau(); void ouvre(POINT p); void fermeTout(); void rafraichit() { if (h) { InvalidateRect(h, nullptr, FALSE); } } bool touche(const MSG& m);
+  explicit Panneau(Appli& a) : A(a) {} ~Panneau(); void ouvre(POINT p); void devant(); void fermeTout(); void rafraichit() { if (h) { InvalidateRect(h, nullptr, FALSE); } } bool touche(const MSG& m);
 private:
   template <class T> using Com = Microsoft::WRL::ComPtr<T>; using R4 = D2D1_RECT_F; using Coul = D2D1_COLOR_F;
   struct Zone { int id; R4 r; std::function<void()> clic; std::function<void(float)> glisse; std::function<void(int)> fleche; };
