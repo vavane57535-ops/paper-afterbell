@@ -46,7 +46,15 @@ impl Default for Gens {
 pub struct Config {
     /// jeton du bot, chiffré par Windows pour ce compte (illisible sur un autre PC)
     pub jeton: String,
+    /// code secret de l'application et accès donné par Discord (pour les MP et les groupes), chiffrés pareil
+    pub secret: String,
+    pub acces: String,
     pub moi: Option<String>,
+    /// mon perso suit mon micro en direct, sans attendre Discord
+    pub micro_moi: bool,
+    /// micro à écouter (vide : celui choisi dans Discord, sinon celui de Windows)
+    pub micro_nom: String,
+    pub habitude_micro: Option<f32>,
     /// hauteur des persos en % de la hauteur de l'écran
     pub hauteur: f32,
     pub cadrage: Cadrage,
@@ -71,7 +79,7 @@ pub struct Config {
 }
 impl Default for Config {
     fn default() -> Self {
-        Self { jeton: String::new(), moi: None, hauteur: 26.0, cadrage: Cadrage::Entier, afficher: Afficher::Toujours, si_muet: SiMuet::Gris, montrer_moi: true, noms: false, contour: false, opacite: 1.0, animation: 1.0, clins: true, repos: Repos::Eco, gestes: true, ips: 30, sensibilite: 0.5, cri_db: 9.0, touche_deplacer: "Ctrl+Shift+F9".into(), touche_cacher: "Ctrl+Shift+F10".into(), demarrage: false, eco: true, gens: BTreeMap::new() }
+        Self { jeton: String::new(), secret: String::new(), acces: String::new(), moi: None, micro_moi: true, micro_nom: String::new(), habitude_micro: None, hauteur: 26.0, cadrage: Cadrage::Entier, afficher: Afficher::Toujours, si_muet: SiMuet::Gris, montrer_moi: true, noms: false, contour: false, opacite: 1.0, animation: 1.0, clins: true, repos: Repos::Eco, gestes: true, ips: 30, sensibilite: 0.5, cri_db: 9.0, touche_deplacer: "Ctrl+Shift+F9".into(), touche_cacher: "Ctrl+Shift+F10".into(), demarrage: false, eco: true, gens: BTreeMap::new() }
     }
 }
 

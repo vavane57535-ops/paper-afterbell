@@ -277,10 +277,11 @@ impl Ecran {
         let gens: Vec<(u64, String, bool)> = self.p.gens.lock().iter().map(|(i, g)| (*i, g.nom.clone(), g.muet)).collect();
         let ecran = unsafe { GetSystemMetrics(SM_CYSCREEN) }.max(480) as f32;
         let mut garde = vec![];
+        let moi = self.p.moi();
         for (id, nom, muet) in gens {
             let k = id.to_string();
             let g = c.gens.get(&k).cloned().unwrap_or_default();
-            let moi = c.moi.as_deref() == Some(&k) || id == MICRO;
+            let moi = moi == Some(id) || id == MICRO;
             if !g.visible || (moi && !c.montrer_moi && id != MICRO) || (muet && c.si_muet == SiMuet::Cache && !edition) { continue }
             garde.push(id);
             let hauteur = ((ecran * c.hauteur / 100.0 * g.taille) as u32).clamp(40, 2400);
@@ -376,7 +377,7 @@ impl Ecran {
         let mut suite: Option<f64> = None;
         let mut tot = |x: Option<f64>| if let Some(x) = x { suite = Some(suite.map_or(x, |s| s.min(x))) };
         let etats: Vec<_> = { let g = self.p.gens.lock(); self.fens.iter().map(|f| g.get(&f.id).map_or((Etat::Silence, Forme::Fermee, 0.0, None), |g| match g.essai.filter(|e| e.1 > t) {
-            Some((e, z)) => { let k = ((t * 7.0) as u32).wrapping_mul(2654435761) >> 29; (e, if e != Etat::Parle { Forme::Grande } else { [Forme::Petite, Forme::Grande, Forme::Ronde, Forme::Fermee][k as usize % 4] }, if e == Etat::Parle { 0.25 + k as f32 * 0.1 } else { 1.0 }, Some(z)) }
+            Some((e, z)) => { let k = ((t * 7.0) as u32).wrapping_mul(2654435761) >> 29; (e, if e != Etat::Parle { Forme::Grande } else { [Forme::Petite, Forme::Entre, Forme::Ronde, Forme::Grande, Forme::Entre][k as usize % 5] }, if e == Etat::Parle { 0.25 + k as f32 * 0.1 } else { 1.0 }, Some(z)) }
             None => (g.etat, g.forme, g.ouverture, None),
         })).collect() };
         let (edition, tampon) = (self.edition, &mut self.tampon);
@@ -403,7 +404,7 @@ impl Ecran {
                             let n = if f.tic == 0 { 1 } else { tic.saturating_sub(f.tic).clamp(1, 4) };
                             for _ in 0..n { *derniere = joue.suite(t, etat, forme) }
                             f.tic = tic;
-                        }
+                        } else if let Some(b) = joue.bouche_de_suite(etat, forme) { derniere.bouche = b } // la voix vient de changer : pas question d'attendre l'image suivante
                         tot(Some(((tic / pas + 1) * pas) as f64 / IPS));
                     }
                     im = *derniere;

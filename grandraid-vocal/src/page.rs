@@ -66,7 +66,7 @@ fn fusionne(a: &mut Value, b: &Value) {
 
 /// Applique un changement de réglage partiel envoyé par la page.
 pub fn applique(p: &Partage, m: &Value) -> Result<(), String> {
-    if m.get("jeton").is_some() { return Err("réglage inconnu".into()) }
+    if ["jeton", "secret", "acces"].iter().any(|k| m.get(k).is_some()) { return Err("réglage inconnu".into()) }
     let (avant, apres) = {
         let mut c = p.config.lock();
         let mut v = serde_json::to_value(&*c).map_err(|e| e.to_string())?;
@@ -94,14 +94,15 @@ fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, Strin
                 let mot = ["silence", "parle", "crie", "silence"][etat as usize];
                 json!({ "id": i.to_string(), "nom": g.nom, "muet": g.muet, "sourd": g.sourd, "etat": mot, "bouche": g.ouverture, "db": g.db, "habitude": g.habitude, "cri": g.habitude + r.cri_db, "voix": g.voix, "paquets": g.paquets, "demo": *i < MICRO, "micro": *i == MICRO })
             }).collect();
-            j(json!({ "statut": &*p.statut.lock(), "gens": gens, "edition": p.edition.load(Relaxed), "caches": p.caches.load(Relaxed), "micro": p.micro.load(Relaxed), "rev": p.rev.load(Relaxed), "calcul": systeme::usage().0, "memoire": systeme::usage().1, "coeurs": std::thread::available_parallelism().map_or(1, |n| n.get()), "t": t }))
+            j(json!({ "appli": crate::local::application(&p.jeton.borrow()), "statut": &*p.statut.lock(), "local": { "etape": p.local.lock().0, "message": p.local.lock().1 }, "moi": p.moi().map(|m| m.to_string()), "source": match p.source() { crate::salon::Source::Rien => "", crate::salon::Source::Bot => "bot", crate::salon::Source::Local => "local" }, "gens": gens, "edition": p.edition.load(Relaxed), "caches": p.caches.load(Relaxed), "micro": p.micro.load(Relaxed), "rev": p.rev.load(Relaxed), "calcul": systeme::usage().0, "memoire": systeme::usage().1, "coeurs": std::thread::available_parallelism().map_or(1, |n| n.get()), "t": t }))
         }
         ("GET", "/config") => {
             let mut v = serde_json::to_value(&*p.config.lock()).unwrap_or_default();
-            let a = v["jeton"].as_str().is_some_and(|s| !s.is_empty());
-            v.as_object_mut().map(|o| o.remove("jeton"));
+            let plein = |k: &str| v[k].as_str().is_some_and(|s| !s.is_empty());
+            let (a, b) = (plein("jeton"), plein("secret"));
+            if let Some(o) = v.as_object_mut() { for k in ["jeton", "secret", "acces"] { o.remove(k); } }
             let persos: Vec<Value> = perso::tous(&config::dossier().join("persos")).iter().map(|(c, n, k)| json!({ "cle": c, "nom": n, "couleur": k })).collect();
-            j(json!({ "config": v, "a_jeton": a, "disque": crate::film::Atelier::place(&config::dossier().join("cache")) >> 20, "persos": persos, "version": env!("CARGO_PKG_VERSION") }))
+            j(json!({ "config": v, "a_jeton": a, "a_secret": b, "micros": systeme::micros(), "disque": crate::film::Atelier::place(&config::dossier().join("cache")) >> 20, "persos": persos, "version": env!("CARGO_PKG_VERSION") }))
         }
         ("GET", "/journal") => Reponse(200, "text/plain; charset=utf-8", {
             let [n, a, b] = [0, 1, 2].map(|i| p.chrono[i].load(Relaxed));
@@ -123,6 +124,20 @@ fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, Strin
             p.config.lock().jeton = x;
             p.sauve_bientot();
             p.jeton.send_replace(t);
+            j(json!({ "ok": true }))
+        }
+        ("POST", "/local") => {
+            // code secret de l'application : pour se brancher sur le Discord de ce PC (MP et groupes)
+            let v: Value = serde_json::from_slice(corps).unwrap_or_default();
+            if let Some(s) = v["secret"].as_str().map(str::trim) {
+                if !s.is_empty() && (!(24..=64).contains(&s.len()) || s.contains('.') || !s.is_ascii()) { return erreur("Ça ne ressemble pas au code secret. Il se trouve dans l'onglet OAuth2, bouton « Reset Secret » (ce n'est pas le jeton du bot).") }
+                let Some(x) = (if s.is_empty() { Some(String::new()) } else { systeme::chiffre(s) }) else { return erreur("Windows n'a pas réussi à protéger ce code.") };
+                let mut c = p.config.lock();
+                (c.secret, c.acces) = (x, String::new());
+            } else if p.config.lock().secret.is_empty() { return erreur("Colle d'abord le code secret.") }
+            p.sauve_bientot();
+            p.local.lock().0 = "";
+            p.demande_local.send_modify(|n| *n += 1);
             j(json!({ "ok": true }))
         }
         ("POST", "/action") => {

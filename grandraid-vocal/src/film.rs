@@ -156,7 +156,7 @@ const ENTREE: usize = 16;
 /// point d'un morceau de visage qui ne change pas (transparence nulle avec du bleu : n'existe pas dans une vraie image)
 const PAREIL: u32 = 1;
 
-fn fabrique(p: &Paquet, nom: &str, m: &Mise, arret: &dyn Fn() -> bool) -> Result<Option<Vec<u8>>, String> {
+fn fabrique(p: &Paquet, nom: &str, m: &Mise, couleurs: Option<&Palette>, arret: &dyn Fn() -> bool) -> Result<Option<Vec<u8>>, String> {
     let (s, l, h) = (&p.f.scenes[nom], p.f.l, p.f.h);
     let mut corps = Lecteur::new(p.bout(s.corps))?;
     let mut visage = s.visage.map(|v| Lecteur::new(p.bout(v))).transpose()?;
@@ -181,6 +181,9 @@ fn fabrique(p: &Paquet, nom: &str, m: &Mise, arret: &dyn Fn() -> bool) -> Result
         let c = corps.suivante()?;
         for y in 0..h { for x in 0..l { src[y * l + x] = c.couleur(x, y, c.lum(x, y + h)) } }
         m.reduit(&src, l, &mut brut, [0, 0, m.l, m.h], &mut lignes);
+        let oeil = s.fenetre.as_ref().map_or([0; 4], |f| m.zone([f.ou[i][2], f.ou[i][3], f.ou[i][2] + f.y[0], f.ou[i][3] + f.y[1]]));
+        let teint = |brut: &mut [Px], z: [usize; 4]| if let Some(c) = couleurs { for y in z[1]..z[3] { let dy = (oeil[1]..oeil[3]).contains(&y); for (x, p) in brut[(y + m.marge) * m.tl + m.marge + z[0]..][..z[2] - z[0]].iter_mut().enumerate() { c.teint(p, dy && (oeil[0]..oeil[2]).contains(&(x + z[0]))) } } };
+        teint(&mut brut, [0, 0, m.l, m.h]);
         if m.marge > 0 { m.contour(&brut, &mut net, [0, 0, m.tl, m.th], &mut bord) } else { net.copy_from_slice(&brut) }
         let (mut x0, mut y0, mut x1, mut y1) = (m.tl, m.th, 0, 0);
         for y in 0..m.th { for x in 0..m.tl { let q = m.range(&net, x, y); base[y * m.tl + x] = q; if q != 0 { (x0, x1, y0, y1) = (x0.min(x), x1.max(x + 1), y0.min(y), y1.max(y + 1)) } } }
@@ -206,6 +209,7 @@ fn fabrique(p: &Paquet, nom: &str, m: &Mise, arret: &dyn Fn() -> bool) -> Result
                 let z = m.zone([fx + a, fy + b, fx + c2, fy + d2]);
                 let garde: Vec<Px> = (z[1]..z[3]).flat_map(|y| brut[(y + m.marge) * m.tl + m.marge + z[0]..][..z[2] - z[0]].to_vec()).collect();
                 m.reduit(&src, l, &mut brut, z, &mut lignes);
+                teint(&mut brut, z);
                 let g = m.marge;
                 let r = [z[0], z[1], (z[2] + 2 * g).min(m.tl), (z[3] + 2 * g).min(m.th)];
                 if g > 0 { m.contour(&brut, &mut net, r, &mut bord) } else { for y in r[1]..r[3] { let q = y * m.tl; net[q + r[0]..q + r[2]].copy_from_slice(&brut[q + r[0]..q + r[2]]) } }
@@ -270,7 +274,7 @@ impl Film {
         let ax = ((c[0] + c[2]) / 2.0 - m.ox) * m.ech + g;
         let bas = if cle.cadrage == Cadrage::Entier { (c[3] - m.oy) * m.ech + g } else { m.th as f32 };
         let corps = [if cle.cadrage == Cadrage::Entier { (c[2] - c[0]) * m.ech } else { m.l as f32 } as i32, bas as i32];
-        let dossier = cache.join(format!("{}-{}-{}{}-{:08x}", cle.perso, cle.hauteur, ["entier", "buste", "tete"][cle.cadrage as usize], if cle.contour { "-c" } else { "" }, paquet.version));
+        let dossier = cache.join(format!("{}-{}-{}{}-{:08x}", cle.perso, cle.hauteur, ["entier", "buste", "tete"][cle.cadrage as usize], if cle.contour { "-c" } else { "" }, paquet.version).replace("-entier", if cle.cadre { "-entier-k" } else { "-entier" }).replace("-buste", if cle.cadre { "-buste-k" } else { "-buste" }).replace("-tete", if cle.cadre { "-tete-k" } else { "-tete" }) + &cle.skin.signe());
         let noms: Vec<String> = paquet.f.scenes.keys().cloned().collect();
         Self { l: m.tl, h: m.th, ancre: [ax.round() as i32, bas.round() as i32], corps, bandes: noms.iter().map(|_| OnceLock::new()).collect(), noms, paquet, cle, faites: 0.into(), dossier }
     }
@@ -285,7 +289,7 @@ impl Film {
     }
     fn prepare(&self, i: usize, arret: &dyn Fn() -> bool) -> Result<bool, String> {
         if self.bandes[i].get().is_some() || self.ouvre(i) { return Ok(true) }
-        let Some(o) = fabrique(self.paquet, &self.noms[i], &Mise::new(&self.paquet.f, &self.cle), arret)? else { return Ok(false) };
+        let Some(o) = fabrique(self.paquet, &self.noms[i], &Mise::new(&self.paquet.f, &self.cle), crate::skin::Palette::new(&self.cle.perso, &self.cle.skin).as_ref(), arret)? else { return Ok(false) };
         let f = self.dossier.join(format!("{}.bin", self.noms[i]));
         let t = f.with_extension(format!("{}.tmp", std::process::id()));
         let ecrit = || -> std::io::Result<()> { std::fs::create_dir_all(&self.dossier)?; let mut g = File::create(&t)?; g.write_all(&o)?; drop(g); std::fs::rename(&t, &f) };
@@ -398,7 +402,7 @@ pub fn change(neuf: &[u32], vers: &mut [u32], l: usize) -> Option<[usize; 4]> {
 #[cfg(test)]
 mod essais {
     use super::*;
-    fn cle(perso: &str, hauteur: u32, cadrage: Cadrage, contour: bool) -> Cle { Cle { perso: perso.into(), hauteur, cadrage, contour } }
+    fn cle(perso: &str, hauteur: u32, cadrage: Cadrage, contour: bool) -> Cle { Cle { perso: perso.into(), hauteur, cadrage, contour, cadre: false, skin: Default::default() } }
     /// Chaque perso : le repos se prépare, se relit, et les bouches et paupières changent bien l'image sans toucher au reste.
     #[test]
     fn seul_ce_qui_bouge_part() {

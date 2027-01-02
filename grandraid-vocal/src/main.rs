@@ -3,6 +3,7 @@ mod anime;
 mod config;
 mod discord;
 mod film;
+mod local;
 mod page;
 mod perso;
 mod salon;
@@ -10,6 +11,8 @@ mod salon;
 mod ecran;
 #[cfg(windows)]
 mod micro;
+#[cfg(windows)]
+mod sortie;
 #[cfg(windows)]
 mod systeme;
 #[cfg(not(windows))]
@@ -40,7 +43,7 @@ fn main() {
     let q = p.clone();
     std::thread::Builder::new().name("discord".into()).spawn(move || {
         let r = tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().build().expect("tokio");
-        r.block_on(async move { tokio::select! { _ = discord::tourne(q.clone()) => {}, _ = async { while !q.fin.load(Relaxed) { tokio::time::sleep(std::time::Duration::from_millis(300)).await; q.sauve_si_besoin(false) } } => {} } });
+        r.block_on(async move { tokio::select! { _ = discord::tourne(q.clone()) => {}, _ = local::tourne(q.clone()) => {}, _ = async { while !q.fin.load(Relaxed) { tokio::time::sleep(std::time::Duration::from_millis(300)).await; q.sauve_si_besoin(false); systeme::accorde_micro(&q) } } => {} } });
     }).expect("fil discord");
     let discret = std::env::args().any(|a| a == "--discret");
     systeme::boucle(p.clone(), adresse, premiere || !discret);

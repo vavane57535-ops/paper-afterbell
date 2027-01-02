@@ -1,7 +1,7 @@
 //! Le bot : entre tout seul dans le vocal où tu es, et reçoit la voix de chacun séparément.
 //! Il n'enregistre rien et ne parle pas.
 
-use crate::salon::{Oreille, Partage, Statut};
+use crate::salon::{Appel, Membre, Oreille, Partage, Source, Statut};
 use parking_lot::Mutex;
 use serenity::{all::{ChannelId, Client, Context, EventHandler, GatewayIntents, Guild, GuildId, Ready, UnavailableGuild, VoiceState}, async_trait};
 use songbird::{driver::{Channels, DecodeConfig, DecodeMode, SampleRate}, events::{CoreEvent, Event, EventContext, EventHandler as VoixHandler}, Config as SConfig, SerenityInit, Songbird};
@@ -19,8 +19,9 @@ struct Bot { p: Arc<Partage>, carte: Arc<Mutex<Carte>>, voix: Arc<Songbird>, tou
 impl Bot {
     /// Met le bot là où est « moi », et la liste des persos à jour.
     async fn suis(&self) {
+        self.liste(); // tout de suite : si tu viens de partir, les persos disparaissent sans attendre le bot
         let _tour = self.tour.lock().await; // un seul déplacement à la fois
-        let moi: Option<u64> = self.p.config.lock().moi.as_ref().and_then(|m| m.parse().ok());
+        let moi = self.p.moi();
         let (voulu, ici) = {
             let c = self.carte.lock();
             let v = match moi { Some(m) => c.gens.iter().find(|(k, _)| k.1 == m).map(|(k, q)| (k.0, q.salon)), None => c.ici.filter(|(g, s)| c.gens.iter().any(|(k, q)| k.0 == *g && q.salon == *s)).or_else(|| c.gens.iter().next().map(|(k, q)| (k.0, q.salon))) };
@@ -48,20 +49,21 @@ impl Bot {
         self.liste();
     }
 
-    /// Les persos affichés = les gens du même vocal (sans les bots).
+    /// Les gens du vocal où est le bot (sans les bots).
     fn liste(&self) {
         let c = self.carte.lock();
-        let la: Vec<(u64, Qui)> = c.ici.map(|(g, s)| c.gens.iter().filter(|(k, q)| k.0 == g && q.salon == s).map(|(k, q)| (k.1, q.clone())).collect()).unwrap_or_default();
+        let appel = c.ici.map(|(g, s)| Appel { salon: s.get(), nom: c.salons.get(&s).cloned().unwrap_or_default(), gens: c.gens.iter().filter(|(k, q)| k.0 == g && q.salon == s).map(|(k, q)| (k.1, Membre { nom: q.nom.clone(), muet: q.muet || q.sourd, sourd: q.sourd })).collect() });
         drop(c);
-        self.p.vide(|i| i <= crate::salon::MICRO || la.iter().any(|x| x.0 == i));
-        for (i, q) in la { self.p.arrive(i, &q.nom, q.muet || q.sourd, q.sourd) }
+        self.p.appel_bot(appel);
     }
     fn serveurs(&self) { let mut v: Vec<String> = self.carte.lock().serveurs.values().cloned().collect(); v.sort(); self.p.statut.lock().serveurs = v }
 }
 
 #[async_trait]
 impl EventHandler for Bot {
-    async fn ready(&self, _: Context, r: Ready) {
+    async fn ready(&self, ctx: Context, r: Ready) {
+        // le propriétaire du bot, c'est toi : les persos te suivent sans que tu aies à le dire
+        if let Ok(a) = ctx.http.get_current_application_info().await { self.p.moi_est(1, a.team.map(|t| t.owner_user_id.get()).or(a.owner.map(|o| o.id.get()))) }
         self.carte.lock().bot = r.user.id.get();
         self.p.note(format!("bot connecté ({} serveur(s))", r.guilds.len()));
         {
@@ -134,6 +136,7 @@ impl VoixHandler for Recepteur {
         match ctx {
             EventContext::SpeakingStateUpdate(s) => if let Some(u) = s.user_id { if e.qui.lock().insert(s.ssrc, u.0) != Some(u.0) { e.p.note("nouvelle voix reconnue") } },
             EventContext::VoiceTick(t) => {
+                if e.p.source() != Source::Bot { return None }
                 let (qui, mut o) = (e.qui.lock(), e.oreille.lock());
                 for (s, d) in &t.speaking { if let Some(&u) = qui.get(s) { o.recoit(&e.p, u, d.decoded_voice.as_deref().filter(|v| !v.is_empty())) } }
                 for s in &t.silent { if let Some(&u) = qui.get(s) { o.recoit(&e.p, u, None) } }
@@ -156,7 +159,7 @@ fn explique(e: &serenity::Error) -> String {
 async fn session(p: Arc<Partage>, jeton: &str) -> Result<(), serenity::Error> {
     let carte = Arc::new(Mutex::new(Carte::default()));
     let mode = DecodeMode::Decode(DecodeConfig::new(Channels::Mono, SampleRate::Hz16000));
-    let voix = Songbird::serenity_from_config(SConfig::default().decode_mode(mode).playout_buffer_length(NonZeroU8::new(2).unwrap()));
+    let voix = Songbird::serenity_from_config(SConfig::default().decode_mode(mode).playout_buffer_length(NonZeroU8::new(1).unwrap()));
     let bot = Arc::new(Bot { p: p.clone(), carte: carte.clone(), voix: voix.clone(), tour: Default::default() });
     let mut reglages = serenity::cache::Settings::default();
     reglages.max_messages = 0;
@@ -164,7 +167,7 @@ async fn session(p: Arc<Partage>, jeton: &str) -> Result<(), serenity::Error> {
     let (eclats, suivi) = (client.shard_manager.clone(), {
         // « c'est moi » changé, ou son coupé : on se replace
         let (b, p) = (bot.clone(), p.clone());
-        tokio::spawn(async move { let mut avant = p.config.lock().moi.clone(); loop { tokio::time::sleep(Duration::from_secs(2)).await; let m = p.config.lock().moi.clone(); let perdu = { let c = b.carte.lock(); c.ici.is_none() && !c.gens.is_empty() }; if m != avant || perdu { avant = m; if perdu { tokio::time::sleep(Duration::from_secs(4)).await } b.suis().await } } })
+        tokio::spawn(async move { let mut avant = p.moi(); loop { tokio::time::sleep(Duration::from_secs(2)).await; let m = p.moi(); let perdu = { let c = b.carte.lock(); c.ici.is_none() && !c.gens.is_empty() && m.is_none_or(|m| c.gens.keys().any(|k| k.1 == m)) }; if m != avant || perdu { avant = m; if perdu { tokio::time::sleep(Duration::from_secs(4)).await } b.suis().await } } })
     });
     let mut change = p.jeton.subscribe();
     change.mark_unchanged();
@@ -173,7 +176,7 @@ async fn session(p: Arc<Partage>, jeton: &str) -> Result<(), serenity::Error> {
     let ici = carte.lock().ici;
     if let Some((g, _)) = ici { let _ = voix.remove(g).await; }
     eclats.shutdown_all().await;
-    p.vide(|i| i <= crate::salon::MICRO);
+    p.appel_bot(None);
     r
 }
 

@@ -79,4 +79,5 @@ pub fn ouvre_dossier(d: &Path) { lance(&d.display().to_string(), None); }
 pub fn ouvre_page(adresse: &str) { if !lance("msedge.exe", Some(&format!("--app={adresse} --window-size=1100,860"))) { lance(adresse, None); } }
 
 pub fn micro(p: &Arc<Partage>, oui: bool) -> Result<(), String> { crate::micro::micro(p, oui) }
+pub use crate::{micro::{accorde as accorde_micro, micros}, sortie::{au_bout, son_de}};
 pub fn boucle(p: Arc<Partage>, adresse: String, ouvrir: bool) { crate::ecran::boucle(p, adresse, ouvrir) }
