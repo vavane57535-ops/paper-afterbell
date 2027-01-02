@@ -1,0 +1,140 @@
+//! Réglages, gardés dans %APPDATA%\GrandRaidVocal\reglages.json
+
+use crate::perso::Cadrage;
+use serde::{Deserialize, Serialize};
+use std::{collections::BTreeMap, path::PathBuf};
+
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum Afficher { #[default] Toujours, Parle }
+
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum SiMuet { Normal, #[default] Gris, Cache }
+
+/// Réglages d'une personne (clé : son identifiant Discord)
+#[derive(Serialize, Deserialize, Clone, Debug)]
+#[serde(default)]
+pub struct Gens {
+    pub nom: String,
+    pub perso: Option<String>,
+    pub taille: f32,
+    pub cadrage: Option<Cadrage>,
+    pub miroir: bool,
+    pub opacite: f32,
+    pub visible: bool,
+    /// milieu du bas du perso, en pixels d'écran
+    pub place: Option<[i32; 2]>,
+    /// décalages par rapport aux réglages communs
+    pub sensibilite: f32,
+    pub cri: f32,
+    pub gain: f32,
+    /// volume habituel de sa voix (dBFS), appris tout seul
+    pub habitude: Option<f32>,
+}
+impl Default for Gens {
+    fn default() -> Self { Self { nom: String::new(), perso: None, taille: 1.0, cadrage: None, miroir: false, opacite: 1.0, visible: true, place: None, sensibilite: 0.0, cri: 0.0, gain: 0.0, habitude: None } }
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+#[serde(default)]
+pub struct Config {
+    /// jeton du bot, chiffré par Windows pour ce compte (illisible sur un autre PC)
+    pub jeton: String,
+    pub moi: Option<String>,
+    /// hauteur des persos en % de la hauteur de l'écran
+    pub hauteur: f32,
+    pub cadrage: Cadrage,
+    pub afficher: Afficher,
+    pub si_muet: SiMuet,
+    pub montrer_moi: bool,
+    pub noms: bool,
+    pub contour: bool,
+    pub opacite: f32,
+    pub animation: f32,
+    pub clins: bool,
+    pub respire: bool,
+    pub ips: u32,
+    pub sensibilite: f32,
+    pub cri_db: f32,
+    pub souffle: bool,
+    pub souffle_db: f32,
+    pub touche_deplacer: String,
+    pub touche_cacher: String,
+    pub demarrage: bool,
+    pub eco: bool,
+    pub gens: BTreeMap<String, Gens>,
+}
+impl Default for Config {
+    fn default() -> Self {
+        Self { jeton: String::new(), moi: None, hauteur: 26.0, cadrage: Cadrage::Entier, afficher: Afficher::Toujours, si_muet: SiMuet::Gris, montrer_moi: true, noms: false, contour: false, opacite: 1.0, animation: 1.0, clins: true, respire: false, ips: 30, sensibilite: 0.5, cri_db: 9.0, souffle: true, souffle_db: -6.0, touche_deplacer: "Ctrl+Shift+F9".into(), touche_cacher: "Ctrl+Shift+F10".into(), demarrage: false, eco: true, gens: BTreeMap::new() }
+    }
+}
+
+pub fn dossier() -> PathBuf {
+    let base = std::env::var_os("GRANDRAID_DOSSIER").map(PathBuf::from).or_else(|| std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("GrandRaidVocal"))).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".grandraid-vocal")));
+    let d = base.unwrap_or_else(|| PathBuf::from("GrandRaidVocal"));
+    let _ = std::fs::create_dir_all(d.join("persos"));
+    d
+}
+
+impl Config {
+    pub fn charge() -> Self {
+        let p = dossier().join("reglages.json");
+        match std::fs::read(&p).ok().map(|o| serde_json::from_slice::<Self>(&o)) {
+            Some(Ok(mut c)) => { c.borne(); c }
+            Some(Err(_)) => { let _ = std::fs::rename(&p, p.with_extension("abime.json")); Self::default() } // jamais perdu : gardé à côté
+            None => Self::default(),
+        }
+    }
+    pub fn sauve(&self) {
+        let p = dossier().join("reglages.json");
+        let t = p.with_extension("tmp");
+        if let Ok(o) = serde_json::to_vec_pretty(self) { if std::fs::write(&t, o).is_ok() { let _ = std::fs::rename(&t, &p); } }
+    }
+    pub fn borne(&mut self) {
+        let b = |x: &mut f32, a: f32, z: f32, d: f32| *x = if x.is_finite() { x.clamp(a, z) } else { d };
+        b(&mut self.hauteur, 6.0, 90.0, 26.0);
+        b(&mut self.opacite, 0.1, 1.0, 1.0);
+        b(&mut self.animation, 0.0, 2.0, 1.0);
+        b(&mut self.sensibilite, 0.0, 1.0, 0.5);
+        b(&mut self.cri_db, 3.0, 20.0, 9.0);
+        b(&mut self.souffle_db, -16.0, 6.0, -6.0);
+        self.ips = self.ips.clamp(10, 60);
+        for g in self.gens.values_mut() {
+            b(&mut g.taille, 0.2, 4.0, 1.0);
+            b(&mut g.opacite, 0.1, 1.0, 1.0);
+            b(&mut g.sensibilite, -0.5, 0.5, 0.0);
+            b(&mut g.cri, -10.0, 10.0, 0.0);
+            b(&mut g.gain, -12.0, 24.0, 0.0);
+        }
+    }
+    pub fn reglages_voix(&self, id: u64) -> voix::Reglages {
+        let g = self.gens.get(&id.to_string());
+        voix::Reglages { sensibilite: (self.sensibilite + g.map_or(0.0, |g| g.sensibilite)).clamp(0.0, 1.0), cri_db: (self.cri_db + g.map_or(0.0, |g| g.cri)).max(2.0), souffle: self.souffle, souffle_db: self.souffle_db, gain_db: g.map_or(0.0, |g| g.gain), ..Default::default() }
+    }
+}
+
+/// Perso deviné d'après le pseudo (Raven = Ink, même personne).
+pub fn devine(nom: &str) -> Option<&'static str> {
+    let n: String = nom.to_lowercase().chars().map(|c| match c { 'é' | 'è' | 'ê' => 'e', 'à' | 'â' => 'a', 'î' | 'ï' => 'i', '0' => 'o', '1' => 'i', '3' => 'e', '4' => 'a', c => c }).filter(|c| c.is_alphanumeric()).collect();
+    [("evan", "evan"), ("vavane", "evan"), ("raven", "ink"), ("ashura", "ashura"), ("luna", "luna"), ("erzo", "erzo"), ("hanane", "hanane"), ("sasaki", "sasaki"), ("darky", "darky"), ("ink", "ink")].iter().find(|(m, _)| n.contains(m)).map(|x| x.1)
+}
+
+#[cfg(test)]
+mod essais {
+    use super::*;
+    #[test]
+    fn devine_les_membres() {
+        assert_eq!(devine("✨Lüna Luna✨"), Some("luna"));
+        assert_eq!(devine("xX_Sasaki_Xx"), Some("sasaki"));
+        assert_eq!(devine("Ink 🖤"), Some("ink"));
+        assert_eq!(devine("toto"), None);
+    }
+    #[test]
+    fn valeurs_folles_bornees() {
+        let mut c: Config = serde_json::from_str(r#"{"hauteur":9999,"ips":1000,"gens":{"1":{"taille":-4}}}"#).unwrap();
+        c.borne();
+        assert_eq!((c.hauteur, c.ips, c.gens["1"].taille), (90.0, 60, 0.2));
+    }
+}

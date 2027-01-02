@@ -1,3 +1,6 @@
+[workspace]
+members = ["voix", "marionnette"]
+
 [package]
 name = "grandraid-vocal"
 version = "1.0.0"
@@ -14,8 +17,8 @@ songbird = { version = "0.6.1", default-features = false, features = ["serenity"
 tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "sync", "macros"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-realfft = "3"
-earshot = "2.1"
+voix = { path = "voix" }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std", "registry"] }
 png = "0.18"
 parking_lot = "0.12"
 
@@ -23,7 +26,7 @@ parking_lot = "0.12"
 windows-sys = { version = "0.61", features = [
   "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse",
   "Win32_UI_Shell", "Win32_UI_HiDpi", "Win32_UI_Accessibility", "Win32_System_LibraryLoader", "Win32_System_Threading",
-  "Win32_System_Registry", "Win32_Security_Cryptography", "Win32_Security", "Win32_System_ProcessStatus"] }
+  "Win32_System_Registry", "Win32_Media_Audio", "Win32_Media", "Win32_Security_Cryptography", "Win32_Security", "Win32_System_ProcessStatus"] }
 
 [profile.release]
 opt-level = 3

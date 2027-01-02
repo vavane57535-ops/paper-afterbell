@@ -1,0 +1,149 @@
+//! Page des réglages, servie seulement sur ce PC (127.0.0.1) avec une clé au hasard : elle ne coûte rien quand elle est fermée.
+
+use crate::{config::{self, Config}, perso::{self, Cadrage, Vue}, salon::{Partage, MICRO}, systeme};
+use serde_json::{json, Value};
+use std::{collections::HashMap, hash::{BuildHasher, Hasher}, io::{BufRead, BufReader, Read, Write}, net::{TcpListener, TcpStream}, sync::{atomic::Ordering::Relaxed, Arc}, time::Duration};
+use voix::Etat;
+
+fn cle_au_hasard() -> String { (0..4).map(|i| { let mut h = std::collections::hash_map::RandomState::new().build_hasher(); h.write_u64(i ^ std::process::id() as u64); format!("{:016x}", h.finish()) }).collect() }
+
+pub fn demarre(p: Arc<Partage>) -> std::io::Result<String> {
+    let e = TcpListener::bind(("127.0.0.1", 0))?;
+    let port = e.local_addr()?.port();
+    let cle = cle_au_hasard();
+    let adresse = format!("http://127.0.0.1:{port}/?c={cle}");
+    std::thread::Builder::new().name("page".into()).spawn(move || {
+        for s in e.incoming().flatten() { let (p, cle) = (p.clone(), cle.clone()); let _ = std::thread::Builder::new().stack_size(512 << 10).spawn(move || { let _ = repond(s, &p, port, &cle); }); }
+    })?;
+    Ok(adresse)
+}
+
+struct Reponse(u16, &'static str, Vec<u8>, bool);
+fn j(v: Value) -> Reponse { Reponse(200, "application/json", v.to_string().into_bytes(), false) }
+fn erreur(m: &str) -> Reponse { Reponse(400, "application/json", json!({ "erreur": m }).to_string().into_bytes(), false) }
+
+fn repond(mut s: TcpStream, p: &Arc<Partage>, port: u16, cle: &str) -> std::io::Result<()> {
+    s.set_read_timeout(Some(Duration::from_secs(20)))?;
+    s.set_nodelay(true)?;
+    let mut l = BufReader::new(s.try_clone()?);
+    loop {
+        let mut ligne = String::new();
+        if l.by_ref().take(8192).read_line(&mut ligne)? == 0 { return Ok(()) }
+        let mut m = ligne.split_whitespace();
+        let (methode, cible) = (m.next().unwrap_or("").to_string(), m.next().unwrap_or("/").to_string());
+        let (mut taille, mut hote, mut origine, mut cle_recue) = (0usize, String::new(), None, String::new());
+        loop {
+            let mut h = String::new();
+            if l.by_ref().take(8192).read_line(&mut h)? == 0 || h.trim().is_empty() { break }
+            let Some((n, v)) = h.split_once(':') else { continue };
+            match n.to_ascii_lowercase().as_str() { "content-length" => taille = v.trim().parse().unwrap_or(0), "host" => hote = v.trim().into(), "origin" => origine = Some(v.trim().to_string()), "x-cle" => cle_recue = v.trim().into(), _ => {} }
+        }
+        if taille > 1 << 20 { return Ok(()) }
+        let mut corps = vec![0; taille];
+        l.read_exact(&mut corps)?;
+        let (chemin, q) = cible.split_once('?').unwrap_or((&cible, ""));
+        let q: HashMap<&str, String> = q.split('&').filter_map(|x| x.split_once('=')).map(|(a, b)| (a, decode(b))).collect();
+        let ici = format!("127.0.0.1:{port}");
+        // seule notre page, avec la bonne clé, a le droit de parler à l'appli (un site web ouvert à côté ne peut pas)
+        let permis = hote == ici && origine.is_none_or(|o| o == format!("http://{ici}")) && (cle_recue == cle || q.get("c").is_some_and(|c| c == cle));
+        let r = if !permis { Reponse(403, "text/plain; charset=utf-8", "Ouvre les réglages depuis l'icône de Grand Raid Vocal.".into(), false) } else { traite(p, &methode, chemin, &q, &corps) };
+        let titre = match r.0 { 200 => "OK", 403 => "Forbidden", 404 => "Not Found", _ => "Bad Request" };
+        write!(s, "HTTP/1.1 {} {titre}\r\nContent-Type: {}\r\nContent-Length: {}\r\nCache-Control: {}\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\nX-Frame-Options: DENY\r\n\r\n", r.0, r.1, r.2.len(), if r.3 { "private, max-age=3600" } else { "no-store" })?;
+        s.write_all(&r.2)?;
+        s.flush()?;
+    }
+}
+
+fn decode(s: &str) -> String {
+    let (b, mut v, mut i) = (s.as_bytes(), vec![], 0);
+    while i < b.len() { match b[i] { b'%' if i + 2 < b.len() => { v.push(u8::from_str_radix(std::str::from_utf8(&b[i + 1..i + 3]).unwrap_or("20"), 16).unwrap_or(32)); i += 2 } b'+' => v.push(b' '), c => v.push(c) } i += 1 }
+    String::from_utf8_lossy(&v).into_owned()
+}
+
+fn fusionne(a: &mut Value, b: &Value) {
+    match (a, b) { (Value::Object(a), Value::Object(b)) => for (k, v) in b { fusionne(a.entry(k.clone()).or_insert(json!({})), v) }, (a, b) => *a = b.clone() }
+}
+
+/// Applique un changement de réglage partiel envoyé par la page.
+pub fn applique(p: &Partage, m: &Value) -> Result<(), String> {
+    if m.get("jeton").is_some() { return Err("réglage inconnu".into()) }
+    let (avant, apres) = {
+        let mut c = p.config.lock();
+        let mut v = serde_json::to_value(&*c).map_err(|e| e.to_string())?;
+        fusionne(&mut v, m);
+        let mut n: Config = serde_json::from_value(v).map_err(|e| format!("réglage refusé : {e}"))?;
+        n.borne();
+        let avant = std::mem::replace(&mut *c, n);
+        (avant, c.clone())
+    };
+    if avant.demarrage != apres.demarrage { systeme::demarrage(apres.demarrage) }
+    p.sauve_bientot();
+    p.change();
+    Ok(())
+}
+
+fn traite(p: &Arc<Partage>, methode: &str, chemin: &str, q: &HashMap<&str, String>, corps: &[u8]) -> Reponse {
+    match (methode, chemin) {
+        ("GET", "/") => Reponse(200, "text/html; charset=utf-8", include_bytes!("page.html").to_vec(), false),
+        ("GET", "/etat") => {
+            let t = p.t();
+            let c = p.config.lock().clone();
+            let gens: Vec<Value> = p.gens.lock().iter().map(|(i, g)| {
+                let etat = g.essai.filter(|e| e.1 > t).map_or(g.etat, |e| e.0);
+                let r = c.reglages_voix(*i);
+                let mot = ["silence", "parle", "crie", "souffle"][etat as usize];
+                json!({ "id": i.to_string(), "nom": g.nom, "muet": g.muet, "sourd": g.sourd, "etat": mot, "bouche": g.ouverture, "db": g.db, "habitude": g.habitude, "cri": g.habitude + r.cri_db, "voix": g.voix, "paquets": g.paquets, "demo": *i < MICRO, "micro": *i == MICRO })
+            }).collect();
+            j(json!({ "statut": &*p.statut.lock(), "gens": gens, "edition": p.edition.load(Relaxed), "caches": p.caches.load(Relaxed), "micro": p.micro.load(Relaxed), "rev": p.rev.load(Relaxed) }))
+        }
+        ("GET", "/config") => {
+            let mut v = serde_json::to_value(&*p.config.lock()).unwrap_or_default();
+            let a = v["jeton"].as_str().is_some_and(|s| !s.is_empty());
+            v.as_object_mut().map(|o| o.remove("jeton"));
+            let mut persos: Vec<Value> = perso::fiches().iter().map(|f| json!({ "cle": f.cle, "nom": f.nom, "couleur": f.couleur })).collect();
+            persos.extend(perso::persos_ajoutes(&config::dossier().join("persos")).iter().map(|n| json!({ "cle": format!("perso:{n}"), "nom": n, "couleur": "#c8ccd8" })));
+            j(json!({ "config": v, "a_jeton": a, "persos": persos, "version": env!("CARGO_PKG_VERSION") }))
+        }
+        ("GET", "/journal") => Reponse(200, "text/plain; charset=utf-8", p.journal().into_bytes(), false),
+        ("GET", "/vignette") => {
+            let vide = String::new();
+            let (k, v) = (q.get("p").unwrap_or(&vide), q.get("v").map_or("", |s| s.as_str()));
+            if k.contains(['/', '\\']) || k.contains("..") { return erreur("nom refusé") }
+            let vue = perso::VUES.iter().find(|x| x.1 == v).map_or(Vue::Repos, |x| x.0);
+            match perso::charge(k, &config::dossier().join("persos")) { Ok(s) => Reponse(200, "image/png", s.vignette(Cadrage::Tete, vue, 168), true), Err(e) => erreur(&e) }
+        }
+        ("POST", "/config") => match serde_json::from_slice(corps).map_err(|e| e.to_string()).and_then(|m| applique(p, &m)) { Ok(()) => j(json!({ "ok": true })), Err(e) => erreur(&e) },
+        ("POST", "/jeton") => {
+            let v: Value = serde_json::from_slice(corps).unwrap_or_default();
+            let t = v["jeton"].as_str().unwrap_or("").trim().trim_start_matches("Bot ").to_string();
+            if !t.is_empty() && (t.split('.').count() != 3 || t.len() < 50 || t.len() > 120) { return erreur("Ça ne ressemble pas à un jeton de bot. Il est long, avec deux points dedans : « Reset Token » puis « Copy » sur la page du bot.") }
+            let Some(x) = (if t.is_empty() { Some(String::new()) } else { systeme::chiffre(&t) }) else { return erreur("Windows n'a pas réussi à protéger le jeton.") };
+            p.config.lock().jeton = x;
+            p.sauve_bientot();
+            p.jeton.send_replace(t);
+            j(json!({ "ok": true }))
+        }
+        ("POST", "/action") => {
+            let v: Value = serde_json::from_slice(corps).unwrap_or_default();
+            let oui = v["oui"].as_bool().unwrap_or(false);
+            match v["nom"].as_str().unwrap_or("") {
+                "edition" => { p.edition.store(oui, Relaxed); if oui { p.caches.store(false, Relaxed) } p.change() }
+                "cacher" => { p.caches.store(oui, Relaxed); p.change() }
+                "demo" => p.demo(oui),
+                "micro" => if let Err(e) = systeme::micro(p, oui) { return erreur(&e) },
+                "essai" => {
+                    let e = match v["etat"].as_str() { Some("crie") => Etat::Crie, Some("souffle") => Etat::Souffle, _ => Etat::Parle };
+                    let t = p.t();
+                    if let Some(g) = v["id"].as_str().and_then(|i| i.parse().ok()).and_then(|i: u64| p.gens.lock().get_mut(&i).map(|g| g.essai = Some((e, t + 2.2)))) { let _ = g; p.reveille() }
+                }
+                "replacer" => { for g in p.config.lock().gens.values_mut() { g.place = None } p.sauve_bientot(); p.change() }
+                "exporter" => { let d = config::dossier().join("images"); let _ = std::fs::create_dir_all(&d); match perso::exporte(&d) { Ok(n) => { systeme::ouvre_dossier(&d); return j(json!({ "ok": true, "message": format!("{n} images PNG créées.") })) } Err(e) => return erreur(&e) } }
+                "dossier" => systeme::ouvre_dossier(&config::dossier().join("persos")),
+                "quitter" => { p.fin.store(true, Relaxed); p.reveille() }
+                _ => return erreur("action inconnue"),
+            }
+            j(json!({ "ok": true }))
+        }
+        _ => Reponse(404, "text/plain; charset=utf-8", "Rien ici.".into(), false),
+    }
+}
