@@ -34,7 +34,7 @@ fn ecoute(p: &Arc<Partage>, pret: &std::sync::mpsc::Sender<Result<(), String>>) 
         let (mut o, mut i) = (Oreille::default(), 0);
         while p.micro.load(Relaxed) && !p.fin.load(Relaxed) {
             WaitForSingleObject(ev, 200);
-            while std::ptr::read_volatile(&tetes[i].dwFlags) & WHDR_DONE != 0 {
+            while std::ptr::read_unaligned(std::ptr::addr_of!(tetes[i].dwFlags)) & WHDR_DONE != 0 {
                 let k = (tetes[i].dwBytesRecorded as usize / 2).min(320);
                 o.recoit(p, MICRO, Some(&sons[i][..k]));
                 waveInAddBuffer(w, &mut tetes[i], n);

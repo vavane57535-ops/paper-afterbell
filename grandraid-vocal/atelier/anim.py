@@ -69,7 +69,7 @@ def scenes(M):
     for i, p in enumerate(R): a = 2 * math.pi * i / n; p['tx'] += 5 * math.sin(3 * a); p['ty'] += 4 * math.sin(4 * a + 1); p['roul'] += 1.6 * math.sin(2 * a); p['ecrase'] += .012 * math.sin(3 * a); [p.__setitem__(k, p[k] + 5 * math.sin(3 * a + j * 1.7)) for j, k in enumerate(k for k in p if k.startswith('bras') and k[-1] in '12')]
     S['crie'] = (traine(M, R, True, 0), True)
     R = suit([(0, dict(D.get('elan', dict(ecrase=-.07, tang=7, ty=10, zoom=-.03, sourcil=-.6)), _vif=2.4)), (.125, dict(cri, ecrase=cri.get('ecrase', 0) + .05, _vif=1.9))], .375, fin=False, noms=noms); S['crie_debut'] = (traine(M, R, False, 0), False)
-    def fin(P): n = 10; return [{k: v * (1 - a) ** 2 * math.cos(a * 4.2) if k[0] != '=' else v for k, v in P.items() if k[0] != '=' or a < .3} for a in np.arange(n) / (n - 1)]
+    def fin(P): n = 10; return [{k: v * (1 - a) ** 2 * math.cos(a * 4.2) if k[0] != '=' else v for k, v in P.items() if k[0] != '_' and (k[0] != '=' or a < .3)} for a in np.arange(n) / (n - 1)]
     S['crie_fin'] = (traine(M, fin({k: v for k, v in S['crie'][0][-1].items()}), False, 0), False)
     n = 24; R = suit([(0, sou)], n / IPS, True, noms=noms)
     for i, p in enumerate(R): a = 2 * math.pi * i / n; p['tx'] += s * 3 * math.sin(a); p['tang'] += .9 * math.sin(a); p['roul'] += .5 * math.sin(6 * a); p['zoom'] += .004 * math.sin(6 * a)

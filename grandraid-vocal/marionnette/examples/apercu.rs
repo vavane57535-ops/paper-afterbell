@@ -1,5 +1,5 @@
 //! Aperçu : un enregistrement -> le vrai détecteur -> le vrai moteur de l'appli -> images brutes (BGRA) sur la sortie.
-//! apercu PERSO.grv SON16k.wav LARGEUR HAUTEUR ECHELLE X0 Y0    |    apercu PERSO.grv scene ech x0 y0 l h scene:i:yeux:bouche…
+//! apercu PERSO.grv SON16k.wav liste    |    apercu PERSO.grv SON16k.wav LARGEUR HAUTEUR ECHELLE X0 Y0    |    apercu PERSO.grv scene ech x0 y0 l h scene:i:yeux:bouche…
 use std::io::Write;
 fn main() {
     let a: Vec<String> = std::env::args().collect();
@@ -15,7 +15,7 @@ fn main() {
     let b = std::fs::read(&a[2]).unwrap();
     let d = b.windows(4).position(|w| w == b"data").unwrap() + 8;
     let x: Vec<i16> = b[d..].chunks_exact(2).map(|c| i16::from_le_bytes([c[0], c[1]])).collect();
-    let (t, mut v, mut j) = (p.atelier(n(5), false), voix::Analyseur::default(), marionnette::joue::Joue::new(&p, 7));
+    let (mut v, mut j) = (voix::Analyseur::default(), marionnette::joue::Joue::new(&p, 7));
     let mut fait = 0usize;
     let mut file = vec![];
     while fait < x.len() {
@@ -24,6 +24,8 @@ fn main() {
         if but == x.len() { fait = but }
         file.push(j.suite(file.len() as f64 / p.fiche.ips as f64, v.etat(), v.forme()));
     }
+    if a[3] == "liste" { for i in &file { println!("{} {} {} {}", j.nom(i.scene), i.i, i.yeux, i.bouche) } return }
+    let t = p.atelier(n(5), false);
     // quatre fils : chaque image est indépendante
     for bloc in file.chunks(48) {
         let r: Vec<Vec<u32>> = std::thread::scope(|f| {
