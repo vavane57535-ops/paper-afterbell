@@ -1,0 +1,2 @@
+//! Coût du détecteur : secondes de son analysées par seconde de calcul (un seul cœur).
+fn main() { let mut x = 1u32; let s: Vec<i16> = (0..16000 * 60).map(|i| { x = x.wrapping_mul(1664525).wrapping_add(1013904223); ((i as f32 * 0.08).sin() * 6000.0) as i16 + (x >> 21) as i16 }).collect(); let mut a = voix::Analyseur::default(); let t = std::time::Instant::now(); for c in s.chunks(320) { a.pousse(c) } let d = t.elapsed().as_secs_f64(); println!("{:.0} x le temps réel, soit {:.4} % d'un coeur par personne qui parle", 60.0 / d, d / 60.0 * 100.0) }

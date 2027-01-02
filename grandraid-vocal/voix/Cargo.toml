@@ -1,0 +1,9 @@
+[package]
+name = "voix"
+version = "1.0.0"
+edition = "2021"
+description = "Détecte si quelqu'un parle, crie, souffle dans le micro, ou si ce n'est que du bruit"
+
+[dependencies]
+earshot = "2.1"
+realfft = "3"
