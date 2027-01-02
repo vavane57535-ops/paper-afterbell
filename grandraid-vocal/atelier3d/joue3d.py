@@ -13,11 +13,11 @@ def liss(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 *
 def base(f, p): f = unit(f); p = unit(p - (p @ f) * f); return np.stack([f, p, np.cross(f, p)], 1)
 rd = math.radians
 class Jeu:
-    def __init__(s, cle):
+    def __init__(s, cle, anim=None):
         s.c = c = Corps(cle); P, L = c.P, c.il; s.hanche = np.array((0, .02, -1.21)); B = {}
         for k, h in c.cote.items():
             S, E_, W = h['os']; R = h['repere']; B[k] = dict(S=S, l1=np.linalg.norm(E_ - S), l2=np.linalg.norm(W - E_), U=unit(E_ - S), F=unit(W - E_), H=R[:, 0], P=R[:, 1]); h['iman'] = L == h['manch']; h['ipied'] = np.isin(L, h['pied'] + (h['chaussette'],)); q = (h['ouverte'] - W) @ R[:, 0]; h['wm'] = liss(-.04, .17, q)[:, None]; h['R0h'] = base(B[k]['H'], B[k]['P']).T; h['R0c'] = base(s.manche(B[k]['F'], B[k]['H']), B[k]['P']).T
-        s.B = B; s.a = Anim(B); s.S = s.a.S; [s.traine(R, n in s.a.boucles) for n, R in s.S.items()]
+        s.B = B; s.a = (anim or Anim)(B); s.S = s.a.S; s.a.pose_mains(s) if hasattr(s.a, 'pose_mains') else None; [s.traine(R, n in s.a.boucles) for n, R in s.S.items()]
         # tronc et jambes : pieds plantés, hanches et buste suivent
         z = P[:, 2]; s.i_t = np.where(c.tronc)[0]; zt = z[s.i_t]; s.w_b = liss(-2.45, -1.30, zt)[:, None]; s.w_p = liss(-1.25, -.72, zt)[:, None]; s.w_t = (liss(-.62, -.47, zt) * .8)[:, None]; g = np.exp(-((zt + 1.72) / .30) ** 2); s.w_g = np.stack([.03 * np.sign(P[s.i_t, 0]) * g, -.13 * g, 0 * g], 1); s.w_e = (liss(-.95, -.62, zt) * liss(.06, .22, np.abs(P[s.i_t, 0])))
         # visage

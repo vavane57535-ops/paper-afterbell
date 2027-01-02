@@ -12,14 +12,14 @@ def base(f, p): f = unit(f); p = unit(p - (p @ f) * f); return np.stack([f, p, n
 
 SANS = dict(ink=(5, 6, 7, 8, 9, 10), luna=(0, 17, 18, 19, 20, 21, 22, 23, 24, 25), erzo=(7,))
 class JeuOs:
-    def __init__(s, cle):
+    def __init__(s, cle, anim=None):
         import persos_os; s.cle = cle; s.K = K = persos_os.PERSOS[cle]; s.c = c = Corps(cle, K.sans if hasattr(K, 'sans') else SANS[cle]); K.prepare(c); s.V = mat(rot('z', VUE)); s.iv = rot('z', VUE); o = c.o
         # bras
         B = {}
         for k, x in COTE.items():
             S, E_, W = o('UpperArm_' + x), o('ForeArm_' + x), o('Hand_' + x); f0 = unit((o('Index1_' + x) + o('Pinky1_' + x)) / 2 - W); la = o('Index1_' + x) - o('Pinky1_' + x); p0 = np.cross(f0, la) * (1 if k == 'D' else -1); p0 = unit(p0 - (p0 @ f0) * f0)
             B[k] = dict(S=S, l1=np.linalg.norm(E_ - S), l2=np.linalg.norm(W - E_), u0=unit(E_ - S), f0=unit(W - E_), h0=f0, p0=p0, U=unit(E_ - S), F=unit(W - E_), H=f0, P=p0)
-        s.B = B; s.a = K.Anim(B); s.S = s.a.S
+        s.B = B; s.a = (anim or K.Anim)(B); s.S = s.a.S
         # jambes
         s.J = {k: dict(T=o('Thigh_' + x), C=o('Calf_' + x), F=o('Foot_' + x)) for k, x in COTE.items()}
         for j in s.J.values(): j['l1'] = np.linalg.norm(j['C'] - j['T']); j['l2'] = np.linalg.norm(j['F'] - j['C']); j['b1'] = base(j['C'] - j['T'], np.array((0, -1., 0))).T; j['b2'] = base(j['F'] - j['C'], np.array((0, -1., 0))).T
@@ -34,6 +34,7 @@ class JeuOs:
         s.ch = []
         for noms, raideur, poids, amp, amorti in K.chaines:
             L = [n for n in noms if n in c.i]; P0 = o(L[0]); d = unit(c.bout[c.i[L[-1]]] - P0) if len(L) == 1 else unit(o(L[-1]) - P0); s.ch.append(dict(os=L, d=d, p=P0 + d * .35, k=raideur, g=poids, a=amp, z=amorti))
+        if hasattr(s.a, 'pose_mains'): s.a.pose_mains(s)
         for n, R in s.S.items(): s.traine(R, n in s.a.boucles)
         s.yeux_prets()
     # ---- corps
